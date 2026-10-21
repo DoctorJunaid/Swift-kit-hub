@@ -70,6 +70,70 @@ export const ALL_ROUTES = [
     ]
   },
 
+  // 1b. Break-Even ROAS Calculator Dedicated Route
+  {
+    slug: "break-even-roas-calculator",
+    path: "/break-even-roas-calculator",
+    title: "Break-Even ROAS Calculator (2026 Verified Rates) — Exact Target ROAS Floor",
+    metaDescription: "Calculate the exact minimum Return on Ad Spend (ROAS) required to break even after COGS, platform referral fees, payment processing, and refunds.",
+    h1: "Break-Even ROAS & Profit Calculator",
+    subtitle: "Precision unit economics simulator to calculate your exact break-even advertising ROAS floor and net margin.",
+    targetKeyword: "Break-Even ROAS Calculator",
+    badge: "Verified Oct 2026 Official Fee Schedule • 100% Client-Side Execution",
+    category: "core",
+    defaultInputs: {
+      price: 49.99,
+      shippingCharged: 0,
+      discount: 0,
+      cogs: 12.00,
+      shippingCost: 5.00,
+      referralFeePercent: 8.0,
+      listingFeeFixed: 0,
+      processingFeePercent: 2.9,
+      processingFeeFixed: 0.30,
+      affiliatePercent: 0,
+      offsiteAdsPercent: 0,
+      adSpendCpa: 12.00,
+      refundRatePercent: 2.0,
+    },
+    workedExample: {
+      sellingPrice: 49.99,
+      cogs: 12.00,
+      shipping: 5.00,
+      platformFeeLabel: "8% Referral + 2.9% & $0.30 Processing",
+      platformFeeAmount: 5.75,
+      adSpend: 12.00,
+      grossProfitBeforeAds: 26.24,
+      breakEvenRoas: 1.90,
+      netProfit: 14.24,
+      netMargin: 28.49,
+      narrativeSteps: [
+        { step: "Step 1: Gross Revenue", math: "$49.99 - $0.00 = $49.99", explanation: "Total customer transaction amount before fee subtractions." },
+        { step: "Step 2: Platform Deductions", math: "($49.99 × 8%) + ($49.99 × 2.9% + $0.30) = $5.75", explanation: "Combined platform referral and payment merchant processing." },
+        { step: "Step 3: Fulfillment & COGS", math: "$12.00 COGS + $5.00 Shipping + 2% Refund Drag ($1.00) = $18.00", explanation: "All landed product, shipping, and expected refund allowances." },
+        { step: "Step 4: Break-Even CPA & ROAS", math: "$49.99 - $18.00 - $5.75 = $26.24 CPA Floor ➔ $49.99 ÷ $26.24 = 1.90x ROAS", explanation: "Max allowable acquisition cost before losing money on media spend." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "TikTok Shop US Standard", rate2026: "8.0% flat", condition: "All general categories (5% for jewelry tier)" },
+      { feeType: "Etsy Marketplace", rate2026: "$0.20 + 6.5% + 3.0% + $0.25", condition: "Listing + transaction fee + payment processing" },
+      { feeType: "Shopify Payments (Basic)", rate2026: "2.9% + $0.30", condition: "Native checkout (0% transaction fee)" },
+      { feeType: "Stripe Standard", rate2026: "2.9% + $0.30", condition: "Domestic cards (+1.5% international)" },
+      { feeType: "Lemon Squeezy", rate2026: "5.0% + $0.50", condition: "Merchant of Record with automated global sales tax" },
+      { feeType: "Gumroad Direct", rate2026: "10.0% + $0.50", condition: "Direct sales (+2.9% card fee, 30% Discover)" }
+    ],
+    tacticsList: [
+      { title: "Bundle Cross-Sells to Elevate AOV", metricImpact: "+18% Net Margin", description: "Fixed transaction fees ($0.30–$0.50) shrink dramatically as a percentage of cart total when AOV surpasses $65." },
+      { title: "Optimize Ad Targeting for Break-Even ROAS Floor", metricImpact: "2.10x → 1.75x Required ROAS", description: "Negotiate $1.50 off per-unit packaging to lower your break-even ROAS requirement, giving ad algorithms more bidding headroom." },
+      { title: "Shift to Native Payments", metricImpact: "Save 1.0%–2.0% Gateways", description: "Avoid Shopify third-party payment penalties by routing checkouts through Shopify Payments whenever eligible." }
+    ],
+    faqs: [
+      { question: "What is Break-Even ROAS and how is it calculated?", answer: "Break-Even ROAS is the minimum Return on Ad Spend required so that net profit equals exactly $0. It is calculated by dividing Gross Revenue by Gross Profit Before Ads (Revenue ÷ Max Allowable CPA)." },
+      { question: "Why are official 2026 fee schedules pre-filled?", answer: "All platform percentages and fixed fees reflect verified 2026 merchant fee updates across TikTok Shop, Etsy, Shopify, and Stripe. Every fee box is also 100% editable for custom agreements." },
+      { question: "How does refund rate affect break-even ROAS?", answer: "Refund rate creates a hidden drag on inventory and shipping costs. Factoring in a 2% to 5% refund buffer raises your required break-even ROAS floor, preventing cash flow surprises." }
+    ]
+  },
+
   // 2. Break-Even ROAS Calculator
   {
     slug: "roas-calculator",

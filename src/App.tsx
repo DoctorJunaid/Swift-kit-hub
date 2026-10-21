@@ -1,12 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { ALL_ROUTES, RouteDefinition } from './config/routesData';
+import { CATEGORIES, ToolItem } from './config/categories';
 import { Header } from './components/common/Header';
 import { Footer } from './components/common/Footer';
+import { Breadcrumbs } from './components/common/Breadcrumbs';
 import { AdSlot } from './components/common/AdSlot';
 import { ProUpsellCard } from './components/common/ProUpsellCard';
 import { ProPreviewModal } from './components/common/ProPreviewModal';
 import { UniversalCalculator } from './components/calculator/UniversalCalculator';
 import { BentoSeoSection } from './components/calculator/BentoSeoSection';
+import { HomePage } from './components/pages/HomePage';
+import { CategoryHubPage } from './components/pages/CategoryHubPage';
+import { ComingSoonToolPage } from './components/common/ComingSoonToolPage';
 import { ComparePlatformFeesPage } from './components/pages/ComparePlatformFeesPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
@@ -44,14 +49,32 @@ export const App: React.FC = () => {
     }
   }, []);
 
-  // Match Route
+  // 1. Check if route is a Category Hub Page
+  const matchedCategory = CATEGORIES.find(c => c.path === currentPath);
+
+  // 2. Check if route is a Coming Soon Tool Page
+  let comingSoonMatch: { tool: ToolItem; categorySlug: string } | null = null;
+  for (const cat of CATEGORIES) {
+    const t = cat.tools.find(tool => tool.path === currentPath && tool.status === 'coming-soon');
+    if (t) {
+      comingSoonMatch = { tool: t, categorySlug: cat.slug };
+      break;
+    }
+  }
+
+  // 3. Match Live Tool Route
   const activeRoute: RouteDefinition = ALL_ROUTES.find(r => {
     if (r.path === '/' && (currentPath === '/' || currentPath === '')) return true;
     return r.path === currentPath;
   }) || ALL_ROUTES[0];
 
+  // Parent category for breadcrumb navigation
+  const parentCategory = CATEGORIES.find(c =>
+    c.tools.some(t => t.path === currentPath || (currentPath === '/' && t.path === '/break-even-roas-calculator'))
+  ) || CATEGORIES[0];
+
   const quickPlatforms = [
-    { name: 'Universal Hub', path: '/' },
+    { name: 'Universal Hub', path: '/break-even-roas-calculator' },
     { name: 'TikTok Shop US', path: '/tiktok-shop-fee-calculator-us' },
     { name: 'TikTok Shop UK', path: '/tiktok-shop-fee-calculator-uk' },
     { name: 'Etsy', path: '/etsy-fee-calculator' },
@@ -67,54 +90,24 @@ export const App: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-[#F0F2F5] text-slate-900 font-sans antialiased selection:bg-orange-100 selection:text-orange-900">
       {/* 1. Minimalist Top Utility Header */}
       <Header
-        currentPath={activeRoute.path}
+        currentPath={currentPath}
         currency={currency}
         onCurrencyChange={setCurrency}
         onOpenProModal={() => setIsProModalOpen(true)}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        {/* 2. Editorial Hero Header (Clean Light Montserrat Typography) */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-white border border-slate-200/80 text-slate-600 text-xs font-normal shadow-xs mb-4">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>{activeRoute.badge}</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light text-slate-900 tracking-tight font-sans mb-3">
-            {activeRoute.h1}
-          </h1>
-
-          <p className="text-sm sm:text-base text-slate-500 font-light leading-relaxed font-sans max-w-2xl mx-auto">
-            {activeRoute.subtitle}
-          </p>
-
-          {/* Clean Platform Switcher Pills */}
-          <div className="flex items-center justify-center flex-wrap gap-1.5 pt-6">
-            {quickPlatforms.map(p => {
-              const isActive = activeRoute.path === p.path;
-              return (
-                <a
-                  key={p.path}
-                  href={p.path}
-                  className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition-all ${
-                    isActive
-                      ? 'bg-slate-900 text-white font-medium shadow-xs'
-                      : 'bg-white/90 hover:bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 font-light'
-                  }`}
-                >
-                  {p.name}
-                </a>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* 3. Top Leaderboard AdSlot (CLS Safe) */}
-        <AdSlot position="top-leaderboard" />
-
-        {/* 4. Main Route Content */}
-        {activeRoute.slug === 'compare-platform-fees' ? (
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+        {/* Route Branching */}
+        {matchedCategory ? (
+          <CategoryHubPage category={matchedCategory} />
+        ) : comingSoonMatch ? (
+          <ComingSoonToolPage
+            tool={comingSoonMatch.tool}
+            categorySlug={comingSoonMatch.categorySlug}
+          />
+        ) : currentPath === '/' ? (
+          <HomePage />
+        ) : activeRoute.slug === 'compare-platform-fees' ? (
           <ComparePlatformFeesPage route={activeRoute} currencySymbol={activeSymbol} />
         ) : activeRoute.slug === 'ecommerce-formulas-guide' ? (
           <EcommerceFormulasGuidePage route={activeRoute} currencySymbol={activeSymbol} />
@@ -127,21 +120,65 @@ export const App: React.FC = () => {
         ) : activeRoute.slug === 'contact' ? (
           <ContactPage route={activeRoute} currencySymbol={activeSymbol} />
         ) : (
+          /* Tool-First Landing Page Layout (Tool Above-the-fold, Text/Info Below) */
           <div>
+            {/* Breadcrumb Navigation */}
+            <Breadcrumbs
+              items={[
+                { label: parentCategory.name, path: parentCategory.path },
+                { label: activeRoute.targetKeyword || activeRoute.h1 }
+              ]}
+            />
+
+            {/* Compact Tool Header (No bloated margins, tool immediately visible) */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200">
+              <div>
+                <div className="flex items-center space-x-2 mb-1">
+                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[10px] font-medium">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>{activeRoute.badge || '2026 Verified'}</span>
+                  </span>
+                  <span className="text-slate-300 text-xs">•</span>
+                  <span className="text-xs text-slate-500 font-normal">100% Client-Side Math</span>
+                </div>
+                <h1 className="text-2xl sm:text-3xl font-light text-slate-900 tracking-tight font-sans">
+                  {activeRoute.h1}
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-500 font-normal mt-0.5 max-w-2xl">
+                  {activeRoute.subtitle}
+                </p>
+              </div>
+
+              {/* Quick Platform Switcher Dropdown / Chip */}
+              <div className="flex items-center space-x-2 shrink-0">
+                <a
+                  href={parentCategory.path}
+                  className="text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg px-3 py-1.5 transition-colors shadow-2xs"
+                >
+                  All {parentCategory.name.split(' ')[0]} Tools →
+                </a>
+              </div>
+            </div>
+
+            {/* Tool-First: Universal Calculator Immediately Rendered Above The Fold */}
             <UniversalCalculator route={activeRoute} currencySymbol={activeSymbol} />
+
+            {/* In-Content Ad Placement (CLS Safe) */}
             <AdSlot position="mid-results" />
+
+            {/* Explanatory Content, Formulas, Fee Tables, and FAQs (Neatly Organised Below) */}
             <BentoSeoSection route={activeRoute} currencySymbol={activeSymbol} />
           </div>
         )}
 
-        {/* 5. Freemium Digital Product Upsell Card */}
+        {/* Freemium Digital Product Upsell Card */}
         <ProUpsellCard
           toolSlug={activeRoute.slug}
           onOpenPreview={() => setIsProModalOpen(true)}
         />
       </main>
 
-      {/* 6. Footer */}
+      {/* Footer */}
       <Footer />
 
       {/* Pro Preview Modal */}
@@ -153,3 +190,4 @@ export const App: React.FC = () => {
     </div>
   );
 };
+

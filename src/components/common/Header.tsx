@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ALL_ROUTES } from '../../config/routesData';
-import { ChevronDown, Calculator, ShieldCheck, Download, ExternalLink } from 'lucide-react';
+import { CATEGORIES } from '../../config/categories';
+import { ChevronDown, Calculator, ShieldCheck, Download, ExternalLink, Grid } from 'lucide-react';
 
 interface HeaderProps {
   currentPath: string;
@@ -26,36 +27,86 @@ export const Header: React.FC<HeaderProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur-md border-b border-border shadow-subtle">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-2xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Brand & Tool Switcher */}
-        <div className="flex items-center space-x-4">
-          <a href="/" className="flex items-center space-x-2.5 text-slate-900 font-medium tracking-tight hover:text-brand-600 transition-colors">
-            <div className="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center text-sm font-semibold shadow-subtle font-sans">
+        {/* Brand & Desktop Navigation */}
+        <div className="flex items-center space-x-6">
+          <a href="/" className="flex items-center space-x-2.5 text-slate-900 font-medium tracking-tight hover:text-slate-600 transition-colors">
+            <div className="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center text-sm font-semibold shadow-xs font-sans">
               Σ
             </div>
             <span className="text-base font-medium tracking-tight text-slate-900 hidden sm:inline">ROAS & Profit OS</span>
           </a>
 
+          {/* Quick Nav Links (Desktop) */}
+          <nav className="hidden lg:flex items-center space-x-1 text-xs font-medium text-slate-600">
+            <a
+              href="/"
+              className={`px-3 py-1.5 rounded-lg transition-colors ${currentPath === '/' ? 'text-slate-900 bg-slate-100 font-semibold' : 'hover:text-slate-900 hover:bg-slate-50'}`}
+            >
+              All Suites
+            </a>
+            <a
+              href="/category/marketing-advertising-calculators"
+              className={`px-3 py-1.5 rounded-lg transition-colors ${currentPath.includes('marketing') ? 'text-slate-900 bg-slate-100 font-semibold' : 'hover:text-slate-900 hover:bg-slate-50'}`}
+            >
+              Marketing
+            </a>
+            <a
+              href="/category/ecommerce-shopify-calculators"
+              className={`px-3 py-1.5 rounded-lg transition-colors ${currentPath.includes('ecommerce') ? 'text-slate-900 bg-slate-100 font-semibold' : 'hover:text-slate-900 hover:bg-slate-50'}`}
+            >
+              E-Commerce
+            </a>
+            <a
+              href="/compare-platform-fees"
+              className={`px-3 py-1.5 rounded-lg transition-colors ${currentPath === '/compare-platform-fees' ? 'text-slate-900 bg-slate-100 font-semibold' : 'hover:text-slate-900 hover:bg-slate-50'}`}
+            >
+              Compare Fees
+            </a>
+          </nav>
+
           {/* Quick Tool Switcher Dropdown */}
           <div className="relative">
             <button
               onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="flex items-center space-x-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-slate-700 bg-subtle hover:bg-slate-200/70 rounded-xl border border-border transition-colors shadow-xs"
+              className="flex items-center space-x-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100/80 hover:bg-slate-200/70 rounded-xl border border-slate-200 transition-colors shadow-2xs"
               aria-expanded={dropdownOpen}
-              aria-label="Select calculator route"
+              aria-label="Select calculator or category"
             >
-              <Calculator className="w-4 h-4 text-slate-500" />
-              <span>Switch Calculator</span>
-              <ChevronDown className={`w-4 h-4 text-slate-500 transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
+              <Calculator className="w-3.5 h-3.5 text-slate-500" />
+              <span>Tools Directory</span>
+              <ChevronDown className={`w-3.5 h-3.5 text-slate-500 transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {dropdownOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setDropdownOpen(false)} />
-                <div className="absolute left-0 mt-2 w-72 sm:w-80 bg-surface rounded-2xl border border-border shadow-xl p-2.5 z-50 max-h-96 overflow-y-auto">
-                  <div className="text-[11px] uppercase tracking-wider text-slate-400 font-medium px-3 py-1.5">
-                    Core ROAS & Profit Tools
+                <div className="absolute left-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl border border-slate-200 shadow-xl p-2.5 z-50 max-h-96 overflow-y-auto">
+                  <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold px-3 py-1.5 flex items-center justify-between">
+                    <span>10 Tool Suites</span>
+                    <a href="/" className="text-blue-600 hover:underline normal-case font-medium text-[11px]">View All</a>
+                  </div>
+                  <div className="grid grid-cols-1 gap-0.5 mb-2">
+                    {CATEGORIES.slice(0, 5).map(cat => (
+                      <a
+                        key={cat.id}
+                        href={cat.path}
+                        onClick={() => setDropdownOpen(false)}
+                        className={`flex items-center justify-between px-3 py-1.5 rounded-lg text-xs transition-colors ${
+                          currentPath === cat.path ? 'bg-slate-100 text-slate-900 font-medium' : 'text-slate-600 hover:bg-slate-50'
+                        }`}
+                      >
+                        <span className="truncate">{cat.name}</span>
+                        <span className="text-[10px] text-slate-400 tabular-nums">
+                          {cat.tools.filter(t => t.status === 'live').length} live
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+
+                  <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold px-3 pt-2.5 py-1.5 border-t border-slate-100">
+                    Active Precision Tools
                   </div>
                   {ALL_ROUTES.filter(r => r.category === 'core').map(route => (
                     <a

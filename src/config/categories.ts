@@ -1,0 +1,768 @@
+export interface ToolItem {
+  id: string;
+  name: string;
+  slug: string;
+  path: string;
+  description: string;
+  status: 'live' | 'coming-soon';
+  badge?: string;
+  estimatedTime?: string; // e.g. "Q4 2026" or "Coming Soon"
+}
+
+export interface CategoryDefinition {
+  id: string;
+  name: string;
+  slug: string;
+  path: string;
+  description: string;
+  iconName: string;
+  badge?: string;
+  tools: ToolItem[];
+}
+
+export const CATEGORIES: CategoryDefinition[] = [
+  {
+    id: 'marketing-advertising',
+    name: 'Marketing & Advertising Calculators',
+    slug: 'marketing-advertising-calculators',
+    path: '/category/marketing-advertising-calculators',
+    description: 'Precision break-even ROAS, ad spend forecasting, and performance metrics for media buyers.',
+    iconName: 'TrendingUp',
+    badge: 'High Demand',
+    tools: [
+      {
+        id: 'roas-calculator',
+        name: 'ROAS Calculator',
+        slug: 'roas-calculator',
+        path: '/roas-calculator',
+        description: 'Calculate target return on ad spend and revenue generated from advertising budgets.',
+        status: 'live',
+        badge: 'Live Tool'
+      },
+      {
+        id: 'break-even-roas',
+        name: 'Break-Even ROAS Calculator',
+        slug: 'break-even-roas-calculator',
+        path: '/',
+        description: 'Find the exact minimum ROAS floor needed to not lose money after COGS and fees.',
+        status: 'live',
+        badge: 'Live Tool'
+      },
+      {
+        id: 'cpm-cpc-ctr',
+        name: 'CPM, CPC and CTR Calculator',
+        slug: 'cpm-cpc-ctr-calculator',
+        path: '/cpm-cpc-ctr-calculator',
+        description: 'Interlock impressions, clicks, click-through rates, and acquisition costs.',
+        status: 'live',
+        badge: 'Live Tool'
+      },
+      {
+        id: 'cpa-cost-per-lead',
+        name: 'CPA and Cost-Per-Lead Calculator',
+        slug: 'cpa-cost-per-lead-calculator',
+        path: '/cpa-cost-per-lead-calculator',
+        description: 'Calculate target cost per acquisition and maximum allowable lead generation cost.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 2'
+      },
+      {
+        id: 'ad-budget-forecast',
+        name: 'Ad Budget & Conversion Forecast',
+        slug: 'ad-budget-conversion-forecast',
+        path: '/ad-budget-conversion-forecast',
+        description: 'Model paid media traffic, funnel conversion rates, and projected revenue.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 2'
+      },
+      {
+        id: 'tiktok-ads-performance',
+        name: 'TikTok Ads Performance Calculator',
+        slug: 'tiktok-ads-performance-calculator',
+        path: '/tiktok-ads-performance-calculator',
+        description: 'Simulate TikTok In-Feed and Spark ad unit economics and retention.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 2'
+      },
+      {
+        id: 'meta-ads-profit',
+        name: 'Meta Ads Profit Calculator',
+        slug: 'meta-ads-profit-calculator',
+        path: '/meta-ads-profit-calculator',
+        description: 'Calculate Facebook & Instagram blended net profit after ad fatigue.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 2'
+      }
+    ]
+  },
+  {
+    id: 'ecommerce-shopify',
+    name: 'E-commerce & Shopify Calculators',
+    slug: 'ecommerce-shopify-calculators',
+    path: '/category/ecommerce-shopify-calculators',
+    description: 'Marketplace take-rates, payment processing cuts, and order profit margin models.',
+    iconName: 'ShoppingCart',
+    badge: 'Popular',
+    tools: [
+      {
+        id: 'shopify-fee',
+        name: 'Shopify Profit & Fee Calculator',
+        slug: 'shopify-fee-calculator',
+        path: '/shopify-fee-calculator',
+        description: 'Simulate Basic, Grow, and Advanced Shopify Payments fee structures.',
+        status: 'live',
+        badge: 'Live Tool'
+      },
+      {
+        id: 'tiktok-shop-us',
+        name: 'TikTok Shop US Fee Calculator',
+        slug: 'tiktok-shop-fee-calculator-us',
+        path: '/tiktok-shop-fee-calculator-us',
+        description: 'Official 8% standard referral rate and 5% jewelry tier calculation.',
+        status: 'live',
+        badge: 'Live Tool'
+      },
+      {
+        id: 'tiktok-shop-uk',
+        name: 'TikTok Shop UK Fee Calculator',
+        slug: 'tiktok-shop-fee-calculator-uk',
+        path: '/tiktok-shop-fee-calculator-uk',
+        description: 'UK marketplace referral fees (9%) with VAT adjustment toggles.',
+        status: 'live',
+        badge: 'Live Tool'
+      },
+      {
+        id: 'etsy-fee',
+        name: 'Etsy Seller Fee Calculator',
+        slug: 'etsy-fee-calculator',
+        path: '/etsy-fee-calculator',
+        description: 'Comprehensive breakdown of listing, transaction, and processing fees.',
+        status: 'live',
+        badge: 'Live Tool'
+      },
+      {
+        id: 'stripe-fee',
+        name: 'Stripe Fee & Net-to-Gross Calculator',
+        slug: 'stripe-fee-calculator',
+        path: '/stripe-fee-calculator',
+        description: 'Standard 2.9% + $0.30 fee calculations with reverse invoice gross-up.',
+        status: 'live',
+        badge: 'Live Tool'
+      },
+      {
+        id: 'lemon-vs-gumroad',
+        name: 'Lemon Squeezy vs Gumroad Calculator',
+        slug: 'lemon-squeezy-vs-gumroad-calculator',
+        path: '/lemon-squeezy-vs-gumroad-calculator',
+        description: 'Side-by-side Merchant of Record fee comparison and profit delta.',
+        status: 'live',
+        badge: 'Live Tool'
+      },
+      {
+        id: 'paypal-fee',
+        name: 'PayPal Merchant Fee Calculator',
+        slug: 'paypal-fee-calculator',
+        path: '/paypal-fee-calculator',
+        description: 'Calculate standard commercial rates (3.49% + $0.49) and international fees.',
+        status: 'live',
+        badge: 'Live Tool'
+      },
+      {
+        id: 'dropshipping-profit',
+        name: 'Dropshipping Profit Margin Calculator',
+        slug: 'dropshipping-profit-calculator',
+        path: '/dropshipping-profit-calculator',
+        description: 'Model supplier landed costs, customer shipping, and ad CPA margins.',
+        status: 'live',
+        badge: 'Live Tool'
+      },
+      {
+        id: 'tiktok-affiliate',
+        name: 'TikTok Affiliate Creator Profit Tool',
+        slug: 'tiktok-affiliate-profit-calculator',
+        path: '/tiktok-affiliate-profit-calculator',
+        description: 'Calculate creator earnings, sample sourcing costs, and affiliate net profit.',
+        status: 'live',
+        badge: 'Live Tool'
+      },
+      {
+        id: 'product-margin',
+        name: 'Product Margin Calculator',
+        slug: 'product-margin-calculator',
+        path: '/product-margin-calculator',
+        description: 'Calculate gross margin, markup percentage, and net retail profitability.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 2'
+      },
+      {
+        id: 'shipping-cost-fee',
+        name: 'Shipping Cost and Fee Calculator',
+        slug: 'shipping-cost-fee-calculator',
+        path: '/shipping-cost-fee-calculator',
+        description: 'Estimate dimensional weight, postage surcharges, and fulfillment margins.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 2'
+      },
+      {
+        id: 'discount-sale-price',
+        name: 'Discount and Sale-Price Calculator',
+        slug: 'discount-sale-price-calculator',
+        path: '/discount-sale-price-calculator',
+        description: 'Calculate promotional markdowns, coupon cuts, and margin retention.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 2'
+      }
+    ]
+  },
+  {
+    id: 'pdf-document',
+    name: 'PDF & Document Tools',
+    slug: 'pdf-document-tools',
+    path: '/category/pdf-document-tools',
+    description: 'High-speed browser-based PDF editing, merging, splitting, and conversion.',
+    iconName: 'FileText',
+    badge: 'Utility',
+    tools: [
+      {
+        id: 'edit-pdf-online',
+        name: 'Edit PDF Online',
+        slug: 'edit-pdf-online',
+        path: '/edit-pdf-online',
+        description: 'Add text, signatures, highlights, and annotations directly in browser.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 3'
+      },
+      {
+        id: 'sign-pdf',
+        name: 'Sign PDF Online',
+        slug: 'sign-pdf',
+        path: '/sign-pdf',
+        description: 'Create electronic signatures and sign PDF contracts securely client-side.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 3'
+      },
+      {
+        id: 'merge-split-pdf',
+        name: 'Merge and Split PDFs',
+        slug: 'merge-split-pdf',
+        path: '/merge-split-pdf',
+        description: 'Combine multiple PDF files or extract pages into separate documents.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 3'
+      },
+      {
+        id: 'compress-pdf',
+        name: 'Compress PDF',
+        slug: 'compress-pdf',
+        path: '/compress-pdf',
+        description: 'Reduce PDF file size without degrading visual document readability.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 3'
+      },
+      {
+        id: 'rotate-reorder-pdf',
+        name: 'Delete, Rotate & Reorder Pages',
+        slug: 'rotate-reorder-pdf',
+        path: '/rotate-reorder-pdf',
+        description: 'Organize document page order and orientation with drag-and-drop preview.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 3'
+      },
+      {
+        id: 'image-to-pdf',
+        name: 'Image to PDF Converter',
+        slug: 'image-to-pdf',
+        path: '/image-to-pdf',
+        description: 'Convert JPG, PNG, and WebP images into clean multi-page PDF documents.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 3'
+      },
+      {
+        id: 'pdf-to-images',
+        name: 'PDF to Images Converter',
+        slug: 'pdf-to-images',
+        path: '/pdf-to-images',
+        description: 'Extract pages from PDF documents as high-resolution PNG or JPG images.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 3'
+      }
+    ]
+  },
+  {
+    id: 'seo-website',
+    name: 'SEO & Website Tools',
+    slug: 'seo-website-tools',
+    path: '/category/seo-website-tools',
+    description: 'Preview SERP snippets, debug Open Graph social cards, and validate meta tags.',
+    iconName: 'Search',
+    tools: [
+      {
+        id: 'serp-preview',
+        name: 'SERP Title & Meta Description Preview',
+        slug: 'serp-preview',
+        path: '/serp-preview',
+        description: 'Simulate Google search desktop and mobile snippet appearance and pixel widths.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 4'
+      },
+      {
+        id: 'open-graph-preview',
+        name: 'Open Graph Social Card Preview',
+        slug: 'open-graph-preview',
+        path: '/open-graph-preview',
+        description: 'Preview how URLs render on Twitter/X, Facebook, LinkedIn, and Slack.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 4'
+      },
+      {
+        id: 'meta-tag-checker',
+        name: 'Meta-Tag Checker',
+        slug: 'meta-tag-checker',
+        path: '/meta-tag-checker',
+        description: 'Inspect canonical tags, robots directives, and viewport configurations.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 4'
+      },
+      {
+        id: 'robots-txt-validator',
+        name: 'Robots.txt Validator',
+        slug: 'robots-txt-validator',
+        path: '/robots-txt-validator',
+        description: 'Test crawler allow/disallow syntax and sitemap declaration lines.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 4'
+      },
+      {
+        id: 'sitemap-xml-validator',
+        name: 'Sitemap XML Validator',
+        slug: 'sitemap-xml-validator',
+        path: '/sitemap-xml-validator',
+        description: 'Validate sitemap XML schema, lastmod timestamps, and URL count limits.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 4'
+      },
+      {
+        id: 'utm-link-builder',
+        name: 'UTM Campaign Link Builder',
+        slug: 'utm-link-builder',
+        path: '/utm-link-builder',
+        description: 'Generate standardized tracking URLs with source, medium, and campaign parameters.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 4'
+      },
+      {
+        id: 'website-status-checker',
+        name: 'Website HTTP Status Checker',
+        slug: 'website-status-checker',
+        path: '/website-status-checker',
+        description: 'Inspect redirect chains, HTTP status codes, and server response headers.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 4'
+      }
+    ]
+  },
+  {
+    id: 'image-media',
+    name: 'Image & Media Tools',
+    slug: 'image-media-tools',
+    path: '/category/image-media-tools',
+    description: 'Fast client-side image compression, conversion, and social media resizing.',
+    iconName: 'Image',
+    tools: [
+      {
+        id: 'image-compressor',
+        name: 'Image Compressor Online',
+        slug: 'image-compressor',
+        path: '/image-compressor',
+        description: 'Compress PNG and JPG images with zero quality degradation in browser.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 4'
+      },
+      {
+        id: 'image-resizer',
+        name: 'Batch Image Resizer',
+        slug: 'image-resizer',
+        path: '/image-resizer',
+        description: 'Resize images by pixel dimensions or percentages with aspect-ratio lock.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 4'
+      },
+      {
+        id: 'jpg-to-webp',
+        name: 'JPG to WebP Converter',
+        slug: 'jpg-to-webp-converter',
+        path: '/jpg-to-webp-converter',
+        description: 'Convert legacy images into next-gen WebP format for faster page speed.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 4'
+      },
+      {
+        id: 'png-to-jpg',
+        name: 'PNG to JPG Converter',
+        slug: 'png-to-jpg-converter',
+        path: '/png-to-jpg-converter',
+        description: 'Convert transparent or heavy PNG files to standard JPG format.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 4'
+      },
+      {
+        id: 'image-cropper',
+        name: 'Image Cropper',
+        slug: 'image-cropper',
+        path: '/image-cropper',
+        description: 'Crop photos to exact ratios (1:1, 16:9, 4:5, 9:16) with grid guide.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 4'
+      },
+      {
+        id: 'social-media-resizer',
+        name: 'Social Media Image Resizer',
+        slug: 'social-media-image-resizer',
+        path: '/social-media-image-resizer',
+        description: 'Format pictures for Instagram feed, Stories, YouTube banner, and LinkedIn.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 4'
+      }
+    ]
+  },
+  {
+    id: 'developer-utilities',
+    name: 'Developer Utilities',
+    slug: 'developer-utilities',
+    path: '/category/developer-utilities',
+    description: 'Zero-latency client-side tools for engineers and software architects.',
+    iconName: 'Code2',
+    tools: [
+      {
+        id: 'json-formatter',
+        name: 'JSON Formatter & Validator',
+        slug: 'json-formatter-validator',
+        path: '/json-formatter-validator',
+        description: 'Format, minify, and validate JSON payloads with syntax error detection.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 5'
+      },
+      {
+        id: 'base64-converter',
+        name: 'Base64 Encoder & Decoder',
+        slug: 'base64-encoder-decoder',
+        path: '/base64-encoder-decoder',
+        description: 'Encode plain text or decode Base64 strings client-side.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 5'
+      },
+      {
+        id: 'url-encoder',
+        name: 'URL Encoder & Decoder',
+        slug: 'url-encoder-decoder',
+        path: '/url-encoder-decoder',
+        description: 'Escape and unescape URI query string components reliably.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 5'
+      },
+      {
+        id: 'unix-timestamp',
+        name: 'Unix Timestamp Converter',
+        slug: 'unix-timestamp-converter',
+        path: '/unix-timestamp-converter',
+        description: 'Convert epoch seconds and milliseconds to human-readable dates in UTC and local.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 5'
+      },
+      {
+        id: 'uuid-generator',
+        name: 'UUID v4 Generator',
+        slug: 'uuid-generator',
+        path: '/uuid-generator',
+        description: 'Generate bulk cryptographically secure UUID version-4 strings.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 5'
+      },
+      {
+        id: 'regex-tester',
+        name: 'Regex Tester & Matcher',
+        slug: 'regex-tester',
+        path: '/regex-tester',
+        description: 'Test regular expressions against sample strings with instant highlight.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 5'
+      },
+      {
+        id: 'jwt-decoder',
+        name: 'JWT Token Decoder',
+        slug: 'jwt-decoder',
+        path: '/jwt-decoder',
+        description: 'Decode JSON Web Token headers and payloads without transmitting secrets.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 5'
+      }
+    ]
+  },
+  {
+    id: 'social-media',
+    name: 'Social Media Utilities',
+    slug: 'social-media-utilities',
+    path: '/category/social-media-utilities',
+    description: 'Calculate engagement benchmarks, count caption characters, and organize tags.',
+    iconName: 'Share2',
+    tools: [
+      {
+        id: 'engagement-rate',
+        name: 'Social Media Engagement Calculator',
+        slug: 'social-media-engagement-calculator',
+        path: '/social-media-engagement-calculator',
+        description: 'Calculate true engagement rate based on followers, likes, comments, and shares.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 5'
+      },
+      {
+        id: 'tiktok-engagement',
+        name: 'TikTok Engagement Rate Calculator',
+        slug: 'tiktok-engagement-rate-calculator',
+        path: '/tiktok-engagement-rate-calculator',
+        description: 'Measure TikTok video retention and engagement against niche benchmarks.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 5'
+      },
+      {
+        id: 'youtube-engagement',
+        name: 'YouTube Engagement Calculator',
+        slug: 'youtube-engagement-calculator',
+        path: '/youtube-engagement-calculator',
+        description: 'Benchmark YouTube video like/view and comment/view ratios.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 5'
+      },
+      {
+        id: 'caption-counter',
+        name: 'Caption Character Counter',
+        slug: 'caption-character-counter',
+        path: '/caption-character-counter',
+        description: 'Count characters and preview cutoff limits for Instagram, TikTok, and X.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 5'
+      },
+      {
+        id: 'video-aspect-ratio',
+        name: 'Video Aspect-Ratio Calculator',
+        slug: 'video-aspect-ratio-calculator',
+        path: '/video-aspect-ratio-calculator',
+        description: 'Calculate dimensions for 9:16 vertical shorts, 16:9 widescreen, and 4:5 feeds.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 5'
+      }
+    ]
+  },
+  {
+    id: 'everyday-calculators',
+    name: 'Everyday Calculators',
+    slug: 'everyday-calculators',
+    path: '/category/everyday-calculators',
+    description: 'Simple, fast, accessible math utilities for daily numbers and calculations.',
+    iconName: 'Calculator',
+    tools: [
+      {
+        id: 'percentage-calculator',
+        name: 'Percentage Calculator',
+        slug: 'percentage-calculator',
+        path: '/percentage-calculator',
+        description: 'Calculate percentage increase, decrease, proportion, and difference.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'discount-calculator',
+        name: 'Discount & Sales Tax Calculator',
+        slug: 'discount-calculator',
+        path: '/discount-calculator',
+        description: 'Determine final discounted price and sales tax with one click.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'age-calculator',
+        name: 'Age & Birthday Calculator',
+        slug: 'age-calculator',
+        path: '/age-calculator',
+        description: 'Calculate exact age in years, months, days, and time until next birthday.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'date-difference',
+        name: 'Date Difference Calculator',
+        slug: 'date-difference-calculator',
+        path: '/date-difference-calculator',
+        description: 'Count total calendar days, weekdays, and weeks between two dates.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'unit-converter',
+        name: 'Universal Unit Converter',
+        slug: 'unit-converter',
+        path: '/unit-converter',
+        description: 'Convert length, weight, temperature, volume, and data sizes.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'tip-calculator',
+        name: 'Tip & Bill Splitter Calculator',
+        slug: 'tip-calculator',
+        path: '/tip-calculator',
+        description: 'Calculate tip percentages and split restaurant checks evenly per person.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'compound-interest',
+        name: 'Compound Interest Calculator',
+        slug: 'compound-interest-calculator',
+        path: '/compound-interest-calculator',
+        description: 'Model savings growth over time with annual compounding and monthly deposits.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      }
+    ]
+  },
+  {
+    id: 'text-writing',
+    name: 'Text & Writing Utilities',
+    slug: 'text-writing-utilities',
+    path: '/category/text-writing-utilities',
+    description: 'Clean formatting, text analysis, and word count utilities for content creators.',
+    iconName: 'AlignLeft',
+    tools: [
+      {
+        id: 'word-counter',
+        name: 'Word & Character Counter',
+        slug: 'word-counter',
+        path: '/word-counter',
+        description: 'Count words, characters, sentences, paragraphs, and reading time in real-time.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'case-converter',
+        name: 'Case Converter',
+        slug: 'case-converter',
+        path: '/case-converter',
+        description: 'Convert text to UPPERCASE, lowercase, Title Case, camelCase, and kebab-case.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'duplicate-line-remover',
+        name: 'Duplicate Line Remover',
+        slug: 'duplicate-line-remover',
+        path: '/duplicate-line-remover',
+        description: 'Deduplicate text lists, sort alphabetically, and remove blank rows.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'text-diff-checker',
+        name: 'Text Diff Checker',
+        slug: 'text-diff-checker',
+        path: '/text-diff-checker',
+        description: 'Compare two text blocks and highlight additions, deletions, and alterations.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'url-slug-generator',
+        name: 'URL Slug Generator',
+        slug: 'url-slug-generator',
+        path: '/url-slug-generator',
+        description: 'Convert headlines and titles into SEO-friendly, clean URL slugs.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'whitespace-cleaner',
+        name: 'Whitespace & Line Break Cleaner',
+        slug: 'whitespace-cleaner',
+        path: '/whitespace-cleaner',
+        description: 'Strip leading/trailing spaces, multiple spaces, and excess line breaks.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      }
+    ]
+  },
+  {
+    id: 'generators-converters',
+    name: 'Generic Generators & Converters',
+    slug: 'generators-converters',
+    path: '/category/generators-converters',
+    description: 'Everyday generators for QR codes, strong passwords, color codes, and CSS styling.',
+    iconName: 'Wand2',
+    tools: [
+      {
+        id: 'qr-code-generator',
+        name: 'QR Code Generator',
+        slug: 'qr-code-generator',
+        path: '/qr-code-generator',
+        description: 'Create custom QR codes for URLs, WiFi access, and contact cards instantly.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'password-generator',
+        name: 'Strong Password Generator',
+        slug: 'password-generator',
+        path: '/password-generator',
+        description: 'Generate high-entropy random passwords with symbols, numbers, and custom length.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'color-code-converter',
+        name: 'HEX, RGB & HSL Color Converter',
+        slug: 'color-code-converter',
+        path: '/color-code-converter',
+        description: 'Convert color values between HEX, RGB, HSL, and CMYK with live preview.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'css-gradient-generator',
+        name: 'CSS Gradient Generator',
+        slug: 'css-gradient-generator',
+        path: '/css-gradient-generator',
+        description: 'Design linear and radial CSS gradients with visual stops and copyable CSS.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'lorem-ipsum-generator',
+        name: 'Lorem Ipsum Generator',
+        slug: 'lorem-ipsum-generator',
+        path: '/lorem-ipsum-generator',
+        description: 'Generate placeholder text paragraphs, sentences, or word lists.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'random-number-generator',
+        name: 'Random Number Generator',
+        slug: 'random-number-generator',
+        path: '/random-number-generator',
+        description: 'Generate true random numbers in custom min/max ranges client-side.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      },
+      {
+        id: 'css-box-shadow',
+        name: 'CSS Box-Shadow Generator',
+        slug: 'css-box-shadow-generator',
+        path: '/css-box-shadow-generator',
+        description: 'Craft subtle elevation shadows with blur, spread, and opacity controls.',
+        status: 'coming-soon',
+        estimatedTime: 'Phase 6'
+      }
+    ]
+  }
+];
+
+export const ALL_TOOLS: ToolItem[] = CATEGORIES.flatMap(c => c.tools);
