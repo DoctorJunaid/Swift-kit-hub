@@ -116,25 +116,24 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
         {filteredTools.map((tool) => {
           const isLive = tool.status === 'live';
           return (
-            <a
+            <article
               key={tool.id}
-              href={tool.path}
-              className={`flex flex-col justify-between p-5 rounded-xl border bg-white transition-all group ${
+              className={`relative flex flex-col justify-between p-5 rounded-xl border bg-white transition-all duration-150 focus-within:ring-2 focus-within:ring-slate-900 ${
                 isLive
-                  ? 'border-slate-200/90 hover:border-slate-400 shadow-2xs hover:shadow-xs'
-                  : 'border-slate-200/70 hover:border-slate-300 opacity-90'
+                  ? 'border-slate-200/90 hover:border-slate-400 hover:shadow-md hover:-translate-y-0.5'
+                  : 'border-slate-200/70 hover:border-slate-300 hover:shadow-sm opacity-90'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
                   {isLive ? (
-                    <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[10px] font-medium">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                      <span>Live Calculator</span>
+                    <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80 text-[10px] font-medium">
+                      <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
+                      <span>Live Tool</span>
                     </span>
                   ) : (
-                    <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/80 text-[10px] font-medium">
-                      <Clock className="w-3 h-3 text-amber-600" />
+                    <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 text-[10px] font-medium">
+                      <Clock className="w-3 h-3 text-amber-600 shrink-0" />
                       <span>{tool.estimatedTime || 'Coming Soon'}</span>
                     </span>
                   )}
@@ -142,21 +141,23 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
                   <ArrowRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-slate-900 group-hover:translate-x-0.5 transition-all" />
                 </div>
 
-                <h3 className="text-sm font-medium text-slate-900 tracking-tight mb-1 group-hover:text-blue-600 transition-colors">
-                  {tool.name}
+                <h3 className="text-sm font-semibold text-slate-900 tracking-tight mb-1">
+                  <a href={tool.path} className="after:absolute after:inset-0 focus:outline-none hover:text-blue-600 transition-colors">
+                    {tool.name}
+                  </a>
                 </h3>
-                <p className="text-xs text-slate-500 font-normal leading-relaxed">
+                <p className="text-xs text-slate-500 font-normal leading-relaxed line-clamp-2">
                   {tool.description}
                 </p>
               </div>
 
               <div className="pt-4 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
                 <span>Deterministic Client-Side</span>
-                <span className="font-medium text-slate-600 group-hover:underline">
+                <span className="font-medium text-slate-700">
                   {isLive ? 'Launch Tool →' : 'View Spec →'}
                 </span>
               </div>
-            </a>
+            </article>
           );
         })}
       </div>

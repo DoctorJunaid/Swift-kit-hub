@@ -179,7 +179,7 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
     },
     {
       name: 'Stripe',
-      logo: <StripeIcon className="w-5 h-5 text-indigo-600" />,
+      logo: <StripeIcon className="w-5 h-5 text-slate-800" />,
       rateDisplay: '2.9% + $0.30',
       fee: (inputs.price * 0.029) + 0.30,
       net: inputs.price - ((inputs.price * 0.029) + 0.30) - landedTotal - inputs.adSpendCpa,
@@ -189,11 +189,8 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
 
   return (
     <div className="relative">
-      {/* 
-        THE MASTER FLOATING CARD 
-        (Exact Architectural Replica of Image 4 "HYFIN" Calculator) 
-      */}
-      <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-2xl shadow-slate-300/40 max-w-6xl mx-auto">
+      {/* MASTER CALCULATOR CARD (Component Reference Design: Elevated, crisp border, 0 slop) */}
+      <div className="bg-white rounded-xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-6xl mx-auto">
         
         {/* TOP INPUT BAR (Exact 3-Column Layout from Image 4) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-8 border-b border-slate-100">
@@ -212,7 +209,7 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
                 min="0"
                 value={inputs.price}
                 onChange={e => handleInputChange('price', parseFloat(e.target.value) || 0)}
-                className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200/90 rounded-xl text-lg font-light text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900 tabular-nums"
+                className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200/90 rounded-lg text-lg font-light text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
               />
             </div>
           </div>
@@ -232,7 +229,7 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
                 min="0"
                 value={inputs.cogs}
                 onChange={e => handleInputChange('cogs', parseFloat(e.target.value) || 0)}
-                className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200/90 rounded-xl text-lg font-light text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900 tabular-nums"
+                className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200/90 rounded-lg text-lg font-light text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
               />
             </div>
           </div>

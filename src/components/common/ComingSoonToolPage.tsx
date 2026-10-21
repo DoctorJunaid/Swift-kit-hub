@@ -96,11 +96,11 @@ export const ComingSoonToolPage: React.FC<ComingSoonToolPageProps> = ({ tool, ca
                       placeholder="Enter your email address"
                       value={email}
                       onChange={e => setEmail(e.target.value)}
-                      className="flex-1 px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
+                      className="flex-1 px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-lg text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 transition-colors"
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-xl shadow-xs transition-colors shrink-0 flex items-center space-x-1.5"
+                      className="px-4 py-2 bg-slate-900 hover:bg-slate-800 active:bg-black text-white text-xs font-medium rounded-lg shadow-sm transition-colors shrink-0 flex items-center space-x-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
                     >
                       <Bell className="w-3.5 h-3.5" />
                       <span>Notify Me</span>
