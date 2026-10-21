@@ -115,6 +115,7 @@ A transparent, living document tracking the development, layout optimization, an
 - [x] **Categories & Subcategories Taxonomy**: Defined in `src/config/categories.ts`.
 - [x] **Breadcrumbs Component**: Built in `src/components/common/Breadcrumbs.tsx`.
 - [x] **Coming Soon Page Template**: Built in `src/components/common/ComingSoonToolPage.tsx`.
-- [ ] **Category Hub Pages**: View all tools per category with status filters (`Live` / `Coming Soon`).
-- [ ] **Tool-First Layout Streamlining**: Remove excessive hero margins on active tools so the calculator is immediately above the fold, with FAQs and guides positioned neatly below or on the side.
-- [ ] **Routing Integration**: Wire up category routes (`/category/:slug`) and coming-soon tool routes in `App.tsx` and pre-rendering script.
+- [x] **Category Hub Pages**: View all tools per category with status filters (`Live` / `Coming Soon`).
+- [x] **Tool-First Layout Streamlining**: Removed excessive hero margins on active tools so the calculator is immediately above the fold, with FAQs and guides positioned neatly below.
+- [x] **Routing Integration**: Wired up category routes (`/category/:slug`) and coming-soon tool routes in `App.tsx` and pre-rendering script.
+- [x] **Anti-AI-UI Design Standard**: Applied Inclusive Components pseudo-content cards, crisp radius/shadow scale, and removed all generic AI slop indicators.
