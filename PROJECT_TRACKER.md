@@ -121,3 +121,4 @@ A transparent, living document tracking the development, layout optimization, an
 - [x] **Animated Header & Mega-Menu System**: Integrated `framer-motion` with hover-expanded mega-menus for suites, category grids, and 2026 fee benchmarks.
 - [x] **Sleek Currency Selector Dropdown**: Replaced horizontal pill buttons with an animated dropdown menu ($ USD, £ GBP, € EUR, CA$ CAD, A$ AUD) with checkmark indicators and outside-click dismissal.
 - [x] **Clean Pre-render & Test Suite**: 21/21 math tests passing and 19 static routes fully compiled and deployed to git.
+- [x] **Ruul-Inspired Deep Green Header & Mega-Menu**: Implemented exact palette (#001e1d pine navbar, #667f64 moss announcement bar, #e9eae3 mega-menu tray, #003e39 emerald highlight card, crisp white secondary cards with custom 3D isometric SVG illustrations, and clean text links without background hover boxes).
