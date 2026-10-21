@@ -330,7 +330,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-50 bg-[#001e1d] text-white">
       {/* 1. Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 py-2.5 sm:py-3 min-h-[80px] flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 min-h-[64px] flex items-center justify-between">
         
         {/* Brand Logo & Geometric Icon */}
         <div className="flex items-center space-x-10">

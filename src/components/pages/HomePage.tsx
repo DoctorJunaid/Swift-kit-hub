@@ -5,7 +5,12 @@ import {
   Search,
   ShieldCheck,
   Cpu,
-  Share2 as ShareIcon
+  Share2 as ShareIcon,
+  TrendingUp,
+  Percent,
+  Lock,
+  Coins,
+  ChevronDown
 } from 'lucide-react';
 
 /* --- TACTILE 3D ISOMETRIC CATEGORY ILLUSTRATIONS (Inspired by Kraving Mobile App Reference) --- */
@@ -707,6 +712,24 @@ export const HomePage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<'all' | 'live' | 'upcoming'>('all');
 
+  // Interactive Live Unit Economics Simulator State
+  const [simPrice, setSimPrice] = useState(50);
+  const [simCogs, setSimCogs] = useState(15);
+  const [simPlatform, setSimPlatform] = useState<'tiktok' | 'shopify' | 'etsy' | 'stripe'>('tiktok');
+
+  const platformFeeRates = {
+    tiktok: { name: 'TikTok', rate: 0.08, fixed: 0, label: '8.0%' },
+    shopify: { name: 'Shopify', rate: 0.029, fixed: 0.30, label: '2.9% + $0.30' },
+    etsy: { name: 'Etsy', rate: 0.095, fixed: 0.45, label: '6.5% + 3% + $0.45' },
+    stripe: { name: 'Stripe', rate: 0.029, fixed: 0.30, label: '2.9% + $0.30' },
+  };
+
+  const currentFeeConfig = platformFeeRates[simPlatform];
+  const simFee = simPrice * currentFeeConfig.rate + currentFeeConfig.fixed;
+  const simGrossProfit = simPrice - simCogs - simFee;
+  const simBreakEvenRoas = simGrossProfit > 0 ? (simPrice / simGrossProfit).toFixed(2) : null;
+  const simMarginPct = simPrice > 0 ? Math.max(0, (simGrossProfit / simPrice) * 100).toFixed(1) : '0.0';
+  const simMaxCpa = simGrossProfit > 0 ? simGrossProfit.toFixed(2) : '0.00';
 
   const filteredCategories = CATEGORIES.filter(category => {
     const matchesSearch =
@@ -728,44 +751,17 @@ export const HomePage: React.FC = () => {
     <div className="w-full flex flex-col">
       
       {/* ========================================================================= */}
-      {/* 1. HERO SECTION (100vh Editorial Design from Ref Image 1: WHAT'S NEW)     */}
+      {/* 1. HERO SECTION (Editorial Layout with Interactive Dynamic ROAS Console)  */}
       {/* ========================================================================= */}
-      <section className="w-full min-h-[calc(100vh-80px)] lg:h-[calc(100vh-80px)] bg-[#f7f8f4] border-b border-slate-200/80 px-4 sm:px-8 lg:px-14 py-6 flex flex-col justify-between overflow-hidden relative">
+      <section className="w-full min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] bg-[#f7f8f4] border-b border-slate-200/80 px-4 sm:px-8 lg:px-14 py-8 flex flex-col justify-center overflow-hidden relative">
         
-        {/* Top Metadata Row inside Hero */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center space-x-2 text-[11px] font-semibold tracking-wider uppercase text-slate-500">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Official 2026 Unit Economics & Platform Schedules • 100% Privacy</span>
-          </div>
-
-          {/* Central Category Pills (Matching Image 1) */}
-          <nav className="hidden md:flex items-center space-x-1 bg-black/5 p-1 rounded-full border border-black/5 text-xs font-medium text-slate-600">
-            <span className="px-3.5 py-1 rounded-full bg-slate-900 text-white font-semibold shadow-xs">What's New</span>
-            <a href="/category/ecommerce-shopify-calculators" className="px-3 py-1 rounded-full hover:text-slate-900 transition-colors">E-Commerce</a>
-            <a href="/category/marketing-advertising-calculators" className="px-3 py-1 rounded-full hover:text-slate-900 transition-colors">Paid Media</a>
-            <a href="#suites-catalog" className="px-3 py-1 rounded-full hover:text-slate-900 transition-colors">All 10 Suites</a>
-          </nav>
-
-          <div className="flex items-center space-x-3 text-xs">
-            <span className="text-slate-500 hidden sm:inline">{totalLive} Live Tools Active</span>
-            <a
-              href="/compare-platform-fees"
-              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 text-slate-800 font-medium hover:border-slate-400 transition-colors shadow-2xs"
-            >
-              <span>Audit Fees</span>
-              <ArrowRight className="w-3 h-3 text-slate-400" />
-            </a>
-          </div>
-        </div>
-
-        {/* Hero Center Grid: 3-Column Editorial Split (Image 1) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center flex-1 my-4 sm:my-6">
+        {/* Hero Center Grid: 3-Column Editorial Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center w-full max-w-7xl mx-auto my-auto">
           
-          {/* Column 1: Ultra-Bold WHAT'S NEW Headline + CTA */}
-          <div className="lg:col-span-4 flex flex-col justify-center space-y-6 text-left">
+          {/* Column 1: Ultra-Bold Relevant Editorial Headline + CTA */}
+          <div className="lg:col-span-5 flex flex-col justify-center space-y-6 text-left">
             <h1 className="text-6xl sm:text-7xl lg:text-7xl xl:text-8xl font-black text-slate-950 tracking-tighter leading-[0.88] uppercase font-sans">
-              WHAT'S<br />NEW
+              ROAS &<br />PROFIT
             </h1>
             <p className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed max-w-sm">
               Official 2026 unit economics, break-even ROAS algorithms, and automated take-rate fee auditing for modern digital merchants.
@@ -783,78 +779,146 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Column 2: The Iconic 3D Fanned Card Deck */}
-          <div className="lg:col-span-5 flex items-center justify-center relative py-6">
-            <div className="relative w-full max-w-[340px] sm:max-w-[360px] h-[400px]">
-              {/* Back Card 3 (Cyan/Teal - tilted -8deg) */}
-              <div className="absolute inset-0 rounded-[28px] bg-gradient-to-tr from-emerald-400 via-teal-300 to-cyan-300 opacity-75 transform -rotate-8 -translate-x-4 -translate-y-2 shadow-xl border border-white/40" />
-
-              {/* Middle Card 2 (Coral/Amber - tilted +5deg) */}
-              <div className="absolute inset-0 rounded-[28px] bg-gradient-to-tr from-pink-400 via-rose-300 to-amber-300 opacity-80 transform rotate-5 translate-x-3 -translate-y-1 shadow-xl border border-white/50" />
-
-              {/* Front Card 1 (Tactile Featured Model Card) */}
-              <div className="absolute inset-0 bg-white rounded-[28px] p-6 shadow-2xl border border-slate-200/90 z-10 flex flex-col justify-between overflow-hidden group">
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 text-[10px] font-semibold uppercase tracking-wider">
-                      E-Commerce 2026
-                    </span>
-                    <span className="text-[10px] text-slate-400 font-medium">5 min model</span>
-                  </div>
-
-                  {/* Visual Preview Graphic */}
-                  <div className="w-full h-40 rounded-2xl bg-gradient-to-br from-[#002724] to-[#003e39] p-4 flex flex-col justify-between relative overflow-hidden text-white shadow-inner">
-                    <div className="flex justify-between items-start">
-                      <div className="text-[10px] uppercase font-semibold text-emerald-300 tracking-wider">
-                        Break-Even ROAS
-                      </div>
-                      <div className="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold text-emerald-200">
-                        2.38x Floor
-                      </div>
-                    </div>
-
-                    {/* Metric Indicators */}
-                    <div className="grid grid-cols-2 gap-2 my-auto">
-                      <div className="bg-black/25 p-2 rounded-xl backdrop-blur-xs border border-white/10">
-                        <span className="text-[9px] uppercase text-white/60 block">Net Margin</span>
-                        <span className="text-base font-bold text-white">22.0%</span>
-                      </div>
-                      <div className="bg-black/25 p-2 rounded-xl backdrop-blur-xs border border-white/10">
-                        <span className="text-[9px] uppercase text-white/60 block">Gross Take-Home</span>
-                        <span className="text-base font-bold text-emerald-300">$21.00</span>
-                      </div>
-                    </div>
-
-                    <div className="text-[10px] text-white/60 flex items-center justify-between">
-                      <span>TikTok & Shopify Schedules</span>
-                      <span className="text-emerald-400 font-medium">100% Client-Side</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Card Bottom Meta & Direct Launch Pill */}
-                <div className="pt-4 border-t border-slate-100">
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold block mb-1">
-                    Flagship Engine
+          {/* Column 2: Interactive Dynamic ROAS & Margin Simulator Console */}
+          <div className="lg:col-span-4 xl:col-span-4 flex items-center justify-center relative py-2">
+            <div className="w-full max-w-[380px] bg-white rounded-[28px] border border-slate-200/90 p-5 sm:p-6 shadow-xl text-left select-none transition-all">
+              
+              {/* Console Header */}
+              <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
+                <div className="flex items-center space-x-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-[11px] font-black uppercase tracking-wider text-slate-800">
+                    Live Margin Simulator
                   </span>
-                  <div className="flex items-end justify-between">
-                    <h3 className="text-sm font-bold text-slate-900 leading-snug max-w-[220px]">
-                      The 2026 ROAS Floor: Pinpoint profitable ad spend before scaling
-                    </h3>
-                    <a
-                      href="/break-even-roas-calculator"
-                      className="w-10 h-10 rounded-full bg-[#f59e0b] hover:bg-[#d97706] text-slate-950 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform"
-                      aria-label="Launch Break-Even ROAS Calculator"
-                    >
-                      <ArrowRight className="w-4 h-4" />
-                    </a>
-                  </div>
+                </div>
+                <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded-full">
+                  Real-Time Math
+                </span>
+              </div>
+
+              {/* Platform Selector Pills */}
+              <div className="mb-4">
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                  Platform Schedule
+                </label>
+                <div className="grid grid-cols-4 gap-1 p-1 bg-slate-100/90 rounded-xl">
+                  {(['tiktok', 'shopify', 'etsy', 'stripe'] as const).map((plat) => {
+                    const names = {
+                      tiktok: 'TikTok',
+                      shopify: 'Shopify',
+                      etsy: 'Etsy',
+                      stripe: 'Stripe'
+                    };
+                    const active = simPlatform === plat;
+                    return (
+                      <button
+                        key={plat}
+                        type="button"
+                        onClick={() => setSimPlatform(plat)}
+                        className={`py-1.5 text-center text-[11px] font-bold rounded-lg transition-all cursor-pointer ${
+                          active
+                            ? 'bg-white text-slate-950 shadow-xs'
+                            : 'text-slate-500 hover:text-slate-800'
+                        }`}
+                      >
+                        {names[plat]}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
+
+              {/* Price Slider */}
+              <div className="mb-3.5">
+                <div className="flex justify-between items-center text-xs mb-1">
+                  <span className="font-semibold text-slate-600">Sale Price:</span>
+                  <span className="font-bold text-slate-900 font-mono text-sm">${simPrice}</span>
+                </div>
+                <input
+                  type="range"
+                  min={10}
+                  max={200}
+                  step={1}
+                  value={simPrice}
+                  onChange={(e) => setSimPrice(Number(e.target.value))}
+                  className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#003e39]"
+                />
+              </div>
+
+              {/* COGS Slider */}
+              <div className="mb-4">
+                <div className="flex justify-between items-center text-xs mb-1">
+                  <span className="font-semibold text-slate-600">Product Cost (COGS):</span>
+                  <span className="font-bold text-slate-900 font-mono text-sm">${simCogs}</span>
+                </div>
+                <input
+                  type="range"
+                  min={2}
+                  max={Math.max(10, simPrice - 1)}
+                  step={1}
+                  value={Math.min(simCogs, simPrice - 1)}
+                  onChange={(e) => setSimCogs(Number(e.target.value))}
+                  className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#003e39]"
+                />
+              </div>
+
+              {/* Dynamic Output Box */}
+              <div className="bg-gradient-to-br from-[#002724] to-[#003831] rounded-2xl p-4 text-white">
+                <div className="flex items-end justify-between mb-2">
+                  <div>
+                    <span className="text-[10px] uppercase font-bold text-emerald-300 tracking-wider block">
+                      Break-Even ROAS Floor
+                    </span>
+                    <div className="text-3xl font-black text-white font-mono tracking-tight mt-0.5">
+                      {simBreakEvenRoas ? `${simBreakEvenRoas}x` : 'Unprofitable'}
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-[10px] uppercase font-bold text-white/60 tracking-wider block">
+                      Max Target CPA
+                    </span>
+                    <span className="text-xl font-bold text-emerald-300 font-mono">
+                      ${simMaxCpa}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Dynamic Status Bar */}
+                <div className="w-full bg-black/40 h-2 rounded-full overflow-hidden mt-3 p-0.5">
+                  <div
+                    className={`h-full rounded-full transition-all duration-300 ${
+                      simBreakEvenRoas && Number(simBreakEvenRoas) < 2.0
+                        ? 'bg-emerald-400'
+                        : simBreakEvenRoas && Number(simBreakEvenRoas) < 3.5
+                        ? 'bg-amber-400'
+                        : 'bg-rose-400'
+                    }`}
+                    style={{ width: `${Math.min(100, Math.max(15, Number(simMarginPct)))}%` }}
+                  />
+                </div>
+
+                <div className="flex justify-between items-center text-[10px] text-white/70 mt-2 font-medium">
+                  <span>Gross Margin: {simMarginPct}%</span>
+                  <span>Fee: {currentFeeConfig.label}</span>
+                </div>
+              </div>
+
+              {/* Direct Calculator Launcher */}
+              <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between">
+                <span className="text-[11px] text-slate-500 font-medium">Need multi-variable scaling?</span>
+                <a
+                  href="/break-even-roas-calculator"
+                  className="text-xs font-bold text-[#003e39] hover:text-emerald-700 flex items-center space-x-1"
+                >
+                  <span>Full Model</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+
             </div>
           </div>
 
-          {/* Column 3: Massive Outlined Display Typography (Image 1 Style) */}
+          {/* Column 3: Massive Outlined Display Typography (Phenomenon Studio Style) */}
           <div className="lg:col-span-3 hidden lg:flex flex-col justify-center items-end text-right select-none space-y-1 pr-2">
             <span className="text-5xl xl:text-6xl font-black text-slate-300/80 tracking-tighter uppercase font-sans">
               WORLD
@@ -870,20 +934,6 @@ export const HomePage: React.FC = () => {
             </span>
           </div>
 
-        </div>
-
-        {/* Hero Bottom Ticker */}
-        <div className="pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-slate-800 text-[11px] uppercase tracking-wider">In focus:</span>
-            <span className="px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-700 text-[10px] font-medium">#TIKTOKSHOP</span>
-            <span className="px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-700 text-[10px] font-medium">#SHOPIFY2026</span>
-            <span className="px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-700 text-[10px] font-medium">#BREAKEVENROAS</span>
-            <span className="px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-700 text-[10px] font-medium">#STRIPEREVERSE</span>
-          </div>
-          <div className="text-[11px] text-slate-400 font-medium">
-            <span>Deterministic Math • All 10 Suites Live Below ↓</span>
-          </div>
         </div>
 
       </section>
@@ -977,7 +1027,6 @@ export const HomePage: React.FC = () => {
         {/* 10 Category Suite Cards Grid (Kraving-Style Rounded Tactile Cards) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredCategories.map((category) => {
-            const liveTools = category.tools.filter(t => t.status === 'live');
             const theme = getCategoryTheme(category);
 
             return (
@@ -988,18 +1037,12 @@ export const HomePage: React.FC = () => {
                 {/* Ambient Soft Glow Behind Card */}
                 <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
 
-                {/* Top Section: Kicker Badge, Status, Bold Heading, Small Description */}
+                {/* Top Section: Kicker Badge, Bold Heading, Small Description */}
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-3.5">
+                  <div className="flex items-center mb-3.5">
                     <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${theme.badgeBg}`}>
                       {theme.kicker}
                     </span>
-                    {liveTools.length > 0 && (
-                      <span className="flex items-center space-x-1.5 text-[11px] font-bold text-white/90 bg-black/25 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-white/10">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                        <span>Live Suite</span>
-                      </span>
-                    )}
                   </div>
 
                   <h3 className="text-2xl sm:text-[28px] font-extrabold text-white tracking-tight leading-snug">
