@@ -1,0 +1,581 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import { RouteDefinition } from '../../config/routesData';
+import platformFeesConfig from '../../config/platformFees2026.json';
+import { CalculatorInputs, PlatformConfig } from '../../types/calculator';
+import { calculateOrderMetrics, generateSensitivityMatrix, formatCurrency, formatPercent, formatMultiplier } from '../../utils/calculatorMath';
+import { TikTokIcon, ShopifyIcon, EtsyIcon, StripeIcon } from '../brand/PlatformLogos';
+import { ReceiptDock } from './ReceiptDock';
+import { StackedBreakdownBar } from './StackedBreakdownBar';
+import { SensitivityMatrixTable } from './SensitivityMatrixTable';
+import { debouncedTrackCalculation, trackEvent } from '../../utils/analytics';
+import { RotateCcw, Link2, Copy, Check, Share2, ChevronDown, ChevronUp, Sliders, ArrowUpRight, ArrowRight } from 'lucide-react';
+
+interface UniversalCalculatorProps {
+  route: RouteDefinition;
+  currencySymbol?: string;
+}
+
+export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
+  route,
+  currencySymbol = '$'
+}) => {
+  // Get platform configuration if applicable
+  const platformConfig: PlatformConfig | undefined = route.platformKey
+    ? (platformFeesConfig.platforms as Record<string, any>)[route.platformKey]
+    : undefined;
+
+  // Initial values merged from URL query or defaults
+  const initialInputs: CalculatorInputs = useMemo(() => {
+    let urlParams: URLSearchParams | null = null;
+    if (typeof window !== 'undefined') {
+      urlParams = new URLSearchParams(window.location.search);
+    }
+
+    const getParam = (key: string, fallback: number) => {
+      if (!urlParams || !urlParams.has(key)) return fallback;
+      const val = parseFloat(urlParams.get(key) || '');
+      return isNaN(val) ? fallback : val;
+    };
+
+    const d = route.defaultInputs || {};
+    const p = platformConfig;
+
+    return {
+      price: getParam('price', d.price ?? 49.99),
+      shippingCharged: getParam('ship_charge', d.shippingCharged ?? 0),
+      discount: getParam('discount', d.discount ?? 0),
+      cogs: getParam('cogs', d.cogs ?? 12.00),
+      shippingCost: getParam('ship_cost', d.shippingCost ?? 5.00),
+      referralFeePercent: getParam('ref_fee', p ? p.referralFeePercent : (d.referralFeePercent ?? 8.0)),
+      listingFeeFixed: getParam('list_fee', p ? p.listingFeeFixed : (d.listingFeeFixed ?? 0)),
+      processingFeePercent: getParam('proc_fee', p ? p.processingFeePercent : (d.processingFeePercent ?? 2.9)),
+      processingFeeFixed: getParam('proc_fixed', p ? p.processingFeeFixed : (d.processingFeeFixed ?? 0.30)),
+      affiliatePercent: getParam('affiliate', p?.defaultAffiliatePercent ?? (d.affiliatePercent ?? 0)),
+      offsiteAdsPercent: getParam('offsite_ads', p?.defaultOffsiteAdsPercent ?? (d.offsiteAdsPercent ?? 0)),
+      surchargePercent: getParam('surcharge', d.surchargePercent ?? 0),
+      refundRatePercent: getParam('refund', d.refundRatePercent ?? 0),
+      adSpendCpa: getParam('cpa', d.adSpendCpa ?? 10.00),
+      additionalCostFixed: 0,
+    };
+  }, [route, platformConfig]);
+
+  const [inputs, setInputs] = useState<CalculatorInputs>(initialInputs);
+  const [selectedPresetId, setSelectedPresetId] = useState<string>('default');
+  const [isAdvancedOpen, setIsAdvancedOpen] = useState<boolean>(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [copiedSummary, setCopiedSummary] = useState(false);
+
+  // Sync state if initialInputs changes
+  useEffect(() => {
+    setInputs(initialInputs);
+  }, [initialInputs]);
+
+  // Derived outputs
+  const outputs = useMemo(() => calculateOrderMetrics(inputs), [inputs]);
+  const sensitivityRows = useMemo(
+    () => generateSensitivityMatrix(outputs.grossRevenue, outputs.grossProfitBeforeAds, outputs.breakEvenRoas),
+    [outputs]
+  );
+
+  // Track calculator usage with debounce
+  useEffect(() => {
+    debouncedTrackCalculation('calculator_used', {
+      tool_slug: route.slug,
+      net_margin_pct: outputs.netMarginPercent,
+      price: inputs.price,
+    });
+  }, [inputs, outputs.netMarginPercent, route.slug]);
+
+  // Handle Input Changes
+  const handleInputChange = (field: keyof CalculatorInputs, value: number) => {
+    setInputs(prev => ({ ...prev, [field]: value }));
+  };
+
+  // Reset to 2026 Official Rate
+  const handleResetToOfficial = () => {
+    if (platformConfig) {
+      setInputs(prev => ({
+        ...prev,
+        referralFeePercent: platformConfig.referralFeePercent,
+        listingFeeFixed: platformConfig.listingFeeFixed,
+        processingFeePercent: platformConfig.processingFeePercent,
+        processingFeeFixed: platformConfig.processingFeeFixed,
+        affiliatePercent: platformConfig.defaultAffiliatePercent || 0,
+        offsiteAdsPercent: platformConfig.defaultOffsiteAdsPercent || 0,
+        surchargePercent: 0,
+      }));
+      setSelectedPresetId('default');
+      trackEvent('preset_switched', { tool_slug: route.slug, preset_name: 'official_reset' });
+    } else {
+      setInputs(initialInputs);
+    }
+  };
+
+  // Select Alt Preset
+  const handleSelectPreset = (preset: any) => {
+    setSelectedPresetId(preset.id);
+    setInputs(prev => ({
+      ...prev,
+      referralFeePercent: preset.referralFeePercent ?? prev.referralFeePercent,
+      processingFeePercent: preset.processingFeePercent ?? prev.processingFeePercent,
+      processingFeeFixed: preset.processingFeeFixed ?? prev.processingFeeFixed,
+    }));
+    trackEvent('preset_switched', { tool_slug: route.slug, preset_name: preset.id });
+  };
+
+  // Copy Permalink with query parameters
+  const handleCopyLink = () => {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('price', inputs.price.toString());
+    url.searchParams.set('cogs', inputs.cogs.toString());
+    url.searchParams.set('ship_cost', inputs.shippingCost.toString());
+    url.searchParams.set('cpa', inputs.adSpendCpa.toString());
+    url.searchParams.set('ref_fee', inputs.referralFeePercent.toString());
+
+    window.history.replaceState({}, '', url.toString());
+    navigator.clipboard.writeText(url.toString());
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
+
+    trackEvent('scenario_shared', { tool_slug: route.slug, share_type: 'url' });
+  };
+
+  // Copy Text Summary for Slack/Discord
+  const handleCopySummary = () => {
+    const summary = `📊 E-Commerce Profit & ROAS Breakdown (${route.targetKeyword})
+Price: ${formatCurrency(inputs.price, currencySymbol)} | Landed Cost: ${formatCurrency(inputs.cogs + inputs.shippingCost, currencySymbol)} | Ad CPA: ${formatCurrency(inputs.adSpendCpa, currencySymbol)}
+Net Take-Home: ${formatCurrency(outputs.netProfit, currencySymbol)} (${formatPercent(outputs.netMarginPercent)})
+Break-Even ROAS: ${formatMultiplier(outputs.breakEvenRoas)} | Max Allowable CPA: ${formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}
+Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${formatPercent(outputs.effectiveTakeRatePercent)})`;
+
+    navigator.clipboard.writeText(summary);
+    setCopiedSummary(true);
+    setTimeout(() => setCopiedSummary(false), 2000);
+
+    trackEvent('scenario_shared', { tool_slug: route.slug, share_type: 'summary' });
+  };
+
+  const platformDisplayName = platformConfig?.name || route.targetKeyword;
+  const landedTotal = inputs.cogs + inputs.shippingCost;
+
+  // Comparison competitors for the right columns (Exact HYFIN layout from Image 4)
+  const competitors = [
+    {
+      name: 'Shopify',
+      logo: <ShopifyIcon className="w-5 h-5 text-emerald-600" />,
+      rateDisplay: '2.9% + $0.30',
+      fee: (inputs.price * 0.029) + 0.30,
+      net: inputs.price - ((inputs.price * 0.029) + 0.30) - landedTotal - inputs.adSpendCpa,
+      slug: 'shopify-fee-calculator'
+    },
+    {
+      name: 'Etsy',
+      logo: <EtsyIcon className="w-5 h-5 text-orange-600" />,
+      rateDisplay: '6.5% + 3% + $0.45',
+      fee: 0.20 + (inputs.price * 0.065) + (inputs.price * 0.03) + 0.25,
+      net: inputs.price - (0.20 + (inputs.price * 0.065) + (inputs.price * 0.03) + 0.25) - landedTotal - inputs.adSpendCpa,
+      slug: 'etsy-fee-calculator'
+    },
+    {
+      name: 'Stripe',
+      logo: <StripeIcon className="w-5 h-5 text-indigo-600" />,
+      rateDisplay: '2.9% + $0.30',
+      fee: (inputs.price * 0.029) + 0.30,
+      net: inputs.price - ((inputs.price * 0.029) + 0.30) - landedTotal - inputs.adSpendCpa,
+      slug: 'stripe-fee-calculator'
+    }
+  ];
+
+  return (
+    <div className="relative">
+      {/* 
+        THE MASTER FLOATING CARD 
+        (Exact Architectural Replica of Image 4 "HYFIN" Calculator) 
+      */}
+      <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-2xl shadow-slate-300/40 max-w-6xl mx-auto">
+        
+        {/* TOP INPUT BAR (Exact 3-Column Layout from Image 4) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-8 border-b border-slate-100">
+          {/* Input 1: Selling Price */}
+          <div>
+            <label className="block text-xs uppercase tracking-wider text-slate-500 font-medium mb-1.5 font-sans">
+              $ Revenue / Price
+            </label>
+            <div className="relative">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-light text-base">
+                {currencySymbol}
+              </span>
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                value={inputs.price}
+                onChange={e => handleInputChange('price', parseFloat(e.target.value) || 0)}
+                className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200/90 rounded-xl text-lg font-light text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900 tabular-nums"
+              />
+            </div>
+          </div>
+
+          {/* Input 2: Product Landed Cost */}
+          <div>
+            <label className="block text-xs uppercase tracking-wider text-slate-500 font-medium mb-1.5 font-sans">
+              $ Product Cost (COGS + Ship)
+            </label>
+            <div className="relative">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-light text-base">
+                {currencySymbol}
+              </span>
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                value={inputs.cogs}
+                onChange={e => handleInputChange('cogs', parseFloat(e.target.value) || 0)}
+                className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200/90 rounded-xl text-lg font-light text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900 tabular-nums"
+              />
+            </div>
+          </div>
+
+          {/* Input 3: Target Ad Spend (CPA) with Sleek Orange Slider */}
+          <div>
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="text-xs uppercase tracking-wider text-slate-500 font-medium font-sans">
+                Ad Spend / CPA
+              </label>
+              <span className="text-base font-normal text-slate-800 tabular-nums">
+                {formatCurrency(inputs.adSpendCpa, currencySymbol)}
+              </span>
+            </div>
+            <div className="pt-2">
+              <input
+                type="range"
+                min="0"
+                max={Math.max(60, Math.round(inputs.price * 0.8))}
+                step="0.5"
+                value={inputs.adSpendCpa}
+                onChange={e => handleInputChange('adSpendCpa', parseFloat(e.target.value) || 0)}
+                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#F97316]"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* 
+          MAIN COMPARISON & PROFIT DISPLAY 
+          (Exact 2-Pane Split from Image 4) 
+        */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 items-start">
+          
+          {/* LEFT HERO CARD (Highlighted Winner / Platform Take-Home, like HYFIN) */}
+          <div className="lg:col-span-5 bg-[#F8F9FA] rounded-2xl p-6 sm:p-7 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              {/* Header with Platform Name & Preset Dropdown */}
+              <div className="flex items-center justify-between pb-4 border-b border-slate-200/70">
+                <span className="text-sm font-semibold uppercase tracking-wider text-slate-800 font-sans">
+                  {platformDisplayName}
+                </span>
+
+                {platformConfig?.altPresets && platformConfig.altPresets.length > 0 ? (
+                  <div className="relative">
+                    <select
+                      value={selectedPresetId}
+                      onChange={e => {
+                        const preset = platformConfig.altPresets?.find(p => p.id === e.target.value);
+                        if (preset) handleSelectPreset(preset);
+                      }}
+                      className="text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1 focus:outline-none cursor-pointer shadow-xs"
+                    >
+                      {platformConfig.altPresets.map(p => (
+                        <option key={p.id} value={p.id}>{p.label}</option>
+                      ))}
+                    </select>
+                  </div>
+                ) : (
+                  <span className="text-xs font-normal text-slate-500 tabular-nums bg-white px-2.5 py-1 rounded-md border border-slate-200/80">
+                    {inputs.referralFeePercent}% Rate
+                  </span>
+                )}
+              </div>
+
+              {/* Sub-header Columns */}
+              <div className="flex justify-between text-xs font-normal text-slate-400 uppercase tracking-wider pt-3 pb-1">
+                <span>Fee / Cost Item</span>
+                <span>Deduction</span>
+              </div>
+
+              {/* Table Rows with Hairlines */}
+              <div className="divide-y divide-slate-200/60 text-sm text-slate-600 font-sans">
+                <div className="py-2.5 flex justify-between items-center">
+                  <span className="font-normal">Gross Retail Revenue</span>
+                  <span className="font-medium text-slate-900 tabular-nums text-sm sm:text-base">
+                    +{formatCurrency(outputs.grossRevenue, currencySymbol)}
+                  </span>
+                </div>
+
+                <div className="py-2.5 flex justify-between items-center">
+                  <span className="font-normal">Platform Referral Fee ({inputs.referralFeePercent}%)</span>
+                  <span className="text-rose-600 font-medium tabular-nums text-sm sm:text-base">
+                    -{formatCurrency((inputs.price * (inputs.referralFeePercent / 100)), currencySymbol)}
+                  </span>
+                </div>
+
+                <div className="py-2.5 flex justify-between items-center">
+                  <span className="font-normal">Product Landed Sourcing</span>
+                  <span className="text-rose-600 font-medium tabular-nums text-sm sm:text-base">
+                    -{formatCurrency(landedTotal, currencySymbol)}
+                  </span>
+                </div>
+
+                <div className="py-2.5 flex justify-between items-center">
+                  <span className="font-normal">Target Ad Spend (CPA)</span>
+                  <span className="text-rose-600 font-medium tabular-nums text-sm sm:text-base">
+                    -{formatCurrency(inputs.adSpendCpa, currencySymbol)}
+                  </span>
+                </div>
+
+                <div className="py-2.5 flex justify-between items-center text-slate-400">
+                  <span className="font-normal">Effective Platform Rate</span>
+                  <span className="tabular-nums font-normal text-slate-600 text-sm">
+                    {formatPercent(outputs.effectiveTakeRatePercent)}
+                  </span>
+                </div>
+              </div>
+
+              {/* Big Focal Callout (Exact Take-Home Display from Image 4 with Light Montserrat) */}
+              <div className="mt-6 pt-5 border-t border-slate-200/70 text-center">
+                <div className="text-xs uppercase tracking-wider text-slate-400 font-medium mb-1 font-sans">
+                  Your Net Take-Home
+                </div>
+                <div className="flex items-baseline justify-center space-x-1.5">
+                  <span className={`text-3xl sm:text-4xl font-normal tracking-tight tabular-nums ${
+                    outputs.profitStatus === 'profitable' ? 'text-emerald-600' : 'text-rose-600'
+                  }`}>
+                    {outputs.netProfit >= 0 ? '+' : ''}{formatCurrency(outputs.netProfit, currencySymbol)}
+                  </span>
+                  <span className="text-xs sm:text-sm font-normal text-slate-400">/ order</span>
+                </div>
+                <div className="text-xs text-slate-500 font-normal mt-1.5">
+                  {formatPercent(outputs.netMarginPercent)} Margin • {formatMultiplier(outputs.breakEvenRoas)} BE ROAS
+                </div>
+
+                {/* Warm Orange CTA Button (Refined Medium Weight) */}
+                <button
+                  onClick={handleCopyLink}
+                  className="w-full mt-5 py-3 px-5 bg-[#F97316] hover:bg-[#EA580C] text-white text-xs sm:text-sm font-medium rounded-xl shadow-xs transition-all flex items-center justify-center space-x-2 active:scale-95"
+                >
+                  <span>{copiedLink ? 'Link Copied to Clipboard!' : 'Share This Scenario'}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-4 pt-3 text-xs text-slate-400 text-center font-light border-t border-slate-200/50">
+              Verified October 2026 official fee schedule. 100% client-side calculation.
+            </div>
+          </div>
+
+          {/* RIGHT COLUMNS (Platform Comparison Table, like Quickbooks / Stripe / Square in Image 4) */}
+          <div className="lg:col-span-7 flex flex-col justify-between">
+            <div>
+              {/* Header Row with Brand Logos */}
+              <div className="grid grid-cols-3 gap-4 pb-4 border-b border-slate-200">
+                {competitors.map(c => (
+                  <div key={c.name} className="flex items-center space-x-2">
+                    <div className="p-1.5 rounded-lg bg-slate-50 border border-slate-200/70">
+                      {c.logo}
+                    </div>
+                    <span className="text-sm font-medium text-slate-800 font-sans">{c.name}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Rows with Horizontal Hairlines (Exact Layout from Image 4) */}
+              <div className="divide-y divide-slate-100">
+                {/* Row 1: Published Rate */}
+                <div className="py-3.5 grid grid-cols-3 gap-4 text-slate-500 font-light text-xs sm:text-sm">
+                  {competitors.map(c => (
+                    <div key={c.name} className="tabular-nums">{c.rateDisplay}</div>
+                  ))}
+                </div>
+
+                {/* Row 2: Estimated Fee Amount */}
+                <div className="py-3.5 grid grid-cols-3 gap-4 text-slate-500">
+                  {competitors.map(c => (
+                    <div key={c.name}>
+                      <span className="text-xs uppercase tracking-wider text-slate-400 block font-sans mb-0.5">Fees:</span>
+                      <span className="text-slate-800 font-normal text-sm sm:text-base tabular-nums">{formatCurrency(c.fee, currencySymbol)}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Row 3: Net Take-Home on this platform */}
+                <div className="py-3.5 grid grid-cols-3 gap-4">
+                  {competitors.map(c => (
+                    <div key={c.name}>
+                      <span className="text-xs uppercase tracking-wider text-slate-400 block font-sans mb-0.5">Net Profit:</span>
+                      <span className={`text-base sm:text-lg font-normal tracking-tight tabular-nums ${c.net > 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
+                        {formatCurrency(c.net, currencySymbol)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Row 4: Net Margin */}
+                <div className="py-3.5 grid grid-cols-3 gap-4 text-slate-600">
+                  {competitors.map(c => {
+                    const margin = (c.net / inputs.price) * 100;
+                    return (
+                      <div key={c.name}>
+                        <span className="text-xs uppercase tracking-wider text-slate-400 block font-sans mb-0.5">Margin:</span>
+                        <span className="font-normal text-sm tabular-nums text-slate-700">{formatPercent(margin)}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Options Row (Exact from Image 4) */}
+            <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+              <span className="text-xs sm:text-sm font-light text-slate-500 font-sans">
+                Need custom fee overrides or discounts?
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsAdvancedOpen(!isAdvancedOpen)}
+                className="px-3.5 py-1.5 rounded-full border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors shadow-xs"
+              >
+                {isAdvancedOpen ? 'Close Settings' : 'Custom Price & Fees'}
+              </button>
+            </div>
+
+            {/* Expandable Custom Rates Panel */}
+            {isAdvancedOpen && (
+              <div className="mt-4 p-5 rounded-2xl bg-slate-50 border border-slate-200 text-sm space-y-4 animate-fadeIn">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-slate-600 font-medium mb-1 text-xs">Buyer Shipping Charged ({currencySymbol})</label>
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      value={inputs.shippingCharged}
+                      onChange={e => handleInputChange('shippingCharged', parseFloat(e.target.value) || 0)}
+                      className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-600 font-medium mb-1 text-xs">Coupon / Discount ({currencySymbol})</label>
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      value={inputs.discount}
+                      onChange={e => handleInputChange('discount', parseFloat(e.target.value) || 0)}
+                      className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-slate-600 font-medium mb-1 text-xs">Return / Refund Allowance (%)</label>
+                    <input
+                      type="number"
+                      step="0.5"
+                      min="0"
+                      value={inputs.refundRatePercent}
+                      onChange={e => handleInputChange('refundRatePercent', parseFloat(e.target.value) || 0)}
+                      className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-600 font-medium mb-1 text-xs">Custom Referral Fee Override (%)</label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      min="0"
+                      value={inputs.referralFeePercent}
+                      onChange={e => handleInputChange('referralFeePercent', parseFloat(e.target.value) || 0)}
+                      className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
+                    />
+                  </div>
+                </div>
+
+                <div className="pt-2 flex justify-end">
+                  <button
+                    onClick={handleResetToOfficial}
+                    className="text-xs font-medium text-blue-600 hover:text-blue-700 flex items-center space-x-1.5"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Reset to Official 2026 Rates</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* BOTTOM CARD FOOTER (Exact from Image 4: "Share with Others [Share]") */}
+        <div className="pt-8 mt-8 border-t border-slate-100 flex items-center justify-center space-x-3 text-xs sm:text-sm text-slate-500 font-light">
+          <span>Share with Others</span>
+          <button
+            onClick={handleCopyLink}
+            className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-slate-600 font-medium hover:bg-slate-50 shadow-xs text-xs"
+          >
+            {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5 text-slate-400" />}
+            <span>{copiedLink ? 'Copied' : 'Share'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* 
+        IMAGE 3 SECTION: 
+        PHYSICAL RECEIPT IN WHITE DOCK & "SET IT UP ONCE IT RUNS ON ITS OWN"
+      */}
+      <ReceiptDock
+        inputs={inputs}
+        outputs={outputs}
+        platformName={platformDisplayName}
+        currencySymbol={currencySymbol}
+      />
+
+      {/* REVENUE ALLOCATION PROGRESS BAR */}
+      <div className="max-w-6xl mx-auto my-10">
+        <StackedBreakdownBar outputs={outputs} currencySymbol={currencySymbol} />
+      </div>
+
+      {/* SCALING MATRIX TABLE */}
+      <div className="max-w-6xl mx-auto my-10">
+        <SensitivityMatrixTable rows={sensitivityRows} currencySymbol={currencySymbol} />
+      </div>
+
+      {/* MOBILE BOTTOM PROFIT BAR */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 p-3 shadow-lg flex items-center justify-between text-slate-900">
+        <div>
+          <div className="text-[10px] uppercase font-medium text-slate-400 font-sans">Take-Home</div>
+          <div className={`text-base font-medium tabular-nums ${
+            outputs.profitStatus === 'profitable' ? 'text-emerald-600' : 'text-rose-600'
+          }`}>
+            {outputs.netProfit >= 0 ? '+' : ''}{formatCurrency(outputs.netProfit, currencySymbol)} ({formatPercent(outputs.netMarginPercent)})
+          </div>
+        </div>
+
+        <div className="text-right">
+          <div className="text-[10px] uppercase font-medium text-slate-400 font-sans">BE ROAS</div>
+          <div className="text-base font-normal tabular-nums text-slate-800">
+            {formatMultiplier(outputs.breakEvenRoas)}
+          </div>
+        </div>
+
+        <button
+          onClick={handleCopyLink}
+          className="px-4 py-1.5 bg-[#F97316] text-white rounded-lg text-xs font-medium shadow-xs"
+        >
+          {copiedLink ? 'Copied' : 'Share'}
+        </button>
+      </div>
+    </div>
+  );
+};

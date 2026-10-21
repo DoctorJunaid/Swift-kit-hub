@@ -1,0 +1,904 @@
+// src/config/routesData.js
+// Universal 18-Route Programmatic SEO & Calculator Configuration
+
+export const ALL_ROUTES = [
+  // 1. Master Hub
+  {
+    slug: "",
+    path: "/",
+    title: "E-Commerce Profit & ROAS Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    metaDescription: "Universal e-commerce profit, marketplace fee & break-even ROAS calculator. Simulate TikTok Shop, Etsy, Shopify, and Stripe profit margins in real-time.",
+    h1: "E-Commerce Profit, Platform Fee & Break-Even ROAS Calculator",
+    subtitle: "Real-time client-side financial simulator for online merchants, media buyers, and DTC founders.",
+    targetKeyword: "E-Commerce Profit & ROAS Calculator",
+    badge: "Verified Oct 2026 Official Fee Schedule • 100% Client-Side Execution",
+    category: "core",
+    defaultInputs: {
+      price: 49.99,
+      shippingCharged: 0,
+      discount: 0,
+      cogs: 12.00,
+      shippingCost: 5.00,
+      referralFeePercent: 8.0,
+      listingFeeFixed: 0,
+      processingFeePercent: 2.9,
+      processingFeeFixed: 0.30,
+      affiliatePercent: 0,
+      offsiteAdsPercent: 0,
+      adSpendCpa: 12.00,
+      refundRatePercent: 2.0,
+    },
+    workedExample: {
+      sellingPrice: 49.99,
+      cogs: 12.00,
+      shipping: 5.00,
+      platformFeeLabel: "8% Referral + 2.9% & $0.30 Processing",
+      platformFeeAmount: 5.75,
+      adSpend: 12.00,
+      grossProfitBeforeAds: 26.24,
+      breakEvenRoas: 1.90,
+      netProfit: 14.24,
+      netMargin: 28.49,
+      narrativeSteps: [
+        { step: "Step 1: Gross Revenue", math: "$49.99 - $0.00 = $49.99", explanation: "Total customer transaction amount before fee subtractions." },
+        { step: "Step 2: Platform Deductions", math: "($49.99 × 8%) + ($49.99 × 2.9% + $0.30) = $5.75", explanation: "Combined platform referral and payment merchant processing." },
+        { step: "Step 3: Fulfillment & COGS", math: "$12.00 COGS + $5.00 Shipping + 2% Refund Drag ($1.00) = $18.00", explanation: "All landed product, shipping, and expected refund allowances." },
+        { step: "Step 4: Break-Even CPA & ROAS", math: "$49.99 - $18.00 - $5.75 = $26.24 CPA Floor ➔ $49.99 ÷ $26.24 = 1.90x ROAS", explanation: "Max allowable acquisition cost before losing money on media spend." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "TikTok Shop US Standard", rate2026: "8.0% flat", condition: "All general categories (5% for jewelry tier)" },
+      { feeType: "Etsy Marketplace", rate2026: "$0.20 + 6.5% + 3.0% + $0.25", condition: "Listing + transaction fee + payment processing" },
+      { feeType: "Shopify Payments (Basic)", rate2026: "2.9% + $0.30", condition: "Native checkout (0% transaction fee)" },
+      { feeType: "Stripe Standard", rate2026: "2.9% + $0.30", condition: "Domestic cards (+1.5% international)" },
+      { feeType: "Lemon Squeezy", rate2026: "5.0% + $0.50", condition: "Merchant of Record with automated global sales tax" },
+      { feeType: "Gumroad Direct", rate2026: "10.0% + $0.50", condition: "Direct sales (+2.9% card fee, 30% Discover)" }
+    ],
+    tacticsList: [
+      { title: "Bundle Cross-Sells to Elevate AOV", metricImpact: "+18% Net Margin", description: "Fixed transaction fees ($0.30–$0.50) shrink dramatically as a percentage of cart total when AOV surpasses $65." },
+      { title: "Optimize Ad Targeting for Break-Even ROAS Floor", metricImpact: "2.10x → 1.75x Required ROAS", description: "Negotiate $1.50 off per-unit packaging to lower your break-even ROAS requirement, giving ad algorithms more bidding headroom." },
+      { title: "Shift to Native Payments", metricImpact: "Save 1.0%–2.0% Gateways", description: "Avoid Shopify third-party payment penalties by routing checkouts through Shopify Payments whenever eligible." },
+      { title: "Audit Refund Velocity by SKU", metricImpact: "+4.2% Cash Retained", description: "Each 1% drop in return rates preserves $0.50 per unit directly into net take-home profit without increasing sales volume." },
+      { title: "Pre-Calculate Creator Commission Ceilings", metricImpact: "Shield Against Squeeze", description: "Keep creator affiliate commissions strictly under 15% when paid ad CPA exceeds 35% of gross sale price." }
+    ],
+    faqs: [
+      { question: "What is Break-Even ROAS and how is it calculated?", answer: "Break-Even ROAS is the minimum Return on Ad Spend required so that net profit equals exactly $0. It is calculated by dividing Gross Revenue by Gross Profit Before Ads (Revenue ÷ Max Allowable CPA)." },
+      { question: "Why are official 2026 fee schedules pre-filled?", answer: "All platform percentages and fixed fees reflect verified 2026 merchant fee updates across TikTok Shop, Etsy, Shopify, and Stripe. Every fee box is also 100% editable for custom agreements." },
+      { question: "How does refund rate affect break-even ROAS?", answer: "Refund rate creates a hidden drag on inventory and shipping costs. Factoring in a 2% to 5% refund buffer raises your required break-even ROAS floor, preventing cash flow surprises." },
+      { question: "Can I export or share my custom pricing scenario?", answer: "Yes. Click 'Copy Scenario Link' to create a shareable URL containing your exact variables in the query string, or click 'Copy Breakdown' to paste results into Slack or Discord." },
+      { question: "Are my numbers stored on your server?", answer: "No. All calculations run 100% client-side inside your browser sandbox. Zero pricing or proprietary financial data is sent to or stored on any server." }
+    ]
+  },
+
+  // 2. Break-Even ROAS Calculator
+  {
+    slug: "roas-calculator",
+    path: "/roas-calculator",
+    title: "Break-Even ROAS Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    metaDescription: "Calculate exact Break-Even ROAS, Target CPA, and Net Profit after ad spend for Meta, TikTok, and Google Ads campaigns with verified 2026 benchmarks.",
+    h1: "Break-Even ROAS & Target CPA Ad Profit Calculator",
+    subtitle: "Determine your exact minimum ad multiplier and maximum allowable CPA before scaling media spend.",
+    targetKeyword: "Break-Even ROAS Calculator",
+    badge: "Performance Media Buying Standard • IEEE-754 Precision Math",
+    category: "core",
+    defaultInputs: {
+      price: 55.00,
+      shippingCharged: 0,
+      discount: 0,
+      cogs: 14.00,
+      shippingCost: 5.50,
+      referralFeePercent: 0,
+      listingFeeFixed: 0,
+      processingFeePercent: 2.9,
+      processingFeeFixed: 0.30,
+      affiliatePercent: 0,
+      offsiteAdsPercent: 0,
+      adSpendCpa: 15.00,
+      refundRatePercent: 1.5,
+    },
+    workedExample: {
+      sellingPrice: 55.00,
+      cogs: 14.00,
+      shipping: 5.50,
+      platformFeeLabel: "Stripe / Shopify Payments (2.9% + $0.30)",
+      platformFeeAmount: 1.90,
+      adSpend: 15.00,
+      grossProfitBeforeAds: 32.78,
+      breakEvenRoas: 1.68,
+      netProfit: 17.78,
+      netMargin: 32.33,
+      narrativeSteps: [
+        { step: "Step 1: Gross Order Revenue", math: "$55.00 Sale Price", explanation: "Target retail transaction price." },
+        { step: "Step 2: Payment Fee", math: "($55.00 × 2.9%) + $0.30 = $1.90", explanation: "Gateway fee deducted at checkout." },
+        { step: "Step 3: Total Landed Cost", math: "$14.00 COGS + $5.50 Ship + $0.82 Refund Drag = $20.32", explanation: "Full cost of inventory fulfillment." },
+        { step: "Step 4: Break-Even ROAS Floor", math: "$55.00 ÷ $32.78 Max CPA = 1.68x", explanation: "Any campaign ROAS above 1.68x generates positive cash flow." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Break-Even ROAS Multiplier", rate2026: "Revenue ÷ Max CPA", condition: "Direct mathematical break-even point" },
+      { feeType: "Target ROAS for 20% Net Margin", rate2026: "Revenue ÷ (Max CPA - 20% Margin)", condition: "Scaling benchmark for Meta/TikTok Ads" },
+      { feeType: "Payment Processing Baseline", rate2026: "2.9% + $0.30", condition: "Standard DTC payment processing drag" }
+    ],
+    tacticsList: [
+      { title: "Establish Dynamic Stop-Loss Bid Rules", metricImpact: "Cut Wasted Spend 24%", description: "Automate ad account pause rules whenever 3-day trailing ROAS sinks below your calculated 1.68x floor." },
+      { title: "Improve Cart Conversion to Lower Implied CPA", metricImpact: "0.5% CVR Lift = -$4 CPA", description: "Streamline checkout fields and enable Shop Pay or Apple Pay to lift conversion rate directly." },
+      { title: "Optimize First-Purchase Post-Checkout Upsells", metricImpact: "+$12.50 Net per Buyer", description: "One-click post-purchase upsells incur zero additional ad spend, lowering your aggregate blended ROAS floor." }
+    ],
+    faqs: [
+      { question: "How does ROAS differ from ROI?", answer: "ROAS measures gross revenue generated per dollar spent strictly on advertising (Revenue ÷ Ad Spend). ROI accounts for total business expenses including COGS, fulfillment, software, and overhead." },
+      { question: "What is a healthy target ROAS above break-even?", answer: "Most DTC e-commerce brands target a ROAS that delivers at least a 15% to 25% net profit margin after all product and merchant expenses. If your break-even ROAS is 1.70x, aim for 2.20x to 2.50x to scale safely." },
+      { question: "What does it mean if my Break-Even ROAS is below 1.50x?", answer: "A break-even ROAS below 1.50x indicates strong unit economics (high gross margins over 65%). This gives media buyers significant competitive bidding leverage on Facebook and TikTok ad auctions." },
+      { question: "Why does my ad manager report 3.0x ROAS but bank balance is flat?", answer: "Ad platforms measure attributed top-line revenue without accounting for COGS, shipping, payment processing fees (2.9% + $0.30), returns, or platform cuts. Use this calculator to see true net take-home profit." },
+      { question: "How should I set target CPA in ad campaigns?", answer: "Set your target CPA equal to or below your Max Allowable CPA. Any CPA equal to Max Allowable CPA delivers $0 net profit; a lower CPA yields pure profit." }
+    ]
+  },
+
+  // 3. Dropshipping Profit Margin Calculator
+  {
+    slug: "dropshipping-profit-calculator",
+    path: "/dropshipping-profit-calculator",
+    title: "Dropshipping Profit Margin Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    metaDescription: "Dropshipping net profit, supplier COGS, international ePacket shipping, ad CPA, and chargeback refund calculator. Calculate true take-home margins.",
+    h1: "Dropshipping Net Margin & Supplier Cost Calculator",
+    subtitle: "Stress-test dropshipping unit economics against supplier cost spikes, shipping surcharges, and ad fatigue.",
+    targetKeyword: "Dropshipping Profit Margin Calculator",
+    badge: "Dropship Economics Engine • Refund & Gateway Risk Guarded",
+    category: "core",
+    defaultInputs: {
+      price: 39.99,
+      shippingCharged: 0,
+      discount: 0,
+      cogs: 11.50,
+      shippingCost: 4.80,
+      referralFeePercent: 0,
+      listingFeeFixed: 0,
+      processingFeePercent: 2.9,
+      processingFeeFixed: 0.30,
+      affiliatePercent: 0,
+      offsiteAdsPercent: 0,
+      adSpendCpa: 14.00,
+      refundRatePercent: 4.0,
+    },
+    workedExample: {
+      sellingPrice: 39.99,
+      cogs: 11.50,
+      shipping: 4.80,
+      platformFeeLabel: "Shopify / Stripe Gateway (2.9% + $0.30)",
+      platformFeeAmount: 1.46,
+      adSpend: 14.00,
+      grossProfitBeforeAds: 20.63,
+      breakEvenRoas: 1.94,
+      netProfit: 6.63,
+      netMargin: 16.58,
+      narrativeSteps: [
+        { step: "Step 1: Retail Price", math: "$39.99 Target Price", explanation: "Front-end price charged to buyer on Shopify store." },
+        { step: "Step 2: Supplier COGS + Shipping", math: "$11.50 Item + $4.80 Packet = $16.30", explanation: "Paid directly to AliExpress / CJ Dropshipping supplier." },
+        { step: "Step 3: Return & Chargeback Reserve", math: "$39.99 × 4.0% = $1.60", explanation: "Mandatory buffer for damaged shipments and customer disputes." },
+        { step: "Step 4: Net Margin Outcome", math: "$20.63 - $14.00 Ad CPA = $6.63 Net Profit (16.58%)", explanation: "Healthy scalable profit buffer after all costs." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "AliExpress / CJ Sourcing", rate2026: "$8.00 – $15.00 avg", condition: "Direct product factory cost" },
+      { feeType: "Special Line YunExpress", rate2026: "$4.00 – $7.50 avg", condition: "7–12 business day international delivery" },
+      { feeType: "Chargeback & Return Drag", rate2026: "3.0% – 6.0%", condition: "Estimated return allowance on viral dropship SKUs" }
+    ],
+    tacticsList: [
+      { title: "Secure Private Supplier Agents After 20 Daily Orders", metricImpact: "-$2.20 COGS per Unit", description: "Direct 3PL factory sourcing cuts unit price and slashes shipping times from 18 days to 7 business days." },
+      { title: "Display Clear Delivery Timelines to Drop Chargebacks", metricImpact: "-50% Dispute Rate", description: "Setting explicit delivery expectations in shipping policy emails drastically reduces PayPal and Stripe rolling reserve holds." },
+      { title: "Filter SKUs with High Weight-to-Value Ratio", metricImpact: "+$3.80 Net Margin", description: "Avoid bulky or fragile items where dimensional shipping penalties erode margin on international flights." }
+    ],
+    faqs: [
+      { question: "What is an acceptable net margin in dropshipping?", answer: "Healthy dropshipping businesses target 15% to 25% net profit margin after all ad spend and returns. Margins under 10% leave zero buffer for sudden ad CPA surges." },
+      { question: "Why do payment processors place reserves on dropshippers?", answer: "Long shipping durations increase chargeback dispute rates. Keeping returns and chargebacks below 1% protects against Stripe 10% 90-day rolling reserves." },
+      { question: "How do I calculate shipping cost if the supplier charges variable weights?", answer: "Enter the average landed shipping cost per delivered unit in the 'Actual Shipping Cost' field. For free-shipping promotions, keep Shipping Charged at $0.00." },
+      { question: "How much should I allocate for ad spend per order?", answer: "Your maximum allowable ad spend is your Gross Profit Before Ads. If your gross profit before ads is $20.63, never set your target CPA above $20.63." },
+      { question: "Can I use this for print-on-demand (POD)?", answer: "Yes. Simply input your Printify or Gelato base production and shipping costs into the COGS and Shipping fields." }
+    ]
+  },
+
+  // 4. CPM, CPC, CTR & ROAS Calculator
+  {
+    slug: "cpm-cpc-ctr-calculator",
+    path: "/cpm-cpc-ctr-calculator",
+    title: "CPM, CPC, CTR & ROAS Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    metaDescription: "Ad campaign CPM, CPC, CTR, Conversion Rate, and ROAS simulator. Diagnose ad fatigue, click-through rates, and customer acquisition costs instantly.",
+    h1: "Ad Campaign CPM, CPC, CTR & ROAS Simulator",
+    subtitle: "Reverse-engineer Meta, TikTok, and Google Ads metrics to locate campaign bottlenecks and optimize ad spend.",
+    targetKeyword: "Ad Campaign CPM CPC CTR Calculator",
+    badge: "Media Buying Diagnostic Suite • Conversion Funnel Precision",
+    category: "core",
+    defaultInputs: {
+      price: 60.00,
+      shippingCharged: 0,
+      discount: 0,
+      cogs: 15.00,
+      shippingCost: 5.00,
+      referralFeePercent: 0,
+      listingFeeFixed: 0,
+      processingFeePercent: 2.9,
+      processingFeeFixed: 0.30,
+      affiliatePercent: 0,
+      offsiteAdsPercent: 0,
+      adSpendCpa: 20.00,
+      refundRatePercent: 1.0,
+    },
+    workedExample: {
+      sellingPrice: 60.00,
+      cogs: 15.00,
+      shipping: 5.00,
+      platformFeeLabel: "Credit Card Gateway (2.9% + $0.30)",
+      platformFeeAmount: 2.04,
+      adSpend: 20.00,
+      grossProfitBeforeAds: 37.36,
+      breakEvenRoas: 1.61,
+      netProfit: 17.36,
+      netMargin: 28.93,
+      narrativeSteps: [
+        { step: "Step 1: Impressions & CPM", math: "100,000 Impressions at $20.00 CPM = $2,000 Spend", explanation: "Cost per 1,000 video or feed views." },
+        { step: "Step 2: CTR & Clicks", math: "100,000 × 2.0% CTR = 2,000 Link Clicks ($1.00 CPC)", explanation: "Efficiency of creative hooks and thumbnail imagery." },
+        { step: "Step 3: Conversion Rate", math: "2,000 Clicks × 5.0% CVR = 100 Orders ($20.00 CPA)", explanation: "Conversion rate of lander or store product page." },
+        { step: "Step 4: Campaign ROAS", math: "100 Orders × $60.00 = $6,000 Revenue ➔ 3.00x ROAS", explanation: "Delivers $17.36 net take-home profit per order after all fees." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Meta Ads US Average CPM", rate2026: "$18.00 – $32.00", condition: "Q1–Q3 standard e-commerce feed auctions" },
+      { feeType: "TikTok Ads US Average CPM", rate2026: "$9.00 – $18.50", condition: "Top-of-funnel Spark & video ads" },
+      { feeType: "Target E-Commerce CTR", rate2026: "1.8% – 3.2%", condition: "Healthy outbound link click benchmark" }
+    ],
+    tacticsList: [
+      { title: "Iterate 3-Second Video Hooks Weekly", metricImpact: "Lift CTR from 1.2% to 2.4%", description: "Doubling click-through rate automatically cuts your effective CPC in half without increasing total campaign budget." },
+      { title: "Speed Up Mobile Landing Page Load Under 1.5s", metricImpact: "+22% Conversion Rate", description: "Mobile buyers bounce rapidly on slow stores; faster pages yield more orders per 1,000 ad clicks." },
+      { title: "Retarget Add-to-Carts with Dynamic Discount", metricImpact: "3.8x Retargeting ROAS", description: "Recapture high-intent shoppers who dropped off before checkout with targeted SMS and email flows." }
+    ],
+    faqs: [
+      { question: "What is the formula for CPM?", answer: "CPM (Cost Per Mille) = (Total Ad Spend ÷ Total Impressions) × 1,000. It measures how much you pay to show your ad 1,000 times." },
+      { question: "What is the relationship between CPC and CTR?", answer: "CPC = Ad Spend ÷ Clicks. Because Clicks = Impressions × (CTR ÷ 100), increasing your CTR directly lowers your CPC for any given CPM." },
+      { question: "What is an ideal e-commerce conversion rate?", answer: "Standard DTC e-commerce conversion rates range between 2.0% and 4.0%. Highly optimized single-product funnels often achieve 5.0% to 8.0% CVR." },
+      { question: "Why is my TikTok CPM lower than Meta CPM?", answer: "TikTok video inventory is larger and skews younger, resulting in lower CPMs ($10–$18 vs $22–$35 on Meta). However, conversion intent can vary, making CVR critical." },
+      { question: "How does AOV impact acceptable CPA?", answer: "Higher Average Order Value (AOV) allows you to tolerate higher CPAs while maintaining strong net profits. For example, a $100 AOV with 60% gross margin tolerates up to a $60 CPA." }
+    ]
+  },
+
+  // 5. TikTok Shop US Fee Calculator
+  {
+    slug: "tiktok-shop-fee-calculator-us",
+    path: "/tiktok-shop-fee-calculator-us",
+    title: "TikTok Shop US Fee & Profit Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    metaDescription: "Calculate 2026 TikTok Shop US seller fees, 8% standard referral rate, 5% jewelry tier, creator affiliate commission %, and break-even ROAS.",
+    h1: "TikTok Shop US Fee & Profit Calculator",
+    subtitle: "Official 2026 fee schedules: 8% referral fee, 5% jewelry tier, creator affiliate cut, and FBT fulfillment costs.",
+    targetKeyword: "TikTok Shop US Fee Calculator",
+    badge: "Verified Aug 2026 Official Fee Schedule • US Seller Tier",
+    category: "platform",
+    platformKey: "tiktok_us",
+    defaultInputs: {
+      price: 50.00,
+      shippingCharged: 0,
+      discount: 0,
+      cogs: 15.00,
+      shippingCost: 5.00,
+      referralFeePercent: 8.0,
+      listingFeeFixed: 0,
+      processingFeePercent: 0,
+      processingFeeFixed: 0,
+      affiliatePercent: 10.0,
+      offsiteAdsPercent: 0,
+      adSpendCpa: 10.00,
+      refundRatePercent: 0,
+    },
+    workedExample: {
+      sellingPrice: 50.00,
+      cogs: 15.00,
+      shipping: 5.00,
+      platformFeeLabel: "8% Standard Referral Fee + 10% Creator Affiliate",
+      platformFeeAmount: 9.00,
+      adSpend: 10.00,
+      grossProfitBeforeAds: 21.00,
+      breakEvenRoas: 2.38,
+      netProfit: 11.00,
+      netMargin: 22.00,
+      narrativeSteps: [
+        { step: "Step 1: Selling Price", math: "$50.00 Gross Customer Price", explanation: "Target listing price inside TikTok Shop US marketplace." },
+        { step: "Step 2: Platform Referral Fee", math: "$50.00 × 8.0% = $4.00", explanation: "Official August 2026 US TikTok Shop referral commission rate." },
+        { step: "Step 3: Creator Affiliate Cut", math: "$50.00 × 10.0% = $5.00", explanation: "Commission paid to TikTok affiliate creators for driving sales." },
+        { step: "Step 4: Gross & Net Profit", math: "$50 - $20 (COGS+Ship) - $9.00 Fees = $21.00 Gross Profit ➔ $11.00 Net after $10 Ad CPA", explanation: "Break-even ROAS is 2.38x ($50 ÷ $21) and Net Margin is 22.00%." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Standard Referral Fee (Most Categories)", rate2026: "8.0% per order", condition: "Official US rate across apparel, beauty, home, toys" },
+      { feeType: "Jewelry & Pre-Owned Tier", rate2026: "5.0% per order", condition: "Select certified fine jewelry and luxury goods" },
+      { feeType: "Payment Processing Fee", rate2026: "0.0% (Included)", condition: "Merchant payment processing is bundled inside referral fee" },
+      { feeType: "Creator Affiliate Commission", rate2026: "10.0% – 20.0% recommended", condition: "Voluntary commission set by seller in Affiliate Center" }
+    ],
+    tacticsList: [
+      { title: "Enroll in Co-Funded Free Shipping Promotions", metricImpact: "Lift Sales +35%", description: "TikTok Shop frequently subsidizes shipping vouchers for buyers, reducing your effective out-of-pocket shipping cost." },
+      { title: "Tier Affiliate Commissions by Creator Tier", metricImpact: "+$2.50 Margin on Micro", description: "Offer 10% base affiliate commission to open marketplace creators, reserving 18% VIP rates only for proven live streamers." },
+      { title: "Use Fulfilled by TikTok (FBT) for Shipping Badges", metricImpact: "Boost Algorithmic Push", description: "FBT items qualify for priority express delivery badges in the TikTok Shop FYP shopping tab." }
+    ],
+    faqs: [
+      { question: "What is the official 2026 TikTok Shop US fee?", answer: "TikTok Shop US charges an 8.0% referral fee on most categories, up from the introductory 2%–6% tiers of 2023–2024. Select fine jewelry categories qualify for a reduced 5.0% rate." },
+      { question: "Does TikTok Shop charge a separate payment processing fee?", answer: "No. Unlike Etsy or Shopify, TikTok Shop US bundles merchant credit card processing directly inside the 8.0% referral fee." },
+      { question: "How is affiliate commission calculated on TikTok Shop?", answer: "Affiliate commission is calculated on the net item price (excluding shipping and sales tax paid by the buyer). If an item sells for $50 with a 10% commission, the creator earns $5.00." },
+      { question: "What happens if a customer returns an item on TikTok Shop?", answer: "When a return or refund is processed according to policy, TikTok Shop refunds the 8% referral fee and clawbacks the creator affiliate commission." },
+      { question: "Can I edit the 8.0% fee in this calculator?", answer: "Yes! All preset percentages are completely editable. Click into the Referral Fee % box to test 5% jewelry, custom enterprise rates, or future fee adjustments." }
+    ]
+  },
+
+  // 6. TikTok Shop UK Commission Calculator
+  {
+    slug: "tiktok-shop-fee-calculator-uk",
+    path: "/tiktok-shop-fee-calculator-uk",
+    title: "TikTok Shop UK Commission Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    metaDescription: "Calculate 2026 TikTok Shop UK and EU seller fees, 9% standard referral commission, VAT implications, creator affiliate splits, and net margin in GBP.",
+    h1: "TikTok Shop UK & EU Commission Calculator",
+    subtitle: "2026 UK fee schedules: 9.0% standard referral fee, UK VAT toggle, and creator affiliate profit margins.",
+    targetKeyword: "TikTok Shop UK Commission Calculator",
+    badge: "Verified 2026 UK Rate Schedule • GBP Currency & VAT Aware",
+    category: "platform",
+    platformKey: "tiktok_uk",
+    defaultInputs: {
+      price: 40.00,
+      shippingCharged: 0,
+      discount: 0,
+      cogs: 10.00,
+      shippingCost: 3.80,
+      referralFeePercent: 9.0,
+      listingFeeFixed: 0,
+      processingFeePercent: 0,
+      processingFeeFixed: 0,
+      affiliatePercent: 10.0,
+      offsiteAdsPercent: 0,
+      adSpendCpa: 8.00,
+      refundRatePercent: 1.0,
+    },
+    workedExample: {
+      sellingPrice: 40.00,
+      cogs: 10.00,
+      shipping: 3.80,
+      platformFeeLabel: "9.0% UK Referral Fee + 10% Creator Affiliate",
+      platformFeeAmount: 7.60,
+      adSpend: 8.00,
+      grossProfitBeforeAds: 18.20,
+      breakEvenRoas: 2.20,
+      netProfit: 10.20,
+      netMargin: 25.50,
+      narrativeSteps: [
+        { step: "Step 1: Gross Sale Price", math: "£40.00 Listing Price (inc VAT if registered)", explanation: "Standard UK consumer pricing in British Pounds." },
+        { step: "Step 2: UK Referral Commission", math: "£40.00 × 9.0% = £3.60", explanation: "Standard 2026 UK TikTok Shop seller commission rate." },
+        { step: "Step 3: Affiliate Creator Cut", math: "£40.00 × 10.0% = £4.00", explanation: "Commission paid to UK creators driving traffic via TikTok LIVE." },
+        { step: "Step 4: Net Payout", math: "£40.00 - £14.20 (COGS+Ship+Refund) - £7.60 Fees = £18.20 Max CPA ➔ £10.20 Net Profit", explanation: "Break-even ROAS is 2.20x with a healthy 25.50% net margin." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Standard UK Commission", rate2026: "9.0% flat", condition: "Apparel, beauty, lifestyle categories in UK & EU5" },
+      { feeType: "Consumer Electronics Tier", rate2026: "5.0%", condition: "Eligible electronic goods and certified tech" },
+      { feeType: "Payment Processing", rate2026: "Included", condition: "Zero extra merchant card transaction charges" }
+    ],
+    tacticsList: [
+      { title: "Leverage Royal Mail Tracked 48 Integration", metricImpact: "Save £0.80 per Parcel", description: "Use TikTok Shop shipping labels for discounted domestic rates and automatic dispatch tracking verification." },
+      { title: "Host Scheduled Weekly TikTok LIVE Shopping Shows", metricImpact: "+45% AOV Expansion", description: "LIVE shopping converts viewers with bundle discounts, diluting fixed shipping costs across multiple units." }
+    ],
+    faqs: [
+      { question: "What is the standard TikTok Shop UK commission rate in 2026?", answer: "The standard commission rate for TikTok Shop UK and EU5 sellers is 9.0% on gross order value, with reduced 5.0% tiers for select electronics." },
+      { question: "How does UK VAT impact TikTok Shop calculations?", answer: "If you are VAT registered in the UK, your selling price includes 20% standard VAT. Ensure your COGS and profit models account for VAT liabilities on your quarterly HMRC returns." },
+      { question: "Is there a per-order fixed listing fee in the UK?", answer: "No. TikTok Shop UK does not charge listing fees or fixed per-order fees like Etsy's 20p charge. You only pay when you make a sale." },
+      { question: "Can international sellers list on TikTok Shop UK?", answer: "Yes, cross-border sellers can operate via approved cross-border programs with local UK fulfillment centers or verified DDP shipping methods." },
+      { question: "How fast are creator commissions paid out in the UK?", answer: "Affiliate commissions are typically placed in escrow until the customer return window closes (usually 14 days), after which funds release to creators." }
+    ]
+  },
+
+  // 7. Etsy Fee Calculator
+  {
+    slug: "etsy-fee-calculator",
+    path: "/etsy-fee-calculator",
+    title: "Etsy Seller Fee Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    metaDescription: "Calculate 2026 Etsy seller fees, $0.20 listing, 6.5% transaction, 3% + $0.25 payment processing, and optional 12%–15% Offsite Ads net profit.",
+    h1: "Etsy Seller Fee & Profit Calculator",
+    subtitle: "Complete 2026 fee breakdown: $0.20 listing fee, 6.5% transaction fee on item + shipping, and Etsy Payments processing.",
+    targetKeyword: "Etsy Seller Fee Calculator",
+    badge: "Verified Oct 2026 Official Fee Schedule • Handcrafted Seller Suite",
+    category: "platform",
+    platformKey: "etsy_us",
+    defaultInputs: {
+      price: 45.00,
+      shippingCharged: 5.00,
+      discount: 0,
+      cogs: 12.00,
+      shippingCost: 4.50,
+      referralFeePercent: 6.5,
+      listingFeeFixed: 0.20,
+      processingFeePercent: 3.0,
+      processingFeeFixed: 0.25,
+      affiliatePercent: 0,
+      offsiteAdsPercent: 0,
+      adSpendCpa: 8.00,
+      refundRatePercent: 0,
+    },
+    workedExample: {
+      sellingPrice: 45.00,
+      cogs: 12.00,
+      shipping: 4.50,
+      platformFeeLabel: "$0.20 Listing + 6.5% Trans + 3% & $0.25 Processing",
+      platformFeeAmount: 5.20,
+      adSpend: 8.00,
+      grossProfitBeforeAds: 28.30,
+      breakEvenRoas: 1.77,
+      netProfit: 20.30,
+      netMargin: 40.60,
+      narrativeSteps: [
+        { step: "Step 1: Gross Order Total", math: "$45.00 Item + $5.00 Shipping Charged = $50.00 Total", explanation: "Etsy assesses transaction fees on the combined price + shipping total." },
+        { step: "Step 2: Listing & Transaction Fee", math: "$0.20 Listing + ($50.00 × 6.5%) = $3.45", explanation: "6.5% applies to the full $50.00 customer charge." },
+        { step: "Step 3: Etsy Payments Processing", math: "($50.00 × 3.0%) + $0.25 = $1.75", explanation: "Standard US merchant processing fee." },
+        { step: "Step 4: Net Take-Home", math: "$50.00 - $16.50 Costs - $5.20 Fees = $28.30 Max CPA ➔ $20.30 Net Profit", explanation: "Take-rate is 10.40% ($5.20 ÷ $50.00), leaving a 40.60% net profit margin." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Listing Fee", rate2026: "$0.20 per item", condition: "Renewed every 4 months or upon each sale" },
+      { feeType: "Transaction Fee", rate2026: "6.5% of total", condition: "Applied to item price, gift wrap, and shipping charged" },
+      { feeType: "Payment Processing (US)", rate2026: "3.0% + $0.25", condition: "Deducted on total buyer payment via Etsy Payments" },
+      { feeType: "Offsite Ads (Mandatory >$10k)", rate2026: "12.0% on sale", condition: "Applies when sale originates from Google/Meta ads" },
+      { feeType: "Offsite Ads (Optional <$10k)", rate2026: "15.0% on sale", condition: "Default setting unless toggled off in settings" }
+    ],
+    tacticsList: [
+      { title: "Incorporate Shipping into Item Price for Free Shipping Guarantee", metricImpact: "Priority US Search Boost", description: "Items with free shipping on orders $35+ rank higher in US Etsy search algorithms." },
+      { title: "Opt Out of Offsite Ads if Sales are Under $10,000", metricImpact: "Preserve 15% Margin", description: "If you have not made $10,000 in trailing 12 months, disable Offsite Ads in Shop Manager to prevent 15% surprise fees." },
+      { title: "Sell Bundled Sets to Amortize $0.20 Listing Fee", metricImpact: "Cut Listing Drag 60%", description: "Selling multi-packs under a single SKU avoids paying $0.20 per single-item checkout renewal." }
+    ],
+    faqs: [
+      { question: "Does Etsy charge transaction fees on shipping?", answer: "Yes. Etsy charges its 6.5% transaction fee on the total amount charged to the buyer, including both the item price and the shipping fee." },
+      { question: "What is Etsy's total effective fee percentage?", answer: "For a typical $40–$50 sale, Etsy's combined fees (listing, transaction, and payment processing) average between 9.8% and 11.5% without Offsite Ads, or 22%–26% if Offsite Ads applies." },
+      { question: "How does the $0.20 listing fee renewal work?", answer: "A listing fee lasts 4 months or until the item sells. If you have quantity 5 and one sells, Etsy automatically renews the listing for another 4 months for $0.20." },
+      { question: "Can I opt out of Etsy Offsite Ads?", answer: "If your shop has made less than $10,000 in sales over the past 365 days, you can opt out in your Shop Manager settings. Once you cross $10,000, participation is mandatory at a 12% fee." },
+      { question: "Does this calculator support international Etsy payment rates?", answer: "Yes! Simply edit the payment processing percentage and fixed fee boxes to match your local country's Etsy Payments rate schedule." }
+    ]
+  },
+
+  // 8. Shopify Fee Calculator
+  {
+    slug: "shopify-fee-calculator",
+    path: "/shopify-fee-calculator",
+    title: "Shopify Payments & Profit Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    metaDescription: "Calculate Shopify plan costs, 2.9% + $0.30 Basic vs 2.6% Grow vs 2.4% Advanced rates, third-party payment penalties, and true net margin.",
+    h1: "Shopify Payments & Profit Margin Calculator",
+    subtitle: "Compare Shopify Basic (2.9% + $0.30), Grow (2.6%), and Advanced (2.4%) processing tiers and third-party gateway surcharges.",
+    targetKeyword: "Shopify Fee Calculator",
+    badge: "Official 2026 Plan Schedule • Shopify Payments Tiers",
+    category: "platform",
+    platformKey: "shopify_us",
+    defaultInputs: {
+      price: 65.00,
+      shippingCharged: 0,
+      discount: 0,
+      cogs: 18.00,
+      shippingCost: 6.00,
+      referralFeePercent: 0,
+      listingFeeFixed: 0,
+      processingFeePercent: 2.9,
+      processingFeeFixed: 0.30,
+      affiliatePercent: 0,
+      offsiteAdsPercent: 0,
+      adSpendCpa: 16.00,
+      refundRatePercent: 1.5,
+    },
+    workedExample: {
+      sellingPrice: 65.00,
+      cogs: 18.00,
+      shipping: 6.00,
+      platformFeeLabel: "Shopify Payments Basic (2.9% + $0.30)",
+      platformFeeAmount: 2.19,
+      adSpend: 16.00,
+      grossProfitBeforeAds: 37.83,
+      breakEvenRoas: 1.72,
+      netProfit: 21.83,
+      netMargin: 33.58,
+      narrativeSteps: [
+        { step: "Step 1: Gross Order Total", math: "$65.00 Customer Checkout", explanation: "Direct-to-consumer store transaction on custom domain." },
+        { step: "Step 2: Shopify Payments Rate", math: "($65.00 × 2.9%) + $0.30 = $2.19", explanation: "Basic plan processing. 0% extra transaction fee when using native Shopify Payments." },
+        { step: "Step 3: Inventory & Delivery Costs", math: "$18.00 COGS + $6.00 Shipping + $0.98 Refund Drag = $24.98", explanation: "Complete unit fulfillment expenses." },
+        { step: "Step 4: Net Margin", math: "$65.00 - $24.98 - $2.19 = $37.83 Max CPA ➔ $21.83 Net Profit (33.58%)", explanation: "Media buyers can afford up to $37.83 CPA before losing money." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Shopify Basic ($39/mo)", rate2026: "2.9% + $0.30", condition: "Online credit card rate (2.0% third-party penalty)" },
+      { feeType: "Shopify Grow ($105/mo)", rate2026: "2.6% + $0.30", condition: "Online credit card rate (1.0% third-party penalty)" },
+      { feeType: "Shopify Advanced ($399/mo)", rate2026: "2.4% + $0.30", condition: "Online credit card rate (0.6% third-party penalty)" },
+      { feeType: "Shopify Plus ($2,300/mo)", rate2026: "Negotiable (~2.15% + $0.30)", condition: "Enterprise tier with dedicated checkout customization" }
+    ],
+    tacticsList: [
+      { title: "When to Upgrade from Basic to Grow Plan", metricImpact: "Save Money at $22,000/mo GMV", description: "The 0.3% fee discount on Grow saves more than the $66/mo plan difference once monthly store volume exceeds $22,000." },
+      { title: "Activate Shop Pay for 1-Tap Checkout", metricImpact: "+14% Mobile Checkout CVR", description: "Shop Pay stores customer payment info across 100M+ shoppers, lifting conversion and reducing cart abandonment." },
+      { title: "Always Use Native Shopify Payments", metricImpact: "Eliminate 2.0% Penalty", description: "Using external merchant gateways without Shopify Payments triggers an extra 0.6%–2.0% surcharge on every order." }
+    ],
+    faqs: [
+      { question: "Does Shopify take a percentage of my sales?", answer: "If you use Shopify Payments, Shopify charges 0% platform transaction fees—you only pay standard credit card processing (2.9% + $0.30 on Basic). If you use an external gateway, Shopify adds a 2.0% penalty." },
+      { question: "At what sales volume should I upgrade to Shopify Grow?", answer: "Upgrade when your monthly sales exceed approximately $22,000. At that point, the 0.3% rate reduction (from 2.9% to 2.6%) saves more than the $66 monthly plan difference." },
+      { question: "Are in-person POS transaction rates the same as online?", answer: "No. In-person card-present POS transactions are cheaper (typically 2.5% + $0.00 on Basic) because the risk of fraud is lower." },
+      { question: "How does Shopify charge for international orders?", answer: "Shopify charges an additional 1.5% for international payment cards and 2.0% for currency conversion if selling in foreign currencies via Shopify Markets." },
+      { question: "Does this calculator include monthly SaaS plan costs?", answer: "This tool focuses on per-unit order economics. You can add your amortized monthly software overhead into the 'Additional Fixed Cost' field." }
+    ]
+  },
+
+  // 9. Stripe Fee Calculator
+  {
+    slug: "stripe-fee-calculator",
+    path: "/stripe-fee-calculator",
+    title: "Stripe Processing Fee & Reverse Invoice Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    metaDescription: "Calculate 2026 Stripe processing fees (2.9% + $0.30), international card surcharges, and use Reverse Invoice Mode to know exact gross to bill.",
+    h1: "Stripe Processing Fee & Reverse Invoice Calculator",
+    subtitle: "Calculate Stripe merchant deductions (2.9% + $0.30) and determine exactly how much to invoice to receive your desired net payout.",
+    targetKeyword: "Stripe Processing Fee Calculator",
+    badge: "Verified 2026 Developer Pricing • Reverse Invoice Engine Built-In",
+    category: "platform",
+    platformKey: "stripe_us",
+    defaultInputs: {
+      price: 100.00,
+      shippingCharged: 0,
+      discount: 0,
+      cogs: 0,
+      shippingCost: 0,
+      referralFeePercent: 0,
+      listingFeeFixed: 0,
+      processingFeePercent: 2.9,
+      processingFeeFixed: 0.30,
+      affiliatePercent: 0,
+      offsiteAdsPercent: 0,
+      surchargePercent: 0,
+      adSpendCpa: 0,
+      refundRatePercent: 0,
+    },
+    workedExample: {
+      sellingPrice: 100.00,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Stripe US Standard (2.9% + $0.30)",
+      platformFeeAmount: 3.20,
+      adSpend: 0,
+      grossProfitBeforeAds: 96.80,
+      breakEvenRoas: 1.03,
+      netProfit: 96.80,
+      netMargin: 96.80,
+      narrativeSteps: [
+        { step: "Step 1: Billed Invoice Amount", math: "$100.00 Customer Charge", explanation: "Gross invoice amount sent to client or software subscriber." },
+        { step: "Step 2: Percentage Fee Calculation", math: "$100.00 × 2.9% = $2.90", explanation: "Standard US domestic credit card variable rate." },
+        { step: "Step 3: Fixed Fee Addition", math: "$2.90 + $0.30 = $3.20 Total Stripe Fee", explanation: "Fixed charge per successful card capture." },
+        { step: "Step 4: Reverse Mode (To Receive $1,000 Net)", math: "($1,000 + $0.30) ÷ (1 - 0.029) = $1,030.18", explanation: "Invoice client $1,030.18 so you receive exactly $1,000.00 into your bank." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Standard Domestic Cards", rate2026: "2.9% + $0.30", condition: "US Visa, Mastercard, Discover, Amex" },
+      { feeType: "International Cards", rate2026: "+1.5% surcharge (4.4% + $0.30)", condition: "Cards issued outside the United States" },
+      { feeType: "Currency Conversion", rate2026: "+1.0% surcharge", condition: "When customer pays in currency different from settlement" },
+      { feeType: "ACH Direct Debit", rate2026: "0.8% ($5.00 cap)", condition: "High-ticket B2B bank account transfers" }
+    ],
+    tacticsList: [
+      { title: "Enable ACH Direct Debit for Invoices > $2,000", metricImpact: "Save $65+ Per Transaction", description: "ACH Direct Debit caps fees at $5.00 maximum regardless of invoice size, compared to $58+ on credit cards." },
+      { title: "Pass Card Surcharges Responsibly via Reverse Mode", metricImpact: "Keep 100% Net Margin", description: "Use the reverse formula to gross up invoices for wholesale or freelance clients who prefer card payment." }
+    ],
+    faqs: [
+      { question: "What is Stripe's standard fee for US businesses?", answer: "Stripe charges 2.9% + $0.30 per successful credit card charge for standard US domestic transactions." },
+      { question: "How does the Reverse Invoice formula work?", answer: "The formula is: Target Gross = (Target Net + Fixed Fee) ÷ (1 - Percentage Rate). To receive $1,000 net at 2.9% + $0.30, calculate ($1,000 + $0.30) ÷ 0.971 = $1,030.18." },
+      { question: "Does Stripe refund fees when I issue a customer refund?", answer: "No. Since 2020, Stripe does not return the original transaction fee when a customer charge is refunded." },
+      { question: "What is the fee for Stripe Billing and Subscriptions?", answer: "Stripe Billing adds 0.5% to 0.8% on recurring charges for automated invoicing, smart dunning retries, and customer portal management." },
+      { question: "Are international card fees added automatically?", answer: "Yes. Stripe automatically detects the issuing country of the card and adds a 1.5% international surcharge (+1% if currency conversion is needed)." }
+    ]
+  },
+
+  // 10. Lemon Squeezy vs Gumroad Calculator
+  {
+    slug: "lemon-squeezy-vs-gumroad-calculator",
+    path: "/lemon-squeezy-vs-gumroad-calculator",
+    title: "Lemon Squeezy vs Gumroad Fee Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    metaDescription: "Compare 2026 Merchant of Record fees: Lemon Squeezy (5% + $0.50) vs Gumroad (10% + $0.50 / 30% Discover). See exact net payout difference.",
+    h1: "Lemon Squeezy vs Gumroad Merchant Fee Comparator",
+    subtitle: "Side-by-side net payout showdown: Lemon Squeezy (5% + $0.50) vs Gumroad (10% + $0.50 / 30% Discover).",
+    targetKeyword: "Lemon Squeezy vs Gumroad Calculator",
+    badge: "Digital Product MoR Showdown • 2026 Rate Verified",
+    category: "platform",
+    platformKey: "lemon_squeezy",
+    defaultInputs: {
+      price: 50.00,
+      shippingCharged: 0,
+      discount: 0,
+      cogs: 0,
+      shippingCost: 0,
+      referralFeePercent: 5.0,
+      listingFeeFixed: 0.50,
+      processingFeePercent: 0,
+      processingFeeFixed: 0,
+      affiliatePercent: 0,
+      offsiteAdsPercent: 0,
+      adSpendCpa: 0,
+      refundRatePercent: 0,
+    },
+    workedExample: {
+      sellingPrice: 50.00,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Lemon Squeezy (5% + $0.50) vs Gumroad (10% + $0.50 + 2.9% & $0.30)",
+      platformFeeAmount: 3.00,
+      adSpend: 0,
+      grossProfitBeforeAds: 47.00,
+      breakEvenRoas: 1.06,
+      netProfit: 47.00,
+      netMargin: 94.00,
+      narrativeSteps: [
+        { step: "Step 1: Product Price", math: "$50.00 Digital Product / SaaS / Course", explanation: "Target digital checkout price." },
+        { step: "Step 2: Lemon Squeezy Fee", math: "($50.00 × 5.0%) + $0.50 = $3.00 (Net Payout $47.00)", explanation: "Full MoR compliance with global sales tax handling included." },
+        { step: "Step 3: Gumroad Direct Fee", math: "($50.00 × 10.0%) + $0.50 = $5.50 + Card Fee ($1.75) = $7.25 (Net Payout $42.75)", explanation: "Standard Gumroad direct store checkout rate." },
+        { step: "Step 4: Creator Savings", math: "$47.00 - $42.75 = $4.25 Saved per Sale (+$425 per 100 sales)", explanation: "Lemon Squeezy delivers 8.5% higher net take-home cash on $50 items." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Lemon Squeezy Base Rate", rate2026: "5.0% + $0.50", condition: "Includes global VAT/GST calculation and remittance" },
+      { feeType: "Lemon Squeezy PayPal / Int'l", rate2026: "+1.5% surcharge", condition: "When customer chooses PayPal checkout or int'l card" },
+      { feeType: "Gumroad Direct Links", rate2026: "10.0% + $0.50", condition: "Flat 10% platform fee (+ payment processing fees)" },
+      { feeType: "Gumroad Discover Marketplace", rate2026: "30.0% flat", condition: "When sale originates through Gumroad recommendations" }
+    ],
+    tacticsList: [
+      { title: "Evaluate Merchant of Record vs Direct Stripe", metricImpact: "Save $25k in Global Tax Compliance", description: "Both platforms act as Merchant of Record, legally shielding you from registering for VAT in 40+ countries." },
+      { title: "Choose Lemon Squeezy for Software & Higher Price Points", metricImpact: "+$8.50 per $100 Sale", description: "Gumroad's 10% fee takes a massive bite on products priced above $50; Lemon Squeezy's 5% preserves vital SaaS revenue." }
+    ],
+    faqs: [
+      { question: "What is a Merchant of Record (MoR)?", answer: "A Merchant of Record legally resells your product to the end consumer, taking full responsibility for collecting, reporting, and remitting global sales tax, VAT, and GST in over 100 jurisdictions." },
+      { question: "Why did Gumroad raise fees to 10%?", answer: "Gumroad moved to a flat 10% fee in 2023 to simplify tiers and fund internal growth. Sellers paying 10% often migrate to Lemon Squeezy to cut fee drag by half." },
+      { question: "Does Lemon Squeezy charge extra for PayPal?", answer: "Yes. Lemon Squeezy applies a 1.5% surcharge when buyers pay with PayPal due to higher processing and foreign exchange charges." },
+      { question: "What is Gumroad Discover's 30% fee?", answer: "If a buyer finds your product via Gumroad's marketplace search or recommendation engine, Gumroad takes 30% of the sale instead of the standard 10%." },
+      { question: "Can I sell recurring subscriptions on both?", answer: "Yes. Both platforms support monthly and annual subscription billing, license key generation, and automated customer invoice receipts." }
+    ]
+  },
+
+  // 11. PayPal Fee Calculator
+  {
+    slug: "paypal-fee-calculator",
+    path: "/paypal-fee-calculator",
+    title: "PayPal Commercial Fee & Reverse Net Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    metaDescription: "Calculate 2026 PayPal Goods & Services fees (3.49% + $0.49), standard checkout rates, and determine exact gross amount to invoice clients.",
+    h1: "PayPal Commercial Transaction & Reverse Fee Calculator",
+    subtitle: "Official 2026 PayPal US merchant schedule: 3.49% + $0.49 standard checkout, invoicing, and reverse net calculations.",
+    targetKeyword: "PayPal Fee Calculator",
+    badge: "Verified 2026 PayPal Merchant Schedule • Invoicing & QR Modes",
+    category: "platform",
+    platformKey: "paypal_us",
+    defaultInputs: {
+      price: 80.00,
+      shippingCharged: 0,
+      discount: 0,
+      cogs: 0,
+      shippingCost: 0,
+      referralFeePercent: 0,
+      listingFeeFixed: 0,
+      processingFeePercent: 3.49,
+      processingFeeFixed: 0.49,
+      affiliatePercent: 0,
+      offsiteAdsPercent: 0,
+      surchargePercent: 0,
+      adSpendCpa: 0,
+      refundRatePercent: 0,
+    },
+    workedExample: {
+      sellingPrice: 80.00,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "PayPal US Commercial Checkout (3.49% + $0.49)",
+      platformFeeAmount: 3.28,
+      adSpend: 0,
+      grossProfitBeforeAds: 76.72,
+      breakEvenRoas: 1.04,
+      netProfit: 76.72,
+      netMargin: 95.90,
+      narrativeSteps: [
+        { step: "Step 1: Transaction Amount", math: "$80.00 Payment Received", explanation: "Commercial checkout or invoice payment." },
+        { step: "Step 2: Percentage Fee Deduction", math: "$80.00 × 3.49% = $2.79", explanation: "Standard US PayPal commercial processing fee." },
+        { step: "Step 3: Fixed Fee Addition", math: "$2.79 + $0.49 = $3.28 Total PayPal Fee", explanation: "Fixed per-transaction assessment." },
+        { step: "Step 4: Reverse Mode (To Receive $500 Net)", math: "($500 + $0.49) ÷ (1 - 0.0349) = $518.59", explanation: "Invoice client $518.59 to receive exactly $500.00 net." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Standard PayPal Checkout (US)", rate2026: "3.49% + $0.49", condition: "Online store checkout & commercial buttons" },
+      { feeType: "PayPal Invoicing", rate2026: "3.49% + $0.49", condition: "Invoices sent directly via PayPal interface" },
+      { feeType: "QR Code (> $10)", rate2026: "1.90% + $0.10", condition: "In-person contactless QR payments" },
+      { feeType: "International Surcharge", rate2026: "+1.50%", condition: "Payments received from buyers outside the US" }
+    ],
+    tacticsList: [
+      { title: "Compare PayPal 3.49% vs Stripe 2.9% Rate Spread", metricImpact: "Save $5.90 per $1,000", description: "Where buyers don't require PayPal balance, prioritize Stripe or Apple Pay to pocket 0.59% in fee savings." },
+      { title: "Use Reverse Invoicing for High-Value Freelance Contracts", metricImpact: "Protect Profit Margin", description: "Ensure service contracts specify that PayPal merchant transaction fees are covered by client when paying via card." }
+    ],
+    faqs: [
+      { question: "What is PayPal's standard commercial fee in 2026?", answer: "PayPal charges 3.49% + $0.49 per transaction for standard US commercial checkout, invoicing, and Goods & Services payments." },
+      { question: "Does PayPal charge fees on Friends & Family payments?", answer: "Personal Friends & Family payments funded with bank accounts or PayPal balance within the US are free, but they do not include Purchase Protection and cannot be used for commercial goods." },
+      { question: "Does PayPal return fees when refunding a customer?", answer: "No. Like Stripe, PayPal retains its fixed and percentage fees when you issue a full or partial refund to a buyer." },
+      { question: "What is PayPal's international transaction fee?", answer: "PayPal adds a 1.50% fee for international payments, bringing the total rate to approximately 4.99% + fixed currency fee." },
+      { question: "How does the reverse PayPal invoice formula work?", answer: "Target Gross = (Target Net + $0.49) ÷ (1 - 0.0349). To receive $500 net, bill ($500 + 0.49) ÷ 0.9651 = $518.59." }
+    ]
+  },
+
+  // 12. TikTok Affiliate Profit Calculator
+  {
+    slug: "tiktok-affiliate-profit-calculator",
+    path: "/tiktok-affiliate-profit-calculator",
+    title: "TikTok Affiliate Profit Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    metaDescription: "Calculate TikTok Shop creator affiliate profit margins, 10%–20% commission splits, creator product sample seeding costs, and platform fees.",
+    h1: "TikTok Shop Creator & Seller Affiliate Margin Tool",
+    subtitle: "Model profitability for creator seeding campaigns: sample costs, affiliate commission rates, and 8% TikTok Shop fees.",
+    targetKeyword: "TikTok Affiliate Profit Calculator",
+    badge: "Creator Economy Financial Suite • Sample Seeding Model",
+    category: "platform",
+    platformKey: "tiktok_affiliate",
+    defaultInputs: {
+      price: 45.00,
+      shippingCharged: 0,
+      discount: 0,
+      cogs: 12.00,
+      shippingCost: 4.50,
+      referralFeePercent: 8.0,
+      listingFeeFixed: 0,
+      processingFeePercent: 0,
+      processingFeeFixed: 0,
+      affiliatePercent: 15.0,
+      offsiteAdsPercent: 0,
+      adSpendCpa: 0,
+      refundRatePercent: 2.0,
+      additionalCostFixed: 2.00,
+    },
+    workedExample: {
+      sellingPrice: 45.00,
+      cogs: 12.00,
+      shipping: 4.50,
+      platformFeeLabel: "8% Referral ($3.60) + 15% Affiliate Cut ($6.75)",
+      platformFeeAmount: 10.35,
+      adSpend: 0,
+      grossProfitBeforeAds: 15.25,
+      breakEvenRoas: 2.95,
+      netProfit: 15.25,
+      netMargin: 33.89,
+      narrativeSteps: [
+        { step: "Step 1: Retail Price", math: "$45.00 Gross Customer Price", explanation: "Price listed in TikTok Shop Creator Showcase." },
+        { step: "Step 2: Platform Commission", math: "$45.00 × 8.0% = $3.60", explanation: "TikTok Shop US marketplace take." },
+        { step: "Step 3: Creator Affiliate Cut", math: "$45.00 × 15.0% = $6.75", explanation: "Commission paid to content creator driving the organic sale." },
+        { step: "Step 4: Sample Seeding Amortization", math: "$2.00 Sample Reserve per Sale", explanation: "Amortizing free creator sample kits across expected affiliate sales volume." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "TikTok Shop Referral Fee", rate2026: "8.0%", condition: "Standard US platform commission" },
+      { feeType: "Competitive Affiliate Commission", rate2026: "15.0% – 20.0%", condition: "Attracts top-tier viral creator content" },
+      { feeType: "Creator Sample Seeding Cost", rate2026: "$8 – $15 / sample", condition: "Wholesale cost + packaging + shipping to creator" }
+    ],
+    tacticsList: [
+      { title: "Vet Creators for Engagement Rate Above 3.5%", metricImpact: "+3x Sample ROI", description: "Send free samples only to creators with consistent recent video view counts rather than vanity follower numbers." },
+      { title: "Set Up 14-Day Performance Bonuses in Affiliate Center", metricImpact: "+50% Video Output", description: "Offer an extra 3% commission kicker if a creator posts at least 3 distinct video hooks within 14 days of delivery." }
+    ],
+    faqs: [
+      { question: "How much affiliate commission should I offer on TikTok Shop?", answer: "Most successful brands offer between 10% and 20%. Products with high gross margins (70%+) often offer 20% to gain aggressive algorithmic traction from top creators." },
+      { question: "How should I budget for creator product samples?", answer: "Factor sample costs into your unit economics. If a sample costs $15 to produce and ship, and each seeded creator generates an average of 10 sales, add $1.50 per unit in amortized sample cost." },
+      { question: "Who pays shipping when sending samples to creators?", answer: "The seller pays for producing and shipping free sample requests approved through the TikTok Shop Seller Center." },
+      { question: "Does the creator earn commission on shipping or tax?", answer: "No. Creator affiliate commissions are strictly calculated on the product selling price (net of discounts)." },
+      { question: "Can I run Spark Ads on creator affiliate videos?", answer: "Yes! Request an ad authorization code from the creator to boost high-converting affiliate videos as Spark Ads in TikTok Ads Manager." }
+    ]
+  },
+
+  // 13. Compare Platform Fees Showdown Hub
+  {
+    slug: "compare-platform-fees",
+    path: "/compare-platform-fees",
+    title: "Compare Platform Fees: TikTok Shop vs Etsy vs Shopify vs Stripe (2026 Verified Rates)",
+    metaDescription: "Side-by-side e-commerce fee comparison. Compare net payouts on TikTok Shop, Etsy, Shopify, Stripe, Gumroad, and Lemon Squeezy on any price.",
+    h1: "2026 E-Commerce Platform Fee Showdown",
+    subtitle: "Interactive side-by-side fee and net margin comparator across major marketplaces, direct stores, and Merchant of Record platforms.",
+    targetKeyword: "Compare E-Commerce Platform Fees",
+    badge: "Multi-Platform Benchmark Engine • Real-Time Comparison",
+    category: "guide",
+    defaultInputs: {
+      price: 50.00,
+      cogs: 12.00,
+      shippingCost: 4.50,
+      adSpendCpa: 10.00,
+    },
+    faqs: [
+      { question: "Which platform has the lowest overall seller fees?", answer: "For direct-to-consumer sales, native Shopify Payments (2.9% + $0.30 on Basic, down to 2.4% on Advanced) and Stripe have the lowest fees. Marketplaces charge more (TikTok Shop 8%, Etsy ~10%+) in exchange for built-in buyer discovery." },
+      { question: "Why do marketplaces charge higher fees than direct stores?", answer: "Marketplaces like Etsy and TikTok Shop invest billions in buyer traffic, app development, and checkout trust, acting as customer acquisition engines rather than just software utilities." },
+      { question: "What is the difference between a payment gateway and a Merchant of Record?", answer: "A payment gateway (Stripe, Shopify Payments) only processes money, leaving global sales tax liability on you. A Merchant of Record (Lemon Squeezy) takes full legal responsibility for calculating, filing, and paying sales tax and VAT globally." },
+      { question: "Can I sell on multiple platforms simultaneously?", answer: "Yes! Multi-channel selling allows you to capture marketplace traffic on TikTok Shop and Etsy while driving high-LTV repeat purchases to your owned Shopify store." },
+      { question: "How often are platform fee schedules updated here?", answer: "Rates are audited and verified against official platform policies bi-annually. All default rates reflect the official October 2026 schedules." }
+    ]
+  },
+
+  // 14. E-Commerce Formulas Guide
+  {
+    slug: "ecommerce-formulas-guide",
+    path: "/ecommerce-formulas-guide",
+    title: "E-Commerce Accounting & ROAS Formula Guide (2026 Reference)",
+    metaDescription: "Comprehensive accounting and media buying formula reference: Gross Margin, Net Margin, Break-Even ROAS, Target CPA, and MER defined.",
+    h1: "E-Commerce Accounting & ROAS Formula Guide",
+    subtitle: "The authoritative mathematical handbook for e-commerce financial metrics, break-even thresholds, and ad campaign formulas.",
+    targetKeyword: "E-Commerce ROAS Formula Guide",
+    badge: "Official Mathematical Specification • Financial Accounting Standard",
+    category: "guide",
+    faqs: [
+      { question: "What is the exact mathematical formula for Break-Even ROAS?", answer: "Break-Even ROAS = Gross Revenue ÷ Gross Profit Before Ads. If Gross Revenue is $50 and Gross Profit Before Ads is $20, Break-Even ROAS = 50 ÷ 20 = 2.50x." },
+      { question: "What is MER and why is it important?", answer: "Marketing Efficiency Ratio (MER) = Total Store Revenue ÷ Total Marketing Ad Spend. Unlike platform-attributed ROAS, MER provides an un-siloed macro view of true blended advertising efficiency." },
+      { question: "How does Contribution Margin differ from Net Margin?", answer: "Contribution Margin measures revenue minus variable costs (COGS, shipping, payment fees, ad spend). Net Margin subtracts fixed overheads (salaries, software subscriptions, office space) as well." },
+      { question: "How do refund reserves alter unit economics?", answer: "Factoring in a 2%–5% refund allowance reduces Gross Profit Before Ads, raising your required Break-Even ROAS and preventing margin compression from customer returns." },
+      { question: "What is Max Allowable CPA?", answer: "Max Allowable CPA equals your Gross Profit Before Ads. Spending more than this amount per customer acquisition guarantees a net financial loss on the first order." }
+    ]
+  },
+
+  // 15. About Us
+  {
+    slug: "about",
+    path: "/about",
+    title: "About Us & 2026 Fee Verification Methodology — E-Commerce Financial Suite",
+    metaDescription: "Learn about our mission, our zero-backend client-side privacy architecture, and how our editorial team verifies 2026 platform fee schedules.",
+    h1: "About Our E-Commerce Financial Tool Suite",
+    subtitle: "Built by e-commerce operators and fintech engineers to give online sellers instant mathematical certainty.",
+    targetKeyword: "About E-Commerce Profit Calculator",
+    badge: "Editorial Integrity • Zero-Data-Collection Architecture",
+    category: "legal",
+    faqs: [
+      { question: "Who built this calculator hub?", answer: "This tool was engineered by veteran e-commerce operators, performance media buyers, and fintech developers who needed accurate, real-time fee modeling without bloated spreadsheets or login walls." },
+      { question: "How do you verify platform fee schedules?", answer: "Our editorial team audits official merchant terms of service, payment processor developer documentation, and regulatory filings every 6 months to ensure rates are 100% current." },
+      { question: "Why is the calculator completely free to use?", answer: "We monetize through non-intrusive display sponsorships and optional premium downloadable spreadsheets ($19 Pro Toolkit). The core browser tool remains free for everyone." },
+      { question: "Is my proprietary store data secure?", answer: "Yes, 100%. All calculations execute entirely within your browser's JavaScript runtime. We never transmit, store, or sell your pricing, costs, or margins." },
+      { question: "How can I suggest a fee update or new platform?", answer: "Use our Contact page to submit platform fee change notices, official policy links, or suggestions for additional marketplace calculators." }
+    ]
+  },
+
+  // 16. Privacy Policy
+  {
+    slug: "privacy-policy",
+    path: "/privacy-policy",
+    title: "Privacy Policy & Cookie Disclosures — E-Commerce Calculator Hub",
+    metaDescription: "Read our comprehensive privacy policy, Google AdSense DoubleClick DART cookie disclosures, and GDPR/CCPA consumer data rights.",
+    h1: "Privacy Policy & Cookie Disclosures",
+    subtitle: "Last Updated: October 21, 2026. Complete transparency regarding cookies, analytics, and advertising compliance.",
+    targetKeyword: "Privacy Policy E-Commerce Calculator",
+    badge: "AdSense & GDPR/CCPA Compliant • Full Transparency",
+    category: "legal",
+    faqs: [
+      { question: "Do you store the numbers I enter into the calculators?", answer: "No. All calculations are processed locally inside your web browser. No financial data, pricing, or product costs are transmitted to our servers." },
+      { question: "What cookies does this website use?", answer: "We use standard performance cookies (Google Analytics 4, Microsoft Clarity) and third-party advertising cookies (Google AdSense) to deliver relevant contextual sponsorships and analyze aggregate traffic." },
+      { question: "What is Google's DoubleClick DART cookie?", answer: "Google uses DART cookies to serve ads to users based on their visits to this site and other sites on the internet. Users may opt out of personalized advertising by visiting Google Ad Settings." },
+      { question: "How can I exercise my GDPR or CCPA rights?", answer: "Because we do not maintain user accounts or store personal identification data, we do not hold profiles of your visits. You can manage cookie preferences directly in your browser settings." },
+      { question: "Do you sell personal information to third parties?", answer: "No. We never sell, rent, or trade visitor information to any third party." }
+    ]
+  },
+
+  // 17. Terms of Service
+  {
+    slug: "terms-of-service",
+    path: "/terms-of-service",
+    title: "Terms of Service & Financial Disclaimer — E-Commerce Calculator Hub",
+    metaDescription: "Terms of service and financial disclaimer: Calculations are informational estimates and do not constitute certified tax or accounting advice.",
+    h1: "Terms of Service & Financial Disclaimer",
+    subtitle: "Last Updated: October 21, 2026. Guidelines for using our calculators, estimates, and financial tools.",
+    targetKeyword: "Terms of Service Financial Disclaimer",
+    badge: "Legal & Liability Framework • Informational Use",
+    category: "legal",
+    faqs: [
+      { question: "Are calculator results guaranteed financial or accounting advice?", answer: "No. All outputs and projections provided on this site are for informational and planning purposes only. They do not constitute formal legal, tax, or financial accounting advice." },
+      { question: "What if a platform changes its fee schedule without notice?", answer: "While we make every effort to maintain accurate 2026 fee schedules, marketplaces may modify terms at any time. We encourage users to verify current official platform agreements." },
+      { question: "Can I use calculations in client reports or presentations?", answer: "Yes, you are welcome to cite and use outputs for internal planning, media planning, and business analysis." },
+      { question: "What are the rules regarding the $19 Pro Toolkit purchase?", answer: "The $19 Pro Toolkit is a digital download provided via our merchant partner. Purchases grant a personal and commercial single-business license to use and modify the spreadsheets." },
+      { question: "How can I report a discrepancy in calculations?", answer: "Please submit discrepancies via our Contact page. Our technical team reviews math reports within 48 business hours." }
+    ]
+  },
+
+  // 18. Contact Us
+  {
+    slug: "contact",
+    path: "/contact",
+    title: "Contact Us & Fee Schedule Feedback — E-Commerce Calculator Hub",
+    metaDescription: "Contact the engineering and editorial team. Submit platform fee updates, report bugs, or inquire about sponsorship opportunities.",
+    h1: "Contact Our Engineering & Editorial Team",
+    subtitle: "Have a question, feedback, or notice a platform fee update? Get in touch with our team.",
+    targetKeyword: "Contact E-Commerce Calculator",
+    badge: "Direct Support • 48-Hour Response Time",
+    category: "legal",
+    faqs: [
+      { question: "How quickly do you respond to inquiries?", answer: "Our team typically responds to contact submissions and fee adjustment notices within 24 to 48 business hours." },
+      { question: "How do I report a recent fee change by a marketplace?", answer: "Include a link to the official platform announcement or policy documentation in your message so our editorial team can verify and push updates across all 18 routes." },
+      { question: "Are you open to custom tool development or partnerships?", answer: "Yes! Reach out with your company details and partnership proposal using the contact form." },
+      { question: "Where is support handled for the $19 Pro Toolkit?", answer: "Customer support for the Pro Toolkit is handled directly by our product team via the email address on your purchase receipt." },
+      { question: "Can I advertise on this site?", answer: "Yes. We offer contextual sponsorship slots for reputable e-commerce software, 3PL fulfillment services, and merchant tools." }
+    ]
+  }
+];

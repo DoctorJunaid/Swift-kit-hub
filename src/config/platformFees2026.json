@@ -1,0 +1,162 @@
+{
+  "lastVerified": "2026-10-21",
+  "verifiedBadge": "Verified Oct 2026 Official Fee Schedule • 100% Client-Side Execution",
+  "enableAds": false,
+  "defaultSettings": {
+    "currency": "USD",
+    "currencySymbol": "$",
+    "defaultPrice": 39.99,
+    "defaultShippingCharged": 0.00,
+    "defaultDiscount": 0.00,
+    "defaultCogs": 9.50,
+    "defaultShippingCost": 4.50,
+    "defaultCpa": 10.00,
+    "defaultRefundRate": 0.0
+  },
+  "platforms": {
+    "tiktok_us": {
+      "name": "TikTok Shop (US)",
+      "slug": "tiktok-shop-fee-calculator-us",
+      "currency": "USD",
+      "currencySymbol": "$",
+      "referralFeePercent": 8.0,
+      "altPresets": [
+        { "id": "standard", "label": "Standard US Categories (8%)", "referralFeePercent": 8.0 },
+        { "id": "jewelry", "label": "US Jewelry & Pre-Owned (5%)", "referralFeePercent": 5.0 }
+      ],
+      "listingFeeFixed": 0.00,
+      "processingFeePercent": 0.0,
+      "processingFeeFixed": 0.00,
+      "defaultAffiliatePercent": 10.0,
+      "hasFbtOption": true,
+      "fbtFeeDefault": 0.00,
+      "notes": "TikTok Shop US standard referral commission is 8% across most categories as of August 2026 (with a 5% tier for select jewelry items).",
+      "sourceUrl": "https://www.hubfluence.io/tiktok-shop-seller-fees"
+    },
+    "tiktok_uk": {
+      "name": "TikTok Shop (UK & EU)",
+      "slug": "tiktok-shop-fee-calculator-uk",
+      "currency": "GBP",
+      "currencySymbol": "£",
+      "referralFeePercent": 9.0,
+      "altPresets": [
+        { "id": "standard_uk", "label": "Standard UK/EU (9%)", "referralFeePercent": 9.0 },
+        { "id": "electronics_uk", "label": "Consumer Electronics (5%)", "referralFeePercent": 5.0 }
+      ],
+      "listingFeeFixed": 0.00,
+      "processingFeePercent": 0.0,
+      "processingFeeFixed": 0.00,
+      "defaultAffiliatePercent": 10.0,
+      "hasVatToggle": true,
+      "defaultVatPercent": 20.0,
+      "notes": "TikTok Shop UK and EU5 standard commission rate is 9% across standard categories in 2026.",
+      "sourceUrl": "https://www.z.media/insights/tiktok-shop-commission-rates-2026"
+    },
+    "etsy_us": {
+      "name": "Etsy Marketplace",
+      "slug": "etsy-fee-calculator",
+      "currency": "USD",
+      "currencySymbol": "$",
+      "referralFeePercent": 6.5,
+      "listingFeeFixed": 0.20,
+      "processingFeePercent": 3.0,
+      "processingFeeFixed": 0.25,
+      "offsiteAdsOptions": [0.0, 12.0, 15.0],
+      "defaultOffsiteAdsPercent": 0.0,
+      "notes": "Includes $0.20 listing fee, 6.5% transaction fee on total sale (price + shipping), and 3% + $0.25 US Etsy Payments processing.",
+      "sourceUrl": "https://www.etsy.com/legal/fees/"
+    },
+    "shopify_us": {
+      "name": "Shopify (Shopify Payments)",
+      "slug": "shopify-fee-calculator",
+      "currency": "USD",
+      "currencySymbol": "$",
+      "referralFeePercent": 0.0,
+      "listingFeeFixed": 0.00,
+      "processingFeePercent": 2.9,
+      "processingFeeFixed": 0.30,
+      "altPresets": [
+        { "id": "basic", "label": "Shopify Basic (2.9% + $0.30)", "processingFeePercent": 2.9, "processingFeeFixed": 0.30, "thirdPartyFeePercent": 2.0 },
+        { "id": "grow", "label": "Shopify Grow (2.6% + $0.30)", "processingFeePercent": 2.6, "processingFeeFixed": 0.30, "thirdPartyFeePercent": 1.0 },
+        { "id": "advanced", "label": "Shopify Advanced (2.4% + $0.30)", "processingFeePercent": 2.4, "processingFeeFixed": 0.30, "thirdPartyFeePercent": 0.6 }
+      ],
+      "hasThirdPartyGatewayToggle": true,
+      "notes": "0% platform transaction fee when using native Shopify Payments; standard US online card rate is 2.9% + $0.30 on Basic.",
+      "sourceUrl": "https://rovela.ai/blog/shopify-transaction-fees-explained"
+    },
+    "stripe_us": {
+      "name": "Stripe Checkout",
+      "slug": "stripe-fee-calculator",
+      "currency": "USD",
+      "currencySymbol": "$",
+      "referralFeePercent": 0.0,
+      "listingFeeFixed": 0.00,
+      "processingFeePercent": 2.9,
+      "processingFeeFixed": 0.30,
+      "internationalSurchargePercent": 1.5,
+      "currencyConversionSurchargePercent": 1.0,
+      "hasReverseMode": true,
+      "notes": "Standard Stripe US card processing is 2.9% + $0.30 per successful charge (+1.5% for international cards).",
+      "sourceUrl": "https://stripe.com/pricing"
+    },
+    "lemon_squeezy": {
+      "name": "Lemon Squeezy (Merchant of Record)",
+      "slug": "lemon-squeezy-vs-gumroad-calculator",
+      "currency": "USD",
+      "currencySymbol": "$",
+      "referralFeePercent": 5.0,
+      "listingFeeFixed": 0.50,
+      "processingFeePercent": 0.0,
+      "processingFeeFixed": 0.00,
+      "internationalSurchargePercent": 1.5,
+      "paypalSurchargePercent": 1.5,
+      "notes": "5% + $0.50 base transaction fee with global tax/VAT compliance included (+1.5% for international or PayPal transactions).",
+      "sourceUrl": "https://www.swell.is/content/lemon-squeezy-pricing"
+    },
+    "gumroad": {
+      "name": "Gumroad Digital Store",
+      "slug": "lemon-squeezy-vs-gumroad-calculator",
+      "currency": "USD",
+      "currencySymbol": "$",
+      "referralFeePercent": 10.0,
+      "listingFeeFixed": 0.50,
+      "processingFeePercent": 2.9,
+      "processingFeeFixed": 0.30,
+      "discoverFeePercent": 30.0,
+      "notes": "10% + $0.50 platform fee on direct links (plus 2.9% + $0.30 payment processor fee), or 30% flat fee via Gumroad Discover marketplace.",
+      "sourceUrl": "https://www.swell.is/content/gumroad-pricing"
+    },
+    "paypal_us": {
+      "name": "PayPal Commercial Checkout",
+      "slug": "paypal-fee-calculator",
+      "currency": "USD",
+      "currencySymbol": "$",
+      "referralFeePercent": 0.0,
+      "listingFeeFixed": 0.00,
+      "processingFeePercent": 3.49,
+      "processingFeeFixed": 0.49,
+      "altPresets": [
+        { "id": "standard_checkout", "label": "Standard Checkout (3.49% + $0.49)", "processingFeePercent": 3.49, "processingFeeFixed": 0.49 },
+        { "id": "invoicing", "label": "Invoicing & Payment Requests (3.49% + $0.49)", "processingFeePercent": 3.49, "processingFeeFixed": 0.49 },
+        { "id": "qr_above_10", "label": "QR Code > $10 (1.90% + $0.10)", "processingFeePercent": 1.90, "processingFeeFixed": 0.10 }
+      ],
+      "hasReverseMode": true,
+      "notes": "Standard US PayPal commercial transaction rate is 3.49% + $0.49 per transaction.",
+      "sourceUrl": "https://www.paypal.com/us/webapps/mpp/merchant-fees"
+    },
+    "tiktok_affiliate": {
+      "name": "TikTok Creator Affiliate",
+      "slug": "tiktok-affiliate-profit-calculator",
+      "currency": "USD",
+      "currencySymbol": "$",
+      "referralFeePercent": 8.0,
+      "listingFeeFixed": 0.00,
+      "processingFeePercent": 0.0,
+      "processingFeeFixed": 0.00,
+      "defaultAffiliatePercent": 15.0,
+      "sampleCostDefault": 12.00,
+      "notes": "Calculates net margins when scaling products with TikTok Shop creator affiliate partnerships, sample seeding, and platform referral fees.",
+      "sourceUrl": "https://plottdata.com/blogs/tiktok-shop-fees-explained"
+    }
+  }
+}

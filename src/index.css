@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-slate-900 font-sans min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-900;
+  }
+
+  /* Force Clean Tabular Numerals in Inter on all financial and numeric displays */
+  .tabular-nums,
+  input[type="number"],
+  .font-mono {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.15s ease-out forwards;
+}
+
+/* Print Optimization for PDF Export */
+@media print {
+  header, footer, .pro-upsell, .ad-slot, button {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .bg-surface, .bg-canvas {
+    background: white !important;
+    border: 1px solid #ccc !important;
+  }
+}
