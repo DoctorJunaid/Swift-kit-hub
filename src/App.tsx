@@ -98,87 +98,85 @@ export const App: React.FC = () => {
         onOpenProModal={() => setIsProModalOpen(true)}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-        {/* Route Branching */}
-        {matchedCategory ? (
-          <CategoryHubPage category={matchedCategory} />
-        ) : comingSoonMatch ? (
-          <ComingSoonToolPage
-            tool={comingSoonMatch.tool}
-            categorySlug={comingSoonMatch.categorySlug}
-          />
-        ) : currentPath === '/' ? (
+      {currentPath === '/' ? (
+        <main className="flex-1 w-full">
           <HomePage />
-        ) : activeRoute.slug === 'compare-platform-fees' ? (
-          <ComparePlatformFeesPage route={activeRoute} currencySymbol={activeSymbol} />
-        ) : activeRoute.slug === 'ecommerce-formulas-guide' ? (
-          <EcommerceFormulasGuidePage route={activeRoute} currencySymbol={activeSymbol} />
-        ) : activeRoute.slug === 'about' ? (
-          <AboutPage route={activeRoute} currencySymbol={activeSymbol} />
-        ) : activeRoute.slug === 'privacy-policy' ? (
-          <PrivacyPolicyPage route={activeRoute} currencySymbol={activeSymbol} />
-        ) : activeRoute.slug === 'terms-of-service' ? (
-          <TermsPage route={activeRoute} currencySymbol={activeSymbol} />
-        ) : activeRoute.slug === 'contact' ? (
-          <ContactPage route={activeRoute} currencySymbol={activeSymbol} />
-        ) : (
-          /* Tool-First Landing Page Layout (Tool Above-the-fold, Text/Info Below) */
-          <div>
-            {/* Breadcrumb Navigation */}
-            <Breadcrumbs
-              items={[
-                { label: parentCategory.name, path: parentCategory.path },
-                { label: activeRoute.targetKeyword || activeRoute.h1 }
-              ]}
+        </main>
+      ) : (
+        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+          {/* Route Branching */}
+          {matchedCategory ? (
+            <CategoryHubPage category={matchedCategory} />
+          ) : comingSoonMatch ? (
+            <ComingSoonToolPage
+              tool={comingSoonMatch.tool}
+              categorySlug={comingSoonMatch.categorySlug}
             />
+          ) : activeRoute.slug === 'compare-platform-fees' ? (
+            <ComparePlatformFeesPage route={activeRoute} currencySymbol={activeSymbol} />
+          ) : activeRoute.slug === 'ecommerce-formulas-guide' ? (
+            <EcommerceFormulasGuidePage route={activeRoute} currencySymbol={activeSymbol} />
+          ) : activeRoute.slug === 'about' ? (
+            <AboutPage route={activeRoute} currencySymbol={activeSymbol} />
+          ) : activeRoute.slug === 'privacy-policy' ? (
+            <PrivacyPolicyPage route={activeRoute} currencySymbol={activeSymbol} />
+          ) : activeRoute.slug === 'terms-of-service' ? (
+            <TermsPage route={activeRoute} currencySymbol={activeSymbol} />
+          ) : activeRoute.slug === 'contact' ? (
+            <ContactPage route={activeRoute} currencySymbol={activeSymbol} />
+          ) : (
+            /* Tool-First Landing Page Layout (Tool Above-the-fold, Text/Info Below) */
+            <div>
+              {/* Breadcrumb Navigation */}
+              <Breadcrumbs
+                items={[
+                  { label: parentCategory.name, path: parentCategory.path },
+                  { label: activeRoute.targetKeyword || activeRoute.h1 }
+                ]}
+              />
 
-            {/* Compact Tool Header (No bloated margins, tool immediately visible) */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200">
-              <div>
-                <div className="flex items-center space-x-2 mb-1">
-                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[10px] font-medium">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span>{activeRoute.badge || '2026 Verified'}</span>
-                  </span>
-                  <span className="text-slate-300 text-xs">•</span>
-                  <span className="text-xs text-slate-500 font-normal">100% Client-Side Math</span>
+              {/* Compact Tool Header (No bloated margins, tool immediately visible) */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200">
+                <div>
+                  <div className="flex items-center space-x-2 mb-1">
+                    <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[10px] font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span>{activeRoute.badge || '2026 Verified'}</span>
+                    </span>
+                    <span className="text-slate-300 text-xs">•</span>
+                    <span className="text-xs text-slate-500 font-normal">100% Client-Side Math</span>
+                  </div>
+                  <h1 className="text-2xl sm:text-3xl font-light text-slate-900 tracking-tight font-sans">
+                    {activeRoute.h1}
+                  </h1>
+                  <p className="text-xs sm:text-sm text-slate-500 font-normal mt-0.5 max-w-2xl">
+                    {activeRoute.subtitle}
+                  </p>
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-light text-slate-900 tracking-tight font-sans">
-                  {activeRoute.h1}
-                </h1>
-                <p className="text-xs sm:text-sm text-slate-500 font-normal mt-0.5 max-w-2xl">
-                  {activeRoute.subtitle}
-                </p>
+
+                {/* Quick Platform Switcher Dropdown / Chip */}
+                <div className="flex items-center space-x-2 shrink-0">
+                  <a
+                    href={parentCategory.path}
+                    className="text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg px-3 py-1.5 transition-colors shadow-2xs"
+                  >
+                    All {parentCategory.name.split(' ')[0]} Tools →
+                  </a>
+                </div>
               </div>
 
-              {/* Quick Platform Switcher Dropdown / Chip */}
-              <div className="flex items-center space-x-2 shrink-0">
-                <a
-                  href={parentCategory.path}
-                  className="text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg px-3 py-1.5 transition-colors shadow-2xs"
-                >
-                  All {parentCategory.name.split(' ')[0]} Tools →
-                </a>
-              </div>
+              {/* Tool-First: Universal Calculator Immediately Rendered Above The Fold */}
+              <UniversalCalculator route={activeRoute} currencySymbol={activeSymbol} />
+
+              {/* In-Content Ad Placement (CLS Safe) */}
+              <AdSlot position="mid-results" />
+
+              {/* Explanatory Content, Formulas, Fee Tables, and FAQs (Neatly Organised Below) */}
+              <BentoSeoSection route={activeRoute} currencySymbol={activeSymbol} />
             </div>
-
-            {/* Tool-First: Universal Calculator Immediately Rendered Above The Fold */}
-            <UniversalCalculator route={activeRoute} currencySymbol={activeSymbol} />
-
-            {/* In-Content Ad Placement (CLS Safe) */}
-            <AdSlot position="mid-results" />
-
-            {/* Explanatory Content, Formulas, Fee Tables, and FAQs (Neatly Organised Below) */}
-            <BentoSeoSection route={activeRoute} currencySymbol={activeSymbol} />
-          </div>
-        )}
-
-        {/* Freemium Digital Product Upsell Card */}
-        <ProUpsellCard
-          toolSlug={activeRoute.slug}
-          onOpenPreview={() => setIsProModalOpen(true)}
-        />
-      </main>
+          )}
+        </main>
+      )}
 
       {/* Footer */}
       <Footer />
