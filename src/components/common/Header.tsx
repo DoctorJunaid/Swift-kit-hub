@@ -7,8 +7,7 @@ import {
   ArrowRight,
   Check,
   Menu,
-  X,
-  Sparkles
+  X
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -203,13 +202,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-50 bg-[#001e1d] text-white">
-      {/* 1. Top Announcement Bar (Olive/Moss Green from Ruul reference) */}
-      <div className="bg-[#667f64] text-white text-[11px] font-medium py-1 px-4 text-center tracking-wide flex items-center justify-center space-x-2">
-        <Sparkles className="w-3.5 h-3.5 text-white/90" />
-        <span>Official 2026 E-Commerce Fee Schedules & Unit Economics Models • 100% Client-Side Privacy</span>
-      </div>
-
-      {/* 2. Main Navigation Bar */}
+      {/* 1. Main Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
         
         {/* Brand Logo & Geometric Icon */}
@@ -398,7 +391,7 @@ export const Header: React.FC<HeaderProps> = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="hidden lg:block fixed inset-0 top-[100px] bg-black/40 backdrop-blur-2xs z-30"
+              className="hidden lg:block fixed inset-0 top-[72px] bg-black/40 backdrop-blur-2xs z-30"
               onClick={() => setActiveMenu(null)}
             />
 
@@ -419,17 +412,17 @@ export const Header: React.FC<HeaderProps> = ({
                 {/* MENU VARIANT 1: Solutions Overview */}
                 {activeMenu === 'solutions' && (
                   <div className="grid grid-cols-4 gap-5">
-                    {/* Card 1: Featured Dark Green Card */}
+                    {/* Card 1: Featured Card (Changes from Green to White on hover) */}
                     <a
                       href="/"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-[#003e39] text-white rounded-2xl p-6 flex flex-col justify-between h-[360px] group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl relative overflow-hidden"
+                      className="bg-[#003e39] text-white rounded-2xl p-6 border border-transparent hover:border-slate-200/60 flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-white hover:shadow-md relative overflow-hidden"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-white mb-2">
+                        <h3 className="text-2xl font-medium tracking-tight text-white group-hover:text-[#001e1d] transition-colors mb-2">
                           Break-Even ROAS
                         </h3>
-                        <p className="text-xs text-emerald-100/75 leading-relaxed font-normal">
+                        <p className="text-xs text-emerald-100/75 group-hover:text-slate-500 transition-colors leading-relaxed font-normal">
                           Interactive media attribution and unit economics calculation engine.
                         </p>
                       </div>
@@ -442,16 +435,16 @@ export const Header: React.FC<HeaderProps> = ({
                     <a
                       href="/category/ecommerce-shopify-calculators"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 flex flex-col justify-between h-[360px] group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl relative overflow-hidden text-left"
+                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] mb-2 group-hover:text-emerald-700 transition-colors">
+                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
                           Marketplace Fees
                         </h3>
-                        <p className="text-xs text-slate-500 leading-relaxed font-normal">
+                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
                           2026 take-rate schedules for Shopify, TikTok Shop, Etsy, and Stripe.
                         </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white text-[10px] font-semibold tracking-wider uppercase">
+                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
                           Live Audits
                         </span>
                       </div>
@@ -464,16 +457,16 @@ export const Header: React.FC<HeaderProps> = ({
                     <a
                       href="/cpm-cpc-ctr-calculator"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 flex flex-col justify-between h-[360px] group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl relative overflow-hidden text-left"
+                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] mb-2 group-hover:text-emerald-700 transition-colors">
+                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
                           Ad Spend & CTR
                         </h3>
-                        <p className="text-xs text-slate-500 leading-relaxed font-normal">
+                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
                           High-precision CPM, CPC, and CTR analytics for TikTok & Meta advertisers.
                         </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white text-[10px] font-semibold tracking-wider uppercase">
+                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
                           Instant Math
                         </span>
                       </div>
@@ -486,16 +479,16 @@ export const Header: React.FC<HeaderProps> = ({
                     <a
                       href="/category/marketing-advertising-calculators"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 flex flex-col justify-between h-[360px] group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl relative overflow-hidden text-left"
+                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] mb-2 group-hover:text-emerald-700 transition-colors">
+                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
                           All 10 Suites
                         </h3>
-                        <p className="text-xs text-slate-500 leading-relaxed font-normal">
+                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
                           Explore 71 planned tools across PDF, SEO, Developer utilities, and business math.
                         </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#003e39] text-[10px] font-semibold tracking-wider uppercase">
+                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#003e39] group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
                           Full Catalog
                         </span>
                       </div>
@@ -509,17 +502,17 @@ export const Header: React.FC<HeaderProps> = ({
                 {/* MENU VARIANT 2: Marketing & Advertising Calculators */}
                 {activeMenu === 'marketing' && (
                   <div className="grid grid-cols-4 gap-5">
-                    {/* Card 1: Featured Dark Green Card */}
+                    {/* Card 1: Featured Dark Green Card (Changes from Green to White on hover) */}
                     <a
                       href="/roas-calculator"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-[#003e39] text-white rounded-2xl p-6 flex flex-col justify-between h-[360px] group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl relative overflow-hidden"
+                      className="bg-[#003e39] text-white rounded-2xl p-6 border border-transparent hover:border-slate-200/60 flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-white hover:shadow-md relative overflow-hidden"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-white mb-2">
+                        <h3 className="text-2xl font-medium tracking-tight text-white group-hover:text-[#001e1d] transition-colors mb-2">
                           ROAS Calculator
                         </h3>
-                        <p className="text-xs text-emerald-100/75 leading-relaxed font-normal">
+                        <p className="text-xs text-emerald-100/75 group-hover:text-slate-500 transition-colors leading-relaxed font-normal">
                           Calculate target return on ad spend and gross margin with real-time feedback.
                         </p>
                       </div>
@@ -532,16 +525,16 @@ export const Header: React.FC<HeaderProps> = ({
                     <a
                       href="/"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 flex flex-col justify-between h-[360px] group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl relative overflow-hidden text-left"
+                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] mb-2 group-hover:text-emerald-700 transition-colors">
+                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
                           Break-Even Floor
                         </h3>
-                        <p className="text-xs text-slate-500 leading-relaxed font-normal">
+                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
                           Identify your exact zero-profit multiplier so you never spend media at a loss.
                         </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white text-[10px] font-semibold tracking-wider uppercase">
+                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
                           Benchmark
                         </span>
                       </div>
@@ -554,16 +547,16 @@ export const Header: React.FC<HeaderProps> = ({
                     <a
                       href="/cpm-cpc-ctr-calculator"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 flex flex-col justify-between h-[360px] group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl relative overflow-hidden text-left"
+                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] mb-2 group-hover:text-emerald-700 transition-colors">
+                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
                           CPM, CPC & CTR
                         </h3>
-                        <p className="text-xs text-slate-500 leading-relaxed font-normal">
+                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
                           Diagnostic math for click-through rate, cost per mille, and creative efficiency.
                         </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white text-[10px] font-semibold tracking-wider uppercase">
+                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
                           Live Tool
                         </span>
                       </div>
@@ -576,16 +569,16 @@ export const Header: React.FC<HeaderProps> = ({
                     <a
                       href="/category/marketing-advertising-calculators"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 flex flex-col justify-between h-[360px] group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl relative overflow-hidden text-left"
+                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] mb-2 group-hover:text-emerald-700 transition-colors">
+                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
                           CPA & Lead Cost
                         </h3>
-                        <p className="text-xs text-slate-500 leading-relaxed font-normal">
+                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
                           Customer acquisition cost modeling and conversion rate budgeting for growth teams.
                         </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-semibold tracking-wider uppercase">
+                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
                           Roadmap
                         </span>
                       </div>
@@ -599,17 +592,17 @@ export const Header: React.FC<HeaderProps> = ({
                 {/* MENU VARIANT 3: E-Commerce & Marketplace Fees */}
                 {activeMenu === 'ecommerce' && (
                   <div className="grid grid-cols-4 gap-5">
-                    {/* Card 1: Featured Dark Green Card */}
+                    {/* Card 1: Featured Dark Green Card (Changes from Green to White on hover) */}
                     <a
                       href="/shopify-fee-calculator"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-[#003e39] text-white rounded-2xl p-6 flex flex-col justify-between h-[360px] group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl relative overflow-hidden"
+                      className="bg-[#003e39] text-white rounded-2xl p-6 border border-transparent hover:border-slate-200/60 flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-white hover:shadow-md relative overflow-hidden"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-white mb-2">
+                        <h3 className="text-2xl font-medium tracking-tight text-white group-hover:text-[#001e1d] transition-colors mb-2">
                           Shopify Fees
                         </h3>
-                        <p className="text-xs text-emerald-100/75 leading-relaxed font-normal">
+                        <p className="text-xs text-emerald-100/75 group-hover:text-slate-500 transition-colors leading-relaxed font-normal">
                           Simulate order volume, transaction rates, app overhead, and net seller payout.
                         </p>
                       </div>
@@ -622,16 +615,16 @@ export const Header: React.FC<HeaderProps> = ({
                     <a
                       href="/tiktok-shop-fee-calculator-us"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 flex flex-col justify-between h-[360px] group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl relative overflow-hidden text-left"
+                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] mb-2 group-hover:text-emerald-700 transition-colors">
+                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
                           TikTok Shop
                         </h3>
-                        <p className="text-xs text-slate-500 leading-relaxed font-normal">
+                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
                           Official 2026 referral fees, transaction take-rates, and creator affiliate cuts.
                         </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white text-[10px] font-semibold tracking-wider uppercase">
+                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
                           US & UK
                         </span>
                       </div>
@@ -644,16 +637,16 @@ export const Header: React.FC<HeaderProps> = ({
                     <a
                       href="/etsy-fee-calculator"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 flex flex-col justify-between h-[360px] group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl relative overflow-hidden text-left"
+                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] mb-2 group-hover:text-emerald-700 transition-colors">
+                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
                           Etsy Seller Audit
                         </h3>
-                        <p className="text-xs text-slate-500 leading-relaxed font-normal">
+                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
                           6.5% transaction cuts, listing fees, and payment processing breakdown.
                         </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white text-[10px] font-semibold tracking-wider uppercase">
+                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
                           Live
                         </span>
                       </div>
@@ -666,16 +659,16 @@ export const Header: React.FC<HeaderProps> = ({
                     <a
                       href="/stripe-fee-calculator"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 flex flex-col justify-between h-[360px] group transition-all duration-200 hover:-translate-y-1 hover:shadow-xl relative overflow-hidden text-left"
+                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] mb-2 group-hover:text-emerald-700 transition-colors">
+                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
                           Stripe Invoice
                         </h3>
-                        <p className="text-xs text-slate-500 leading-relaxed font-normal">
+                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
                           Reverse fee calculator to ensure you charge clients the exact required net amount.
                         </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white text-[10px] font-semibold tracking-wider uppercase">
+                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
                           Live
                         </span>
                       </div>
