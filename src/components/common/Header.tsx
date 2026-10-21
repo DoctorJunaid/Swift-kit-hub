@@ -330,13 +330,13 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-50 bg-[#001e1d] text-white">
       {/* 1. Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-22 sm:h-24 py-4 sm:py-5 min-h-[88px] sm:min-h-[96px] flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 py-2.5 sm:py-3 min-h-[80px] flex items-center justify-between">
         
         {/* Brand Logo & Geometric Icon */}
         <div className="flex items-center space-x-10">
           <a
             href="/"
-            className="flex items-center space-x-3.5 text-white transition-opacity hover:opacity-90 py-1"
+            className="flex items-center space-x-3.5 text-white transition-opacity hover:opacity-90 py-0.5"
           >
             {/* Minimalist Ruul-Style Geometric Slash Logo */}
             <svg className="w-8 h-8 text-white shrink-0" viewBox="0 0 28 28" fill="none">
@@ -367,7 +367,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setCurrencyOpen(false);
                   setActiveMenu(activeMenu === 'solutions' ? null : 'solutions');
                 }}
-                className={`flex items-center space-x-1.5 py-3 text-[15px] font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
+                className={`flex items-center space-x-1.5 py-2 text-[15px] font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
                   activeMenu === 'solutions' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'
                 }`}
                 aria-expanded={activeMenu === 'solutions'}
@@ -388,7 +388,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setCurrencyOpen(false);
                   setActiveMenu(activeMenu === 'marketing' ? null : 'marketing');
                 }}
-                className={`flex items-center space-x-1.5 py-3 text-[15px] font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
+                className={`flex items-center space-x-1.5 py-2 text-[15px] font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
                   activeMenu === 'marketing' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'
                 }`}
                 aria-expanded={activeMenu === 'marketing'}
@@ -409,7 +409,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setCurrencyOpen(false);
                   setActiveMenu(activeMenu === 'ecommerce' ? null : 'ecommerce');
                 }}
-                className={`flex items-center space-x-1.5 py-3 text-[15px] font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
+                className={`flex items-center space-x-1.5 py-2 text-[15px] font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
                   activeMenu === 'ecommerce' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'
                 }`}
                 aria-expanded={activeMenu === 'ecommerce'}
@@ -422,7 +422,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Item 4: Compare Fees (Direct Link, NO background) */}
             <a
               href="/compare-platform-fees"
-              className="py-3 text-[15px] font-medium text-white/80 hover:text-white transition-colors bg-transparent hover:bg-transparent"
+              className="py-2 text-[15px] font-medium text-white/80 hover:text-white transition-colors bg-transparent hover:bg-transparent"
             >
               Fee Schedules
             </a>
@@ -430,17 +430,17 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Item 5: Formulas Guide (Direct Link, NO background) */}
             <a
               href="/ecommerce-formulas-guide"
-              className="py-3 text-[15px] font-medium text-white/80 hover:text-white transition-colors bg-transparent hover:bg-transparent"
+              className="py-2 text-[15px] font-medium text-white/80 hover:text-white transition-colors bg-transparent hover:bg-transparent"
             >
               Formulas Guide
             </a>
           </nav>
         </div>
 
-        {/* Right Actions: Currency Selector & Pro Button */}
-        <div className="flex items-center space-x-4">
+        {/* Right Actions: Currency Selector */}
+        <div className="flex items-center space-x-3">
           
-          {/* Currency Dropdown (Clean rounded pill with real-world flag) */}
+          {/* Currency Dropdown (Clean, no background, no border) */}
           <div ref={currencyRef} className="relative">
             <button
               type="button"
@@ -448,14 +448,14 @@ export const Header: React.FC<HeaderProps> = ({
                 setActiveMenu(null);
                 setCurrencyOpen(!currencyOpen);
               }}
-              className="flex items-center space-x-2 px-3.5 py-2 text-xs font-medium text-white/90 hover:text-white rounded-full border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 cursor-pointer shadow-xs"
+              className="flex items-center space-x-2 px-2 py-1.5 text-xs font-medium text-white/90 hover:text-white transition-colors cursor-pointer bg-transparent hover:bg-transparent border-0 focus-visible:outline-none"
               aria-label="Select Currency"
               aria-expanded={currencyOpen}
             >
               <currentCurrencyObj.Flag className="w-4 h-3 rounded-[2px]" />
-              <span className="font-semibold text-emerald-300">{currentCurrencyObj.symbol}</span>
+              <span className="font-semibold text-white">{currentCurrencyObj.symbol}</span>
               <span className="text-white/90 font-medium">{currentCurrencyObj.code}</span>
-              <ChevronDown className={`w-3 h-3 text-white/50 transition-transform duration-150 ${currencyOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-3 h-3 text-white/60 transition-transform duration-150 ${currencyOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {/* Currency Dropdown Popover */}
@@ -494,7 +494,7 @@ export const Header: React.FC<HeaderProps> = ({
                             <div>
                               <div className="flex items-center space-x-1.5">
                                 <span className="font-medium text-white">{c.code}</span>
-                                <span className="text-emerald-300 font-semibold text-[11px]">({c.symbol.trim()})</span>
+                                <span className="text-white/80 font-medium text-[11px]">({c.symbol.trim()})</span>
                               </div>
                               <span className="text-[10px] text-white/50 block leading-tight">{c.name}</span>
                             </div>
@@ -508,23 +508,6 @@ export const Header: React.FC<HeaderProps> = ({
               )}
             </AnimatePresence>
           </div>
-
-          {/* Pro Seller Toolkit CTA Pill with improved border-radius & styling */}
-          <button
-            onClick={onOpenProModal}
-            className="hidden sm:inline-flex items-center space-x-2.5 px-4 py-2.5 bg-white hover:bg-emerald-50 text-[#001e1d] font-semibold text-xs rounded-full border border-white/80 shadow-sm hover:shadow-md transition-all cursor-pointer group active:scale-[0.98]"
-          >
-            <span className="flex items-center space-x-1.5 tracking-tight">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
-              </span>
-              <span>Pro Toolkit</span>
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#001e1d] text-emerald-300 text-[11px] font-bold tracking-tight group-hover:bg-[#003e39] transition-colors">
-              $19
-            </span>
-          </button>
 
           {/* Mobile Hamburger Button */}
           <button
@@ -546,7 +529,7 @@ export const Header: React.FC<HeaderProps> = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="hidden lg:block fixed inset-0 top-[88px] sm:top-[96px] bg-black/40 backdrop-blur-2xs z-30"
+              className="hidden lg:block fixed inset-0 top-[80px] bg-black/40 backdrop-blur-2xs z-30"
               onClick={() => setActiveMenu(null)}
             />
 
@@ -868,21 +851,6 @@ export const Header: React.FC<HeaderProps> = ({
               <a href="/category/ecommerce-shopify-calculators" className="py-1 text-white/90 hover:text-white">Marketplace Fee Calculators</a>
               <a href="/compare-platform-fees" className="py-1 text-white/90 hover:text-white">Compare Platform Fees</a>
               <a href="/ecommerce-formulas-guide" className="py-1 text-white/90 hover:text-white">Formulas & Tactics Guide</a>
-            </div>
-
-            <div className="pt-2">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenProModal();
-                }}
-                className="w-full py-3 bg-white text-[#001e1d] text-xs font-semibold rounded-full text-center cursor-pointer shadow-sm hover:bg-emerald-50 transition-colors flex items-center justify-center space-x-2"
-              >
-                <span>Get Pro Seller Toolkit</span>
-                <span className="px-2 py-0.5 rounded-full bg-[#001e1d] text-emerald-300 text-[11px] font-bold">
-                  $19
-                </span>
-              </button>
             </div>
           </motion.div>
         )}
