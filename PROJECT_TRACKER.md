@@ -117,5 +117,7 @@ A transparent, living document tracking the development, layout optimization, an
 - [x] **Coming Soon Page Template**: Built in `src/components/common/ComingSoonToolPage.tsx`.
 - [x] **Category Hub Pages**: View all tools per category with status filters (`Live` / `Coming Soon`).
 - [x] **Tool-First Layout Streamlining**: Removed excessive hero margins on active tools so the calculator is immediately above the fold, with FAQs and guides positioned neatly below.
-- [x] **Routing Integration**: Wired up category routes (`/category/:slug`) and coming-soon tool routes in `App.tsx` and pre-rendering script.
 - [x] **Anti-AI-UI Design Standard**: Applied Inclusive Components pseudo-content cards, crisp radius/shadow scale, and removed all generic AI slop indicators.
+- [x] **Animated Header & Mega-Menu System**: Integrated `framer-motion` with hover-expanded mega-menus for suites, category grids, and 2026 fee benchmarks.
+- [x] **Sleek Currency Selector Dropdown**: Replaced horizontal pill buttons with an animated dropdown menu ($ USD, £ GBP, € EUR, CA$ CAD, A$ AUD) with checkmark indicators and outside-click dismissal.
+- [x] **Clean Pre-render & Test Suite**: 21/21 math tests passing and 19 static routes fully compiled and deployed to git.
