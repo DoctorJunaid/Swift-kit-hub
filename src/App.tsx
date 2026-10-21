@@ -30,7 +30,9 @@ export const App: React.FC = () => {
     GBP: '£',
     EUR: '€',
     CAD: 'CA$',
-    AUD: 'A$'
+    AUD: 'A$',
+    PKR: 'Rs ',
+    INR: '₹'
   };
   const activeSymbol = currencySymbols[currency] || '$';
 

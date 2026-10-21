@@ -22,7 +22,7 @@ interface HeaderProps {
 const IsometricInvoiceCoinsSvg: React.FC = () => (
   <svg viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-36">
     {/* Shadow base */}
-    <ellipse cx="120" cy="148" rx="85" ry="12" fill="#011b18" opacity="0.4" />
+    <ellipse cx="120" cy="148" rx="85" ry="12" fill="#cbd5e1" opacity="0.5" />
     
     {/* Stacked 3D Banknotes Base */}
     <g transform="translate(45, 80)">
@@ -153,6 +153,130 @@ const IsometricAnalyticsGrowthSvg: React.FC = () => (
   </svg>
 );
 
+/* --- AUTHENTIC COUNTRY SVG FLAGS --- */
+
+const FlagUS: React.FC<{ className?: string }> = ({ className = "w-5 h-3.5" }) => (
+  <svg viewBox="0 0 640 480" className={`${className} shrink-0 rounded-[2px] overflow-hidden shadow-xs border border-black/10`} aria-hidden="true">
+    <path fill="#bd3d44" d="M0 0h640v480H0"/>
+    <path stroke="#fff" strokeWidth="37" d="M0 55.4h640M0 129.2h640M0 203.1h640M0 277h640M0 350.8h640M0 424.6h640"/>
+    <path fill="#192f5d" d="M0 0h260v258.5H0z"/>
+    <g fill="#fff">
+      {[...Array(5)].map((_, r) => (
+        <g key={r} transform={`translate(20, ${28 + r * 48})`}>
+          {[...Array(6)].map((_, c) => (
+            <circle key={c} cx={c * 40} cy="0" r="7" />
+          ))}
+        </g>
+      ))}
+      {[...Array(4)].map((_, r) => (
+        <g key={r} transform={`translate(40, ${52 + r * 48})`}>
+          {[...Array(5)].map((_, c) => (
+            <circle key={c} cx={c * 40} cy="0" r="7" />
+          ))}
+        </g>
+      ))}
+    </g>
+  </svg>
+);
+
+const FlagUK: React.FC<{ className?: string }> = ({ className = "w-5 h-3.5" }) => (
+  <svg viewBox="0 0 60 30" className={`${className} shrink-0 rounded-[2px] overflow-hidden shadow-xs border border-black/10`} aria-hidden="true">
+    <clipPath id="uk-clip"><path d="M0 0v30h60V0z"/></clipPath>
+    <path d="M0 0v30h60V0z" fill="#012169"/>
+    <path d="M0 0l60 30m0-30L0 30" stroke="#fff" strokeWidth="6"/>
+    <path d="M0 0l60 30m0-30L0 30" clipPath="url(#uk-clip)" stroke="#C8102E" strokeWidth="2"/>
+    <path d="M30 0v30M0 15h60" stroke="#fff" strokeWidth="10"/>
+    <path d="M30 0v30M0 15h60" stroke="#C8102E" strokeWidth="6"/>
+  </svg>
+);
+
+const FlagEU: React.FC<{ className?: string }> = ({ className = "w-5 h-3.5" }) => (
+  <svg viewBox="0 0 810 540" className={`${className} shrink-0 rounded-[2px] overflow-hidden shadow-xs border border-black/10`} aria-hidden="true">
+    <rect fill="#003399" width="810" height="540"/>
+    <g fill="#ffcc00" transform="translate(405,270)">
+      {[...Array(12)].map((_, i) => {
+        const angle = (i * 30 * Math.PI) / 180;
+        const x = Math.sin(angle) * 160;
+        const y = -Math.cos(angle) * 160;
+        return (
+          <polygon
+            key={i}
+            points="0,-16 5,-4 16,-4 7,3 11,15 0,8 -11,15 -7,3 -16,-4 -5,-4"
+            transform={`translate(${x},${y})`}
+          />
+        );
+      })}
+    </g>
+  </svg>
+);
+
+const FlagCA: React.FC<{ className?: string }> = ({ className = "w-5 h-3.5" }) => (
+  <svg viewBox="0 0 600 300" className={`${className} shrink-0 rounded-[2px] overflow-hidden shadow-xs border border-black/10`} aria-hidden="true">
+    <rect width="150" height="300" fill="#d80027"/>
+    <rect x="150" width="300" height="300" fill="#ffffff"/>
+    <rect x="450" width="150" height="300" fill="#d80027"/>
+    <path fill="#d80027" d="M300 65 l16 32 26 -6 -10 26 30 14 -28 18 8 26 -22 -6 -12 36 -8 0 -12 -36 -22 6 8 -26 -28 -18 30 -14 -10 -26 26 6 16 -32 z M296 210 h8 v26 h-8 z"/>
+  </svg>
+);
+
+const FlagAU: React.FC<{ className?: string }> = ({ className = "w-5 h-3.5" }) => (
+  <svg viewBox="0 0 60 30" className={`${className} shrink-0 rounded-[2px] overflow-hidden shadow-xs border border-black/10`} aria-hidden="true">
+    <rect width="60" height="30" fill="#00008b"/>
+    <g transform="scale(0.5)">
+      <path d="M0 0v30h60V0z" fill="#012169"/>
+      <path d="M0 0l60 30m0-30L0 30" stroke="#fff" strokeWidth="6"/>
+      <path d="M0 0l60 30m0-30L0 30" stroke="#C8102E" strokeWidth="2"/>
+      <path d="M30 0v30M0 15h60" stroke="#fff" strokeWidth="10"/>
+      <path d="M30 0v30M0 15h60" stroke="#C8102E" strokeWidth="6"/>
+    </g>
+    <circle cx="15" cy="22" r="3.5" fill="#fff" />
+    <circle cx="45" cy="7" r="1.5" fill="#fff"/>
+    <circle cx="50" cy="11" r="1.5" fill="#fff"/>
+    <circle cx="45" cy="22" r="1.5" fill="#fff"/>
+    <circle cx="40" cy="16" r="1.5" fill="#fff"/>
+    <circle cx="47" cy="17" r="1" fill="#fff"/>
+  </svg>
+);
+
+const FlagPK: React.FC<{ className?: string }> = ({ className = "w-5 h-3.5" }) => (
+  <svg viewBox="0 0 60 40" className={`${className} shrink-0 rounded-[2px] overflow-hidden shadow-xs border border-black/10`} aria-hidden="true">
+    <rect width="60" height="40" fill="#01411C"/>
+    <rect width="15" height="40" fill="#FFFFFF"/>
+    {/* Crescent Moon */}
+    <circle cx="38" cy="20" r="11" fill="#FFFFFF"/>
+    <circle cx="42" cy="16.5" r="9.5" fill="#01411C"/>
+    {/* 5-pointed star pointing towards top right */}
+    <polygon
+      fill="#FFFFFF"
+      points="42,10 43.5,14 48,14 44.5,16.5 46,21 42,18 38,21 39.5,16.5 36,14 40.5,14"
+      transform="rotate(22 42 15)"
+    />
+  </svg>
+);
+
+const FlagIN: React.FC<{ className?: string }> = ({ className = "w-5 h-3.5" }) => (
+  <svg viewBox="0 0 60 40" className={`${className} shrink-0 rounded-[2px] overflow-hidden shadow-xs border border-black/10`} aria-hidden="true">
+    <rect width="60" height="13.33" y="0" fill="#FF9933"/>
+    <rect width="60" height="13.34" y="13.33" fill="#FFFFFF"/>
+    <rect width="60" height="13.33" y="26.67" fill="#138808"/>
+    {/* Ashoka Chakra */}
+    <circle cx="30" cy="20" r="5" fill="none" stroke="#000080" strokeWidth="0.9"/>
+    <circle cx="30" cy="20" r="1" fill="#000080"/>
+    <g stroke="#000080" strokeWidth="0.4">
+      {[...Array(12)].map((_, i) => (
+        <line
+          key={i}
+          x1="30"
+          y1="15.2"
+          x2="30"
+          y2="24.8"
+          transform={`rotate(${i * 15} 30 20)`}
+        />
+      ))}
+    </g>
+  </svg>
+);
+
 export const Header: React.FC<HeaderProps> = ({
   currentPath,
   currency,
@@ -167,11 +291,13 @@ export const Header: React.FC<HeaderProps> = ({
   const navRef = useRef<HTMLElement>(null);
 
   const currencies = [
-    { code: 'USD', symbol: '$', name: 'US Dollar', region: 'United States' },
-    { code: 'GBP', symbol: '£', name: 'British Pound', region: 'United Kingdom' },
-    { code: 'EUR', symbol: '€', name: 'Euro', region: 'European Union' },
-    { code: 'CAD', symbol: 'CA$', name: 'Canadian Dollar', region: 'Canada' },
-    { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', region: 'Australia' }
+    { code: 'USD', symbol: '$', name: 'US Dollar', region: 'United States', Flag: FlagUS },
+    { code: 'GBP', symbol: '£', name: 'British Pound', region: 'United Kingdom', Flag: FlagUK },
+    { code: 'EUR', symbol: '€', name: 'Euro', region: 'European Union', Flag: FlagEU },
+    { code: 'CAD', symbol: 'CA$', name: 'Canadian Dollar', region: 'Canada', Flag: FlagCA },
+    { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', region: 'Australia', Flag: FlagAU },
+    { code: 'PKR', symbol: 'Rs ', name: 'Pakistani Rupee', region: 'Pakistan', Flag: FlagPK },
+    { code: 'INR', symbol: '₹', name: 'Indian Rupee', region: 'India', Flag: FlagIN }
   ];
 
   const currentCurrencyObj = currencies.find(c => c.code === currency) || currencies[0];
@@ -191,6 +317,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   const handleMouseEnter = (menu: 'solutions' | 'marketing' | 'ecommerce') => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    setCurrencyOpen(false);
     setActiveMenu(menu);
   };
 
@@ -203,23 +330,23 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-50 bg-[#001e1d] text-white">
       {/* 1. Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-22 sm:h-24 py-4 sm:py-5 min-h-[88px] sm:min-h-[96px] flex items-center justify-between">
         
         {/* Brand Logo & Geometric Icon */}
         <div className="flex items-center space-x-10">
           <a
             href="/"
-            className="flex items-center space-x-3 text-white transition-opacity hover:opacity-90"
+            className="flex items-center space-x-3.5 text-white transition-opacity hover:opacity-90 py-1"
           >
             {/* Minimalist Ruul-Style Geometric Slash Logo */}
-            <svg className="w-7 h-7 text-white shrink-0" viewBox="0 0 28 28" fill="none">
+            <svg className="w-8 h-8 text-white shrink-0" viewBox="0 0 28 28" fill="none">
               <path d="M4 5H20L16 10H0L4 5Z" fill="white" />
               <path d="M7 11H23L19 16H3L7 11Z" fill="white" />
               <path d="M10 17H26L22 22H6L10 17Z" fill="white" />
             </svg>
             <div className="flex flex-col">
-              <span className="text-base font-semibold tracking-tight text-white leading-tight">ROAS & Profit OS</span>
-              <span className="text-[10px] text-white/60 font-normal tracking-wider uppercase hidden sm:inline">2026 Unit Economics</span>
+              <span className="text-lg font-bold tracking-tight text-white leading-tight">ROAS & Profit OS</span>
+              <span className="text-[11px] text-white/60 font-medium tracking-wider uppercase hidden sm:inline">2026 Unit Economics</span>
             </div>
           </a>
 
@@ -236,9 +363,12 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <button
                 type="button"
-                onClick={() => setActiveMenu(activeMenu === 'solutions' ? null : 'solutions')}
-                className={`flex items-center space-x-1.5 py-2 text-sm font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
-                  activeMenu === 'solutions' ? 'text-white font-semibold' : 'text-white/75 hover:text-white'
+                onClick={() => {
+                  setCurrencyOpen(false);
+                  setActiveMenu(activeMenu === 'solutions' ? null : 'solutions');
+                }}
+                className={`flex items-center space-x-1.5 py-3 text-[15px] font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
+                  activeMenu === 'solutions' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'
                 }`}
                 aria-expanded={activeMenu === 'solutions'}
               >
@@ -254,9 +384,12 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <button
                 type="button"
-                onClick={() => setActiveMenu(activeMenu === 'marketing' ? null : 'marketing')}
-                className={`flex items-center space-x-1.5 py-2 text-sm font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
-                  activeMenu === 'marketing' ? 'text-white font-semibold' : 'text-white/75 hover:text-white'
+                onClick={() => {
+                  setCurrencyOpen(false);
+                  setActiveMenu(activeMenu === 'marketing' ? null : 'marketing');
+                }}
+                className={`flex items-center space-x-1.5 py-3 text-[15px] font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
+                  activeMenu === 'marketing' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'
                 }`}
                 aria-expanded={activeMenu === 'marketing'}
               >
@@ -272,9 +405,12 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <button
                 type="button"
-                onClick={() => setActiveMenu(activeMenu === 'ecommerce' ? null : 'ecommerce')}
-                className={`flex items-center space-x-1.5 py-2 text-sm font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
-                  activeMenu === 'ecommerce' ? 'text-white font-semibold' : 'text-white/75 hover:text-white'
+                onClick={() => {
+                  setCurrencyOpen(false);
+                  setActiveMenu(activeMenu === 'ecommerce' ? null : 'ecommerce');
+                }}
+                className={`flex items-center space-x-1.5 py-3 text-[15px] font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
+                  activeMenu === 'ecommerce' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'
                 }`}
                 aria-expanded={activeMenu === 'ecommerce'}
               >
@@ -286,7 +422,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Item 4: Compare Fees (Direct Link, NO background) */}
             <a
               href="/compare-platform-fees"
-              className="py-2 text-sm font-medium text-white/75 hover:text-white transition-colors bg-transparent hover:bg-transparent"
+              className="py-3 text-[15px] font-medium text-white/80 hover:text-white transition-colors bg-transparent hover:bg-transparent"
             >
               Fee Schedules
             </a>
@@ -294,7 +430,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Item 5: Formulas Guide (Direct Link, NO background) */}
             <a
               href="/ecommerce-formulas-guide"
-              className="py-2 text-sm font-medium text-white/75 hover:text-white transition-colors bg-transparent hover:bg-transparent"
+              className="py-3 text-[15px] font-medium text-white/80 hover:text-white transition-colors bg-transparent hover:bg-transparent"
             >
               Formulas Guide
             </a>
@@ -304,17 +440,21 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Right Actions: Currency Selector & Pro Button */}
         <div className="flex items-center space-x-4">
           
-          {/* Currency Dropdown (Clean border, no heavy solid box) */}
+          {/* Currency Dropdown (Clean rounded pill with real-world flag) */}
           <div ref={currencyRef} className="relative">
             <button
               type="button"
-              onClick={() => setCurrencyOpen(!currencyOpen)}
-              className="flex items-center space-x-1.5 px-3 py-1.5 text-xs font-medium text-white/80 hover:text-white rounded-lg border border-white/20 hover:border-white/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              onClick={() => {
+                setActiveMenu(null);
+                setCurrencyOpen(!currencyOpen);
+              }}
+              className="flex items-center space-x-2 px-3.5 py-2 text-xs font-medium text-white/90 hover:text-white rounded-full border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 cursor-pointer shadow-xs"
               aria-label="Select Currency"
               aria-expanded={currencyOpen}
             >
+              <currentCurrencyObj.Flag className="w-4 h-3 rounded-[2px]" />
               <span className="font-semibold text-emerald-300">{currentCurrencyObj.symbol}</span>
-              <span className="text-white/90">{currentCurrencyObj.code}</span>
+              <span className="text-white/90 font-medium">{currentCurrencyObj.code}</span>
               <ChevronDown className={`w-3 h-3 text-white/50 transition-transform duration-150 ${currencyOpen ? 'rotate-180' : ''}`} />
             </button>
 
@@ -326,49 +466,64 @@ export const Header: React.FC<HeaderProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.98 }}
                   transition={{ duration: 0.15, ease: 'easeOut' }}
-                  className="absolute right-0 mt-2 w-52 bg-[#002724] border border-white/15 rounded-xl shadow-2xl p-1.5 z-50 text-xs text-white"
+                  className="absolute right-0 mt-2 w-60 bg-[#002724] border border-white/15 rounded-2xl shadow-2xl p-2 z-50 text-xs text-white divide-y divide-white/5"
                 >
-                  <div className="px-2.5 py-1 text-[10px] uppercase font-semibold text-emerald-300/60 tracking-wider">
-                    Select Currency
+                  <div className="px-2.5 py-1.5 text-[10px] uppercase font-semibold text-emerald-300/70 tracking-wider">
+                    Select Currency & Region
                   </div>
-                  {currencies.map(c => {
-                    const isSelected = c.code === currency;
-                    return (
-                      <button
-                        key={c.code}
-                        type="button"
-                        onClick={() => {
-                          onCurrencyChange(c.code);
-                          setCurrencyOpen(false);
-                        }}
-                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors cursor-pointer ${
-                          isSelected
-                            ? 'bg-white/15 text-white font-semibold'
-                            : 'text-white/70 hover:bg-white/10 hover:text-white font-normal'
-                        }`}
-                      >
-                        <div className="flex items-center space-x-2">
-                          <span className="font-semibold text-emerald-300 w-5">{c.symbol}</span>
-                          <div>
-                            <span className="font-medium">{c.code}</span>
-                            <span className="text-[10px] text-white/50 block leading-tight">{c.name}</span>
+                  <div className="pt-1 space-y-0.5">
+                    {currencies.map(c => {
+                      const isSelected = c.code === currency;
+                      const FlagComp = c.Flag;
+                      return (
+                        <button
+                          key={c.code}
+                          type="button"
+                          onClick={() => {
+                            onCurrencyChange(c.code);
+                            setCurrencyOpen(false);
+                          }}
+                          className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-left transition-colors cursor-pointer ${
+                            isSelected
+                              ? 'bg-white/15 text-white font-semibold'
+                              : 'text-white/75 hover:bg-white/10 hover:text-white font-normal'
+                          }`}
+                        >
+                          <div className="flex items-center space-x-2.5">
+                            <FlagComp className="w-5 h-3.5 rounded-[2px]" />
+                            <div>
+                              <div className="flex items-center space-x-1.5">
+                                <span className="font-medium text-white">{c.code}</span>
+                                <span className="text-emerald-300 font-semibold text-[11px]">({c.symbol.trim()})</span>
+                              </div>
+                              <span className="text-[10px] text-white/50 block leading-tight">{c.name}</span>
+                            </div>
                           </div>
-                        </div>
-                        {isSelected && <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
-                      </button>
-                    );
-                  })}
+                          {isSelected && <Check className="w-4 h-4 text-emerald-400 shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          {/* Pro Seller Toolkit CTA Pill */}
+          {/* Pro Seller Toolkit CTA Pill with improved border-radius & styling */}
           <button
             onClick={onOpenProModal}
-            className="hidden sm:inline-flex items-center space-x-1.5 px-4 py-2 bg-white hover:bg-emerald-50 text-[#001e1d] font-semibold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
+            className="hidden sm:inline-flex items-center space-x-2.5 px-4 py-2.5 bg-white hover:bg-emerald-50 text-[#001e1d] font-semibold text-xs rounded-full border border-white/80 shadow-sm hover:shadow-md transition-all cursor-pointer group active:scale-[0.98]"
           >
-            <span>Pro Toolkit ($19)</span>
+            <span className="flex items-center space-x-1.5 tracking-tight">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+              </span>
+              <span>Pro Toolkit</span>
+            </span>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#001e1d] text-emerald-300 text-[11px] font-bold tracking-tight group-hover:bg-[#003e39] transition-colors">
+              $19
+            </span>
           </button>
 
           {/* Mobile Hamburger Button */}
@@ -377,7 +532,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="lg:hidden p-2 text-white/80 hover:text-white transition-colors"
             aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
@@ -391,7 +546,7 @@ export const Header: React.FC<HeaderProps> = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="hidden lg:block fixed inset-0 top-[72px] bg-black/40 backdrop-blur-2xs z-30"
+              className="hidden lg:block fixed inset-0 top-[88px] sm:top-[96px] bg-black/40 backdrop-blur-2xs z-30"
               onClick={() => setActiveMenu(null)}
             />
 
@@ -412,19 +567,22 @@ export const Header: React.FC<HeaderProps> = ({
                 {/* MENU VARIANT 1: Solutions Overview */}
                 {activeMenu === 'solutions' && (
                   <div className="grid grid-cols-4 gap-5">
-                    {/* Card 1: Featured Card (Changes from Green to White on hover) */}
+                    {/* Card 1: Break-Even ROAS */}
                     <a
                       href="/"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-[#003e39] text-white rounded-2xl p-6 border border-transparent hover:border-slate-200/60 flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-white hover:shadow-md relative overflow-hidden"
+                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-white group-hover:text-[#001e1d] transition-colors mb-2">
+                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
                           Break-Even ROAS
                         </h3>
-                        <p className="text-xs text-emerald-100/75 group-hover:text-slate-500 transition-colors leading-relaxed font-normal">
+                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
                           Interactive media attribution and unit economics calculation engine.
                         </p>
+                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
+                          Flagship Model
+                        </span>
                       </div>
                       <div className="mt-auto pt-4">
                         <IsometricInvoiceCoinsSvg />
@@ -502,19 +660,22 @@ export const Header: React.FC<HeaderProps> = ({
                 {/* MENU VARIANT 2: Marketing & Advertising Calculators */}
                 {activeMenu === 'marketing' && (
                   <div className="grid grid-cols-4 gap-5">
-                    {/* Card 1: Featured Dark Green Card (Changes from Green to White on hover) */}
+                    {/* Card 1: ROAS Calculator */}
                     <a
                       href="/roas-calculator"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-[#003e39] text-white rounded-2xl p-6 border border-transparent hover:border-slate-200/60 flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-white hover:shadow-md relative overflow-hidden"
+                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-white group-hover:text-[#001e1d] transition-colors mb-2">
+                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
                           ROAS Calculator
                         </h3>
-                        <p className="text-xs text-emerald-100/75 group-hover:text-slate-500 transition-colors leading-relaxed font-normal">
+                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
                           Calculate target return on ad spend and gross margin with real-time feedback.
                         </p>
+                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
+                          Target Multiplier
+                        </span>
                       </div>
                       <div className="mt-auto pt-4">
                         <IsometricInvoiceCoinsSvg />
@@ -592,19 +753,22 @@ export const Header: React.FC<HeaderProps> = ({
                 {/* MENU VARIANT 3: E-Commerce & Marketplace Fees */}
                 {activeMenu === 'ecommerce' && (
                   <div className="grid grid-cols-4 gap-5">
-                    {/* Card 1: Featured Dark Green Card (Changes from Green to White on hover) */}
+                    {/* Card 1: Shopify Fees */}
                     <a
                       href="/shopify-fee-calculator"
                       onClick={() => setActiveMenu(null)}
-                      className="bg-[#003e39] text-white rounded-2xl p-6 border border-transparent hover:border-slate-200/60 flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-white hover:shadow-md relative overflow-hidden"
+                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
                     >
                       <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-white group-hover:text-[#001e1d] transition-colors mb-2">
+                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
                           Shopify Fees
                         </h3>
-                        <p className="text-xs text-emerald-100/75 group-hover:text-slate-500 transition-colors leading-relaxed font-normal">
+                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
                           Simulate order volume, transaction rates, app overhead, and net seller payout.
                         </p>
+                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
+                          Store Audits
+                        </span>
                       </div>
                       <div className="mt-auto pt-4">
                         <IsometricInvoiceCoinsSvg />
@@ -712,9 +876,12 @@ export const Header: React.FC<HeaderProps> = ({
                   setMobileMenuOpen(false);
                   onOpenProModal();
                 }}
-                className="w-full py-2.5 bg-white text-[#001e1d] text-xs font-semibold rounded-xl text-center cursor-pointer shadow-sm"
+                className="w-full py-3 bg-white text-[#001e1d] text-xs font-semibold rounded-full text-center cursor-pointer shadow-sm hover:bg-emerald-50 transition-colors flex items-center justify-center space-x-2"
               >
-                Get Pro Seller Toolkit ($19)
+                <span>Get Pro Seller Toolkit</span>
+                <span className="px-2 py-0.5 rounded-full bg-[#001e1d] text-emerald-300 text-[11px] font-bold">
+                  $19
+                </span>
               </button>
             </div>
           </motion.div>
