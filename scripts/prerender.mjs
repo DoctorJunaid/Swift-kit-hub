@@ -295,6 +295,50 @@ async function runPrerender() {
     }
   }
 
+  // Pre-render all 10 Category Hub Pages
+  const CATEGORIES_DATA = [
+    { slug: 'marketing-advertising-calculators', name: 'Marketing & Advertising Calculators', desc: 'Precision break-even ROAS, ad spend forecasting, and performance metrics for media buyers.' },
+    { slug: 'ecommerce-shopify-calculators', name: 'E-Commerce & Platform Fee Calculators', desc: 'Accurate profit calculators and net take-home accounting for Shopify, TikTok Shop, Etsy, Amazon, and Stripe.' },
+    { slug: 'pdf-document-tools', name: 'PDF & Document Tools', desc: 'Client-side PDF editing, signing, merging, compression, and conversion utilities.' },
+    { slug: 'seo-website-tools', name: 'SEO & Website Utilities', desc: 'SERP previews, meta tag analyzers, robots.txt validators, and website audit tools.' },
+    { slug: 'image-media-tools', name: 'Image & Media Tools', desc: 'High-speed client-side image compression, resizing, format conversion, and cropping.' },
+    { slug: 'developer-utilities', name: 'Developer & Code Utilities', desc: 'Essential utilities for web developers: JSON formatting, Base64, timestamp conversion, and UUID generation.' },
+    { slug: 'social-media-utilities', name: 'Social Media & Creator Tools', desc: 'Engagement calculators, video aspect ratio helpers, and creator rate analysis tools.' },
+    { slug: 'everyday-calculators', name: 'Everyday Life & Finance Calculators', desc: 'Essential everyday utility calculators for percentages, discounts, unit conversions, and compound interest.' },
+    { slug: 'text-writing-utilities', name: 'Text & Writing Utilities', desc: 'Text diffing, word counting, slug generation, and case conversion utilities.' },
+    { slug: 'generators-converters', name: 'Generators & Converters', desc: 'Instant generators for QR codes, passwords, CSS gradients, color palettes, and shadows.' }
+  ];
+
+  for (const cat of CATEGORIES_DATA) {
+    const catUrl = `https://roasprofitcalculator.com/category/${cat.slug}`;
+    sitemapUrls.push(catUrl);
+
+    let catHtml = baseHtml;
+    catHtml = catHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${cat.name} — Free 2026 Online Tools</title>`);
+    catHtml = catHtml.replace(/<meta name="description" content="[\s\S]*?" \/>/i, `<meta name="description" content="${cat.desc}" />`);
+    catHtml = catHtml.replace(/<link rel="canonical" href="[\s\S]*?" \/>/i, `<link rel="canonical" href="${catUrl}" />`);
+
+    const catSubdir = path.resolve(distDir, 'category', cat.slug);
+    if (!fs.existsSync(catSubdir)) {
+      fs.mkdirSync(catSubdir, { recursive: true });
+    }
+    fs.writeFileSync(path.resolve(catSubdir, 'index.html'), catHtml, 'utf-8');
+    console.log(`✓ Rendered /category/${cat.slug}`);
+  }
+
+  // Pre-render /popular and /new routes
+  for (const extra of ['popular', 'new']) {
+    const extraUrl = `https://roasprofitcalculator.com/${extra}`;
+    sitemapUrls.push(extraUrl);
+    const extraSubdir = path.resolve(distDir, extra);
+    if (!fs.existsSync(extraSubdir)) {
+      fs.mkdirSync(extraSubdir, { recursive: true });
+    }
+    fs.writeFileSync(path.resolve(extraSubdir, 'index.html'), baseHtml, 'utf-8');
+    fs.writeFileSync(path.resolve(distDir, `${extra}.html`), baseHtml, 'utf-8');
+    console.log(`✓ Rendered /${extra}`);
+  }
+
   // Generate XML Sitemap
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

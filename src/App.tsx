@@ -53,7 +53,44 @@ export const App: React.FC = () => {
         setCurrentPath(newPath);
       };
       window.addEventListener('popstate', handlePopState);
-      return () => window.removeEventListener('popstate', handlePopState);
+
+      // Intercept local internal anchor clicks for instant SPA routing
+      const handleAnchorClick = (e: MouseEvent) => {
+        const target = (e.target as HTMLElement).closest('a');
+        if (!target) return;
+        const href = target.getAttribute('href');
+        if (!href) return;
+
+        // Skip external links, mailto, tel, target="_blank", or page hash jumps
+        if (
+          href.startsWith('http://') ||
+          href.startsWith('https://') ||
+          href.startsWith('mailto:') ||
+          href.startsWith('tel:') ||
+          target.getAttribute('target') === '_blank' ||
+          href.startsWith('#')
+        ) {
+          return;
+        }
+
+        // Intercept root-relative URLs
+        if (href.startsWith('/')) {
+          e.preventDefault();
+          const cleanPath = href.split('#')[0].replace(/\/$/, '') || '/';
+          if (cleanPath !== window.location.pathname.replace(/\/$/, '') || '') {
+            window.history.pushState({}, '', href);
+            setCurrentPath(cleanPath);
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          }
+        }
+      };
+
+      document.addEventListener('click', handleAnchorClick);
+
+      return () => {
+        window.removeEventListener('popstate', handlePopState);
+        document.removeEventListener('click', handleAnchorClick);
+      };
     }
   }, []);
 
