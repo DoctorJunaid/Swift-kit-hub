@@ -159,7 +159,7 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
 Price: ${formatCurrency(inputs.price, currencySymbol)} | Landed Cost: ${formatCurrency(inputs.cogs + inputs.shippingCost, currencySymbol)} | Ad CPA: ${formatCurrency(inputs.adSpendCpa, currencySymbol)}
 Net Take-Home: ${formatCurrency(outputs.netProfit, currencySymbol)} (${formatPercent(outputs.netMarginPercent)})
 Break-Even ROAS: ${formatMultiplier(outputs.breakEvenRoas)} | Max Allowable CPA: ${formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}
-Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${formatPercent(outputs.effectiveTakeRatePercent)})`;
+Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${formatPercent(outputs.effectiveTakeRatePercent)})`;
 
     navigator.clipboard.writeText(summary);
     setCopiedSummary(true);
@@ -413,7 +413,7 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
                 )}
 
                 <div className="py-1.5 flex justify-between items-center text-slate-400">
-                  <span className="font-normal">Total Platform & Processing Rate</span>
+                  <span className="font-normal">Effective Platform & Processing Rate</span>
                   <span className="tabular-nums font-normal text-slate-600 text-xs">
                     {formatPercent(outputs.effectiveTakeRatePercent)} ({formatCurrency(outputs.totalPlatformFees, currencySymbol)})
                   </span>
@@ -423,7 +423,7 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
               {/* Big Focal Callout (Take-Home Display) */}
               <div className="mt-3.5 pt-3 border-t border-slate-200/70 text-center">
                 <div className="text-[10px] uppercase tracking-wider text-slate-400 font-medium mb-0.5 font-sans">
-                  Your Net Take-Home
+                  Modeled Net Profit
                 </div>
                 <div className="flex items-baseline justify-center space-x-1.5">
                   <span className={`text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums ${

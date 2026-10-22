@@ -11,7 +11,10 @@ const rootDir = path.resolve(__dirname, '..');
 const distDir = path.resolve(rootDir, 'dist');
 
 async function runPrerender() {
-  console.log('--- STARTING MULTI-PAGE STATIC PRERENDERING (18 ROUTES) ---');
+  const routesModule = await import('../src/config/routesData.js');
+  const ALL_ROUTES = routesModule.ALL_ROUTES;
+
+  console.log(`--- STARTING MULTI-PAGE STATIC PRERENDERING (${ALL_ROUTES.length} PRIMARY ROUTES) ---`);
 
   if (!fs.existsSync(distDir)) {
     console.error('dist directory does not exist! Please run vite build first.');
@@ -19,8 +22,6 @@ async function runPrerender() {
   }
 
   const baseHtml = fs.readFileSync(path.resolve(distDir, 'index.html'), 'utf-8');
-  const routesModule = await import('../src/config/routesData.js');
-  const ALL_ROUTES = routesModule.ALL_ROUTES;
 
   console.log(`Found ${ALL_ROUTES.length} routes to pre-render.`);
 
@@ -362,7 +363,7 @@ Sitemap: https://roasprofitcalculator.com/sitemap.xml
   fs.writeFileSync(path.resolve(distDir, 'robots.txt'), robotsTxt, 'utf-8');
   console.log('✓ Generated dist/robots.txt');
 
-  console.log('\n--- ALL 18 STATIC ROUTES PRE-RENDERED SUCCESSFULLY ---');
+  console.log(`\n--- ALL ${ALL_ROUTES.length} STATIC ROUTES PRE-RENDERED SUCCESSFULLY ---`);
 }
 
 runPrerender().catch(err => {

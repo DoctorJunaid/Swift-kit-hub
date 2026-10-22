@@ -210,7 +210,7 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
 ────────────────────────────────────────
 • Product Price: ${formatCurrency(outputs.grossRevenue, currencySymbol)}
 • Landed COGS + Shipping: ${formatCurrency(inputs.cogs + inputs.shippingCost, currencySymbol)}
-• Platform Take-Rate: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${formatPercent(outputs.effectiveTakeRatePercent)})
+• Effective Platform Take-Rate: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${formatPercent(outputs.effectiveTakeRatePercent)})
 
 🚨 AD CAMPAIGN RULES:
 1. Hard Kill Point: CPA > ${formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)} (Break-Even ROAS: ${formatMultiplier(outputs.breakEvenRoas)})
@@ -474,7 +474,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
                 Monthly Ad Spend & Revenue Scale Simulator
               </h3>
               <p className="text-xs sm:text-sm text-slate-500 font-light mt-0.5">
-                Simulate monthly ad budgets at your Target ROAS to project actual dollar net cash take-home.
+                Simulate monthly ad budgets at your Target ROAS to project modeled dollar net cash profit.
               </p>
             </div>
           </div>
