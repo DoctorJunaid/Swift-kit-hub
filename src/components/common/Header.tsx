@@ -379,20 +379,24 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             </div>
 
-            {/* 3. Popular Tools */}
+            {/* 3. All Tools Directory */}
+            <a
+              href="/tools"
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors ${
+                currentPath === '/tools'
+                  ? 'text-white bg-white/10'
+                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              All Tools
+            </a>
+
+            {/* 4. Popular Tools */}
             <a
               href="/#suites-catalog"
               className="px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
             >
               Popular Tools
-            </a>
-
-            {/* 4. New Tools */}
-            <a
-              href="/#suites-catalog"
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
-            >
-              New Tools
             </a>
 
             {/* 5. Compare Fees */}
@@ -635,11 +639,11 @@ export const Header: React.FC<HeaderProps> = ({
                     </span>
                   </div>
                   <a
-                    href="/#suites-catalog"
+                    href="/tools"
                     onClick={() => setCategoriesOpen(false)}
                     className="text-white hover:text-slate-300 font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <span>Browse Catalog</span>
+                    <span>All Tools Directory</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </a>
                 </div>
@@ -845,11 +849,11 @@ export const Header: React.FC<HeaderProps> = ({
                     Popular Tools
                   </a>
                   <a
-                    href="/#suites-catalog"
+                    href="/tools"
                     onClick={() => setMobileMenuOpen(false)}
                     className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
                   >
-                    New Tools
+                    All Tools
                   </a>
                   <a
                     href="/compare-platform-fees"

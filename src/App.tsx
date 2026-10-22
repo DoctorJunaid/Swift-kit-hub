@@ -18,6 +18,7 @@ import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
 import { TermsPage } from './components/pages/TermsPage';
 import { ContactPage } from './components/pages/ContactPage';
+import { ToolsDirectoryPage } from './components/pages/ToolsDirectoryPage';
 
 export const App: React.FC = () => {
   const [currentPath, setCurrentPath] = useState<string>('/');
@@ -98,7 +99,11 @@ export const App: React.FC = () => {
         onOpenProModal={() => setIsProModalOpen(true)}
       />
 
-      {currentPath === '/' || currentPath === '/popular' || currentPath === '/new' || currentPath === '/tools' ? (
+      {currentPath === '/tools' ? (
+        <main className="flex-1 w-full">
+          <ToolsDirectoryPage />
+        </main>
+      ) : currentPath === '/' || currentPath === '/popular' || currentPath === '/new' ? (
         <main className="flex-1 w-full">
           <HomePage />
         </main>

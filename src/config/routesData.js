@@ -964,5 +964,24 @@ export const ALL_ROUTES = [
       { question: "Where is support handled for the $19 Pro Toolkit?", answer: "Customer support for the Pro Toolkit is handled directly by our product team via the email address on your purchase receipt." },
       { question: "Can I advertise on this site?", answer: "Yes. We offer contextual sponsorship slots for reputable e-commerce software, 3PL fulfillment services, and merchant tools." }
     ]
+  },
+
+  // 19. All Tools Directory
+  {
+    slug: "tools",
+    path: "/tools",
+    title: "All Free Online Tools & Calculators — Complete 80+ Suite Directory",
+    metaDescription: "Browse all 80+ free client-side calculators, e-commerce profit tools, file converters, developer utilities, and SEO audits. Sort and filter by category.",
+    h1: "All Free Online Tools & Calculators Directory",
+    subtitle: "Complete searchable catalog across 10 specialized tool suites. 100% private, client-side execution.",
+    targetKeyword: "All Free Online Tools Directory",
+    badge: "80+ Tools • 10 Specialized Suites",
+    category: "guide",
+    faqs: [
+      { question: "How many tools are available in the directory?", answer: "The directory contains over 80 specialized tools spanning 10 suites: Marketing, E-Commerce, PDF, SEO, Image & Media, Development, Social Media, Everyday Math, Text, and Converters." },
+      { question: "Are all tools free to use?", answer: "Yes, every calculator and online tool in this directory is 100% free with unlimited usage and no login or subscription required." },
+      { question: "Are my files or financial figures stored on a server?", answer: "Never. All calculators, file format converters, and image processors execute client-side directly within your browser sandbox." },
+      { question: "Can I bookmark or share direct links to specific tools?", answer: "Yes. Every tool has its own clean, bookmarkable direct URL for instant access and team sharing." }
+    ]
   }
 ];
