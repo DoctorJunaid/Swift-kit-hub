@@ -115,7 +115,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Disclaimers */}
         <div className="pt-8 border-t border-[#3D3D3D] flex flex-col md:flex-row items-center justify-between text-white/40 font-light text-xs gap-4">
-          <p>© 2026 SwiftKitHub. Calculations are deterministic mathematical models and do not constitute certified tax, legal, or accounting advice.</p>
+          <p>© 2026 SwiftKitHub. Financial outputs are estimates based on user inputs and documented platform fee assumptions. They are intended for educational and modeling purposes only and do not constitute certified tax, legal, or accounting advice.</p>
           <div className="flex items-center space-x-4">
             <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</a>
             <span>•</span>

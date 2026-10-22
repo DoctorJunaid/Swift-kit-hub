@@ -229,7 +229,7 @@ async function runPrerender() {
         </main>
 
         <footer class="bg-surface border-t border-border p-6 text-xs text-slate-500 text-center">
-          <p>© 2026 SwiftKitHub. Documented Fee Schedules. Calculations are deterministic mathematical models.</p>
+          <p>© 2026 SwiftKitHub. Financial outputs are estimates based on user inputs and documented platform fee assumptions.</p>
         </footer>
       </div>
     `;

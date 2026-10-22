@@ -26,7 +26,9 @@ import {
   Store,
   ShoppingCart,
   Boxes,
-  FileText
+  FileText,
+  Info,
+  ExternalLink
 } from 'lucide-react';
 import { trackEvent } from '../../utils/analytics';
 
@@ -89,7 +91,7 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
     [inputs.adSpendCpa, outputs.grossProfitBeforeAds, targetMetrics.targetAllowableCpa]
   );
 
-  // Preset definitions
+  // Preset definitions with full source attribution & scope documentation
   const businessModels = [
     {
       id: 'shopify-dtc',
@@ -103,6 +105,13 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
         affiliatePercent: 0,
         refundRatePercent: 3,
       },
+      officialSource: 'Shopify Official Pricing & Plan Terms',
+      sourceUrl: 'https://www.shopify.com/pricing',
+      market: 'US Domestic (Online Checkout)',
+      lastChecked: 'October 2026',
+      included: 'Shopify Payments Basic card rate (2.9% + $0.30), 3% estimated return reserve',
+      excluded: 'Monthly subscription ($39–$399/mo), third-party gateway fee (2% without Shopify Payments), international cards (+1.5%)',
+      nature: 'Configurable baseline assumption. Processing rates decrease to 2.4% + $0.30 on Advanced tier. Does not apply identically to every seller tier.'
     },
     {
       id: 'tiktok-shop',
@@ -116,6 +125,13 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
         affiliatePercent: 10,
         refundRatePercent: 4,
       },
+      officialSource: 'TikTok Shop US Seller Center Policy',
+      sourceUrl: 'https://seller-us.tiktok.com/',
+      market: 'United States',
+      lastChecked: 'October 2026',
+      included: '8.0% standard referral fee (apparel, beauty, general), 10.0% creator affiliate commission assumption, 4.0% return buffer',
+      excluded: '5.0% fine jewelry reduced tier, Fulfilled by TikTok (FBT) warehouse storage & shipping, seller-funded shipping vouchers',
+      nature: 'Configurable baseline assumption. Affiliate commission is voluntary (typically 5%–20%). Every input is editable.'
     },
     {
       id: 'amazon-fba',
@@ -129,6 +145,13 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
         affiliatePercent: 0,
         refundRatePercent: 5,
       },
+      officialSource: 'Amazon Seller Central Fee Schedule',
+      sourceUrl: 'https://sellercentral.amazon.com/help/hub/reference/external/200336920',
+      market: 'US Marketplace',
+      lastChecked: 'October 2026',
+      included: '15.0% standard category referral fee, 5% estimated return buffer',
+      excluded: 'FBA per-unit fulfillment weight/size handling fees ($3.22+), monthly inventory storage fees, $39.99/mo Professional selling plan',
+      nature: 'Configurable baseline assumption. FBA fulfillment fees vary significantly by package dimensions and weight and must be entered into Fulfillment Costs.'
     },
     {
       id: 'digital-saas',
@@ -144,6 +167,13 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
         affiliatePercent: 0,
         refundRatePercent: 2,
       },
+      officialSource: 'Stripe Standard Payments Pricing',
+      sourceUrl: 'https://stripe.com/pricing',
+      market: 'US / Global Card Networks',
+      lastChecked: 'October 2026',
+      included: 'Assumed 3.5% payment processing fee + $0.30 fixed fee (modeling domestic cards plus standard billing or international margin), 2% dispute/refund buffer, $0 COGS and $0 shipping',
+      excluded: 'Chargeback dispute fees ($15/dispute if lost), custom wire transfer fees',
+      nature: 'Baseline model for digital goods and software; no physical inventory or postage costs.'
     },
     {
       id: 'dropshipping',
@@ -157,6 +187,13 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
         affiliatePercent: 0,
         refundRatePercent: 8,
       },
+      officialSource: 'Shopify Payments & Supplier Processing Terms',
+      sourceUrl: 'https://www.shopify.com/pricing',
+      market: 'US Consumer Delivery from Overseas Supplier',
+      lastChecked: 'October 2026',
+      included: '2.9% + $0.30 gateway processing, elevated 8.0% return/chargeback buffer to reflect typical international transit dispute risks',
+      excluded: 'Sourcing agent commissions, customs import duties, expedited air packet surcharges',
+      nature: 'Risk-adjusted baseline assumption for dropshipping fulfillment timelines.'
     },
   ];
 
@@ -242,6 +279,54 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
             );
           })}
         </div>
+
+        {/* Preset Documentation & Source Attribution Drawer */}
+        {(() => {
+          const activePresetMeta = businessModels.find(m => m.id === activeModel) || businessModels[0];
+          return (
+            <div className="mt-4 pt-3.5 border-t border-slate-100 bg-slate-50/80 rounded-xl p-3.5 sm:p-4 text-xs text-slate-600">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 pb-2.5 border-b border-slate-200/70">
+                <div className="flex items-center space-x-1.5 font-medium text-slate-800">
+                  <Info className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                  <span>Preset Scope & Official Source: <strong className="text-slate-900">{activePresetMeta.label}</strong></span>
+                </div>
+                <a
+                  href={activePresetMeta.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center space-x-1 text-[11px] text-slate-700 hover:text-slate-950 font-medium underline underline-offset-2"
+                >
+                  <span>{activePresetMeta.officialSource}</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 text-[11px] leading-relaxed">
+                <div>
+                  <span className="font-semibold text-slate-800 block mb-0.5">Market & Scope:</span>
+                  <span className="text-slate-600 font-light">{activePresetMeta.market}</span>
+                </div>
+                <div>
+                  <span className="font-semibold text-slate-800 block mb-0.5">Date Last Checked:</span>
+                  <span className="text-slate-600 font-light">{activePresetMeta.lastChecked}</span>
+                </div>
+                <div>
+                  <span className="font-semibold text-slate-800 block mb-0.5">Fees Included:</span>
+                  <span className="text-slate-600 font-light">{activePresetMeta.included}</span>
+                </div>
+                <div>
+                  <span className="font-semibold text-slate-800 block mb-0.5">Fees Excluded:</span>
+                  <span className="text-slate-600 font-light">{activePresetMeta.excluded}</span>
+                </div>
+              </div>
+
+              <div className="mt-2.5 pt-2 border-t border-slate-200/50 text-[10px] text-slate-500 font-light leading-relaxed">
+                <span className="font-medium text-slate-700">Scope Note: </span>
+                {activePresetMeta.nature} All calculator inputs remain 100% editable to model your exact merchant contract terms.
+              </div>
+            </div>
+          );
+        })()}
       </div>
 
       {/* 2. TARGET PROFIT CUSHION & KILL-POINT RULE (2-COLUMN GRID) */}
@@ -494,10 +579,10 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
                 E-Commerce Platform
               </div>
               <div className="text-sm font-bold text-white group-hover:text-slate-200 transition-colors">
-                Shopify ($1/month trial) →
+                Shopify Platform →
               </div>
               <p className="text-xs text-slate-400 font-light mt-1.5 leading-relaxed">
-                Build high-converting product pages with native 1-click checkout that elevates AOV and lowers break-even requirements.
+                Direct-to-consumer store infrastructure with integrated checkout and merchant payment options.
               </p>
             </div>
           </a>
@@ -516,7 +601,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
                 Triple Whale Analytics →
               </div>
               <p className="text-xs text-slate-400 font-light mt-1.5 leading-relaxed">
-                Track first-party server-side pixels, true POAS, and blended MER across Meta, TikTok, and Google Ads in real-time.
+                Multi-channel analytics platform for tracking blended marketing efficiency ratio (MER) and ad spend across channels.
               </p>
             </div>
           </a>
@@ -529,13 +614,13 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
           >
             <div>
               <div className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">
-                Ad Spy & Creative Strategy
+                Creative Research & Swipe Files
               </div>
               <div className="text-sm font-bold text-white group-hover:text-slate-200 transition-colors">
-                Foreplay.co Ad Swipe File →
+                Foreplay Creative Workflow →
               </div>
               <p className="text-xs text-slate-400 font-light mt-1.5 leading-relaxed">
-                Save and analyze 10,000+ winning DTC ad creatives and TikTok hooks that keep Click-Through Rates (CTR) above 2.5%.
+                Organize, bookmark, and study social ad creatives and video hooks to research messaging trends and creative formats across platforms.
               </p>
             </div>
           </a>

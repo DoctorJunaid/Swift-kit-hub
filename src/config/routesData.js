@@ -204,7 +204,7 @@ export const ALL_ROUTES = [
         answer: "This discrepancy happens for three major reasons: (1) Ad platforms report gross top-line revenue without knowing your inventory manufacturing cost, pick-and-pack fulfillment, merchant fees, or returns. (2) Attribution overlap: Meta, Google, and TikTok all claim 100% credit for multi-touch buyers. (3) View-through attribution: default platform settings count users who simply scrolled past an ad without clicking. Calculate your Blended Marketing Efficiency Ratio (Total Store Sales ÷ Total Combined Ad Spend) alongside your POAS to see your true financial reality." 
       },
       { 
-        question: "How do I calculate Target ROAS to guarantee a 20% net profit margin?", 
+        question: "How do I calculate Target ROAS to target a 20% net profit margin?", 
         answer: "First, calculate your Gross Margin Dollar Before Ads per unit (Selling Price minus Landed COGS, Shipping, and Payment Fees). Second, subtract your desired net profit cash cushion (for example, 20% of your retail price). The remaining dollar amount is your Target CPA. Finally, divide your Selling Price by that Target CPA. For example, on a $55 product with $33.60 gross margin ($55.00 retail minus $19.50 COGS minus $1.90 payment fee) and an $11.00 net profit cushion (20%), your Target CPA is $22.60 ($33.60 - $11.00), yielding a Target ROAS of 2.43x ($55.00 ÷ $22.60)." 
       },
       { 
@@ -217,7 +217,7 @@ export const ALL_ROUTES = [
       },
       { 
         question: "Can an e-commerce brand scale aggressively with a ROAS below 2.0x?", 
-        answer: "Yes, absolutely—and many 8-figure DTC brands operate on first-order ROAS between 1.3x and 1.8x. This model works when a brand has strong backend monetization: (1) High gross margins (75%+), (2) High initial AOV through tiered volume bundles or post-purchase upsells, and (3) Proven 60-day customer retention or subscription models where repeat orders require zero additional ad spend." 
+        answer: "Yes, absolutely—and many 8-figure DTC brands operate on first-order ROAS between 1.3x and 1.8x. This model works when a brand has strong backend monetization: (1) High gross margins (75%+), (2) High initial AOV through tiered volume bundles or post-purchase upsells, and (3) Reliable 60-day customer retention or subscription models where repeat orders require zero additional ad spend." 
       }
     ]
   },

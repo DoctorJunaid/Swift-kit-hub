@@ -448,8 +448,21 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
               </div>
             </div>
 
-            <div className="mt-2.5 pt-2 text-[10px] text-slate-400 text-center font-normal border-t border-slate-200/50">
-              Deterministic client-side calculation based on documented platform fee terms.
+            <div className="mt-2.5 pt-2 text-[10px] text-slate-400 text-center font-normal border-t border-slate-200/50 space-y-1">
+              <div>Deterministic client-side calculation based on documented platform fee terms.</div>
+              {(platformConfig as any)?.sourceUrl && (platformConfig as any)?.officialSource && (
+                <div>
+                  <a
+                    href={(platformConfig as any).sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-slate-800 underline transition-colors"
+                  >
+                    <span>Official Source: {(platformConfig as any).officialSource}</span>
+                    <ArrowUpRight className="w-2.5 h-2.5" />
+                  </a>
+                </div>
+              )}
             </div>
           </div>
 

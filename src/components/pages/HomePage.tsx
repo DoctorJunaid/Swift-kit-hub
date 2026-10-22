@@ -1140,7 +1140,7 @@ export const HomePage: React.FC = () => {
         {/* Section Header: Centered, Authoritative Editorial Tone (Removed Top-Right Badges) */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <span className="text-[11px] font-bold uppercase tracking-widest text-[#1B1B1B] block mb-2.5">
-            Architectural Guarantee & Trust Standard
+            Platform Principles & Architecture
           </span>
           <h2 id="architecture-heading" className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">
             Deterministic Math. Zero Server Transmission.

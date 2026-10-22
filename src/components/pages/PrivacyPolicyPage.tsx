@@ -22,7 +22,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyProps> = ({ route, currencySymbo
         </div>
 
         <section className="space-y-2">
-          <h3 className="font-bold text-slate-900 text-sm">1. Client-Side Calculation Guarantee</h3>
+          <h3 className="font-bold text-slate-900 text-sm">1. Client-Side Calculation Architecture</h3>
           <p>
             The E-Commerce Profit & ROAS Calculator operates completely on the client side inside your web browser. Any selling prices, inventory product costs (COGS), shipping charges, ad spends, or profit numbers entered into this application are executed locally and are <strong>never</strong> transmitted to our servers or stored in any database.
           </p>

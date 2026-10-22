@@ -92,7 +92,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
       right: {
         label: 'POAS (Profit On Ad Spend)',
         formula: 'Gross Margin Dollars Before Ads ÷ Ad Spend',
-        pros: 'Guarantees profitability. When POAS > 1.0x, every ad dollar spent returns more cash than it cost to fulfill.',
+        pros: 'Direct profitability indicator. When POAS > 1.0x, every advertising dollar returns more gross margin than product and fulfillment expenses.',
         danger: 'Requires connecting real-time COGS data (via Triple Whale, Lifetimely, or Northbeam).',
         example: '$33.60 Gross Profit Before Ads ÷ $15.00 Ad Spend = 2.24x POAS (Real Cash Positive).'
       },
@@ -132,7 +132,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
       right: {
         label: 'Target ROAS (Healthy Growth)',
         formula: 'Order Revenue ÷ (Gross Margin - Desired Net Profit Dollar Cushion)',
-        pros: 'Guarantees healthy cash reserves (typically 15% to 25% net profit margin after all platform costs).',
+        pros: 'Builds a healthy cash buffer (targeting 15% to 25% net profit margin after all costs).',
         danger: 'Requires more refined creative testing and higher conversion rate optimization (CRO) to hit.',
         example: '$55.00 Price ÷ ($33.60 - $11.00 Net Profit) = 2.43x Target ROAS (20% Net Margin Cushion).'
       },
@@ -155,7 +155,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
       description: 'Skincare, haircare, and makeup brands benefit from high gross margins and strong re-order retention. Media buyers can acquire customers near break-even on Day 1 because repeat subscriptions and automated flows generate profit on Day 30 to 90.',
       tactics: [
         'Run 2-unit and 3-unit bundle offers at checkout to lift AOV above $65 and absorb fixed shipping costs.',
-        'Accept lower first-click ROAS (1.7x) if your 60-day cohort repeat purchase rate is proven above 30%.'
+        'Accept lower first-click ROAS (1.7x) if your 60-day cohort repeat purchase rate consistently tracks above 30%.'
       ]
     },
     apparel: {

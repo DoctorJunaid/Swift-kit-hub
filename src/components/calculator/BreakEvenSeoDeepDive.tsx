@@ -158,7 +158,7 @@ export const BreakEvenSeoDeepDive: React.FC<BreakEvenSeoDeepDiveProps> = ({
     },
     {
       q: "Why does POAS (Profit On Ad Spend) matter more than Blended ROAS?",
-      a: "Blended ROAS treats all dollars equally, whether you sold an item with 80% margin or an item with 20% margin. POAS (Gross Profit ÷ Ad Spend) weights your real profit dollars. A POAS of 1.0x means you broke even down to the penny. A POAS of 1.5x means every $1 spent on advertising produced $1.50 in gross profit, guaranteeing net profit after operating expenses."
+      a: "Blended ROAS treats all dollars equally, whether you sold an item with 80% margin or an item with 20% margin. POAS (Gross Profit ÷ Ad Spend) weights your real profit dollars. A POAS of 1.0x means you broke even down to the penny. A POAS of 1.5x means every $1 spent on advertising produced $1.50 in gross contribution, generating positive cash flow margin above media costs."
     }
   ];
 
