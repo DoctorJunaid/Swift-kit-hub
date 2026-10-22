@@ -361,6 +361,14 @@ assert(targetBenchmark.targetNetProfitPerUnit === 11.00, 'Target Benchmark: Net 
 assert(targetBenchmark.targetAllowableCpa === 22.60, 'Target Benchmark: Target Max CPA == $22.60', 22.60, targetBenchmark.targetAllowableCpa);
 assert(targetBenchmark.targetRoas === 2.43, 'Target Benchmark: Target ROAS == 2.43x (55 / 22.60)', 2.43, targetBenchmark.targetRoas);
 
+// Test 14: IEEE-754 Boundary Rounding Precision Tests
+assert(round2(0.005) === 0.01, 'Rounding Boundary: 0.005 rounds half-up to 0.01', 0.01, round2(0.005));
+assert(round2(0.0049) === 0.00, 'Rounding Boundary: 0.0049 rounds down to 0.00', 0.00, round2(0.0049));
+assert(round2(1.895) === 1.90, 'Rounding Boundary: 1.895 rounds half-up to 1.90', 1.90, round2(1.895));
+assert(round2(33.605) === 33.61, 'Rounding Boundary: 33.605 raw rounds half-up to 33.61', 33.61, round2(33.605));
+assert(round2(-4.395) === -4.40, 'Rounding Boundary: -4.395 negative rounds to -4.40', -4.40, round2(-4.395));
+assert(round2(2426.705) === 2426.71, 'Rounding Boundary: 2426.705 rounds to 2426.71', 2426.71, round2(2426.705));
+
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {
   process.exit(1);

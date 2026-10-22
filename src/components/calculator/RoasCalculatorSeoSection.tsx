@@ -243,6 +243,10 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
     {
       q: 'Can an e-commerce brand scale aggressively with a ROAS below 2.0x?',
       a: 'Yes, absolutely—and many 8-figure DTC brands operate on first-order ROAS between 1.3x and 1.8x. This model works when a brand has strong backend monetization: (1) High gross margins (75%+), (2) High initial AOV through tiered volume bundles or post-purchase 1-click upsells, and (3) Proven 60-day customer retention or subscription models where repeat orders require zero additional ad spend. If your Customer Lifetime Value (LTV) at Day 60 is 1.6x your initial order value, breaking even on Day 1 is an unstoppable growth engine.'
+    },
+    {
+      q: 'How does this calculator handle decimal precision and rounding across fees and contributions?',
+      a: 'SwiftKitHub uses a dual-layer precision architecture: Downstream calculations (such as multi-order monthly scaling simulations and break-even floors) maintain full floating-point precision internally (e.g. $33.605 unrounded contribution per order). For presentation clarity on single-order receipts and sensitivity tables, displayed monetary amounts are rounded to 2 decimal places ($33.60). This prevents cumulative rounding drift across high volume while ensuring displayed line items reconcile cleanly to the penny.'
     }
   ];
 
