@@ -58,7 +58,7 @@ export const ALL_ROUTES = [
       { title: "Bundle Cross-Sells to Elevate AOV", metricImpact: "+18% Net Margin", description: "Fixed transaction fees ($0.30–$0.50) shrink dramatically as a percentage of cart total when AOV surpasses $65." },
       { title: "Optimize Ad Targeting for Break-Even ROAS Floor", metricImpact: "2.10x → 1.75x Required ROAS", description: "Negotiate $1.50 off per-unit packaging to lower your break-even ROAS requirement, giving ad algorithms more bidding headroom." },
       { title: "Shift to Native Payments", metricImpact: "Save 1.0%–2.0% Gateways", description: "Avoid Shopify third-party payment penalties by routing checkouts through Shopify Payments whenever eligible." },
-      { title: "Audit Refund Velocity by SKU", metricImpact: "+4.2% Cash Retained", description: "Each 1% drop in return rates preserves $0.50 per unit directly into net take-home profit without increasing sales volume." },
+      { title: "Audit Refund Velocity by SKU", metricImpact: "+4.2% Cash Retained", description: "Each 1% drop in return rates preserves $0.50 per unit directly into net profit without increasing sales volume." },
       { title: "Pre-Calculate Creator Commission Ceilings", metricImpact: "Shield Against Squeeze", description: "Keep creator affiliate commissions strictly under 15% when paid ad CPA exceeds 35% of gross sale price." }
     ],
     faqs: [
@@ -330,7 +330,7 @@ export const ALL_ROUTES = [
         { step: "Step 1: Impressions & CPM", math: "100,000 Impressions at $20.00 CPM = $2,000 Spend", explanation: "Cost per 1,000 video or feed views." },
         { step: "Step 2: CTR & Clicks", math: "100,000 × 2.0% CTR = 2,000 Link Clicks ($1.00 CPC)", explanation: "Efficiency of creative hooks and thumbnail imagery." },
         { step: "Step 3: Conversion Rate", math: "2,000 Clicks × 5.0% CVR = 100 Orders ($20.00 CPA)", explanation: "Conversion rate of lander or store product page." },
-        { step: "Step 4: Campaign ROAS", math: "100 Orders × $60.00 = $6,000 Revenue ➔ 3.00x ROAS", explanation: "Delivers $17.36 net take-home profit per order after all fees." }
+        { step: "Step 4: Campaign ROAS", math: "100 Orders × $60.00 = $6,000 Revenue ➔ 3.00x ROAS", explanation: "Delivers $17.36 net profit per order after all fees." }
       ]
     },
     feeScheduleTable: [
@@ -522,7 +522,7 @@ export const ALL_ROUTES = [
         { step: "Step 1: Gross Order Total", math: "$45.00 Item + $5.00 Shipping Charged = $50.00 Total", explanation: "Etsy assesses transaction fees on the combined price + shipping total." },
         { step: "Step 2: Listing & Transaction Fee", math: "$0.20 Listing + ($50.00 × 6.5%) = $3.45", explanation: "6.5% applies to the full $50.00 customer charge." },
         { step: "Step 3: Etsy Payments Processing", math: "($50.00 × 3.0%) + $0.25 = $1.75", explanation: "Standard US merchant processing fee." },
-        { step: "Step 4: Net Take-Home", math: "$50.00 - $16.50 Costs - $5.20 Fees = $28.30 Max CPA ➔ $20.30 Net Profit", explanation: "Take-rate is 10.40% ($5.20 ÷ $50.00), leaving a 40.60% net profit margin." }
+        { step: "Step 4: Net Profit", math: "$50.00 - $16.50 Costs - $5.20 Fees = $28.30 Max CPA ➔ $20.30 Net Profit", explanation: "Take-rate is 10.40% ($5.20 ÷ $50.00), leaving a 40.60% net profit margin." }
       ]
     },
     feeScheduleTable: [
@@ -718,7 +718,7 @@ export const ALL_ROUTES = [
         { step: "Step 1: Product Price", math: "$50.00 Digital Product / SaaS / Course", explanation: "Target digital checkout price." },
         { step: "Step 2: Lemon Squeezy Fee", math: "($50.00 × 5.0%) + $0.50 = $3.00 (Net Payout $47.00)", explanation: "Full MoR compliance with global sales tax handling included." },
         { step: "Step 3: Gumroad Direct Fee", math: "($50.00 × 10.0%) + $0.50 = $5.50 + Card Fee ($1.75) = $7.25 (Net Payout $42.75)", explanation: "Standard Gumroad direct store checkout rate." },
-        { step: "Step 4: Creator Savings", math: "$47.00 - $42.75 = $4.25 Saved per Sale (+$425 per 100 sales)", explanation: "Lemon Squeezy delivers 8.5% higher net take-home cash on $50 items." }
+        { step: "Step 4: Creator Savings", math: "$47.00 - $42.75 = $4.25 Saved per Sale (+$425 per 100 sales)", explanation: "Lemon Squeezy delivers 8.5% higher net payout on $50 items." }
       ]
     },
     feeScheduleTable: [

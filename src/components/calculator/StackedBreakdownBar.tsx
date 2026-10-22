@@ -65,7 +65,7 @@ export const StackedBreakdownBar: React.FC<StackedBreakdownBarProps> = ({ output
           <div
             style={{ width: `${Math.min(100, profitPct)}%` }}
             className="h-full bg-emerald-500 rounded-full transition-all duration-300"
-            title={`Net Take-Home: ${formatCurrency(netProfit, currencySymbol)} (${formatPercent(profitPct)} of gross retail price)`}
+            title={`Net Profit: ${formatCurrency(netProfit, currencySymbol)} (${formatPercent(profitPct)} of gross retail price)`}
           />
         ) : isLoss ? (
           <div
@@ -111,7 +111,7 @@ export const StackedBreakdownBar: React.FC<StackedBreakdownBarProps> = ({ output
         <div className="flex items-center space-x-2 font-medium">
           <div className={`w-2.5 h-2.5 rounded-full ${!isLoss ? 'bg-emerald-500' : 'bg-rose-500'}`} />
           <span className={!isLoss ? 'text-emerald-700 font-semibold' : 'text-rose-700 font-semibold'}>
-            {!isLoss ? 'Take-Home' : 'Net Loss'}: <span className="tabular-nums">{formatCurrency(netProfit, currencySymbol)}</span> ({formatPercent(profitPct)} of gross)
+            {!isLoss ? 'Net Profit' : 'Net Loss'}: <span className="tabular-nums">{formatCurrency(netProfit, currencySymbol)}</span> ({formatPercent(profitPct)} of gross)
           </span>
         </div>
       </div>

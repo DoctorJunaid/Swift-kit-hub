@@ -95,7 +95,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
               <div className="font-medium text-brand-600 text-base tabular-nums">{formatMultiplier(workedExample.breakEvenRoas)}</div>
             </div>
             <div className="p-3.5 bg-emerald-50/80 rounded-xl border border-emerald-200">
-              <div className="text-xs text-emerald-700 font-normal mb-1">Take-Home Profit</div>
+              <div className="text-xs text-emerald-700 font-normal mb-1">Net Profit</div>
               <div className="font-medium text-emerald-800 text-base tabular-nums">{formatCurrency(workedExample.netProfit, currencySymbol)} ({formatPercent(workedExample.netMargin)})</div>
             </div>
           </div>

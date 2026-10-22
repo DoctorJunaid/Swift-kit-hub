@@ -291,7 +291,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               Most ad tutorials preach that a 3.0x or 4.0x ROAS is automatically "great." But in the real world of performance advertising across Meta, TikTok, and Google Ads, ROAS is merely a gross turnover multiplier. It does not pay your suppliers, it does not cover warehouse pick-and-pack logistics, and it does not settle your credit card statement.
             </p>
             <p>
-              Consider an illustrative scenario where an online merchant spends <strong className="text-white font-semibold">$10,000</strong> on ads to generate <strong className="text-white font-semibold">$30,000</strong> in store revenue across 100 orders ($300 average order value). On paper, the ad dashboard displays an enviable 3.0x ROAS. But after deducting $13,500 in landed product COGS (45%), $4,800 in customer delivery postage (16%), $900 in payment processing fees (assumed 2.9% plus $0.30 per order across 100 transactions: $870 + $30 = $900), and $1,500 in return reserves (5%)—the actual take-home net cash isn't $20,000. It is <strong className="text-white font-semibold">minus $700</strong>. You took on inventory risk and generated turnover without retaining profit.
+              Consider an illustrative scenario where an online merchant spends <strong className="text-white font-semibold">$10,000</strong> on ads to generate <strong className="text-white font-semibold">$30,000</strong> in store revenue across 100 orders ($300 average order value). On paper, the ad dashboard displays an enviable 3.0x ROAS. But after deducting $13,500 in landed product COGS (45%), $4,800 in customer delivery postage (16%), $900 in payment processing fees (assumed 2.9% plus $0.30 per order across 100 transactions: $870 + $30 = $900), and $1,500 in return reserves (5%)—the resulting net cash outcome isn't $20,000. It is <strong className="text-white font-semibold">minus $700</strong>. You took on inventory risk and generated turnover without retaining profit.
             </p>
             <p>
               This calculator was built to provide transparent, uncompromised unit economics math and eliminate dashboard illusion. It calculates your <strong className="text-white font-semibold">modeled Break-Even ROAS floor</strong>, your <strong className="text-white font-semibold">Max Allowable CPA</strong>, and your <strong className="text-white font-semibold">modeled net profit per order</strong> before you commit a single dollar of media spend.
@@ -652,7 +652,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
 
           <div className={`border rounded-xl p-3.5 transition-colors ${netProfitPerUnit >= 0 ? 'bg-slate-50 border-slate-200' : 'bg-rose-50/70 border-rose-200/90'}`}>
             <div className={`text-[11px] font-medium uppercase ${netProfitPerUnit >= 0 ? 'text-slate-400' : 'text-rose-600'}`}>
-              Step 5: {netProfitPerUnit >= 0 ? 'Take-Home Net' : 'Net Deficit (Loss)'}
+              Step 5: {netProfitPerUnit >= 0 ? 'Net Profit' : 'Net Deficit (Loss)'}
             </div>
             <div className={`text-lg font-bold mt-1 tabular-nums ${netProfitPerUnit >= 0 ? 'text-slate-900' : 'text-rose-700'}`}>
               {netProfitPerUnit >= 0 ? `+${formatCurrency(netProfitPerUnit, currencySymbol)}` : `-${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)}`}

@@ -40,7 +40,7 @@ export const ScorecardGrid: React.FC<ScorecardGridProps> = ({ outputs, currencyS
       <div className="bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 border border-slate-800 text-white flex flex-col justify-between">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
-            Net Take-Home
+            Net Profit
           </span>
           <div className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-full border text-[10px] font-medium ${statusBadgeClass}`}>
             <StatusIcon className="w-3 h-3" />
@@ -122,7 +122,7 @@ export const ScorecardGrid: React.FC<ScorecardGridProps> = ({ outputs, currencyS
             {formatCurrency(totalPlatformFees, currencySymbol)}
           </div>
           <p className="text-[11px] text-slate-400 font-light mt-1">
-            Effective fee percentage of gross retail revenue.
+            Effective fee percentage of revenue, including fixed per-order fees.
           </p>
         </div>
       </div>

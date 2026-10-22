@@ -168,7 +168,7 @@ export const ComparePlatformFeesPage: React.FC<ComparePlatformFeesPageProps> = (
                 </div>
 
                 <div className="my-5 p-4 bg-slate-50/80 rounded-xl border border-border/80">
-                  <div className="text-[11px] uppercase font-medium text-slate-400 mb-1">Net Take-Home on {formatCurrency(testPrice, currencySymbol)}</div>
+                  <div className="text-[11px] uppercase font-medium text-slate-400 mb-1">Net Payout on {formatCurrency(testPrice, currencySymbol)}</div>
                   <div className="text-3xl font-light tabular-nums text-slate-900">
                     {formatCurrency(res.grossRevenue - res.totalPlatformFees, currencySymbol)}
                   </div>

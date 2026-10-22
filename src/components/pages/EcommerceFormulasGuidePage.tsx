@@ -29,7 +29,7 @@ export const EcommerceFormulasGuidePage: React.FC<GuideProps> = ({ route, curren
       symbol: "Net Margin %",
       formula: "(Net Profit ÷ Gross Revenue) × 100",
       example: "($11.00 Net Profit ÷ $50.00 Gross Revenue) × 100 = 22.00% Net Margin",
-      explanation: "The final percentage of each customer dollar retained as pure take-home profit after all inventory, shipping, platform fees, affiliate commissions, and advertising costs."
+      explanation: "The final percentage of each customer dollar retained as net profit after all inventory, shipping, platform fees, affiliate commissions, and advertising costs."
     },
     {
       title: "4. Effective Platform Take-Rate (%)",

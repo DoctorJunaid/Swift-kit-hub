@@ -121,7 +121,7 @@ export const ReceiptDock: React.FC<ReceiptDockProps> = ({
               )}
             </div>
 
-            {/* Subtotal & Final Take-Home Total */}
+            {/* Subtotal & Final Net Profit Total */}
             <div className="pt-3 border-t-2 border-dashed border-slate-200">
               <div className="flex items-center justify-between text-slate-500 text-xs sm:text-sm mb-1 font-light">
                 <span>Total Deductions</span>
@@ -133,7 +133,7 @@ export const ReceiptDock: React.FC<ReceiptDockProps> = ({
               <div className="flex items-baseline justify-between pt-2.5 border-t border-slate-100">
                 <div>
                   <div className="text-xs uppercase tracking-wider text-slate-400 font-medium font-sans">
-                    Net Take-Home
+                    Net Profit
                   </div>
                   <div className="text-xs text-slate-400 font-light mt-0.5">
                     Margin: {formatPercent(netMarginPercent)}
@@ -192,7 +192,7 @@ export const ReceiptDock: React.FC<ReceiptDockProps> = ({
               Model Your Baseline Floor
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 font-light leading-relaxed font-sans">
-              One honest take-home balance and a modeled Break-Even ROAS floor before you spend a dime on ads.
+              One clear net profit balance and a modeled Break-Even ROAS floor before you spend a dime on ads.
             </p>
           </div>
         </div>

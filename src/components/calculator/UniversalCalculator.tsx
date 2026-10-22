@@ -157,7 +157,7 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
   const handleCopySummary = () => {
     const summary = `📊 E-Commerce Profit & ROAS Breakdown (${route.targetKeyword})
 Price: ${formatCurrency(inputs.price, currencySymbol)} | Landed Cost: ${formatCurrency(inputs.cogs + inputs.shippingCost, currencySymbol)} | Ad CPA: ${formatCurrency(inputs.adSpendCpa, currencySymbol)}
-Net Take-Home: ${formatCurrency(outputs.netProfit, currencySymbol)} (${formatPercent(outputs.netMarginPercent)})
+Net Profit: ${formatCurrency(outputs.netProfit, currencySymbol)} (${formatPercent(outputs.netMarginPercent)})
 Break-Even ROAS: ${formatMultiplier(outputs.breakEvenRoas)} | Max Allowable CPA: ${formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}
 Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${formatPercent(outputs.effectiveTakeRatePercent)})`;
 
@@ -296,7 +296,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
         */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-3.5 items-start">
           
-          {/* LEFT HERO CARD (Highlighted Winner / Platform Take-Home) */}
+          {/* LEFT HERO CARD (Highlighted Winner / Platform Net Profit) */}
           <div className="lg:col-span-5 bg-[#F8F9FA] rounded-xl p-3.5 sm:p-4 border border-slate-200/80 flex flex-col justify-between">
             <div>
               {/* Header with Platform Name & Preset Dropdown */}
@@ -413,14 +413,21 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 )}
 
                 <div className="py-1.5 flex justify-between items-center text-slate-400">
-                  <span className="font-normal">Effective Platform & Processing Rate</span>
+                  <div>
+                    <span className="font-normal text-slate-500">
+                      {outputs.referralFee > 0 || outputs.affiliateFee > 0 ? 'Effective Platform Fee' : 'Effective Processing Fee'}
+                    </span>
+                    <span className="text-[10px] text-slate-400 block font-light">
+                      Effective % of revenue, including {formatCurrency(inputs.processingFeeFixed, currencySymbol)} fixed fee
+                    </span>
+                  </div>
                   <span className="tabular-nums font-normal text-slate-600 text-xs">
                     {formatPercent(outputs.effectiveTakeRatePercent)} ({formatCurrency(outputs.totalPlatformFees, currencySymbol)})
                   </span>
                 </div>
               </div>
 
-              {/* Big Focal Callout (Take-Home Display) */}
+              {/* Big Focal Callout (Net Profit Display) */}
               <div className="mt-3.5 pt-3 border-t border-slate-200/70 text-center">
                 <div className="text-[10px] uppercase tracking-wider text-slate-400 font-medium mb-0.5 font-sans">
                   Modeled Net Profit
@@ -592,7 +599,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                     ))}
                   </div>
 
-                  {/* Row 3: Net Take-Home on this platform */}
+                  {/* Row 3: Net Profit on this platform */}
                   <div className="py-2 grid grid-cols-3 gap-3">
                     {competitors.map(c => (
                       <div key={c.name}>
@@ -788,7 +795,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
       {/* MOBILE BOTTOM PROFIT BAR */}
       <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 p-3 shadow-lg flex items-center justify-between text-slate-900">
         <div>
-          <div className="text-[10px] uppercase font-medium text-slate-400 font-sans">Take-Home</div>
+          <div className="text-[10px] uppercase font-medium text-slate-400 font-sans">Net Profit</div>
           <div className={`text-base font-medium tabular-nums ${
             outputs.profitStatus === 'profitable' ? 'text-emerald-600' : 'text-rose-600'
           }`}>

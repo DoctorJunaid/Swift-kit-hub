@@ -534,7 +534,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
 
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
             <div className="text-xs text-slate-400 font-medium uppercase tracking-wider mb-1">
-              Estimated Net Take-Home
+              Estimated Net Profit
             </div>
             <div className="text-2xl font-bold text-slate-900 tabular-nums">
               {formatCurrency(simulation.projectedNetProfit, currencySymbol)}

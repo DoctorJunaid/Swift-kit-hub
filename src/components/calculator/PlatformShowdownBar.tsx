@@ -70,14 +70,14 @@ export const PlatformShowdownBar: React.FC<PlatformShowdownBarProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-4 border-b border-slate-100">
         <div>
           <h3 className="text-base font-bold text-slate-900 tracking-tight font-sans">
-            How Your Take-Home Changes Across Platforms
+            How Your Net Profit Changes Across Platforms
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
             Same product ({formatCurrency(price, currencySymbol)} price, {formatCurrency(landedCost, currencySymbol)} landed cost) compared across official 2026 fee schedules.
           </p>
         </div>
         <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold self-start sm:self-auto border border-emerald-200/60">
-          <span>Best Take-Home: {bestPlatform.name}</span>
+          <span>Highest Net Profit: {bestPlatform.name}</span>
         </div>
       </div>
 
