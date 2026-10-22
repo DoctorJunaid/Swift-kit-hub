@@ -13,12 +13,12 @@ export function round2(num: number): number {
   return sign * Number(Math.round(Number(abs + 'e2')) + 'e-2');
 }
 
-export function formatCurrency(num: number, symbol: string = '$'): string {
+export function formatCurrency(num: number, symbol: string = '$', decimals: number = 2): string {
   const isNegative = num < 0;
   const abs = Math.abs(num);
   const formatted = abs.toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
   });
   return isNegative ? `-${symbol}${formatted}` : `${symbol}${formatted}`;
 }

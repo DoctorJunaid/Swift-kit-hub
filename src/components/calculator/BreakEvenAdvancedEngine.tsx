@@ -561,7 +561,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
         <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-start space-x-2 text-[11px] text-slate-500 font-light">
           <Info className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
           <span className="leading-relaxed">
-            <strong className="font-semibold text-slate-700">Integer Order Volume Notice:</strong> Projections derive volume in whole customer orders ({simulation.estimatedOrders.toLocaleString()} units), causing minor variance ({formatPercent(simulation.projectedNetMarginPercent)} actual vs. {formatPercent(targetMargin)} target margin) from discrete unit fulfillment. Calculations utilize full internal precision ({formatCurrency(outputs.rawGrossProfitBeforeAds ?? outputs.grossProfitBeforeAds, currencySymbol, 3)} unit contribution) to prevent cumulative multi-order drift.
+            <strong className="font-semibold text-slate-700">Integer Order Volume Notice:</strong> Projections derive volume in whole customer orders ({simulation.estimatedOrders.toLocaleString()} units), causing minor variance ({formatPercent(simulation.projectedNetMarginPercent)} actual vs. {formatPercent(targetMargin)} target margin) from discrete unit fulfillment. Internal calculations retain unrounded values ({formatCurrency(outputs.rawGrossProfitBeforeAds ?? outputs.grossProfitBeforeAds, currencySymbol, 3)} unit contribution in the default scenario) to prevent cumulative multi-order drift, while displayed financial figures are rounded to two decimal places ({formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}).
           </span>
         </div>
       </div>

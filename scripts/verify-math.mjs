@@ -349,25 +349,131 @@ assert(simBenchmark.projectedNetProfit === 2426.71, 'Monthly Benchmark: Net Take
 assert(simBenchmark.projectedNetMarginPercent === 19.96, 'Monthly Benchmark: Net Margin ($2,426.705 / $12,155) == 19.96%', 19.96, simBenchmark.projectedNetMarginPercent);
 assert(simBenchmark.poas === 1.49, 'Monthly Benchmark: POAS ($7,426.705 / $5,000) == 1.49x', 1.49, simBenchmark.poas);
 
-// Test 12: Sensitivity Matrix Break-Even Floor Reconciled CPA
+// Test 12: Sensitivity Matrix Reconciled Consistency Across All 5 Rows
 const matrixRows = generateSensitivityMatrix(55.00, roasLoss.grossProfitBeforeAds, 1.64);
+assert(matrixRows.length === 5, 'Sensitivity Matrix: Returns exactly 5 scale scenarios', 5, matrixRows.length);
+
+const belowBeRow = matrixRows.find(r => r.scenarioName === 'Below Break-Even');
+assert(belowBeRow && belowBeRow.simulatedRoas === 1.23, 'Sensitivity Matrix: Below Break-Even ROAS == 1.23x', 1.23, belowBeRow?.simulatedRoas);
+assert(belowBeRow && belowBeRow.impliedCpa === 44.72, 'Sensitivity Matrix: Below Break-Even Implied CPA == $44.72', 44.72, belowBeRow?.impliedCpa);
+assert(belowBeRow && belowBeRow.netProfit === -11.12, 'Sensitivity Matrix: Below Break-Even Net Profit == -$11.12', -11.12, belowBeRow?.netProfit);
+assert(belowBeRow && belowBeRow.netMarginPercent === -20.22, 'Sensitivity Matrix: Below Break-Even Margin == -20.22%', -20.22, belowBeRow?.netMarginPercent);
+assert(belowBeRow && belowBeRow.status === 'loss', 'Sensitivity Matrix: Below Break-Even Status == loss', 'loss', belowBeRow?.status);
+
 const beRow = matrixRows.find(r => r.scenarioName === 'Break-Even Floor');
+assert(beRow && beRow.simulatedRoas === 1.64, 'Sensitivity Matrix: Break-Even Floor ROAS == 1.64x', 1.64, beRow?.simulatedRoas);
 assert(beRow && beRow.impliedCpa === 33.60, 'Sensitivity Matrix: Break-Even Floor Implied CPA == $33.60', 33.60, beRow?.impliedCpa);
 assert(beRow && beRow.netProfit === 0.00, 'Sensitivity Matrix: Break-Even Floor Net Profit == $0.00', 0.00, beRow?.netProfit);
+assert(beRow && beRow.netMarginPercent === 0.00, 'Sensitivity Matrix: Break-Even Floor Margin == 0.00%', 0.00, beRow?.netMarginPercent);
+assert(beRow && beRow.status === 'break-even', 'Sensitivity Matrix: Break-Even Floor Status == break-even', 'break-even', beRow?.status);
 
-// Test 13: Target Profit Cushion Metrics Reconciled ($55 Price, $33.60 Contribution, 20% Margin)
+const modRow = matrixRows.find(r => r.scenarioName === 'Moderate Scale');
+assert(modRow && modRow.simulatedRoas === 2.05, 'Sensitivity Matrix: Moderate Scale ROAS == 2.05x', 2.05, modRow?.simulatedRoas);
+assert(modRow && modRow.impliedCpa === 26.83, 'Sensitivity Matrix: Moderate Scale Implied CPA == $26.83', 26.83, modRow?.impliedCpa);
+assert(modRow && modRow.netProfit === 6.77, 'Sensitivity Matrix: Moderate Scale Net Profit == $6.77', 6.77, modRow?.netProfit);
+assert(modRow && modRow.netMarginPercent === 12.31, 'Sensitivity Matrix: Moderate Scale Margin == 12.31%', 12.31, modRow?.netMarginPercent);
+
+const targetRow = matrixRows.find(r => r.scenarioName === 'Target Scale');
+assert(targetRow && targetRow.simulatedRoas === 2.62, 'Sensitivity Matrix: Target Scale ROAS == 2.62x', 2.62, targetRow?.simulatedRoas);
+assert(targetRow && targetRow.impliedCpa === 20.99, 'Sensitivity Matrix: Target Scale Implied CPA == $20.99', 20.99, targetRow?.impliedCpa);
+assert(targetRow && targetRow.netProfit === 12.61, 'Sensitivity Matrix: Target Scale Net Profit == $12.61', 12.61, targetRow?.netProfit);
+assert(targetRow && targetRow.netMarginPercent === 22.93, 'Sensitivity Matrix: Target Scale Margin == 22.93%', 22.93, targetRow?.netMarginPercent);
+
+const highEffRow = matrixRows.find(r => r.scenarioName === 'High Efficiency');
+assert(highEffRow && highEffRow.simulatedRoas === 3.61, 'Sensitivity Matrix: High Efficiency ROAS == 3.61x', 3.61, highEffRow?.simulatedRoas);
+assert(highEffRow && highEffRow.impliedCpa === 15.24, 'Sensitivity Matrix: High Efficiency Implied CPA == $15.24', 15.24, highEffRow?.impliedCpa);
+assert(highEffRow && highEffRow.netProfit === 18.36, 'Sensitivity Matrix: High Efficiency Net Profit == $18.36', 18.36, highEffRow?.netProfit);
+assert(highEffRow && highEffRow.netMarginPercent === 33.38, 'Sensitivity Matrix: High Efficiency Margin == 33.38%', 33.38, highEffRow?.netMarginPercent);
+
+// Test 13: Target Profit Cushion Metrics Multi-Tier ($55 Price, $33.60 Contribution)
+const target10 = calculateTargetProfitMetrics(55.00, roasLoss.grossProfitBeforeAds, 10);
+assert(target10.targetNetProfitPerUnit === 5.50, 'Target 10%: Net Profit Cushion == $5.50', 5.50, target10.targetNetProfitPerUnit);
+assert(target10.targetAllowableCpa === 28.10, 'Target 10%: Target Max CPA == $28.10', 28.10, target10.targetAllowableCpa);
+assert(target10.targetRoas === 1.96, 'Target 10%: Target ROAS == 1.96x (55 / 28.10)', 1.96, target10.targetRoas);
+
 const targetBenchmark = calculateTargetProfitMetrics(55.00, roasLoss.grossProfitBeforeAds, 20);
-assert(targetBenchmark.targetNetProfitPerUnit === 11.00, 'Target Benchmark: Net Profit Cushion == $11.00', 11.00, targetBenchmark.targetNetProfitPerUnit);
-assert(targetBenchmark.targetAllowableCpa === 22.60, 'Target Benchmark: Target Max CPA == $22.60', 22.60, targetBenchmark.targetAllowableCpa);
-assert(targetBenchmark.targetRoas === 2.43, 'Target Benchmark: Target ROAS == 2.43x (55 / 22.60)', 2.43, targetBenchmark.targetRoas);
+assert(targetBenchmark.targetNetProfitPerUnit === 11.00, 'Target Benchmark 20%: Net Profit Cushion == $11.00', 11.00, targetBenchmark.targetNetProfitPerUnit);
+assert(targetBenchmark.targetAllowableCpa === 22.60, 'Target Benchmark 20%: Target Max CPA == $22.60', 22.60, targetBenchmark.targetAllowableCpa);
+assert(targetBenchmark.targetRoas === 2.43, 'Target Benchmark 20%: Target ROAS == 2.43x (55 / 22.60)', 2.43, targetBenchmark.targetRoas);
 
-// Test 14: IEEE-754 Boundary Rounding Precision Tests
+const target30 = calculateTargetProfitMetrics(55.00, roasLoss.grossProfitBeforeAds, 30);
+assert(target30.targetNetProfitPerUnit === 16.50, 'Target 30%: Net Profit Cushion == $16.50', 16.50, target30.targetNetProfitPerUnit);
+assert(target30.targetAllowableCpa === 17.10, 'Target 30%: Target Max CPA == $17.10', 17.10, target30.targetAllowableCpa);
+assert(target30.targetRoas === 3.22, 'Target 30%: Target ROAS == 3.22x (55 / 17.10)', 3.22, target30.targetRoas);
+
+// Target Cushion Unachievable Boundary Test (Desired 70% net margin exceeds unit contribution margin)
+const targetUnachievable = calculateTargetProfitMetrics(55.00, roasLoss.grossProfitBeforeAds, 70);
+assert(targetUnachievable.isAchievable === false, 'Target 70%: Exceeding contribution correctly marked unachievable', false, targetUnachievable.isAchievable);
+assert(targetUnachievable.targetRoas === null, 'Target 70%: Unachievable target returns null ROAS', null, targetUnachievable.targetRoas);
+
+// Test 14: Fractional Payment Processing Fee Calculations
+// Fractional fee on $19.99 item (2.9% + $0.30): 19.99 * 0.029 + 0.30 = 0.57971 + 0.30 = 0.87971 -> Display = 0.88
+const fractionalFeeTest = calculateOrderMetrics({
+  price: 19.99, shippingCharged: 0, discount: 0, cogs: 5.00, shippingCost: 2.00,
+  referralFeePercent: 0, listingFeeFixed: 0, processingFeePercent: 2.9, processingFeeFixed: 0.30,
+  affiliatePercent: 0, offsiteAdsPercent: 0, surchargePercent: 0, refundRatePercent: 0, adSpendCpa: 5.00
+});
+assert(fractionalFeeTest.processingFee === 0.88, 'Fractional Processing Fee on $19.99: Display rounded == $0.88', 0.88, fractionalFeeTest.processingFee);
+assert(fractionalFeeTest.grossProfitBeforeAds === 12.11, 'Fractional Fee: Gross Profit Display == $12.11 (19.99 - 7 - 0.88)', 12.11, fractionalFeeTest.grossProfitBeforeAds);
+
+// Test 15: Budget Scale Extremes (Very Small and Very Large Ad Spend)
+// Tiny Budget ($10 spend @ 2.43x ROAS on $55 item): $24.30 raw rev -> 0 orders
+const simTiny = simulateMonthlyScale(10, 55.00, roasLoss.rawGrossProfitBeforeAds, 2.43);
+assert(simTiny.estimatedOrders === 0, 'Tiny Budget ($10): Derived orders == 0', 0, simTiny.estimatedOrders);
+assert(simTiny.projectedGrossRevenue === 0.00, 'Tiny Budget ($10): Projected revenue == $0.00', 0.00, simTiny.projectedGrossRevenue);
+assert(simTiny.projectedNetProfit === -10.00, 'Tiny Budget ($10): Net profit == -$10.00', -10.00, simTiny.projectedNetProfit);
+assert(simTiny.poas === 0.00, 'Tiny Budget ($10): POAS == 0.00x', 0.00, simTiny.poas);
+assert(simTiny.status === 'kill', 'Tiny Budget ($10): Status == kill', 'kill', simTiny.status);
+
+// Small Budget ($100 spend @ 2.43x ROAS on $55 item): $243 raw rev -> Math.round(243/55) = 4 orders -> $220 rev
+const simSmall = simulateMonthlyScale(100, 55.00, roasLoss.rawGrossProfitBeforeAds, 2.43);
+assert(simSmall.estimatedOrders === 4, 'Small Budget ($100): Derived orders == 4', 4, simSmall.estimatedOrders);
+assert(simSmall.projectedGrossRevenue === 220.00, 'Small Budget ($100): Projected revenue (4 * $55) == $220.00', 220.00, simSmall.projectedGrossRevenue);
+assert(simSmall.projectedNetProfit === 34.42, 'Small Budget ($100): Net profit (4 * 33.605 - 100) == $34.42', 34.42, simSmall.projectedNetProfit);
+assert(simSmall.poas === 1.34, 'Small Budget ($100): POAS (134.42 / 100) == 1.34x', 1.34, simSmall.poas);
+
+// Large Budget ($100,000 spend @ 2.43x ROAS on $55 item): $243,000 raw rev -> 4,418 orders -> $242,990 rev
+const simLarge = simulateMonthlyScale(100000, 55.00, roasLoss.rawGrossProfitBeforeAds, 2.43);
+assert(simLarge.estimatedOrders === 4418, 'Large Budget ($100,000): Derived orders == 4,418', 4418, simLarge.estimatedOrders);
+assert(simLarge.projectedGrossRevenue === 242990.00, 'Large Budget ($100,000): Revenue (4,418 * $55) == $242,990.00', 242990.00, simLarge.projectedGrossRevenue);
+assert(simLarge.projectedNetProfit === 48466.89, 'Large Budget ($100,000): Net profit == $48,466.89', 48466.89, simLarge.projectedNetProfit);
+assert(simLarge.projectedNetMarginPercent === 19.95, 'Large Budget ($100,000): Net margin == 19.95%', 19.95, simLarge.projectedNetMarginPercent);
+assert(simLarge.poas === 1.48, 'Large Budget ($100,000): POAS == 1.48x', 1.48, simLarge.poas);
+
+// Scale Budget ($1,000,000 spend @ 2.43x ROAS on $55 item): $2,430,000 raw rev -> 44,182 orders -> $2,430,010 rev
+const simMega = simulateMonthlyScale(1000000, 55.00, roasLoss.rawGrossProfitBeforeAds, 2.43);
+assert(simMega.estimatedOrders === 44182, 'Scale Budget ($1M): Derived orders == 44,182', 44182, simMega.estimatedOrders);
+assert(simMega.projectedGrossRevenue === 2430010.00, 'Scale Budget ($1M): Revenue (44,182 * $55) == $2,430,010.00', 2430010.00, simMega.projectedGrossRevenue);
+assert(simMega.projectedNetProfit === 484736.11, 'Scale Budget ($1M): Net profit == $484,736.11', 484736.11, simMega.projectedNetProfit);
+assert(simMega.projectedNetMarginPercent === 19.95, 'Scale Budget ($1M): Net margin == 19.95%', 19.95, simMega.projectedNetMarginPercent);
+assert(simMega.poas === 1.48, 'Scale Budget ($1M): POAS == 1.48x', 1.48, simMega.poas);
+
+// Test 16: IEEE-754 Boundary Rounding Precision Tests (Positive & Negative Half-Up / Half-Away-From-Zero)
 assert(round2(0.005) === 0.01, 'Rounding Boundary: 0.005 rounds half-up to 0.01', 0.01, round2(0.005));
 assert(round2(0.0049) === 0.00, 'Rounding Boundary: 0.0049 rounds down to 0.00', 0.00, round2(0.0049));
 assert(round2(1.895) === 1.90, 'Rounding Boundary: 1.895 rounds half-up to 1.90', 1.90, round2(1.895));
 assert(round2(33.605) === 33.61, 'Rounding Boundary: 33.605 raw rounds half-up to 33.61', 33.61, round2(33.605));
-assert(round2(-4.395) === -4.40, 'Rounding Boundary: -4.395 negative rounds to -4.40', -4.40, round2(-4.395));
 assert(round2(2426.705) === 2426.71, 'Rounding Boundary: 2426.705 rounds to 2426.71', 2426.71, round2(2426.705));
+
+// Negative values rounding tests (half-away-from-zero)
+assert(round2(-0.005) === -0.01, 'Rounding Boundary: -0.005 rounds to -0.01', -0.01, round2(-0.005));
+assert(round2(-0.0049) === 0.00, 'Rounding Boundary: -0.0049 rounds to 0.00', 0.00, round2(-0.0049));
+assert(round2(-4.395) === -4.40, 'Rounding Boundary: -4.395 negative rounds to -4.40', -4.40, round2(-4.395));
+assert(round2(-11.115) === -11.12, 'Rounding Boundary: -11.115 negative rounds to -11.12', -11.12, round2(-11.115));
+
+// Test 17: Format Currency Helper Precision
+function formatCurrency(num, symbol = '$', decimals = 2) {
+  const isNegative = num < 0;
+  const abs = Math.abs(num);
+  const formatted = abs.toLocaleString('en-US', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+  return isNegative ? `-${symbol}${formatted}` : `${symbol}${formatted}`;
+}
+assert(formatCurrency(33.605, '$', 3) === '$33.605', 'Format Currency: 33.605 with 3 decimals formats as $33.605', '$33.605', formatCurrency(33.605, '$', 3));
+assert(formatCurrency(33.60, '$', 2) === '$33.60', 'Format Currency: 33.60 with 2 decimals formats as $33.60', '$33.60', formatCurrency(33.60, '$', 2));
+assert(formatCurrency(-4.395, '$', 2) === '-$4.40', 'Format Currency: -4.395 with 2 decimals formats as -$4.40', '-$4.40', formatCurrency(-4.395, '$', 2));
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {
