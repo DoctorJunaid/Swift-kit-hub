@@ -66,10 +66,10 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
   const processingVal = outputs?.totalPlatformFees ?? processingFee;
   const grossProfitVal = outputs?.grossProfitBeforeAds ?? grossProfitBeforeAds;
   const safeBreakEven = outputs ? outputs.breakEvenRoas : (breakEvenRoas && breakEvenRoas > 0 ? breakEvenRoas : null);
-  const currentRoas = outputs?.actualRoas ?? (cpaVal > 0 ? round2(priceVal / cpaVal) : 0);
+  const currentRoas = outputs ? outputs.actualRoas : (cpaVal > 0 && priceVal > 0 ? round2(priceVal / cpaVal) : null);
   const netProfitPerUnit = outputs?.netProfit ?? netProfit ?? round2(grossProfitVal - cpaVal);
   const netMarginPercentVal = outputs?.netMarginPercent ?? netMarginPercent ?? (priceVal > 0 ? round2((netProfitPerUnit / priceVal) * 100) : 0);
-  const currentPoas = cpaVal > 0 ? round2(grossProfitVal / cpaVal) : 0;
+  const currentPoas = outputs ? outputs.currentPoas : (cpaVal > 0 ? round2(grossProfitVal / cpaVal) : null);
 
   // Visual Metric Diffs Data
   const diffItems = {
@@ -305,7 +305,9 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               <div className="text-lg sm:text-xl font-bold text-white mt-0.5 tabular-nums">
                 {formatMultiplier(safeBreakEven)}
               </div>
-              <div className="text-[10px] text-slate-400 mt-1">Min ROAS for $0 loss</div>
+              <div className="text-[10px] text-slate-400 mt-1">
+                {safeBreakEven !== null ? 'Min ROAS for $0 loss' : 'Undefined (pre-ad contribution ≤ $0)'}
+              </div>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">
@@ -318,24 +320,34 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
                 )}
               </div>
               <div className="text-[10px] text-slate-400 mt-1">
-                {grossProfitVal > 0 ? 'Max allowable acquisition' : `Pre-ad loss: -${formatCurrency(Math.abs(grossProfitVal), currencySymbol)}`}
+                {grossProfitVal > 0 ? 'Max allowable acquisition' : `Pre-ad contribution: ${formatCurrency(grossProfitVal, currencySymbol)}`}
               </div>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">
-              <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Live Ad ROAS</div>
+              <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Current Ad ROAS</div>
               <div className="text-lg sm:text-xl font-bold text-white mt-0.5 tabular-nums">
                 {formatMultiplier(currentRoas)}
               </div>
-              <div className="text-[10px] text-slate-400 mt-1">At {formatCurrency(cpaVal, currencySymbol)} CPA</div>
+              <div className="text-[10px] text-slate-400 mt-1">
+                {cpaVal > 0 ? `At ${formatCurrency(cpaVal, currencySymbol)} CPA` : 'Enter Ad CPA > $0 to calculate'}
+              </div>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">
-              <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">POAS (Contribution ÷ Ads)</div>
+              <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Current POAS (Contribution ÷ Ads)</div>
               <div className="text-lg sm:text-xl font-bold text-white mt-0.5 tabular-nums">
                 {formatMultiplier(currentPoas)}
               </div>
-              <div className="text-[10px] text-slate-400 mt-1">{currentPoas >= 1.0 ? '≥1.0x (Profitable)' : '<1.0x (Net Loss)'}</div>
+              <div className="text-[10px] text-slate-400 mt-1">
+                {currentPoas === null
+                  ? 'Enter Ad CPA > $0 to calculate'
+                  : grossProfitVal <= 0
+                  ? 'Negative/zero pre-ad contribution'
+                  : currentPoas >= 1.0
+                  ? '≥1.0x (Contribution exceeds ad spend)'
+                  : '<1.0x (Ad spend exceeds contribution)'}
+              </div>
             </div>
           </div>
         </div>
@@ -666,7 +678,11 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
             <p className={`text-xs mt-2 leading-relaxed ${netProfitPerUnit >= 0 ? 'text-slate-600' : 'text-rose-800'}`}>
               {netProfitPerUnit >= 0 
                 ? `${formatPercent(netMarginPercentVal)} net profit margin (${formatPercent(netMarginPercentVal)} of gross retail price).` 
-                : `Losing ${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)}/sale (${formatPercent(netMarginPercentVal)} of gross retail price). Kill point CPA floor is ${formatCurrency(grossProfitVal, currencySymbol)}.`}
+                : `Losing ${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)}/sale (${formatPercent(netMarginPercentVal)} of gross retail price). ${
+                    grossProfitVal > 0
+                      ? `Kill point CPA floor is ${formatCurrency(grossProfitVal, currencySymbol)}.`
+                      : `No viable CPA floor exists (pre-ad contribution is ${formatCurrency(grossProfitVal, currencySymbol)}).`
+                  }`}
             </p>
           </div>
         </div>

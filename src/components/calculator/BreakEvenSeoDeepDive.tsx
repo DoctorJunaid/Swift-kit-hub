@@ -372,18 +372,29 @@ export const BreakEvenSeoDeepDive: React.FC<BreakEvenSeoDeepDiveProps> = ({
               Step 4: Max Allowable CPA
             </div>
             <div className="text-xl font-bold text-amber-900 tabular-nums">
-              {formatCurrency(grossProfitBeforeAds, currencySymbol)}
+              {grossProfitBeforeAds > 0 ? formatCurrency(grossProfitBeforeAds, currencySymbol) : 'No viable CPA'}
             </div>
             <p className="text-xs text-amber-800 mt-2 leading-relaxed">
-              Your Kill Point CPA. At this exact cost per sale, Break-Even ROAS is {formatMultiplier(breakEvenRoas)}.
+              {grossProfitBeforeAds > 0
+                ? `Your Kill Point CPA. At this exact cost per sale, Break-Even ROAS is ${formatMultiplier(breakEvenRoas)}.`
+                : `Unit contribution before ads is ${formatCurrency(grossProfitBeforeAds, currencySymbol)}. Break-Even ROAS is ${formatMultiplier(breakEvenRoas)}.`}
             </p>
           </div>
         </div>
 
         <div className="mt-6 p-4 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
           <div>
-            <span className="font-semibold text-amber-400">The Media Buyer Rule:</span> Never let Meta or TikTok spend more than{' '}
-            <span className="font-bold underline text-white">{formatCurrency(grossProfitBeforeAds, currencySymbol)}</span> to acquire a sale on this SKU.
+            {grossProfitBeforeAds > 0 ? (
+              <>
+                <span className="font-semibold text-amber-400">The Media Buyer Rule:</span> Never let Meta or TikTok spend more than{' '}
+                <span className="font-bold underline text-white">{formatCurrency(grossProfitBeforeAds, currencySymbol)}</span> to acquire a sale on this SKU.
+              </>
+            ) : (
+              <>
+                <span className="font-semibold text-rose-400">The Media Buyer Rule:</span> No viable CPA exists because unit contribution before ads is{' '}
+                <span className="font-bold underline text-white">{formatCurrency(grossProfitBeforeAds, currencySymbol)}</span>. Do not run paid ads until unit economics are positive.
+              </>
+            )}
           </div>
           <span className="px-3 py-1 bg-white/10 rounded-full font-mono text-xs whitespace-nowrap">
             Break-Even ROAS = {formatMultiplier(breakEvenRoas)}

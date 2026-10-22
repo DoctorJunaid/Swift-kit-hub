@@ -90,6 +90,12 @@ export function calculateOrderMetrics(inputs: CalculatorInputs): CalculatorOutpu
       ? round2(rawGrossRevenue / adSpendCpa)
       : null;
 
+  // 9. Canonical Single-Order POAS (Pre-Ad Contribution / Ad Spend CPA)
+  const currentPoas =
+    adSpendCpa > 0
+      ? round2(rawGrossProfitBeforeAds / adSpendCpa)
+      : null;
+
   // Display rounded values (round only for presentation)
   const netProductPrice = round2(rawNetProductPrice);
   const grossRevenue = round2(rawGrossRevenue);
@@ -151,6 +157,7 @@ export function calculateOrderMetrics(inputs: CalculatorInputs): CalculatorOutpu
     rawNetProfit,
     netMarginPercent,
     actualRoas,
+    currentPoas,
     profitStatus,
     profitStatusLabel,
     breakdown: {
@@ -453,8 +460,10 @@ export function getAdVerdict(
   if (maxAllowableCpa <= 0) {
     return {
       status: 'kill',
-      badgeText: '🔴 NEGATIVE PRE-AD CONTRIBUTION',
-      recommendation: `Your unit economics are negative before advertising (pre-ad contribution: -$${Math.abs(maxAllowableCpa).toFixed(2)}). Every sale loses money even with $0 ad spend. Increase price or reduce COGS/fulfillment costs before running ads.`,
+      badgeText: maxAllowableCpa < 0 ? '🔴 NEGATIVE PRE-AD CONTRIBUTION' : '🔴 ZERO PRE-AD CONTRIBUTION',
+      recommendation: maxAllowableCpa < 0
+        ? `Your unit economics are negative before advertising (pre-ad contribution: -$${Math.abs(maxAllowableCpa).toFixed(2)}). Every sale loses money even with $0 ad spend. Increase price or reduce COGS/fulfillment costs before running ads.`
+        : `Your unit contribution before advertising is $0.00. There is zero margin available to pay for customer acquisition. Increase price or reduce COGS/fulfillment costs before running ads.`,
     };
   }
 

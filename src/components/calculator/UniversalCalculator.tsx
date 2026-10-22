@@ -27,6 +27,29 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
     ? (platformFeesConfig.platforms as Record<string, any>)[route.platformKey]
     : undefined;
 
+  // Clean baseline defaults without URL overrides
+  const baselineDefaults: CalculatorInputs = useMemo(() => {
+    const d = route.defaultInputs || {};
+    const p = platformConfig;
+    return {
+      price: d.price ?? 49.99,
+      shippingCharged: d.shippingCharged ?? 0,
+      discount: d.discount ?? 0,
+      cogs: d.cogs ?? 12.00,
+      shippingCost: d.shippingCost ?? 5.00,
+      referralFeePercent: p ? p.referralFeePercent : (d.referralFeePercent ?? 8.0),
+      listingFeeFixed: p ? p.listingFeeFixed : (d.listingFeeFixed ?? 0),
+      processingFeePercent: p ? p.processingFeePercent : (d.processingFeePercent ?? 2.9),
+      processingFeeFixed: p ? p.processingFeeFixed : (d.processingFeeFixed ?? 0.30),
+      affiliatePercent: p?.defaultAffiliatePercent ?? (d.affiliatePercent ?? 0),
+      offsiteAdsPercent: p?.defaultOffsiteAdsPercent ?? (d.offsiteAdsPercent ?? 0),
+      surchargePercent: d.surchargePercent ?? 0,
+      refundRatePercent: d.refundRatePercent ?? 0,
+      adSpendCpa: d.adSpendCpa ?? 10.00,
+      additionalCostFixed: 0,
+    };
+  }, [route, platformConfig]);
+
   // Initial values merged from URL query or defaults
   const initialInputs: CalculatorInputs = useMemo(() => {
     let urlParams: URLSearchParams | null = null;
@@ -37,32 +60,48 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
     const getParam = (key: string, fallback: number) => {
       if (!urlParams || !urlParams.has(key)) return fallback;
       const val = parseFloat(urlParams.get(key) || '');
-      return isNaN(val) ? fallback : val;
+      return isNaN(val) || !isFinite(val) || val < 0 ? fallback : val;
     };
-
-    const d = route.defaultInputs || {};
-    const p = platformConfig;
 
     return {
-      price: getParam('price', d.price ?? 49.99),
-      shippingCharged: getParam('ship_charge', d.shippingCharged ?? 0),
-      discount: getParam('discount', d.discount ?? 0),
-      cogs: getParam('cogs', d.cogs ?? 12.00),
-      shippingCost: getParam('ship_cost', d.shippingCost ?? 5.00),
-      referralFeePercent: getParam('ref_fee', p ? p.referralFeePercent : (d.referralFeePercent ?? 8.0)),
-      listingFeeFixed: getParam('list_fee', p ? p.listingFeeFixed : (d.listingFeeFixed ?? 0)),
-      processingFeePercent: getParam('proc_fee', p ? p.processingFeePercent : (d.processingFeePercent ?? 2.9)),
-      processingFeeFixed: getParam('proc_fixed', p ? p.processingFeeFixed : (d.processingFeeFixed ?? 0.30)),
-      affiliatePercent: getParam('affiliate', p?.defaultAffiliatePercent ?? (d.affiliatePercent ?? 0)),
-      offsiteAdsPercent: getParam('offsite_ads', p?.defaultOffsiteAdsPercent ?? (d.offsiteAdsPercent ?? 0)),
-      surchargePercent: getParam('surcharge', d.surchargePercent ?? 0),
-      refundRatePercent: getParam('refund', d.refundRatePercent ?? 0),
-      adSpendCpa: getParam('cpa', d.adSpendCpa ?? 10.00),
+      price: getParam('price', baselineDefaults.price),
+      shippingCharged: getParam('ship_charge', baselineDefaults.shippingCharged),
+      discount: getParam('discount', baselineDefaults.discount),
+      cogs: getParam('cogs', baselineDefaults.cogs),
+      shippingCost: getParam('ship_cost', baselineDefaults.shippingCost),
+      referralFeePercent: getParam('ref_fee', baselineDefaults.referralFeePercent),
+      listingFeeFixed: getParam('list_fee', baselineDefaults.listingFeeFixed),
+      processingFeePercent: getParam('proc_fee', baselineDefaults.processingFeePercent),
+      processingFeeFixed: getParam('proc_fixed', baselineDefaults.processingFeeFixed),
+      affiliatePercent: getParam('affiliate', baselineDefaults.affiliatePercent),
+      offsiteAdsPercent: getParam('offsite_ads', baselineDefaults.offsiteAdsPercent),
+      surchargePercent: getParam('surcharge', baselineDefaults.surchargePercent),
+      refundRatePercent: getParam('refund', baselineDefaults.refundRatePercent),
+      adSpendCpa: getParam('cpa', baselineDefaults.adSpendCpa),
       additionalCostFixed: 0,
     };
-  }, [route, platformConfig]);
+  }, [baselineDefaults]);
+
+  const toRawMap = (inp: CalculatorInputs): Record<keyof CalculatorInputs, string> => ({
+    price: String(inp.price),
+    shippingCharged: String(inp.shippingCharged),
+    discount: String(inp.discount),
+    cogs: String(inp.cogs),
+    shippingCost: String(inp.shippingCost),
+    referralFeePercent: String(inp.referralFeePercent),
+    listingFeeFixed: String(inp.listingFeeFixed),
+    processingFeePercent: String(inp.processingFeePercent),
+    processingFeeFixed: String(inp.processingFeeFixed),
+    affiliatePercent: String(inp.affiliatePercent),
+    offsiteAdsPercent: String(inp.offsiteAdsPercent),
+    surchargePercent: String(inp.surchargePercent),
+    refundRatePercent: String(inp.refundRatePercent),
+    adSpendCpa: String(inp.adSpendCpa),
+    additionalCostFixed: String(inp.additionalCostFixed ?? 0),
+  });
 
   const [inputs, setInputs] = useState<CalculatorInputs>(initialInputs);
+  const [rawInputs, setRawInputs] = useState<Record<keyof CalculatorInputs, string>>(() => toRawMap(initialInputs));
   const [selectedPresetId, setSelectedPresetId] = useState<string>('default');
   const [isAdvancedOpen, setIsAdvancedOpen] = useState<boolean>(false);
   const [copiedLink, setCopiedLink] = useState(false);
@@ -71,6 +110,7 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
   // Sync state if initialInputs changes
   useEffect(() => {
     setInputs(initialInputs);
+    setRawInputs(toRawMap(initialInputs));
   }, [initialInputs]);
 
   // Derived outputs
@@ -83,10 +123,11 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
   const isBreakEvenTool = route.slug === 'break-even-roas-calculator' || route.slug === 'roas-calculator' || route.slug === 'dropshipping-profit-calculator';
 
   const handleApplyPresetInputs = (presetInputs: Partial<CalculatorInputs>) => {
-    setInputs(prev => ({
-      ...prev,
-      ...presetInputs
-    }));
+    setInputs(prev => {
+      const next = { ...prev, ...presetInputs };
+      setRawInputs(toRawMap(next));
+      return next;
+    });
   };
 
   // Track calculator usage with debounce
@@ -98,40 +139,75 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
     });
   }, [inputs, outputs.netMarginPercent, route.slug]);
 
-  // Handle Input Changes
+  // Handle Numeric / Slider Input Changes
   const handleInputChange = (field: keyof CalculatorInputs, value: number) => {
-    setInputs(prev => ({ ...prev, [field]: value }));
+    const cleanVal = isNaN(value) || !isFinite(value) || value < 0 ? 0 : value;
+    setInputs(prev => ({ ...prev, [field]: cleanVal }));
+    setRawInputs(prev => ({ ...prev, [field]: String(cleanVal) }));
+  };
+
+  // Handle Controlled Text/Number Input Changes without forcing "0" mid-edit
+  const handleRawInputChange = (field: keyof CalculatorInputs, rawValue: string) => {
+    setRawInputs(prev => ({ ...prev, [field]: rawValue }));
+    if (rawValue.trim() === '') {
+      setInputs(prev => ({ ...prev, [field]: 0 }));
+      return;
+    }
+    const parsed = Number(rawValue);
+    if (!isNaN(parsed) && isFinite(parsed) && parsed >= 0) {
+      setInputs(prev => ({ ...prev, [field]: parsed }));
+    }
+  };
+
+  const handleInputBlur = (field: keyof CalculatorInputs) => {
+    const raw = rawInputs[field] ?? '';
+    const parsed = Number(raw);
+    if (raw.trim() === '' || isNaN(parsed) || !isFinite(parsed) || parsed < 0) {
+      setRawInputs(prev => ({ ...prev, [field]: String(inputs[field] ?? 0) }));
+    }
   };
 
   // Reset to 2026 Official Rate
   const handleResetToOfficial = () => {
+    if (typeof window !== 'undefined' && window.location.search) {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
     if (platformConfig) {
-      setInputs(prev => ({
-        ...prev,
-        referralFeePercent: platformConfig.referralFeePercent,
-        listingFeeFixed: platformConfig.listingFeeFixed,
-        processingFeePercent: platformConfig.processingFeePercent,
-        processingFeeFixed: platformConfig.processingFeeFixed,
-        affiliatePercent: platformConfig.defaultAffiliatePercent || 0,
-        offsiteAdsPercent: platformConfig.defaultOffsiteAdsPercent || 0,
-        surchargePercent: 0,
-      }));
+      setInputs(prev => {
+        const next: CalculatorInputs = {
+          ...prev,
+          referralFeePercent: platformConfig.referralFeePercent,
+          listingFeeFixed: platformConfig.listingFeeFixed,
+          processingFeePercent: platformConfig.processingFeePercent,
+          processingFeeFixed: platformConfig.processingFeeFixed,
+          affiliatePercent: platformConfig.defaultAffiliatePercent || 0,
+          offsiteAdsPercent: platformConfig.defaultOffsiteAdsPercent || 0,
+          surchargePercent: 0,
+        };
+        setRawInputs(toRawMap(next));
+        return next;
+      });
       setSelectedPresetId('default');
       trackEvent('preset_switched', { tool_slug: route.slug, preset_name: 'official_reset' });
     } else {
-      setInputs(initialInputs);
+      setInputs(baselineDefaults);
+      setRawInputs(toRawMap(baselineDefaults));
     }
   };
 
   // Select Alt Preset
   const handleSelectPreset = (preset: any) => {
     setSelectedPresetId(preset.id);
-    setInputs(prev => ({
-      ...prev,
-      referralFeePercent: preset.referralFeePercent ?? prev.referralFeePercent,
-      processingFeePercent: preset.processingFeePercent ?? prev.processingFeePercent,
-      processingFeeFixed: preset.processingFeeFixed ?? prev.processingFeeFixed,
-    }));
+    setInputs(prev => {
+      const next: CalculatorInputs = {
+        ...prev,
+        referralFeePercent: preset.referralFeePercent ?? prev.referralFeePercent,
+        processingFeePercent: preset.processingFeePercent ?? prev.processingFeePercent,
+        processingFeeFixed: preset.processingFeeFixed ?? prev.processingFeeFixed,
+      };
+      setRawInputs(toRawMap(next));
+      return next;
+    });
     trackEvent('preset_switched', { tool_slug: route.slug, preset_name: preset.id });
   };
 
@@ -155,10 +231,13 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
 
   // Copy Text Summary for Slack/Discord
   const handleCopySummary = () => {
+    const maxCpaText = outputs.grossProfitBeforeAds > 0
+      ? formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)
+      : `No viable CPA (pre-ad contribution: ${formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)})`;
     const summary = `📊 E-Commerce Profit & ROAS Breakdown (${route.targetKeyword})
 Price: ${formatCurrency(inputs.price, currencySymbol)} | Landed Cost: ${formatCurrency(inputs.cogs + inputs.shippingCost, currencySymbol)} | Ad CPA: ${formatCurrency(inputs.adSpendCpa, currencySymbol)}
 Net Profit: ${formatCurrency(outputs.netProfit, currencySymbol)} (${formatPercent(outputs.netMarginPercent)})
-Break-Even ROAS: ${formatMultiplier(outputs.breakEvenRoas)} | Max Allowable CPA: ${formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}
+Break-Even ROAS: ${formatMultiplier(outputs.breakEvenRoas)} | Max Allowable CPA: ${maxCpaText}
 Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${formatPercent(outputs.effectiveTakeRatePercent)})`;
 
     navigator.clipboard.writeText(summary);
@@ -219,8 +298,10 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 type="number"
                 step="0.01"
                 min="0"
-                value={inputs.price}
-                onChange={e => handleInputChange('price', parseFloat(e.target.value) || 0)}
+                value={rawInputs.price}
+                onChange={e => handleRawInputChange('price', e.target.value)}
+                onBlur={() => handleInputBlur('price')}
+                onWheel={e => e.currentTarget.blur()}
                 className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200/90 rounded-lg text-base font-normal text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
               />
             </div>
@@ -239,8 +320,10 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 type="number"
                 step="0.01"
                 min="0"
-                value={inputs.cogs}
-                onChange={e => handleInputChange('cogs', parseFloat(e.target.value) || 0)}
+                value={rawInputs.cogs}
+                onChange={e => handleRawInputChange('cogs', e.target.value)}
+                onBlur={() => handleInputBlur('cogs')}
+                onWheel={e => e.currentTarget.blur()}
                 className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200/90 rounded-lg text-base font-normal text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
               />
             </div>
@@ -259,8 +342,10 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 type="number"
                 step="0.01"
                 min="0"
-                value={inputs.shippingCost}
-                onChange={e => handleInputChange('shippingCost', parseFloat(e.target.value) || 0)}
+                value={rawInputs.shippingCost}
+                onChange={e => handleRawInputChange('shippingCost', e.target.value)}
+                onBlur={() => handleInputBlur('shippingCost')}
+                onWheel={e => e.currentTarget.blur()}
                 className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200/90 rounded-lg text-base font-normal text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
               />
             </div>
@@ -515,7 +600,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       {formatMultiplier(outputs.breakEvenRoas)}
                     </div>
                     <div className="text-[10px] text-slate-500 mt-0.5">
-                      $0 net profit baseline
+                      {outputs.breakEvenRoas !== null ? '$0 net profit baseline' : 'Undefined (pre-ad contribution ≤ $0)'}
                     </div>
                   </div>
 
@@ -533,21 +618,23 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                     <div className="text-[10px] text-slate-500 mt-0.5">
                       {outputs.grossProfitBeforeAds > 0
                         ? 'Max allowable ad cost per sale'
-                        : `Loss pre-ads: -${formatCurrency(Math.abs(outputs.grossProfitBeforeAds), currencySymbol)}`}
+                        : `Pre-ad contribution: ${formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}`}
                     </div>
                   </div>
 
                   <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80">
                     <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400 mb-0.5">
-                      POAS (Contribution Margin ÷ Ad Spend)
+                      Current POAS (Contribution ÷ Ads)
                     </div>
                     <div className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
-                      {outputs.grossProfitBeforeAds <= 0 ? 'N/A' : (inputs.adSpendCpa > 0 ? (outputs.grossProfitBeforeAds / inputs.adSpendCpa).toFixed(2) + 'x' : 'N/A')}
+                      {formatMultiplier(outputs.currentPoas)}
                     </div>
                     <div className="text-[10px] text-slate-500 mt-0.5 font-light">
-                      {outputs.grossProfitBeforeAds <= 0
-                        ? 'Negative pre-ad contribution'
-                        : inputs.adSpendCpa > 0 && outputs.grossProfitBeforeAds >= inputs.adSpendCpa
+                      {outputs.currentPoas === null
+                        ? 'Enter Ad CPA > $0 to calculate'
+                        : outputs.grossProfitBeforeAds <= 0
+                        ? 'Negative/zero pre-ad contribution'
+                        : outputs.currentPoas >= 1.0
                         ? '≥1.0x (Contribution exceeds ad spend)'
                         : '<1.0x (Ad spend exceeds contribution)'}
                     </div>
@@ -659,8 +746,10 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       type="number"
                       step="0.01"
                       min="0"
-                      value={inputs.shippingCharged}
-                      onChange={e => handleInputChange('shippingCharged', parseFloat(e.target.value) || 0)}
+                      value={rawInputs.shippingCharged}
+                      onChange={e => handleRawInputChange('shippingCharged', e.target.value)}
+                      onBlur={() => handleInputBlur('shippingCharged')}
+                      onWheel={e => e.currentTarget.blur()}
                       className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
                     />
                   </div>
@@ -670,8 +759,10 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       type="number"
                       step="0.01"
                       min="0"
-                      value={inputs.discount}
-                      onChange={e => handleInputChange('discount', parseFloat(e.target.value) || 0)}
+                      value={rawInputs.discount}
+                      onChange={e => handleRawInputChange('discount', e.target.value)}
+                      onBlur={() => handleInputBlur('discount')}
+                      onWheel={e => e.currentTarget.blur()}
                       className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
                     />
                   </div>
@@ -684,8 +775,10 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       type="number"
                       step="0.5"
                       min="0"
-                      value={inputs.refundRatePercent}
-                      onChange={e => handleInputChange('refundRatePercent', parseFloat(e.target.value) || 0)}
+                      value={rawInputs.refundRatePercent}
+                      onChange={e => handleRawInputChange('refundRatePercent', e.target.value)}
+                      onBlur={() => handleInputBlur('refundRatePercent')}
+                      onWheel={e => e.currentTarget.blur()}
                       className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
                     />
                   </div>
@@ -695,8 +788,10 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       type="number"
                       step="0.1"
                       min="0"
-                      value={inputs.referralFeePercent}
-                      onChange={e => handleInputChange('referralFeePercent', parseFloat(e.target.value) || 0)}
+                      value={rawInputs.referralFeePercent}
+                      onChange={e => handleRawInputChange('referralFeePercent', e.target.value)}
+                      onBlur={() => handleInputBlur('referralFeePercent')}
+                      onWheel={e => e.currentTarget.blur()}
                       className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
                     />
                   </div>

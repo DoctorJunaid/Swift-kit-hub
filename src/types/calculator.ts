@@ -36,6 +36,7 @@ export interface CalculatorOutputs {
   rawNetProfit: number; // Unrounded internal precision
   netMarginPercent: number;
   actualRoas: number | null;
+  currentPoas: number | null;
   profitStatus: 'profitable' | 'warning' | 'loss';
   profitStatusLabel: string;
   // Breakdown percentages of Gross Revenue

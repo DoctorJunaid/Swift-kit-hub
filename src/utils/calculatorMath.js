@@ -8,12 +8,12 @@ export function round2(num) {
   return sign * Number(Math.round(Number(abs + 'e2')) + 'e-2');
 }
 
-export function formatCurrency(num, symbol = '$') {
+export function formatCurrency(num, symbol = '$', decimals = 2) {
   const isNegative = num < 0;
   const abs = Math.abs(num);
   const formatted = abs.toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
   });
   return isNegative ? `-${symbol}${formatted}` : `${symbol}${formatted}`;
 }
@@ -70,6 +70,7 @@ export function calculateOrderMetrics(inputs) {
   const rawNetProfit = Number((rawGrossProfitBeforeAds - adSpendCpa).toFixed(4));
   const netMarginPercent = rawGrossRevenue > 0 ? round2((rawNetProfit / rawGrossRevenue) * 100) : 0;
   const actualRoas = adSpendCpa > 0 && rawGrossRevenue > 0 ? round2(rawGrossRevenue / adSpendCpa) : null;
+  const currentPoas = adSpendCpa > 0 ? round2(rawGrossProfitBeforeAds / adSpendCpa) : null;
 
   const netProductPrice = round2(rawNetProductPrice);
   const grossRevenue = round2(rawGrossRevenue);
@@ -127,6 +128,7 @@ export function calculateOrderMetrics(inputs) {
     rawNetProfit,
     netMarginPercent,
     actualRoas,
+    currentPoas,
     profitStatus,
     profitStatusLabel,
     breakdown: {
@@ -319,8 +321,10 @@ export function getAdVerdict(currentCpa, maxAllowableCpa, targetCpa) {
   if (maxAllowableCpa <= 0) {
     return {
       status: 'kill',
-      badgeText: '🔴 NEGATIVE PRE-AD CONTRIBUTION',
-      recommendation: `Your unit economics are negative before advertising (pre-ad contribution: -$${Math.abs(maxAllowableCpa).toFixed(2)}). Every sale loses money even with $0 ad spend. Increase price or reduce COGS/fulfillment costs before running ads.`,
+      badgeText: maxAllowableCpa < 0 ? '🔴 NEGATIVE PRE-AD CONTRIBUTION' : '🔴 ZERO PRE-AD CONTRIBUTION',
+      recommendation: maxAllowableCpa < 0
+        ? `Your unit economics are negative before advertising (pre-ad contribution: -$${Math.abs(maxAllowableCpa).toFixed(2)}). Every sale loses money even with $0 ad spend. Increase price or reduce COGS/fulfillment costs before running ads.`
+        : `Your unit contribution before advertising is $0.00. There is zero margin available to pay for customer acquisition. Increase price or reduce COGS/fulfillment costs before running ads.`,
     };
   }
 
