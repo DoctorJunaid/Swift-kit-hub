@@ -154,7 +154,7 @@ export const BreakEvenSeoDeepDive: React.FC<BreakEvenSeoDeepDiveProps> = ({
     },
     {
       q: "How should I configure automated scaling and kill rules inside Meta Ads Manager?",
-      a: "Set two simple automated rules inside Meta or TikTok Ads: (1) Kill Rule: If Spend > 1.5x Kill Point CPA and Purchases = 0, Pause Ad Set. (2) Scale Rule: If Purchases >= 3, CPA <= Target Max CPA, and ROAS >= Target ROAS over the last 3 days, increase daily budget by 20%. This prevents emotional media buying and lets algorithms compound winners automatically."
+      a: "Set two simple automated guardrails inside Meta or TikTok Ads: (1) Kill Rule: If Spend > 1.5x Kill Point CPA and Purchases = 0, Pause Ad Set. (2) Scale Rule: If Purchases >= 3, CPA <= Target Max CPA, and ROAS >= Target ROAS over the last 3 days, consider staged budget increases while monitoring marginal CPA. This prevents emotional media buying and ensures incremental spend remains profitable."
     },
     {
       q: "Why does POAS (Profit On Ad Spend) matter more than Blended ROAS?",

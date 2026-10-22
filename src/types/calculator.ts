@@ -31,6 +31,7 @@ export interface CalculatorOutputs {
   rawGrossProfitBeforeAds: number; // Unrounded internal precision for downstream simulations
   breakEvenRoas: number | null; // null if grossProfitBeforeAds <= 0
   isProfitableBeforeAds: boolean;
+  adSpendCpa: number; // Input Ad CPA passed to preserve cross-component consistency
   netProfit: number; // Rounded for display
   rawNetProfit: number; // Unrounded internal precision
   netMarginPercent: number;

@@ -8,15 +8,15 @@ interface StackedBreakdownBarProps {
 }
 
 export const StackedBreakdownBar: React.FC<StackedBreakdownBarProps> = ({ outputs, currencySymbol = '$' }) => {
-  const { grossRevenue, totalFulfillmentCost, totalPlatformFees, netProfit } = outputs;
-  const adSpend = Math.max(0, outputs.grossProfitBeforeAds - netProfit);
+  const { grossRevenue, totalFulfillmentCost, totalPlatformFees, netProfit, adSpendCpa, netMarginPercent } = outputs;
+  const adSpend = adSpendCpa !== undefined ? adSpendCpa : Math.max(0, outputs.grossProfitBeforeAds - netProfit);
 
   // Calculate percentages safely
   const rev = Math.max(0.01, grossRevenue);
   const cogsPct = Math.min(100, Math.max(0, (totalFulfillmentCost / rev) * 100));
   const feePct = Math.min(100, Math.max(0, (totalPlatformFees / rev) * 100));
   const adPct = Math.min(100, Math.max(0, (adSpend / rev) * 100));
-  const profitPct = (netProfit / rev) * 100;
+  const profitPct = netMarginPercent !== undefined ? netMarginPercent : ((netProfit / rev) * 100);
 
   const isLoss = netProfit < 0;
 

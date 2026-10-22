@@ -217,7 +217,7 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
    ➔ If Cost Per Purchase exceeds ${formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}, KILL OR PAUSE THE AD SET.
 2. Target Scale Point: CPA ≤ ${formatCurrency(targetMetrics.targetAllowableCpa, currencySymbol)} (Target ROAS: ${formatMultiplier(targetMetrics.targetRoas)})
    ➔ Delivers desired ${targetMargin}% Net Profit Margin (${formatCurrency(targetMetrics.targetNetProfitPerUnit, currencySymbol)}/unit).
-   ➔ Safe to scale ad budget by +20% every 48 hours.
+   ➔ CPA is within modeled target cap. When scaling, evaluate marginal CPA and blended store performance to verify incremental profitability.
 
 📊 MONTHLY BUDGET PROJECTION (${formatCurrency(monthlySpend, currencySymbol)} Ad Spend):
 • Est. Orders Needed: ${simulation.estimatedOrders.toLocaleString()} orders
@@ -561,7 +561,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
         <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-start space-x-2 text-[11px] text-slate-500 font-light">
           <Info className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
           <span className="leading-relaxed">
-            <strong className="font-semibold text-slate-700">Integer Order Volume Notice:</strong> Projections derive volume in whole customer orders ({simulation.estimatedOrders.toLocaleString()} units), causing minor variance ({formatPercent(simulation.projectedNetMarginPercent)} actual vs. {formatPercent(targetMargin)} target margin) from discrete unit fulfillment. Internal calculations retain unrounded values ({formatCurrency(outputs.rawGrossProfitBeforeAds ?? outputs.grossProfitBeforeAds, currencySymbol, 3)} unit contribution in the default scenario) to prevent cumulative multi-order drift, while displayed financial figures are rounded to two decimal places ({formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}).
+            <strong className="font-semibold text-slate-700">Integer Order Volume Notice:</strong> Modeled planning projection. Volume is derived in whole customer orders ({simulation.estimatedOrders.toLocaleString()} units), causing natural variance ({formatPercent(simulation.projectedNetMarginPercent)} modeled vs. {formatPercent(targetMargin)} target margin) from discrete unit fulfillment rather than continuous fractional orders. Internal calculations retain unrounded contribution values ({formatCurrency(outputs.rawGrossProfitBeforeAds ?? outputs.grossProfitBeforeAds, currencySymbol, 3)} per unit in the default scenario) to prevent cumulative multi-order drift, while displayed financial figures are rounded to two decimal places ({formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}). Realized margins will vary with ad platform delivery, returns, and operating costs.
           </span>
         </div>
       </div>

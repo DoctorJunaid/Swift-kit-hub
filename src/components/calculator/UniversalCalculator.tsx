@@ -777,7 +777,11 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
           cpa={inputs.adSpendCpa}
           breakEvenRoas={outputs.breakEvenRoas}
           grossProfitBeforeAds={outputs.grossProfitBeforeAds}
+          netProfit={outputs.netProfit}
+          netMarginPercent={outputs.netMarginPercent}
           currencySymbol={currencySymbol}
+          outputs={outputs}
+          inputs={inputs}
         />
       )}
 

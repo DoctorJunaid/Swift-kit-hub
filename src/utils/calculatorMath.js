@@ -122,6 +122,7 @@ export function calculateOrderMetrics(inputs) {
     rawGrossProfitBeforeAds,
     breakEvenRoas,
     isProfitableBeforeAds,
+    adSpendCpa: round2(adSpendCpa),
     netProfit,
     rawNetProfit,
     netMarginPercent,
@@ -330,8 +331,8 @@ export function getAdVerdict(currentCpa, maxAllowableCpa, targetCpa) {
 
   return {
     status: 'scale',
-    badgeText: '🟢 SCALE ZONE (CLEAR TO INCREASE BUDGET)',
-    recommendation: `Your CPA ($${currentCpa.toFixed(2)}) is safely at or below your Target CPA ($${targetCpa.toFixed(2)}). You are generating your full desired net profit margin. Safe to scale daily ad budget by 20%.`,
+    badgeText: '🟢 TARGET ZONE (WITHIN MODELED CAP)',
+    recommendation: `Your current CPA ($${currentCpa.toFixed(2)}) is within your modeled Target CPA cap ($${targetCpa.toFixed(2)}). When considering budget increases, evaluate marginal CPA and blended store performance closely, as ad fatigue and audience saturation can reduce incremental efficiency.`,
   };
 }
 

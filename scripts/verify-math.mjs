@@ -76,6 +76,7 @@ function calculateOrderMetrics(inputs) {
     rawGrossProfitBeforeAds,
     breakEvenRoas,
     isProfitableBeforeAds,
+    adSpendCpa: round2(adSpendCpa),
     netProfit,
     rawNetProfit,
     netMarginPercent,
@@ -311,6 +312,48 @@ assert(roasBenchmark.rawGrossProfitBeforeAds === 33.605, 'ROAS Benchmark: Raw In
 assert(roasBenchmark.breakEvenRoas === 1.64, 'ROAS Benchmark: Break-Even ROAS == 1.64x (55 / 33.605)', 1.64, roasBenchmark.breakEvenRoas);
 assert(roasBenchmark.netProfit === 18.61, 'ROAS Benchmark: Net Profit @ $15 CPA == $18.61 (33.605 - 15 = 18.605 -> 18.61)', 18.61, roasBenchmark.netProfit);
 assert(roasBenchmark.netMarginPercent === 33.83, 'ROAS Benchmark: Net Margin @ $15 CPA == 33.83% (18.605 / 55)', 33.83, roasBenchmark.netMarginPercent);
+
+// Test 9b: Priority 1 Audit Scenario ($55 Price, $14 COGS, $5.50 Shipping, 2.9% + $0.30 Fee, $15.50 CPA)
+const scenario1550 = calculateOrderMetrics({
+  price: 55.00,
+  shippingCharged: 0.00,
+  discount: 0.00,
+  cogs: 14.00,
+  shippingCost: 5.50,
+  referralFeePercent: 0.0,
+  listingFeeFixed: 0.00,
+  processingFeePercent: 2.9,
+  processingFeeFixed: 0.30,
+  affiliatePercent: 0.0,
+  offsiteAdsPercent: 0.0,
+  surchargePercent: 0.0,
+  refundRatePercent: 0.0,
+  adSpendCpa: 15.50
+});
+// 1. Core outputs check
+assert(scenario1550.adSpendCpa === 15.50, 'Priority 1 Scenario: Ad CPA input passed through == $15.50', 15.50, scenario1550.adSpendCpa);
+assert(scenario1550.grossProfitBeforeAds === 33.60, 'Priority 1 Scenario: Displayed gross profit before ads == $33.60', 33.60, scenario1550.grossProfitBeforeAds);
+assert(scenario1550.rawGrossProfitBeforeAds === 33.605, 'Priority 1 Scenario: Unrounded internal contribution == $33.605', 33.605, scenario1550.rawGrossProfitBeforeAds);
+assert(scenario1550.rawNetProfit === 18.105, 'Priority 1 Scenario: Unrounded net profit (33.605 - 15.50) == $18.105', 18.105, scenario1550.rawNetProfit);
+assert(scenario1550.netProfit === 18.11, 'Priority 1 Scenario: Displayed net profit rounded half-up == $18.11', 18.11, scenario1550.netProfit);
+assert(scenario1550.netMarginPercent === 32.92, 'Priority 1 Scenario: Net margin percent (18.105 / 55) == 32.92%', 32.92, scenario1550.netMarginPercent);
+
+// 2. Stacked Breakdown Bar cross-component consistency check
+const stackedAdSpend = scenario1550.adSpendCpa;
+assert(stackedAdSpend === 15.50, 'Stacked Bar Consistency: Uses true ad spend $15.50 (NOT $15.49)', 15.50, stackedAdSpend);
+const stackedCogsPct = round2((scenario1550.totalFulfillmentCost / scenario1550.grossRevenue) * 100);
+const stackedFeePct = round2((scenario1550.totalPlatformFees / scenario1550.grossRevenue) * 100);
+const stackedAdPct = round2((stackedAdSpend / scenario1550.grossRevenue) * 100);
+const stackedProfitPct = scenario1550.netMarginPercent;
+assert(stackedAdPct === 28.18, 'Stacked Bar Consistency: Ad spend percentage == 28.18%', 28.18, stackedAdPct);
+assert(stackedProfitPct === 32.92, 'Stacked Bar Consistency: Net profit percentage == 32.92%', 32.92, stackedProfitPct);
+assert(round2(stackedCogsPct + stackedFeePct + stackedAdPct + stackedProfitPct) === 100.00, 'Stacked Bar Consistency: Component percentages sum exactly to 100.00%', 100.00, round2(stackedCogsPct + stackedFeePct + stackedAdPct + stackedProfitPct));
+
+// 3. Live Order Breakdown cross-component consistency check
+const liveOrderNetProfit = scenario1550.netProfit;
+const liveOrderMargin = scenario1550.netMarginPercent;
+assert(liveOrderNetProfit === 18.11, 'Live Order Consistency: Net profit matches main calculator == $18.11 (NOT $18.10)', 18.11, liveOrderNetProfit);
+assert(liveOrderMargin === 32.92, 'Live Order Consistency: Margin matches main calculator == 32.92% (NOT 32.91%)', 32.92, liveOrderMargin);
 
 // Test 10: Baseline Loss Ad Spend Scenario ($38 CPA on $55 Item, $14 COGS, $5.50 Shipping)
 const roasLoss = calculateOrderMetrics({

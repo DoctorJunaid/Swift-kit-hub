@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { formatCurrency, formatMultiplier, formatPercent } from '../../utils/calculatorMath';
+import { formatCurrency, formatMultiplier, formatPercent, round2 } from '../../utils/calculatorMath';
+import { CalculatorInputs, CalculatorOutputs } from '../../types/calculator';
 import {
   HelpCircle,
   TrendingUp,
@@ -23,7 +24,11 @@ interface RoasCalculatorSeoSectionProps {
   cpa?: number;
   breakEvenRoas?: number | null;
   grossProfitBeforeAds?: number;
+  netProfit?: number;
+  netMarginPercent?: number;
   currencySymbol?: string;
+  outputs?: CalculatorOutputs;
+  inputs?: CalculatorInputs;
 }
 
 export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> = ({
@@ -34,7 +39,11 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
   cpa = 38.00,
   breakEvenRoas = 1.64,
   grossProfitBeforeAds = 33.60,
+  netProfit,
+  netMarginPercent,
   currencySymbol = '$',
+  outputs,
+  inputs,
 }) => {
   // Tab for Visual Metric Diffs
   const [activeDiffTab, setActiveDiffTab] = useState<'blended-platform' | 'roas-poas' | 'marginal-average' | 'target-breakeven'>('blended-platform');
@@ -49,12 +58,18 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
     setOpenFaq(openFaq === index ? null : index);
   };
 
-  // Math derivations for real case study
-  const safeBreakEven = breakEvenRoas && breakEvenRoas > 0 ? breakEvenRoas : 1.68;
-  const currentRoas = cpa > 0 ? price / cpa : 0;
-  const netProfitPerUnit = grossProfitBeforeAds - cpa;
-  const netMarginPercent = price > 0 ? (netProfitPerUnit / price) * 100 : 0;
-  const currentPoas = cpa > 0 ? grossProfitBeforeAds / cpa : 0;
+  // Math derivations - prioritize shared unified outputs to guarantee cross-component consistency
+  const priceVal = inputs?.price ?? price;
+  const cpaVal = inputs?.adSpendCpa ?? cpa;
+  const cogsVal = inputs?.cogs ?? cogs;
+  const shippingVal = inputs?.shippingCost ?? shippingCost;
+  const processingVal = outputs?.totalPlatformFees ?? processingFee;
+  const grossProfitVal = outputs?.grossProfitBeforeAds ?? grossProfitBeforeAds;
+  const safeBreakEven = outputs?.breakEvenRoas ?? (breakEvenRoas && breakEvenRoas > 0 ? breakEvenRoas : 1.68);
+  const currentRoas = outputs?.actualRoas ?? (cpaVal > 0 ? round2(priceVal / cpaVal) : 0);
+  const netProfitPerUnit = outputs?.netProfit ?? netProfit ?? round2(grossProfitVal - cpaVal);
+  const netMarginPercentVal = outputs?.netMarginPercent ?? netMarginPercent ?? (priceVal > 0 ? round2((netProfitPerUnit / priceVal) * 100) : 0);
+  const currentPoas = cpaVal > 0 ? round2(grossProfitVal / cpaVal) : 0;
 
   // Visual Metric Diffs Data
   const diffItems = {
@@ -587,11 +602,11 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               <span>Live Order Dollar Allocation</span>
             </div>
             <h4 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-              Where Every Dollar of Your {formatCurrency(price, currencySymbol)} Sale Goes
+              Where Every Dollar of Your {formatCurrency(priceVal, currencySymbol)} Sale Goes
             </h4>
           </div>
           <div className="text-xs sm:text-sm text-slate-600 font-medium">
-            Current Ad CPA: <strong className="text-slate-900">{formatCurrency(cpa, currencySymbol)}</strong>
+            Current Ad CPA: <strong className="text-slate-900">{formatCurrency(cpaVal, currencySymbol)}</strong>
           </div>
         </div>
 
@@ -599,7 +614,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 mt-6">
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
             <div className="text-[11px] font-medium text-slate-400 uppercase">Step 1: Gross Sale</div>
-            <div className="text-lg font-bold text-slate-900 mt-1 tabular-nums">{formatCurrency(price, currencySymbol)}</div>
+            <div className="text-lg font-bold text-slate-900 mt-1 tabular-nums">{formatCurrency(priceVal, currencySymbol)}</div>
             <p className="text-xs text-slate-600 mt-2 leading-relaxed">
               Gross retail price paid by customer at checkout before fee deductions.
             </p>
@@ -608,17 +623,17 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
             <div className="text-[11px] font-medium text-slate-400 uppercase">Step 2: Landed COGS & Ship</div>
             <div className="text-lg font-bold text-slate-900 mt-1 tabular-nums">
-              -{formatCurrency(cogs + shippingCost, currencySymbol)}
+              -{formatCurrency(cogsVal + shippingVal, currencySymbol)}
             </div>
             <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-              Product sourcing ({formatCurrency(cogs, currencySymbol)}) plus delivery packaging ({formatCurrency(shippingCost, currencySymbol)}).
+              Product sourcing ({formatCurrency(cogsVal, currencySymbol)}) plus delivery packaging ({formatCurrency(shippingVal, currencySymbol)}).
             </p>
           </div>
 
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
             <div className="text-[11px] font-medium text-slate-400 uppercase">Step 3: Payment Processing</div>
             <div className="text-lg font-bold text-slate-900 mt-1 tabular-nums">
-              -{formatCurrency(processingFee, currencySymbol)}
+              -{formatCurrency(processingVal, currencySymbol)}
             </div>
             <p className="text-xs text-slate-600 mt-2 leading-relaxed">
               Payment processing fee (assumed 2.9% + $0.30 per transaction; configurable in settings).
@@ -628,7 +643,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
             <div className="text-[11px] font-medium text-slate-400 uppercase">Step 4: Paid Ad CPA</div>
             <div className="text-lg font-bold text-slate-900 mt-1 tabular-nums">
-              -{formatCurrency(cpa, currencySymbol)}
+              -{formatCurrency(cpaVal, currencySymbol)}
             </div>
             <p className="text-xs text-slate-600 mt-2 leading-relaxed">
               Acquisition cost per purchase across Meta, TikTok, or Google Ads campaigns.
@@ -644,8 +659,8 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
             </div>
             <p className={`text-xs mt-2 leading-relaxed ${netProfitPerUnit >= 0 ? 'text-slate-600' : 'text-rose-800'}`}>
               {netProfitPerUnit >= 0 
-                ? `${formatPercent(netMarginPercent)} net profit margin (${formatPercent(netMarginPercent)} of gross retail price).` 
-                : `Losing ${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)}/sale (${formatPercent(netMarginPercent)} of gross retail price). Kill point CPA floor is ${formatCurrency(grossProfitBeforeAds, currencySymbol)}.`}
+                ? `${formatPercent(netMarginPercentVal)} net profit margin (${formatPercent(netMarginPercentVal)} of gross retail price).` 
+                : `Losing ${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)}/sale (${formatPercent(netMarginPercentVal)} of gross retail price). Kill point CPA floor is ${formatCurrency(grossProfitVal, currencySymbol)}.`}
             </p>
           </div>
         </div>
@@ -658,36 +673,36 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
           </div>
           <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden flex p-0.5 space-x-0.5">
             <div 
-              style={{ width: `${Math.min(100, (cogs / price) * 100)}%` }} 
+              style={{ width: `${Math.min(100, (cogsVal / priceVal) * 100)}%` }} 
               className="bg-slate-400 h-full rounded-full" 
-              title={`COGS: ${formatCurrency(cogs, currencySymbol)} (${formatPercent((cogs / price) * 100)} of gross)`} 
+              title={`COGS: ${formatCurrency(cogsVal, currencySymbol)} (${formatPercent((cogsVal / priceVal) * 100)} of gross)`} 
             />
             <div 
-              style={{ width: `${Math.min(100, (shippingCost / price) * 100)}%` }} 
+              style={{ width: `${Math.min(100, (shippingVal / priceVal) * 100)}%` }} 
               className="bg-slate-300 h-full rounded-full" 
-              title={`Shipping: ${formatCurrency(shippingCost, currencySymbol)} (${formatPercent((shippingCost / price) * 100)} of gross)`} 
+              title={`Shipping: ${formatCurrency(shippingVal, currencySymbol)} (${formatPercent((shippingVal / priceVal) * 100)} of gross)`} 
             />
             <div 
-              style={{ width: `${Math.min(100, (processingFee / price) * 100)}%` }} 
+              style={{ width: `${Math.min(100, (processingVal / priceVal) * 100)}%` }} 
               className="bg-amber-400 h-full rounded-full" 
-              title={`Gateway Fee: ${formatCurrency(processingFee, currencySymbol)} (${formatPercent((processingFee / price) * 100)} of gross)`} 
+              title={`Gateway Fee: ${formatCurrency(processingVal, currencySymbol)} (${formatPercent((processingVal / priceVal) * 100)} of gross)`} 
             />
             <div 
-              style={{ width: `${Math.min(100, (cpa / price) * 100)}%` }} 
+              style={{ width: `${Math.min(100, (cpaVal / priceVal) * 100)}%` }} 
               className="bg-slate-600 h-full rounded-full" 
-              title={`Ad CPA: ${formatCurrency(cpa, currencySymbol)} (${formatPercent((cpa / price) * 100)} of gross)`} 
+              title={`Ad CPA: ${formatCurrency(cpaVal, currencySymbol)} (${formatPercent((cpaVal / priceVal) * 100)} of gross)`} 
             />
             {netProfitPerUnit > 0 ? (
               <div 
-                style={{ width: `${Math.min(100, (netProfitPerUnit / price) * 100)}%` }} 
+                style={{ width: `${Math.min(100, (netProfitPerUnit / priceVal) * 100)}%` }} 
                 className="bg-emerald-600 h-full rounded-full" 
-                title={`Net Profit: ${formatCurrency(netProfitPerUnit, currencySymbol)} (${formatPercent(netMarginPercent)} of gross)`} 
+                title={`Net Profit: ${formatCurrency(netProfitPerUnit, currencySymbol)} (${formatPercent(netMarginPercentVal)} of gross)`} 
               />
             ) : (
               <div 
-                style={{ width: `${Math.min(100, (Math.abs(netProfitPerUnit) / price) * 100)}%` }} 
+                style={{ width: `${Math.min(100, (Math.abs(netProfitPerUnit) / priceVal) * 100)}%` }} 
                 className="bg-rose-500 h-full rounded-full ring-1 ring-rose-400/40" 
-                title={`Net Loss Deficit: -${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)} (${formatPercent(netMarginPercent)} of gross retail price)`} 
+                title={`Net Loss Deficit: -${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)} (${formatPercent(netMarginPercentVal)} of gross retail price)`} 
               />
             )}
           </div>
@@ -700,7 +715,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
                 <span>Negative Net Return: Out-of-pocket deficit on every sale at current CPA</span>
               </span>
               <span className="font-bold tabular-nums text-rose-700">
-                -{formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)} ({formatPercent(netMarginPercent)} of gross retail price)
+                -{formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)} ({formatPercent(netMarginPercentVal)} of gross retail price)
               </span>
             </div>
           )}
@@ -708,26 +723,26 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
           <div className="flex flex-wrap items-center justify-between text-[11px] text-slate-500 mt-2.5 gap-y-1">
             <span className="flex items-center space-x-1.5">
               <span className="w-2 h-2 rounded-full bg-slate-400 inline-block" />
-              <span>COGS ({formatCurrency(cogs, currencySymbol)})</span>
+              <span>COGS ({formatCurrency(cogsVal, currencySymbol)})</span>
             </span>
             <span className="flex items-center space-x-1.5">
               <span className="w-2 h-2 rounded-full bg-slate-300 inline-block" />
-              <span>Shipping ({formatCurrency(shippingCost, currencySymbol)})</span>
+              <span>Shipping ({formatCurrency(shippingVal, currencySymbol)})</span>
             </span>
             <span className="flex items-center space-x-1.5">
               <span className="w-2 h-2 rounded-full bg-amber-400 inline-block" />
-              <span>Gateway Fee ({formatCurrency(processingFee, currencySymbol)})</span>
+              <span>Gateway Fee ({formatCurrency(processingVal, currencySymbol)})</span>
             </span>
             <span className="flex items-center space-x-1.5">
               <span className="w-2 h-2 rounded-full bg-slate-600 inline-block" />
-              <span>Ad Spend ({formatCurrency(cpa, currencySymbol)})</span>
+              <span>Ad Spend ({formatCurrency(cpaVal, currencySymbol)})</span>
             </span>
             <span className="flex items-center space-x-1.5">
               <span className={`w-2 h-2 rounded-full inline-block ${netProfitPerUnit >= 0 ? 'bg-emerald-600' : 'bg-rose-500'}`} />
               <span className={netProfitPerUnit >= 0 ? 'text-slate-700' : 'text-rose-700 font-semibold'}>
                 {netProfitPerUnit >= 0 
-                  ? `Net Profit (${formatCurrency(netProfitPerUnit, currencySymbol)} • ${formatPercent(netMarginPercent)} of gross)` 
-                  : `Net Loss (-${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)} • ${formatPercent(netMarginPercent)} of gross)`}
+                  ? `Net Profit (${formatCurrency(netProfitPerUnit, currencySymbol)} • ${formatPercent(netMarginPercentVal)} of gross)` 
+                  : `Net Loss (-${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)} • ${formatPercent(netMarginPercentVal)} of gross)`}
               </span>
             </span>
           </div>
