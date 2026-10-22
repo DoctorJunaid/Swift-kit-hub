@@ -192,7 +192,7 @@ export const ReceiptDock: React.FC<ReceiptDockProps> = ({
               Model Your Baseline Floor
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 font-light leading-relaxed font-sans">
-              One honest take-home balance and an exact Break-Even ROAS floor before you spend a dime on ads.
+              One honest take-home balance and a modeled Break-Even ROAS floor before you spend a dime on ads.
             </p>
           </div>
         </div>

@@ -65,40 +65,53 @@ export const StackedBreakdownBar: React.FC<StackedBreakdownBarProps> = ({ output
           <div
             style={{ width: `${Math.min(100, profitPct)}%` }}
             className="h-full bg-emerald-500 rounded-full transition-all duration-300"
-            title={`Net Take-Home: ${formatCurrency(netProfit, currencySymbol)} (${formatPercent(profitPct)})`}
+            title={`Net Take-Home: ${formatCurrency(netProfit, currencySymbol)} (${formatPercent(profitPct)} of gross retail price)`}
           />
         ) : isLoss ? (
           <div
             style={{ width: `${Math.min(100, Math.abs(profitPct))}%` }}
-            className="h-full bg-rose-500 rounded-full transition-all duration-300"
-            title={`Net Loss: ${formatCurrency(netProfit, currencySymbol)}`}
+            className="h-full bg-rose-500 rounded-full transition-all duration-300 ring-1 ring-rose-400/40"
+            title={`Net Deficit / Out-of-Pocket Loss: ${formatCurrency(netProfit, currencySymbol)} (${formatPercent(profitPct)} of gross retail price)`}
           />
         ) : null}
       </div>
+
+      {/* Out-of-pocket Deficit Callout for Negative Margin */}
+      {isLoss && (
+        <div className="mt-3 px-3.5 py-2 rounded-xl bg-rose-50/80 border border-rose-200/90 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-rose-900 gap-1">
+          <span className="font-medium flex items-center space-x-1.5">
+            <span className="w-2 h-2 rounded-full bg-rose-600 shrink-0" />
+            <span>Negative Net Return: Current acquisition cost exceeds unit contribution margin</span>
+          </span>
+          <span className="font-bold tabular-nums text-rose-700">
+            {formatCurrency(netProfit, currencySymbol)} ({formatPercent(profitPct)} of gross retail price)
+          </span>
+        </div>
+      )}
 
       {/* Segment Legend (Inspired by Reference 2) */}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 mt-4 text-xs sm:text-sm text-slate-600 font-light">
         <div className="flex items-center space-x-2">
           <div className="w-2.5 h-2.5 rounded-full bg-slate-400" />
-          <span>Product Cost: <span className="tabular-nums font-normal text-slate-700">{formatCurrency(totalFulfillmentCost, currencySymbol)}</span> ({formatPercent(cogsPct)})</span>
+          <span>Product Cost: <span className="tabular-nums font-normal text-slate-700">{formatCurrency(totalFulfillmentCost, currencySymbol)}</span> ({formatPercent(cogsPct)} of gross)</span>
         </div>
 
         <div className="flex items-center space-x-2">
           <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-          <span>Platform Cut: <span className="tabular-nums font-normal text-slate-700">{formatCurrency(totalPlatformFees, currencySymbol)}</span> ({formatPercent(feePct)})</span>
+          <span>Platform Cut: <span className="tabular-nums font-normal text-slate-700">{formatCurrency(totalPlatformFees, currencySymbol)}</span> ({formatPercent(feePct)} of gross)</span>
         </div>
 
         {adSpend > 0 && (
           <div className="flex items-center space-x-2">
             <div className="w-2.5 h-2.5 rounded-full bg-blue-500" />
-            <span>Ads (CPA): <span className="tabular-nums font-normal text-slate-700">{formatCurrency(adSpend, currencySymbol)}</span> ({formatPercent(adPct)})</span>
+            <span>Ads (CPA): <span className="tabular-nums font-normal text-slate-700">{formatCurrency(adSpend, currencySymbol)}</span> ({formatPercent(adPct)} of gross)</span>
           </div>
         )}
 
         <div className="flex items-center space-x-2 font-medium">
           <div className={`w-2.5 h-2.5 rounded-full ${!isLoss ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-          <span className={!isLoss ? 'text-emerald-700' : 'text-rose-700'}>
-            {!isLoss ? 'Take-Home' : 'Loss'}: <span className="tabular-nums font-medium">{formatCurrency(netProfit, currencySymbol)}</span> ({formatPercent(profitPct)})
+          <span className={!isLoss ? 'text-emerald-700 font-semibold' : 'text-rose-700 font-semibold'}>
+            {!isLoss ? 'Take-Home' : 'Net Loss'}: <span className="tabular-nums">{formatCurrency(netProfit, currencySymbol)}</span> ({formatPercent(profitPct)} of gross)
           </span>
         </div>
       </div>

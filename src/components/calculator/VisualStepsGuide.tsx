@@ -20,7 +20,7 @@ export const VisualStepsGuide: React.FC = () => {
     {
       step: '03',
       title: 'Know Your Safe Ad Spend',
-      desc: 'Get your exact Break-Even ROAS floor and Max CPA so you never burn money on ads.',
+      desc: 'Get your modeled Break-Even ROAS floor and Max CPA before scaling ad budgets.',
       icon: ShieldCheck,
       color: 'bg-amber-50 text-amber-600 border-amber-200'
     }

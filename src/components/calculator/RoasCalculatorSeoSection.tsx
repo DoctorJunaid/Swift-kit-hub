@@ -76,7 +76,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
         danger: 'Does not isolate creative-level performance or tell you which specific ad campaign to scale.',
         example: '$100,000 Total Store Revenue ÷ $35,000 Total Ad Spend = 2.86x Blended MER.'
       },
-      verdict: 'Golden Rule: Use In-Platform ROAS for micro ad creative decisions, but manage company cash flow and budget scaling strictly on Blended MER.'
+      verdict: 'Golden Rule: Use In-Platform ROAS for micro ad creative decisions, but manage company cash flow and budget scaling grounded in Blended MER.'
     },
     'roas-poas': {
       title: 'ROAS vs. POAS (Profit On Ad Spend)',
@@ -279,7 +279,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               Consider an illustrative scenario where an online merchant spends <strong className="text-white font-semibold">$10,000</strong> on ads to generate <strong className="text-white font-semibold">$30,000</strong> in store revenue across 100 orders ($300 average order value). On paper, the ad dashboard displays an enviable 3.0x ROAS. But after deducting $13,500 in landed product COGS (45%), $4,800 in customer delivery postage (16%), $900 in payment processing fees (assumed 2.9% plus $0.30 per order across 100 transactions: $870 + $30 = $900), and $1,500 in return reserves (5%)—the actual take-home net cash isn't $20,000. It is <strong className="text-white font-semibold">minus $700</strong>. You took on inventory risk and generated turnover without retaining profit.
             </p>
             <p>
-              This calculator was built to provide transparent, uncompromised unit economics math and eliminate dashboard illusion. It calculates your <strong className="text-white font-semibold">exact Break-Even ROAS floor</strong>, your <strong className="text-white font-semibold">Max Allowable CPA</strong>, and your <strong className="text-white font-semibold">true take-home cash profit per order</strong> before you scale a single dollar of media spend.
+              This calculator was built to provide transparent, uncompromised unit economics math and eliminate dashboard illusion. It calculates your <strong className="text-white font-semibold">modeled Break-Even ROAS floor</strong>, your <strong className="text-white font-semibold">Max Allowable CPA</strong>, and your <strong className="text-white font-semibold">true take-home cash profit per order</strong> before you scale a single dollar of media spend.
             </p>
           </div>
 
@@ -635,15 +635,17 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
             </p>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-            <div className="text-[11px] font-medium text-slate-400 uppercase">Step 5: Take-Home Net</div>
-            <div className="text-lg font-bold text-slate-900 mt-1 tabular-nums">
+          <div className={`border rounded-xl p-3.5 transition-colors ${netProfitPerUnit >= 0 ? 'bg-slate-50 border-slate-200' : 'bg-rose-50/70 border-rose-200/90'}`}>
+            <div className={`text-[11px] font-medium uppercase ${netProfitPerUnit >= 0 ? 'text-slate-400' : 'text-rose-600'}`}>
+              Step 5: {netProfitPerUnit >= 0 ? 'Take-Home Net' : 'Net Deficit (Loss)'}
+            </div>
+            <div className={`text-lg font-bold mt-1 tabular-nums ${netProfitPerUnit >= 0 ? 'text-slate-900' : 'text-rose-700'}`}>
               {netProfitPerUnit >= 0 ? `+${formatCurrency(netProfitPerUnit, currencySymbol)}` : `-${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)}`}
             </div>
-            <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+            <p className={`text-xs mt-2 leading-relaxed ${netProfitPerUnit >= 0 ? 'text-slate-600' : 'text-rose-800'}`}>
               {netProfitPerUnit >= 0 
-                ? `${formatPercent(netMarginPercent)} net profit margin deposited into checking.` 
-                : `Losing ${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)}/sale. Kill point CPA floor is ${formatCurrency(grossProfitBeforeAds, currencySymbol)}.`}
+                ? `${formatPercent(netMarginPercent)} net profit margin (${formatPercent(netMarginPercent)} of gross retail price).` 
+                : `Losing ${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)}/sale (${formatPercent(netMarginPercent)} of gross retail price). Kill point CPA floor is ${formatCurrency(grossProfitBeforeAds, currencySymbol)}.`}
             </p>
           </div>
         </div>
@@ -654,35 +656,55 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
             <span>Visual Order Breakdown</span>
             <span>Break-Even Floor: {formatMultiplier(safeBreakEven)}</span>
           </div>
-          <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden flex">
+          <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden flex p-0.5 space-x-0.5">
             <div 
               style={{ width: `${Math.min(100, (cogs / price) * 100)}%` }} 
-              className="bg-slate-400 h-full" 
-              title={`COGS: ${formatCurrency(cogs, currencySymbol)}`} 
+              className="bg-slate-400 h-full rounded-full" 
+              title={`COGS: ${formatCurrency(cogs, currencySymbol)} (${formatPercent((cogs / price) * 100)} of gross)`} 
             />
             <div 
               style={{ width: `${Math.min(100, (shippingCost / price) * 100)}%` }} 
-              className="bg-slate-300 h-full" 
-              title={`Shipping: ${formatCurrency(shippingCost, currencySymbol)}`} 
+              className="bg-slate-300 h-full rounded-full" 
+              title={`Shipping: ${formatCurrency(shippingCost, currencySymbol)} (${formatPercent((shippingCost / price) * 100)} of gross)`} 
             />
             <div 
               style={{ width: `${Math.min(100, (processingFee / price) * 100)}%` }} 
-              className="bg-amber-400 h-full" 
-              title={`Gateway Fee: ${formatCurrency(processingFee, currencySymbol)}`} 
+              className="bg-amber-400 h-full rounded-full" 
+              title={`Gateway Fee: ${formatCurrency(processingFee, currencySymbol)} (${formatPercent((processingFee / price) * 100)} of gross)`} 
             />
             <div 
               style={{ width: `${Math.min(100, (cpa / price) * 100)}%` }} 
-              className="bg-slate-600 h-full" 
-              title={`Ad CPA: ${formatCurrency(cpa, currencySymbol)}`} 
+              className="bg-slate-600 h-full rounded-full" 
+              title={`Ad CPA: ${formatCurrency(cpa, currencySymbol)} (${formatPercent((cpa / price) * 100)} of gross)`} 
             />
-            {netProfitPerUnit > 0 && (
+            {netProfitPerUnit > 0 ? (
               <div 
                 style={{ width: `${Math.min(100, (netProfitPerUnit / price) * 100)}%` }} 
-                className="bg-slate-900 h-full" 
-                title={`Net Profit: ${formatCurrency(netProfitPerUnit, currencySymbol)}`} 
+                className="bg-emerald-600 h-full rounded-full" 
+                title={`Net Profit: ${formatCurrency(netProfitPerUnit, currencySymbol)} (${formatPercent(netMarginPercent)} of gross)`} 
+              />
+            ) : (
+              <div 
+                style={{ width: `${Math.min(100, (Math.abs(netProfitPerUnit) / price) * 100)}%` }} 
+                className="bg-rose-500 h-full rounded-full ring-1 ring-rose-400/40" 
+                title={`Net Loss Deficit: -${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)} (${formatPercent(netMarginPercent)} of gross retail price)`} 
               />
             )}
           </div>
+
+          {/* Out-of-pocket Deficit Callout for Negative Margin */}
+          {netProfitPerUnit < 0 && (
+            <div className="mt-3 px-3.5 py-2 rounded-xl bg-rose-50/80 border border-rose-200/90 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-rose-900 gap-1">
+              <span className="font-medium flex items-center space-x-1.5">
+                <span className="w-2 h-2 rounded-full bg-rose-600 shrink-0" />
+                <span>Negative Net Return: Out-of-pocket deficit on every sale at current CPA</span>
+              </span>
+              <span className="font-bold tabular-nums text-rose-700">
+                -{formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)} ({formatPercent(netMarginPercent)} of gross retail price)
+              </span>
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center justify-between text-[11px] text-slate-500 mt-2.5 gap-y-1">
             <span className="flex items-center space-x-1.5">
               <span className="w-2 h-2 rounded-full bg-slate-400 inline-block" />
@@ -701,8 +723,12 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               <span>Ad Spend ({formatCurrency(cpa, currencySymbol)})</span>
             </span>
             <span className="flex items-center space-x-1.5">
-              <span className="w-2 h-2 rounded-full bg-slate-900 inline-block" />
-              <span>{netProfitPerUnit >= 0 ? `Net Profit (${formatCurrency(netProfitPerUnit, currencySymbol)})` : `Net Loss (${formatCurrency(netProfitPerUnit, currencySymbol)})`}</span>
+              <span className={`w-2 h-2 rounded-full inline-block ${netProfitPerUnit >= 0 ? 'bg-emerald-600' : 'bg-rose-500'}`} />
+              <span className={netProfitPerUnit >= 0 ? 'text-slate-700' : 'text-rose-700 font-semibold'}>
+                {netProfitPerUnit >= 0 
+                  ? `Net Profit (${formatCurrency(netProfitPerUnit, currencySymbol)} • ${formatPercent(netMarginPercent)} of gross)` 
+                  : `Net Loss (-${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)} • ${formatPercent(netMarginPercent)} of gross)`}
+              </span>
             </span>
           </div>
         </div>
@@ -740,17 +766,17 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-white/10 text-[11px] text-slate-400 font-medium">
-              Zero Hidden Margin Leakage
+              Comprehensive Cost Itemization
             </div>
           </div>
 
-          {/* Card 2: Automated Kill Rules */}
+          {/* Card 2: Kill-Point CPA Guardrails */}
           <div className="bg-[#1B1B1B] border border-[#3D3D3D] rounded-xl p-5 sm:p-6 text-white shadow-sm flex flex-col justify-between hover:border-slate-500 transition-colors">
             <div>
               <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 mb-4">
                 <Target className="w-4 h-4" />
               </div>
-              <h4 className="text-sm sm:text-base font-bold text-white">Automated Kill Rules</h4>
+              <h4 className="text-sm sm:text-base font-bold text-white">Kill-Point CPA Guardrails</h4>
               <p className="text-xs text-slate-400 mt-2 leading-relaxed font-normal">
                 Instantly generates Kill-Point CPA ceilings and Target CPA bid caps ready to paste into Meta Automated Rules or TikTok Smart Creative rules.
               </p>
