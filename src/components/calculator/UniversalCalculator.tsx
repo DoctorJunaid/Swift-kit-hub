@@ -8,8 +8,9 @@ import { ReceiptDock } from './ReceiptDock';
 import { StackedBreakdownBar } from './StackedBreakdownBar';
 import { SensitivityMatrixTable } from './SensitivityMatrixTable';
 import { BreakEvenAdvancedEngine } from './BreakEvenAdvancedEngine';
+import { BreakEvenSeoDeepDive } from './BreakEvenSeoDeepDive';
 import { debouncedTrackCalculation, trackEvent } from '../../utils/analytics';
-import { RotateCcw, Link2, Copy, Check, Share2, ChevronDown, ChevronUp, Sliders, ArrowUpRight, ArrowRight } from 'lucide-react';
+import { RotateCcw, Link2, Copy, Check, Share2, ChevronDown, ChevronUp, Sliders, ArrowUpRight, ArrowRight, Target } from 'lucide-react';
 
 interface UniversalCalculatorProps {
   route: RouteDefinition;
@@ -382,68 +383,159 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
             </div>
           </div>
 
-          {/* RIGHT COLUMNS (Platform Comparison Table, like Quickbooks / Stripe / Square in Image 4) */}
+          {/* RIGHT COLUMNS: Specialized Cockpit for Break-Even ROAS, or Platform Comparison Table */}
           <div className="lg:col-span-7 flex flex-col justify-between">
-            <div>
-              {/* Header Row with Brand Logos */}
-              <div className="grid grid-cols-3 gap-4 pb-4 border-b border-slate-200">
-                {competitors.map(c => (
-                  <div key={c.name} className="flex items-center space-x-2">
-                    <div className="p-1.5 rounded-lg bg-slate-50 border border-slate-200/70">
-                      {c.logo}
+            {isBreakEvenTool ? (
+              <div>
+                {/* Header Row */}
+                <div className="flex items-center justify-between pb-4 border-b border-slate-200">
+                  <div className="flex items-center space-x-2">
+                    <div className="p-1.5 rounded-lg bg-slate-900 text-white">
+                      <Target className="w-4 h-4" />
                     </div>
-                    <span className="text-sm font-medium text-slate-800 font-sans">{c.name}</span>
+                    <div>
+                      <span className="text-sm font-semibold text-slate-900 font-sans">Unit Economics & Ad Guardrails</span>
+                      <span className="text-xs text-slate-400 block font-light">Real-time floor & contribution metrics</span>
+                    </div>
                   </div>
-                ))}
+                  <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    ● Guardrails Active
+                  </span>
+                </div>
+
+                {/* 4 KPI Cards Grid */}
+                <div className="grid grid-cols-2 gap-3.5 py-5">
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400 mb-0.5">
+                      Contribution Margin
+                    </div>
+                    <div className="text-xl font-semibold text-slate-900 tabular-nums">
+                      {formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}
+                    </div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">
+                      {formatPercent(outputs.grossRevenue > 0 ? (outputs.grossProfitBeforeAds / outputs.grossRevenue) * 100 : 0)} of retail price
+                    </div>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400 mb-0.5">
+                      Break-Even ROAS Floor
+                    </div>
+                    <div className="text-xl font-semibold text-slate-900 tabular-nums">
+                      {formatMultiplier(outputs.breakEvenRoas)}
+                    </div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">
+                      $0 net profit baseline
+                    </div>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200/80">
+                    <div className="text-[10px] font-medium uppercase tracking-wider text-rose-600 mb-0.5">
+                      Kill Point CPA
+                    </div>
+                    <div className="text-xl font-semibold text-rose-700 tabular-nums">
+                      {formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}
+                    </div>
+                    <div className="text-[11px] text-rose-600 mt-0.5">
+                      Max allowable ad cost per sale
+                    </div>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
+                    <div className="text-[10px] font-medium uppercase tracking-wider text-emerald-700 mb-0.5">
+                      Current POAS (Profit on Ads)
+                    </div>
+                    <div className="text-xl font-semibold text-emerald-700 tabular-nums">
+                      {inputs.adSpendCpa > 0 ? (outputs.grossProfitBeforeAds / inputs.adSpendCpa).toFixed(2) + 'x' : 'N/A'}
+                    </div>
+                    <div className="text-[11px] text-emerald-600 mt-0.5">
+                      {inputs.adSpendCpa > 0 && outputs.grossProfitBeforeAds >= inputs.adSpendCpa ? 'Cash positive' : 'Losing cash'}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Mini Unit Economics Waterfall Bar */}
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs text-slate-600">
+                  <div className="flex justify-between items-center mb-1.5 font-medium text-slate-700">
+                    <span>Per-Unit Dollar Allocation</span>
+                    <span className="tabular-nums font-semibold text-slate-900">{formatCurrency(outputs.grossRevenue, currencySymbol)}</span>
+                  </div>
+                  <div className="h-2 rounded-full bg-slate-200 overflow-hidden flex">
+                    <div style={{ width: `${outputs.breakdown.cogsPercent}%` }} className="bg-slate-400" title="Product & Ship" />
+                    <div style={{ width: `${outputs.breakdown.platformFeesPercent}%` }} className="bg-amber-400" title="Platform & Fees" />
+                    <div style={{ width: `${outputs.breakdown.adSpendPercent}%` }} className="bg-rose-400" title="Ad CPA" />
+                    <div style={{ width: `${Math.max(0, outputs.breakdown.netProfitPercent)}%` }} className="bg-emerald-500" title="Net Profit" />
+                  </div>
+                  <div className="flex justify-between items-center text-[10px] text-slate-400 mt-1.5">
+                    <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-slate-400" /> COGS ({outputs.breakdown.cogsPercent.toFixed(0)}%)</span>
+                    <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-amber-400" /> Fees ({outputs.breakdown.platformFeesPercent.toFixed(0)}%)</span>
+                    <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-rose-400" /> Ads ({outputs.breakdown.adSpendPercent.toFixed(0)}%)</span>
+                    <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Net ({outputs.breakdown.netProfitPercent.toFixed(0)}%)</span>
+                  </div>
+                </div>
               </div>
-
-              {/* Rows with Horizontal Hairlines (Exact Layout from Image 4) */}
-              <div className="divide-y divide-slate-100">
-                {/* Row 1: Published Rate */}
-                <div className="py-3.5 grid grid-cols-3 gap-4 text-slate-500 font-light text-xs sm:text-sm">
+            ) : (
+              <div>
+                {/* Header Row with Brand Logos */}
+                <div className="grid grid-cols-3 gap-4 pb-4 border-b border-slate-200">
                   {competitors.map(c => (
-                    <div key={c.name} className="tabular-nums">{c.rateDisplay}</div>
-                  ))}
-                </div>
-
-                {/* Row 2: Estimated Fee Amount */}
-                <div className="py-3.5 grid grid-cols-3 gap-4 text-slate-500">
-                  {competitors.map(c => (
-                    <div key={c.name}>
-                      <span className="text-xs uppercase tracking-wider text-slate-400 block font-sans mb-0.5">Fees:</span>
-                      <span className="text-slate-800 font-normal text-sm sm:text-base tabular-nums">{formatCurrency(c.fee, currencySymbol)}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Row 3: Net Take-Home on this platform */}
-                <div className="py-3.5 grid grid-cols-3 gap-4">
-                  {competitors.map(c => (
-                    <div key={c.name}>
-                      <span className="text-xs uppercase tracking-wider text-slate-400 block font-sans mb-0.5">Net Profit:</span>
-                      <span className={`text-base sm:text-lg font-normal tracking-tight tabular-nums ${c.net > 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                        {formatCurrency(c.net, currencySymbol)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Row 4: Net Margin */}
-                <div className="py-3.5 grid grid-cols-3 gap-4 text-slate-600">
-                  {competitors.map(c => {
-                    const margin = (c.net / inputs.price) * 100;
-                    return (
-                      <div key={c.name}>
-                        <span className="text-xs uppercase tracking-wider text-slate-400 block font-sans mb-0.5">Margin:</span>
-                        <span className="font-normal text-sm tabular-nums text-slate-700">{formatPercent(margin)}</span>
+                    <div key={c.name} className="flex items-center space-x-2">
+                      <div className="p-1.5 rounded-lg bg-slate-50 border border-slate-200/70">
+                        {c.logo}
                       </div>
-                    );
-                  })}
+                      <span className="text-sm font-medium text-slate-800 font-sans">{c.name}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Rows with Horizontal Hairlines (Exact Layout from Image 4) */}
+                <div className="divide-y divide-slate-100">
+                  {/* Row 1: Published Rate */}
+                  <div className="py-3.5 grid grid-cols-3 gap-4 text-slate-500 font-light text-xs sm:text-sm">
+                    {competitors.map(c => (
+                      <div key={c.name} className="tabular-nums">{c.rateDisplay}</div>
+                    ))}
+                  </div>
+
+                  {/* Row 2: Estimated Fee Amount */}
+                  <div className="py-3.5 grid grid-cols-3 gap-4 text-slate-500">
+                    {competitors.map(c => (
+                      <div key={c.name}>
+                        <span className="text-xs uppercase tracking-wider text-slate-400 block font-sans mb-0.5">Fees:</span>
+                        <span className="text-slate-800 font-normal text-sm sm:text-base tabular-nums">{formatCurrency(c.fee, currencySymbol)}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Row 3: Net Take-Home on this platform */}
+                  <div className="py-3.5 grid grid-cols-3 gap-4">
+                    {competitors.map(c => (
+                      <div key={c.name}>
+                        <span className="text-xs uppercase tracking-wider text-slate-400 block font-sans mb-0.5">Net Profit:</span>
+                        <span className={`text-base sm:text-lg font-normal tracking-tight tabular-nums ${c.net > 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
+                          {formatCurrency(c.net, currencySymbol)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Row 4: Net Margin */}
+                  <div className="py-3.5 grid grid-cols-3 gap-4 text-slate-600">
+                    {competitors.map(c => {
+                      const margin = (c.net / inputs.price) * 100;
+                      return (
+                        <div key={c.name}>
+                          <span className="text-xs uppercase tracking-wider text-slate-400 block font-sans mb-0.5">Margin:</span>
+                          <span className="font-normal text-sm tabular-nums text-slate-700">{formatPercent(margin)}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
 
-            {/* Bottom Options Row (Exact from Image 4) */}
+            {/* Bottom Options Row */}
             <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
               <span className="text-xs sm:text-sm font-light text-slate-500 font-sans">
                 Need custom fee overrides or discounts?
@@ -570,6 +662,22 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
       <div className="max-w-6xl mx-auto my-10">
         <SensitivityMatrixTable rows={sensitivityRows} currencySymbol={currencySymbol} />
       </div>
+
+      {/* 
+        EXPANDED CONVERSATIONAL SEO DEEP DIVE & METRIC DIFFS
+        (Human, authentic, practical, authoritative guide for media buyers)
+      */}
+      {route.slug === 'break-even-roas-calculator' && (
+        <BreakEvenSeoDeepDive
+          price={inputs.price}
+          cogs={inputs.cogs}
+          shippingCost={inputs.shippingCost}
+          cpa={inputs.adSpendCpa}
+          breakEvenRoas={outputs.breakEvenRoas}
+          grossProfitBeforeAds={outputs.grossProfitBeforeAds}
+          currencySymbol={currencySymbol}
+        />
+      )}
 
       {/* MOBILE BOTTOM PROFIT BAR */}
       <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 p-3 shadow-lg flex items-center justify-between text-slate-900">

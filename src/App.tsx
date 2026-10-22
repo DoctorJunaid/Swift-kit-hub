@@ -140,21 +140,21 @@ export const App: React.FC = () => {
                 ]}
               />
 
-              {/* Compact Tool Header (No bloated margins, tool immediately visible) */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200">
+              {/* Compact Tool Header (Clean matte aesthetic, elevated typography) */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-5 border-b border-slate-200">
                 <div>
-                  <div className="flex items-center space-x-2 mb-1">
-                    <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[10px] font-medium">
+                  <div className="flex items-center space-x-2 mb-1.5">
+                    <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[10px] font-semibold tracking-wide">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                       <span>{activeRoute.badge || '2026 Verified'}</span>
                     </span>
                     <span className="text-slate-300 text-xs">•</span>
-                    <span className="text-xs text-slate-500 font-normal">100% Client-Side Math</span>
+                    <span className="text-xs text-slate-500 font-medium font-sans">100% Client-Side Engine</span>
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-light text-slate-900 tracking-tight font-sans">
+                  <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight font-sans">
                     {activeRoute.h1}
                   </h1>
-                  <p className="text-xs sm:text-sm text-slate-500 font-normal mt-0.5 max-w-2xl">
+                  <p className="text-xs sm:text-sm text-slate-500 font-normal mt-0.5 max-w-2xl leading-relaxed">
                     {activeRoute.subtitle}
                   </p>
                 </div>
@@ -163,7 +163,7 @@ export const App: React.FC = () => {
                 <div className="flex items-center space-x-2 shrink-0">
                   <a
                     href={parentCategory.path}
-                    className="text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg px-3 py-1.5 transition-colors shadow-2xs"
+                    className="text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-3.5 py-2 transition-all shadow-xs"
                   >
                     All {parentCategory.name.split(' ')[0]} Tools →
                   </a>
@@ -176,8 +176,10 @@ export const App: React.FC = () => {
               {/* In-Content Ad Placement (CLS Safe) */}
               <AdSlot position="mid-results" />
 
-              {/* Explanatory Content, Formulas, Fee Tables, and FAQs (Neatly Organised Below) */}
-              <BentoSeoSection route={activeRoute} currencySymbol={activeSymbol} />
+              {/* Explanatory Content, Formulas, Fee Tables, and FAQs for other tools */}
+              {activeRoute.slug !== 'break-even-roas-calculator' && (
+                <BentoSeoSection route={activeRoute} currencySymbol={activeSymbol} />
+              )}
             </div>
           )}
         </main>
