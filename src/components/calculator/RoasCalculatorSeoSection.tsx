@@ -10,7 +10,6 @@ import {
   ChevronDown,
   Scale,
   Target,
-  Sparkles,
   BarChart3,
   Lock,
   Zap
@@ -255,10 +254,9 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
       */}
       <div className="bg-[#1B1B1B] border border-[#3D3D3D] rounded-2xl p-6 sm:p-10 shadow-sm text-white">
         <div>
-          {/* Plain, clean pill badge */}
-          <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-medium text-slate-300 mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-slate-400" />
-            <span>2026 Media Buying Standard</span>
+          {/* Plain, clean badge without AI-ish icon */}
+          <div className="inline-block px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-medium text-slate-300 mb-4">
+            2026 Media Buying Standard
           </div>
 
           {/* Solid White Headline (NO gradients, NO multicolor background) */}

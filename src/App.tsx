@@ -136,7 +136,7 @@ export const App: React.FC = () => {
             <ContactPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : (
             /* Tool-First Landing Page Layout (Tool Above-the-fold, Text/Info Below) */
-            <div>
+            <div className="max-w-6xl mx-auto">
               {/* Breadcrumb Navigation */}
               <Breadcrumbs
                 items={[
@@ -145,8 +145,8 @@ export const App: React.FC = () => {
                 ]}
               />
 
-              {/* Compact Tool Header (Clean matte aesthetic, elevated typography) */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3 pb-3 border-b border-slate-200">
+              {/* Compact Tool Header (Clean matte aesthetic, aligned with calculator card) */}
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4 pb-3 border-b border-slate-200">
                 <div>
                   <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight font-sans">
                     {activeRoute.h1}
@@ -157,10 +157,10 @@ export const App: React.FC = () => {
                 </div>
 
                 {/* Quick Platform Switcher Dropdown / Chip */}
-                <div className="flex items-center space-x-2 shrink-0 self-start sm:self-center">
+                <div className="shrink-0 self-start sm:self-end pb-0.5">
                   <a
                     href={parentCategory.path}
-                    className="text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:border-slate-300 rounded-lg px-3 py-1.5 transition-all shadow-xs"
+                    className="inline-flex items-center text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:border-slate-300 rounded-lg px-3 py-1.5 transition-all shadow-xs"
                   >
                     All {parentCategory.name.split(' ')[0]} Tools →
                   </a>

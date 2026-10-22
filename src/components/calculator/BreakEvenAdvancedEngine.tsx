@@ -252,8 +252,12 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
           <div>
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center space-x-2.5">
-                <div className="p-2 rounded-xl bg-amber-50 text-amber-700 border border-amber-200/60">
-                  <Target className="w-5 h-5" />
+                <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="6" />
+                    <circle cx="12" cy="12" r="2" />
+                  </svg>
                 </div>
                 <div>
                   <h3 className="text-base font-semibold text-slate-900 tracking-tight">
@@ -264,7 +268,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
                   </p>
                 </div>
               </div>
-              <span className="text-lg font-semibold text-amber-700 tabular-nums bg-amber-50 px-3 py-1 rounded-lg border border-amber-200/80">
+              <span className="text-sm font-bold text-slate-900 tabular-nums bg-slate-100 px-3 py-1 rounded-md border border-slate-200">
                 {targetMargin}% Net
               </span>
             </div>
@@ -284,7 +288,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
                 step="1"
                 value={targetMargin}
                 onChange={e => setTargetMargin(parseInt(e.target.value) || 0)}
-                className="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-amber-600"
+                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#F97316]"
               />
             </div>
 
@@ -329,14 +333,13 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
           <div>
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div className="flex items-center space-x-2">
-                <ShieldAlert className="w-4 h-4 text-slate-300" />
+                <svg className="w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                   Media Buyer Ad Rule
                 </span>
               </div>
-              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md tracking-wider bg-white/10 text-white border border-white/15">
-                {adVerdict.badgeText}
-              </span>
             </div>
 
             <div className="py-5 space-y-3.5 text-xs sm:text-sm">
@@ -375,8 +378,11 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
       <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 border-b border-slate-100 gap-3">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/70">
-              <BarChart3 className="w-5 h-5" />
+            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-xs">
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="m19 9-5 5-4-4-3 3" />
+              </svg>
             </div>
             <div>
               <h3 className="text-base sm:text-lg font-semibold text-slate-900 tracking-tight">
@@ -411,7 +417,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
             step="500"
             value={monthlySpend}
             onChange={e => setMonthlySpend(parseInt(e.target.value) || 500)}
-            className="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
+            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#F97316]"
           />
         </div>
 
