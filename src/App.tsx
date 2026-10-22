@@ -113,7 +113,7 @@ export const App: React.FC = () => {
           <HomePage />
         </main>
       ) : (
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-6 sm:pt-4 sm:pb-8">
           {/* Route Branching */}
           {matchedCategory ? (
             <CategoryHubPage category={matchedCategory} />
@@ -146,29 +146,21 @@ export const App: React.FC = () => {
               />
 
               {/* Compact Tool Header (Clean matte aesthetic, elevated typography) */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-5 border-b border-slate-200">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3 pb-3 border-b border-slate-200">
                 <div>
-                  <div className="flex items-center space-x-2 mb-1.5">
-                    <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[10px] font-semibold tracking-wide">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>{activeRoute.badge || '2026 Verified'}</span>
-                    </span>
-                    <span className="text-slate-300 text-xs">•</span>
-                    <span className="text-xs text-slate-500 font-medium font-sans">100% Client-Side Engine</span>
-                  </div>
-                  <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight font-sans">
+                  <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight font-sans">
                     {activeRoute.h1}
                   </h1>
-                  <p className="text-xs sm:text-sm text-slate-500 font-normal mt-0.5 max-w-2xl leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-500 font-normal mt-0.5 max-w-2xl leading-snug">
                     {activeRoute.subtitle}
                   </p>
                 </div>
 
                 {/* Quick Platform Switcher Dropdown / Chip */}
-                <div className="flex items-center space-x-2 shrink-0">
+                <div className="flex items-center space-x-2 shrink-0 self-start sm:self-center">
                   <a
                     href={parentCategory.path}
-                    className="text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-3.5 py-2 transition-all shadow-xs"
+                    className="text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:border-slate-300 rounded-lg px-3 py-1.5 transition-all shadow-xs"
                   >
                     All {parentCategory.name.split(' ')[0]} Tools →
                   </a>

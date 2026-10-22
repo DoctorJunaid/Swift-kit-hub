@@ -197,19 +197,19 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
   };
 
   return (
-    <div className="mt-10 max-w-6xl mx-auto space-y-8 font-sans">
+    <div className="mt-6 max-w-6xl mx-auto space-y-6 font-sans">
       
       {/* 1. BUSINESS MODEL 1-CLICK PRESETS */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-100 gap-2">
+      <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-slate-100 gap-2">
           <div>
             <h3 className="text-sm sm:text-base font-semibold text-slate-900 tracking-tight flex items-center space-x-2">
               <span>1-Click Business Model Presets</span>
-              <span className="text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">
-                2026 Verified
+              <span className="text-[11px] font-normal text-slate-400">
+                (2026 Verified)
               </span>
             </h3>
-            <p className="text-xs text-slate-500 font-light mt-0.5">
+            <p className="text-xs text-slate-500 font-normal mt-0.5">
               Auto-populates verified payment gateways, marketplace take-rates, and real-world refund drag buffers.
             </p>
           </div>
@@ -329,18 +329,12 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
           <div>
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div className="flex items-center space-x-2">
-                <ShieldAlert className="w-5 h-5 text-amber-400" />
+                <ShieldAlert className="w-4 h-4 text-slate-300" />
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                   Media Buyer Ad Rule
                 </span>
               </div>
-              <span className={`text-[11px] font-bold px-2.5 py-1 rounded-md tracking-wider ${
-                adVerdict.status === 'scale'
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                  : adVerdict.status === 'caution'
-                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                  : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-              }`}>
+              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md tracking-wider bg-white/10 text-white border border-white/15">
                 {adVerdict.badgeText}
               </span>
             </div>
@@ -447,14 +441,14 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
-            <div className="text-xs text-emerald-800 font-medium uppercase tracking-wider mb-1">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div className="text-xs text-slate-400 font-medium uppercase tracking-wider mb-1">
               Estimated Net Take-Home
             </div>
-            <div className="text-2xl font-bold text-emerald-700 tabular-nums">
+            <div className="text-2xl font-bold text-slate-900 tabular-nums">
               {formatCurrency(simulation.projectedNetProfit, currencySymbol)}
             </div>
-            <div className="text-[11px] text-emerald-800 font-medium mt-1">
+            <div className="text-[11px] text-slate-500 font-medium mt-1">
               {formatPercent(simulation.projectedNetMarginPercent)} Net Profit Margin
             </div>
           </div>
@@ -476,7 +470,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
       {/* 4. MONETIZATION & HIGH-VALUE TOOL INTEGRATIONS */}
       <div className="bg-[#1B1B1B] text-white rounded-2xl p-6 sm:p-7 border border-[#3D3D3D] shadow-sm">
         <div className="flex items-center space-x-2.5 mb-4">
-          <Sparkles className="w-5 h-5 text-amber-400" />
+          <Sparkles className="w-4 h-4 text-slate-400" />
           <h3 className="text-sm sm:text-base font-semibold tracking-tight text-white">
             Media Buyer Stack: Recommended Tools to Beat Break-Even ROAS
           </h3>
@@ -490,10 +484,10 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
             className="group p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all flex flex-col justify-between"
           >
             <div>
-              <div className="text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1">
+              <div className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">
                 E-Commerce Platform
               </div>
-              <div className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
+              <div className="text-sm font-bold text-white group-hover:text-slate-200 transition-colors">
                 Shopify ($1/month trial) →
               </div>
               <p className="text-xs text-slate-400 font-light mt-1.5 leading-relaxed">
@@ -509,10 +503,10 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
             className="group p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all flex flex-col justify-between"
           >
             <div>
-              <div className="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-1">
+              <div className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">
                 Ad Attribution & MER
               </div>
-              <div className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors">
+              <div className="text-sm font-bold text-white group-hover:text-slate-200 transition-colors">
                 Triple Whale Analytics →
               </div>
               <p className="text-xs text-slate-400 font-light mt-1.5 leading-relaxed">
@@ -528,10 +522,10 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
             className="group p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all flex flex-col justify-between"
           >
             <div>
-              <div className="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">
+              <div className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">
                 Ad Spy & Creative Strategy
               </div>
-              <div className="text-sm font-bold text-white group-hover:text-amber-300 transition-colors">
+              <div className="text-sm font-bold text-white group-hover:text-slate-200 transition-colors">
                 Foreplay.co Ad Swipe File →
               </div>
               <p className="text-xs text-slate-400 font-light mt-1.5 leading-relaxed">

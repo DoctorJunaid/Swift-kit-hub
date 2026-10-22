@@ -12,7 +12,7 @@ interface BreadcrumbsProps {
 
 export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center space-x-1.5 text-xs text-slate-500 font-normal mb-3">
+    <nav aria-label="Breadcrumb" className="flex items-center space-x-1.5 text-xs text-slate-500 font-normal mb-1.5">
       <a
         href="/"
         className="flex items-center space-x-1 text-slate-500 hover:text-slate-900 transition-colors"
