@@ -9,6 +9,7 @@ import { StackedBreakdownBar } from './StackedBreakdownBar';
 import { SensitivityMatrixTable } from './SensitivityMatrixTable';
 import { BreakEvenAdvancedEngine } from './BreakEvenAdvancedEngine';
 import { BreakEvenSeoDeepDive } from './BreakEvenSeoDeepDive';
+import { RoasCalculatorSeoSection } from './RoasCalculatorSeoSection';
 import { debouncedTrackCalculation, trackEvent } from '../../utils/analytics';
 import { RotateCcw, Link2, Copy, Check, Share2, ChevronDown, ChevronUp, Sliders, ArrowUpRight, ArrowRight, Target } from 'lucide-react';
 
@@ -669,6 +670,22 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
       */}
       {route.slug === 'break-even-roas-calculator' && (
         <BreakEvenSeoDeepDive
+          price={inputs.price}
+          cogs={inputs.cogs}
+          shippingCost={inputs.shippingCost}
+          cpa={inputs.adSpendCpa}
+          breakEvenRoas={outputs.breakEvenRoas}
+          grossProfitBeforeAds={outputs.grossProfitBeforeAds}
+          currencySymbol={currencySymbol}
+        />
+      )}
+
+      {/* 
+        ROAS & AD PROFIT CALCULATOR DEDICATED SEO & METRIC DIFFS SECTION
+        (Authentic, non-copied founder/media buyer deep dive & 2026 benchmarks)
+      */}
+      {route.slug === 'roas-calculator' && (
+        <RoasCalculatorSeoSection
           price={inputs.price}
           cogs={inputs.cogs}
           shippingCost={inputs.shippingCost}

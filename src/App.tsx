@@ -21,7 +21,12 @@ import { ContactPage } from './components/pages/ContactPage';
 import { ToolsDirectoryPage } from './components/pages/ToolsDirectoryPage';
 
 export const App: React.FC = () => {
-  const [currentPath, setCurrentPath] = useState<string>('/');
+  const [currentPath, setCurrentPath] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      return window.location.pathname.replace(/\/$/, '') || '/';
+    }
+    return '/';
+  });
   const [currency, setCurrency] = useState<string>('USD');
   const [isProModalOpen, setIsProModalOpen] = useState<boolean>(false);
 
@@ -177,7 +182,7 @@ export const App: React.FC = () => {
               <AdSlot position="mid-results" />
 
               {/* Explanatory Content, Formulas, Fee Tables, and FAQs for other tools */}
-              {activeRoute.slug !== 'break-even-roas-calculator' && (
+              {activeRoute.slug !== 'break-even-roas-calculator' && activeRoute.slug !== 'roas-calculator' && (
                 <BentoSeoSection route={activeRoute} currencySymbol={activeSymbol} />
               )}
             </div>

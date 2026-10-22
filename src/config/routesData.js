@@ -138,16 +138,16 @@ export const ALL_ROUTES = [
     ]
   },
 
-  // 2. Break-Even ROAS Calculator
+  // 2. ROAS & Ad Profit Calculator
   {
     slug: "roas-calculator",
     path: "/roas-calculator",
-    title: "Break-Even ROAS Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
-    metaDescription: "Calculate exact Break-Even ROAS, Target CPA, and Net Profit after ad spend for Meta, TikTok, and Google Ads campaigns with verified 2026 benchmarks.",
-    h1: "Break-Even ROAS & Target CPA Ad Profit Calculator",
-    subtitle: "Determine your exact minimum ad multiplier and maximum allowable CPA before scaling media spend.",
-    targetKeyword: "Break-Even ROAS Calculator",
-    badge: "Performance Media Buying Standard • IEEE-754 Precision Math",
+    title: "ROAS Calculator & Ad Profit Margin Simulator (2026) — Net Profit, Target ROAS & Max CPA",
+    metaDescription: "Calculate true net profit, Target ROAS, and Maximum Allowable CPA across Meta, Google, and TikTok Ads. Free media buying simulator with 2026 e-commerce benchmarks.",
+    h1: "ROAS & Ad Profit Calculator",
+    subtitle: "Model true take-home cash profit, Target ROAS, and Maximum CPA across Meta, TikTok, and Google ad spend before scaling your daily budget.",
+    targetKeyword: "ROAS Calculator",
+    badge: "Multi-Channel Media Buying Standard • Real Net Profit Math",
     category: "core",
     defaultInputs: {
       price: 55.00,
@@ -193,11 +193,30 @@ export const ALL_ROUTES = [
       { title: "Optimize First-Purchase Post-Checkout Upsells", metricImpact: "+$12.50 Net per Buyer", description: "One-click post-purchase upsells incur zero additional ad spend, lowering your aggregate blended ROAS floor." }
     ],
     faqs: [
-      { question: "How does ROAS differ from ROI?", answer: "ROAS measures gross revenue generated per dollar spent strictly on advertising (Revenue ÷ Ad Spend). ROI accounts for total business expenses including COGS, fulfillment, software, and overhead." },
-      { question: "What is a healthy target ROAS above break-even?", answer: "Most DTC e-commerce brands target a ROAS that delivers at least a 15% to 25% net profit margin after all product and merchant expenses. If your break-even ROAS is 1.70x, aim for 2.20x to 2.50x to scale safely." },
-      { question: "What does it mean if my Break-Even ROAS is below 1.50x?", answer: "A break-even ROAS below 1.50x indicates strong unit economics (high gross margins over 65%). This gives media buyers significant competitive bidding leverage on Facebook and TikTok ad auctions." },
-      { question: "Why does my ad manager report 3.0x ROAS but bank balance is flat?", answer: "Ad platforms measure attributed top-line revenue without accounting for COGS, shipping, payment processing fees (2.9% + $0.30), returns, or platform cuts. Use this calculator to see true net take-home profit." },
-      { question: "How should I set target CPA in ad campaigns?", answer: "Set your target CPA equal to or below your Max Allowable CPA. Any CPA equal to Max Allowable CPA delivers $0 net profit; a lower CPA yields pure profit." }
+      { 
+        question: "What is considered a genuinely good ROAS for Meta and Google Ads in 2026?", 
+        answer: "There is no universal 'good' ROAS because ROAS is meaningless without your product margins. A 4.0x ROAS is terrible if your gross margin is only 20% (you will actively lose cash on every sale). Conversely, a 1.8x ROAS is wildly profitable if you sell an 85% margin digital product or a high-LTV supplement with a 45% subscription renewal rate. In 2026, a 'good' ROAS is any return that generates your target net profit margin (typically 15%–25%) after deducting COGS, fulfillment, payment fees, and returns." 
+      },
+      { 
+        question: "Why does my ad manager report a profitable 3.0x ROAS while my business bank account is flat?", 
+        answer: "This discrepancy happens for three major reasons: (1) Ad platforms report gross top-line revenue without knowing your inventory manufacturing cost, pick-and-pack fulfillment, merchant fees, or returns. (2) Attribution overlap: Meta, Google, and TikTok all claim 100% credit for multi-touch buyers. (3) View-through attribution: default platform settings count users who simply scrolled past an ad without clicking. Calculate your Blended Marketing Efficiency Ratio (Total Store Sales ÷ Total Combined Ad Spend) alongside your POAS to see your true financial reality." 
+      },
+      { 
+        question: "How do I calculate Target ROAS to guarantee a 20% net profit margin?", 
+        answer: "First, calculate your Gross Margin Dollar Before Ads per unit (Selling Price minus Landed COGS, Shipping, Payment Fees, and Refund Allowance). Second, subtract your desired net profit cash cushion (for example, 20% of your retail price). The remaining dollar amount is your Target CPA. Finally, divide your Selling Price by that Target CPA. For example, on a $55 product with $32.78 gross margin and an $11.00 net profit cushion (20%), your Target CPA is $21.78, yielding a Target ROAS of 2.53x." 
+      },
+      { 
+        question: "What is Marginal ROAS and how does it prevent the scaling trap?", 
+        answer: "Marginal ROAS measures the return on your incremental ad spend rather than your account-wide average. When you scale from $1,000/day to $3,000/day, ad costs rise. Your account might show a healthy 2.2x Average ROAS, but your additional $2,000 in spend may have only produced $1,600 in additional sales (0.80x Marginal ROAS). If Marginal ROAS drops below your Break-Even floor, scaling more budget is incinerating company profit." 
+      },
+      { 
+        question: "Should I optimize ad accounts for Blended ROAS (MER) or In-Platform ROAS?", 
+        answer: "You must use both, but for different decisions. Use In-Platform ROAS at the ad set and ad creative level to evaluate creative hook rates and direct response angles. Use Blended MER (Total Store Revenue ÷ Total Ad Spend Across All Channels) to make top-level financial decisions, such as whether to raise or lower your company-wide daily marketing budget." 
+      },
+      { 
+        question: "Can an e-commerce brand scale aggressively with a ROAS below 2.0x?", 
+        answer: "Yes, absolutely—and many 8-figure DTC brands operate on first-order ROAS between 1.3x and 1.8x. This model works when a brand has strong backend monetization: (1) High gross margins (75%+), (2) High initial AOV through tiered volume bundles or post-purchase upsells, and (3) Proven 60-day customer retention or subscription models where repeat orders require zero additional ad spend." 
+      }
     ]
   },
 
