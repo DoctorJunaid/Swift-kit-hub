@@ -25,13 +25,13 @@ export const Footer: React.FC = () => {
             </div>
             <div>
               <div className="font-semibold text-white text-sm sm:text-base tracking-tight flex items-center space-x-2">
-                <span>Verified 2026 Unit Economics & Fee Schedules</span>
+                <span>E-Commerce Unit Economics & Fee Schedules</span>
                 <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#3D3D3D] text-[#FFFFFF] text-[10px] font-medium border border-white/20">
-                  Live Audits
+                  Published Terms
                 </span>
               </div>
               <p className="text-white/60 font-normal text-xs sm:text-sm mt-0.5 leading-relaxed">
-                Pre-filled from official marketplace fee terms. 100% client-side deterministic execution — zero financial data stored or transmitted.
+                Pre-filled from documented marketplace fee terms. 100% client-side deterministic execution — zero financial data stored or transmitted.
               </p>
             </div>
           </div>
@@ -119,9 +119,9 @@ export const Footer: React.FC = () => {
           <div className="flex items-center space-x-4">
             <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</a>
             <span>•</span>
-            <a href="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</a>
+            <a href="/terms-of-service" className="hover:text-white transition-colors">Terms of Use</a>
             <span>•</span>
-            <a href="/contact" className="hover:text-white transition-colors">Contact Support</a>
+            <a href="/contact" className="hover:text-white transition-colors">Contact</a>
           </div>
         </div>
       </div>

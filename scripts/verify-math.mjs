@@ -2,7 +2,10 @@
 // Automated Mathematical & Edge-Case Unit Tests for E-Commerce Calculator Engines
 
 function round2(num) {
-  return Math.round((num + Number.EPSILON) * 100) / 100;
+  if (num === 0 || isNaN(num) || !isFinite(num)) return 0;
+  const sign = num < 0 ? -1 : 1;
+  const abs = Math.abs(num);
+  return sign * Number(Math.round(Number(abs + 'e2')) + 'e-2');
 }
 
 function calculateOrderMetrics(inputs) {
@@ -22,32 +25,42 @@ function calculateOrderMetrics(inputs) {
   const adSpendCpa = Math.max(0, Number(inputs.adSpendCpa) || 0);
   const additionalCostFixed = Math.max(0, Number(inputs.additionalCostFixed) || 0);
 
-  const netProductPrice = round2(price - discount);
-  const grossRevenue = round2(netProductPrice + shippingCharged);
+  const rawNetProductPrice = Number((price - discount).toFixed(4));
+  const rawGrossRevenue = Number((rawNetProductPrice + shippingCharged).toFixed(4));
 
-  const referralFee = round2(grossRevenue * (referralFeePercent / 100) + listingFeeFixed);
-  const processingFee = round2(grossRevenue * (processingFeePercent / 100) + processingFeeFixed);
-  const affiliateFee = round2(netProductPrice * (affiliatePercent / 100));
+  const rawReferralFee = Number((rawGrossRevenue * (referralFeePercent / 100) + listingFeeFixed).toFixed(4));
+  const rawProcessingFee = Number((rawGrossRevenue * (processingFeePercent / 100) + processingFeeFixed).toFixed(4));
+  const rawAffiliateFee = Number((rawNetProductPrice * (affiliatePercent / 100)).toFixed(4));
   const totalSurchargeRate = offsiteAdsPercent + surchargePercent;
-  const surchargeFee = round2(grossRevenue * (totalSurchargeRate / 100));
+  const rawSurchargeFee = Number((rawGrossRevenue * (totalSurchargeRate / 100)).toFixed(4));
+  const rawTotalPlatformFees = Number((rawReferralFee + rawProcessingFee + rawAffiliateFee + rawSurchargeFee).toFixed(4));
 
-  const totalPlatformFees = round2(referralFee + processingFee + affiliateFee + surchargeFee);
-  const effectiveTakeRatePercent = grossRevenue > 0 ? round2((totalPlatformFees / grossRevenue) * 100) : 0;
+  const rawRefundDragCost = Number((rawGrossRevenue * (refundRatePercent / 100)).toFixed(4));
+  const rawTotalFulfillmentCost = Number((cogs + shippingCost + additionalCostFixed + rawRefundDragCost).toFixed(4));
 
-  const refundDragCost = round2(grossRevenue * (refundRatePercent / 100));
-  const totalFulfillmentCost = round2(cogs + shippingCost + additionalCostFixed + refundDragCost);
-
-  const grossProfitBeforeAds = round2(grossRevenue - totalFulfillmentCost - totalPlatformFees);
-  const isProfitableBeforeAds = grossProfitBeforeAds > 0;
+  const rawGrossProfitBeforeAds = Number((rawGrossRevenue - rawTotalFulfillmentCost - rawTotalPlatformFees).toFixed(4));
+  const isProfitableBeforeAds = rawGrossProfitBeforeAds > 0;
 
   let breakEvenRoas = null;
-  if (isProfitableBeforeAds && grossRevenue > 0) {
-    breakEvenRoas = round2(grossRevenue / grossProfitBeforeAds);
+  if (isProfitableBeforeAds && rawGrossRevenue > 0) {
+    breakEvenRoas = round2(rawGrossRevenue / rawGrossProfitBeforeAds);
   }
 
-  const netProfit = round2(grossProfitBeforeAds - adSpendCpa);
-  const netMarginPercent = grossRevenue > 0 ? round2((netProfit / grossRevenue) * 100) : 0;
-  const actualRoas = adSpendCpa > 0 && grossRevenue > 0 ? round2(grossRevenue / adSpendCpa) : null;
+  const rawNetProfit = Number((rawGrossProfitBeforeAds - adSpendCpa).toFixed(4));
+  const netMarginPercent = rawGrossRevenue > 0 ? round2((rawNetProfit / rawGrossRevenue) * 100) : 0;
+  const actualRoas = adSpendCpa > 0 && rawGrossRevenue > 0 ? round2(rawGrossRevenue / adSpendCpa) : null;
+
+  const netProductPrice = round2(rawNetProductPrice);
+  const grossRevenue = round2(rawGrossRevenue);
+  const referralFee = round2(rawReferralFee);
+  const processingFee = round2(rawProcessingFee);
+  const affiliateFee = round2(rawAffiliateFee);
+  const surchargeFee = round2(rawSurchargeFee);
+  const totalPlatformFees = round2(rawTotalPlatformFees);
+  const effectiveTakeRatePercent = grossRevenue > 0 ? round2((rawTotalPlatformFees / rawGrossRevenue) * 100) : 0;
+  const totalFulfillmentCost = round2(rawTotalFulfillmentCost);
+  const grossProfitBeforeAds = round2(grossRevenue - totalFulfillmentCost - totalPlatformFees);
+  const netProfit = round2(rawNetProfit);
 
   return {
     grossRevenue,
@@ -60,9 +73,11 @@ function calculateOrderMetrics(inputs) {
     effectiveTakeRatePercent,
     totalFulfillmentCost,
     grossProfitBeforeAds,
+    rawGrossProfitBeforeAds,
     breakEvenRoas,
     isProfitableBeforeAds,
     netProfit,
+    rawNetProfit,
     netMarginPercent,
     actualRoas
   };
@@ -83,10 +98,12 @@ function calculateTargetProfitMetrics(grossRevenue, grossProfitBeforeAds, target
   const rev = Math.max(0, grossRevenue);
   const profitBeforeAds = Math.max(0, grossProfitBeforeAds);
   const marginPct = Math.max(0, targetMarginPercent);
-  const targetNetProfitPerUnit = round2(rev * (marginPct / 100));
-  const targetAllowableCpa = round2(profitBeforeAds - targetNetProfitPerUnit);
-  const isAchievable = targetAllowableCpa > 0;
-  const targetRoas = isAchievable && targetAllowableCpa > 0 ? round2(rev / targetAllowableCpa) : null;
+  const rawTargetNetProfitPerUnit = rev * (marginPct / 100);
+  const targetNetProfitPerUnit = round2(rawTargetNetProfitPerUnit);
+  const rawTargetAllowableCpa = profitBeforeAds - rawTargetNetProfitPerUnit;
+  const targetAllowableCpa = round2(rawTargetAllowableCpa);
+  const isAchievable = rawTargetAllowableCpa > 0;
+  const targetRoas = isAchievable && rawTargetAllowableCpa > 0 ? round2(rev / rawTargetAllowableCpa) : null;
   return { targetMarginPercent: marginPct, targetNetProfitPerUnit, targetAllowableCpa: Math.max(0, targetAllowableCpa), targetRoas, isAchievable };
 }
 
@@ -97,11 +114,14 @@ function simulateMonthlyScale(monthlyAdSpend, grossRevenuePerOrder, grossProfitB
   const roas = Math.max(0.1, simulatedRoas);
   const rawRevenue = spend * roas;
   const estimatedOrders = Math.max(0, Math.round(rawRevenue / revPerOrder));
-  const projectedGrossRevenue = round2(estimatedOrders * revPerOrder);
-  const projectedGrossProfitBeforeAds = round2(estimatedOrders * profitBeforeAdsPerOrder);
-  const projectedNetProfit = round2(projectedGrossProfitBeforeAds - spend);
-  const projectedNetMarginPercent = projectedGrossRevenue > 0 ? round2((projectedNetProfit / projectedGrossRevenue) * 100) : 0;
-  const poas = spend > 0 ? round2(projectedGrossProfitBeforeAds / spend) : 0;
+  const rawGrossRevenue = estimatedOrders * revPerOrder;
+  const projectedGrossRevenue = round2(rawGrossRevenue);
+  const rawGrossProfitBeforeAds = Number((estimatedOrders * profitBeforeAdsPerOrder).toFixed(4));
+  const projectedGrossProfitBeforeAds = round2(rawGrossProfitBeforeAds);
+  const rawNetProfit = Number((rawGrossProfitBeforeAds - spend).toFixed(4));
+  const projectedNetProfit = round2(rawNetProfit);
+  const projectedNetMarginPercent = rawGrossRevenue > 0 ? round2((rawNetProfit / rawGrossRevenue) * 100) : 0;
+  const poas = spend > 0 ? round2(rawGrossProfitBeforeAds / spend) : 0;
   let status = 'kill';
   if (poas >= 1.35) status = 'scale';
   else if (poas >= 1.0) status = 'caution';
@@ -238,13 +258,13 @@ assert(simTest.projectedNetProfit === 2500, 'Monthly Scale: Net Profit == $2,500
 assert(simTest.poas === 1.5, 'Monthly Scale: POAS == 1.50x', 1.5, simTest.poas);
 assert(simTest.status === 'scale', 'Monthly Scale: Status is scale zone', 'scale', simTest.status);
 
-// Test 9: ROAS Calculator Reconciled Benchmark ($55 Price, $19.50 COGS, 2.9% + $0.30 Fee)
+// Test 9: ROAS Calculator Reconciled Benchmark ($55 Price, $14 COGS, $5.50 Shipping, 2.9% + $0.30 Fee, $15 CPA)
 const roasBenchmark = calculateOrderMetrics({
   price: 55.00,
   shippingCharged: 0.00,
   discount: 0.00,
-  cogs: 19.50,
-  shippingCost: 0.00,
+  cogs: 14.00,
+  shippingCost: 5.50,
   referralFeePercent: 0.0,
   listingFeeFixed: 0.00,
   processingFeePercent: 2.9,
@@ -255,19 +275,20 @@ const roasBenchmark = calculateOrderMetrics({
   refundRatePercent: 0.0,
   adSpendCpa: 15.00
 });
-// Gross = 55.00, Fee = 1.90, COGS = 19.50, Contribution = 55 - 19.50 - 1.90 = 33.60
-assert(roasBenchmark.grossProfitBeforeAds === 33.60, 'ROAS Benchmark: Contribution Margin == $33.60', 33.60, roasBenchmark.grossProfitBeforeAds);
-assert(roasBenchmark.breakEvenRoas === 1.64, 'ROAS Benchmark: Break-Even ROAS == 1.64x (55 / 33.60)', 1.64, roasBenchmark.breakEvenRoas);
-assert(roasBenchmark.netProfit === 18.60, 'ROAS Benchmark: Net Profit @ $15 CPA == $18.60', 18.60, roasBenchmark.netProfit);
-assert(roasBenchmark.netMarginPercent === 33.82, 'ROAS Benchmark: Net Margin @ $15 CPA == 33.82%', 33.82, roasBenchmark.netMarginPercent);
+// Gross = 55.00, Sourcing = 14.00, Shipping = 5.50, Processing = 1.895 -> Raw Contribution = 33.605 -> Display = 33.60
+assert(roasBenchmark.grossProfitBeforeAds === 33.60, 'ROAS Benchmark: Contribution Margin == $33.60 (Display Rounded)', 33.60, roasBenchmark.grossProfitBeforeAds);
+assert(roasBenchmark.rawGrossProfitBeforeAds === 33.605, 'ROAS Benchmark: Raw Internal Contribution == $33.605', 33.605, roasBenchmark.rawGrossProfitBeforeAds);
+assert(roasBenchmark.breakEvenRoas === 1.64, 'ROAS Benchmark: Break-Even ROAS == 1.64x (55 / 33.605)', 1.64, roasBenchmark.breakEvenRoas);
+assert(roasBenchmark.netProfit === 18.61, 'ROAS Benchmark: Net Profit @ $15 CPA == $18.61 (33.605 - 15 = 18.605 -> 18.61)', 18.61, roasBenchmark.netProfit);
+assert(roasBenchmark.netMarginPercent === 33.83, 'ROAS Benchmark: Net Margin @ $15 CPA == 33.83% (18.605 / 55)', 33.83, roasBenchmark.netMarginPercent);
 
-// Test 10: Loss Ad Spend Scenario ($38 CPA on $55 Item)
+// Test 10: Baseline Loss Ad Spend Scenario ($38 CPA on $55 Item, $14 COGS, $5.50 Shipping)
 const roasLoss = calculateOrderMetrics({
   price: 55.00,
   shippingCharged: 0.00,
   discount: 0.00,
-  cogs: 19.50,
-  shippingCost: 0.00,
+  cogs: 14.00,
+  shippingCost: 5.50,
   referralFeePercent: 0.0,
   listingFeeFixed: 0.00,
   processingFeePercent: 2.9,
@@ -278,20 +299,25 @@ const roasLoss = calculateOrderMetrics({
   refundRatePercent: 0.0,
   adSpendCpa: 38.00
 });
-// 55 - 19.50 - 1.90 - 38 = -4.40
-assert(roasLoss.netProfit === -4.40, 'ROAS Loss Test: Net Loss @ $38 CPA == -$4.40 (Reconciled)', -4.40, roasLoss.netProfit);
-assert(roasLoss.netMarginPercent === -8.00, 'ROAS Loss Test: Net Margin @ $38 CPA == -8.00%', -8.00, roasLoss.netMarginPercent);
+// 55 - 14 - 5.50 - 1.895 - 38 = -4.395 -> Display = -4.40
+assert(roasLoss.rawGrossProfitBeforeAds === 33.605, 'ROAS Loss Test: Exact Contribution Before Ads == 33.605', 33.605, roasLoss.rawGrossProfitBeforeAds);
+assert(roasLoss.grossProfitBeforeAds === 33.60, 'ROAS Loss Test: Display Contribution == $33.60', 33.60, roasLoss.grossProfitBeforeAds);
+assert(roasLoss.rawNetProfit === -4.395, 'ROAS Loss Test: Exact Raw Net Profit == -$4.395', -4.395, roasLoss.rawNetProfit);
+assert(roasLoss.netProfit === -4.40, 'ROAS Loss Test: Display Net Loss @ $38 CPA == -$4.40', -4.40, roasLoss.netProfit);
+assert(roasLoss.netMarginPercent === -7.99, 'ROAS Loss Test: Exact Net Margin @ $38 CPA == -7.99% (-4.395 / 55)', -7.99, roasLoss.netMarginPercent);
+assert(roasLoss.breakEvenRoas === 1.64, 'ROAS Loss Test: Break-Even ROAS == 1.64x (55 / 33.605)', 1.64, roasLoss.breakEvenRoas);
 assert(roasLoss.actualRoas === 1.45, 'ROAS Loss Test: Current ROAS == 1.45x', 1.45, roasLoss.actualRoas);
 
-// Test 11: Monthly Scale Simulator Reconciled Benchmark
-// $5,000 spend @ 2.43x ROAS on $55 item ($33.60 margin):
+// Test 11: Monthly Scale Simulator Reconciled Benchmark (Full Precision 33.605 Contribution)
+// $5,000 spend @ 2.43x ROAS on $55 item ($33.605 raw contribution):
 // rawRevenue = $12,150 -> 221 orders -> 221 * $55 = $12,155 gross revenue
-// 221 * $33.60 = $7,425.60 contribution - $5,000 spend = $2,425.60 net profit
-const simBenchmark = simulateMonthlyScale(5000, 55.00, 33.60, 2.43);
+// 221 * $33.605 = $7,426.705 contribution - $5,000 spend = $2,426.705 net profit -> $2,426.71
+const simBenchmark = simulateMonthlyScale(5000, 55.00, roasLoss.rawGrossProfitBeforeAds, 2.43);
 assert(simBenchmark.estimatedOrders === 221, 'Monthly Benchmark: Required Orders == 221', 221, simBenchmark.estimatedOrders);
 assert(simBenchmark.projectedGrossRevenue === 12155.00, 'Monthly Benchmark: Projected Revenue (221 * $55) == $12,155.00', 12155.00, simBenchmark.projectedGrossRevenue);
-assert(simBenchmark.projectedNetProfit === 2425.60, 'Monthly Benchmark: Net Take-Home (221 * $33.60 - $5,000) == $2,425.60', 2425.60, simBenchmark.projectedNetProfit);
-assert(simBenchmark.poas === 1.49, 'Monthly Benchmark: POAS ($7,425.60 / $5,000) == 1.49x', 1.49, simBenchmark.poas);
+assert(simBenchmark.projectedNetProfit === 2426.71, 'Monthly Benchmark: Net Take-Home (221 * $33.605 - $5,000) == $2,426.71 (Exact)', 2426.71, simBenchmark.projectedNetProfit);
+assert(simBenchmark.projectedNetMarginPercent === 19.96, 'Monthly Benchmark: Net Margin ($2,426.705 / $12,155) == 19.96%', 19.96, simBenchmark.projectedNetMarginPercent);
+assert(simBenchmark.poas === 1.49, 'Monthly Benchmark: POAS ($7,426.705 / $5,000) == 1.49x', 1.49, simBenchmark.poas);
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {

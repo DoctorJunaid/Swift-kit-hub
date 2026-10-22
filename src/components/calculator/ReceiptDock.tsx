@@ -177,10 +177,10 @@ export const ReceiptDock: React.FC<ReceiptDockProps> = ({
               STEP 3
             </div>
             <h3 className="text-sm sm:text-base font-medium text-slate-800 font-sans">
-              Auto-Apply 2026 Fees
+              Apply Configured Platform Fees
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 font-light leading-relaxed font-sans">
-              Every marketplace referral percentage and card processing cost is applied with zero manual work.
+              Marketplace referral percentages and payment processing rates are calculated automatically from documented terms.
             </p>
           </div>
 

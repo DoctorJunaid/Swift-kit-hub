@@ -55,27 +55,27 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
   // Copy state for Media Plan Brief
   const [copiedPlan, setCopiedPlan] = useState(false);
 
-  // Derived Target Metrics
+  // Derived Target Metrics (using full precision internal contribution)
   const targetMetrics = useMemo(
     () =>
       calculateTargetProfitMetrics(
         outputs.grossRevenue,
-        outputs.grossProfitBeforeAds,
+        outputs.rawGrossProfitBeforeAds ?? outputs.grossProfitBeforeAds,
         targetMargin
       ),
-    [outputs.grossRevenue, outputs.grossProfitBeforeAds, targetMargin]
+    [outputs.grossRevenue, outputs.rawGrossProfitBeforeAds, outputs.grossProfitBeforeAds, targetMargin]
   );
 
-  // Derived Simulation Metrics
+  // Derived Simulation Metrics (using full precision internal contribution for exact integer order reconciliation)
   const simulation = useMemo(
     () =>
       simulateMonthlyScale(
         monthlySpend,
         outputs.grossRevenue,
-        outputs.grossProfitBeforeAds,
+        outputs.rawGrossProfitBeforeAds ?? outputs.grossProfitBeforeAds,
         targetMetrics.targetRoas || outputs.breakEvenRoas || 2.0
       ),
-    [monthlySpend, outputs.grossRevenue, outputs.grossProfitBeforeAds, targetMetrics.targetRoas, outputs.breakEvenRoas]
+    [monthlySpend, outputs.grossRevenue, outputs.rawGrossProfitBeforeAds, outputs.grossProfitBeforeAds, targetMetrics.targetRoas, outputs.breakEvenRoas]
   );
 
   // Derived Live Ad Verdict

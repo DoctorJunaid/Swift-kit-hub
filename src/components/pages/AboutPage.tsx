@@ -25,10 +25,10 @@ export const AboutPage: React.FC<AboutProps> = ({ route, currencySymbol = '$' })
           <div className="p-4 bg-slate-50 rounded-input border border-border">
             <div className="flex items-center space-x-2 text-slate-900 font-bold text-xs mb-1.5">
               <RefreshCw className="w-4 h-4 text-brand-600" />
-              <span>Bi-Annual Fee Audits (Verified October 2026)</span>
+              <span>Documented Fee Methodology (Reviewed October 2026)</span>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Every platform default fee is audited directly against official published seller fee schedules across TikTok Shop, Etsy, Shopify, Stripe, PayPal, and Gumroad.
+              Default platform presets are referenced from published seller fee schedules across TikTok Shop, Etsy, Shopify, Stripe, PayPal, and Gumroad.
             </p>
           </div>
 

@@ -469,13 +469,13 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
         <div className="text-center max-w-3xl mx-auto mb-8">
           <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 uppercase tracking-wider mb-2">
             <BarChart3 className="w-3.5 h-3.5 text-slate-600" />
-            <span>Industry Calibration</span>
+            <span>Illustrative Scenario Modeling</span>
           </div>
           <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Real-World ROAS Benchmarks by Industry
+            Illustrative Margin & ROAS Profiles by Vertical
           </h3>
           <p className="text-sm text-slate-600 mt-2 font-normal">
-            What works for high-margin cosmetics will bankrupt a low-margin electronics store. Select your vertical to explore typical margin profiles and benchmark media buying guardrails.
+            Unit economics vary widely across product categories. Explore these illustrative scenario profiles to see how differing margin assumptions alter required advertising targets. Figures shown are educational assumptions, not empirical guarantees.
           </p>
         </div>
 
@@ -563,9 +563,9 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
             </ul>
           </div>
 
-          {/* Benchmark Methodology Disclosure */}
-          <p className="mt-4 text-[11px] text-slate-400 text-center font-normal">
-            Note on Benchmarks: Industry margin and ROAS ranges represent typical operating profiles synthesized from merchant surveys and e-commerce case studies. Individual store economics vary depending on supply chain terms, average order value, and refund rates.
+          {/* Illustrative Profile Disclosure & Limitations */}
+          <p className="mt-4 text-[11px] text-slate-400 text-center font-normal leading-relaxed">
+            Disclosure & Limitations: The margin ranges, repeat purchase estimates, and target multipliers above are illustrative modeling assumptions provided for educational scenario planning. Actual business performance varies significantly based on individual supplier contracts, customer acquisition channels, product quality, return rates, and seasonal ad auction dynamics. Always input your actual landed costs and platform fee schedules into the calculator rather than relying on industry averages.
           </p>
         </div>
       </div>
@@ -612,12 +612,12 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
           </div>
 
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-            <div className="text-[11px] font-medium text-slate-400 uppercase">Step 3: Payment Gateway</div>
+            <div className="text-[11px] font-medium text-slate-400 uppercase">Step 3: Payment Processing</div>
             <div className="text-lg font-bold text-slate-900 mt-1 tabular-nums">
               -{formatCurrency(processingFee, currencySymbol)}
             </div>
             <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-              Standard 2.9% + $0.30 credit card interchange fee deduction.
+              Payment processing fee (assumed 2.9% + $0.30 per transaction; configurable in settings).
             </p>
           </div>
 
@@ -732,7 +732,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               </div>
               <h4 className="text-sm sm:text-base font-bold text-white">Full Cost Accounting</h4>
               <p className="text-xs text-slate-400 mt-2 leading-relaxed font-normal">
-                Explicitly itemizes manufacturing COGS, carrier shipping, standard interchange fees (2.9% + $0.30), and return allowances.
+                Explicitly itemizes manufacturing COGS, carrier shipping, payment processing fees (assumed 2.9% + $0.30 per transaction), and return allowances.
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-white/10 text-[11px] text-slate-400 font-medium">

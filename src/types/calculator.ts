@@ -27,10 +27,12 @@ export interface CalculatorOutputs {
   effectiveTakeRatePercent: number;
   refundDragCost: number;
   totalFulfillmentCost: number;
-  grossProfitBeforeAds: number; // Max Allowable CPA
+  grossProfitBeforeAds: number; // Max Allowable CPA (rounded for display)
+  rawGrossProfitBeforeAds: number; // Unrounded internal precision for downstream simulations
   breakEvenRoas: number | null; // null if grossProfitBeforeAds <= 0
   isProfitableBeforeAds: boolean;
-  netProfit: number;
+  netProfit: number; // Rounded for display
+  rawNetProfit: number; // Unrounded internal precision
   netMarginPercent: number;
   actualRoas: number | null;
   profitStatus: 'profitable' | 'warning' | 'loss';

@@ -98,7 +98,7 @@ async function runPrerender() {
                     <thead>
                       <tr class="bg-slate-50 border-b border-border text-slate-700">
                         <th class="p-2.5 font-bold">Fee Category</th>
-                        <th class="p-2.5 font-bold">2026 Verified Rate</th>
+                        <th class="p-2.5 font-bold">Documented Standard Rate</th>
                         <th class="p-2.5 font-bold">Application Scope & Calculation Notes</th>
                       </tr>
                     </thead>
@@ -174,7 +174,7 @@ async function runPrerender() {
               <h2 class="text-lg font-bold text-slate-900 mb-3">Understanding Break-Even Economics & Platform Take-Rates</h2>
               <div class="space-y-3 text-xs leading-relaxed text-slate-600">
                 <p>
-                  In digital commerce, top-line gross merchandise value (GMV) frequently conceals operational margin decay. E-commerce platforms typically deduct a combination of percentage referral cuts, fixed per-order listing assessments, variable credit card interchange rates, and mandatory payment processing fees. When combined with customer returns and refund reserves, total platform take-rates can range from 3% on self-hosted direct stores up to 25% or more on marketplace and social discovery platforms.
+                  In digital commerce, top-line gross merchandise value (GMV) frequently conceals operational margin decay. E-commerce platforms typically deduct a combination of percentage referral cuts, fixed per-order listing assessments, and payment processing fees (typically 2.9% + $0.30 per transaction for standard domestic cards). When combined with customer returns and refund reserves, total platform take-rates can range from 3% on self-hosted direct stores up to 25% or more on marketplace and social discovery platforms.
                 </p>
                 <p>
                   Calculating your exact Break-Even ROAS is crucial because advertising networks (Meta Ads, TikTok Ads, Google Performance Max) optimize campaigns for top-line revenue rather than net cash flow. A campaign generating 3.0x ROAS might be highly lucrative for a high-margin digital brand (65%+ gross margin), yet completely unprofitable for a physical goods merchant burdened with high product COGS, expedited packaging, and marketplace commission cuts.

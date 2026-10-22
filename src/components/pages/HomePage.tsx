@@ -1194,16 +1194,16 @@ export const HomePage: React.FC = () => {
               </div>
 
               <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 mb-2 sm:mb-3 tracking-tight">
-                Audited 2026 Fee Schedules
+                Documented Platform Fee Schedules
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-sm mx-auto">
-                Every calculation is verified against active merchant schedules across TikTok Shop, Etsy, Shopify, Stripe, and Lemon Squeezy with automated test suites.
+                Every calculation is modeled on published merchant terms across TikTok Shop, Etsy, Shopify, Stripe, and Lemon Squeezy with automated test suites.
               </p>
             </div>
 
             <div className="mt-5 sm:mt-8 pt-3 sm:pt-5 border-t border-slate-100 flex items-center justify-between text-[11px] sm:text-xs text-slate-500 font-medium whitespace-nowrap gap-2">
               <span>Automated Verification</span>
-              <span className="text-sky-700 font-bold">21 Unit Tests Pass ✓</span>
+              <span className="text-sky-700 font-bold">47 Unit Tests Pass ✓</span>
             </div>
           </div>
 

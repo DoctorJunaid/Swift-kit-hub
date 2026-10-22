@@ -136,7 +136,7 @@ export const ToolsDirectoryPage: React.FC = () => {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed mb-6">
-            Search, filter, and sort across all 10 specialized suites. Every model executes 100% in your browser with zero server storage, zero login friction, and verified 2026 mathematical precision.
+            Search, filter, and sort across all 10 specialized suites. Every model executes 100% in your browser with zero server storage, zero login friction, and deterministic client-side mathematical precision.
           </p>
 
           {/* Quick Stats Chips */}

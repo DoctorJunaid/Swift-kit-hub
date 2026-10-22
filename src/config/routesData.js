@@ -11,7 +11,7 @@ export const ALL_ROUTES = [
     h1: "E-Commerce Profit, Platform Fee & Break-Even ROAS Calculator",
     subtitle: "Real-time client-side financial simulator for online merchants, media buyers, and DTC founders.",
     targetKeyword: "SwiftKitHub E-Commerce Calculators",
-    badge: "Verified Oct 2026 Official Fee Schedule • 100% Client-Side Execution",
+    badge: "Documented Platform Fee Schedules • 100% Client-Side Execution",
     category: "core",
     defaultInputs: {
       price: 49.99,
@@ -63,7 +63,7 @@ export const ALL_ROUTES = [
     ],
     faqs: [
       { question: "What is Break-Even ROAS and how is it calculated?", answer: "Break-Even ROAS is the minimum Return on Ad Spend required so that net profit equals exactly $0. It is calculated by dividing Gross Revenue by Gross Profit Before Ads (Revenue ÷ Max Allowable CPA)." },
-      { question: "Why are official 2026 fee schedules pre-filled?", answer: "All platform percentages and fixed fees reflect verified 2026 merchant fee updates across TikTok Shop, Etsy, Shopify, and Stripe. Every fee box is also 100% editable for custom agreements." },
+      { question: "Why are documented fee schedules pre-filled?", answer: "Platform percentages and fixed fees reflect documented merchant fee schedules across TikTok Shop, Etsy, Shopify, and Stripe. Every fee field is fully configurable for negotiated contract tiers or custom rates." },
       { question: "How does refund rate affect break-even ROAS?", answer: "Refund rate creates a hidden drag on inventory and shipping costs. Factoring in a 2% to 5% refund buffer raises your required break-even ROAS floor, preventing cash flow surprises." },
       { question: "Can I export or share my custom pricing scenario?", answer: "Yes. Click 'Copy Scenario Link' to create a shareable URL containing your exact variables in the query string, or click 'Copy Breakdown' to paste results into Slack or Discord." },
       { question: "Are my numbers stored on your server?", answer: "No. All calculations run 100% client-side inside your browser sandbox. Zero pricing or proprietary financial data is sent to or stored on any server." }
@@ -74,12 +74,12 @@ export const ALL_ROUTES = [
   {
     slug: "break-even-roas-calculator",
     path: "/break-even-roas-calculator",
-    title: "Break-Even ROAS Calculator (2026 Verified Rates) — Exact Target ROAS Floor",
+    title: "Break-Even ROAS Calculator — Target ROAS Floor & Unit Economics | SwiftKitHub",
     metaDescription: "Calculate the exact minimum Return on Ad Spend (ROAS) required to break even after COGS, platform referral fees, payment processing, and refunds.",
     h1: "Break-Even ROAS & Profit Calculator",
     subtitle: "Precision unit economics simulator to calculate your exact break-even advertising ROAS floor and net margin.",
     targetKeyword: "Break-Even ROAS Calculator",
-    badge: "Verified Oct 2026 Official Fee Schedule • 100% Client-Side Execution",
+    badge: "Documented Platform Fee Schedules • 100% Client-Side Execution",
     category: "core",
     defaultInputs: {
       price: 49.99,
@@ -178,7 +178,7 @@ export const ALL_ROUTES = [
       narrativeSteps: [
         { step: "Step 1: Gross Order Revenue", math: "$55.00 Retail Price", explanation: "Target retail transaction price." },
         { step: "Step 2: Landed Fulfillment Cost", math: "$14.00 Sourcing + $5.50 Shipping = $19.50", explanation: "Combined landed inventory and customer delivery cost." },
-        { step: "Step 3: Payment Processing Fee", math: "($55.00 × 2.9%) + $0.30 = $1.90", explanation: "Standard payment interchange fee deduction." },
+        { step: "Step 3: Payment Processing Fee", math: "($55.00 × 2.9%) + $0.30 = $1.90", explanation: "Payment processing fee (2.9% + $0.30 per transaction, assumed standard rate; configurable in settings)." },
         { step: "Step 4: Contribution Margin Before Ads", math: "$55.00 - $19.50 - $1.90 = $33.60", explanation: "Your maximum allowable ad spend (Kill Point CPA Floor)." },
         { step: "Step 5: Break-Even ROAS Floor", math: "$55.00 ÷ $33.60 = 1.64x", explanation: "Minimum campaign ROAS required for $0 profit/loss." },
         { step: "Step 6: Net Result at $38.00 Ad Spend", math: "$33.60 - $38.00 = -$4.40", explanation: "Order loses -$4.40 cash (-8.00% Net Margin, 1.45x ROAS, 0.88x POAS)." }
@@ -187,7 +187,7 @@ export const ALL_ROUTES = [
     feeScheduleTable: [
       { feeType: "Break-Even ROAS Multiplier", rate2026: "Revenue ÷ Max CPA", condition: "Direct mathematical break-even point" },
       { feeType: "Target ROAS for 20% Net Margin", rate2026: "Revenue ÷ (Max CPA - 20% Margin)", condition: "Scaling benchmark for Meta/TikTok Ads" },
-      { feeType: "Payment Processing Baseline", rate2026: "2.9% + $0.30", condition: "Standard DTC payment processing drag" }
+      { feeType: "Payment Processing Fee (Assumed)", rate2026: "2.9% + $0.30 per tx", condition: "Configurable baseline card processing assumption" }
     ],
     tacticsList: [
       { title: "Establish Dynamic Stop-Loss Bid Rules", metricImpact: "Cut Wasted Spend 24%", description: "Automate ad account pause rules whenever 3-day trailing ROAS sinks below your calculated 1.64x floor." },
@@ -226,7 +226,7 @@ export const ALL_ROUTES = [
   {
     slug: "dropshipping-profit-calculator",
     path: "/dropshipping-profit-calculator",
-    title: "Dropshipping Profit Margin Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    title: "Dropshipping Profit Margin Calculator — Net Profit & ROAS Simulator | SwiftKitHub",
     metaDescription: "Dropshipping net profit, supplier COGS, international ePacket shipping, ad CPA, and chargeback refund calculator. Calculate true take-home margins.",
     h1: "Dropshipping Net Margin & Supplier Cost Calculator",
     subtitle: "Stress-test dropshipping unit economics against supplier cost spikes, shipping surcharges, and ad fatigue.",
@@ -289,7 +289,7 @@ export const ALL_ROUTES = [
   {
     slug: "cpm-cpc-ctr-calculator",
     path: "/cpm-cpc-ctr-calculator",
-    title: "CPM, CPC, CTR & ROAS Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    title: "CPM, CPC, CTR & ROAS Calculator — Ad Performance Simulator | SwiftKitHub",
     metaDescription: "Ad campaign CPM, CPC, CTR, Conversion Rate, and ROAS simulator. Diagnose ad fatigue, click-through rates, and customer acquisition costs instantly.",
     h1: "Ad Campaign CPM, CPC, CTR & ROAS Simulator",
     subtitle: "Reverse-engineer Meta, TikTok, and Google Ads metrics to locate campaign bottlenecks and optimize ad spend.",
@@ -352,12 +352,12 @@ export const ALL_ROUTES = [
   {
     slug: "tiktok-shop-fee-calculator-us",
     path: "/tiktok-shop-fee-calculator-us",
-    title: "TikTok Shop US Fee & Profit Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    title: "TikTok Shop US Fee & Profit Calculator — Fee & Margin Simulator | SwiftKitHub",
     metaDescription: "Calculate 2026 TikTok Shop US seller fees, 8% standard referral rate, 5% jewelry tier, creator affiliate commission %, and break-even ROAS.",
     h1: "TikTok Shop US Fee & Profit Calculator",
     subtitle: "Official 2026 fee schedules: 8% referral fee, 5% jewelry tier, creator affiliate cut, and FBT fulfillment costs.",
     targetKeyword: "TikTok Shop US Fee Calculator",
-    badge: "Verified Aug 2026 Official Fee Schedule • US Seller Tier",
+    badge: "Documented Fee Schedule • US Seller Tier",
     category: "platform",
     platformKey: "tiktok_us",
     defaultInputs: {
@@ -417,12 +417,12 @@ export const ALL_ROUTES = [
   {
     slug: "tiktok-shop-fee-calculator-uk",
     path: "/tiktok-shop-fee-calculator-uk",
-    title: "TikTok Shop UK Commission Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    title: "TikTok Shop UK Commission Calculator — Margin & Fee Simulator | SwiftKitHub",
     metaDescription: "Calculate 2026 TikTok Shop UK and EU seller fees, 9% standard referral commission, VAT implications, creator affiliate splits, and net margin in GBP.",
     h1: "TikTok Shop UK & EU Commission Calculator",
     subtitle: "2026 UK fee schedules: 9.0% standard referral fee, UK VAT toggle, and creator affiliate profit margins.",
     targetKeyword: "TikTok Shop UK Commission Calculator",
-    badge: "Verified 2026 UK Rate Schedule • GBP Currency & VAT Aware",
+    badge: "UK Rate Schedule • GBP Currency & VAT Aware",
     category: "platform",
     platformKey: "tiktok_uk",
     defaultInputs: {
@@ -480,12 +480,12 @@ export const ALL_ROUTES = [
   {
     slug: "etsy-fee-calculator",
     path: "/etsy-fee-calculator",
-    title: "Etsy Seller Fee Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    title: "Etsy Seller Fee Calculator — Seller Fee & Net Profit Simulator | SwiftKitHub",
     metaDescription: "Calculate 2026 Etsy seller fees, $0.20 listing, 6.5% transaction, 3% + $0.25 payment processing, and optional 12%–15% Offsite Ads net profit.",
     h1: "Etsy Seller Fee & Profit Calculator",
     subtitle: "Complete 2026 fee breakdown: $0.20 listing fee, 6.5% transaction fee on item + shipping, and Etsy Payments processing.",
     targetKeyword: "Etsy Seller Fee Calculator",
-    badge: "Verified Oct 2026 Official Fee Schedule • Handcrafted Seller Suite",
+    badge: "Documented Fee Schedule • Handcrafted Seller Suite",
     category: "platform",
     platformKey: "etsy_us",
     defaultInputs: {
@@ -546,7 +546,7 @@ export const ALL_ROUTES = [
   {
     slug: "shopify-fee-calculator",
     path: "/shopify-fee-calculator",
-    title: "Shopify Payments & Profit Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    title: "Shopify Payments & Profit Calculator — Net Margin & Fee Simulator | SwiftKitHub",
     metaDescription: "Calculate Shopify plan costs, 2.9% + $0.30 Basic vs 2.6% Grow vs 2.4% Advanced rates, third-party payment penalties, and true net margin.",
     h1: "Shopify Payments & Profit Margin Calculator",
     subtitle: "Compare Shopify Basic (2.9% + $0.30), Grow (2.6%), and Advanced (2.4%) processing tiers and third-party gateway surcharges.",
@@ -611,12 +611,12 @@ export const ALL_ROUTES = [
   {
     slug: "stripe-fee-calculator",
     path: "/stripe-fee-calculator",
-    title: "Stripe Processing Fee & Reverse Invoice Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    title: "Stripe Processing Fee & Reverse Invoice Calculator — Fee Simulator | SwiftKitHub",
     metaDescription: "Calculate 2026 Stripe processing fees (2.9% + $0.30), international card surcharges, and use Reverse Invoice Mode to know exact gross to bill.",
     h1: "Stripe Processing Fee & Reverse Invoice Calculator",
     subtitle: "Calculate Stripe merchant deductions (2.9% + $0.30) and determine exactly how much to invoice to receive your desired net payout.",
     targetKeyword: "Stripe Processing Fee Calculator",
-    badge: "Verified 2026 Developer Pricing • Reverse Invoice Engine Built-In",
+    badge: "Standard Developer Pricing • Reverse Invoice Engine Built-In",
     category: "platform",
     platformKey: "stripe_us",
     defaultInputs: {
@@ -676,12 +676,12 @@ export const ALL_ROUTES = [
   {
     slug: "lemon-squeezy-vs-gumroad-calculator",
     path: "/lemon-squeezy-vs-gumroad-calculator",
-    title: "Lemon Squeezy vs Gumroad Fee Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    title: "Lemon Squeezy vs Gumroad Fee Calculator — Platform Fee Comparison | SwiftKitHub",
     metaDescription: "Compare 2026 Merchant of Record fees: Lemon Squeezy (5% + $0.50) vs Gumroad (10% + $0.50 / 30% Discover). See exact net payout difference.",
     h1: "Lemon Squeezy vs Gumroad Merchant Fee Comparator",
     subtitle: "Side-by-side net payout showdown: Lemon Squeezy (5% + $0.50) vs Gumroad (10% + $0.50 / 30% Discover).",
     targetKeyword: "Lemon Squeezy vs Gumroad Calculator",
-    badge: "Digital Product MoR Showdown • 2026 Rate Verified",
+    badge: "Digital Product MoR Comparison • Documented Platform Rates",
     category: "platform",
     platformKey: "lemon_squeezy",
     defaultInputs: {
@@ -740,12 +740,12 @@ export const ALL_ROUTES = [
   {
     slug: "paypal-fee-calculator",
     path: "/paypal-fee-calculator",
-    title: "PayPal Commercial Fee & Reverse Net Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    title: "PayPal Commercial Fee & Reverse Net Calculator — Merchant Fee Simulator | SwiftKitHub",
     metaDescription: "Calculate 2026 PayPal Goods & Services fees (3.49% + $0.49), standard checkout rates, and determine exact gross amount to invoice clients.",
     h1: "PayPal Commercial Transaction & Reverse Fee Calculator",
     subtitle: "Official 2026 PayPal US merchant schedule: 3.49% + $0.49 standard checkout, invoicing, and reverse net calculations.",
     targetKeyword: "PayPal Fee Calculator",
-    badge: "Verified 2026 PayPal Merchant Schedule • Invoicing & QR Modes",
+    badge: "Standard PayPal Merchant Schedule • Invoicing & QR Modes",
     category: "platform",
     platformKey: "paypal_us",
     defaultInputs: {
@@ -805,7 +805,7 @@ export const ALL_ROUTES = [
   {
     slug: "tiktok-affiliate-profit-calculator",
     path: "/tiktok-affiliate-profit-calculator",
-    title: "TikTok Affiliate Profit Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    title: "TikTok Affiliate Profit Calculator — Commission & Net Profit Simulator | SwiftKitHub",
     metaDescription: "Calculate TikTok Shop creator affiliate profit margins, 10%–20% commission splits, creator product sample seeding costs, and platform fees.",
     h1: "TikTok Shop Creator & Seller Affiliate Margin Tool",
     subtitle: "Model profitability for creator seeding campaigns: sample costs, affiliate commission rates, and 8% TikTok Shop fees.",
@@ -869,9 +869,9 @@ export const ALL_ROUTES = [
   {
     slug: "compare-platform-fees",
     path: "/compare-platform-fees",
-    title: "Compare Platform Fees: TikTok Shop vs Etsy vs Shopify vs Stripe (2026 Verified Rates)",
+    title: "Compare Platform Fees: TikTok Shop vs Etsy vs Shopify vs Stripe | SwiftKitHub",
     metaDescription: "Side-by-side e-commerce fee comparison. Compare net payouts on TikTok Shop, Etsy, Shopify, Stripe, Gumroad, and Lemon Squeezy on any price.",
-    h1: "2026 E-Commerce Platform Fee Showdown",
+    h1: "E-Commerce Platform Fee Comparison & Showdown",
     subtitle: "Interactive side-by-side fee and net margin comparator across major marketplaces, direct stores, and Merchant of Record platforms.",
     targetKeyword: "Compare E-Commerce Platform Fees",
     badge: "Multi-Platform Benchmark Engine • Real-Time Comparison",
@@ -887,7 +887,7 @@ export const ALL_ROUTES = [
       { question: "Why do marketplaces charge higher fees than direct stores?", answer: "Marketplaces like Etsy and TikTok Shop invest billions in buyer traffic, app development, and checkout trust, acting as customer acquisition engines rather than just software utilities." },
       { question: "What is the difference between a payment gateway and a Merchant of Record?", answer: "A payment gateway (Stripe, Shopify Payments) only processes money, leaving global sales tax liability on you. A Merchant of Record (Lemon Squeezy) takes full legal responsibility for calculating, filing, and paying sales tax and VAT globally." },
       { question: "Can I sell on multiple platforms simultaneously?", answer: "Yes! Multi-channel selling allows you to capture marketplace traffic on TikTok Shop and Etsy while driving high-LTV repeat purchases to your owned Shopify store." },
-      { question: "How often are platform fee schedules updated here?", answer: "Rates are audited and verified against official platform policies bi-annually. All default rates reflect the official October 2026 schedules." }
+      { question: "How often are platform fee schedules updated here?", answer: "Default rates reflect documented merchant fee schedules across supported platforms. Every fee field is fully configurable to match custom or negotiated seller tiers." }
     ]
   },
 
@@ -915,16 +915,16 @@ export const ALL_ROUTES = [
   {
     slug: "about",
     path: "/about",
-    title: "About Us & 2026 Fee Verification Methodology — E-Commerce Financial Suite",
-    metaDescription: "Learn about our mission, our zero-backend client-side privacy architecture, and how our editorial team verifies 2026 platform fee schedules.",
-    h1: "About Our E-Commerce Financial Tool Suite",
-    subtitle: "Built by e-commerce operators and fintech engineers to give online sellers instant mathematical certainty.",
-    targetKeyword: "About E-Commerce Profit Calculator",
-    badge: "Editorial Integrity • Zero-Data-Collection Architecture",
+    title: "About SwiftKitHub — Transparent E-Commerce Financial Suite",
+    metaDescription: "Learn about SwiftKitHub's mission, our zero-backend client-side privacy architecture, and our fee calculation methodology.",
+    h1: "About SwiftKitHub",
+    subtitle: "Built to give online sellers, media buyers, and DTC founders transparent mathematical certainty.",
+    targetKeyword: "About SwiftKitHub",
+    badge: "Mathematical Integrity • Zero-Data-Collection Architecture",
     category: "legal",
     faqs: [
-      { question: "Who built this calculator hub?", answer: "This tool was engineered by veteran e-commerce operators, performance media buyers, and fintech developers who needed accurate, real-time fee modeling without bloated spreadsheets or login walls." },
-      { question: "How do you verify platform fee schedules?", answer: "Our editorial team audits official merchant terms of service, payment processor developer documentation, and regulatory filings every 6 months to ensure rates are 100% current." },
+      { question: "Who built SwiftKitHub?", answer: "SwiftKitHub was built to provide online merchants, media buyers, and founders with deterministic, uncompromised financial modeling tools without bloated spreadsheets or login walls." },
+      { question: "How do you maintain platform fee schedules?", answer: "Our team reviews documented platform merchant terms, fee schedules, and public policy releases bi-annually. All default inputs remain 100% editable for custom negotiated rates." },
       { question: "Why is the calculator completely free to use?", answer: "We monetize through non-intrusive display sponsorships and optional premium downloadable spreadsheets ($19 Pro Toolkit). The core browser tool remains free for everyone." },
       { question: "Is my proprietary store data secure?", answer: "Yes, 100%. All calculations execute entirely within your browser's JavaScript runtime. We never transmit, store, or sell your pricing, costs, or margins." },
       { question: "How can I suggest a fee update or new platform?", answer: "Use our Contact page to submit platform fee change notices, official policy links, or suggestions for additional marketplace calculators." }
@@ -935,11 +935,11 @@ export const ALL_ROUTES = [
   {
     slug: "privacy-policy",
     path: "/privacy-policy",
-    title: "Privacy Policy & Cookie Disclosures — E-Commerce Calculator Hub",
-    metaDescription: "Read our comprehensive privacy policy, Google AdSense DoubleClick DART cookie disclosures, and GDPR/CCPA consumer data rights.",
+    title: "Privacy Policy — SwiftKitHub",
+    metaDescription: "Read our comprehensive privacy policy, Google AdSense cookie disclosures, and GDPR/CCPA consumer data rights.",
     h1: "Privacy Policy & Cookie Disclosures",
     subtitle: "Last Updated: October 21, 2026. Complete transparency regarding cookies, analytics, and advertising compliance.",
-    targetKeyword: "Privacy Policy E-Commerce Calculator",
+    targetKeyword: "Privacy Policy",
     badge: "AdSense & GDPR/CCPA Compliant • Full Transparency",
     category: "legal",
     faqs: [
@@ -955,11 +955,11 @@ export const ALL_ROUTES = [
   {
     slug: "terms-of-service",
     path: "/terms-of-service",
-    title: "Terms of Service & Financial Disclaimer — E-Commerce Calculator Hub",
-    metaDescription: "Terms of service and financial disclaimer: Calculations are informational estimates and do not constitute certified tax or accounting advice.",
-    h1: "Terms of Service & Financial Disclaimer",
+    title: "Terms of Use & Financial Disclaimer — SwiftKitHub",
+    metaDescription: "Terms of use and financial disclaimer: Calculations are informational estimates and do not constitute certified tax or accounting advice.",
+    h1: "Terms of Use & Financial Disclaimer",
     subtitle: "Last Updated: October 21, 2026. Guidelines for using our calculators, estimates, and financial tools.",
-    targetKeyword: "Terms of Service Financial Disclaimer",
+    targetKeyword: "Terms of Use",
     badge: "Legal & Liability Framework • Informational Use",
     category: "legal",
     faqs: [
@@ -975,11 +975,11 @@ export const ALL_ROUTES = [
   {
     slug: "contact",
     path: "/contact",
-    title: "Contact Us & Fee Schedule Feedback — E-Commerce Calculator Hub",
+    title: "Contact Us & Feedback — SwiftKitHub",
     metaDescription: "Contact the engineering and editorial team. Submit platform fee updates, report bugs, or inquire about sponsorship opportunities.",
     h1: "Contact Our Engineering & Editorial Team",
     subtitle: "Have a question, feedback, or notice a platform fee update? Get in touch with our team.",
-    targetKeyword: "Contact E-Commerce Calculator",
+    targetKeyword: "Contact",
     badge: "Direct Support • 48-Hour Response Time",
     category: "legal",
     faqs: [

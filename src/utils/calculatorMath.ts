@@ -7,7 +7,10 @@ import { CalculatorInputs, CalculatorOutputs, SensitivityRow } from '../types/ca
  */
 
 export function round2(num: number): number {
-  return Math.round((num + Number.EPSILON) * 100) / 100;
+  if (num === 0 || isNaN(num) || !isFinite(num)) return 0;
+  const sign = num < 0 ? -1 : 1;
+  const abs = Math.abs(num);
+  return sign * Number(Math.round(Number(abs + 'e2')) + 'e-2');
 }
 
 export function formatCurrency(num: number, symbol: string = '$'): string {
@@ -48,64 +51,60 @@ export function calculateOrderMetrics(inputs: CalculatorInputs): CalculatorOutpu
   const adSpendCpa = Math.max(0, Number(inputs.adSpendCpa) || 0);
   const additionalCostFixed = Math.max(0, Number(inputs.additionalCostFixed) || 0);
 
-  // 1. Gross Order Revenue (G) = (Price - Discount) + Shipping Charged
-  const netProductPrice = round2(price - discount);
-  const grossRevenue = round2(netProductPrice + shippingCharged);
+  // 1. Gross Order Revenue (G) = (Price - Discount) + Shipping Charged (internal unrounded)
+  const rawNetProductPrice = Number((price - discount).toFixed(4));
+  const rawGrossRevenue = Number((rawNetProductPrice + shippingCharged).toFixed(4));
 
-  // 2. Fees breakdown
-  // Referral fee applied to gross revenue + fixed listing fee
-  const referralFee = round2(grossRevenue * (referralFeePercent / 100) + listingFeeFixed);
-
-  // Payment processing fee applied to gross revenue + fixed processing fee
-  const processingFee = round2(grossRevenue * (processingFeePercent / 100) + processingFeeFixed);
-
-  // Creator Affiliate Commission calculated on net product price (P - D)
-  const affiliateFee = round2(netProductPrice * (affiliatePercent / 100));
-
-  // Offsite ad or international/surcharge fee on gross revenue
+  // 2. Fees breakdown (internal full precision)
+  const rawReferralFee = Number((rawGrossRevenue * (referralFeePercent / 100) + listingFeeFixed).toFixed(4));
+  const rawProcessingFee = Number((rawGrossRevenue * (processingFeePercent / 100) + processingFeeFixed).toFixed(4));
+  const rawAffiliateFee = Number((rawNetProductPrice * (affiliatePercent / 100)).toFixed(4));
   const totalSurchargeRate = offsiteAdsPercent + surchargePercent;
-  const surchargeFee = round2(grossRevenue * (totalSurchargeRate / 100));
-
-  // Total Platform Fees
-  const totalPlatformFees = round2(
-    referralFee + processingFee + affiliateFee + surchargeFee
-  );
-
-  // Effective Take-Rate %
-  const effectiveTakeRatePercent =
-    grossRevenue > 0 ? round2((totalPlatformFees / grossRevenue) * 100) : 0;
+  const rawSurchargeFee = Number((rawGrossRevenue * (totalSurchargeRate / 100)).toFixed(4));
+  const rawTotalPlatformFees = Number((rawReferralFee + rawProcessingFee + rawAffiliateFee + rawSurchargeFee).toFixed(4));
 
   // 3. Fulfillment & Product Costs (including refund drag allowance)
-  const refundDragCost = round2(grossRevenue * (refundRatePercent / 100));
-  const totalFulfillmentCost = round2(
-    cogs + shippingCost + additionalCostFixed + refundDragCost
-  );
+  const rawRefundDragCost = Number((rawGrossRevenue * (refundRatePercent / 100)).toFixed(4));
+  const rawTotalFulfillmentCost = Number((cogs + shippingCost + additionalCostFixed + rawRefundDragCost).toFixed(4));
 
   // 4. Gross Profit Before Ads (Pi_gross / Max Allowable CPA)
-  const grossProfitBeforeAds = round2(
-    grossRevenue - totalFulfillmentCost - totalPlatformFees
-  );
-
-  const isProfitableBeforeAds = grossProfitBeforeAds > 0;
+  const rawGrossProfitBeforeAds = Number((rawGrossRevenue - rawTotalFulfillmentCost - rawTotalPlatformFees).toFixed(4));
+  const isProfitableBeforeAds = rawGrossProfitBeforeAds > 0;
 
   // 5. Break-Even ROAS = Gross Revenue / Gross Profit Before Ads
   let breakEvenRoas: number | null = null;
-  if (isProfitableBeforeAds && grossRevenue > 0) {
-    breakEvenRoas = round2(grossRevenue / grossProfitBeforeAds);
+  if (isProfitableBeforeAds && rawGrossRevenue > 0) {
+    breakEvenRoas = round2(rawGrossRevenue / rawGrossProfitBeforeAds);
   }
 
   // 6. Net Profit After Ad Spend (Pi_net)
-  const netProfit = round2(grossProfitBeforeAds - adSpendCpa);
+  const rawNetProfit = Number((rawGrossProfitBeforeAds - adSpendCpa).toFixed(4));
 
   // 7. Net Profit Margin %
   const netMarginPercent =
-    grossRevenue > 0 ? round2((netProfit / grossRevenue) * 100) : 0;
+    rawGrossRevenue > 0 ? round2((rawNetProfit / rawGrossRevenue) * 100) : 0;
 
   // 8. Actual Campaign ROAS
   const actualRoas =
-    adSpendCpa > 0 && grossRevenue > 0
-      ? round2(grossRevenue / adSpendCpa)
+    adSpendCpa > 0 && rawGrossRevenue > 0
+      ? round2(rawGrossRevenue / adSpendCpa)
       : null;
+
+  // Display rounded values (round only for presentation)
+  const netProductPrice = round2(rawNetProductPrice);
+  const grossRevenue = round2(rawGrossRevenue);
+  const referralFee = round2(rawReferralFee);
+  const processingFee = round2(rawProcessingFee);
+  const affiliateFee = round2(rawAffiliateFee);
+  const surchargeFee = round2(rawSurchargeFee);
+  const totalPlatformFees = round2(rawTotalPlatformFees);
+  const effectiveTakeRatePercent =
+    grossRevenue > 0 ? round2((rawTotalPlatformFees / rawGrossRevenue) * 100) : 0;
+  const refundDragCost = round2(rawRefundDragCost);
+  const totalFulfillmentCost = round2(rawTotalFulfillmentCost);
+  // Reconciled display contribution guarantees grossRevenue - fulfillment - platformFees matches display items exactly
+  const grossProfitBeforeAds = round2(grossRevenue - totalFulfillmentCost - totalPlatformFees);
+  const netProfit = round2(rawNetProfit);
 
   // Profit Status Determination
   let profitStatus: 'profitable' | 'warning' | 'loss' = 'loss';
@@ -144,9 +143,11 @@ export function calculateOrderMetrics(inputs: CalculatorInputs): CalculatorOutpu
     refundDragCost,
     totalFulfillmentCost,
     grossProfitBeforeAds,
+    rawGrossProfitBeforeAds,
     breakEvenRoas,
     isProfitableBeforeAds,
     netProfit,
+    rawNetProfit,
     netMarginPercent,
     actualRoas,
     profitStatus,
@@ -329,12 +330,14 @@ export function calculateTargetProfitMetrics(
   const profitBeforeAds = Math.max(0, grossProfitBeforeAds);
   const marginPct = Math.max(0, targetMarginPercent);
 
-  const targetNetProfitPerUnit = round2(rev * (marginPct / 100));
-  const targetAllowableCpa = round2(profitBeforeAds - targetNetProfitPerUnit);
-  const isAchievable = targetAllowableCpa > 0;
+  const rawTargetNetProfitPerUnit = rev * (marginPct / 100);
+  const targetNetProfitPerUnit = round2(rawTargetNetProfitPerUnit);
+  const rawTargetAllowableCpa = profitBeforeAds - rawTargetNetProfitPerUnit;
+  const targetAllowableCpa = round2(rawTargetAllowableCpa);
+  const isAchievable = rawTargetAllowableCpa > 0;
 
-  const targetRoas = isAchievable && targetAllowableCpa > 0
-    ? round2(rev / targetAllowableCpa)
+  const targetRoas = isAchievable && rawTargetAllowableCpa > 0
+    ? round2(rev / rawTargetAllowableCpa)
     : null;
 
   return {
@@ -381,21 +384,24 @@ export function simulateMonthlyScale(
   const estimatedOrders = Math.max(0, Math.round(rawRevenue / revPerOrder));
 
   // Projected Gross Revenue = Estimated Orders * Revenue Per Order (guarantees Orders * Price = Revenue exactly)
-  const projectedGrossRevenue = round2(estimatedOrders * revPerOrder);
+  const rawGrossRevenue = estimatedOrders * revPerOrder;
+  const projectedGrossRevenue = round2(rawGrossRevenue);
 
-  // Projected Gross Profit Before Ads = Estimated Orders * Profit Before Ads Per Order
-  const projectedGrossProfitBeforeAds = round2(estimatedOrders * profitBeforeAdsPerOrder);
+  // Projected Gross Profit Before Ads = Estimated Orders * Profit Before Ads Per Order (internal full precision)
+  const rawGrossProfitBeforeAds = Number((estimatedOrders * profitBeforeAdsPerOrder).toFixed(4));
+  const projectedGrossProfitBeforeAds = round2(rawGrossProfitBeforeAds);
 
-  // Projected Net Profit = Gross Profit Before Ads - Monthly Ad Spend
-  const projectedNetProfit = round2(projectedGrossProfitBeforeAds - spend);
+  // Projected Net Profit = Gross Profit Before Ads - Monthly Ad Spend (round only for display)
+  const rawNetProfit = Number((rawGrossProfitBeforeAds - spend).toFixed(4));
+  const projectedNetProfit = round2(rawNetProfit);
 
   // Projected Net Margin %
-  const projectedNetMarginPercent = projectedGrossRevenue > 0
-    ? round2((projectedNetProfit / projectedGrossRevenue) * 100)
+  const projectedNetMarginPercent = rawGrossRevenue > 0
+    ? round2((rawNetProfit / rawGrossRevenue) * 100)
     : 0;
 
   // POAS = Gross Profit Before Ads / Ad Spend
-  const poas = spend > 0 ? round2(projectedGrossProfitBeforeAds / spend) : 0;
+  const poas = spend > 0 ? round2(rawGrossProfitBeforeAds / spend) : 0;
 
   let status: 'scale' | 'caution' | 'kill' = 'kill';
   let statusLabel = 'Losing Money — Below Break-Even Floor';

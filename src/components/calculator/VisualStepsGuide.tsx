@@ -13,7 +13,7 @@ export const VisualStepsGuide: React.FC = () => {
     {
       step: '02',
       title: 'Automatic Platform Fees',
-      desc: 'Official 2026 verified rates (TikTok, Shopify, Etsy, Stripe) are calculated automatically.',
+      desc: 'Documented merchant fee terms (TikTok, Shopify, Etsy, Stripe) are applied automatically.',
       icon: Percent,
       color: 'bg-emerald-50 text-emerald-600 border-emerald-200'
     },

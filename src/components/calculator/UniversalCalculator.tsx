@@ -76,7 +76,7 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
   // Derived outputs
   const outputs = useMemo(() => calculateOrderMetrics(inputs), [inputs]);
   const sensitivityRows = useMemo(
-    () => generateSensitivityMatrix(outputs.grossRevenue, outputs.grossProfitBeforeAds, outputs.breakEvenRoas),
+    () => generateSensitivityMatrix(outputs.grossRevenue, outputs.rawGrossProfitBeforeAds ?? outputs.grossProfitBeforeAds, outputs.breakEvenRoas),
     [outputs]
   );
 
