@@ -189,7 +189,7 @@ export const ReceiptDock: React.FC<ReceiptDockProps> = ({
               STEP 4
             </div>
             <h3 className="text-sm sm:text-base font-medium text-slate-800 font-sans">
-              Always Know Your Number
+              Model Your Baseline Floor
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 font-light leading-relaxed font-sans">
               One honest take-home balance and an exact Break-Even ROAS floor before you spend a dime on ads.

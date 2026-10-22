@@ -316,7 +316,7 @@ export function getAdVerdict(currentCpa, maxAllowableCpa, targetCpa) {
     return {
       status: 'kill',
       badgeText: '🔴 KILL / PAUSE AD SET',
-      recommendation: `Your CPA ($${currentCpa.toFixed(2)}) exceeds your Break-Even Kill Point ($${maxAllowableCpa.toFixed(2)}). Every purchase is actively losing cash. Pause the ad or improve offer conversion.`,
+      recommendation: `Your CPA ($${currentCpa.toFixed(2)}) exceeds your modeled Break-Even Kill Point ($${maxAllowableCpa.toFixed(2)}), resulting in an estimated net loss per acquisition based on your entered costs. Consider pausing the ad or improving conversion.`,
     };
   }
 

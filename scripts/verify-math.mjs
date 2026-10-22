@@ -107,6 +107,36 @@ function calculateTargetProfitMetrics(grossRevenue, grossProfitBeforeAds, target
   return { targetMarginPercent: marginPct, targetNetProfitPerUnit, targetAllowableCpa: Math.max(0, targetAllowableCpa), targetRoas, isAchievable };
 }
 
+function generateSensitivityMatrix(grossRevenue, grossProfitBeforeAds, baseBreakEvenRoas) {
+  if (grossRevenue <= 0 || grossProfitBeforeAds <= 0) {
+    return [{ scenarioName: 'Unprofitable Floor', simulatedRoas: 1.0, impliedCpa: grossRevenue, netProfit: round2(grossProfitBeforeAds - grossRevenue), netMarginPercent: -100, status: 'loss' }];
+  }
+  const be = baseBreakEvenRoas || (grossRevenue / grossProfitBeforeAds);
+  const scenarios = [
+    { name: 'Below Break-Even', roas: round2(Math.max(1.0, be * 0.75)) },
+    { name: 'Break-Even Floor', roas: round2(be) },
+    { name: 'Moderate Scale', roas: round2(be * 1.25) },
+    { name: 'Target Scale', roas: round2(be * 1.6) },
+    { name: 'High Efficiency', roas: round2(be * 2.2) },
+  ];
+  return scenarios.map(sc => {
+    let impliedCpa, netProfit, netMarginPercent, status = 'loss';
+    if (sc.name === 'Break-Even Floor') {
+      impliedCpa = round2(grossProfitBeforeAds);
+      netProfit = 0.00;
+      netMarginPercent = 0.00;
+      status = 'break-even';
+    } else {
+      impliedCpa = sc.roas > 0 ? round2(grossRevenue / sc.roas) : grossRevenue;
+      netProfit = round2(grossProfitBeforeAds - impliedCpa);
+      netMarginPercent = round2((netProfit / grossRevenue) * 100);
+      if (Math.abs(netProfit) < 0.05) status = 'break-even';
+      else if (netProfit > 0) status = 'profitable';
+    }
+    return { scenarioName: sc.name, simulatedRoas: sc.roas, impliedCpa, netProfit, netMarginPercent, status };
+  });
+}
+
 function simulateMonthlyScale(monthlyAdSpend, grossRevenuePerOrder, grossProfitBeforeAdsPerOrder, simulatedRoas) {
   const spend = Math.max(0, monthlyAdSpend);
   const revPerOrder = Math.max(0.01, grossRevenuePerOrder);
@@ -318,6 +348,18 @@ assert(simBenchmark.projectedGrossRevenue === 12155.00, 'Monthly Benchmark: Proj
 assert(simBenchmark.projectedNetProfit === 2426.71, 'Monthly Benchmark: Net Take-Home (221 * $33.605 - $5,000) == $2,426.71 (Exact)', 2426.71, simBenchmark.projectedNetProfit);
 assert(simBenchmark.projectedNetMarginPercent === 19.96, 'Monthly Benchmark: Net Margin ($2,426.705 / $12,155) == 19.96%', 19.96, simBenchmark.projectedNetMarginPercent);
 assert(simBenchmark.poas === 1.49, 'Monthly Benchmark: POAS ($7,426.705 / $5,000) == 1.49x', 1.49, simBenchmark.poas);
+
+// Test 12: Sensitivity Matrix Break-Even Floor Reconciled CPA
+const matrixRows = generateSensitivityMatrix(55.00, roasLoss.grossProfitBeforeAds, 1.64);
+const beRow = matrixRows.find(r => r.scenarioName === 'Break-Even Floor');
+assert(beRow && beRow.impliedCpa === 33.60, 'Sensitivity Matrix: Break-Even Floor Implied CPA == $33.60', 33.60, beRow?.impliedCpa);
+assert(beRow && beRow.netProfit === 0.00, 'Sensitivity Matrix: Break-Even Floor Net Profit == $0.00', 0.00, beRow?.netProfit);
+
+// Test 13: Target Profit Cushion Metrics Reconciled ($55 Price, $33.60 Contribution, 20% Margin)
+const targetBenchmark = calculateTargetProfitMetrics(55.00, roasLoss.grossProfitBeforeAds, 20);
+assert(targetBenchmark.targetNetProfitPerUnit === 11.00, 'Target Benchmark: Net Profit Cushion == $11.00', 11.00, targetBenchmark.targetNetProfitPerUnit);
+assert(targetBenchmark.targetAllowableCpa === 22.60, 'Target Benchmark: Target Max CPA == $22.60', 22.60, targetBenchmark.targetAllowableCpa);
+assert(targetBenchmark.targetRoas === 2.43, 'Target Benchmark: Target ROAS == 2.43x (55 / 22.60)', 2.43, targetBenchmark.targetRoas);
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {

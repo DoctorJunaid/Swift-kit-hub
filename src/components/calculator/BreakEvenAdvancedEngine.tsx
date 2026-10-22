@@ -57,15 +57,15 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
   // Copy state for Media Plan Brief
   const [copiedPlan, setCopiedPlan] = useState(false);
 
-  // Derived Target Metrics (using full precision internal contribution)
+  // Derived Target Metrics (using reconciled display contribution to align target CPA and kill-point floor)
   const targetMetrics = useMemo(
     () =>
       calculateTargetProfitMetrics(
         outputs.grossRevenue,
-        outputs.rawGrossProfitBeforeAds ?? outputs.grossProfitBeforeAds,
+        outputs.grossProfitBeforeAds,
         targetMargin
       ),
-    [outputs.grossRevenue, outputs.rawGrossProfitBeforeAds, outputs.grossProfitBeforeAds, targetMargin]
+    [outputs.grossRevenue, outputs.grossProfitBeforeAds, targetMargin]
   );
 
   // Derived Simulation Metrics (using full precision internal contribution for exact integer order reconciliation)
@@ -109,7 +109,7 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
       sourceUrl: 'https://www.shopify.com/pricing',
       market: 'US Domestic (Online Checkout)',
       lastChecked: 'October 2026',
-      included: 'Shopify Payments Basic card rate (2.9% + $0.30), 3% estimated return reserve',
+      included: 'Official fee: Shopify Payments Basic card rate (2.9% + $0.30). Operational reserve: 3% estimated return allowance (not a platform fee).',
       excluded: 'Monthly subscription ($39–$399/mo), third-party gateway fee (2% without Shopify Payments), international cards (+1.5%)',
       nature: 'Configurable baseline assumption. Processing rates decrease to 2.4% + $0.30 on Advanced tier. Does not apply identically to every seller tier.'
     },
@@ -129,7 +129,7 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
       sourceUrl: 'https://seller-us.tiktok.com/',
       market: 'United States',
       lastChecked: 'October 2026',
-      included: '8.0% standard referral fee (apparel, beauty, general), 10.0% creator affiliate commission assumption, 4.0% return buffer',
+      included: 'Official fee: 8.0% standard referral commission (card processing bundled). Voluntary setting: 10.0% creator affiliate cut. Operational reserve: 4.0% estimated return buffer.',
       excluded: '5.0% fine jewelry reduced tier, Fulfilled by TikTok (FBT) warehouse storage & shipping, seller-funded shipping vouchers',
       nature: 'Configurable baseline assumption. Affiliate commission is voluntary (typically 5%–20%). Every input is editable.'
     },
@@ -149,7 +149,7 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
       sourceUrl: 'https://sellercentral.amazon.com/help/hub/reference/external/200336920',
       market: 'US Marketplace',
       lastChecked: 'October 2026',
-      included: '15.0% standard category referral fee, 5% estimated return buffer',
+      included: 'Official fee: 15.0% standard category referral commission. Operational reserve: 5% estimated return buffer (not an Amazon fee).',
       excluded: 'FBA per-unit fulfillment weight/size handling fees ($3.22+), monthly inventory storage fees, $39.99/mo Professional selling plan',
       nature: 'Configurable baseline assumption. FBA fulfillment fees vary significantly by package dimensions and weight and must be entered into Fulfillment Costs.'
     },
@@ -546,13 +546,13 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
 
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
             <div className="text-xs text-slate-400 font-medium uppercase tracking-wider mb-1">
-              POAS (Gross Profit on Ad Spend)
+              POAS (Contribution Margin ÷ Ad Spend)
             </div>
             <div className="text-2xl font-bold text-slate-900 tabular-nums">
               {formatMultiplier(simulation.poas)}
             </div>
             <div className="text-[11px] text-slate-500 mt-1">
-              {simulation.poas >= 1.0 ? '≥1.0x (Cash flow positive)' : '<1.0x (Ad spend exceeds contribution)'}
+              {simulation.poas >= 1.0 ? '≥1.0x (Contribution exceeds ad spend)' : '<1.0x (Ad spend exceeds contribution)'}
             </div>
           </div>
         </div>

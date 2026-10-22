@@ -76,7 +76,7 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
   // Derived outputs
   const outputs = useMemo(() => calculateOrderMetrics(inputs), [inputs]);
   const sensitivityRows = useMemo(
-    () => generateSensitivityMatrix(outputs.grossRevenue, outputs.rawGrossProfitBeforeAds ?? outputs.grossProfitBeforeAds, outputs.breakEvenRoas),
+    () => generateSensitivityMatrix(outputs.grossRevenue, outputs.grossProfitBeforeAds, outputs.breakEvenRoas),
     [outputs]
   );
 
@@ -526,15 +526,15 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
 
                   <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80">
                     <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400 mb-0.5">
-                      POAS (Gross Profit on Ad Spend)
+                      POAS (Contribution Margin ÷ Ad Spend)
                     </div>
                     <div className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
                       {inputs.adSpendCpa > 0 ? (outputs.grossProfitBeforeAds / inputs.adSpendCpa).toFixed(2) + 'x' : 'N/A'}
                     </div>
-                    <div className="text-[10px] text-slate-500 mt-0.5">
+                    <div className="text-[10px] text-slate-500 mt-0.5 font-light">
                       {inputs.adSpendCpa > 0 && outputs.grossProfitBeforeAds >= inputs.adSpendCpa
-                        ? '≥1.0x (Profitable)'
-                        : '<1.0x (Ad spend exceeds margin)'}
+                        ? '≥1.0x (Contribution exceeds ad spend)'
+                        : '<1.0x (Ad spend exceeds contribution)'}
                     </div>
                   </div>
                 </div>

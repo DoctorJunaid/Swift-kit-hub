@@ -142,7 +142,7 @@ export const BreakEvenSeoDeepDive: React.FC<BreakEvenSeoDeepDiveProps> = ({
     },
     {
       q: "What is the exact formula for Break-Even ROAS, and how do I calculate my 'Kill Point CPA'?",
-      a: "The mathematically rigorous formula is: Break-Even ROAS = Gross Customer Revenue ÷ Gross Profit Before Ads (Contribution Margin). Gross Profit Before Ads equals: Selling Price minus (Landed COGS + Fulfillment Shipping + Payment Gateway Fees + Marketplace Commission + Refund Allowance Buffer). This dollar amount is your 'Kill Point CPA'. If your Cost Per Purchase inside Meta Ads Manager or TikTok Ads exceeds your Kill Point CPA, you are actively losing cash on every checkout."
+      a: "The mathematically rigorous formula is: Break-Even ROAS = Gross Customer Revenue ÷ Gross Profit Before Ads (Contribution Margin). Gross Profit Before Ads equals: Selling Price minus (Landed COGS + Fulfillment Shipping + Payment Gateway Fees + Marketplace Commission + Refund Allowance Buffer). This dollar amount is your 'Kill Point CPA'. If your Cost Per Purchase inside Meta Ads Manager or TikTok Ads exceeds your Kill Point CPA, the order results in a net cash loss based on your entered costs."
     },
     {
       q: "How does return and refund rate inflate the required Break-Even ROAS?",

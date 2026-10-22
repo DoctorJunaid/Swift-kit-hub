@@ -72,7 +72,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
       right: {
         label: 'Blended MER (Marketing Efficiency Ratio)',
         formula: 'Total Gross Store Revenue ÷ Total Ad Spend (All Channels)',
-        pros: 'The single source of truth for founders. Cannot be gamed by click-attribution windows or view-through fluff.',
+        pros: 'A consolidated store-level efficiency metric for founders. Minimizes distortion from cross-platform duplicate click attribution windows.',
         danger: 'Does not isolate creative-level performance or tell you which specific ad campaign to scale.',
         example: '$100,000 Total Store Revenue ÷ $35,000 Total Ad Spend = 2.86x Blended MER.'
       },
@@ -272,7 +272,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               Most ad tutorials preach that a 3.0x or 4.0x ROAS is automatically "great." But in the real world of performance advertising across Meta, TikTok, and Google Ads, ROAS is merely a gross turnover multiplier. It does not pay your suppliers, it does not cover warehouse pick-and-pack logistics, and it does not settle your credit card statement.
             </p>
             <p>
-              Consider what actually happens when you spend <strong className="text-white font-semibold">$10,000</strong> on ads to generate <strong className="text-white font-semibold">$30,000</strong> in Shopify revenue. On paper, your dashboard shows an enviable 3.0x ROAS. But after deducting $13,500 in landed manufacturing COGS, $4,800 in customer delivery postage, $900 in credit card processing fees (2.9% + $0.30), and $1,500 in customer return write-offs—your actual take-home cash profit isn't $20,000. It is <strong className="text-white font-semibold">minus $700</strong>. You took on inventory debt and spent 30 days grinding only to subsidize ad network earnings.
+              Consider an illustrative scenario where an online merchant spends <strong className="text-white font-semibold">$10,000</strong> on ads to generate <strong className="text-white font-semibold">$30,000</strong> in store revenue across 100 orders ($300 average order value). On paper, the ad dashboard displays an enviable 3.0x ROAS. But after deducting $13,500 in landed product COGS (45%), $4,800 in customer delivery postage (16%), $900 in payment processing fees (assumed 2.9% plus $0.30 per order across 100 transactions: $870 + $30 = $900), and $1,500 in return reserves (5%)—the actual take-home net cash isn't $20,000. It is <strong className="text-white font-semibold">minus $700</strong>. You took on inventory risk and generated turnover without retaining profit.
             </p>
             <p>
               This calculator was built to provide transparent, uncompromised unit economics math and eliminate dashboard illusion. It calculates your <strong className="text-white font-semibold">exact Break-Even ROAS floor</strong>, your <strong className="text-white font-semibold">Max Allowable CPA</strong>, and your <strong className="text-white font-semibold">true take-home cash profit per order</strong> before you scale a single dollar of media spend.
@@ -433,7 +433,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               <div>
                 <div className="flex items-center justify-between">
                   <h5 className="font-bold text-white text-base">{activeDiff.right.label}</h5>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/10 text-slate-300">True Standard</span>
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/10 text-slate-300">Blended Benchmark</span>
                 </div>
                 <div className="mt-2 text-xs font-mono bg-white/5 p-2.5 rounded-lg border border-white/10 text-white font-medium">
                   {activeDiff.right.formula}
@@ -752,7 +752,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-white/10 text-[11px] text-slate-400 font-medium">
-              Stop-Loss Safety Enforced
+              Stop-Loss Ceilings Modeled
             </div>
           </div>
 
