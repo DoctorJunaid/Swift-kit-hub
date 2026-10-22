@@ -19,6 +19,7 @@ interface RoasCalculatorSeoSectionProps {
   price?: number;
   cogs?: number;
   shippingCost?: number;
+  processingFee?: number;
   cpa?: number;
   breakEvenRoas?: number | null;
   grossProfitBeforeAds?: number;
@@ -27,9 +28,10 @@ interface RoasCalculatorSeoSectionProps {
 
 export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> = ({
   price = 55.00,
-  cogs = 19.50,
-  shippingCost = 0.00,
-  cpa = 15.00,
+  cogs = 14.00,
+  shippingCost = 5.50,
+  processingFee = 1.90,
+  cpa = 38.00,
   breakEvenRoas = 1.64,
   grossProfitBeforeAds = 33.60,
   currencySymbol = '$',
@@ -273,7 +275,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               Consider what actually happens when you spend <strong className="text-white font-semibold">$10,000</strong> on ads to generate <strong className="text-white font-semibold">$30,000</strong> in Shopify revenue. On paper, your dashboard shows an enviable 3.0x ROAS. But after deducting $13,500 in landed manufacturing COGS, $4,800 in customer delivery postage, $900 in credit card processing fees (2.9% + $0.30), and $1,500 in customer return write-offs—your actual take-home cash profit isn't $20,000. It is <strong className="text-white font-semibold">minus $700</strong>. You took on inventory debt and spent 30 days grinding only to subsidize ad network earnings.
             </p>
             <p>
-              This calculator was built by active e-commerce operators to eradicate dashboard illusion. It calculates your <strong className="text-white font-semibold">exact Break-Even ROAS floor</strong>, your <strong className="text-white font-semibold">Max Allowable CPA</strong>, and your <strong className="text-white font-semibold">true take-home cash profit per order</strong> before you scale a single dollar of media spend.
+              This calculator was built to provide transparent, uncompromised unit economics math and eliminate dashboard illusion. It calculates your <strong className="text-white font-semibold">exact Break-Even ROAS floor</strong>, your <strong className="text-white font-semibold">Max Allowable CPA</strong>, and your <strong className="text-white font-semibold">true take-home cash profit per order</strong> before you scale a single dollar of media spend.
             </p>
           </div>
 
@@ -304,11 +306,11 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">
-              <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Cash POAS</div>
+              <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">POAS (Contribution ÷ Ads)</div>
               <div className="text-lg sm:text-xl font-bold text-white mt-0.5 tabular-nums">
                 {formatMultiplier(currentPoas)}
               </div>
-              <div className="text-[10px] text-slate-400 mt-1">&gt;1.0x = Cash positive</div>
+              <div className="text-[10px] text-slate-400 mt-1">{currentPoas >= 1.0 ? '≥1.0x (Profitable)' : '<1.0x (Net Loss)'}</div>
             </div>
           </div>
         </div>
@@ -473,7 +475,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
             Real-World ROAS Benchmarks by Industry
           </h3>
           <p className="text-sm text-slate-600 mt-2 font-normal">
-            What works for high-margin cosmetics will bankrupt a low-margin electronics store. Select your vertical to see verified media buying guardrails.
+            What works for high-margin cosmetics will bankrupt a low-margin electronics store. Select your vertical to explore typical margin profiles and benchmark media buying guardrails.
           </p>
         </div>
 
@@ -560,6 +562,11 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               ))}
             </ul>
           </div>
+
+          {/* Benchmark Methodology Disclosure */}
+          <p className="mt-4 text-[11px] text-slate-400 text-center font-normal">
+            Note on Benchmarks: Industry margin and ROAS ranges represent typical operating profiles synthesized from merchant surveys and e-commerce case studies. Individual store economics vary depending on supply chain terms, average order value, and refund rates.
+          </p>
         </div>
       </div>
 
@@ -584,45 +591,55 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
           </div>
         </div>
 
-        {/* 4 Steps Narrative Walkthrough (Clean Neutral Cards) */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        {/* 5 Steps Narrative Walkthrough (Clean Neutral Cards: Exactly Reconciled Math) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 mt-6">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
             <div className="text-[11px] font-medium text-slate-400 uppercase">Step 1: Gross Sale</div>
             <div className="text-lg font-bold text-slate-900 mt-1 tabular-nums">{formatCurrency(price, currencySymbol)}</div>
             <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-              Gross transaction value paid by customer at checkout before fee subtractions.
+              Gross retail price paid by customer at checkout before fee deductions.
             </p>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
             <div className="text-[11px] font-medium text-slate-400 uppercase">Step 2: Landed COGS & Ship</div>
             <div className="text-lg font-bold text-slate-900 mt-1 tabular-nums">
               -{formatCurrency(cogs + shippingCost, currencySymbol)}
             </div>
             <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-              Manufacturing inventory cost ({formatCurrency(cogs, currencySymbol)}) plus pick/pack delivery postage ({formatCurrency(shippingCost, currencySymbol)}).
+              Product sourcing ({formatCurrency(cogs, currencySymbol)}) plus delivery packaging ({formatCurrency(shippingCost, currencySymbol)}).
             </p>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
-            <div className="text-[11px] font-medium text-slate-400 uppercase">Step 3: Paid Ad CPA</div>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <div className="text-[11px] font-medium text-slate-400 uppercase">Step 3: Payment Gateway</div>
+            <div className="text-lg font-bold text-slate-900 mt-1 tabular-nums">
+              -{formatCurrency(processingFee, currencySymbol)}
+            </div>
+            <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+              Standard 2.9% + $0.30 credit card interchange fee deduction.
+            </p>
+          </div>
+
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <div className="text-[11px] font-medium text-slate-400 uppercase">Step 4: Paid Ad CPA</div>
             <div className="text-lg font-bold text-slate-900 mt-1 tabular-nums">
               -{formatCurrency(cpa, currencySymbol)}
             </div>
             <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-              Blended Cost Per Acquisition across Facebook, TikTok, or Google Ads campaigns.
+              Acquisition cost per purchase across Meta, TikTok, or Google Ads campaigns.
             </p>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
-            <div className="text-[11px] font-medium text-slate-400 uppercase">Step 4: Take-Home Net</div>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <div className="text-[11px] font-medium text-slate-400 uppercase">Step 5: Take-Home Net</div>
             <div className="text-lg font-bold text-slate-900 mt-1 tabular-nums">
               {netProfitPerUnit >= 0 ? `+${formatCurrency(netProfitPerUnit, currencySymbol)}` : `-${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)}`}
             </div>
             <p className="text-xs text-slate-600 mt-2 leading-relaxed">
               {netProfitPerUnit >= 0 
-                ? `${formatPercent(netMarginPercent)} net profit margin deposited directly into your business account.` 
-                : `Losing ${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)} per order. Lower CPA below ${formatCurrency(grossProfitBeforeAds, currencySymbol)} to break even.`}
+                ? `${formatPercent(netMarginPercent)} net profit margin deposited into checking.` 
+                : `Losing ${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)}/sale. Kill point CPA floor is ${formatCurrency(grossProfitBeforeAds, currencySymbol)}.`}
             </p>
           </div>
         </div>
@@ -643,6 +660,11 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               style={{ width: `${Math.min(100, (shippingCost / price) * 100)}%` }} 
               className="bg-slate-300 h-full" 
               title={`Shipping: ${formatCurrency(shippingCost, currencySymbol)}`} 
+            />
+            <div 
+              style={{ width: `${Math.min(100, (processingFee / price) * 100)}%` }} 
+              className="bg-amber-400 h-full" 
+              title={`Gateway Fee: ${formatCurrency(processingFee, currencySymbol)}`} 
             />
             <div 
               style={{ width: `${Math.min(100, (cpa / price) * 100)}%` }} 
@@ -667,12 +689,16 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               <span>Shipping ({formatCurrency(shippingCost, currencySymbol)})</span>
             </span>
             <span className="flex items-center space-x-1.5">
+              <span className="w-2 h-2 rounded-full bg-amber-400 inline-block" />
+              <span>Gateway Fee ({formatCurrency(processingFee, currencySymbol)})</span>
+            </span>
+            <span className="flex items-center space-x-1.5">
               <span className="w-2 h-2 rounded-full bg-slate-600 inline-block" />
               <span>Ad Spend ({formatCurrency(cpa, currencySymbol)})</span>
             </span>
             <span className="flex items-center space-x-1.5">
               <span className="w-2 h-2 rounded-full bg-slate-900 inline-block" />
-              <span>Net Take-Home ({formatCurrency(Math.max(0, netProfitPerUnit), currencySymbol)})</span>
+              <span>{netProfitPerUnit >= 0 ? `Net Profit (${formatCurrency(netProfitPerUnit, currencySymbol)})` : `Net Loss (${formatCurrency(netProfitPerUnit, currencySymbol)})`}</span>
             </span>
           </div>
         </div>

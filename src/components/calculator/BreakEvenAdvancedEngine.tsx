@@ -206,11 +206,11 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
             <h3 className="text-sm sm:text-base font-semibold text-slate-900 tracking-tight flex items-center space-x-2">
               <span>1-Click Business Model Presets</span>
               <span className="text-[11px] font-normal text-slate-400">
-                (2026 Verified)
+                (Published Schedules)
               </span>
             </h3>
             <p className="text-xs text-slate-500 font-normal mt-0.5">
-              Auto-populates verified payment gateways, marketplace take-rates, and real-world refund drag buffers.
+              Auto-populates published payment gateways, marketplace take-rates, and standard refund drag buffers.
             </p>
           </div>
         </div>
@@ -461,13 +461,13 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
 
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
             <div className="text-xs text-slate-400 font-medium uppercase tracking-wider mb-1">
-              POAS (Profit on Ad Spend)
+              POAS (Gross Profit on Ad Spend)
             </div>
             <div className="text-2xl font-bold text-slate-900 tabular-nums">
               {formatMultiplier(simulation.poas)}
             </div>
             <div className="text-[11px] text-slate-500 mt-1">
-              {simulation.poas >= 1.0 ? 'Cash flow positive' : 'Burning cash on ads'}
+              {simulation.poas >= 1.0 ? '≥1.0x (Cash flow positive)' : '<1.0x (Ad spend exceeds contribution)'}
             </div>
           </div>
         </div>

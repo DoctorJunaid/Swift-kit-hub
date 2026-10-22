@@ -83,8 +83,8 @@ export const ReceiptDock: React.FC<ReceiptDockProps> = ({
                 </div>
               </div>
               <div className="text-right text-xs text-slate-400 font-light">
-                <div>INV-2026-FEE</div>
-                <div className="text-slate-600 font-medium">Oct 2026 Verified</div>
+                <div>FEE-SCHEDULE</div>
+                <div className="text-slate-600 font-medium">Published Terms</div>
               </div>
             </div>
 
@@ -160,7 +160,7 @@ export const ReceiptDock: React.FC<ReceiptDockProps> = ({
                 <div className="w-1.5 h-full bg-slate-900" />
                 <div className="w-0.5 h-full bg-slate-900" />
               </div>
-              <span className="text-[11px] text-slate-400 font-light tracking-wider">100% CLIENT-SIDE VERIFIED</span>
+              <span className="text-[11px] text-slate-400 font-light tracking-wider">100% CLIENT-SIDE ENGINE</span>
             </div>
           </div>
 

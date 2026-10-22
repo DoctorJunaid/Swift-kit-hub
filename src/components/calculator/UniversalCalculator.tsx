@@ -204,12 +204,12 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
       {/* MASTER CALCULATOR CARD (Component Reference Design: Elevated, crisp border, 0 slop) */}
       <div className="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm max-w-6xl mx-auto">
         
-        {/* TOP INPUT BAR (Compact, high-density 3-Column Layout) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pb-3.5 border-b border-slate-100">
-          {/* Input 1: Selling Price */}
+        {/* TOP INPUT BAR (Compact, high-density 4-Column Layout: Sourcing & Shipping separated) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pb-3.5 border-b border-slate-100">
+          {/* Input 1: Retail Price */}
           <div>
             <label className="block text-[11px] uppercase tracking-wider text-slate-500 font-medium mb-1 font-sans">
-              $ Revenue / Price
+              $ Retail Price
             </label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-light text-sm">
@@ -226,10 +226,10 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
             </div>
           </div>
 
-          {/* Input 2: Product Landed Cost */}
+          {/* Input 2: Product Sourcing Cost */}
           <div>
             <label className="block text-[11px] uppercase tracking-wider text-slate-500 font-medium mb-1 font-sans">
-              $ Product Cost (COGS)
+              $ Product Sourcing (COGS)
             </label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-light text-sm">
@@ -246,7 +246,27 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
             </div>
           </div>
 
-          {/* Input 3: Target Ad Spend (CPA) with Sleek Orange Slider */}
+          {/* Input 3: Shipping & Fulfillment */}
+          <div>
+            <label className="block text-[11px] uppercase tracking-wider text-slate-500 font-medium mb-1 font-sans">
+              $ Shipping & Packaging
+            </label>
+            <div className="relative">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-light text-sm">
+                {currencySymbol}
+              </span>
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                value={inputs.shippingCost}
+                onChange={e => handleInputChange('shippingCost', parseFloat(e.target.value) || 0)}
+                className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200/90 rounded-lg text-base font-normal text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
+              />
+            </div>
+          </div>
+
+          {/* Input 4: Target Ad Spend (CPA) with Sleek Slider */}
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="text-[11px] uppercase tracking-wider text-slate-500 font-medium font-sans">
@@ -493,13 +513,15 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
 
                   <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80">
                     <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400 mb-0.5">
-                      Current POAS (Profit on Ads)
+                      POAS (Gross Profit on Ad Spend)
                     </div>
                     <div className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
                       {inputs.adSpendCpa > 0 ? (outputs.grossProfitBeforeAds / inputs.adSpendCpa).toFixed(2) + 'x' : 'N/A'}
                     </div>
                     <div className="text-[10px] text-slate-500 mt-0.5">
-                      {inputs.adSpendCpa > 0 && outputs.grossProfitBeforeAds >= inputs.adSpendCpa ? 'Cash flow positive' : 'Losing cash'}
+                      {inputs.adSpendCpa > 0 && outputs.grossProfitBeforeAds >= inputs.adSpendCpa
+                        ? '≥1.0x (Profitable)'
+                        : '<1.0x (Ad spend exceeds margin)'}
                     </div>
                   </div>
                 </div>
@@ -738,6 +760,7 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
           price={inputs.price}
           cogs={inputs.cogs}
           shippingCost={inputs.shippingCost}
+          processingFee={outputs.totalPlatformFees}
           cpa={inputs.adSpendCpa}
           breakEvenRoas={outputs.breakEvenRoas}
           grossProfitBeforeAds={outputs.grossProfitBeforeAds}

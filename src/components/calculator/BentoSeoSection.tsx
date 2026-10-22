@@ -31,7 +31,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
                 Official 2026 Platform Fee Schedule & Take-Rate Breakdown
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 font-light">
-                Audited against official marketplace merchant documentation • 100% Client-Side Verified
+                Referenced from official platform documentation • 100% Client-Side Calculation
               </p>
             </div>
           </div>
@@ -41,7 +41,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
               <thead>
                 <tr className="bg-slate-50/70 text-slate-500 border-b border-border text-[11px] font-medium uppercase tracking-wider">
                   <th className="py-3 px-4 font-medium">Fee Assessment Type</th>
-                  <th className="py-3 px-4 font-medium">2026 Verified Rate</th>
+                  <th className="py-3 px-4 font-medium">Published Standard Rate</th>
                   <th className="py-3 px-4 font-medium">Trigger Condition & Scope</th>
                 </tr>
               </thead>

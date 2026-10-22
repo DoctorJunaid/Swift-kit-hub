@@ -95,8 +95,9 @@ function simulateMonthlyScale(monthlyAdSpend, grossRevenuePerOrder, grossProfitB
   const revPerOrder = Math.max(0.01, grossRevenuePerOrder);
   const profitBeforeAdsPerOrder = Math.max(0, grossProfitBeforeAdsPerOrder);
   const roas = Math.max(0.1, simulatedRoas);
-  const projectedGrossRevenue = round2(spend * roas);
-  const estimatedOrders = Math.max(0, Math.round(projectedGrossRevenue / revPerOrder));
+  const rawRevenue = spend * roas;
+  const estimatedOrders = Math.max(0, Math.round(rawRevenue / revPerOrder));
+  const projectedGrossRevenue = round2(estimatedOrders * revPerOrder);
   const projectedGrossProfitBeforeAds = round2(estimatedOrders * profitBeforeAdsPerOrder);
   const projectedNetProfit = round2(projectedGrossProfitBeforeAds - spend);
   const projectedNetMarginPercent = projectedGrossRevenue > 0 ? round2((projectedNetProfit / projectedGrossRevenue) * 100) : 0;
@@ -281,6 +282,16 @@ const roasLoss = calculateOrderMetrics({
 assert(roasLoss.netProfit === -4.40, 'ROAS Loss Test: Net Loss @ $38 CPA == -$4.40 (Reconciled)', -4.40, roasLoss.netProfit);
 assert(roasLoss.netMarginPercent === -8.00, 'ROAS Loss Test: Net Margin @ $38 CPA == -8.00%', -8.00, roasLoss.netMarginPercent);
 assert(roasLoss.actualRoas === 1.45, 'ROAS Loss Test: Current ROAS == 1.45x', 1.45, roasLoss.actualRoas);
+
+// Test 11: Monthly Scale Simulator Reconciled Benchmark
+// $5,000 spend @ 2.43x ROAS on $55 item ($33.60 margin):
+// rawRevenue = $12,150 -> 221 orders -> 221 * $55 = $12,155 gross revenue
+// 221 * $33.60 = $7,425.60 contribution - $5,000 spend = $2,425.60 net profit
+const simBenchmark = simulateMonthlyScale(5000, 55.00, 33.60, 2.43);
+assert(simBenchmark.estimatedOrders === 221, 'Monthly Benchmark: Required Orders == 221', 221, simBenchmark.estimatedOrders);
+assert(simBenchmark.projectedGrossRevenue === 12155.00, 'Monthly Benchmark: Projected Revenue (221 * $55) == $12,155.00', 12155.00, simBenchmark.projectedGrossRevenue);
+assert(simBenchmark.projectedNetProfit === 2425.60, 'Monthly Benchmark: Net Take-Home (221 * $33.60 - $5,000) == $2,425.60', 2425.60, simBenchmark.projectedNetProfit);
+assert(simBenchmark.poas === 1.49, 'Monthly Benchmark: POAS ($7,425.60 / $5,000) == 1.49x', 1.49, simBenchmark.poas);
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {

@@ -196,15 +196,28 @@ export function generateSensitivityMatrix(
   ];
 
   return scenarios.map((sc) => {
-    const impliedCpa = sc.roas > 0 ? round2(grossRevenue / sc.roas) : grossRevenue;
-    const netProfit = round2(grossProfitBeforeAds - impliedCpa);
-    const netMarginPercent = round2((netProfit / grossRevenue) * 100);
-    
+    let impliedCpa: number;
+    let netProfit: number;
+    let netMarginPercent: number;
     let status: 'profitable' | 'break-even' | 'loss' = 'loss';
-    if (Math.abs(netProfit) < 0.05) {
+
+    if (sc.name === 'Break-Even Floor') {
+      // Direct reconciliation with exact break-even floor definitions:
+      // Break-even CPA equals gross profit before ads exactly, net profit equals $0.00
+      impliedCpa = round2(grossProfitBeforeAds);
+      netProfit = 0.00;
+      netMarginPercent = 0.00;
       status = 'break-even';
-    } else if (netProfit > 0) {
-      status = 'profitable';
+    } else {
+      impliedCpa = sc.roas > 0 ? round2(grossRevenue / sc.roas) : grossRevenue;
+      netProfit = round2(grossProfitBeforeAds - impliedCpa);
+      netMarginPercent = round2((netProfit / grossRevenue) * 100);
+
+      if (Math.abs(netProfit) < 0.05) {
+        status = 'break-even';
+      } else if (netProfit > 0) {
+        status = 'profitable';
+      }
     }
 
     return {
@@ -361,11 +374,14 @@ export function simulateMonthlyScale(
   const profitBeforeAdsPerOrder = Math.max(0, grossProfitBeforeAdsPerOrder);
   const roas = Math.max(0.1, simulatedRoas);
 
-  // Projected Gross Revenue = Monthly Spend * ROAS
-  const projectedGrossRevenue = round2(spend * roas);
+  // Raw Revenue = Monthly Spend * ROAS
+  const rawRevenue = spend * roas;
 
-  // Estimated Orders = Projected Revenue / Revenue Per Order
-  const estimatedOrders = Math.max(0, Math.round(projectedGrossRevenue / revPerOrder));
+  // Estimated Orders = Projected Revenue / Revenue Per Order (rounded to whole integer orders)
+  const estimatedOrders = Math.max(0, Math.round(rawRevenue / revPerOrder));
+
+  // Projected Gross Revenue = Estimated Orders * Revenue Per Order (guarantees Orders * Price = Revenue exactly)
+  const projectedGrossRevenue = round2(estimatedOrders * revPerOrder);
 
   // Projected Gross Profit Before Ads = Estimated Orders * Profit Before Ads Per Order
   const projectedGrossProfitBeforeAds = round2(estimatedOrders * profitBeforeAdsPerOrder);

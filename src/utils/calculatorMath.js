@@ -135,7 +135,7 @@ export function generateSensitivityMatrix(grossRevenue, grossProfitBeforeAds, ba
     ];
   }
 
-  const be = baseBreakEvenRoas || (grossRevenue / grossProfitBeforeAds);
+  const be = baseBreakEvenRoas || round2(grossRevenue / grossProfitBeforeAds);
   const belowBe = round2(Math.max(1.0, be * 0.75));
   const moderate = round2(be * 1.25);
   const target = round2(be * 1.6);
@@ -150,6 +150,18 @@ export function generateSensitivityMatrix(grossRevenue, grossProfitBeforeAds, ba
   ];
 
   return scenarios.map((sc) => {
+    // Exact Break-Even scenario reconciliation: Break-Even Floor by definition yields $0 profit and CPA == Gross Profit Before Ads
+    if (sc.name === 'Break-Even Floor') {
+      return {
+        scenarioName: sc.name,
+        simulatedRoas: round2(be),
+        impliedCpa: round2(grossProfitBeforeAds),
+        netProfit: 0.00,
+        netMarginPercent: 0.00,
+        status: 'break-even',
+      };
+    }
+
     const impliedCpa = sc.roas > 0 ? round2(grossRevenue / sc.roas) : grossRevenue;
     const netProfit = round2(grossProfitBeforeAds - impliedCpa);
     const netMarginPercent = round2((netProfit / grossRevenue) * 100);
@@ -245,8 +257,10 @@ export function simulateMonthlyScale(monthlyAdSpend, grossRevenuePerOrder, gross
   const revPerOrder = Math.max(0.01, grossRevenuePerOrder);
   const profitBeforeAdsPerOrder = Math.max(0, grossProfitBeforeAdsPerOrder);
   const roas = Math.max(0.1, simulatedRoas);
-  const projectedGrossRevenue = round2(spend * roas);
-  const estimatedOrders = Math.max(0, Math.round(projectedGrossRevenue / revPerOrder));
+  const rawRevenue = spend * roas;
+  const estimatedOrders = Math.max(0, Math.round(rawRevenue / revPerOrder));
+  // Exact integer reconciliation: projected gross revenue = orders * price so Orders * Price = Revenue always reconciles
+  const projectedGrossRevenue = round2(estimatedOrders * revPerOrder);
   const projectedGrossProfitBeforeAds = round2(estimatedOrders * profitBeforeAdsPerOrder);
   const projectedNetProfit = round2(projectedGrossProfitBeforeAds - spend);
   const projectedNetMarginPercent = projectedGrossRevenue > 0 ? round2((projectedNetProfit / projectedGrossRevenue) * 100) : 0;
