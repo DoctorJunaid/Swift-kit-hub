@@ -97,6 +97,11 @@ export const SensitivityMatrixTable: React.FC<SensitivityMatrixTableProps> = ({
           </tbody>
         </table>
       </div>
+      <p className="px-4 sm:px-5 py-3 text-[11px] text-slate-400 border-t border-border leading-relaxed">
+        All five tiers are fixed illustrative benchmarks derived as multiples of your break-even ROAS.
+        {' '}<span className="font-medium text-slate-500">Illustrative Scale</span> (1.6×) is not derived from your configured target margin —
+        use the Target Profit section below to model your specific margin goal.
+      </p>
     </div>
   );
 };

@@ -162,7 +162,7 @@ export function generateSensitivityMatrix(grossRevenue, grossProfitBeforeAds, ba
     { name: 'Below Break-Even', roas: belowBe },
     { name: 'Break-Even Floor', roas: round2(be) },
     { name: 'Moderate Scale', roas: moderate },
-    { name: 'Target Scale', roas: target },
+    { name: 'Illustrative Scale', roas: target },
     { name: 'High Efficiency', roas: highEfficiency },
   ];
 

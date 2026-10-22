@@ -189,11 +189,14 @@ export function generateSensitivityMatrix(
   const target = round2(be * 1.6);
   const highEfficiency = round2(be * 2.2);
 
+  // NOTE: All five tiers are fixed illustrative benchmarks (multiples of break-even ROAS).
+  // 'Illustrative Scale' is NOT derived from the user's configured target margin slider —
+  // it is a 1.6× break-even multiplier chosen as a representative profitable tier.
   const scenarios = [
     { name: 'Below Break-Even', roas: belowBe },
     { name: 'Break-Even Floor', roas: round2(be) },
     { name: 'Moderate Scale', roas: moderate },
-    { name: 'Target Scale', roas: target },
+    { name: 'Illustrative Scale', roas: target },
     { name: 'High Efficiency', roas: highEfficiency },
   ];
 

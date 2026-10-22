@@ -117,7 +117,7 @@ function generateSensitivityMatrix(grossRevenue, grossProfitBeforeAds, baseBreak
     { name: 'Below Break-Even', roas: round2(Math.max(1.0, be * 0.75)) },
     { name: 'Break-Even Floor', roas: round2(be) },
     { name: 'Moderate Scale', roas: round2(be * 1.25) },
-    { name: 'Target Scale', roas: round2(be * 1.6) },
+    { name: 'Illustrative Scale', roas: round2(be * 1.6) },
     { name: 'High Efficiency', roas: round2(be * 2.2) },
   ];
   return scenarios.map(sc => {
@@ -416,11 +416,15 @@ assert(modRow && modRow.impliedCpa === 26.83, 'Sensitivity Matrix: Moderate Scal
 assert(modRow && modRow.netProfit === 6.77, 'Sensitivity Matrix: Moderate Scale Net Profit == $6.77', 6.77, modRow?.netProfit);
 assert(modRow && modRow.netMarginPercent === 12.31, 'Sensitivity Matrix: Moderate Scale Margin == 12.31%', 12.31, modRow?.netMarginPercent);
 
-const targetRow = matrixRows.find(r => r.scenarioName === 'Target Scale');
-assert(targetRow && targetRow.simulatedRoas === 2.62, 'Sensitivity Matrix: Target Scale ROAS == 2.62x', 2.62, targetRow?.simulatedRoas);
-assert(targetRow && targetRow.impliedCpa === 20.99, 'Sensitivity Matrix: Target Scale Implied CPA == $20.99', 20.99, targetRow?.impliedCpa);
-assert(targetRow && targetRow.netProfit === 12.61, 'Sensitivity Matrix: Target Scale Net Profit == $12.61', 12.61, targetRow?.netProfit);
-assert(targetRow && targetRow.netMarginPercent === 22.93, 'Sensitivity Matrix: Target Scale Margin == 22.93%', 22.93, targetRow?.netMarginPercent);
+const targetRow = matrixRows.find(r => r.scenarioName === 'Illustrative Scale');
+assert(targetRow && targetRow.simulatedRoas === 2.62, 'Sensitivity Matrix: Illustrative Scale ROAS == 2.62x', 2.62, targetRow?.simulatedRoas);
+assert(targetRow && targetRow.impliedCpa === 20.99, 'Sensitivity Matrix: Illustrative Scale Implied CPA == $20.99', 20.99, targetRow?.impliedCpa);
+assert(targetRow && targetRow.netProfit === 12.61, 'Sensitivity Matrix: Illustrative Scale Net Profit == $12.61', 12.61, targetRow?.netProfit);
+assert(targetRow && targetRow.netMarginPercent === 22.93, 'Sensitivity Matrix: Illustrative Scale Margin == 22.93%', 22.93, targetRow?.netMarginPercent);
+
+// Verify 'Illustrative Scale' is NOT labeled 'Target Scale' (guards against label regression)
+const prohibitedTargetRow = matrixRows.find(r => r.scenarioName === 'Target Scale');
+assert(!prohibitedTargetRow, 'Sensitivity Matrix: No row is labeled "Target Scale" (must be "Illustrative Scale")', undefined, prohibitedTargetRow?.scenarioName);
 
 const highEffRow = matrixRows.find(r => r.scenarioName === 'High Efficiency');
 assert(highEffRow && highEffRow.simulatedRoas === 3.61, 'Sensitivity Matrix: High Efficiency ROAS == 3.61x', 3.61, highEffRow?.simulatedRoas);
