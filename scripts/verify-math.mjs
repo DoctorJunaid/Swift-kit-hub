@@ -79,6 +79,34 @@ function calculateReverseInvoice(targetNetPayout, processingFeePercent, processi
   return { targetGrossToInvoice: targetGross, totalFeeDeducted: fee, effectiveFeePercent: effectivePct };
 }
 
+function calculateTargetProfitMetrics(grossRevenue, grossProfitBeforeAds, targetMarginPercent) {
+  const rev = Math.max(0, grossRevenue);
+  const profitBeforeAds = Math.max(0, grossProfitBeforeAds);
+  const marginPct = Math.max(0, targetMarginPercent);
+  const targetNetProfitPerUnit = round2(rev * (marginPct / 100));
+  const targetAllowableCpa = round2(profitBeforeAds - targetNetProfitPerUnit);
+  const isAchievable = targetAllowableCpa > 0;
+  const targetRoas = isAchievable && targetAllowableCpa > 0 ? round2(rev / targetAllowableCpa) : null;
+  return { targetMarginPercent: marginPct, targetNetProfitPerUnit, targetAllowableCpa: Math.max(0, targetAllowableCpa), targetRoas, isAchievable };
+}
+
+function simulateMonthlyScale(monthlyAdSpend, grossRevenuePerOrder, grossProfitBeforeAdsPerOrder, simulatedRoas) {
+  const spend = Math.max(0, monthlyAdSpend);
+  const revPerOrder = Math.max(0.01, grossRevenuePerOrder);
+  const profitBeforeAdsPerOrder = Math.max(0, grossProfitBeforeAdsPerOrder);
+  const roas = Math.max(0.1, simulatedRoas);
+  const projectedGrossRevenue = round2(spend * roas);
+  const estimatedOrders = Math.max(0, Math.round(projectedGrossRevenue / revPerOrder));
+  const projectedGrossProfitBeforeAds = round2(estimatedOrders * profitBeforeAdsPerOrder);
+  const projectedNetProfit = round2(projectedGrossProfitBeforeAds - spend);
+  const projectedNetMarginPercent = projectedGrossRevenue > 0 ? round2((projectedNetProfit / projectedGrossRevenue) * 100) : 0;
+  const poas = spend > 0 ? round2(projectedGrossProfitBeforeAds / spend) : 0;
+  let status = 'kill';
+  if (poas >= 1.35) status = 'scale';
+  else if (poas >= 1.0) status = 'caution';
+  return { monthlyAdSpend: spend, simulatedRoas: roas, estimatedOrders, projectedGrossRevenue, projectedGrossProfitBeforeAds, projectedNetProfit, projectedNetMarginPercent, poas, status };
+}
+
 let passed = 0;
 let failed = 0;
 
@@ -189,6 +217,25 @@ assert(lossProduct.isProfitableBeforeAds === false, 'COGS > Price correctly iden
 assert(lossProduct.breakEvenRoas === null, 'Unprofitable before ads returns null breakEvenRoas', null, lossProduct.breakEvenRoas);
 assert(lossProduct.netProfit < 0, 'Net profit is negative for loss product', true, lossProduct.netProfit < 0);
 assert(!isNaN(lossProduct.netMarginPercent) && isFinite(lossProduct.netMarginPercent), 'Net margin is finite number', true, isFinite(lossProduct.netMarginPercent));
+
+// Test 7: Target ROAS & Cushion Validation
+// $50 price, $25 profit before ads (BE ROAS = 2.0x). Target margin = 20% ($10 profit per unit).
+// Target CPA = $25 - $10 = $15. Target ROAS = $50 / $15 = 3.33x.
+const targetTest = calculateTargetProfitMetrics(50, 25, 20);
+assert(targetTest.targetNetProfitPerUnit === 10, 'Target Profit 20% on $50 == $10.00', 10, targetTest.targetNetProfitPerUnit);
+assert(targetTest.targetAllowableCpa === 15, 'Target CPA floor == $15.00', 15, targetTest.targetAllowableCpa);
+assert(targetTest.targetRoas === 3.33, 'Target ROAS == 3.33x', 3.33, targetTest.targetRoas);
+assert(targetTest.isAchievable === true, 'Target margin 20% is achievable', true, targetTest.isAchievable);
+
+// Test 8: Monthly Budget Scale Simulator Validation
+// $5,000 spend at 3.0x ROAS with $50 order rev and $25 gross profit before ads
+// Revenue = $15,000, Orders = 300, Gross Profit = 300 * $25 = $7,500, Net Profit = $2,500, POAS = 1.5x
+const simTest = simulateMonthlyScale(5000, 50, 25, 3.0);
+assert(simTest.projectedGrossRevenue === 15000, 'Monthly Scale: Gross Revenue == $15,000', 15000, simTest.projectedGrossRevenue);
+assert(simTest.estimatedOrders === 300, 'Monthly Scale: Estimated Orders == 300', 300, simTest.estimatedOrders);
+assert(simTest.projectedNetProfit === 2500, 'Monthly Scale: Net Profit == $2,500', 2500, simTest.projectedNetProfit);
+assert(simTest.poas === 1.5, 'Monthly Scale: POAS == 1.50x', 1.5, simTest.poas);
+assert(simTest.status === 'scale', 'Monthly Scale: Status is scale zone', 'scale', simTest.status);
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {

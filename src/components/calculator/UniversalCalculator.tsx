@@ -7,6 +7,7 @@ import { TikTokIcon, ShopifyIcon, EtsyIcon, StripeIcon } from '../brand/Platform
 import { ReceiptDock } from './ReceiptDock';
 import { StackedBreakdownBar } from './StackedBreakdownBar';
 import { SensitivityMatrixTable } from './SensitivityMatrixTable';
+import { BreakEvenAdvancedEngine } from './BreakEvenAdvancedEngine';
 import { debouncedTrackCalculation, trackEvent } from '../../utils/analytics';
 import { RotateCcw, Link2, Copy, Check, Share2, ChevronDown, ChevronUp, Sliders, ArrowUpRight, ArrowRight } from 'lucide-react';
 
@@ -76,6 +77,15 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
     () => generateSensitivityMatrix(outputs.grossRevenue, outputs.grossProfitBeforeAds, outputs.breakEvenRoas),
     [outputs]
   );
+
+  const isBreakEvenTool = route.slug === 'break-even-roas-calculator' || route.slug === 'roas-calculator' || route.slug === 'dropshipping-profit-calculator';
+
+  const handleApplyPresetInputs = (presetInputs: Partial<CalculatorInputs>) => {
+    setInputs(prev => ({
+      ...prev,
+      ...presetInputs
+    }));
+  };
 
   // Track calculator usage with debounce
   useEffect(() => {
@@ -526,6 +536,19 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
           </button>
         </div>
       </div>
+
+      {/* 
+        BREAK-EVEN TARGET ROAS CUSHION, SCALE SIMULATOR & AD VERDICT
+        (High-demand power features for media buyers & founders)
+      */}
+      {isBreakEvenTool && (
+        <BreakEvenAdvancedEngine
+          inputs={inputs}
+          outputs={outputs}
+          currencySymbol={currencySymbol}
+          onApplyPreset={handleApplyPresetInputs}
+        />
+      )}
 
       {/* 
         IMAGE 3 SECTION: 

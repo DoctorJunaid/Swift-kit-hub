@@ -294,3 +294,153 @@ export function calculateAdCampaignMetrics(inputs: AdCampaignInputs): AdCampaign
     roas,
   };
 }
+
+/**
+ * Target Profit & ROAS Cushion Engine
+ * Calculates Target ROAS and Target CPA needed to achieve a specific net profit margin.
+ */
+export interface TargetProfitOutputs {
+  targetMarginPercent: number;
+  targetNetProfitPerUnit: number;
+  targetAllowableCpa: number;
+  targetRoas: number | null;
+  isAchievable: boolean;
+}
+
+export function calculateTargetProfitMetrics(
+  grossRevenue: number,
+  grossProfitBeforeAds: number,
+  targetMarginPercent: number
+): TargetProfitOutputs {
+  const rev = Math.max(0, grossRevenue);
+  const profitBeforeAds = Math.max(0, grossProfitBeforeAds);
+  const marginPct = Math.max(0, targetMarginPercent);
+
+  const targetNetProfitPerUnit = round2(rev * (marginPct / 100));
+  const targetAllowableCpa = round2(profitBeforeAds - targetNetProfitPerUnit);
+  const isAchievable = targetAllowableCpa > 0;
+
+  const targetRoas = isAchievable && targetAllowableCpa > 0
+    ? round2(rev / targetAllowableCpa)
+    : null;
+
+  return {
+    targetMarginPercent: marginPct,
+    targetNetProfitPerUnit,
+    targetAllowableCpa: Math.max(0, targetAllowableCpa),
+    targetRoas,
+    isAchievable,
+  };
+}
+
+/**
+ * Monthly Ad Spend & Revenue Scale Simulator
+ * Projects sales volume, gross revenue, net profit dollars, and POAS at a given ROAS.
+ */
+export interface ScaleSimulationOutputs {
+  monthlyAdSpend: number;
+  simulatedRoas: number;
+  estimatedOrders: number;
+  projectedGrossRevenue: number;
+  projectedGrossProfitBeforeAds: number;
+  projectedNetProfit: number;
+  projectedNetMarginPercent: number;
+  poas: number; // Profit on Ad Spend: Gross Profit Before Ads / Ad Spend
+  status: 'scale' | 'caution' | 'kill';
+  statusLabel: string;
+}
+
+export function simulateMonthlyScale(
+  monthlyAdSpend: number,
+  grossRevenuePerOrder: number,
+  grossProfitBeforeAdsPerOrder: number,
+  simulatedRoas: number
+): ScaleSimulationOutputs {
+  const spend = Math.max(0, monthlyAdSpend);
+  const revPerOrder = Math.max(0.01, grossRevenuePerOrder);
+  const profitBeforeAdsPerOrder = Math.max(0, grossProfitBeforeAdsPerOrder);
+  const roas = Math.max(0.1, simulatedRoas);
+
+  // Projected Gross Revenue = Monthly Spend * ROAS
+  const projectedGrossRevenue = round2(spend * roas);
+
+  // Estimated Orders = Projected Revenue / Revenue Per Order
+  const estimatedOrders = Math.max(0, Math.round(projectedGrossRevenue / revPerOrder));
+
+  // Projected Gross Profit Before Ads = Estimated Orders * Profit Before Ads Per Order
+  const projectedGrossProfitBeforeAds = round2(estimatedOrders * profitBeforeAdsPerOrder);
+
+  // Projected Net Profit = Gross Profit Before Ads - Monthly Ad Spend
+  const projectedNetProfit = round2(projectedGrossProfitBeforeAds - spend);
+
+  // Projected Net Margin %
+  const projectedNetMarginPercent = projectedGrossRevenue > 0
+    ? round2((projectedNetProfit / projectedGrossRevenue) * 100)
+    : 0;
+
+  // POAS = Gross Profit Before Ads / Ad Spend
+  const poas = spend > 0 ? round2(projectedGrossProfitBeforeAds / spend) : 0;
+
+  let status: 'scale' | 'caution' | 'kill' = 'kill';
+  let statusLabel = 'Losing Money — Below Break-Even Floor';
+
+  if (poas >= 1.35) {
+    status = 'scale';
+    statusLabel = 'Scale Zone — High Profit Efficiency (POAS > 1.35x)';
+  } else if (poas >= 1.0) {
+    status = 'caution';
+    statusLabel = 'Caution Zone — Covers Variable Costs, Tight Overhead';
+  }
+
+  return {
+    monthlyAdSpend: spend,
+    simulatedRoas: roas,
+    estimatedOrders,
+    projectedGrossRevenue,
+    projectedGrossProfitBeforeAds,
+    projectedNetProfit,
+    projectedNetMarginPercent,
+    poas,
+    status,
+    statusLabel,
+  };
+}
+
+/**
+ * Ad Campaign Traffic Light Rule
+ * Actionable decision guidance based on live Meta / TikTok CPA vs Kill Point CPA
+ */
+export interface AdVerdictOutputs {
+  status: 'kill' | 'caution' | 'scale';
+  badgeText: string;
+  recommendation: string;
+}
+
+export function getAdVerdict(
+  currentCpa: number,
+  maxAllowableCpa: number,
+  targetCpa: number
+): AdVerdictOutputs {
+  if (currentCpa > maxAllowableCpa) {
+    return {
+      status: 'kill',
+      badgeText: '🔴 KILL / PAUSE AD SET',
+      recommendation: `Your CPA ($${currentCpa.toFixed(2)}) exceeds your Break-Even Kill Point ($${maxAllowableCpa.toFixed(2)}). Every purchase is actively losing cash. Pause the ad or improve offer conversion.`,
+    };
+  }
+
+  if (currentCpa > targetCpa) {
+    return {
+      status: 'caution',
+      badgeText: '🟡 MARGIN SQUEEZE (MAINTAIN)',
+      recommendation: `Your CPA ($${currentCpa.toFixed(2)}) is between your Target ($${targetCpa.toFixed(2)}) and Kill Point ($${maxAllowableCpa.toFixed(2)}). You are profitable on unit economics but below your net target. Do not increase budget yet.`,
+    };
+  }
+
+  return {
+    status: 'scale',
+    badgeText: '🟢 SCALE ZONE (CLEAR TO INCREASE BUDGET)',
+    recommendation: `Your CPA ($${currentCpa.toFixed(2)}) is safely at or below your Target CPA ($${targetCpa.toFixed(2)}). You are generating your full desired net profit margin. Safe to scale daily ad budget by 20%.`,
+  };
+}
+

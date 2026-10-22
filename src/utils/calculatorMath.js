@@ -171,3 +171,132 @@ export function generateSensitivityMatrix(grossRevenue, grossProfitBeforeAds, ba
     };
   });
 }
+
+export function calculateReverseInvoice(
+  targetNetPayout,
+  processingFeePercent,
+  processingFeeFixed,
+  additionalFeePercent = 0
+) {
+  const net = Math.max(0, targetNetPayout);
+  const fixed = Math.max(0, processingFeeFixed);
+  const rate = (processingFeePercent + additionalFeePercent) / 100;
+
+  if (rate >= 1) {
+    return { targetGrossToInvoice: 0, totalFeeDeducted: 0, effectiveFeePercent: 100 };
+  }
+
+  const targetGross = round2((net + fixed) / (1 - rate));
+  const fee = round2(targetGross - net);
+  const effectivePct = targetGross > 0 ? round2((fee / targetGross) * 100) : 0;
+
+  return {
+    targetGrossToInvoice: targetGross,
+    totalFeeDeducted: fee,
+    effectiveFeePercent: effectivePct,
+  };
+}
+
+export function calculateAdCampaignMetrics(inputs) {
+  const spend = Math.max(0, inputs.adSpend);
+  const imp = Math.max(0, inputs.impressions);
+  const clicks = Math.max(0, inputs.clicks);
+  const orders = Math.max(0, inputs.orders);
+  const rev = Math.max(0, inputs.revenue);
+
+  const cpm = imp > 0 ? round2((spend / imp) * 1000) : 0;
+  const cpc = clicks > 0 ? round2(spend / clicks) : 0;
+  const ctr = imp > 0 ? round2((clicks / imp) * 100) : 0;
+  const conversionRate = clicks > 0 ? round2((orders / clicks) * 100) : 0;
+  const cpa = orders > 0 ? round2(spend / orders) : 0;
+  const aov = orders > 0 ? round2(rev / orders) : 0;
+  const roas = spend > 0 ? round2(rev / spend) : 0;
+
+  return {
+    cpm,
+    cpc,
+    ctr,
+    conversionRate,
+    cpa,
+    aov,
+    roas,
+  };
+}
+
+export function calculateTargetProfitMetrics(grossRevenue, grossProfitBeforeAds, targetMarginPercent) {
+  const rev = Math.max(0, grossRevenue);
+  const profitBeforeAds = Math.max(0, grossProfitBeforeAds);
+  const marginPct = Math.max(0, targetMarginPercent);
+  const targetNetProfitPerUnit = round2(rev * (marginPct / 100));
+  const targetAllowableCpa = round2(profitBeforeAds - targetNetProfitPerUnit);
+  const isAchievable = targetAllowableCpa > 0;
+  const targetRoas = isAchievable && targetAllowableCpa > 0 ? round2(rev / targetAllowableCpa) : null;
+  return {
+    targetMarginPercent: marginPct,
+    targetNetProfitPerUnit,
+    targetAllowableCpa: Math.max(0, targetAllowableCpa),
+    targetRoas,
+    isAchievable,
+  };
+}
+
+export function simulateMonthlyScale(monthlyAdSpend, grossRevenuePerOrder, grossProfitBeforeAdsPerOrder, simulatedRoas) {
+  const spend = Math.max(0, monthlyAdSpend);
+  const revPerOrder = Math.max(0.01, grossRevenuePerOrder);
+  const profitBeforeAdsPerOrder = Math.max(0, grossProfitBeforeAdsPerOrder);
+  const roas = Math.max(0.1, simulatedRoas);
+  const projectedGrossRevenue = round2(spend * roas);
+  const estimatedOrders = Math.max(0, Math.round(projectedGrossRevenue / revPerOrder));
+  const projectedGrossProfitBeforeAds = round2(estimatedOrders * profitBeforeAdsPerOrder);
+  const projectedNetProfit = round2(projectedGrossProfitBeforeAds - spend);
+  const projectedNetMarginPercent = projectedGrossRevenue > 0 ? round2((projectedNetProfit / projectedGrossRevenue) * 100) : 0;
+  const poas = spend > 0 ? round2(projectedGrossProfitBeforeAds / spend) : 0;
+
+  let status = 'kill';
+  let statusLabel = 'Losing Money — Below Break-Even Floor';
+  if (poas >= 1.35) {
+    status = 'scale';
+    statusLabel = 'Scale Zone — High Profit Efficiency (POAS > 1.35x)';
+  } else if (poas >= 1.0) {
+    status = 'caution';
+    statusLabel = 'Caution Zone — Covers Variable Costs, Tight Overhead';
+  }
+
+  return {
+    monthlyAdSpend: spend,
+    simulatedRoas: roas,
+    estimatedOrders,
+    projectedGrossRevenue,
+    projectedGrossProfitBeforeAds,
+    projectedNetProfit,
+    projectedNetMarginPercent,
+    poas,
+    status,
+    statusLabel,
+  };
+}
+
+export function getAdVerdict(currentCpa, maxAllowableCpa, targetCpa) {
+  if (currentCpa > maxAllowableCpa) {
+    return {
+      status: 'kill',
+      badgeText: '🔴 KILL / PAUSE AD SET',
+      recommendation: `Your CPA ($${currentCpa.toFixed(2)}) exceeds your Break-Even Kill Point ($${maxAllowableCpa.toFixed(2)}). Every purchase is actively losing cash. Pause the ad or improve offer conversion.`,
+    };
+  }
+
+  if (currentCpa > targetCpa) {
+    return {
+      status: 'caution',
+      badgeText: '🟡 MARGIN SQUEEZE (MAINTAIN)',
+      recommendation: `Your CPA ($${currentCpa.toFixed(2)}) is between your Target ($${targetCpa.toFixed(2)}) and Kill Point ($${maxAllowableCpa.toFixed(2)}). You are profitable on unit economics but below your net target. Do not increase budget yet.`,
+    };
+  }
+
+  return {
+    status: 'scale',
+    badgeText: '🟢 SCALE ZONE (CLEAR TO INCREASE BUDGET)',
+    recommendation: `Your CPA ($${currentCpa.toFixed(2)}) is safely at or below your Target CPA ($${targetCpa.toFixed(2)}). You are generating your full desired net profit margin. Safe to scale daily ad budget by 20%.`,
+  };
+}
+
