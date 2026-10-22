@@ -69,7 +69,7 @@ async function run() {
     mobile: false
   });
 
-  await new Promise(r => setTimeout(r, 1000));
+  await new Promise(r => setTimeout(r, 2500));
 
   // Screenshot hero section
   const heroShot = await send('Page.captureScreenshot', { format: 'png' });
