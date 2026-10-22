@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
-import { CATEGORIES } from '../../config/categories';
+import React, { useState, useMemo } from 'react';
+import { CATEGORIES, ToolItem } from '../../config/categories';
 import { HeroSection } from '../home/HeroSection';
+import { CategoryHeaderSvg } from '../common/CategoryHeaderSvg';
 import {
   ArrowRight,
+  ArrowUpRight,
   Search,
   ShieldCheck,
   Cpu,
@@ -11,8 +13,26 @@ import {
   Percent,
   Lock,
   Coins,
-  ChevronDown
+  ChevronDown,
+  LayoutGrid,
+  Clock,
+  Sparkles,
+  Filter
 } from 'lucide-react';
+
+/* --- CATEGORY SHORT LABELS FOR CLEAN 1-2 LINE PILLS --- */
+const CATEGORY_SHORT_NAMES: Record<string, string> = {
+  'marketing-advertising': 'Marketing & Ads',
+  'ecommerce-shopify': 'E-Commerce & Shopify',
+  'pdf-document-tools': 'PDF Tools',
+  'seo-webmaster-tools': 'SEO & Web',
+  'image-media-tools': 'Image & Media',
+  'developer-code-utilities': 'Development',
+  'social-media-growth-calculators': 'Social Media',
+  'finance-personal-calculators': 'Calculators',
+  'text-writing-tools': 'Text & Writing',
+  'converters-format-utilities': 'Converters',
+};
 
 /* --- TACTILE 3D ISOMETRIC CATEGORY ILLUSTRATIONS (Inspired by Kraving Mobile App Reference) --- */
 
@@ -709,26 +729,122 @@ const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
   );
 };
 
+/* --- INDIVIDUAL TOOL CARD COMPONENT FOR HOME EXPLORER --- */
+const HomePageToolCard: React.FC<{
+  tool: ToolItem;
+  categoryId: string;
+  categoryName: string;
+}> = ({ tool, categoryId, categoryName }) => {
+  const isLive = tool.status === 'live';
+
+  return (
+    <article className="bg-white rounded-[24px] p-5 sm:p-6 border border-slate-200/90 hover:border-slate-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group text-left">
+      <div>
+        {/* Top bar: Category SVG + Status Badge */}
+        <div className="flex items-center justify-between gap-2 mb-3.5">
+          <div className="flex items-center space-x-2">
+            <CategoryHeaderSvg categoryId={categoryId} className="w-7 h-7" />
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 truncate max-w-[120px]">
+              {CATEGORY_SHORT_NAMES[categoryId] || categoryName}
+            </span>
+          </div>
+
+          {isLive ? (
+            <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span>Live Tool</span>
+            </span>
+          ) : (
+            <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-medium shrink-0">
+              <Clock className="w-2.5 h-2.5 text-slate-400" />
+              <span>Preview</span>
+            </span>
+          )}
+        </div>
+
+        {/* Title */}
+        <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-2 leading-snug">
+          <a href={tool.path} className="hover:underline">
+            {tool.name}
+          </a>
+        </h4>
+
+        {/* Description */}
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3 mb-4">
+          {tool.description}
+        </p>
+      </div>
+
+      {/* Action CTA */}
+      <div className="pt-3 border-t border-slate-100 mt-2">
+        <a
+          href={tool.path}
+          className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center space-x-1.5 transition-all cursor-pointer ${
+            isLive
+              ? 'bg-[#1B1B1B] text-white hover:bg-[#3D3D3D] shadow-xs'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+          }`}
+        >
+          <span>{isLive ? 'Launch Calculator' : 'View Tool Specs'}</span>
+          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+        </a>
+      </div>
+    </article>
+  );
+};
+
 export const HomePage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeFilter, setActiveFilter] = useState<'all' | 'live' | 'upcoming'>('all');
+  const [selectedCategory, setSelectedCategory] = useState<string>('categories');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'live'>('all');
 
+  // Flatten all tools across all categories
+  const allTools = useMemo(() => {
+    return CATEGORIES.flatMap(cat =>
+      cat.tools.map(tool => ({
+        ...tool,
+        categoryId: cat.id,
+        categoryName: cat.name
+      }))
+    );
+  }, []);
 
-  const filteredCategories = CATEGORIES.filter(category => {
-    const matchesSearch =
-      category.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      category.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      category.tools.some(t => t.name.toLowerCase().includes(searchQuery.toLowerCase()));
+  const totalTools = allTools.length;
+  const totalLive = allTools.filter(t => t.status === 'live').length;
 
-    const liveCount = category.tools.filter(t => t.status === 'live').length;
+  // Active category object if a specific category pill is selected
+  const activeCategoryObj = useMemo(() => {
+    if (selectedCategory === 'categories') return null;
+    return CATEGORIES.find(c => c.id === selectedCategory) || null;
+  }, [selectedCategory]);
 
-    if (activeFilter === 'live') return matchesSearch && liveCount > 0;
-    if (activeFilter === 'upcoming') return matchesSearch && liveCount === 0;
-    return matchesSearch;
-  });
+  // Filter tools based on active category, search query, and status filter
+  const displayedTools = useMemo(() => {
+    return allTools.filter(tool => {
+      // 1. Category filter (if not on 'categories' suite overview)
+      if (selectedCategory !== 'categories' && tool.categoryId !== selectedCategory) {
+        return false;
+      }
 
-  const totalTools = CATEGORIES.reduce((acc, cat) => acc + cat.tools.length, 0);
-  const totalLive = CATEGORIES.reduce((acc, cat) => acc + cat.tools.filter(t => t.status === 'live').length, 0);
+      // 2. Status filter
+      if (statusFilter === 'live' && tool.status !== 'live') {
+        return false;
+      }
+
+      // 3. Search query
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase().trim();
+        const matchesName = tool.name.toLowerCase().includes(q);
+        const matchesDesc = tool.description.toLowerCase().includes(q);
+        const matchesCat = tool.categoryName.toLowerCase().includes(q);
+        if (!matchesName && !matchesDesc && !matchesCat) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  }, [allTools, selectedCategory, statusFilter, searchQuery]);
 
   return (
     <div className="w-full flex flex-col">
@@ -739,142 +855,329 @@ export const HomePage: React.FC = () => {
       <HeroSection />
 
       {/* ========================================================================= */}
-      {/* 2. 10 CATEGORY SUITES CATALOG (Redesigned Cards Inspired by Image 3)      */}
+      {/* 2. OUR TOOLS & CALCULATORS (Interactive Category Pills & Cards Explorer)  */}
       {/* ========================================================================= */}
-      <section id="suites-catalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <section id="suites-catalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 w-full">
         
-        {/* Section Heading & Filter Bar */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-slate-200">
+        {/* Section Heading */}
+        <div className="mb-8 pb-5 border-b border-slate-200 flex flex-col md:flex-row md:items-end justify-between gap-4 text-left">
           <div>
-            <div className="inline-flex items-center space-x-2 text-[11px] font-bold uppercase tracking-wider text-[#1B1B1B] mb-2">
+            <div className="inline-flex items-center space-x-2 text-[11px] font-bold uppercase tracking-wider text-[#1B1B1B] mb-1.5">
               <span className="w-2 h-2 rounded-full bg-[#1B1B1B]" />
-              <span>Full Suite Ecosystem Catalog</span>
+              <span>Interactive Utility Catalog</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">
-              Explore All 10 Category Suites
+              Our Tools & Calculators
             </h2>
-            <p className="text-sm text-slate-600 font-normal mt-1.5 max-w-2xl leading-relaxed">
-              Curated tool suites covering paid advertising attribution, document processing, marketplace fees, and web utilities.
+            <p className="text-sm text-slate-600 font-normal mt-1 max-w-2xl leading-relaxed">
+              Explore client-side calculators, conversion utilities, and media processors. Select a category below or search across all tools.
             </p>
           </div>
 
-          {/* Quick Metrics */}
-          <div className="flex items-center space-x-4 text-xs shrink-0 bg-white border border-slate-200/90 rounded-2xl px-5 py-3 shadow-sm">
-            <div>
-              <span className="block text-[10px] uppercase font-semibold text-slate-400">Suites</span>
-              <span className="text-base font-bold text-slate-900 tabular-nums">{CATEGORIES.length} Categories</span>
-            </div>
-            <div className="w-px h-8 bg-slate-200" />
-            <div>
-              <span className="block text-[10px] uppercase font-semibold text-slate-400">Active</span>
-              <span className="text-base font-bold text-[#1B1B1B] tabular-nums">{totalLive} Live Tools</span>
-            </div>
-            <div className="w-px h-8 bg-slate-200" />
-            <div>
-              <span className="block text-[10px] uppercase font-semibold text-slate-400">Catalog</span>
-              <span className="text-base font-bold text-slate-600 tabular-nums">{totalTools} Planned</span>
-            </div>
+          <div className="flex items-center space-x-3 text-xs text-slate-500 shrink-0">
+            <span className="inline-flex items-center space-x-1 font-semibold text-slate-900 bg-slate-100 px-3 py-1.5 rounded-full">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>{totalLive} Live Calculators</span>
+            </span>
+            <span className="text-slate-400">•</span>
+            <span>{totalTools} Total in Catalog</span>
           </div>
         </div>
 
-        {/* Filter Buttons & Search Input */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
-          <div className="flex items-center space-x-2" role="tablist">
+        {/* Category Pills Filter Bar (1 or 2 clean lines) */}
+        <div className="flex flex-col gap-4 mb-8">
+          
+          {/* 11 Filter Pills: Pill 1 = 'Categories' (Default), Pills 2–11 = Category Types */}
+          <div className="flex flex-wrap items-center gap-2" role="tablist">
+            
+            {/* Pill 1: Categories (Default View) */}
             <button
-              onClick={() => setActiveFilter('all')}
-              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                activeFilter === 'all'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300'
+              type="button"
+              onClick={() => {
+                setSelectedCategory('categories');
+                setSearchQuery('');
+              }}
+              className={`inline-flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                selectedCategory === 'categories'
+                  ? 'bg-[#1B1B1B] text-white shadow-sm ring-2 ring-[#1B1B1B]/20'
+                  : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
               }`}
             >
-              All Suites ({CATEGORIES.length})
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span>Categories</span>
+              <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                selectedCategory === 'categories' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+              }`}>
+                {CATEGORIES.length}
+              </span>
             </button>
-            <button
-              onClick={() => setActiveFilter('live')}
-              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                activeFilter === 'live'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300'
-              }`}
-            >
-              Live Tools ({CATEGORIES.filter(c => c.tools.some(t => t.status === 'live')).length})
-            </button>
-            <button
-              onClick={() => setActiveFilter('upcoming')}
-              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                activeFilter === 'upcoming'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300'
-              }`}
-            >
-              Roadmap Pipeline
-            </button>
+
+            {/* Pills 2–11: Category Suites */}
+            {CATEGORIES.map((cat) => {
+              const isSelected = selectedCategory === cat.id;
+              const shortName = CATEGORY_SHORT_NAMES[cat.id] || cat.name;
+
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(cat.id);
+                    setSearchQuery('');
+                  }}
+                  className={`inline-flex items-center space-x-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#1B1B1B] text-white shadow-sm ring-2 ring-[#1B1B1B]/20'
+                      : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                  }`}
+                >
+                  <CategoryHeaderSvg categoryId={cat.id} className="w-4 h-4" />
+                  <span>{shortName}</span>
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                    isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+                  }`}>
+                    {cat.tools.length}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="relative max-w-xs w-full">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search suites & calculators..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs bg-white border border-slate-200 rounded-full text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 shadow-2xs"
-            />
-          </div>
-        </div>
+          {/* Search + Live Filter Row */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+            <div className="relative flex-1 max-w-md">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder={
+                  selectedCategory === 'categories'
+                    ? "Search all 80+ tools & calculators..."
+                    : `Search in ${activeCategoryObj?.name || 'tools'}...`
+                }
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-8 py-2 text-xs bg-white border border-slate-200 rounded-full text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1B1B1B] shadow-2xs"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold p-1 cursor-pointer"
+                  aria-label="Clear search"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
 
-        {/* 10 Category Suite Cards Grid (Kraving-Style Rounded Tactile Cards) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filteredCategories.map((category) => {
-            const theme = getCategoryTheme(category);
-
-            return (
-              <article
-                key={category.id}
-                className={`relative rounded-[32px] sm:rounded-[36px] bg-gradient-to-br ${theme.gradient} border ${theme.border} p-7 sm:p-8 flex flex-col justify-between min-h-[460px] sm:min-h-[480px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left`}
+            <div className="flex items-center space-x-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setStatusFilter(prev => prev === 'live' ? 'all' : 'live')}
+                className={`inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                  statusFilter === 'live'
+                    ? 'bg-emerald-600 text-white border-emerald-700 shadow-xs'
+                    : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                }`}
               >
-                {/* Ambient Soft Glow Behind Card */}
-                <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+                <span className={`w-1.5 h-1.5 rounded-full ${statusFilter === 'live' ? 'bg-white' : 'bg-emerald-500 animate-pulse'}`} />
+                <span>Live Tools Only</span>
+                {statusFilter === 'live' && <span className="ml-1 text-[10px] font-bold">✓</span>}
+              </button>
 
-                {/* Top Section: Kicker Badge, Bold Heading, Small Description */}
-                <div className="relative z-10">
-                  <div className="flex items-center mb-3.5">
-                    <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${theme.badgeBg}`}>
-                      {theme.kicker}
-                    </span>
+              <a
+                href="/tools"
+                className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-full text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 hover:text-slate-900 transition-colors"
+              >
+                <span>Full Directory</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Dynamic Display Area: Categories Suites Overview VS Category Tool Cards */}
+        {selectedCategory === 'categories' && !searchQuery.trim() && statusFilter === 'all' ? (
+          
+          /* 1. Default View: 10 Category Suite Cards with Direct "View Tools" CTA */
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {CATEGORIES.map((category) => {
+              const theme = getCategoryTheme(category);
+              const liveInCat = category.tools.filter(t => t.status === 'live').length;
+
+              return (
+                <article
+                  key={category.id}
+                  className={`relative rounded-[32px] sm:rounded-[36px] bg-gradient-to-br ${theme.gradient} border ${theme.border} p-7 sm:p-8 flex flex-col justify-between min-h-[460px] sm:min-h-[480px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left`}
+                >
+                  {/* Ambient Soft Glow Behind Card */}
+                  <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+
+                  {/* Top Section: Kicker Badge, Bold Heading, Small Description */}
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between mb-3.5">
+                      <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${theme.badgeBg}`}>
+                        {theme.kicker}
+                      </span>
+                      {liveInCat > 0 && (
+                        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[9px] font-bold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          <span>{liveInCat} Live</span>
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="text-2xl sm:text-[28px] font-extrabold text-white tracking-tight leading-snug">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedCategory(category.id)}
+                        className="hover:underline text-left cursor-pointer"
+                      >
+                        {theme.heading}
+                      </button>
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-white/80 font-normal leading-relaxed mt-2.5">
+                      {category.description}
+                    </p>
                   </div>
 
-                  <h3 className="text-2xl sm:text-[28px] font-extrabold text-white tracking-tight leading-snug">
-                    <a href={category.path} className="hover:underline">
-                      {theme.heading}
-                    </a>
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-white/80 font-normal leading-relaxed mt-2.5">
-                    {category.description}
-                  </p>
-                </div>
-
-                {/* Center Section: Tactile 3D Illustration */}
-                <div className="my-6 flex items-center justify-center relative z-10 transform group-hover:scale-105 transition-transform duration-300">
-                  <CategoryArtwork categoryId={category.id} />
-                </div>
-
-                {/* Bottom Section: High-Contrast White Pill CTA Button (Kraving-Style) */}
-                <div className="relative z-10 pt-2">
-                  <a
-                    href={category.path}
-                    className="w-full py-3.5 px-6 rounded-full bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 cursor-pointer group-hover:shadow-white/20"
+                  {/* Center Section: Tactile 3D Illustration */}
+                  <div
+                    onClick={() => setSelectedCategory(category.id)}
+                    className="my-6 flex items-center justify-center relative z-10 transform group-hover:scale-105 transition-transform duration-300 cursor-pointer"
                   >
-                    <span>{theme.ctaText}</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    <CategoryArtwork categoryId={category.id} />
+                  </div>
+
+                  {/* Bottom Section: View Tools Button (switches pill to category) + Hub Page Link */}
+                  <div className="relative z-10 pt-2 flex items-center space-x-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCategory(category.id)}
+                      className="flex-1 py-3 px-5 rounded-full bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 cursor-pointer group-hover:shadow-white/20"
+                    >
+                      <span>Explore {category.tools.length} Tools</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </button>
+                    <a
+                      href={category.path}
+                      title={`Visit ${category.name} Hub`}
+                      className="p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer shrink-0"
+                      aria-label={`Visit ${category.name} Hub`}
+                    >
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+        ) : (
+
+          /* 2. Specific Category Selected OR Filter/Search Active: Show Tool Cards */
+          <div>
+            {/* Category Context Banner when a specific category is selected */}
+            {activeCategoryObj && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 p-5 rounded-2xl bg-slate-50 border border-slate-200/90 text-left">
+                <div className="flex items-center space-x-3.5">
+                  <CategoryHeaderSvg categoryId={activeCategoryObj.id} className="w-10 h-10 shrink-0" />
+                  <div>
+                    <div className="flex items-center space-x-2.5">
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                        {activeCategoryObj.name}
+                      </h3>
+                      <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold">
+                        {displayedTools.length} Tools
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                      {activeCategoryObj.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center space-x-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory('categories');
+                      setSearchQuery('');
+                      setStatusFilter('all');
+                    }}
+                    className="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors cursor-pointer"
+                  >
+                    ← All Categories
+                  </button>
+                  <a
+                    href={activeCategoryObj.path}
+                    className="px-3.5 py-1.5 rounded-xl bg-[#1B1B1B] text-white text-xs font-bold hover:bg-[#3D3D3D] transition-colors"
+                  >
+                    Category Hub →
                   </a>
                 </div>
-              </article>
-            );
-          })}
-        </div>
+              </div>
+            )}
+
+            {/* Filter Summary when searching or filtering on Categories view */}
+            {!activeCategoryObj && (
+              <div className="flex items-center justify-between mb-6 text-xs text-slate-600">
+                <span>
+                  Showing <strong className="text-slate-900">{displayedTools.length}</strong> matching tools
+                  {searchQuery && <> for "<strong>{searchQuery}</strong>"</>}
+                  {statusFilter === 'live' && ' (Live Only)'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setStatusFilter('all');
+                  }}
+                  className="font-semibold text-slate-700 hover:text-black hover:underline cursor-pointer"
+                >
+                  Reset Filter
+                </button>
+              </div>
+            )}
+
+            {/* Tool Cards Grid */}
+            {displayedTools.length === 0 ? (
+              <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center max-w-lg mx-auto shadow-xs my-8">
+                <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-4 text-slate-500">
+                  <Search className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 mb-1">No matching tools found</h3>
+                <p className="text-xs text-slate-500 mb-6">
+                  No tools found matching your current filter. Try adjusting your search query or reset filters.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setStatusFilter('all');
+                    setSelectedCategory('categories');
+                  }}
+                  className="px-4 py-2 rounded-full bg-[#1B1B1B] text-white text-xs font-bold hover:bg-[#3D3D3D] transition-colors cursor-pointer"
+                >
+                  View All Categories
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+                {displayedTools.map((tool) => (
+                  <HomePageToolCard
+                    key={tool.id}
+                    tool={tool}
+                    categoryId={tool.categoryId}
+                    categoryName={tool.categoryName}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </section>
 
       {/* ========================================================================= */}
