@@ -75,9 +75,11 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
         monthlySpend,
         outputs.grossRevenue,
         outputs.rawGrossProfitBeforeAds ?? outputs.grossProfitBeforeAds,
-        targetMetrics.targetRoas || outputs.breakEvenRoas || 2.0
+        targetMetrics.isAchievable && targetMetrics.targetRoas !== null
+          ? targetMetrics.targetRoas
+          : (outputs.breakEvenRoas ?? outputs.actualRoas ?? 2.0)
       ),
-    [monthlySpend, outputs.grossRevenue, outputs.rawGrossProfitBeforeAds, outputs.grossProfitBeforeAds, targetMetrics.targetRoas, outputs.breakEvenRoas]
+    [monthlySpend, outputs.grossRevenue, outputs.rawGrossProfitBeforeAds, outputs.grossProfitBeforeAds, targetMetrics.isAchievable, targetMetrics.targetRoas, outputs.breakEvenRoas, outputs.actualRoas]
   );
 
   // Derived Live Ad Verdict
@@ -206,6 +208,14 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
   };
 
   const handleCopyMediaPlan = () => {
+    const isKillNegative = outputs.grossProfitBeforeAds <= 0;
+    const killPointText = isKillNegative
+      ? `No viable CPA (Negative unit contribution before ads: -${formatCurrency(Math.abs(outputs.grossProfitBeforeAds), currencySymbol)})`
+      : `CPA > ${formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)} (Break-Even ROAS: ${formatMultiplier(outputs.breakEvenRoas)})`;
+    const targetPointText = targetMetrics.isAchievable && targetMetrics.targetAllowableCpa !== null
+      ? `CPA ≤ ${formatCurrency(targetMetrics.targetAllowableCpa, currencySymbol)} (Target ROAS: ${formatMultiplier(targetMetrics.targetRoas)})`
+      : `N/A — Desired ${targetMargin}% margin is unattainable with current unit contribution.`;
+
     const text = `🎯 MEDIA BUYING GUARDRAILS & TARGET ROAS BRIEF
 ────────────────────────────────────────
 • Product Price: ${formatCurrency(outputs.grossRevenue, currencySymbol)}
@@ -213,13 +223,13 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
 • Effective Platform Take-Rate: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${formatPercent(outputs.effectiveTakeRatePercent)})
 
 🚨 AD CAMPAIGN RULES:
-1. Hard Kill Point: CPA > ${formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)} (Break-Even ROAS: ${formatMultiplier(outputs.breakEvenRoas)})
-   ➔ If Cost Per Purchase exceeds ${formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}, KILL OR PAUSE THE AD SET.
-2. Target Scale Point: CPA ≤ ${formatCurrency(targetMetrics.targetAllowableCpa, currencySymbol)} (Target ROAS: ${formatMultiplier(targetMetrics.targetRoas)})
-   ➔ Delivers desired ${targetMargin}% Net Profit Margin (${formatCurrency(targetMetrics.targetNetProfitPerUnit, currencySymbol)}/unit).
-   ➔ CPA is within modeled target cap. When scaling, evaluate marginal CPA and blended store performance to verify incremental profitability.
+1. Hard Kill Point: ${killPointText}
+   ➔ ${isKillNegative ? 'STOP ADS: Every sale loses money before advertising. Increase price or reduce costs.' : `If Cost Per Purchase exceeds ${formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}, KILL OR PAUSE THE AD SET.`}
+2. Target Scale Point: ${targetPointText}
+   ➔ ${targetMetrics.isAchievable ? `Delivers desired ${targetMargin}% Net Profit Margin (${formatCurrency(targetMetrics.targetNetProfitPerUnit, currencySymbol)}/unit). When scaling, evaluate marginal CPA and blended store performance to verify incremental profitability.` : (targetMetrics.unachievableReason || 'Target margin cannot be achieved.')}
 
 📊 MONTHLY BUDGET PROJECTION (${formatCurrency(monthlySpend, currencySymbol)} Ad Spend):
+• Status: ${simulation.statusLabel}
 • Est. Orders Needed: ${simulation.estimatedOrders.toLocaleString()} orders
 • Projected Revenue: ${formatCurrency(simulation.projectedGrossRevenue, currencySymbol)}
 • Projected Net Profit: ${formatCurrency(simulation.projectedNetProfit, currencySymbol)} (${formatPercent(simulation.projectedNetMarginPercent)} Net Margin)
@@ -384,10 +394,17 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
                   Break-Even Floor (0% Profit)
                 </div>
                 <div className="text-2xl font-semibold text-slate-900 tabular-nums">
-                  {formatMultiplier(outputs.breakEvenRoas)}
+                  {outputs.breakEvenRoas !== null ? formatMultiplier(outputs.breakEvenRoas) : 'N/A'}
                 </div>
                 <div className="text-xs text-slate-500 mt-1">
-                  Kill Point CPA: <span className="font-medium text-slate-700">{formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}</span>
+                  Kill Point CPA:{' '}
+                  {outputs.grossProfitBeforeAds > 0 ? (
+                    <span className="font-medium text-slate-700">{formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}</span>
+                  ) : (
+                    <span className="font-medium text-crimson-600">
+                      No viable CPA (loss pre-ads: -{formatCurrency(Math.abs(outputs.grossProfitBeforeAds), currencySymbol)})
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -396,20 +413,32 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
                   Target ROAS ({targetMargin}% Net Profit)
                 </div>
                 <div className="text-2xl font-semibold text-amber-700 tabular-nums">
-                  {formatMultiplier(targetMetrics.targetRoas)}
+                  {targetMetrics.targetRoas !== null ? formatMultiplier(targetMetrics.targetRoas) : 'N/A'}
                 </div>
                 <div className="text-xs text-amber-800 mt-1">
-                  Target Max CPA: <span className="font-semibold text-amber-900">{formatCurrency(targetMetrics.targetAllowableCpa, currencySymbol)}</span>
+                  Target Max CPA:{' '}
+                  {targetMetrics.targetAllowableCpa !== null ? (
+                    <span className="font-semibold text-amber-900">{formatCurrency(targetMetrics.targetAllowableCpa, currencySymbol)}</span>
+                  ) : (
+                    <span className="font-semibold text-crimson-700">N/A</span>
+                  )}
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-light">
-            <span>Required net profit per order:</span>
-            <span className="font-semibold text-slate-800 tabular-nums">
-              +{formatCurrency(targetMetrics.targetNetProfitPerUnit, currencySymbol)}
-            </span>
+          <div className="pt-4 mt-4 border-t border-slate-100 flex flex-col gap-1.5 text-xs text-slate-500 font-light">
+            <div className="flex items-center justify-between">
+              <span>Required net profit per order:</span>
+              <span className="font-semibold text-slate-800 tabular-nums">
+                +{formatCurrency(targetMetrics.targetNetProfitPerUnit, currencySymbol)}
+              </span>
+            </div>
+            {targetMetrics.unachievableReason && (
+              <div className="text-[11px] text-amber-900 bg-amber-50/90 border border-amber-200/80 rounded-lg p-2.5 mt-1 leading-relaxed">
+                <strong>Target Unattainable:</strong> {targetMetrics.unachievableReason}
+              </div>
+            )}
           </div>
         </div>
 
@@ -506,6 +535,19 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
           />
         </div>
 
+        {/* Unprofitable / Negative Pre-Ad Contribution Banner */}
+        {(outputs.rawGrossProfitBeforeAds ?? outputs.grossProfitBeforeAds) <= 0 && (
+          <div className="mt-4 p-4 rounded-xl bg-crimson-50 border border-crimson-200 text-crimson-900 text-xs">
+            <div className="font-semibold flex items-center gap-1.5 mb-1 text-sm text-crimson-800">
+              <span>⚠️ Structurally Unprofitable Campaign</span>
+            </div>
+            <p className="leading-relaxed text-crimson-700">
+              Unit contribution before advertising is negative (-{formatCurrency(Math.abs(outputs.rawGrossProfitBeforeAds ?? outputs.grossProfitBeforeAds), currencySymbol)}/order). 
+              Every additional order generated adds directly to monthly net losses. Increasing ad budget or achieving higher ROAS cannot repair negative pre-ad unit economics — price must be increased or COGS/fulfillment reduced.
+            </p>
+          </div>
+        )}
+
         {/* 4 Simulation Metric Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-6">
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
@@ -528,7 +570,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
               {formatCurrency(simulation.projectedGrossRevenue, currencySymbol)}
             </div>
             <div className="text-[11px] text-slate-500 mt-1">
-              At {formatMultiplier(simulation.simulatedRoas)} Target ROAS
+              At {formatMultiplier(simulation.simulatedRoas)} {targetMetrics.isAchievable ? 'Target' : 'Simulated'} ROAS
             </div>
           </div>
 

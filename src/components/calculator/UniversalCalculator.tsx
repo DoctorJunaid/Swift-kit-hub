@@ -524,10 +524,16 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       Kill Point CPA
                     </div>
                     <div className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
-                      {formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}
+                      {outputs.grossProfitBeforeAds > 0 ? (
+                        formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)
+                      ) : (
+                        <span className="text-crimson-600 text-sm font-semibold">No viable CPA</span>
+                      )}
                     </div>
                     <div className="text-[10px] text-slate-500 mt-0.5">
-                      Max allowable ad cost per sale
+                      {outputs.grossProfitBeforeAds > 0
+                        ? 'Max allowable ad cost per sale'
+                        : `Loss pre-ads: -${formatCurrency(Math.abs(outputs.grossProfitBeforeAds), currencySymbol)}`}
                     </div>
                   </div>
 
@@ -536,10 +542,12 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       POAS (Contribution Margin ÷ Ad Spend)
                     </div>
                     <div className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
-                      {inputs.adSpendCpa > 0 ? (outputs.grossProfitBeforeAds / inputs.adSpendCpa).toFixed(2) + 'x' : 'N/A'}
+                      {outputs.grossProfitBeforeAds <= 0 ? 'N/A' : (inputs.adSpendCpa > 0 ? (outputs.grossProfitBeforeAds / inputs.adSpendCpa).toFixed(2) + 'x' : 'N/A')}
                     </div>
                     <div className="text-[10px] text-slate-500 mt-0.5 font-light">
-                      {inputs.adSpendCpa > 0 && outputs.grossProfitBeforeAds >= inputs.adSpendCpa
+                      {outputs.grossProfitBeforeAds <= 0
+                        ? 'Negative pre-ad contribution'
+                        : inputs.adSpendCpa > 0 && outputs.grossProfitBeforeAds >= inputs.adSpendCpa
                         ? '≥1.0x (Contribution exceeds ad spend)'
                         : '<1.0x (Ad spend exceeds contribution)'}
                     </div>

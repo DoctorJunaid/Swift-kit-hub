@@ -139,17 +139,8 @@ export function calculateOrderMetrics(inputs) {
 }
 
 export function generateSensitivityMatrix(grossRevenue, grossProfitBeforeAds, baseBreakEvenRoas) {
-  if (grossRevenue <= 0 || grossProfitBeforeAds <= 0) {
-    return [
-      {
-        scenarioName: 'Unprofitable Floor',
-        simulatedRoas: 1.0,
-        impliedCpa: grossRevenue,
-        netProfit: round2(grossProfitBeforeAds - grossRevenue),
-        netMarginPercent: -100,
-        status: 'loss',
-      },
-    ];
+  if (grossRevenue <= 0 || grossProfitBeforeAds <= 0 || baseBreakEvenRoas === null) {
+    return [];
   }
 
   const be = baseBreakEvenRoas || round2(grossRevenue / grossProfitBeforeAds);
@@ -254,27 +245,36 @@ export function calculateAdCampaignMetrics(inputs) {
 
 export function calculateTargetProfitMetrics(grossRevenue, grossProfitBeforeAds, targetMarginPercent) {
   const rev = Math.max(0, grossRevenue);
-  const profitBeforeAds = Math.max(0, grossProfitBeforeAds);
+  const profitBeforeAds = grossProfitBeforeAds;
   const marginPct = Math.max(0, targetMarginPercent);
   const rawTargetNetProfitPerUnit = rev * (marginPct / 100);
   const targetNetProfitPerUnit = round2(rawTargetNetProfitPerUnit);
   const rawTargetAllowableCpa = profitBeforeAds - rawTargetNetProfitPerUnit;
   const targetAllowableCpa = round2(rawTargetAllowableCpa);
-  const isAchievable = rawTargetAllowableCpa > 0;
-  const targetRoas = isAchievable && rawTargetAllowableCpa > 0 ? round2(rev / rawTargetAllowableCpa) : null;
+  const isAchievable = profitBeforeAds > 0 && targetAllowableCpa > 0;
+
+  let unachievableReason;
+  if (profitBeforeAds <= 0) {
+    unachievableReason = 'Unit contribution before advertising is negative or zero. Every sale produces a loss before any ad spend.';
+  } else if (!isAchievable) {
+    unachievableReason = `Desired net profit ($${targetNetProfitPerUnit.toFixed(2)}) exceeds available pre-ad contribution ($${profitBeforeAds.toFixed(2)}).`;
+  }
+
+  const targetRoas = isAchievable && targetAllowableCpa > 0 ? round2(rev / targetAllowableCpa) : null;
   return {
     targetMarginPercent: marginPct,
     targetNetProfitPerUnit,
-    targetAllowableCpa: Math.max(0, targetAllowableCpa),
+    targetAllowableCpa: isAchievable ? targetAllowableCpa : null,
     targetRoas,
     isAchievable,
+    unachievableReason,
   };
 }
 
 export function simulateMonthlyScale(monthlyAdSpend, grossRevenuePerOrder, grossProfitBeforeAdsPerOrder, simulatedRoas) {
   const spend = Math.max(0, monthlyAdSpend);
   const revPerOrder = Math.max(0.01, grossRevenuePerOrder);
-  const profitBeforeAdsPerOrder = Math.max(0, grossProfitBeforeAdsPerOrder);
+  const profitBeforeAdsPerOrder = grossProfitBeforeAdsPerOrder;
   const roas = Math.max(0.1, simulatedRoas);
   const rawRevenue = spend * roas;
   const estimatedOrders = Math.max(0, Math.round(rawRevenue / revPerOrder));
@@ -290,7 +290,10 @@ export function simulateMonthlyScale(monthlyAdSpend, grossRevenuePerOrder, gross
 
   let status = 'kill';
   let statusLabel = 'Losing Money — Below Break-Even Floor';
-  if (poas >= 1.35) {
+  if (profitBeforeAdsPerOrder <= 0) {
+    status = 'kill';
+    statusLabel = 'Structurally Unprofitable — Negative pre-ad contribution. Scaling spend accelerates net losses.';
+  } else if (poas >= 1.35) {
     status = 'scale';
     statusLabel = 'Scale Zone — High Profit Efficiency (POAS > 1.35x)';
   } else if (poas >= 1.0) {
@@ -313,6 +316,14 @@ export function simulateMonthlyScale(monthlyAdSpend, grossRevenuePerOrder, gross
 }
 
 export function getAdVerdict(currentCpa, maxAllowableCpa, targetCpa) {
+  if (maxAllowableCpa <= 0) {
+    return {
+      status: 'kill',
+      badgeText: '🔴 NEGATIVE PRE-AD CONTRIBUTION',
+      recommendation: `Your unit economics are negative before advertising (pre-ad contribution: -$${Math.abs(maxAllowableCpa).toFixed(2)}). Every sale loses money even with $0 ad spend. Increase price or reduce COGS/fulfillment costs before running ads.`,
+    };
+  }
+
   if (currentCpa > maxAllowableCpa) {
     return {
       status: 'kill',
@@ -321,11 +332,13 @@ export function getAdVerdict(currentCpa, maxAllowableCpa, targetCpa) {
     };
   }
 
-  if (currentCpa > targetCpa) {
+  if (targetCpa === null || currentCpa > targetCpa) {
     return {
       status: 'caution',
       badgeText: '🟡 MARGIN SQUEEZE (MAINTAIN)',
-      recommendation: `Your CPA ($${currentCpa.toFixed(2)}) is between your Target ($${targetCpa.toFixed(2)}) and Kill Point ($${maxAllowableCpa.toFixed(2)}). You are profitable on unit economics but below your net target. Do not increase budget yet.`,
+      recommendation: targetCpa === null
+        ? `Desired net margin is unattainable with current unit contribution ($${maxAllowableCpa.toFixed(2)}). You are profitable on unit economics but cannot achieve this margin target.`
+        : `Your CPA ($${currentCpa.toFixed(2)}) is between your Target ($${targetCpa.toFixed(2)}) and Kill Point ($${maxAllowableCpa.toFixed(2)}). You are profitable on unit economics but below your net target. Do not increase budget yet.`,
     };
   }
 

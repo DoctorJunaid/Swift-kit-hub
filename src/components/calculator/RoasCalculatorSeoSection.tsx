@@ -65,7 +65,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
   const shippingVal = inputs?.shippingCost ?? shippingCost;
   const processingVal = outputs?.totalPlatformFees ?? processingFee;
   const grossProfitVal = outputs?.grossProfitBeforeAds ?? grossProfitBeforeAds;
-  const safeBreakEven = outputs?.breakEvenRoas ?? (breakEvenRoas && breakEvenRoas > 0 ? breakEvenRoas : 1.68);
+  const safeBreakEven = outputs ? outputs.breakEvenRoas : (breakEvenRoas && breakEvenRoas > 0 ? breakEvenRoas : null);
   const currentRoas = outputs?.actualRoas ?? (cpaVal > 0 ? round2(priceVal / cpaVal) : 0);
   const netProfitPerUnit = outputs?.netProfit ?? netProfit ?? round2(grossProfitVal - cpaVal);
   const netMarginPercentVal = outputs?.netMarginPercent ?? netMarginPercent ?? (priceVal > 0 ? round2((netProfitPerUnit / priceVal) * 100) : 0);
@@ -311,9 +311,15 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
             <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">
               <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Kill-Point CPA</div>
               <div className="text-lg sm:text-xl font-bold text-white mt-0.5 tabular-nums">
-                {formatCurrency(grossProfitBeforeAds, currencySymbol)}
+                {grossProfitVal > 0 ? (
+                  formatCurrency(grossProfitVal, currencySymbol)
+                ) : (
+                  <span className="text-rose-400 text-sm font-semibold">No viable CPA</span>
+                )}
               </div>
-              <div className="text-[10px] text-slate-400 mt-1">Max allowable acquisition</div>
+              <div className="text-[10px] text-slate-400 mt-1">
+                {grossProfitVal > 0 ? 'Max allowable acquisition' : `Pre-ad loss: -${formatCurrency(Math.abs(grossProfitVal), currencySymbol)}`}
+              </div>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">
@@ -321,7 +327,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               <div className="text-lg sm:text-xl font-bold text-white mt-0.5 tabular-nums">
                 {formatMultiplier(currentRoas)}
               </div>
-              <div className="text-[10px] text-slate-400 mt-1">At {formatCurrency(cpa, currencySymbol)} CPA</div>
+              <div className="text-[10px] text-slate-400 mt-1">At {formatCurrency(cpaVal, currencySymbol)} CPA</div>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">

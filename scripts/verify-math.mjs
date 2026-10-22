@@ -97,20 +97,35 @@ function calculateReverseInvoice(targetNetPayout, processingFeePercent, processi
 
 function calculateTargetProfitMetrics(grossRevenue, grossProfitBeforeAds, targetMarginPercent) {
   const rev = Math.max(0, grossRevenue);
-  const profitBeforeAds = Math.max(0, grossProfitBeforeAds);
+  const profitBeforeAds = grossProfitBeforeAds;
   const marginPct = Math.max(0, targetMarginPercent);
   const rawTargetNetProfitPerUnit = rev * (marginPct / 100);
   const targetNetProfitPerUnit = round2(rawTargetNetProfitPerUnit);
   const rawTargetAllowableCpa = profitBeforeAds - rawTargetNetProfitPerUnit;
   const targetAllowableCpa = round2(rawTargetAllowableCpa);
-  const isAchievable = rawTargetAllowableCpa > 0;
-  const targetRoas = isAchievable && rawTargetAllowableCpa > 0 ? round2(rev / rawTargetAllowableCpa) : null;
-  return { targetMarginPercent: marginPct, targetNetProfitPerUnit, targetAllowableCpa: Math.max(0, targetAllowableCpa), targetRoas, isAchievable };
+  const isAchievable = profitBeforeAds > 0 && targetAllowableCpa > 0;
+
+  let unachievableReason;
+  if (profitBeforeAds <= 0) {
+    unachievableReason = 'Unit contribution before advertising is negative or zero. Every sale produces a loss before any ad spend.';
+  } else if (!isAchievable) {
+    unachievableReason = `Desired net profit ($${targetNetProfitPerUnit.toFixed(2)}) exceeds available pre-ad contribution ($${profitBeforeAds.toFixed(2)}).`;
+  }
+
+  const targetRoas = isAchievable && targetAllowableCpa > 0 ? round2(rev / targetAllowableCpa) : null;
+  return {
+    targetMarginPercent: marginPct,
+    targetNetProfitPerUnit,
+    targetAllowableCpa: isAchievable ? targetAllowableCpa : null,
+    targetRoas,
+    isAchievable,
+    unachievableReason,
+  };
 }
 
 function generateSensitivityMatrix(grossRevenue, grossProfitBeforeAds, baseBreakEvenRoas) {
-  if (grossRevenue <= 0 || grossProfitBeforeAds <= 0) {
-    return [{ scenarioName: 'Unprofitable Floor', simulatedRoas: 1.0, impliedCpa: grossRevenue, netProfit: round2(grossProfitBeforeAds - grossRevenue), netMarginPercent: -100, status: 'loss' }];
+  if (grossRevenue <= 0 || grossProfitBeforeAds <= 0 || baseBreakEvenRoas === null) {
+    return [];
   }
   const be = baseBreakEvenRoas || (grossRevenue / grossProfitBeforeAds);
   const scenarios = [
@@ -141,7 +156,7 @@ function generateSensitivityMatrix(grossRevenue, grossProfitBeforeAds, baseBreak
 function simulateMonthlyScale(monthlyAdSpend, grossRevenuePerOrder, grossProfitBeforeAdsPerOrder, simulatedRoas) {
   const spend = Math.max(0, monthlyAdSpend);
   const revPerOrder = Math.max(0.01, grossRevenuePerOrder);
-  const profitBeforeAdsPerOrder = Math.max(0, grossProfitBeforeAdsPerOrder);
+  const profitBeforeAdsPerOrder = grossProfitBeforeAdsPerOrder;
   const roas = Math.max(0.1, simulatedRoas);
   const rawRevenue = spend * roas;
   const estimatedOrders = Math.max(0, Math.round(rawRevenue / revPerOrder));
@@ -154,9 +169,63 @@ function simulateMonthlyScale(monthlyAdSpend, grossRevenuePerOrder, grossProfitB
   const projectedNetMarginPercent = rawGrossRevenue > 0 ? round2((rawNetProfit / rawGrossRevenue) * 100) : 0;
   const poas = spend > 0 ? round2(rawGrossProfitBeforeAds / spend) : 0;
   let status = 'kill';
-  if (poas >= 1.35) status = 'scale';
-  else if (poas >= 1.0) status = 'caution';
-  return { monthlyAdSpend: spend, simulatedRoas: roas, estimatedOrders, projectedGrossRevenue, projectedGrossProfitBeforeAds, projectedNetProfit, projectedNetMarginPercent, poas, status };
+  let statusLabel = 'Losing Money — Below Break-Even Floor';
+  if (profitBeforeAdsPerOrder <= 0) {
+    status = 'kill';
+    statusLabel = 'Structurally Unprofitable — Negative pre-ad contribution. Scaling spend accelerates net losses.';
+  } else if (poas >= 1.35) {
+    status = 'scale';
+    statusLabel = 'Scale Zone — High Profit Efficiency (POAS > 1.35x)';
+  } else if (poas >= 1.0) {
+    status = 'caution';
+    statusLabel = 'Caution Zone — Covers Variable Costs, Tight Overhead';
+  }
+  return {
+    monthlyAdSpend: spend,
+    simulatedRoas: roas,
+    estimatedOrders,
+    projectedGrossRevenue,
+    projectedGrossProfitBeforeAds,
+    projectedNetProfit,
+    projectedNetMarginPercent,
+    poas,
+    status,
+    statusLabel,
+  };
+}
+
+function getAdVerdict(currentCpa, maxAllowableCpa, targetCpa) {
+  if (maxAllowableCpa <= 0) {
+    return {
+      status: 'kill',
+      badgeText: '🔴 NEGATIVE PRE-AD CONTRIBUTION',
+      recommendation: `Your unit economics are negative before advertising (pre-ad contribution: -$${Math.abs(maxAllowableCpa).toFixed(2)}). Every sale loses money even with $0 ad spend. Increase price or reduce COGS/fulfillment costs before running ads.`,
+    };
+  }
+
+  if (currentCpa > maxAllowableCpa) {
+    return {
+      status: 'kill',
+      badgeText: '🔴 KILL / PAUSE AD SET',
+      recommendation: `Your CPA ($${currentCpa.toFixed(2)}) exceeds your modeled Break-Even Kill Point ($${maxAllowableCpa.toFixed(2)}), resulting in an estimated net loss per acquisition based on your entered costs. Consider pausing the ad or improving conversion.`,
+    };
+  }
+
+  if (targetCpa === null || currentCpa > targetCpa) {
+    return {
+      status: 'caution',
+      badgeText: '🟡 MARGIN SQUEEZE (MAINTAIN)',
+      recommendation: targetCpa === null
+        ? `Desired net margin is unattainable with current unit contribution ($${maxAllowableCpa.toFixed(2)}). You are profitable on unit economics but cannot achieve this margin target.`
+        : `Your CPA ($${currentCpa.toFixed(2)}) is between your Target ($${targetCpa.toFixed(2)}) and Kill Point ($${maxAllowableCpa.toFixed(2)}). You are profitable on unit economics but below your net target. Do not increase budget yet.`,
+    };
+  }
+
+  return {
+    status: 'scale',
+    badgeText: '🟢 TARGET ZONE (WITHIN MODELED CAP)',
+    recommendation: `Your current CPA ($${currentCpa.toFixed(2)}) is within your modeled Target CPA cap ($${targetCpa.toFixed(2)}). When considering budget increases, evaluate marginal CPA and blended store performance closely, as ad fatigue and audience saturation can reduce incremental efficiency.`,
+  };
 }
 
 let passed = 0;
@@ -521,6 +590,68 @@ function formatCurrency(num, symbol = '$', decimals = 2) {
 assert(formatCurrency(33.605, '$', 3) === '$33.605', 'Format Currency: 33.605 with 3 decimals formats as $33.605', '$33.605', formatCurrency(33.605, '$', 3));
 assert(formatCurrency(33.60, '$', 2) === '$33.60', 'Format Currency: 33.60 with 2 decimals formats as $33.60', '$33.60', formatCurrency(33.60, '$', 2));
 assert(formatCurrency(-4.395, '$', 2) === '-$4.40', 'Format Currency: -4.395 with 2 decimals formats as -$4.40', '-$4.40', formatCurrency(-4.395, '$', 2));
+
+// Test 18: Negative Pre-Ad Contribution Scenario ($558 Price, $543 COGS, $66 Ship, 2.9%+$0.30, $21.50 CPA)
+const negScenario = calculateOrderMetrics({
+  price: 558.00,
+  shippingCharged: 0,
+  discount: 0,
+  cogs: 543.00,
+  shippingCost: 66.00,
+  referralFeePercent: 0,
+  listingFeeFixed: 0,
+  processingFeePercent: 2.9,
+  processingFeeFixed: 0.30,
+  affiliatePercent: 0,
+  offsiteAdsPercent: 0,
+  surchargePercent: 0,
+  refundRatePercent: 0,
+  adSpendCpa: 21.50,
+});
+
+assert(negScenario.processingFee === 16.48, 'Negative Scenario: Processing fee == $16.48 (558 * 0.029 + 0.30)', 16.48, negScenario.processingFee);
+assert(negScenario.grossProfitBeforeAds === -67.48, 'Negative Scenario: Gross profit before ads == -$67.48', -67.48, negScenario.grossProfitBeforeAds);
+assert(negScenario.isProfitableBeforeAds === false, 'Negative Scenario: isProfitableBeforeAds is false', false, negScenario.isProfitableBeforeAds);
+assert(negScenario.breakEvenRoas === null, 'Negative Scenario: Break-Even ROAS is null (N/A)', null, negScenario.breakEvenRoas);
+assert(negScenario.actualRoas === 25.95, 'Negative Scenario: Actual ROAS is 25.95x ($558 / $21.50)', 25.95, negScenario.actualRoas);
+assert(negScenario.netProfit === -88.98, 'Negative Scenario: Net profit is -$88.98 per order', -88.98, negScenario.netProfit);
+
+// Negative Scenario Target Profit Handling
+const negTarget = calculateTargetProfitMetrics(558.00, negScenario.grossProfitBeforeAds, 15);
+assert(negTarget.isAchievable === false, 'Negative Scenario Target: isAchievable is false', false, negTarget.isAchievable);
+assert(negTarget.targetAllowableCpa === null, 'Negative Scenario Target: targetAllowableCpa is null (not clamped to $0.00)', null, negTarget.targetAllowableCpa);
+assert(negTarget.targetRoas === null, 'Negative Scenario Target: targetRoas is null (N/A)', null, negTarget.targetRoas);
+assert(typeof negTarget.unachievableReason === 'string', 'Negative Scenario Target: unachievableReason is provided', true, typeof negTarget.unachievableReason === 'string');
+
+// Negative Scenario Sensitivity Matrix
+const negMatrix = generateSensitivityMatrix(558.00, negScenario.grossProfitBeforeAds, negScenario.breakEvenRoas);
+assert(negMatrix.length === 0, 'Negative Scenario Matrix: returns empty array (honest empty state, no stale tiers)', 0, negMatrix.length);
+
+// Negative Scenario Monthly Scale Simulator
+const negSim = simulateMonthlyScale(5000, 558.00, negScenario.rawGrossProfitBeforeAds, 25.95);
+assert(negSim.estimatedOrders === 233, 'Negative Scenario Simulator: 233 estimated orders', 233, negSim.estimatedOrders);
+assert(negSim.projectedGrossRevenue === 130014.00, 'Negative Scenario Simulator: Projected revenue == $130,014.00', 130014.00, negSim.projectedGrossRevenue);
+assert(negSim.projectedGrossProfitBeforeAds === -15723.31, 'Negative Scenario Simulator: Projected gross profit is -$15,723.31 (unclamped)', -15723.31, negSim.projectedGrossProfitBeforeAds);
+assert(negSim.projectedNetProfit === -20723.31, 'Negative Scenario Simulator: Projected net loss is -$20,723.31 (-15723.31 - 5000)', -20723.31, negSim.projectedNetProfit);
+assert(negSim.status === 'kill', 'Negative Scenario Simulator: status is kill', 'kill', negSim.status);
+assert(negSim.statusLabel.startsWith('Structurally Unprofitable'), 'Negative Scenario Simulator: statusLabel flags structural unprofitability', true, negSim.statusLabel.startsWith('Structurally Unprofitable'));
+
+// Negative Scenario Ad Rule Verdict
+const negVerdict = getAdVerdict(21.50, negScenario.grossProfitBeforeAds, negTarget.targetAllowableCpa);
+assert(negVerdict.status === 'kill', 'Negative Scenario Verdict: status is kill', 'kill', negVerdict.status);
+assert(negVerdict.badgeText.includes('NEGATIVE PRE-AD CONTRIBUTION'), 'Negative Scenario Verdict: badgeText indicates negative pre-ad contribution', true, negVerdict.badgeText.includes('NEGATIVE PRE-AD CONTRIBUTION'));
+
+// Test 19: Zero Contribution Boundary ($50 Price, $50 COGS, $0 Fees)
+const zeroScenario = calculateOrderMetrics({
+  price: 50.00, shippingCharged: 0, discount: 0, cogs: 50.00, shippingCost: 0,
+  referralFeePercent: 0, listingFeeFixed: 0, processingFeePercent: 0, processingFeeFixed: 0,
+  affiliatePercent: 0, offsiteAdsPercent: 0, surchargePercent: 0, refundRatePercent: 0, adSpendCpa: 0
+});
+assert(zeroScenario.grossProfitBeforeAds === 0.00, 'Zero Contribution: Gross profit before ads == $0.00', 0.00, zeroScenario.grossProfitBeforeAds);
+assert(zeroScenario.isProfitableBeforeAds === false, 'Zero Contribution: isProfitableBeforeAds is false', false, zeroScenario.isProfitableBeforeAds);
+assert(zeroScenario.breakEvenRoas === null, 'Zero Contribution: Break-Even ROAS is null', null, zeroScenario.breakEvenRoas);
+const zeroMatrix = generateSensitivityMatrix(50.00, zeroScenario.grossProfitBeforeAds, zeroScenario.breakEvenRoas);
+assert(zeroMatrix.length === 0, 'Zero Contribution Matrix: returns empty array', 0, zeroMatrix.length);
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {

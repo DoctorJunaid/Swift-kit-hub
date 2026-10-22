@@ -68,7 +68,7 @@ export const ScorecardGrid: React.FC<ScorecardGridProps> = ({ outputs, currencyS
           </span>
           {actualRoas !== null && (
             <span className="text-[10px] text-slate-400 font-normal tabular-nums">
-              Current: <strong className="text-white font-medium">{formatMultiplier(actualRoas)}</strong>
+              Current Ad ROAS: <strong className="text-white font-medium">{formatMultiplier(actualRoas)}</strong>
             </span>
           )}
         </div>
@@ -76,13 +76,13 @@ export const ScorecardGrid: React.FC<ScorecardGridProps> = ({ outputs, currencyS
         <div className="mt-2.5">
           <div className="text-2xl sm:text-3xl font-light tabular-nums tracking-tight text-white">
             {isProfitableBeforeAds && breakEvenRoas !== null ? formatMultiplier(breakEvenRoas) : (
-              <span className="text-rose-400 text-lg font-medium">Unprofitable</span>
+              <span className="text-rose-400 text-lg font-medium">N/A (Loss Pre-Ads)</span>
             )}
           </div>
           <p className="text-[11px] text-slate-400 font-light mt-1">
             {isProfitableBeforeAds && breakEvenRoas !== null
               ? `Keep ad ROAS above ${formatMultiplier(breakEvenRoas)} to not lose money.`
-              : 'Product costs exceed selling price before ads.'}
+              : 'Variable product costs exceed selling price before advertising.'}
           </p>
         </div>
       </div>
@@ -98,10 +98,16 @@ export const ScorecardGrid: React.FC<ScorecardGridProps> = ({ outputs, currencyS
 
         <div className="mt-2.5">
           <div className="text-2xl font-light tabular-nums tracking-tight text-white">
-            {formatCurrency(grossProfitBeforeAds, currencySymbol)}
+            {grossProfitBeforeAds > 0 ? (
+              formatCurrency(grossProfitBeforeAds, currencySymbol)
+            ) : (
+              <span className="text-rose-400 text-lg font-medium">No viable CPA</span>
+            )}
           </div>
           <p className="text-[11px] text-slate-400 font-light mt-1">
-            Max you can spend to acquire 1 customer.
+            {grossProfitBeforeAds > 0
+              ? 'Max you can spend to acquire 1 customer.'
+              : `Negative pre-ad contribution (-${formatCurrency(Math.abs(grossProfitBeforeAds), currencySymbol)}). Every sale loses money.`}
           </p>
         </div>
       </div>

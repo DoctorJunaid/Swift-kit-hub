@@ -63,9 +63,17 @@ export const VisualFormulaInfographic: React.FC<VisualFormulaInfographicProps> =
             <Equal className="w-4 h-4 text-slate-500 shrink-0" />
 
             {/* Max CPA Output Node */}
-            <div className="px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-lg shadow-subtle text-center">
-              <div className="text-xs text-emerald-700 font-bold uppercase mb-0.5">Max CPA Floor</div>
-              <div className="font-bold text-emerald-800 tabular-nums">{formatCurrency(grossProfitBeforeAds, currencySymbol)}</div>
+            <div className={`px-3 py-2 border rounded-lg shadow-subtle text-center ${
+              grossProfitBeforeAds > 0
+                ? 'bg-emerald-50 border-emerald-200'
+                : 'bg-crimson-50 border-crimson-200'
+            }`}>
+              <div className={`text-xs font-bold uppercase mb-0.5 ${grossProfitBeforeAds > 0 ? 'text-emerald-700' : 'text-crimson-700'}`}>
+                {grossProfitBeforeAds > 0 ? 'Max CPA Floor' : 'Pre-Ad Margin'}
+              </div>
+              <div className={`font-bold tabular-nums ${grossProfitBeforeAds > 0 ? 'text-emerald-800' : 'text-crimson-800'}`}>
+                {grossProfitBeforeAds > 0 ? formatCurrency(grossProfitBeforeAds, currencySymbol) : `No viable CPA (${formatCurrency(grossProfitBeforeAds, currencySymbol)})`}
+              </div>
             </div>
           </div>
         </div>
@@ -94,10 +102,16 @@ export const VisualFormulaInfographic: React.FC<VisualFormulaInfographicProps> =
             <Equal className="w-4 h-4 text-slate-500 shrink-0" />
 
             {/* Target ROAS Output Node */}
-            <div className="px-3 py-2 bg-brand-50 border border-brand-200 rounded-lg shadow-subtle text-center">
-              <div className="text-xs text-brand-700 font-bold uppercase mb-0.5">Break-Even ROAS</div>
-              <div className="font-bold text-brand-900 tabular-nums">
-                {breakEvenRoas !== null ? formatMultiplier(breakEvenRoas) : 'Unprofitable'}
+            <div className={`px-3 py-2 border rounded-lg shadow-subtle text-center ${
+              breakEvenRoas !== null
+                ? 'bg-brand-50 border-brand-200'
+                : 'bg-crimson-50 border-crimson-200'
+            }`}>
+              <div className={`text-xs font-bold uppercase mb-0.5 ${breakEvenRoas !== null ? 'text-brand-700' : 'text-crimson-700'}`}>
+                Break-Even ROAS
+              </div>
+              <div className={`font-bold tabular-nums ${breakEvenRoas !== null ? 'text-brand-900' : 'text-crimson-800'}`}>
+                {breakEvenRoas !== null ? formatMultiplier(breakEvenRoas) : 'N/A (Loss Pre-Ads)'}
               </div>
             </div>
           </div>
