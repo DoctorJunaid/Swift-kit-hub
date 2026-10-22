@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { CATEGORIES, ToolItem } from '../../config/categories';
 import { HeroSection } from '../home/HeroSection';
 import { CategoryHeaderSvg } from '../common/CategoryHeaderSvg';
+import { ToolVisualIcon } from '../common/ToolVisualIcon';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -729,61 +730,65 @@ const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
   );
 };
 
-/* --- INDIVIDUAL TOOL CARD COMPONENT FOR HOME EXPLORER --- */
+/* --- INDIVIDUAL TOOL CARD COMPONENT FOR HOME EXPLORER (Matches Colorful 3D Category Aesthetic) --- */
 const HomePageToolCard: React.FC<{
   tool: ToolItem;
   categoryId: string;
   categoryName: string;
 }> = ({ tool, categoryId, categoryName }) => {
   const isLive = tool.status === 'live';
+  const theme = getCategoryTheme({ id: categoryId, name: categoryName });
 
   return (
-    <article className="bg-white rounded-[24px] p-5 sm:p-6 border border-slate-200/90 hover:border-slate-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group text-left">
-      <div>
-        {/* Top bar: Category SVG + Status Badge */}
-        <div className="flex items-center justify-between gap-2 mb-3.5">
-          <div className="flex items-center space-x-2">
-            <CategoryHeaderSvg categoryId={categoryId} className="w-7 h-7" />
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 truncate max-w-[120px]">
-              {CATEGORY_SHORT_NAMES[categoryId] || categoryName}
-            </span>
-          </div>
+    <article
+      className={`relative rounded-[28px] sm:rounded-[32px] bg-gradient-to-br ${theme.gradient} border ${theme.border} p-5 sm:p-5.5 flex flex-col justify-between min-h-[290px] sm:min-h-[305px] aspect-square shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left`}
+    >
+      {/* Ambient Soft Glow Behind Card */}
+      <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-white/10 blur-xl pointer-events-none" />
+
+      {/* Top Section: Category Kicker Pill & Live Status Badge */}
+      <div className="relative z-10">
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider ${theme.badgeBg}`}>
+            {CATEGORY_SHORT_NAMES[categoryId] || theme.kicker}
+          </span>
 
           {isLive ? (
-            <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Live Tool</span>
+            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 text-[9px] font-bold shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span>Live</span>
             </span>
           ) : (
-            <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-medium shrink-0">
-              <Clock className="w-2.5 h-2.5 text-slate-400" />
+            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-white/10 text-white/70 border border-white/15 text-[9px] font-medium shrink-0">
+              <Clock className="w-2.5 h-2.5" />
               <span>Preview</span>
             </span>
           )}
         </div>
 
         {/* Title */}
-        <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-2 leading-snug">
+        <h4 className="text-base sm:text-lg font-extrabold text-white tracking-tight leading-snug line-clamp-1 mt-1.5">
           <a href={tool.path} className="hover:underline">
             {tool.name}
           </a>
         </h4>
 
         {/* Description */}
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3 mb-4">
+        <p className="text-xs text-white/75 font-normal leading-relaxed mt-1 line-clamp-2">
           {tool.description}
         </p>
       </div>
 
-      {/* Action CTA */}
-      <div className="pt-3 border-t border-slate-100 mt-2">
+      {/* Center Section: Floating Relevant Picture Icon (No Dark Box, Scales on Hover) */}
+      <div className="my-2 sm:my-3 flex items-center justify-center relative z-10 transform group-hover:scale-110 transition-transform duration-300">
+        <ToolVisualIcon toolId={tool.id} className="w-14 h-14 sm:w-16 sm:h-16 drop-shadow-xl" />
+      </div>
+
+      {/* Bottom Section: High-Contrast White Pill CTA Button */}
+      <div className="relative z-10 pt-1">
         <a
           href={tool.path}
-          className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center space-x-1.5 transition-all cursor-pointer ${
-            isLive
-              ? 'bg-[#1B1B1B] text-white hover:bg-[#3D3D3D] shadow-xs'
-              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-          }`}
+          className="w-full py-2.5 px-4 rounded-full bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-1.5 cursor-pointer group-hover:shadow-white/20"
         >
           <span>{isLive ? 'Launch Calculator' : 'View Tool Specs'}</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -884,7 +889,7 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Category Pills Filter Bar (1 or 2 clean lines) */}
+        {/* Category Pills Filter Bar (1 or 2 clean lines - No Icons inside Pills) */}
         <div className="flex flex-col gap-4 mb-8">
           
           {/* 11 Filter Pills: Pill 1 = 'Categories' (Default), Pills 2–11 = Category Types */}
@@ -903,7 +908,6 @@ export const HomePage: React.FC = () => {
                   : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
               }`}
             >
-              <LayoutGrid className="w-3.5 h-3.5" />
               <span>Categories</span>
               <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
                 selectedCategory === 'categories' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
@@ -912,7 +916,7 @@ export const HomePage: React.FC = () => {
               </span>
             </button>
 
-            {/* Pills 2–11: Category Suites */}
+            {/* Pills 2–11: Category Suites (Clean Text + Count) */}
             {CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               const shortName = CATEGORY_SHORT_NAMES[cat.id] || cat.name;
@@ -931,7 +935,6 @@ export const HomePage: React.FC = () => {
                       : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                   }`}
                 >
-                  <CategoryHeaderSvg categoryId={cat.id} className="w-4 h-4" />
                   <span>{shortName}</span>
                   <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
                     isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
@@ -943,9 +946,9 @@ export const HomePage: React.FC = () => {
             })}
           </div>
 
-          {/* Search + Live Filter Row */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
-            <div className="relative flex-1 max-w-md">
+          {/* Search Row */}
+          <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100">
+            <div className="relative max-w-md w-full">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
@@ -970,29 +973,18 @@ export const HomePage: React.FC = () => {
               )}
             </div>
 
-            <div className="flex items-center space-x-2.5 shrink-0">
+            {selectedCategory !== 'categories' && (
               <button
                 type="button"
-                onClick={() => setStatusFilter(prev => prev === 'live' ? 'all' : 'live')}
-                className={`inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
-                  statusFilter === 'live'
-                    ? 'bg-emerald-600 text-white border-emerald-700 shadow-xs'
-                    : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
-                }`}
+                onClick={() => {
+                  setSelectedCategory('categories');
+                  setSearchQuery('');
+                }}
+                className="inline-flex items-center space-x-1 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer shrink-0"
               >
-                <span className={`w-1.5 h-1.5 rounded-full ${statusFilter === 'live' ? 'bg-white' : 'bg-emerald-500 animate-pulse'}`} />
-                <span>Live Tools Only</span>
-                {statusFilter === 'live' && <span className="ml-1 text-[10px] font-bold">✓</span>}
+                <span>← All Categories</span>
               </button>
-
-              <a
-                href="/tools"
-                className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-full text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 hover:text-slate-900 transition-colors"
-              >
-                <span>Full Directory</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
+            )}
           </div>
 
         </div>
@@ -1077,49 +1069,8 @@ export const HomePage: React.FC = () => {
 
         ) : (
 
-          /* 2. Specific Category Selected OR Filter/Search Active: Show Tool Cards */
+          /* 2. Specific Category Selected OR Filter/Search Active: Show Tool Cards Directly */
           <div>
-            {/* Category Context Banner when a specific category is selected */}
-            {activeCategoryObj && (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 p-5 rounded-2xl bg-slate-50 border border-slate-200/90 text-left">
-                <div className="flex items-center space-x-3.5">
-                  <CategoryHeaderSvg categoryId={activeCategoryObj.id} className="w-10 h-10 shrink-0" />
-                  <div>
-                    <div className="flex items-center space-x-2.5">
-                      <h3 className="text-base sm:text-lg font-bold text-slate-900">
-                        {activeCategoryObj.name}
-                      </h3>
-                      <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold">
-                        {displayedTools.length} Tools
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                      {activeCategoryObj.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedCategory('categories');
-                      setSearchQuery('');
-                      setStatusFilter('all');
-                    }}
-                    className="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors cursor-pointer"
-                  >
-                    ← All Categories
-                  </button>
-                  <a
-                    href={activeCategoryObj.path}
-                    className="px-3.5 py-1.5 rounded-xl bg-[#1B1B1B] text-white text-xs font-bold hover:bg-[#3D3D3D] transition-colors"
-                  >
-                    Category Hub →
-                  </a>
-                </div>
-              </div>
-            )}
 
             {/* Filter Summary when searching or filtering on Categories view */}
             {!activeCategoryObj && (
