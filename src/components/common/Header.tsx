@@ -329,10 +329,10 @@ export const Header: React.FC<HeaderProps> = ({
             </svg>
             <div className="flex flex-col">
               <span className="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">
-                ROAS & Profit OS
+                SwiftKitHub
               </span>
               <span className="text-[10px] text-slate-400 font-medium tracking-wider uppercase hidden sm:inline">
-                2026 Unit Economics
+                ROAS & Ad Profit Tools
               </span>
             </div>
           </a>

@@ -27,11 +27,11 @@ interface RoasCalculatorSeoSectionProps {
 
 export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> = ({
   price = 55.00,
-  cogs = 14.00,
-  shippingCost = 5.50,
+  cogs = 19.50,
+  shippingCost = 0.00,
   cpa = 15.00,
-  breakEvenRoas = 1.68,
-  grossProfitBeforeAds = 32.78,
+  breakEvenRoas = 1.64,
+  grossProfitBeforeAds = 33.60,
   currencySymbol = '$',
 }) => {
   // Tab for Visual Metric Diffs
@@ -92,7 +92,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
         formula: 'Gross Margin Dollars Before Ads ÷ Ad Spend',
         pros: 'Guarantees profitability. When POAS > 1.0x, every ad dollar spent returns more cash than it cost to fulfill.',
         danger: 'Requires connecting real-time COGS data (via Triple Whale, Lifetimely, or Northbeam).',
-        example: '$32.78 Gross Profit Before Ads ÷ $15 Ad Spend = 2.19x POAS (Real Cash Positive).'
+        example: '$33.60 Gross Profit Before Ads ÷ $15.00 Ad Spend = 2.24x POAS (Real Cash Positive).'
       },
       verdict: 'POAS Benchmark: POAS < 1.0x loses cash; 1.0x to 1.30x is the survival zone; 1.30x+ is ready to scale aggressively.'
     },
@@ -125,14 +125,14 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
         formula: 'Order Revenue ÷ Gross Profit Before Ads',
         pros: 'Your absolute survival stop-loss. If ad sets perform below this line for 72 hours, kill them immediately.',
         danger: 'Delivers exactly $0 net profit. Operating at break-even leaves zero cushion for unexpected chargebacks or inventory delays.',
-        example: '$55 Price ÷ $32.78 Gross Margin = 1.68x Break-Even Floor (0% Net Profit).'
+        example: '$55.00 Price ÷ $33.60 Gross Margin = 1.64x Break-Even Floor (0% Net Profit).'
       },
       right: {
         label: 'Target ROAS (Healthy Growth)',
         formula: 'Order Revenue ÷ (Gross Margin - Desired Net Profit Dollar Cushion)',
         pros: 'Guarantees healthy cash reserves (typically 15% to 25% net profit margin after all platform costs).',
         danger: 'Requires more refined creative testing and higher conversion rate optimization (CRO) to hit.',
-        example: '$55 Price ÷ ($32.78 - $11.00 Net Profit) = 2.53x Target ROAS (20% Net Margin Cushion).'
+        example: '$55.00 Price ÷ ($33.60 - $11.00 Net Profit) = 2.43x Target ROAS (20% Net Margin Cushion).'
       },
       verdict: 'Execution Strategy: Configure automated ad account rules with Break-Even as the hard pause trigger and Target ROAS as the budget increase trigger.'
     }
@@ -228,7 +228,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
     },
     {
       q: 'How do I calculate my exact Target ROAS from my desired net profit margin?',
-      a: 'First, calculate your Gross Margin Dollar Before Ads per unit (Selling Price minus Landed COGS, Shipping, Payment Fees, and Refund Allowance). Second, subtract your desired net profit cash cushion (for example, 20% of your retail price). The remaining dollar amount is your Target CPA. Finally, divide your Selling Price by that Target CPA. The resulting number is your Target ROAS. For example, on a $55 product with $32.78 gross margin and an $11.00 desired net profit cushion (20%), your Target CPA is $21.78, which yields a Target ROAS of 2.53x ($55 ÷ $21.78).'
+      a: 'First, calculate your Gross Margin Dollar Before Ads per unit (Selling Price minus Landed COGS, Shipping, and Payment Fees). Second, subtract your desired net profit cash cushion (for example, 20% of your retail price). The remaining dollar amount is your Target CPA. Finally, divide your Selling Price by that Target CPA. The resulting number is your Target ROAS. For example, on a $55 product with $33.60 gross margin ($55.00 retail minus $19.50 COGS minus $1.90 payment fee) and an $11.00 desired net profit cushion (20%), your Target CPA is $22.60 ($33.60 - $11.00), which yields a Target ROAS of 2.43x ($55.00 ÷ $22.60).'
     },
     {
       q: 'What is Marginal ROAS and how does it prevent the "$10K/Day Scaling Trap"?',
@@ -690,10 +690,10 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
             <span>Why Media Buyers Rely On This Tool</span>
           </div>
           <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Engineered for Precision, Not Vanity Metrics
+            Engineered for Mathematical Transparency
           </h3>
           <p className="text-sm text-slate-600 mt-2 font-normal">
-            Most calculators online give you a toy formula. We give you a military-grade unit economics engine.
+            Transparent, full-deduction financial modeling without hidden variables or vanity metrics.
           </p>
         </div>
 
@@ -706,7 +706,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
               </div>
               <h4 className="text-sm sm:text-base font-bold text-white">Full Cost Accounting</h4>
               <p className="text-xs text-slate-400 mt-2 leading-relaxed font-normal">
-                Accounts for manufacturing COGS, carrier shipping, 2026 merchant interchange (2.9% + $0.30), and return write-offs so you never get blindsided.
+                Explicitly itemizes manufacturing COGS, carrier shipping, standard interchange fees (2.9% + $0.30), and return allowances.
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-white/10 text-[11px] text-slate-400 font-medium">
@@ -746,19 +746,19 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
             </div>
           </div>
 
-          {/* Card 4: Tested on $50M+ Spend */}
+          {/* Card 4: Audited Formula Models */}
           <div className="bg-[#1B1B1B] border border-[#3D3D3D] rounded-xl p-5 sm:p-6 text-white shadow-sm flex flex-col justify-between hover:border-slate-500 transition-colors">
             <div>
               <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 mb-4">
-                <TrendingUp className="w-4 h-4" />
+                <CheckCircle2 className="w-4 h-4" />
               </div>
-              <h4 className="text-sm sm:text-base font-bold text-white">Tested on $50M+ Spend</h4>
+              <h4 className="text-sm sm:text-base font-bold text-white">Audited Formula Models</h4>
               <p className="text-xs text-slate-400 mt-2 leading-relaxed font-normal">
-                Designed by veteran operators managing 6-figure monthly ad budgets across DTC Shopify, TikTok Shop US, Amazon FBA, and digital SaaS.
+                Formulas are modeled on published merchant fee schedules and tested with automated unit suites covering normal and extreme inputs.
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-white/10 text-[11px] text-slate-400 font-medium">
-              Agency & Founder Standard
+              Open Deterministic Math
             </div>
           </div>
         </div>

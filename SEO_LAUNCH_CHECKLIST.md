@@ -1,8 +1,9 @@
 # Production SEO Launch Checklist & 90-Day Ranking Strategy
 
-> **Project:** E-Commerce Profit, Platform Fee & ROAS Calculator Platform  
+> **Brand:** SwiftKitHub  
+> **Project:** SwiftKitHub — E-Commerce Profit, Platform Fee & ROAS Calculator Platform  
 > **Production Stack:** React 18, TypeScript, Vite, Tailwind CSS, Static Site Generation (SSG) Pre-renderer, Vercel SPA  
-> **Status:** Phase 1 Launch Ready  
+> **Status:** Phase 1 Launch Ready (Branding & Calculation Reconciled)  
 > **Last Updated:** October 2026  
 
 ---
@@ -10,13 +11,14 @@
 ## 1. Executive Summary & Platform Architecture
 
 ### Platform Overview
-The platform houses **80+ client-side calculators and utilities** grouped into **10 distinct tool suites**, with immediate competitive specialization in **E-Commerce Profitability** and **Digital Advertising ROAS Math**.
+**SwiftKitHub** houses **80+ client-side calculators and utilities** grouped into **10 distinct tool suites**, with immediate competitive specialization in **E-Commerce Profitability** and **Digital Advertising ROAS Math**.
 
-Unlike generic online tool directories that offer shallow, unmaintained utilities, this platform combines:
+Unlike generic online tool directories that offer shallow, unmaintained utilities, SwiftKitHub combines:
 - **Zero Server Overhead:** 100% deterministic mathematical calculations executed in the user's browser (V8 engine).
 - **Zero Data Leakage:** Air-gapped privacy—sensitive unit costs, wholesale supplier prices, ad spend, and net margins are never transmitted to a backend.
 - **Stateful URL Sharing:** Calculator inputs dynamically serialize into clean URL search parameters for 1-click sharing and instant model reproduction.
 - **Hybrid SSG Architecture:** Pre-renders 100% crawlable static HTML files (`dist/{route}/index.html`) during build time, ensuring Googlebot can crawl full titles, metadata, H1s, formula explanations, and FAQ schemas without requiring JavaScript execution.
+- **Audited Financial Reconciliations:** All displayed deductions sum up with exact mathematical precision (`Revenue - COGS - Shipping - Processing Fee - Ad Spend = Net Profit`), completely eliminating hidden costs and discrepancies.
 
 ---
 
@@ -28,7 +30,7 @@ Every live indexable page meets the 7 core requirements for organic Google searc
 | :--- | :--- | :--- |
 | **1. Unique Title & Description** | Specific, CTR-engineered `<title>` and `<meta name="description">` tailored to user search intent (no generic duplicates). | Verified (`scripts/prerender.mjs`) |
 | **2. Useful H1 Heading** | Single, semantic `<h1>` clearly declaring the tool's exact function at the top of the content hierarchy. | Verified |
-| **3. Interactive Working Tool** | Fully reactive input cockpit with real-time numeric calculations, error handling, and zero NaN/Infinity bugs. | Verified (30/30 unit tests pass) |
+| **3. Interactive Working Tool** | Fully reactive input cockpit with real-time numeric calculations, itemized deductions, and zero NaN/Infinity bugs. | Verified (37/37 unit tests pass) |
 | **4. Clear Usage Instructions** | Step-by-step guidance defining inputs (Revenue, COGS, Ad Spend, Target Margin) and interpreting output metrics. | Verified |
 | **5. Examples & Benchmarks** | Real-world worked numerical examples, visual dollar allocation waterfalls, and 2026 ad network benchmark matrices. | Verified |
 | **6. Contextual Internal Links** | Breadcrumb navigation, category hub links, and related calculator cards forming a topical cluster. | Verified |
@@ -40,14 +42,30 @@ Every live indexable page meets the 7 core requirements for organic Google searc
 
 #### Page A: Homepage (`/`)
 - **Canonical URL:** `https://roasprofitcalculator.com/`
-- **Page Title:** `E-Commerce Profit & ROAS Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool`
+- **Page Title:** `SwiftKitHub — E-Commerce Profit, Fee & ROAS Calculator Platform`
 - **Meta Description:** `Universal e-commerce profit, marketplace fee & break-even ROAS calculator. Simulate TikTok Shop, Etsy, Shopify, and Stripe profit margins in real-time.`
 - **H1:** `E-Commerce Profit, Platform Fee & Break-Even ROAS Calculator`
 - **Core Functionality:** Multi-platform fee comparison, instant break-even ROAS engine, live margin simulation across 10 categories.
 - **Mobile Experience:** Single horizontal-scrolling category chip bar (no viewport blocking), 2-column category grid, 2-column tool cards, swipeable trust pillars.
-- **Structured Data:** `SoftwareApplication` Schema + `FAQPage` Schema with 4 audited Q&As.
+- **Structured Data:** `SoftwareApplication` Schema + `FAQPage` Schema with audited Q&As.
 
 #### Page B: ROAS & Ad Profit Calculator (`/roas-calculator`)
+- **Canonical URL:** `https://roasprofitcalculator.com/roas-calculator`
+- **Page Title:** `Free ROAS Calculator: Break-Even & Target ROAS | SwiftKitHub`
+- **Meta Description:** `Calculate return on ad spend, break-even ROAS, target ROAS, maximum CPA, and estimated profit per order with our interactive advertising calculator.`
+- **H1:** `ROAS Calculator: Calculate Break-Even ROAS and Ad Profit`
+- **Core Functionality:** Cockpit computing Gross ROAS, Net Profit, Net Margin, Maximum Allowable CPA, and POAS.
+- **Reconciled Financial Model:**
+  - Retail Price: `$55.00`
+  - Product Cost (COGS): `-$19.50`
+  - Payment Processing (2.9% + $0.30): `-$1.90` (3.45% effective rate)
+  - Contribution Margin Before Ads: `+$33.60`
+  - Break-Even CPA: `$33.60`
+  - Break-Even ROAS: `1.64x` (`$55.00 ÷ $33.60`)
+  - At $15 Ad Spend CPA: Net Profit = `+$18.60` (33.82% Net Margin), ROAS = `3.67x`
+  - At $38 Ad Spend CPA: Net Profit = `-$4.40` (-8.00% Net Margin), ROAS = `1.45x`
+- **Educational Content:** Reconciled Dollar Allocation Waterfall, Stop-Loss Ad Rule engine, ROAS vs ROI vs POAS comparison table, 6 in-depth FAQs.
+- **Related Links:** Break-Even ROAS Calculator, Dropshipping Profit Calculator, CPM/CPC/CTR Calculator, Etsy Fee Calculator.
 - **Canonical URL:** `https://roasprofitcalculator.com/roas-calculator`
 - **Page Title:** `ROAS Calculator & Ad Profit Margin Simulator (2026) — Net Profit, Target ROAS & Max CPA`
 - **Meta Description:** `Calculate true net profit, Target ROAS, and Maximum Allowable CPA across Meta, Google, and TikTok Ads. Free media buying simulator with 2026 e-commerce benchmarks.`

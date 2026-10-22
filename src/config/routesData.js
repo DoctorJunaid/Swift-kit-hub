@@ -6,11 +6,11 @@ export const ALL_ROUTES = [
   {
     slug: "",
     path: "/",
-    title: "E-Commerce Profit & ROAS Calculator (2026 Verified Rates) — Instant Net Profit & ROAS Tool",
+    title: "SwiftKitHub — E-Commerce Profit, Fee & ROAS Calculator Platform",
     metaDescription: "Universal e-commerce profit, marketplace fee & break-even ROAS calculator. Simulate TikTok Shop, Etsy, Shopify, and Stripe profit margins in real-time.",
     h1: "E-Commerce Profit, Platform Fee & Break-Even ROAS Calculator",
     subtitle: "Real-time client-side financial simulator for online merchants, media buyers, and DTC founders.",
-    targetKeyword: "E-Commerce Profit & ROAS Calculator",
+    targetKeyword: "SwiftKitHub E-Commerce Calculators",
     badge: "Verified Oct 2026 Official Fee Schedule • 100% Client-Side Execution",
     category: "core",
     defaultInputs: {
@@ -142,19 +142,19 @@ export const ALL_ROUTES = [
   {
     slug: "roas-calculator",
     path: "/roas-calculator",
-    title: "ROAS Calculator & Ad Profit Margin Simulator (2026) — Net Profit, Target ROAS & Max CPA",
-    metaDescription: "Calculate true net profit, Target ROAS, and Maximum Allowable CPA across Meta, Google, and TikTok Ads. Free media buying simulator with 2026 e-commerce benchmarks.",
-    h1: "ROAS & Ad Profit Calculator",
-    subtitle: "Model true take-home cash profit, Target ROAS, and Maximum CPA across Meta, TikTok, and Google ad spend before scaling your daily budget.",
+    title: "Free ROAS Calculator: Break-Even & Target ROAS | SwiftKitHub",
+    metaDescription: "Calculate return on ad spend, break-even ROAS, target ROAS, maximum CPA, and estimated profit per order with our interactive advertising calculator.",
+    h1: "ROAS Calculator: Calculate Break-Even ROAS and Ad Profit",
+    subtitle: "Model true take-home cash profit, Target ROAS, and Maximum Allowable CPA across Meta, TikTok, and Google ad spend before scaling your daily budget.",
     targetKeyword: "ROAS Calculator",
-    badge: "Multi-Channel Media Buying Standard • Real Net Profit Math",
+    badge: "Transparent Ad Unit Economics • Reconciled Net Profit Math",
     category: "core",
     defaultInputs: {
       price: 55.00,
       shippingCharged: 0,
       discount: 0,
-      cogs: 14.00,
-      shippingCost: 5.50,
+      cogs: 19.50,
+      shippingCost: 0,
       referralFeePercent: 0,
       listingFeeFixed: 0,
       processingFeePercent: 2.9,
@@ -162,24 +162,25 @@ export const ALL_ROUTES = [
       affiliatePercent: 0,
       offsiteAdsPercent: 0,
       adSpendCpa: 15.00,
-      refundRatePercent: 1.5,
+      refundRatePercent: 0,
     },
     workedExample: {
       sellingPrice: 55.00,
-      cogs: 14.00,
-      shipping: 5.50,
-      platformFeeLabel: "Stripe / Shopify Payments (2.9% + $0.30)",
+      cogs: 19.50,
+      shipping: 0,
+      platformFeeLabel: "Payment Processing (2.9% + $0.30)",
       platformFeeAmount: 1.90,
       adSpend: 15.00,
-      grossProfitBeforeAds: 32.78,
-      breakEvenRoas: 1.68,
-      netProfit: 17.78,
-      netMargin: 32.33,
+      grossProfitBeforeAds: 33.60,
+      breakEvenRoas: 1.64,
+      netProfit: 18.60,
+      netMargin: 33.82,
       narrativeSteps: [
-        { step: "Step 1: Gross Order Revenue", math: "$55.00 Sale Price", explanation: "Target retail transaction price." },
-        { step: "Step 2: Payment Fee", math: "($55.00 × 2.9%) + $0.30 = $1.90", explanation: "Gateway fee deducted at checkout." },
-        { step: "Step 3: Total Landed Cost", math: "$14.00 COGS + $5.50 Ship + $0.82 Refund Drag = $20.32", explanation: "Full cost of inventory fulfillment." },
-        { step: "Step 4: Break-Even ROAS Floor", math: "$55.00 ÷ $32.78 Max CPA = 1.68x", explanation: "Any campaign ROAS above 1.68x generates positive cash flow." }
+        { step: "Step 1: Gross Order Revenue", math: "$55.00 Retail Price", explanation: "Target retail transaction price." },
+        { step: "Step 2: Product Sourcing (COGS)", math: "$19.50 Inventory Cost", explanation: "Direct manufacturing or supplier cost." },
+        { step: "Step 3: Payment Processing Fee", math: "($55.00 × 2.9%) + $0.30 = $1.90", explanation: "Payment gateway interchange fee." },
+        { step: "Step 4: Contribution Margin Before Ads", math: "$55.00 - $19.50 - $1.90 = $33.60", explanation: "Your maximum allowable ad spend (Kill Point CPA)." },
+        { step: "Step 5: Break-Even ROAS Floor", math: "$55.00 ÷ $33.60 = 1.64x", explanation: "Any campaign ROAS above 1.64x generates positive cash flow." }
       ]
     },
     feeScheduleTable: [
@@ -188,7 +189,7 @@ export const ALL_ROUTES = [
       { feeType: "Payment Processing Baseline", rate2026: "2.9% + $0.30", condition: "Standard DTC payment processing drag" }
     ],
     tacticsList: [
-      { title: "Establish Dynamic Stop-Loss Bid Rules", metricImpact: "Cut Wasted Spend 24%", description: "Automate ad account pause rules whenever 3-day trailing ROAS sinks below your calculated 1.68x floor." },
+      { title: "Establish Dynamic Stop-Loss Bid Rules", metricImpact: "Cut Wasted Spend 24%", description: "Automate ad account pause rules whenever 3-day trailing ROAS sinks below your calculated 1.64x floor." },
       { title: "Improve Cart Conversion to Lower Implied CPA", metricImpact: "0.5% CVR Lift = -$4 CPA", description: "Streamline checkout fields and enable Shop Pay or Apple Pay to lift conversion rate directly." },
       { title: "Optimize First-Purchase Post-Checkout Upsells", metricImpact: "+$12.50 Net per Buyer", description: "One-click post-purchase upsells incur zero additional ad spend, lowering your aggregate blended ROAS floor." }
     ],
@@ -203,7 +204,7 @@ export const ALL_ROUTES = [
       },
       { 
         question: "How do I calculate Target ROAS to guarantee a 20% net profit margin?", 
-        answer: "First, calculate your Gross Margin Dollar Before Ads per unit (Selling Price minus Landed COGS, Shipping, Payment Fees, and Refund Allowance). Second, subtract your desired net profit cash cushion (for example, 20% of your retail price). The remaining dollar amount is your Target CPA. Finally, divide your Selling Price by that Target CPA. For example, on a $55 product with $32.78 gross margin and an $11.00 net profit cushion (20%), your Target CPA is $21.78, yielding a Target ROAS of 2.53x." 
+        answer: "First, calculate your Gross Margin Dollar Before Ads per unit (Selling Price minus Landed COGS, Shipping, and Payment Fees). Second, subtract your desired net profit cash cushion (for example, 20% of your retail price). The remaining dollar amount is your Target CPA. Finally, divide your Selling Price by that Target CPA. For example, on a $55 product with $33.60 gross margin ($55.00 retail minus $19.50 COGS minus $1.90 payment fee) and an $11.00 net profit cushion (20%), your Target CPA is $22.60 ($33.60 - $11.00), yielding a Target ROAS of 2.43x ($55.00 ÷ $22.60)." 
       },
       { 
         question: "What is Marginal ROAS and how does it prevent the scaling trap?", 

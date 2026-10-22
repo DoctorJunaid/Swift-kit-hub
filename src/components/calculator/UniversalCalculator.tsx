@@ -229,7 +229,7 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
           {/* Input 2: Product Landed Cost */}
           <div>
             <label className="block text-[11px] uppercase tracking-wider text-slate-500 font-medium mb-1 font-sans">
-              $ Product Cost (COGS + Ship)
+              $ Product Cost (COGS)
             </label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-light text-sm">
@@ -313,7 +313,7 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
                 <span>Deduction</span>
               </div>
 
-              {/* Table Rows with Hairlines */}
+              {/* Table Rows with Hairlines — 100% Transparent Reconciled Math */}
               <div className="divide-y divide-slate-200/60 text-xs sm:text-sm text-slate-600 font-sans">
                 <div className="py-1.5 flex justify-between items-center">
                   <span className="font-normal">Gross Retail Revenue</span>
@@ -323,30 +323,79 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
                 </div>
 
                 <div className="py-1.5 flex justify-between items-center">
-                  <span className="font-normal">Platform Referral Fee ({inputs.referralFeePercent}%)</span>
+                  <span className="font-normal">Product Sourcing (COGS)</span>
                   <span className="text-rose-600 font-medium tabular-nums text-xs sm:text-sm">
-                    -{formatCurrency((inputs.price * (inputs.referralFeePercent / 100)), currencySymbol)}
+                    -{formatCurrency(inputs.cogs, currencySymbol)}
                   </span>
                 </div>
 
-                <div className="py-1.5 flex justify-between items-center">
-                  <span className="font-normal">Product Landed Sourcing</span>
-                  <span className="text-rose-600 font-medium tabular-nums text-xs sm:text-sm">
-                    -{formatCurrency(landedTotal, currencySymbol)}
-                  </span>
-                </div>
+                {inputs.shippingCost > 0 && (
+                  <div className="py-1.5 flex justify-between items-center">
+                    <span className="font-normal">Shipping & Fulfillment</span>
+                    <span className="text-rose-600 font-medium tabular-nums text-xs sm:text-sm">
+                      -{formatCurrency(inputs.shippingCost, currencySymbol)}
+                    </span>
+                  </div>
+                )}
 
-                <div className="py-1.5 flex justify-between items-center">
-                  <span className="font-normal">Target Ad Spend (CPA)</span>
-                  <span className="text-rose-600 font-medium tabular-nums text-xs sm:text-sm">
-                    -{formatCurrency(inputs.adSpendCpa, currencySymbol)}
-                  </span>
-                </div>
+                {outputs.referralFee > 0 && (
+                  <div className="py-1.5 flex justify-between items-center">
+                    <span className="font-normal">Marketplace Referral Fee ({inputs.referralFeePercent}%)</span>
+                    <span className="text-rose-600 font-medium tabular-nums text-xs sm:text-sm">
+                      -{formatCurrency(outputs.referralFee, currencySymbol)}
+                    </span>
+                  </div>
+                )}
+
+                {outputs.processingFee > 0 && (
+                  <div className="py-1.5 flex justify-between items-center">
+                    <span className="font-normal">Payment Processing ({inputs.processingFeePercent}% + {formatCurrency(inputs.processingFeeFixed, currencySymbol)})</span>
+                    <span className="text-rose-600 font-medium tabular-nums text-xs sm:text-sm">
+                      -{formatCurrency(outputs.processingFee, currencySymbol)}
+                    </span>
+                  </div>
+                )}
+
+                {outputs.affiliateFee > 0 && (
+                  <div className="py-1.5 flex justify-between items-center">
+                    <span className="font-normal">Affiliate Commission ({inputs.affiliatePercent}%)</span>
+                    <span className="text-rose-600 font-medium tabular-nums text-xs sm:text-sm">
+                      -{formatCurrency(outputs.affiliateFee, currencySymbol)}
+                    </span>
+                  </div>
+                )}
+
+                {outputs.surchargeFee > 0 && (
+                  <div className="py-1.5 flex justify-between items-center">
+                    <span className="font-normal">Regulatory / Offsite Surcharge</span>
+                    <span className="text-rose-600 font-medium tabular-nums text-xs sm:text-sm">
+                      -{formatCurrency(outputs.surchargeFee, currencySymbol)}
+                    </span>
+                  </div>
+                )}
+
+                {outputs.refundDragCost > 0 && (
+                  <div className="py-1.5 flex justify-between items-center">
+                    <span className="font-normal">Refund Reserve ({inputs.refundRatePercent}%)</span>
+                    <span className="text-rose-600 font-medium tabular-nums text-xs sm:text-sm">
+                      -{formatCurrency(outputs.refundDragCost, currencySymbol)}
+                    </span>
+                  </div>
+                )}
+
+                {inputs.adSpendCpa > 0 && (
+                  <div className="py-1.5 flex justify-between items-center">
+                    <span className="font-normal">Target Ad Spend (CPA)</span>
+                    <span className="text-rose-600 font-medium tabular-nums text-xs sm:text-sm">
+                      -{formatCurrency(inputs.adSpendCpa, currencySymbol)}
+                    </span>
+                  </div>
+                )}
 
                 <div className="py-1.5 flex justify-between items-center text-slate-400">
-                  <span className="font-normal">Effective Platform Rate</span>
+                  <span className="font-normal">Total Platform & Processing Rate</span>
                   <span className="tabular-nums font-normal text-slate-600 text-xs">
-                    {formatPercent(outputs.effectiveTakeRatePercent)}
+                    {formatPercent(outputs.effectiveTakeRatePercent)} ({formatCurrency(outputs.totalPlatformFees, currencySymbol)})
                   </span>
                 </div>
               </div>
@@ -380,7 +429,7 @@ Platform Fees: ${formatCurrency(outputs.totalPlatformFees, currencySymbol)} (${f
             </div>
 
             <div className="mt-2.5 pt-2 text-[10px] text-slate-400 text-center font-normal border-t border-slate-200/50">
-              Verified October 2026 fee schedule. 100% client-side calculation.
+              Deterministic client-side calculation based on documented platform fee terms.
             </div>
           </div>
 

@@ -237,6 +237,51 @@ assert(simTest.projectedNetProfit === 2500, 'Monthly Scale: Net Profit == $2,500
 assert(simTest.poas === 1.5, 'Monthly Scale: POAS == 1.50x', 1.5, simTest.poas);
 assert(simTest.status === 'scale', 'Monthly Scale: Status is scale zone', 'scale', simTest.status);
 
+// Test 9: ROAS Calculator Reconciled Benchmark ($55 Price, $19.50 COGS, 2.9% + $0.30 Fee)
+const roasBenchmark = calculateOrderMetrics({
+  price: 55.00,
+  shippingCharged: 0.00,
+  discount: 0.00,
+  cogs: 19.50,
+  shippingCost: 0.00,
+  referralFeePercent: 0.0,
+  listingFeeFixed: 0.00,
+  processingFeePercent: 2.9,
+  processingFeeFixed: 0.30,
+  affiliatePercent: 0.0,
+  offsiteAdsPercent: 0.0,
+  surchargePercent: 0.0,
+  refundRatePercent: 0.0,
+  adSpendCpa: 15.00
+});
+// Gross = 55.00, Fee = 1.90, COGS = 19.50, Contribution = 55 - 19.50 - 1.90 = 33.60
+assert(roasBenchmark.grossProfitBeforeAds === 33.60, 'ROAS Benchmark: Contribution Margin == $33.60', 33.60, roasBenchmark.grossProfitBeforeAds);
+assert(roasBenchmark.breakEvenRoas === 1.64, 'ROAS Benchmark: Break-Even ROAS == 1.64x (55 / 33.60)', 1.64, roasBenchmark.breakEvenRoas);
+assert(roasBenchmark.netProfit === 18.60, 'ROAS Benchmark: Net Profit @ $15 CPA == $18.60', 18.60, roasBenchmark.netProfit);
+assert(roasBenchmark.netMarginPercent === 33.82, 'ROAS Benchmark: Net Margin @ $15 CPA == 33.82%', 33.82, roasBenchmark.netMarginPercent);
+
+// Test 10: Loss Ad Spend Scenario ($38 CPA on $55 Item)
+const roasLoss = calculateOrderMetrics({
+  price: 55.00,
+  shippingCharged: 0.00,
+  discount: 0.00,
+  cogs: 19.50,
+  shippingCost: 0.00,
+  referralFeePercent: 0.0,
+  listingFeeFixed: 0.00,
+  processingFeePercent: 2.9,
+  processingFeeFixed: 0.30,
+  affiliatePercent: 0.0,
+  offsiteAdsPercent: 0.0,
+  surchargePercent: 0.0,
+  refundRatePercent: 0.0,
+  adSpendCpa: 38.00
+});
+// 55 - 19.50 - 1.90 - 38 = -4.40
+assert(roasLoss.netProfit === -4.40, 'ROAS Loss Test: Net Loss @ $38 CPA == -$4.40 (Reconciled)', -4.40, roasLoss.netProfit);
+assert(roasLoss.netMarginPercent === -8.00, 'ROAS Loss Test: Net Margin @ $38 CPA == -8.00%', -8.00, roasLoss.netMarginPercent);
+assert(roasLoss.actualRoas === 1.45, 'ROAS Loss Test: Current ROAS == 1.45x', 1.45, roasLoss.actualRoas);
+
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {
   process.exit(1);

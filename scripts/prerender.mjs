@@ -70,8 +70,8 @@ async function runPrerender() {
       <div class="min-h-screen flex flex-col bg-canvas text-slate-900">
         <header class="sticky top-0 z-40 bg-surface/95 border-b border-border shadow-subtle p-4">
           <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <a href="/" class="font-bold text-slate-900 text-base">Σ ROAS & Profit OS</a>
-            <span class="text-xs font-mono text-slate-500">Verified Oct 2026 Official Fee Schedules</span>
+            <a href="/" class="font-bold text-slate-900 text-base">SwiftKitHub</a>
+            <span class="text-xs font-mono text-slate-500">Documented 2026 Fee Schedules</span>
           </div>
         </header>
 
@@ -229,7 +229,7 @@ async function runPrerender() {
         </main>
 
         <footer class="bg-surface border-t border-border p-6 text-xs text-slate-500 text-center">
-          <p>© 2026 E-Commerce ROAS & Profit Calculator Hub. Verified October 2026 Fee Schedules. Calculations are informational estimates.</p>
+          <p>© 2026 SwiftKitHub. Documented Fee Schedules. Calculations are deterministic mathematical models.</p>
         </footer>
       </div>
     `;
