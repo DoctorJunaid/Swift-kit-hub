@@ -9,22 +9,9 @@ import {
   Check,
   Menu,
   X,
-  Search,
-  TrendingUp,
-  ShoppingBag,
-  FileText,
-  Image,
-  Code,
-  Share2,
-  Calculator,
-  FileEdit,
-  Shuffle,
-  Layers,
-  Flame,
-  Sparkles,
-  ShieldCheck,
-  Home
+  Search
 } from 'lucide-react';
+import { CategoryHeaderSvg } from './CategoryHeaderSvg';
 
 interface HeaderProps {
   currentPath: string;
@@ -154,105 +141,61 @@ const FlagIN: React.FC<{ className?: string }> = ({ className = "w-5 h-3.5" }) =
   </svg>
 );
 
-/* Category Icon & Color Theme Mapping */
+/* Category Typography & Tagline Mapping */
 const getCategoryMetadata = (id: string) => {
   switch (id) {
     case 'marketing-advertising':
       return {
-        Icon: TrendingUp,
-        bg: 'bg-[#3D3D3D]/50',
-        text: 'text-[#FFFFFF]',
-        border: 'border-[#3D3D3D]',
         tagline: 'Scale ad spend & ROAS',
         shortTitle: 'Marketing & Ads'
       };
     case 'ecommerce-shopify':
       return {
-        Icon: ShoppingBag,
-        bg: 'bg-rose-500/15',
-        text: 'text-rose-400',
-        border: 'border-rose-500/30',
         tagline: 'Store margins & fees',
         shortTitle: 'E-Commerce'
       };
     case 'pdf-document':
       return {
-        Icon: FileText,
-        bg: 'bg-blue-500/15',
-        text: 'text-blue-400',
-        border: 'border-blue-500/30',
         tagline: 'In-browser processing',
         shortTitle: 'PDF Tools'
       };
     case 'seo-website':
       return {
-        Icon: Search,
-        bg: 'bg-violet-500/15',
-        text: 'text-violet-400',
-        border: 'border-violet-500/30',
         tagline: 'Search & crawl audits',
         shortTitle: 'SEO & Web'
       };
     case 'image-media':
       return {
-        Icon: Image,
-        bg: 'bg-pink-500/15',
-        text: 'text-pink-400',
-        border: 'border-pink-500/30',
         tagline: 'Edit, convert, compress',
         shortTitle: 'Image & Media'
       };
     case 'developer-utilities':
       return {
-        Icon: Code,
-        bg: 'bg-green-500/15',
-        text: 'text-green-400',
-        border: 'border-green-500/30',
         tagline: 'Format & debug code',
         shortTitle: 'Development'
       };
     case 'social-media':
       return {
-        Icon: Share2,
-        bg: 'bg-indigo-500/15',
-        text: 'text-indigo-400',
-        border: 'border-indigo-500/30',
         tagline: 'Audience & engagement',
         shortTitle: 'Social Media'
       };
     case 'everyday-calculators':
       return {
-        Icon: Calculator,
-        bg: 'bg-amber-500/15',
-        text: 'text-amber-400',
-        border: 'border-amber-500/30',
         tagline: 'Quick math & tax',
         shortTitle: 'Calculators'
       };
     case 'text-writing':
       return {
-        Icon: FileEdit,
-        bg: 'bg-orange-500/15',
-        text: 'text-orange-400',
-        border: 'border-orange-500/30',
         tagline: 'Improve your content',
         shortTitle: 'Text & Writing'
       };
     case 'generators-converters':
       return {
-        Icon: Shuffle,
-        bg: 'bg-teal-500/15',
-        text: 'text-teal-400',
-        border: 'border-teal-500/30',
         tagline: 'File & data helpers',
         shortTitle: 'Converters'
       };
     default:
       return {
-        Icon: Layers,
-        bg: 'bg-slate-500/15',
-        text: 'text-slate-400',
-        border: 'border-slate-500/30',
         tagline: 'Calculators & tools',
         shortTitle: 'Utilities'
       };
@@ -378,10 +321,12 @@ export const Header: React.FC<HeaderProps> = ({
             href="/"
             className="flex items-center space-x-2.5 text-white transition-opacity hover:opacity-90 py-0.5 shrink-0"
           >
-            {/* Minimalist 3D Glyph in Matte Black with Charcoal Border */}
-            <div className="w-8 h-8 rounded-lg bg-[#2A2A2A] border border-[#3D3D3D] flex items-center justify-center shadow-md">
-              <span className="font-mono font-black text-white text-base">Σ</span>
-            </div>
+            {/* Precision Geometric SVG Logomark in Matte Black & Charcoal */}
+            <svg viewBox="0 0 32 32" className="w-8 h-8 shrink-0" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#1B1B1B" stroke="#3D3D3D" strokeWidth="1.5"/>
+              <path d="M10 9h12v3l-7 4 7 4v3H10v-3l7-4-7-4V9z" fill="#FFFFFF"/>
+              <circle cx="22" cy="16" r="2" fill="#3D3D3D"/>
+            </svg>
             <div className="flex flex-col">
               <span className="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">
                 ROAS & Profit OS
@@ -437,19 +382,17 @@ export const Header: React.FC<HeaderProps> = ({
             {/* 3. Popular Tools */}
             <a
               href="/#suites-catalog"
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
             >
-              <Flame className="w-3.5 h-3.5 text-amber-400" />
-              <span>Popular Tools</span>
+              Popular Tools
             </a>
 
             {/* 4. New Tools */}
             <a
               href="/#suites-catalog"
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
             >
-              <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-              <span>New Tools</span>
+              New Tools
             </a>
 
             {/* 5. Compare Fees */}
@@ -516,7 +459,6 @@ export const Header: React.FC<HeaderProps> = ({
                     {searchResults.length > 0 ? (
                       searchResults.map(({ tool, category }) => {
                         const meta = getCategoryMetadata(category.id);
-                        const Icon = meta.Icon;
                         return (
                           <a
                             key={tool.id}
@@ -528,11 +470,9 @@ export const Header: React.FC<HeaderProps> = ({
                             className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/10 transition-colors group cursor-pointer"
                           >
                             <div className="flex items-center space-x-2.5">
-                              <div className={`w-7 h-7 rounded-lg ${meta.bg} flex items-center justify-center shrink-0`}>
-                                <Icon className={`w-3.5 h-3.5 ${meta.text}`} />
-                              </div>
+                              <CategoryHeaderSvg categoryId={category.id} className="w-7 h-7" />
                               <div className="text-left">
-                                <div className="text-white font-semibold text-xs group-hover:text-blue-400 transition-colors">
+                                <div className="text-white font-medium text-xs group-hover:text-white transition-colors">
                                   {tool.name}
                                 </div>
                                 <div className="text-[10px] text-slate-400">
@@ -708,23 +648,23 @@ export const Header: React.FC<HeaderProps> = ({
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-7">
                   {CATEGORIES.map((category) => {
                     const meta = getCategoryMetadata(category.id);
-                    const Icon = meta.Icon;
                     // Take top 4 tools per category
                     const topTools = category.tools.slice(0, 4);
 
                     return (
                       <div key={category.id} className="flex flex-col justify-between text-left group/col">
                         <div>
-                          {/* Category Header with Colored Icon */}
-                          <div className="flex items-start space-x-2.5 mb-2.5">
-                            <div className={`w-7 h-7 rounded-lg ${meta.bg} ${meta.border} border flex items-center justify-center shrink-0 mt-0.5`}>
-                              <Icon className={`w-3.5 h-3.5 ${meta.text}`} />
-                            </div>
-                            <div>
-                              <h4 className="text-sm font-bold text-white tracking-tight leading-snug group-hover/col:text-slate-300 transition-colors">
+                          {/* Custom Beautiful SVG Category Header */}
+                          <div className="flex items-start space-x-3 pb-2.5 mb-2.5 border-b border-[#3D3D3D]">
+                            <CategoryHeaderSvg
+                              categoryId={category.id}
+                              className="w-9 h-9 group-hover/col:scale-105 transition-transform duration-200"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <h4 className="text-[12px] font-bold text-white tracking-wider uppercase group-hover/col:text-slate-200 transition-colors leading-snug">
                                 {meta.shortTitle}
                               </h4>
-                              <p className="text-[11px] text-slate-400 leading-tight">
+                              <p className="text-[11px] text-slate-400 leading-tight mt-0.5 truncate">
                                 {meta.tagline}
                               </p>
                             </div>
@@ -737,14 +677,11 @@ export const Header: React.FC<HeaderProps> = ({
                                 <a
                                   href={tool.path}
                                   onClick={() => setCategoriesOpen(false)}
-                                  className="text-[12px] text-slate-300 hover:text-white flex items-center justify-between py-0.5 transition-all group/item hover:translate-x-0.5"
+                                  className="text-[12px] text-slate-300 hover:text-white flex items-center justify-between py-0.5 transition-colors group/item"
                                 >
                                   <span className="truncate pr-1 group-hover/item:text-white">
                                     {tool.name}
                                   </span>
-                                  {tool.status === 'live' && (
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF] shrink-0" title="Live Tool" />
-                                  )}
                                 </a>
                               </li>
                             ))}
@@ -755,7 +692,7 @@ export const Header: React.FC<HeaderProps> = ({
                         <a
                           href={category.path}
                           onClick={() => setCategoriesOpen(false)}
-                          className={`inline-flex items-center space-x-1 text-[11px] font-bold ${meta.text} hover:opacity-80 transition-opacity mt-3 pt-2 border-t border-white/5 cursor-pointer`}
+                          className="inline-flex items-center space-x-1 text-[11px] font-semibold text-slate-400 hover:text-white transition-colors mt-3 pt-2 border-t border-[#3D3D3D]/50 cursor-pointer"
                         >
                           <span>View all</span>
                           <ArrowRight className="w-3 h-3" />
@@ -812,7 +749,6 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
                 {searchResults.map(({ tool, category }) => {
                   const meta = getCategoryMetadata(category.id);
-                  const Icon = meta.Icon;
                   return (
                     <a
                       key={tool.id}
@@ -821,9 +757,7 @@ export const Header: React.FC<HeaderProps> = ({
                       className="flex items-center justify-between p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-left hover:bg-[#3D3D3D]/50"
                     >
                       <div className="flex items-center space-x-3">
-                        <div className={`w-8 h-8 rounded-lg ${meta.bg} flex items-center justify-center shrink-0`}>
-                          <Icon className={`w-4 h-4 ${meta.text}`} />
-                        </div>
+                        <CategoryHeaderSvg categoryId={category.id} className="w-8 h-8" />
                         <div>
                           <div className="text-sm font-semibold text-white">{tool.name}</div>
                           <div className="text-xs text-slate-400">{meta.shortTitle}</div>
@@ -848,21 +782,11 @@ export const Header: React.FC<HeaderProps> = ({
 
                 {/* Category Header */}
                 <div className="flex items-center space-x-3 pb-3 mb-3 border-b border-[#3D3D3D]">
-                  {(() => {
-                    const meta = getCategoryMetadata(mobileActiveCategory.id);
-                    const Icon = meta.Icon;
-                    return (
-                      <>
-                        <div className={`w-10 h-10 rounded-xl ${meta.bg} flex items-center justify-center`}>
-                          <Icon className={`w-5 h-5 ${meta.text}`} />
-                        </div>
-                        <div>
-                          <h3 className="text-base font-bold text-white">{mobileActiveCategory.name}</h3>
-                          <p className="text-xs text-slate-400">{meta.tagline}</p>
-                        </div>
-                      </>
-                    );
-                  })()}
+                  <CategoryHeaderSvg categoryId={mobileActiveCategory.id} className="w-11 h-11" />
+                  <div>
+                    <h3 className="text-base font-bold text-white">{mobileActiveCategory.name}</h3>
+                    <p className="text-xs text-slate-400">{getCategoryMetadata(mobileActiveCategory.id).tagline}</p>
+                  </div>
                 </div>
 
                 {/* Category Tools List */}
@@ -909,34 +833,30 @@ export const Header: React.FC<HeaderProps> = ({
                   <a
                     href="/"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50"
+                    className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
                   >
-                    <Home className="w-4 h-4 text-blue-400" />
-                    <span>Home</span>
+                    Home
                   </a>
                   <a
                     href="/#suites-catalog"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50"
+                    className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
                   >
-                    <Flame className="w-4 h-4 text-amber-400" />
-                    <span>Popular</span>
+                    Popular Tools
                   </a>
                   <a
                     href="/#suites-catalog"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50"
+                    className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
                   >
-                    <Sparkles className="w-4 h-4 text-sky-400" />
-                    <span>New Tools</span>
+                    New Tools
                   </a>
                   <a
                     href="/compare-platform-fees"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50"
+                    className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
                   >
-                    <ShieldCheck className="w-4 h-4 text-white" />
-                    <span>Fee Rates</span>
+                    Fee Schedules
                   </a>
                 </div>
 
@@ -947,8 +867,6 @@ export const Header: React.FC<HeaderProps> = ({
                   </div>
                   <div className="space-y-1.5">
                     {CATEGORIES.map((category) => {
-                      const meta = getCategoryMetadata(category.id);
-                      const Icon = meta.Icon;
                       return (
                         <button
                           key={category.id}
@@ -957,9 +875,7 @@ export const Header: React.FC<HeaderProps> = ({
                           className="w-full flex items-center justify-between p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] hover:bg-[#3D3D3D]/50 transition-colors cursor-pointer text-left"
                         >
                           <div className="flex items-center space-x-3">
-                            <div className={`w-8 h-8 rounded-lg ${meta.bg} flex items-center justify-center shrink-0`}>
-                              <Icon className={`w-4 h-4 ${meta.text}`} />
-                            </div>
+                            <CategoryHeaderSvg categoryId={category.id} className="w-9 h-9" />
                             <div>
                               <div className="text-sm font-semibold text-white">{category.name}</div>
                               <div className="text-[11px] text-slate-400">{category.tools.length} Tools</div>
@@ -974,13 +890,8 @@ export const Header: React.FC<HeaderProps> = ({
 
                 {/* Mobile Drawer Footer Trust Badge */}
                 <div className="pt-4 mt-4 border-t border-[#3D3D3D]">
-                  <div className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] flex items-center space-x-3">
-                    <div className="w-7 h-7 rounded-lg bg-[#3D3D3D] flex items-center justify-center shrink-0">
-                      <ShieldCheck className="w-4 h-4 text-[#FFFFFF]" />
-                    </div>
-                    <div className="text-[11px] text-slate-300 leading-tight">
-                      100% In-Browser Execution. Zero Cloud Storage.
-                    </div>
+                  <div className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-[11px] text-slate-400 text-center leading-tight">
+                    100% In-Browser Execution. Zero Cloud Storage.
                   </div>
                 </div>
 
