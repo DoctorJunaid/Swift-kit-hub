@@ -1,13 +1,29 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { ALL_ROUTES } from '../../config/routesData';
-import { CATEGORIES } from '../../config/categories';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { CATEGORIES, CategoryDefinition, ToolItem } from '../../config/categories';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronDown,
+  ChevronRight,
   ArrowRight,
+  ArrowLeft,
   Check,
   Menu,
-  X
+  X,
+  Search,
+  TrendingUp,
+  ShoppingBag,
+  FileText,
+  Image,
+  Code,
+  Share2,
+  Calculator,
+  FileEdit,
+  Shuffle,
+  Layers,
+  Flame,
+  Sparkles,
+  ShieldCheck,
+  Home
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -16,142 +32,6 @@ interface HeaderProps {
   onCurrencyChange: (currency: string) => void;
   onOpenProModal: () => void;
 }
-
-/* --- ISOMETRIC 3D VECTOR ILLUSTRATIONS (Ruul/Fintech Style) --- */
-
-const IsometricInvoiceCoinsSvg: React.FC = () => (
-  <svg viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-36">
-    {/* Shadow base */}
-    <ellipse cx="120" cy="148" rx="85" ry="12" fill="#cbd5e1" opacity="0.5" />
-    
-    {/* Stacked 3D Banknotes Base */}
-    <g transform="translate(45, 80)">
-      <path d="M0 25 L65 0 L130 25 L65 50 Z" fill="#044b44" />
-      <path d="M0 25 L65 50 L65 58 L0 33 Z" fill="#022e2a" />
-      <path d="M130 25 L65 50 L65 58 L130 33 Z" fill="#011f1c" />
-      <ellipse cx="65" cy="25" rx="18" ry="8" fill="#022e2a" stroke="#34d399" strokeWidth="1" />
-    </g>
-
-    {/* 3D Spreadsheet Document Sheet */}
-    <g transform="translate(100, 20)">
-      <path d="M15 15 L68 -12 L105 8 L52 35 Z" fill="#a7f3d0" />
-      <path d="M15 15 L52 35 L52 95 L15 75 Z" fill="#6ee7b7" />
-      <path d="M105 8 L52 35 L52 95 L105 68 Z" fill="#34d399" />
-      {/* Spreadsheet Grid Lines */}
-      <line x1="32" y1="24" x2="32" y2="84" stroke="#003e39" strokeWidth="1.5" strokeOpacity="0.4" />
-      <line x1="22" y1="42" x2="46" y2="56" stroke="#003e39" strokeWidth="1.5" strokeOpacity="0.4" />
-      <line x1="22" y1="57" x2="46" y2="71" stroke="#003e39" strokeWidth="1.5" strokeOpacity="0.4" />
-      <line x1="65" y1="45" x2="95" y2="28" stroke="#003e39" strokeWidth="1.5" strokeOpacity="0.4" />
-      <line x1="65" y1="60" x2="95" y2="43" stroke="#003e39" strokeWidth="1.5" strokeOpacity="0.4" />
-    </g>
-
-    {/* 3D Coin Stack */}
-    <g transform="translate(50, 48)">
-      {/* Coin 1 Bottom */}
-      <path d="M10 45 C10 39 23 35 38 35 C53 35 66 39 66 45 L66 53 C66 59 53 63 38 63 C23 63 10 59 10 53 Z" fill="#012421" />
-      <ellipse cx="38" cy="45" rx="28" ry="9" fill="#034841" stroke="#34d399" strokeWidth="1.5" />
-      {/* Coin 2 Middle */}
-      <path d="M10 32 C10 26 23 22 38 22 C53 22 66 26 66 32 L66 40 C66 46 53 50 38 50 C23 50 10 46 10 40 Z" fill="#012421" />
-      <ellipse cx="38" cy="32" rx="28" ry="9" fill="#034841" stroke="#34d399" strokeWidth="1.5" />
-      {/* Coin 3 Top */}
-      <path d="M10 18 C10 12 23 8 38 8 C53 8 66 12 66 18 L66 26 C66 32 53 36 38 36 C23 36 10 32 10 26 Z" fill="#012421" />
-      <ellipse cx="38" cy="18" rx="28" ry="9" fill="#3dd598" stroke="#a7f3d0" strokeWidth="1.5" />
-      <ellipse cx="38" cy="18" rx="18" ry="5" fill="#10b981" />
-      <text x="38" y="22" textAnchor="middle" fill="#001e1d" fontSize="11" fontWeight="bold">Σ</text>
-    </g>
-  </svg>
-);
-
-const IsometricShieldCashSvg: React.FC = () => (
-  <svg viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-36">
-    {/* Shadow base */}
-    <ellipse cx="120" cy="142" rx="75" ry="14" fill="#e2e8f0" opacity="0.6" />
-
-    {/* Stack of Isometric Green Banknotes */}
-    <g transform="translate(50, 65)">
-      {/* Bottom bill */}
-      <path d="M0 38 L65 8 L130 38 L65 68 Z" fill="#003e39" />
-      <path d="M0 38 L65 68 L65 74 L0 44 Z" fill="#002724" />
-      <path d="M130 38 L65 68 L65 74 L130 44 Z" fill="#001a18" />
-      {/* Top bill */}
-      <path d="M0 28 L65 -2 L130 28 L65 58 Z" fill="#004d46" />
-      <path d="M0 28 L65 58 L65 66 L0 36 Z" fill="#003e39" />
-      <path d="M130 28 L65 58 L65 66 L130 36 Z" fill="#002724" />
-      {/* Denomination circle */}
-      <ellipse cx="65" cy="28" rx="20" ry="9" fill="#003e39" stroke="#6ee7b7" strokeWidth="1.5" />
-      <text x="65" y="32" textAnchor="middle" fill="#a7f3d0" fontSize="12" fontWeight="bold">$</text>
-    </g>
-
-    {/* 3D Shield Floating Above */}
-    <g transform="translate(95, 20)">
-      <path d="M26 0 L52 10 V34 C52 50 40 64 26 69 C12 64 0 50 0 34 V10 L26 0 Z" fill="#003e39" />
-      <path d="M26 3 L48 12 V34 C48 47 38 59 26 64 C14 59 4 47 4 34 V12 L26 3 Z" fill="#004d46" />
-      <circle cx="26" cy="32" r="14" fill="#34d399" />
-      <path d="M19 32 L23 36 L33 26" stroke="#001e1d" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-    </g>
-  </svg>
-);
-
-const IsometricCryptoCardSvg: React.FC = () => (
-  <svg viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-36">
-    {/* Shadow base */}
-    <ellipse cx="120" cy="144" rx="75" ry="14" fill="#e2e8f0" opacity="0.6" />
-
-    {/* Isometric Payment Card */}
-    <g transform="translate(35, 75)">
-      <path d="M0 32 L85 -8 L155 24 L70 64 Z" fill="#003e39" />
-      <path d="M0 32 L70 64 L70 71 L0 39 Z" fill="#002724" />
-      <path d="M155 24 L70 64 L70 71 L155 31 Z" fill="#001a18" />
-      <text x="45" y="48" fill="#a7f3d0" fontSize="10" fontWeight="bold" letterSpacing="1" transform="rotate(22 45 48)">PAY 2026</text>
-    </g>
-
-    {/* 3D Coins Stack on Right */}
-    <g transform="translate(130, 48)">
-      {/* Bottom coin */}
-      <path d="M10 40 C10 34 22 30 36 30 C50 30 62 34 62 40 L62 47 C62 53 50 57 36 57 C22 57 10 53 10 47 Z" fill="#002724" />
-      <ellipse cx="36" cy="40" rx="26" ry="8" fill="#003e39" stroke="#34d399" strokeWidth="1.5" />
-      {/* Middle coin */}
-      <path d="M10 27 C10 21 22 17 36 17 C50 17 62 21 62 27 L62 34 C62 40 50 44 36 44 C22 44 10 40 10 34 Z" fill="#002724" />
-      <ellipse cx="36" cy="27" rx="26" ry="8" fill="#003e39" stroke="#34d399" strokeWidth="1.5" />
-      {/* Top coin */}
-      <path d="M10 14 C10 8 22 4 36 4 C50 4 62 8 62 14 L62 21 C62 27 50 31 36 31 C22 31 10 27 10 21 Z" fill="#002724" />
-      <ellipse cx="36" cy="14" rx="26" ry="8" fill="#3dd598" stroke="#a7f3d0" strokeWidth="1.5" />
-      <text x="36" y="18" textAnchor="middle" fill="#001e1d" fontSize="11" fontWeight="bold">₮</text>
-    </g>
-  </svg>
-);
-
-const IsometricAnalyticsGrowthSvg: React.FC = () => (
-  <svg viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-36">
-    {/* Shadow base */}
-    <ellipse cx="120" cy="142" rx="75" ry="14" fill="#e2e8f0" opacity="0.6" />
-
-    {/* 3D Isometric Bar 1 (Short) */}
-    <g transform="translate(55, 78)">
-      <path d="M12 0 L28 -8 L44 0 L28 8 Z" fill="#a7f3d0" />
-      <path d="M12 0 L28 8 L28 42 L12 34 Z" fill="#34d399" />
-      <path d="M44 0 L28 8 L28 42 L44 34 Z" fill="#10b981" />
-    </g>
-
-    {/* 3D Isometric Bar 2 (Medium) */}
-    <g transform="translate(95, 52)">
-      <path d="M12 0 L28 -8 L44 0 L28 8 Z" fill="#6ee7b7" />
-      <path d="M12 0 L28 8 L28 66 L12 58 Z" fill="#059669" />
-      <path d="M44 0 L28 8 L28 66 L44 58 Z" fill="#047857" />
-    </g>
-
-    {/* 3D Isometric Bar 3 (Tall) */}
-    <g transform="translate(135, 26)">
-      <path d="M12 0 L28 -8 L44 0 L28 8 Z" fill="#3dd598" />
-      <path d="M12 0 L28 8 L28 92 L12 84 Z" fill="#004d46" />
-      <path d="M44 0 L28 8 L28 92 L44 84 Z" fill="#003e39" />
-    </g>
-
-    {/* Trajectory dotted curve */}
-    <path d="M68 70 Q115 35 155 18" stroke="#3dd598" strokeWidth="2.5" strokeDasharray="3 3" fill="none" />
-    <polygon points="158,15 162,23 153,22" fill="#3dd598" />
-  </svg>
-);
 
 /* --- AUTHENTIC COUNTRY SVG FLAGS --- */
 
@@ -242,10 +122,8 @@ const FlagPK: React.FC<{ className?: string }> = ({ className = "w-5 h-3.5" }) =
   <svg viewBox="0 0 60 40" className={`${className} shrink-0 rounded-[2px] overflow-hidden shadow-xs border border-black/10`} aria-hidden="true">
     <rect width="60" height="40" fill="#01411C"/>
     <rect width="15" height="40" fill="#FFFFFF"/>
-    {/* Crescent Moon */}
     <circle cx="38" cy="20" r="11" fill="#FFFFFF"/>
     <circle cx="42" cy="16.5" r="9.5" fill="#01411C"/>
-    {/* 5-pointed star pointing towards top right */}
     <polygon
       fill="#FFFFFF"
       points="42,10 43.5,14 48,14 44.5,16.5 46,21 42,18 38,21 39.5,16.5 36,14 40.5,14"
@@ -259,7 +137,6 @@ const FlagIN: React.FC<{ className?: string }> = ({ className = "w-5 h-3.5" }) =
     <rect width="60" height="13.33" y="0" fill="#FF9933"/>
     <rect width="60" height="13.34" y="13.33" fill="#FFFFFF"/>
     <rect width="60" height="13.33" y="26.67" fill="#138808"/>
-    {/* Ashoka Chakra */}
     <circle cx="30" cy="20" r="5" fill="none" stroke="#000080" strokeWidth="0.9"/>
     <circle cx="30" cy="20" r="1" fill="#000080"/>
     <g stroke="#000080" strokeWidth="0.4">
@@ -277,18 +154,131 @@ const FlagIN: React.FC<{ className?: string }> = ({ className = "w-5 h-3.5" }) =
   </svg>
 );
 
+/* Category Icon & Color Theme Mapping */
+const getCategoryMetadata = (id: string) => {
+  switch (id) {
+    case 'marketing-advertising':
+      return {
+        Icon: TrendingUp,
+        bg: 'bg-emerald-500/15',
+        text: 'text-emerald-400',
+        border: 'border-emerald-500/30',
+        tagline: 'Scale ad spend & ROAS',
+        shortTitle: 'Marketing & Ads'
+      };
+    case 'ecommerce-shopify':
+      return {
+        Icon: ShoppingBag,
+        bg: 'bg-rose-500/15',
+        text: 'text-rose-400',
+        border: 'border-rose-500/30',
+        tagline: 'Store margins & fees',
+        shortTitle: 'E-Commerce'
+      };
+    case 'pdf-document':
+      return {
+        Icon: FileText,
+        bg: 'bg-blue-500/15',
+        text: 'text-blue-400',
+        border: 'border-blue-500/30',
+        tagline: 'In-browser processing',
+        shortTitle: 'PDF Tools'
+      };
+    case 'seo-website':
+      return {
+        Icon: Search,
+        bg: 'bg-violet-500/15',
+        text: 'text-violet-400',
+        border: 'border-violet-500/30',
+        tagline: 'Search & crawl audits',
+        shortTitle: 'SEO & Web'
+      };
+    case 'image-media':
+      return {
+        Icon: Image,
+        bg: 'bg-pink-500/15',
+        text: 'text-pink-400',
+        border: 'border-pink-500/30',
+        tagline: 'Edit, convert, compress',
+        shortTitle: 'Image & Media'
+      };
+    case 'developer-utilities':
+      return {
+        Icon: Code,
+        bg: 'bg-green-500/15',
+        text: 'text-green-400',
+        border: 'border-green-500/30',
+        tagline: 'Format & debug code',
+        shortTitle: 'Development'
+      };
+    case 'social-media':
+      return {
+        Icon: Share2,
+        bg: 'bg-indigo-500/15',
+        text: 'text-indigo-400',
+        border: 'border-indigo-500/30',
+        tagline: 'Audience & engagement',
+        shortTitle: 'Social Media'
+      };
+    case 'everyday-calculators':
+      return {
+        Icon: Calculator,
+        bg: 'bg-amber-500/15',
+        text: 'text-amber-400',
+        border: 'border-amber-500/30',
+        tagline: 'Quick math & tax',
+        shortTitle: 'Calculators'
+      };
+    case 'text-writing':
+      return {
+        Icon: FileEdit,
+        bg: 'bg-orange-500/15',
+        text: 'text-orange-400',
+        border: 'border-orange-500/30',
+        tagline: 'Improve your content',
+        shortTitle: 'Text & Writing'
+      };
+    case 'generators-converters':
+      return {
+        Icon: Shuffle,
+        bg: 'bg-teal-500/15',
+        text: 'text-teal-400',
+        border: 'border-teal-500/30',
+        tagline: 'File & data helpers',
+        shortTitle: 'Converters'
+      };
+    default:
+      return {
+        Icon: Layers,
+        bg: 'bg-slate-500/15',
+        text: 'text-slate-400',
+        border: 'border-slate-500/30',
+        tagline: 'Calculators & tools',
+        shortTitle: 'Utilities'
+      };
+  }
+};
+
 export const Header: React.FC<HeaderProps> = ({
   currentPath,
   currency,
   onCurrencyChange,
   onOpenProModal
 }) => {
-  const [activeMenu, setActiveMenu] = useState<'solutions' | 'marketing' | 'ecommerce' | null>(null);
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileActiveCategory, setMobileActiveCategory] = useState<CategoryDefinition | null>(null);
+
+  // Global Search State
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const currencyRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
 
   const currencies = [
     { code: 'USD', symbol: '$', name: 'US Dollar', region: 'United States', Flag: FlagUS },
@@ -302,163 +292,294 @@ export const Header: React.FC<HeaderProps> = ({
 
   const currentCurrencyObj = currencies.find(c => c.code === currency) || currencies[0];
 
+  // Flattened searchable tools
+  const searchResults = useMemo(() => {
+    if (!searchQuery.trim()) return [];
+    const q = searchQuery.toLowerCase().trim();
+    const results: Array<{ tool: ToolItem; category: CategoryDefinition }> = [];
+
+    for (const cat of CATEGORIES) {
+      for (const t of cat.tools) {
+        if (
+          t.name.toLowerCase().includes(q) ||
+          t.description.toLowerCase().includes(q) ||
+          t.slug.toLowerCase().includes(q) ||
+          cat.name.toLowerCase().includes(q)
+        ) {
+          results.push({ tool: t, category: cat });
+          if (results.length >= 10) break;
+        }
+      }
+      if (results.length >= 10) break;
+    }
+    return results;
+  }, [searchQuery]);
+
+  // Click outside listener
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (currencyRef.current && !currencyRef.current.contains(e.target as Node)) {
         setCurrencyOpen(false);
       }
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
-        setActiveMenu(null);
+        setCategoriesOpen(false);
+      }
+      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
+        setIsSearchFocused(false);
       }
     };
+
+    // Keyboard shortcut ⌘K or / to focus search
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        setIsSearchFocused(true);
+      }
+      if (e.key === 'Escape') {
+        setIsSearchFocused(false);
+        setCategoriesOpen(false);
+        setCurrencyOpen(false);
+      }
+    };
+
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
-  const handleMouseEnter = (menu: 'solutions' | 'marketing' | 'ecommerce') => {
+  const handleMouseEnterCategories = () => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     setCurrencyOpen(false);
-    setActiveMenu(menu);
+    setIsSearchFocused(false);
+    setCategoriesOpen(true);
   };
 
-  const handleMouseLeave = () => {
+  const handleMouseLeaveCategories = () => {
     closeTimeoutRef.current = setTimeout(() => {
-      setActiveMenu(null);
+      setCategoriesOpen(false);
     }, 180);
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#001e1d] text-white">
+    <header className="sticky top-0 z-50 bg-[#061012] border-b border-slate-800/80 text-white">
+      
       {/* 1. Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 min-h-[64px] flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
         
-        {/* Brand Logo & Geometric Icon */}
-        <div className="flex items-center space-x-10">
+        {/* Left: Brand Logo & Desktop Navigation */}
+        <div className="flex items-center space-x-6 xl:space-x-8">
+          
+          {/* Logo */}
           <a
             href="/"
-            className="flex items-center space-x-3.5 text-white transition-opacity hover:opacity-90 py-0.5"
+            className="flex items-center space-x-2.5 text-white transition-opacity hover:opacity-90 py-0.5 shrink-0"
           >
-            {/* Minimalist Ruul-Style Geometric Slash Logo */}
-            <svg className="w-8 h-8 text-white shrink-0" viewBox="0 0 28 28" fill="none">
-              <path d="M4 5H20L16 10H0L4 5Z" fill="white" />
-              <path d="M7 11H23L19 16H3L7 11Z" fill="white" />
-              <path d="M10 17H26L22 22H6L10 17Z" fill="white" />
-            </svg>
+            {/* Minimalist 3D Glyph */}
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-sky-400 flex items-center justify-center shadow-md">
+              <span className="font-mono font-black text-white text-base">Σ</span>
+            </div>
             <div className="flex flex-col">
-              <span className="text-lg font-bold tracking-tight text-white leading-tight">ROAS & Profit OS</span>
-              <span className="text-[11px] text-white/60 font-medium tracking-wider uppercase hidden sm:inline">2026 Unit Economics</span>
+              <span className="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">
+                ROAS & Profit OS
+              </span>
+              <span className="text-[10px] text-slate-400 font-medium tracking-wider uppercase hidden sm:inline">
+                2026 Unit Economics
+              </span>
             </div>
           </a>
 
-          {/* Clean Desktop Navigation (NO background boxes on hover) */}
+          {/* Desktop Nav Items */}
           <nav
             ref={navRef}
-            className="hidden lg:flex items-center space-x-8"
-            onMouseLeave={handleMouseLeave}
+            className="hidden lg:flex items-center space-x-1 xl:space-x-2"
+            onMouseLeave={handleMouseLeaveCategories}
           >
-            {/* Item 1: Solutions (Toggles Mega-Menu) */}
+            {/* 1. Home */}
+            <a
+              href="/"
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors ${
+                currentPath === '/'
+                  ? 'text-white bg-white/10'
+                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              Home
+            </a>
+
+            {/* 2. Categories ▾ (Triggers Mega Menu) */}
             <div
               className="relative"
-              onMouseEnter={() => handleMouseEnter('solutions')}
+              onMouseEnter={handleMouseEnterCategories}
             >
               <button
                 type="button"
                 onClick={() => {
                   setCurrencyOpen(false);
-                  setActiveMenu(activeMenu === 'solutions' ? null : 'solutions');
+                  setIsSearchFocused(false);
+                  setCategoriesOpen(!categoriesOpen);
                 }}
-                className={`flex items-center space-x-1.5 py-2 text-[15px] font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
-                  activeMenu === 'solutions' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'
+                className={`flex items-center space-x-1 px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors cursor-pointer ${
+                  categoriesOpen
+                    ? 'text-white bg-white/15'
+                    : 'text-slate-300 hover:text-white hover:bg-white/5'
                 }`}
-                aria-expanded={activeMenu === 'solutions'}
+                aria-expanded={categoriesOpen}
               >
-                <span>Solutions</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeMenu === 'solutions' ? 'rotate-180 text-white' : 'text-white/60'}`} />
+                <span>Categories</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${categoriesOpen ? 'rotate-180 text-white' : 'text-slate-400'}`} />
               </button>
             </div>
 
-            {/* Item 2: Marketing (Toggles Mega-Menu) */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleMouseEnter('marketing')}
+            {/* 3. Popular Tools */}
+            <a
+              href="/#suites-catalog"
+              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
             >
-              <button
-                type="button"
-                onClick={() => {
-                  setCurrencyOpen(false);
-                  setActiveMenu(activeMenu === 'marketing' ? null : 'marketing');
-                }}
-                className={`flex items-center space-x-1.5 py-2 text-[15px] font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
-                  activeMenu === 'marketing' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'
-                }`}
-                aria-expanded={activeMenu === 'marketing'}
-              >
-                <span>Marketing</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeMenu === 'marketing' ? 'rotate-180 text-white' : 'text-white/60'}`} />
-              </button>
-            </div>
+              <Flame className="w-3.5 h-3.5 text-amber-400" />
+              <span>Popular Tools</span>
+            </a>
 
-            {/* Item 3: E-Commerce (Toggles Mega-Menu) */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleMouseEnter('ecommerce')}
+            {/* 4. New Tools */}
+            <a
+              href="/#suites-catalog"
+              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
             >
-              <button
-                type="button"
-                onClick={() => {
-                  setCurrencyOpen(false);
-                  setActiveMenu(activeMenu === 'ecommerce' ? null : 'ecommerce');
-                }}
-                className={`flex items-center space-x-1.5 py-2 text-[15px] font-medium transition-colors cursor-pointer bg-transparent hover:bg-transparent ${
-                  activeMenu === 'ecommerce' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'
-                }`}
-                aria-expanded={activeMenu === 'ecommerce'}
-              >
-                <span>E-Commerce</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeMenu === 'ecommerce' ? 'rotate-180 text-white' : 'text-white/60'}`} />
-              </button>
-            </div>
+              <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+              <span>New Tools</span>
+            </a>
 
-            {/* Item 4: Compare Fees (Direct Link, NO background) */}
+            {/* 5. Compare Fees */}
             <a
               href="/compare-platform-fees"
-              className="py-2 text-[15px] font-medium text-white/80 hover:text-white transition-colors bg-transparent hover:bg-transparent"
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors ${
+                currentPath === '/compare-platform-fees'
+                  ? 'text-white bg-white/10'
+                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+              }`}
             >
               Fee Schedules
             </a>
 
-            {/* Item 5: Formulas Guide (Direct Link, NO background) */}
-            <a
-              href="/ecommerce-formulas-guide"
-              className="py-2 text-[15px] font-medium text-white/80 hover:text-white transition-colors bg-transparent hover:bg-transparent"
-            >
-              Formulas Guide
-            </a>
           </nav>
         </div>
 
-        {/* Right Actions: Currency Selector */}
-        <div className="flex items-center space-x-3">
+        {/* Right Actions: Global Search + Currency Selector + Mobile Hamburger */}
+        <div className="flex items-center space-x-2 sm:space-x-3">
           
-          {/* Currency Dropdown (Clean, no background, no border) */}
+          {/* Desktop Global Search Bar */}
+          <div ref={searchContainerRef} className="relative hidden md:block w-48 lg:w-60 xl:w-72">
+            <div className="relative flex items-center">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onFocus={() => {
+                  setCategoriesOpen(false);
+                  setIsSearchFocused(true);
+                }}
+                placeholder="Search tools... ⌘K"
+                className="w-full bg-slate-900/90 text-white placeholder-slate-400 text-xs rounded-xl pl-9 pr-8 py-2 border border-slate-700/80 focus:border-blue-500 focus:bg-slate-900 focus:outline-none transition-all"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-2.5 text-slate-400 hover:text-white p-0.5"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            {/* Live Search Results Popover */}
+            <AnimatePresence>
+              {isSearchFocused && searchQuery.trim() && (
+                <motion.div
+                  initial={{ opacity: 0, y: 4, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute right-0 mt-2 w-80 lg:w-96 bg-[#0c141f] border border-slate-700 rounded-2xl shadow-2xl p-2 z-50 text-xs divide-y divide-slate-800"
+                >
+                  <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                    <span>Search Results ({searchResults.length})</span>
+                    <span>Press Esc to close</span>
+                  </div>
+
+                  <div className="pt-1 max-h-80 overflow-y-auto space-y-1">
+                    {searchResults.length > 0 ? (
+                      searchResults.map(({ tool, category }) => {
+                        const meta = getCategoryMetadata(category.id);
+                        const Icon = meta.Icon;
+                        return (
+                          <a
+                            key={tool.id}
+                            href={tool.path}
+                            onClick={() => {
+                              setIsSearchFocused(false);
+                              setSearchQuery('');
+                            }}
+                            className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/10 transition-colors group cursor-pointer"
+                          >
+                            <div className="flex items-center space-x-2.5">
+                              <div className={`w-7 h-7 rounded-lg ${meta.bg} flex items-center justify-center shrink-0`}>
+                                <Icon className={`w-3.5 h-3.5 ${meta.text}`} />
+                              </div>
+                              <div className="text-left">
+                                <div className="text-white font-semibold text-xs group-hover:text-blue-400 transition-colors">
+                                  {tool.name}
+                                </div>
+                                <div className="text-[10px] text-slate-400">
+                                  {meta.shortTitle}
+                                </div>
+                              </div>
+                            </div>
+                            <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
+                              tool.status === 'live'
+                                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                                : 'bg-slate-800 text-slate-400'
+                            }`}>
+                              {tool.status === 'live' ? 'Live' : 'Preview'}
+                            </span>
+                          </a>
+                        );
+                      })
+                    ) : (
+                      <div className="p-4 text-center text-slate-400 text-xs">
+                        No tools found matching "{searchQuery}"
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Currency Dropdown Popover */}
           <div ref={currencyRef} className="relative">
             <button
               type="button"
               onClick={() => {
-                setActiveMenu(null);
+                setCategoriesOpen(false);
+                setIsSearchFocused(false);
                 setCurrencyOpen(!currencyOpen);
               }}
-              className="flex items-center space-x-2 px-2 py-1.5 text-xs font-medium text-white/90 hover:text-white transition-colors cursor-pointer bg-transparent hover:bg-transparent border-0 focus-visible:outline-none"
+              className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer border border-slate-700/60"
               aria-label="Select Currency"
               aria-expanded={currencyOpen}
             >
               <currentCurrencyObj.Flag className="w-4 h-3 rounded-[2px]" />
-              <span className="font-semibold text-white">{currentCurrencyObj.symbol}</span>
-              <span className="text-white/90 font-medium">{currentCurrencyObj.code}</span>
-              <ChevronDown className={`w-3 h-3 text-white/60 transition-transform duration-150 ${currencyOpen ? 'rotate-180' : ''}`} />
+              <span className="font-mono font-bold text-white">{currentCurrencyObj.symbol}</span>
+              <span className="font-medium text-slate-300 hidden sm:inline">{currentCurrencyObj.code}</span>
+              <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform duration-150 ${currencyOpen ? 'rotate-180' : ''}`} />
             </button>
 
-            {/* Currency Dropdown Popover */}
             <AnimatePresence>
               {currencyOpen && (
                 <motion.div
@@ -466,9 +587,9 @@ export const Header: React.FC<HeaderProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.98 }}
                   transition={{ duration: 0.15, ease: 'easeOut' }}
-                  className="absolute right-0 mt-2 w-60 bg-[#002724] border border-white/15 rounded-2xl shadow-2xl p-2 z-50 text-xs text-white divide-y divide-white/5"
+                  className="absolute right-0 mt-2 w-60 bg-[#0c141f] border border-slate-700 rounded-2xl shadow-2xl p-2 z-50 text-xs text-white divide-y divide-slate-800"
                 >
-                  <div className="px-2.5 py-1.5 text-[10px] uppercase font-semibold text-emerald-300/70 tracking-wider">
+                  <div className="px-2.5 py-1.5 text-[10px] uppercase font-semibold text-emerald-400/80 tracking-wider">
                     Select Currency & Region
                   </div>
                   <div className="pt-1 space-y-0.5">
@@ -485,8 +606,8 @@ export const Header: React.FC<HeaderProps> = ({
                           }}
                           className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-left transition-colors cursor-pointer ${
                             isSelected
-                              ? 'bg-white/15 text-white font-semibold'
-                              : 'text-white/75 hover:bg-white/10 hover:text-white font-normal'
+                              ? 'bg-blue-600/30 text-white font-semibold border border-blue-500/40'
+                              : 'text-slate-300 hover:bg-white/10 hover:text-white font-normal'
                           }`}
                         >
                           <div className="flex items-center space-x-2.5">
@@ -494,9 +615,9 @@ export const Header: React.FC<HeaderProps> = ({
                             <div>
                               <div className="flex items-center space-x-1.5">
                                 <span className="font-medium text-white">{c.code}</span>
-                                <span className="text-white/80 font-medium text-[11px]">({c.symbol.trim()})</span>
+                                <span className="text-slate-400 text-[11px]">({c.symbol.trim()})</span>
                               </div>
-                              <span className="text-[10px] text-white/50 block leading-tight">{c.name}</span>
+                              <span className="text-[10px] text-slate-400 block leading-tight">{c.name}</span>
                             </div>
                           </div>
                           {isSelected && <Check className="w-4 h-4 text-emerald-400 shrink-0" />}
@@ -509,322 +630,140 @@ export const Header: React.FC<HeaderProps> = ({
             </AnimatePresence>
           </div>
 
+          {/* Mobile Search Button */}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(true);
+            }}
+            className="md:hidden p-2 text-slate-300 hover:text-white"
+            aria-label="Search tools"
+          >
+            <Search className="w-5 h-5" />
+          </button>
+
           {/* Mobile Hamburger Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-white/80 hover:text-white transition-colors"
+            className="lg:hidden p-2 text-slate-300 hover:text-white transition-colors"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
+
         </div>
       </div>
 
-      {/* 3. Full-Width Animated Hover-Expand Mega-Menus (Ruul-Inspired Cards in #e9eae3 Tray) */}
+      {/* ========================================================================= */}
+      {/* 2. MULTITOOLS DESKTOP MEGA MENU (Categories ▾ Multi-Column Grid)          */}
+      {/* ========================================================================= */}
       <AnimatePresence>
-        {activeMenu && (
+        {categoriesOpen && (
           <>
             {/* Smooth Backdrop Overlay */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="hidden lg:block fixed inset-0 top-[80px] bg-black/40 backdrop-blur-2xs z-30"
-              onClick={() => setActiveMenu(null)}
+              className="hidden lg:block fixed inset-0 top-[64px] bg-black/50 backdrop-blur-xs z-30"
+              onClick={() => setCategoriesOpen(false)}
             />
 
             {/* Mega-Menu Floating Tray Container */}
             <motion.div
-              initial={{ opacity: 0, y: -6 }}
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
+              exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="hidden lg:block absolute top-full inset-x-0 bg-[#e9eae3] border-b border-black/10 shadow-2xl z-40 py-8 px-6 sm:px-8"
+              className="hidden lg:block absolute top-full inset-x-0 bg-[#0a111e] border-b border-slate-800 shadow-2xl z-40 py-7 px-6 sm:px-8 select-none"
               onMouseEnter={() => {
                 if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
               }}
-              onMouseLeave={handleMouseLeave}
+              onMouseLeave={handleMouseLeaveCategories}
             >
               <div className="max-w-7xl mx-auto">
                 
-                {/* MENU VARIANT 1: Solutions Overview */}
-                {activeMenu === 'solutions' && (
-                  <div className="grid grid-cols-4 gap-5">
-                    {/* Card 1: Break-Even ROAS */}
-                    <a
-                      href="/"
-                      onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
-                    >
-                      <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
-                          Break-Even ROAS
-                        </h3>
-                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
-                          Interactive media attribution and unit economics calculation engine.
-                        </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
-                          Flagship Model
-                        </span>
-                      </div>
-                      <div className="mt-auto pt-4">
-                        <IsometricInvoiceCoinsSvg />
-                      </div>
-                    </a>
-
-                    {/* Card 2: Marketplace Fee Auditing */}
-                    <a
-                      href="/category/ecommerce-shopify-calculators"
-                      onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
-                    >
-                      <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
-                          Marketplace Fees
-                        </h3>
-                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
-                          2026 take-rate schedules for Shopify, TikTok Shop, Etsy, and Stripe.
-                        </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
-                          Live Audits
-                        </span>
-                      </div>
-                      <div className="mt-auto pt-4">
-                        <IsometricShieldCashSvg />
-                      </div>
-                    </a>
-
-                    {/* Card 3: Paid Media Attribution */}
-                    <a
-                      href="/cpm-cpc-ctr-calculator"
-                      onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
-                    >
-                      <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
-                          Ad Spend & CTR
-                        </h3>
-                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
-                          High-precision CPM, CPC, and CTR analytics for TikTok & Meta advertisers.
-                        </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
-                          Instant Math
-                        </span>
-                      </div>
-                      <div className="mt-auto pt-4">
-                        <IsometricCryptoCardSvg />
-                      </div>
-                    </a>
-
-                    {/* Card 4: All 10 General Suites */}
-                    <a
-                      href="/category/marketing-advertising-calculators"
-                      onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
-                    >
-                      <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
-                          All 10 Suites
-                        </h3>
-                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
-                          Explore 71 planned tools across PDF, SEO, Developer utilities, and business math.
-                        </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#003e39] group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
-                          Full Catalog
-                        </span>
-                      </div>
-                      <div className="mt-auto pt-4">
-                        <IsometricAnalyticsGrowthSvg />
-                      </div>
-                    </a>
+                {/* Mega Menu Top Kicker Bar */}
+                <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/10 text-xs">
+                  <div className="flex items-center gap-3">
+                    <span className="text-white font-bold tracking-tight">
+                      All 10 Tool Suites
+                    </span>
+                    <span className="text-slate-500">•</span>
+                    <span className="text-slate-400">
+                      80+ Client-Side Calculators & Financial Audits
+                    </span>
                   </div>
-                )}
+                  <a
+                    href="/#suites-catalog"
+                    onClick={() => setCategoriesOpen(false)}
+                    className="text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <span>Browse Catalog</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
 
-                {/* MENU VARIANT 2: Marketing & Advertising Calculators */}
-                {activeMenu === 'marketing' && (
-                  <div className="grid grid-cols-4 gap-5">
-                    {/* Card 1: ROAS Calculator */}
-                    <a
-                      href="/roas-calculator"
-                      onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
-                    >
-                      <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
-                          ROAS Calculator
-                        </h3>
-                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
-                          Calculate target return on ad spend and gross margin with real-time feedback.
-                        </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
-                          Target Multiplier
-                        </span>
-                      </div>
-                      <div className="mt-auto pt-4">
-                        <IsometricInvoiceCoinsSvg />
-                      </div>
-                    </a>
+                {/* 10 Category Columns (5 columns × 2 rows grid) */}
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-7">
+                  {CATEGORIES.map((category) => {
+                    const meta = getCategoryMetadata(category.id);
+                    const Icon = meta.Icon;
+                    // Take top 4 tools per category
+                    const topTools = category.tools.slice(0, 4);
 
-                    {/* Card 2: Break-Even ROAS */}
-                    <a
-                      href="/"
-                      onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
-                    >
-                      <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
-                          Break-Even Floor
-                        </h3>
-                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
-                          Identify your exact zero-profit multiplier so you never spend media at a loss.
-                        </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
-                          Benchmark
-                        </span>
-                      </div>
-                      <div className="mt-auto pt-4">
-                        <IsometricShieldCashSvg />
-                      </div>
-                    </a>
+                    return (
+                      <div key={category.id} className="flex flex-col justify-between text-left group/col">
+                        <div>
+                          {/* Category Header with Colored Icon */}
+                          <div className="flex items-start space-x-2.5 mb-2.5">
+                            <div className={`w-7 h-7 rounded-lg ${meta.bg} ${meta.border} border flex items-center justify-center shrink-0 mt-0.5`}>
+                              <Icon className={`w-3.5 h-3.5 ${meta.text}`} />
+                            </div>
+                            <div>
+                              <h4 className="text-sm font-bold text-white tracking-tight leading-snug group-hover/col:text-blue-400 transition-colors">
+                                {meta.shortTitle}
+                              </h4>
+                              <p className="text-[11px] text-slate-400 leading-tight">
+                                {meta.tagline}
+                              </p>
+                            </div>
+                          </div>
 
-                    {/* Card 3: CPM, CPC & CTR */}
-                    <a
-                      href="/cpm-cpc-ctr-calculator"
-                      onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
-                    >
-                      <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
-                          CPM, CPC & CTR
-                        </h3>
-                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
-                          Diagnostic math for click-through rate, cost per mille, and creative efficiency.
-                        </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
-                          Live Tool
-                        </span>
-                      </div>
-                      <div className="mt-auto pt-4">
-                        <IsometricCryptoCardSvg />
-                      </div>
-                    </a>
+                          {/* List of Top Tools */}
+                          <ul className="space-y-1.5 mt-2">
+                            {topTools.map((tool) => (
+                              <li key={tool.id}>
+                                <a
+                                  href={tool.path}
+                                  onClick={() => setCategoriesOpen(false)}
+                                  className="text-[12px] text-slate-300 hover:text-white flex items-center justify-between py-0.5 transition-all group/item hover:translate-x-0.5"
+                                >
+                                  <span className="truncate pr-1 group-hover/item:text-white">
+                                    {tool.name}
+                                  </span>
+                                  {tool.status === 'live' && (
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title="Live Tool" />
+                                  )}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
 
-                    {/* Card 4: CPA & Cost-Per-Lead */}
-                    <a
-                      href="/category/marketing-advertising-calculators"
-                      onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
-                    >
-                      <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
-                          CPA & Lead Cost
-                        </h3>
-                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
-                          Customer acquisition cost modeling and conversion rate budgeting for growth teams.
-                        </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
-                          Roadmap
-                        </span>
+                        {/* View All Category Link */}
+                        <a
+                          href={category.path}
+                          onClick={() => setCategoriesOpen(false)}
+                          className={`inline-flex items-center space-x-1 text-[11px] font-bold ${meta.text} hover:opacity-80 transition-opacity mt-3 pt-2 border-t border-white/5 cursor-pointer`}
+                        >
+                          <span>View all</span>
+                          <ArrowRight className="w-3 h-3" />
+                        </a>
                       </div>
-                      <div className="mt-auto pt-4">
-                        <IsometricAnalyticsGrowthSvg />
-                      </div>
-                    </a>
-                  </div>
-                )}
-
-                {/* MENU VARIANT 3: E-Commerce & Marketplace Fees */}
-                {activeMenu === 'ecommerce' && (
-                  <div className="grid grid-cols-4 gap-5">
-                    {/* Card 1: Shopify Fees */}
-                    <a
-                      href="/shopify-fee-calculator"
-                      onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
-                    >
-                      <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
-                          Shopify Fees
-                        </h3>
-                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
-                          Simulate order volume, transaction rates, app overhead, and net seller payout.
-                        </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
-                          Store Audits
-                        </span>
-                      </div>
-                      <div className="mt-auto pt-4">
-                        <IsometricInvoiceCoinsSvg />
-                      </div>
-                    </a>
-
-                    {/* Card 2: TikTok Shop US & UK */}
-                    <a
-                      href="/tiktok-shop-fee-calculator-us"
-                      onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
-                    >
-                      <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
-                          TikTok Shop
-                        </h3>
-                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
-                          Official 2026 referral fees, transaction take-rates, and creator affiliate cuts.
-                        </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
-                          US & UK
-                        </span>
-                      </div>
-                      <div className="mt-auto pt-4">
-                        <IsometricShieldCashSvg />
-                      </div>
-                    </a>
-
-                    {/* Card 3: Etsy Seller Fee Audit */}
-                    <a
-                      href="/etsy-fee-calculator"
-                      onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
-                    >
-                      <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
-                          Etsy Seller Audit
-                        </h3>
-                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
-                          6.5% transaction cuts, listing fees, and payment processing breakdown.
-                        </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
-                          Live
-                        </span>
-                      </div>
-                      <div className="mt-auto pt-4">
-                        <IsometricCryptoCardSvg />
-                      </div>
-                    </a>
-
-                    {/* Card 4: Stripe Reverse Invoice */}
-                    <a
-                      href="/stripe-fee-calculator"
-                      onClick={() => setActiveMenu(null)}
-                      className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-transparent flex flex-col justify-between h-[360px] group transition-colors duration-200 hover:bg-[#003e39] hover:shadow-md relative overflow-hidden text-left"
-                    >
-                      <div>
-                        <h3 className="text-2xl font-medium tracking-tight text-[#001e1d] group-hover:text-white transition-colors mb-2">
-                          Stripe Invoice
-                        </h3>
-                        <p className="text-xs text-slate-500 group-hover:text-emerald-100/75 transition-colors leading-relaxed font-normal">
-                          Reverse fee calculator to ensure you charge clients the exact required net amount.
-                        </p>
-                        <span className="inline-block mt-3 px-2.5 py-0.5 rounded-full bg-[#003e39] text-white group-hover:bg-white/20 group-hover:text-white transition-colors text-[10px] font-semibold tracking-wider uppercase">
-                          Live
-                        </span>
-                      </div>
-                      <div className="mt-auto pt-4">
-                        <IsometricAnalyticsGrowthSvg />
-                      </div>
-                    </a>
-                  </div>
-                )}
+                    );
+                  })}
+                </div>
 
               </div>
             </motion.div>
@@ -832,29 +771,214 @@ export const Header: React.FC<HeaderProps> = ({
         )}
       </AnimatePresence>
 
-      {/* 4. Mobile Drawer Menu */}
+      {/* ========================================================================= */}
+      {/* 3. MULTITOOLS MOBILE DRAWER MENU (Compact Header + Drilldown Menu)       */}
+      {/* ========================================================================= */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-[#002724] border-t border-white/10 px-4 py-6 space-y-4 text-white text-sm"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="lg:hidden fixed inset-x-0 top-14 sm:top-16 bottom-0 bg-[#08121d] border-t border-slate-800 z-50 overflow-y-auto p-4 flex flex-col text-white"
           >
-            <div className="font-semibold text-xs uppercase tracking-wider text-emerald-300">
-              Solutions & Calculators
+            {/* Search Input at Top */}
+            <div className="relative mb-4">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search all tools..."
+                className="w-full bg-slate-900 text-white placeholder-slate-400 text-sm rounded-xl pl-9 pr-9 py-2.5 border border-slate-700 focus:border-blue-500 focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-3 top-3 text-slate-400"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
             </div>
-            <div className="flex flex-col space-y-2">
-              <a href="/" className="py-1 text-white/90 hover:text-white">Break-Even ROAS Calculator</a>
-              <a href="/roas-calculator" className="py-1 text-white/90 hover:text-white">ROAS Multiplier Calculator</a>
-              <a href="/cpm-cpc-ctr-calculator" className="py-1 text-white/90 hover:text-white">CPM, CPC & CTR Tool</a>
-              <a href="/category/ecommerce-shopify-calculators" className="py-1 text-white/90 hover:text-white">Marketplace Fee Calculators</a>
-              <a href="/compare-platform-fees" className="py-1 text-white/90 hover:text-white">Compare Platform Fees</a>
-              <a href="/ecommerce-formulas-guide" className="py-1 text-white/90 hover:text-white">Formulas & Tactics Guide</a>
-            </div>
+
+            {/* If Mobile User is actively searching, show instant search list */}
+            {searchQuery.trim() ? (
+              <div className="space-y-1">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                  Search Results ({searchResults.length})
+                </div>
+                {searchResults.map(({ tool, category }) => {
+                  const meta = getCategoryMetadata(category.id);
+                  const Icon = meta.Icon;
+                  return (
+                    <a
+                      key={tool.id}
+                      href={tool.path}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-left"
+                    >
+                      <div className="flex items-center space-x-3">
+                        <div className={`w-8 h-8 rounded-lg ${meta.bg} flex items-center justify-center shrink-0`}>
+                          <Icon className={`w-4 h-4 ${meta.text}`} />
+                        </div>
+                        <div>
+                          <div className="text-sm font-semibold text-white">{tool.name}</div>
+                          <div className="text-xs text-slate-400">{meta.shortTitle}</div>
+                        </div>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-slate-500" />
+                    </a>
+                  );
+                })}
+              </div>
+            ) : mobileActiveCategory ? (
+              /* Mobile Screen 2: Drilldown Category Detail */
+              <div className="flex flex-col flex-1">
+                <button
+                  type="button"
+                  onClick={() => setMobileActiveCategory(null)}
+                  className="flex items-center space-x-2 text-sm font-bold text-blue-400 hover:text-blue-300 mb-4 py-1"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>Back to Categories</span>
+                </button>
+
+                {/* Category Header */}
+                <div className="flex items-center space-x-3 pb-3 mb-3 border-b border-slate-800">
+                  {(() => {
+                    const meta = getCategoryMetadata(mobileActiveCategory.id);
+                    const Icon = meta.Icon;
+                    return (
+                      <>
+                        <div className={`w-10 h-10 rounded-xl ${meta.bg} flex items-center justify-center`}>
+                          <Icon className={`w-5 h-5 ${meta.text}`} />
+                        </div>
+                        <div>
+                          <h3 className="text-base font-bold text-white">{mobileActiveCategory.name}</h3>
+                          <p className="text-xs text-slate-400">{meta.tagline}</p>
+                        </div>
+                      </>
+                    );
+                  })()}
+                </div>
+
+                {/* Category Tools List */}
+                <div className="space-y-1.5 flex-1">
+                  {mobileActiveCategory.tools.map((tool) => (
+                    <a
+                      key={tool.id}
+                      href={tool.path}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center justify-between p-3 rounded-xl bg-slate-900/40 border border-slate-800 hover:bg-slate-900 text-left"
+                    >
+                      <div>
+                        <div className="text-sm font-semibold text-white">{tool.name}</div>
+                        <div className="text-xs text-slate-400 line-clamp-1">{tool.description}</div>
+                      </div>
+                      {tool.status === 'live' ? (
+                        <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full shrink-0">
+                          Live
+                        </span>
+                      ) : (
+                        <span className="text-[10px] text-slate-500 shrink-0">
+                          Phase 2
+                        </span>
+                      )}
+                    </a>
+                  ))}
+                </div>
+
+                {/* View All Button */}
+                <a
+                  href={mobileActiveCategory.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-center rounded-xl block mt-4"
+                >
+                  View all {mobileActiveCategory.name} →
+                </a>
+              </div>
+            ) : (
+              /* Mobile Screen 1: Top Navigation Links + All Categories List */
+              <div className="space-y-4">
+                
+                {/* Quick Navigation Items */}
+                <div className="grid grid-cols-2 gap-2 pb-3 border-b border-slate-800">
+                  <a
+                    href="/"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm font-semibold text-white"
+                  >
+                    <Home className="w-4 h-4 text-blue-400" />
+                    <span>Home</span>
+                  </a>
+                  <a
+                    href="/#suites-catalog"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm font-semibold text-white"
+                  >
+                    <Flame className="w-4 h-4 text-amber-400" />
+                    <span>Popular</span>
+                  </a>
+                  <a
+                    href="/#suites-catalog"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm font-semibold text-white"
+                  >
+                    <Sparkles className="w-4 h-4 text-sky-400" />
+                    <span>New Tools</span>
+                  </a>
+                  <a
+                    href="/compare-platform-fees"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm font-semibold text-white"
+                  >
+                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <span>Fee Rates</span>
+                  </a>
+                </div>
+
+                {/* Category Drilldown List */}
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                    Browse Categories
+                  </div>
+                  <div className="space-y-1.5">
+                    {CATEGORIES.map((category) => {
+                      const meta = getCategoryMetadata(category.id);
+                      const Icon = meta.Icon;
+                      return (
+                        <button
+                          key={category.id}
+                          type="button"
+                          onClick={() => setMobileActiveCategory(category)}
+                          className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:bg-slate-900 transition-colors cursor-pointer text-left"
+                        >
+                          <div className="flex items-center space-x-3">
+                            <div className={`w-8 h-8 rounded-lg ${meta.bg} flex items-center justify-center shrink-0`}>
+                              <Icon className={`w-4 h-4 ${meta.text}`} />
+                            </div>
+                            <div>
+                              <div className="text-sm font-semibold text-white">{category.name}</div>
+                              <div className="text-[11px] text-slate-400">{category.tools.length} Tools</div>
+                            </div>
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-slate-500" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+              </div>
+            )}
+
           </motion.div>
         )}
       </AnimatePresence>
+
     </header>
   );
 };

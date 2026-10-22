@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CATEGORIES } from '../../config/categories';
+import { HeroSection } from '../home/HeroSection';
 import {
   ArrowRight,
   Search,
@@ -712,24 +713,6 @@ export const HomePage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<'all' | 'live' | 'upcoming'>('all');
 
-  // Interactive Live Unit Economics Simulator State
-  const [simPrice, setSimPrice] = useState(50);
-  const [simCogs, setSimCogs] = useState(15);
-  const [simPlatform, setSimPlatform] = useState<'tiktok' | 'shopify' | 'etsy' | 'stripe'>('tiktok');
-
-  const platformFeeRates = {
-    tiktok: { name: 'TikTok', rate: 0.08, fixed: 0, label: '8.0%' },
-    shopify: { name: 'Shopify', rate: 0.029, fixed: 0.30, label: '2.9% + $0.30' },
-    etsy: { name: 'Etsy', rate: 0.095, fixed: 0.45, label: '6.5% + 3% + $0.45' },
-    stripe: { name: 'Stripe', rate: 0.029, fixed: 0.30, label: '2.9% + $0.30' },
-  };
-
-  const currentFeeConfig = platformFeeRates[simPlatform];
-  const simFee = simPrice * currentFeeConfig.rate + currentFeeConfig.fixed;
-  const simGrossProfit = simPrice - simCogs - simFee;
-  const simBreakEvenRoas = simGrossProfit > 0 ? (simPrice / simGrossProfit).toFixed(2) : null;
-  const simMarginPct = simPrice > 0 ? Math.max(0, (simGrossProfit / simPrice) * 100).toFixed(1) : '0.0';
-  const simMaxCpa = simGrossProfit > 0 ? simGrossProfit.toFixed(2) : '0.00';
 
   const filteredCategories = CATEGORIES.filter(category => {
     const matchesSearch =
@@ -751,192 +734,9 @@ export const HomePage: React.FC = () => {
     <div className="w-full flex flex-col">
       
       {/* ========================================================================= */}
-      {/* 1. HERO SECTION (Editorial Layout with Interactive Dynamic ROAS Console)  */}
+      {/* 1. HERO SECTION (ChronoTask Style with Interactive Floating SVG Cards)    */}
       {/* ========================================================================= */}
-      <section className="w-full min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] bg-[#f7f8f4] border-b border-slate-200/80 px-4 sm:px-8 lg:px-14 py-8 flex flex-col justify-center overflow-hidden relative">
-        
-        {/* Hero Center Grid: 3-Column Editorial Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center w-full max-w-7xl mx-auto my-auto">
-          
-          {/* Column 1: Ultra-Bold Relevant Editorial Headline + CTA */}
-          <div className="lg:col-span-5 flex flex-col justify-center space-y-6 text-left">
-            <h1 className="text-6xl sm:text-7xl lg:text-7xl xl:text-8xl font-black text-slate-950 tracking-tighter leading-[0.88] uppercase font-sans">
-              ROAS &<br />PROFIT
-            </h1>
-            <p className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed max-w-sm">
-              Official 2026 unit economics, break-even ROAS algorithms, and automated take-rate fee auditing for modern digital merchants.
-            </p>
-            <div>
-              <a
-                href="/break-even-roas-calculator"
-                className="inline-flex items-center space-x-3 px-6 py-3.5 bg-[#f59e0b] hover:bg-[#d97706] text-slate-950 font-bold text-xs uppercase tracking-wider rounded-full shadow-md hover:shadow-lg transition-all group active:scale-95"
-              >
-                <span>Launch Flagship ROAS</span>
-                <span className="w-6 h-6 rounded-full bg-slate-950 text-white flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </a>
-            </div>
-          </div>
-
-          {/* Column 2: Interactive Dynamic ROAS & Margin Simulator Console */}
-          <div className="lg:col-span-4 xl:col-span-4 flex items-center justify-center relative py-2">
-            <div className="w-full max-w-[380px] bg-white rounded-[28px] border border-slate-200/90 p-5 sm:p-6 shadow-xl text-left select-none transition-all">
-              
-              {/* Console Header */}
-              <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
-                <div className="flex items-center space-x-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-[11px] font-black uppercase tracking-wider text-slate-800">
-                    Live Margin Simulator
-                  </span>
-                </div>
-                <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded-full">
-                  Real-Time Math
-                </span>
-              </div>
-
-              {/* Platform Selector Pills */}
-              <div className="mb-4">
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                  Platform Schedule
-                </label>
-                <div className="grid grid-cols-4 gap-1 p-1 bg-slate-100/90 rounded-xl">
-                  {(['tiktok', 'shopify', 'etsy', 'stripe'] as const).map((plat) => {
-                    const names = {
-                      tiktok: 'TikTok',
-                      shopify: 'Shopify',
-                      etsy: 'Etsy',
-                      stripe: 'Stripe'
-                    };
-                    const active = simPlatform === plat;
-                    return (
-                      <button
-                        key={plat}
-                        type="button"
-                        onClick={() => setSimPlatform(plat)}
-                        className={`py-1.5 text-center text-[11px] font-bold rounded-lg transition-all cursor-pointer ${
-                          active
-                            ? 'bg-white text-slate-950 shadow-xs'
-                            : 'text-slate-500 hover:text-slate-800'
-                        }`}
-                      >
-                        {names[plat]}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Price Slider */}
-              <div className="mb-3.5">
-                <div className="flex justify-between items-center text-xs mb-1">
-                  <span className="font-semibold text-slate-600">Sale Price:</span>
-                  <span className="font-bold text-slate-900 font-mono text-sm">${simPrice}</span>
-                </div>
-                <input
-                  type="range"
-                  min={10}
-                  max={200}
-                  step={1}
-                  value={simPrice}
-                  onChange={(e) => setSimPrice(Number(e.target.value))}
-                  className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#003e39]"
-                />
-              </div>
-
-              {/* COGS Slider */}
-              <div className="mb-4">
-                <div className="flex justify-between items-center text-xs mb-1">
-                  <span className="font-semibold text-slate-600">Product Cost (COGS):</span>
-                  <span className="font-bold text-slate-900 font-mono text-sm">${simCogs}</span>
-                </div>
-                <input
-                  type="range"
-                  min={2}
-                  max={Math.max(10, simPrice - 1)}
-                  step={1}
-                  value={Math.min(simCogs, simPrice - 1)}
-                  onChange={(e) => setSimCogs(Number(e.target.value))}
-                  className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#003e39]"
-                />
-              </div>
-
-              {/* Dynamic Output Box */}
-              <div className="bg-gradient-to-br from-[#002724] to-[#003831] rounded-2xl p-4 text-white">
-                <div className="flex items-end justify-between mb-2">
-                  <div>
-                    <span className="text-[10px] uppercase font-bold text-emerald-300 tracking-wider block">
-                      Break-Even ROAS Floor
-                    </span>
-                    <div className="text-3xl font-black text-white font-mono tracking-tight mt-0.5">
-                      {simBreakEvenRoas ? `${simBreakEvenRoas}x` : 'Unprofitable'}
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-[10px] uppercase font-bold text-white/60 tracking-wider block">
-                      Max Target CPA
-                    </span>
-                    <span className="text-xl font-bold text-emerald-300 font-mono">
-                      ${simMaxCpa}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Dynamic Status Bar */}
-                <div className="w-full bg-black/40 h-2 rounded-full overflow-hidden mt-3 p-0.5">
-                  <div
-                    className={`h-full rounded-full transition-all duration-300 ${
-                      simBreakEvenRoas && Number(simBreakEvenRoas) < 2.0
-                        ? 'bg-emerald-400'
-                        : simBreakEvenRoas && Number(simBreakEvenRoas) < 3.5
-                        ? 'bg-amber-400'
-                        : 'bg-rose-400'
-                    }`}
-                    style={{ width: `${Math.min(100, Math.max(15, Number(simMarginPct)))}%` }}
-                  />
-                </div>
-
-                <div className="flex justify-between items-center text-[10px] text-white/70 mt-2 font-medium">
-                  <span>Gross Margin: {simMarginPct}%</span>
-                  <span>Fee: {currentFeeConfig.label}</span>
-                </div>
-              </div>
-
-              {/* Direct Calculator Launcher */}
-              <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-[11px] text-slate-500 font-medium">Need multi-variable scaling?</span>
-                <a
-                  href="/break-even-roas-calculator"
-                  className="text-xs font-bold text-[#003e39] hover:text-emerald-700 flex items-center space-x-1"
-                >
-                  <span>Full Model</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-
-            </div>
-          </div>
-
-          {/* Column 3: Massive Outlined Display Typography (Phenomenon Studio Style) */}
-          <div className="lg:col-span-3 hidden lg:flex flex-col justify-center items-end text-right select-none space-y-1 pr-2">
-            <span className="text-5xl xl:text-6xl font-black text-slate-300/80 tracking-tighter uppercase font-sans">
-              WORLD
-            </span>
-            <span className="text-5xl xl:text-6xl font-black text-[#003e39] tracking-tighter uppercase font-sans">
-              MARGINS
-            </span>
-            <span className="text-5xl xl:text-6xl font-black text-slate-300/80 tracking-tighter uppercase font-sans">
-              ROAS
-            </span>
-            <span className="text-5xl xl:text-6xl font-black text-slate-300/80 tracking-tighter uppercase font-sans">
-              AUDIT
-            </span>
-          </div>
-
-        </div>
-
-      </section>
+      <HeroSection />
 
       {/* ========================================================================= */}
       {/* 2. 10 CATEGORY SUITES CATALOG (Redesigned Cards Inspired by Image 3)      */}
@@ -1078,126 +878,102 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ========================================================================= */}
-      {/* 3. VALUE PILLARS & ARCHITECTURAL GUARANTEE (Editorial Trust Cards + 3D PNGs)*/}
+      {/* 3. VALUE PILLARS & ARCHITECTURAL GUARANTEE (Refined Minimal Trust Cards)   */}
       {/* ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 w-full" aria-labelledby="architecture-heading">
         
-        {/* Section Header: Clean, Authoritative, Non-AI Editorial Tone */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-slate-200">
-          <div>
-            <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-800 mb-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-600" />
-              <span>Architectural Guarantee & Trust Standard</span>
-            </div>
-            <h2 id="architecture-heading" className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">
-              Deterministic Math. Zero Server Transmission.
-            </h2>
-            <p className="text-sm text-slate-600 font-normal mt-2 max-w-2xl leading-relaxed">
-              Every formula executes client-side directly in your browser's V8 engine. Your unit costs, profit margins, and sales volumes are never sent to a cloud server or database.
-            </p>
-          </div>
-
-          {/* Real Verification Telemetry Badges */}
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <span className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-full bg-white border border-slate-200/90 text-xs font-bold text-slate-800 shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>21 Unit Tests Verified</span>
-            </span>
-            <span className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-full bg-white border border-slate-200/90 text-xs font-bold text-slate-800 shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-blue-500" />
-              <span>100% Stateless</span>
-            </span>
-          </div>
+        {/* Section Header: Centered, Authoritative Editorial Tone (Removed Top-Right Badges) */}
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-800 block mb-2.5">
+            Architectural Guarantee & Trust Standard
+          </span>
+          <h2 id="architecture-heading" className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">
+            Deterministic Math. Zero Server Transmission.
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 font-normal mt-3 leading-relaxed">
+            Every formula executes client-side directly in your browser's V8 engine. Your unit costs, profit margins, and sales volumes are never sent to a cloud server or database.
+          </p>
         </div>
 
-        {/* 3 Trust Pillars with Real High-Resolution 3D PNG Assets (bg-none / Transparent) */}
+        {/* 3 Trust Pillars: Centered 3D Assets, Refined Proportions, No Highlighted Badges */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           
           {/* Pillar 1: 100% Client-Side Privacy */}
-          <div className="bg-white rounded-[30px] sm:rounded-[34px] border border-slate-200/90 p-8 sm:p-9 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-emerald-500/40 transition-all duration-300 group text-left">
+          <div className="bg-white rounded-[32px] sm:rounded-[36px] border border-slate-200/90 p-8 sm:p-10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-emerald-500/40 transition-all duration-300 group text-center">
             <div>
-              {/* Real 3D Emerald Privacy Vault PNG */}
-              <div className="mb-6 flex items-center justify-start">
+              {/* Centered Real 3D Emerald Privacy Vault PNG */}
+              <div className="mb-7 flex items-center justify-center">
                 <img
                   src="/assets/trust/privacy_vault.png"
                   alt="100% Client-Side Air-Gapped Privacy"
-                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1 transition-transform duration-300"
+                  className="w-28 h-28 sm:w-32 sm:h-32 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1.5 transition-transform duration-300"
                   loading="lazy"
                 />
               </div>
 
-              <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-emerald-50 text-emerald-800 border border-emerald-200/80 inline-block mb-3">
-                AIR-GAPPED COMPUTE
-              </span>
-              <h3 className="text-xl font-extrabold text-slate-900 mb-2.5 tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3 tracking-tight">
                 100% Client-Side Privacy
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-sm mx-auto">
                 Your private revenue, margins, and supplier unit costs never leave your device. Zero server transmission, zero cloud databases, and zero tracking cookies.
               </p>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+            <div className="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
               <span>Local Sandbox Only</span>
               <span className="text-emerald-700 font-bold">0 KB Cloud Payload ✓</span>
             </div>
           </div>
 
           {/* Pillar 2: Audited 2026 Fee Formulas */}
-          <div className="bg-white rounded-[30px] sm:rounded-[34px] border border-slate-200/90 p-8 sm:p-9 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-sky-500/40 transition-all duration-300 group text-left">
+          <div className="bg-white rounded-[32px] sm:rounded-[36px] border border-slate-200/90 p-8 sm:p-10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-sky-500/40 transition-all duration-300 group text-center">
             <div>
-              {/* Real 3D Silicon Processor Chip PNG */}
-              <div className="mb-6 flex items-center justify-start">
+              {/* Centered Real 3D Silicon Processor Chip PNG */}
+              <div className="mb-7 flex items-center justify-center">
                 <img
                   src="/assets/trust/audited_chip.png"
                   alt="Audited 2026 Platform Fee Formulas"
-                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1 transition-transform duration-300"
+                  className="w-28 h-28 sm:w-32 sm:h-32 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1.5 transition-transform duration-300"
                   loading="lazy"
                 />
               </div>
 
-              <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-sky-50 text-sky-800 border border-sky-200/80 inline-block mb-3">
-                DETERMINISTIC FORMULAS
-              </span>
-              <h3 className="text-xl font-extrabold text-slate-900 mb-2.5 tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3 tracking-tight">
                 Audited 2026 Fee Schedules
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-sm mx-auto">
                 Every calculation is verified against active merchant schedules across TikTok Shop, Etsy, Shopify, Stripe, and Lemon Squeezy with automated test suites.
               </p>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+            <div className="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
               <span>Automated Verification</span>
               <span className="text-sky-700 font-bold">21 Unit Tests Pass ✓</span>
             </div>
           </div>
 
           {/* Pillar 3: Reactive URL Permalinks */}
-          <div className="bg-white rounded-[30px] sm:rounded-[34px] border border-slate-200/90 p-8 sm:p-9 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-amber-500/40 transition-all duration-300 group text-left">
+          <div className="bg-white rounded-[32px] sm:rounded-[36px] border border-slate-200/90 p-8 sm:p-10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-amber-500/40 transition-all duration-300 group text-center">
             <div>
-              {/* Real 3D Golden Permalink Node PNG */}
-              <div className="mb-6 flex items-center justify-start">
+              {/* Centered Real 3D Golden Permalink Node PNG */}
+              <div className="mb-7 flex items-center justify-center">
                 <img
                   src="/assets/trust/permalink_share.png"
                   alt="Reactive URL Permalinks Instant Share"
-                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1 transition-transform duration-300"
+                  className="w-28 h-28 sm:w-32 sm:h-32 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1.5 transition-transform duration-300"
                   loading="lazy"
                 />
               </div>
 
-              <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-amber-50 text-amber-800 border border-amber-200/80 inline-block mb-3">
-                STATELESS PERSISTENCE
-              </span>
-              <h3 className="text-xl font-extrabold text-slate-900 mb-2.5 tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3 tracking-tight">
                 Reactive URL Permalinks
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-sm mx-auto">
                 Share scenarios effortlessly. All calculator inputs cleanly serialize to URL query strings, allowing your team to reproduce exact financial models instantly.
               </p>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+            <div className="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
               <span>Zero Database Required</span>
               <span className="text-amber-700 font-bold">1-Click Share ✓</span>
             </div>

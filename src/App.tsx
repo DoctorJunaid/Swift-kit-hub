@@ -98,7 +98,7 @@ export const App: React.FC = () => {
         onOpenProModal={() => setIsProModalOpen(true)}
       />
 
-      {currentPath === '/' ? (
+      {currentPath === '/' || currentPath === '/popular' || currentPath === '/new' || currentPath === '/tools' ? (
         <main className="flex-1 w-full">
           <HomePage />
         </main>

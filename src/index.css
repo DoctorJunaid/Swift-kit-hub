@@ -34,6 +34,78 @@
   animation: fadeIn 0.15s ease-out forwards;
 }
 
+/* ChronoTask Style Hero Background and Floating Keyframes */
+.bg-hero-dots {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+}
+
+@keyframes heroFloat1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(-1deg);
+  }
+}
+
+@keyframes heroFloat2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-11px) rotate(3deg);
+  }
+}
+
+@keyframes heroFloat3 {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.5deg);
+  }
+}
+
+@keyframes heroFloat4 {
+  0%, 100% {
+    transform: translateY(0px) rotate(1.5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.5deg);
+  }
+}
+
+@keyframes heroFloatBadge {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.02);
+  }
+}
+
+.animate-hero-float-1 {
+  animation: heroFloat1 6.5s ease-in-out infinite;
+}
+
+.animate-hero-float-2 {
+  animation: heroFloat2 7.2s ease-in-out infinite;
+}
+
+.animate-hero-float-3 {
+  animation: heroFloat3 6.8s ease-in-out infinite;
+}
+
+.animate-hero-float-4 {
+  animation: heroFloat4 7.6s ease-in-out infinite;
+}
+
+.animate-hero-badge {
+  animation: heroFloatBadge 4.5s ease-in-out infinite;
+}
+
 /* 3D Tactile Card Smooth Hover Animations (Relative Transforms - Never Drift or Jump) */
 @keyframes relativeHeartbeat {
   0%, 100% { transform: scale(1); }
