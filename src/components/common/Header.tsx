@@ -160,9 +160,9 @@ const getCategoryMetadata = (id: string) => {
     case 'marketing-advertising':
       return {
         Icon: TrendingUp,
-        bg: 'bg-emerald-500/15',
-        text: 'text-emerald-400',
-        border: 'border-emerald-500/30',
+        bg: 'bg-[#3D3D3D]/50',
+        text: 'text-[#FFFFFF]',
+        border: 'border-[#3D3D3D]',
         tagline: 'Scale ad spend & ROAS',
         shortTitle: 'Marketing & Ads'
       };
@@ -365,7 +365,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#061012] border-b border-slate-800/80 text-white">
+    <header className="sticky top-0 z-50 bg-[#1B1B1B] border-b border-[#3D3D3D] text-white">
       
       {/* 1. Main Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
@@ -378,8 +378,8 @@ export const Header: React.FC<HeaderProps> = ({
             href="/"
             className="flex items-center space-x-2.5 text-white transition-opacity hover:opacity-90 py-0.5 shrink-0"
           >
-            {/* Minimalist 3D Glyph */}
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-sky-400 flex items-center justify-center shadow-md">
+            {/* Minimalist 3D Glyph in Matte Black with Charcoal Border */}
+            <div className="w-8 h-8 rounded-lg bg-[#2A2A2A] border border-[#3D3D3D] flex items-center justify-center shadow-md">
               <span className="font-mono font-black text-white text-base">Σ</span>
             </div>
             <div className="flex flex-col">
@@ -484,7 +484,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setIsSearchFocused(true);
                 }}
                 placeholder="Search tools... ⌘K"
-                className="w-full bg-slate-900/90 text-white placeholder-slate-400 text-xs rounded-xl pl-9 pr-8 py-2 border border-slate-700/80 focus:border-blue-500 focus:bg-slate-900 focus:outline-none transition-all"
+                className="w-full bg-[#1B1B1B] text-white placeholder-slate-400 text-xs rounded-xl pl-9 pr-8 py-2 border border-[#3D3D3D] focus:border-white focus:bg-[#1B1B1B] focus:outline-none transition-all"
               />
               {searchQuery && (
                 <button
@@ -505,7 +505,7 @@ export const Header: React.FC<HeaderProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.98 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 mt-2 w-80 lg:w-96 bg-[#0c141f] border border-slate-700 rounded-2xl shadow-2xl p-2 z-50 text-xs divide-y divide-slate-800"
+                  className="absolute right-0 mt-2 w-80 lg:w-96 bg-[#1B1B1B] border border-[#3D3D3D] rounded-2xl shadow-2xl p-2 z-50 text-xs divide-y divide-[#3D3D3D]"
                 >
                   <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
                     <span>Search Results ({searchResults.length})</span>
@@ -542,8 +542,8 @@ export const Header: React.FC<HeaderProps> = ({
                             </div>
                             <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
                               tool.status === 'live'
-                                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                                : 'bg-slate-800 text-slate-400'
+                                ? 'bg-[#3D3D3D] text-[#FFFFFF] border border-white/20'
+                                : 'bg-[#1B1B1B] text-slate-400 border border-[#3D3D3D]'
                             }`}>
                               {tool.status === 'live' ? 'Live' : 'Preview'}
                             </span>
@@ -570,7 +570,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setIsSearchFocused(false);
                 setCurrencyOpen(!currencyOpen);
               }}
-              className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer border border-slate-700/60"
+              className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white hover:bg-[#3D3D3D]/60 transition-colors cursor-pointer border border-[#3D3D3D]"
               aria-label="Select Currency"
               aria-expanded={currencyOpen}
             >
@@ -587,9 +587,9 @@ export const Header: React.FC<HeaderProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.98 }}
                   transition={{ duration: 0.15, ease: 'easeOut' }}
-                  className="absolute right-0 mt-2 w-60 bg-[#0c141f] border border-slate-700 rounded-2xl shadow-2xl p-2 z-50 text-xs text-white divide-y divide-slate-800"
+                  className="absolute right-0 mt-2 w-60 bg-[#1B1B1B] border border-[#3D3D3D] rounded-2xl shadow-2xl p-2 z-50 text-xs text-white divide-y divide-[#3D3D3D]"
                 >
-                  <div className="px-2.5 py-1.5 text-[10px] uppercase font-semibold text-emerald-400/80 tracking-wider">
+                  <div className="px-2.5 py-1.5 text-[10px] uppercase font-semibold text-white/80 tracking-wider">
                     Select Currency & Region
                   </div>
                   <div className="pt-1 space-y-0.5">
@@ -606,8 +606,8 @@ export const Header: React.FC<HeaderProps> = ({
                           }}
                           className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-left transition-colors cursor-pointer ${
                             isSelected
-                              ? 'bg-blue-600/30 text-white font-semibold border border-blue-500/40'
-                              : 'text-slate-300 hover:bg-white/10 hover:text-white font-normal'
+                              ? 'bg-[#3D3D3D] text-white font-semibold border border-white/20'
+                              : 'text-slate-300 hover:bg-[#3D3D3D]/50 hover:text-white font-normal'
                           }`}
                         >
                           <div className="flex items-center space-x-2.5">
@@ -620,7 +620,7 @@ export const Header: React.FC<HeaderProps> = ({
                               <span className="text-[10px] text-slate-400 block leading-tight">{c.name}</span>
                             </div>
                           </div>
-                          {isSelected && <Check className="w-4 h-4 text-emerald-400 shrink-0" />}
+                          {isSelected && <Check className="w-4 h-4 text-[#FFFFFF] shrink-0" />}
                         </button>
                       );
                     })}
@@ -675,7 +675,7 @@ export const Header: React.FC<HeaderProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="hidden lg:block absolute top-full inset-x-0 bg-[#0a111e] border-b border-slate-800 shadow-2xl z-40 py-7 px-6 sm:px-8 select-none"
+              className="hidden lg:block absolute top-full inset-x-0 bg-[#1B1B1B] border-b border-[#3D3D3D] shadow-2xl z-40 py-7 px-6 sm:px-8 select-none"
               onMouseEnter={() => {
                 if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
               }}
@@ -684,7 +684,7 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="max-w-7xl mx-auto">
                 
                 {/* Mega Menu Top Kicker Bar */}
-                <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/10 text-xs">
+                <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#3D3D3D] text-xs">
                   <div className="flex items-center gap-3">
                     <span className="text-white font-bold tracking-tight">
                       All 10 Tool Suites
@@ -697,7 +697,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <a
                     href="/#suites-catalog"
                     onClick={() => setCategoriesOpen(false)}
-                    className="text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="text-white hover:text-slate-300 font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <span>Browse Catalog</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -721,7 +721,7 @@ export const Header: React.FC<HeaderProps> = ({
                               <Icon className={`w-3.5 h-3.5 ${meta.text}`} />
                             </div>
                             <div>
-                              <h4 className="text-sm font-bold text-white tracking-tight leading-snug group-hover/col:text-blue-400 transition-colors">
+                              <h4 className="text-sm font-bold text-white tracking-tight leading-snug group-hover/col:text-slate-300 transition-colors">
                                 {meta.shortTitle}
                               </h4>
                               <p className="text-[11px] text-slate-400 leading-tight">
@@ -743,7 +743,7 @@ export const Header: React.FC<HeaderProps> = ({
                                     {tool.name}
                                   </span>
                                   {tool.status === 'live' && (
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title="Live Tool" />
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF] shrink-0" title="Live Tool" />
                                   )}
                                 </a>
                               </li>
@@ -781,7 +781,7 @@ export const Header: React.FC<HeaderProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden fixed inset-x-0 top-14 sm:top-16 bottom-0 bg-[#08121d] border-t border-slate-800 z-50 overflow-y-auto p-4 flex flex-col text-white"
+            className="lg:hidden fixed inset-x-0 top-14 sm:top-16 bottom-0 bg-[#1B1B1B] border-t border-[#3D3D3D] z-50 overflow-y-auto p-4 flex flex-col text-white"
           >
             {/* Search Input at Top */}
             <div className="relative mb-4">
@@ -791,7 +791,7 @@ export const Header: React.FC<HeaderProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search all tools..."
-                className="w-full bg-slate-900 text-white placeholder-slate-400 text-sm rounded-xl pl-9 pr-9 py-2.5 border border-slate-700 focus:border-blue-500 focus:outline-none"
+                className="w-full bg-[#1B1B1B] text-white placeholder-slate-400 text-sm rounded-xl pl-9 pr-9 py-2.5 border border-[#3D3D3D] focus:border-white focus:outline-none"
               />
               {searchQuery && (
                 <button
@@ -818,7 +818,7 @@ export const Header: React.FC<HeaderProps> = ({
                       key={tool.id}
                       href={tool.path}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-left"
+                      className="flex items-center justify-between p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-left hover:bg-[#3D3D3D]/50"
                     >
                       <div className="flex items-center space-x-3">
                         <div className={`w-8 h-8 rounded-lg ${meta.bg} flex items-center justify-center shrink-0`}>
@@ -840,14 +840,14 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={() => setMobileActiveCategory(null)}
-                  className="flex items-center space-x-2 text-sm font-bold text-blue-400 hover:text-blue-300 mb-4 py-1"
+                  className="flex items-center space-x-2 text-sm font-bold text-white hover:text-slate-300 mb-4 py-1"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back to Categories</span>
                 </button>
 
                 {/* Category Header */}
-                <div className="flex items-center space-x-3 pb-3 mb-3 border-b border-slate-800">
+                <div className="flex items-center space-x-3 pb-3 mb-3 border-b border-[#3D3D3D]">
                   {(() => {
                     const meta = getCategoryMetadata(mobileActiveCategory.id);
                     const Icon = meta.Icon;
@@ -872,14 +872,14 @@ export const Header: React.FC<HeaderProps> = ({
                       key={tool.id}
                       href={tool.path}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between p-3 rounded-xl bg-slate-900/40 border border-slate-800 hover:bg-slate-900 text-left"
+                      className="flex items-center justify-between p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] hover:bg-[#3D3D3D]/50 text-left"
                     >
                       <div>
                         <div className="text-sm font-semibold text-white">{tool.name}</div>
                         <div className="text-xs text-slate-400 line-clamp-1">{tool.description}</div>
                       </div>
                       {tool.status === 'live' ? (
-                        <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full shrink-0">
+                        <span className="text-[10px] font-bold text-[#FFFFFF] bg-[#3D3D3D] border border-white/20 px-2 py-0.5 rounded-full shrink-0">
                           Live
                         </span>
                       ) : (
@@ -895,7 +895,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <a
                   href={mobileActiveCategory.path}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-center rounded-xl block mt-4"
+                  className="w-full py-3 bg-[#3D3D3D] hover:bg-[#4D4D4D] text-white font-semibold text-center rounded-xl block mt-4 border border-white/20"
                 >
                   View all {mobileActiveCategory.name} →
                 </a>
@@ -905,11 +905,11 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="space-y-4">
                 
                 {/* Quick Navigation Items */}
-                <div className="grid grid-cols-2 gap-2 pb-3 border-b border-slate-800">
+                <div className="grid grid-cols-2 gap-2 pb-3 border-b border-[#3D3D3D]">
                   <a
                     href="/"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm font-semibold text-white"
+                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50"
                   >
                     <Home className="w-4 h-4 text-blue-400" />
                     <span>Home</span>
@@ -917,7 +917,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <a
                     href="/#suites-catalog"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm font-semibold text-white"
+                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50"
                   >
                     <Flame className="w-4 h-4 text-amber-400" />
                     <span>Popular</span>
@@ -925,7 +925,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <a
                     href="/#suites-catalog"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm font-semibold text-white"
+                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50"
                   >
                     <Sparkles className="w-4 h-4 text-sky-400" />
                     <span>New Tools</span>
@@ -933,9 +933,9 @@ export const Header: React.FC<HeaderProps> = ({
                   <a
                     href="/compare-platform-fees"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm font-semibold text-white"
+                    className="flex items-center space-x-2.5 p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50"
                   >
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <ShieldCheck className="w-4 h-4 text-white" />
                     <span>Fee Rates</span>
                   </a>
                 </div>
@@ -954,7 +954,7 @@ export const Header: React.FC<HeaderProps> = ({
                           key={category.id}
                           type="button"
                           onClick={() => setMobileActiveCategory(category)}
-                          className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:bg-slate-900 transition-colors cursor-pointer text-left"
+                          className="w-full flex items-center justify-between p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] hover:bg-[#3D3D3D]/50 transition-colors cursor-pointer text-left"
                         >
                           <div className="flex items-center space-x-3">
                             <div className={`w-8 h-8 rounded-lg ${meta.bg} flex items-center justify-center shrink-0`}>
@@ -969,6 +969,18 @@ export const Header: React.FC<HeaderProps> = ({
                         </button>
                       );
                     })}
+                  </div>
+                </div>
+
+                {/* Mobile Drawer Footer Trust Badge */}
+                <div className="pt-4 mt-4 border-t border-[#3D3D3D]">
+                  <div className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] flex items-center space-x-3">
+                    <div className="w-7 h-7 rounded-lg bg-[#3D3D3D] flex items-center justify-center shrink-0">
+                      <ShieldCheck className="w-4 h-4 text-[#FFFFFF]" />
+                    </div>
+                    <div className="text-[11px] text-slate-300 leading-tight">
+                      100% In-Browser Execution. Zero Cloud Storage.
+                    </div>
                   </div>
                 </div>
 

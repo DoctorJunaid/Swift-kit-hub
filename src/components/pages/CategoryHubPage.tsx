@@ -41,12 +41,12 @@ const TOOL_PALETTES = [
     glow: 'bg-indigo-500/25',
     kicker: 'ALPHA CONVERTER',
   },
-  // 4. Emerald / Forest Jade (Image Cropper)
+  // 4. Matte Black / Slate (was Emerald)
   {
-    gradient: 'from-[#059669] via-[#047857] to-[#064e3b]',
-    border: 'border-emerald-400/30',
-    badgeBg: 'bg-emerald-400/20 text-emerald-100',
-    glow: 'bg-emerald-500/25',
+    gradient: 'from-[#1B1B1B] via-[#2A2A2A] to-[#141414]',
+    border: 'border-[#3D3D3D]',
+    badgeBg: 'bg-[#3D3D3D] text-[#FFFFFF]',
+    glow: 'bg-white/10',
     kicker: 'COMPOSITION CROP',
   },
   // 5. Rich Fuchsia / Berry (Social Resizer)
@@ -667,8 +667,8 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
       <div className="mb-10 pt-2">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-200">
           <div>
-            <span className="text-[11px] font-semibold tracking-wider uppercase text-emerald-700 mb-1.5 flex items-center space-x-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span className="text-[11px] font-bold tracking-wider uppercase text-[#1B1B1B] mb-1.5 flex items-center space-x-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#1B1B1B]" />
               <span>Full Suite Ecosystem • {category.tools.length} Production Engines</span>
             </span>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">
@@ -704,7 +704,7 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-6">
           <div className="flex items-center space-x-2">
             <span className="text-xs font-bold text-slate-800 bg-white border border-slate-200 px-3.5 py-1.5 rounded-full shadow-2xs flex items-center space-x-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+              <Sparkles className="w-3.5 h-3.5 text-slate-700" />
               <span>All {category.tools.length} Specialized Engines</span>
             </span>
           </div>
@@ -784,7 +784,7 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
           <p className="text-sm text-slate-600">No tools matched your search query in this category.</p>
           <button
             onClick={() => setSearchQuery('')}
-            className="mt-3 text-xs font-semibold text-emerald-700 hover:underline cursor-pointer"
+            className="mt-3 text-xs font-semibold text-[#1B1B1B] hover:underline cursor-pointer"
           >
             Clear search query
           </button>

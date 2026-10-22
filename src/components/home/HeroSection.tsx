@@ -148,8 +148,8 @@ export const HeroSection: React.FC = () => {
               {/* Clean Subtle Status Footer (Noisy Highlighted Badge Removed) */}
               <div className="flex items-center justify-between text-[10px] text-slate-500 font-medium pt-1 px-0.5">
                 <span>Verified 2026 take-rates</span>
-                <span className="text-emerald-600 font-semibold flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Live
+                <span className="text-slate-900 font-bold flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1B1B1B] animate-pulse" /> Live
                 </span>
               </div>
             </div>

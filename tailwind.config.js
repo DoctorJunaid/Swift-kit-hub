@@ -11,6 +11,8 @@ export default {
         surface: '#FFFFFF',
         subtle: '#F1F5F9',
         border: '#E2E8F0',
+        matte: '#1B1B1B',
+        charcoal: '#3D3D3D',
         brand: {
           50: '#EFF6FF',
           100: '#DBEAFE',

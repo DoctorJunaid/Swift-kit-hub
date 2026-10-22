@@ -1,6 +1,6 @@
 import React from 'react';
 import { ALL_ROUTES } from '../../config/routesData';
-import { Shield, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const coreRoutes = ALL_ROUTES.filter(r => r.category === 'core');
@@ -9,24 +9,24 @@ export const Footer: React.FC = () => {
   const legalRoutes = ALL_ROUTES.filter(r => r.category === 'legal');
 
   return (
-    <footer className="bg-[#001e1d] text-white border-t border-white/10 mt-20 pt-14 pb-16 text-xs">
+    <footer className="bg-[#1B1B1B] text-white border-t border-[#3D3D3D] mt-20 pt-14 pb-16 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Top Info Banner with Proper Colored Brand Logo */}
-        <div className="p-6 rounded-2xl bg-[#002724] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-5 mb-14 shadow-lg">
+        {/* Top Info Banner with Matte Black & Charcoal Card */}
+        <div className="p-6 rounded-2xl bg-[#1B1B1B] border border-[#3D3D3D] flex flex-col md:flex-row items-center justify-between gap-5 mb-14 shadow-lg">
           <div className="flex items-center space-x-4">
-            {/* Proper Colored Brand Logo */}
-            <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 border border-white/15 shadow-sm">
+            {/* Monochrome Brand Logo */}
+            <div className="w-12 h-12 rounded-xl bg-[#3D3D3D]/50 flex items-center justify-center shrink-0 border border-[#3D3D3D] shadow-sm">
               <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
-                <path d="M4 5H20L16 10H0L4 5Z" fill="#34d399" />
-                <path d="M7 11H23L19 16H3L7 11Z" fill="#a7f3d0" />
-                <path d="M10 17H26L22 22H6L10 17Z" fill="#ffffff" />
+                <path d="M4 5H20L16 10H0L4 5Z" fill="#FFFFFF" />
+                <path d="M7 11H23L19 16H3L7 11Z" fill="#A3A3A3" />
+                <path d="M10 17H26L22 22H6L10 17Z" fill="#3D3D3D" />
               </svg>
             </div>
             <div>
               <div className="font-semibold text-white text-sm sm:text-base tracking-tight flex items-center space-x-2">
                 <span>Verified 2026 Unit Economics & Fee Schedules</span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-medium border border-emerald-500/30">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#3D3D3D] text-[#FFFFFF] text-[10px] font-medium border border-white/20">
                   Live Audits
                 </span>
               </div>
@@ -38,10 +38,10 @@ export const Footer: React.FC = () => {
           <div className="flex items-center space-x-3 shrink-0">
             <a
               href="/ecommerce-formulas-guide"
-              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 text-white font-medium text-xs border border-white/15 transition-colors"
+              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-[#3D3D3D] hover:bg-[#4D4D4D] text-white font-medium text-xs border border-white/20 transition-colors"
             >
               <span>Formula Reference Guide</span>
-              <ArrowRight className="w-3.5 h-3.5 text-emerald-400" />
+              <ArrowRight className="w-3.5 h-3.5 text-white" />
             </a>
           </div>
         </div>
@@ -50,7 +50,7 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-14">
           {/* Core Tools */}
           <div>
-            <h3 className="font-semibold text-white text-[11px] uppercase tracking-wider mb-4 text-emerald-400">
+            <h3 className="font-semibold text-white text-[11px] uppercase tracking-wider mb-4">
               Core ROAS & Profit Tools
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
@@ -66,7 +66,7 @@ export const Footer: React.FC = () => {
 
           {/* Platform Fee Tools */}
           <div>
-            <h3 className="font-semibold text-white text-[11px] uppercase tracking-wider mb-4 text-emerald-400">
+            <h3 className="font-semibold text-white text-[11px] uppercase tracking-wider mb-4">
               Platform Fee Calculators
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
@@ -82,7 +82,7 @@ export const Footer: React.FC = () => {
 
           {/* Comparisons & Research */}
           <div>
-            <h3 className="font-semibold text-white text-[11px] uppercase tracking-wider mb-4 text-emerald-400">
+            <h3 className="font-semibold text-white text-[11px] uppercase tracking-wider mb-4">
               Guides & Comparisons
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
@@ -98,7 +98,7 @@ export const Footer: React.FC = () => {
 
           {/* Trust & Legal */}
           <div>
-            <h3 className="font-semibold text-white text-[11px] uppercase tracking-wider mb-4 text-emerald-400">
+            <h3 className="font-semibold text-white text-[11px] uppercase tracking-wider mb-4">
               Trust & Legal Compliance
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
@@ -114,7 +114,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Disclaimers */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-white/40 font-light text-xs gap-4">
+        <div className="pt-8 border-t border-[#3D3D3D] flex flex-col md:flex-row items-center justify-between text-white/40 font-light text-xs gap-4">
           <p>© 2026 E-Commerce ROAS & Profit OS. Calculations are deterministic mathematical models and do not constitute certified tax, legal, or accounting advice.</p>
           <div className="flex items-center space-x-4">
             <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</a>

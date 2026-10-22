@@ -30,9 +30,9 @@ const getCategoryTheme = (category: { id: string; name: string }): CategoryTheme
 
   if (id.includes('marketing')) {
     return {
-      gradient: 'from-[#003831] via-[#002722] to-[#001715]',
-      border: 'border-emerald-500/20',
-      badgeBg: 'bg-emerald-500/20 text-emerald-300',
+      gradient: 'from-[#1B1B1B] via-[#2A2A2A] to-[#141414]',
+      border: 'border-[#3D3D3D]',
+      badgeBg: 'bg-[#3D3D3D] text-[#FFFFFF]',
       kicker: 'ADVERTISING & ROAS',
       heading: 'Marketing & Ads',
       ctaText: 'Explore Marketing Suite'
@@ -141,16 +141,16 @@ const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
             <stop offset="100%" stopColor="#000000" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="markBarTop" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#6ee7b7" />
-            <stop offset="100%" stopColor="#34d399" />
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#E2E8F0" />
           </linearGradient>
           <linearGradient id="markBarLeft" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#10b981" />
-            <stop offset="100%" stopColor="#047857" />
+            <stop offset="0%" stopColor="#71717A" />
+            <stop offset="100%" stopColor="#3D3D3D" />
           </linearGradient>
           <linearGradient id="markBarRight" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#059669" />
-            <stop offset="100%" stopColor="#064e3b" />
+            <stop offset="0%" stopColor="#3D3D3D" />
+            <stop offset="100%" stopColor="#1B1B1B" />
           </linearGradient>
           <linearGradient id="markGold" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#fef08a" />
@@ -174,18 +174,18 @@ const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
         {/* 3D Bar 2 - lifts 3.5px */}
         <g transform="translate(80, 38)">
           <g className="transition-transform duration-300 ease-out delay-75 group-hover:-translate-y-2">
-            <path d="M0 20 L22 8 L44 20 L22 32 Z" fill="#a7f3d0" />
-            <path d="M0 20 L22 32 L22 94 L0 82 Z" fill="#34d399" />
-            <path d="M44 20 L22 32 L22 94 L44 82 Z" fill="#059669" />
+            <path d="M0 20 L22 8 L44 20 L22 32 Z" fill="#E4E4E7" />
+            <path d="M0 20 L22 32 L22 94 L0 82 Z" fill="#A1A1AA" />
+            <path d="M44 20 L22 32 L22 94 L44 82 Z" fill="#52525B" />
           </g>
         </g>
 
         {/* 3D Bar 3 - lifts 5px */}
         <g transform="translate(115, 12)">
           <g className="transition-transform duration-300 ease-out delay-150 group-hover:-translate-y-3">
-            <path d="M0 20 L22 8 L44 20 L22 32 Z" fill="#d1fae5" />
-            <path d="M0 20 L22 32 L22 120 L0 108 Z" fill="#10b981" />
-            <path d="M44 20 L22 32 L22 120 L44 108 Z" fill="#047857" />
+            <path d="M0 20 L22 8 L44 20 L22 32 Z" fill="#FFFFFF" />
+            <path d="M0 20 L22 32 L22 120 L0 108 Z" fill="#D4D4D8" />
+            <path d="M44 20 L22 32 L22 120 L44 108 Z" fill="#71717A" />
           </g>
         </g>
 
@@ -746,8 +746,8 @@ export const HomePage: React.FC = () => {
         {/* Section Heading & Filter Bar */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-slate-200">
           <div>
-            <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-700 mb-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <div className="inline-flex items-center space-x-2 text-[11px] font-bold uppercase tracking-wider text-[#1B1B1B] mb-2">
+              <span className="w-2 h-2 rounded-full bg-[#1B1B1B]" />
               <span>Full Suite Ecosystem Catalog</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">
@@ -767,7 +767,7 @@ export const HomePage: React.FC = () => {
             <div className="w-px h-8 bg-slate-200" />
             <div>
               <span className="block text-[10px] uppercase font-semibold text-slate-400">Active</span>
-              <span className="text-base font-bold text-emerald-700 tabular-nums">{totalLive} Live Tools</span>
+              <span className="text-base font-bold text-[#1B1B1B] tabular-nums">{totalLive} Live Tools</span>
             </div>
             <div className="w-px h-8 bg-slate-200" />
             <div>
@@ -884,7 +884,7 @@ export const HomePage: React.FC = () => {
         
         {/* Section Header: Centered, Authoritative Editorial Tone (Removed Top-Right Badges) */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-800 block mb-2.5">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-[#1B1B1B] block mb-2.5">
             Architectural Guarantee & Trust Standard
           </span>
           <h2 id="architecture-heading" className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">
@@ -899,7 +899,7 @@ export const HomePage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           
           {/* Pillar 1: 100% Client-Side Privacy */}
-          <div className="bg-white rounded-[32px] sm:rounded-[36px] border border-slate-200/90 p-8 sm:p-10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-emerald-500/40 transition-all duration-300 group text-center">
+          <div className="bg-white rounded-[32px] sm:rounded-[36px] border border-slate-200/90 p-8 sm:p-10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-[#3D3D3D] transition-all duration-300 group text-center">
             <div>
               {/* Centered Real 3D Emerald Privacy Vault PNG */}
               <div className="mb-7 flex items-center justify-center">
@@ -921,7 +921,7 @@ export const HomePage: React.FC = () => {
 
             <div className="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
               <span>Local Sandbox Only</span>
-              <span className="text-emerald-700 font-bold">0 KB Cloud Payload ✓</span>
+              <span className="text-[#1B1B1B] font-bold">0 KB Cloud Payload ✓</span>
             </div>
           </div>
 
