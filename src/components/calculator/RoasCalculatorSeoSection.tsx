@@ -166,11 +166,11 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
       targetRoas: '1.80x – 2.20x',
       repurchase60d: '35% – 50%',
       aovRange: '$45 – $85',
-      kicker: 'HIGH MARGIN & LTV LEVERAGE',
-      description: 'Skincare, haircare, and makeup brands benefit from high gross margins and strong re-order retention. Media buyers can acquire customers near break-even on Day 1 because repeat subscriptions and automated flows generate profit on Day 30 to 90.',
+      kicker: 'HIGH MARGIN & REPEAT POTENTIAL',
+      description: 'Skincare, haircare, and makeup brands often operate with higher gross margins and recurring replenishment cycles. While media buyers sometimes model initial customer acquisition near break-even in anticipation of repeat purchases, future repeat revenue is an illustrative assumption, not a guarantee. Sustained profitability requires verified cohort retention, dependable product quality, and positive cash flow buffers.',
       tactics: [
         'Run 2-unit and 3-unit bundle offers at checkout to lift AOV above $65 and absorb fixed shipping costs.',
-        'Accept lower first-click ROAS (1.7x) if your 60-day cohort repeat purchase rate consistently tracks above 30%.'
+        'Model lower first-click ROAS thresholds only if historical 60-day cohort retention reliably offsets acquisition costs without risking operational cash deficits.'
       ]
     },
     apparel: {
@@ -194,10 +194,10 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
       targetRoas: '1.70x – 2.10x',
       repurchase60d: '40% – 60%',
       aovRange: '$50 – $110',
-      kicker: 'SUBSCRIPTION CASH ENGINE',
-      description: 'Supplements are consumable products. With 30-day usage cycles and subscription checkouts, brands can acquire customers at 1.5x ROAS, capturing long-term value through 6-month repeat subscription retention.',
+      kicker: 'SUBSCRIPTION RETENTION MODEL',
+      description: 'Supplements are consumable products with recurring usage cycles. When subscription retention is documented, brands sometimes model lower initial acquisition ROAS; however, relying on projected lifetime value carries churn risk and does not guarantee that front-end break-even sales will result in cumulative profit.',
       tactics: [
-        'Offer 15% off plus free shipping on subscribe-and-save to secure Day-30 and Day-60 automated billings.',
+        'Offer subscribe-and-save incentives to evaluate whether Day-30 and Day-60 retention metrics support initial customer acquisition costs.',
         'Optimize creative hooks around specific customer problems rather than generic ingredient lists.'
       ]
     },
@@ -237,7 +237,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
   const faqs = [
     {
       q: 'What is considered a genuinely "good" ROAS for Meta and Google Ads in 2026?',
-      a: 'There is no universal "good" ROAS because ROAS is meaningless without your product margins. A 4.0x ROAS is terrible if your gross margin is only 20% (you will actively lose cash on every sale). Conversely, a 1.8x ROAS is wildly profitable if you sell an 85% margin digital product or a high-LTV supplement with a 45% subscription renewal rate. In 2026, a "good" ROAS is simply any Return on Ad Spend that generates your target net profit margin (typically 15%–25%) after deducting COGS, fulfillment, payment fees, and returns.'
+      a: 'There is no universal "good" ROAS because ROAS is meaningless without your product margins. A 4.0x ROAS is unprofitable if your gross margin is only 20% (you will actively lose cash on every sale). Conversely, a 1.8x ROAS can be profitable if you sell an 85% margin digital product or a high-retention supplement with consistent subscription renewals. In 2026, a "good" ROAS is simply any Return on Ad Spend that generates your target net profit margin (typically 15%–25%) after deducting COGS, fulfillment, payment fees, and returns.'
     },
     {
       q: 'Why does my ad manager dashboard report a profitable 3.0x ROAS while my business bank account is flat or dropping?',
@@ -257,7 +257,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
     },
     {
       q: 'Can an e-commerce brand scale aggressively with a ROAS below 2.0x?',
-      a: 'Yes, absolutely—and many 8-figure DTC brands operate on first-order ROAS between 1.3x and 1.8x. This model works when a brand has strong backend monetization: (1) High gross margins (75%+), (2) High initial AOV through tiered volume bundles or post-purchase 1-click upsells, and (3) Proven 60-day customer retention or subscription models where repeat orders require zero additional ad spend. If your Customer Lifetime Value (LTV) at Day 60 is 1.6x your initial order value, breaking even on Day 1 is an unstoppable growth engine.'
+      a: 'Some established DTC brands model first-order ROAS between 1.3x and 1.8x when supported by strong backend unit economics: (1) High gross margins (75%+), (2) High initial AOV through tiered volume bundles or post-purchase 1-click upsells, and (3) Proven 60-day customer retention or subscription renewals with minimal re-acquisition expense. However, acquiring near break-even on Day 1 does not guarantee profit: future repeat revenue is an assumption subject to churn and return fluctuations. Brands should verify historical cohort retention and monitor blended store performance before lowering first-order ROAS targets.'
     },
     {
       q: 'How does this calculator handle decimal precision and rounding across fees and contributions?',
@@ -552,13 +552,13 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
             <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-center">
               <div className="text-[11px] text-slate-400 uppercase font-medium">Target Scaling ROAS</div>
               <div className="text-xl sm:text-2xl font-bold text-white mt-1 tabular-nums">{activeBench.targetRoas}</div>
-              <div className="text-[10px] text-slate-400 mt-1">Safe Budget Scaling</div>
+              <div className="text-[10px] text-slate-400 mt-1">Illustrative Scaling Target</div>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-center">
               <div className="text-[11px] text-slate-400 uppercase font-medium">60-Day Repeat Rate</div>
               <div className="text-xl sm:text-2xl font-bold text-white mt-1 tabular-nums">{activeBench.repurchase60d}</div>
-              <div className="text-[10px] text-slate-400 mt-1">Backend LTV Lift</div>
+              <div className="text-[10px] text-slate-400 mt-1">Modeled Repeat Cohort</div>
             </div>
           </div>
 
@@ -584,7 +584,7 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
 
           {/* Illustrative Profile Disclosure & Limitations */}
           <p className="mt-4 text-[11px] text-slate-400 text-center font-normal leading-relaxed">
-            Disclosure & Limitations: The margin ranges, repeat purchase estimates, and target multipliers above are illustrative modeling assumptions provided for educational scenario planning. Actual business performance varies significantly based on individual supplier contracts, customer acquisition channels, product quality, return rates, and seasonal ad auction dynamics. Always input your actual landed costs and platform fee schedules into the calculator rather than relying on industry averages.
+            Disclosure & Limitations: The margin ranges, repeat purchase estimates, and target multipliers above are illustrative modeling assumptions provided for educational scenario planning, not guarantees of profitability or safe budget increases. Actual business performance varies significantly based on individual supplier contracts, customer acquisition channels, product quality, return rates, and seasonal ad auction dynamics. Always input your actual landed costs and platform fee schedules into the calculator rather than relying on industry averages.
           </p>
         </div>
       </div>

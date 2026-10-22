@@ -197,7 +197,7 @@ export const ALL_ROUTES = [
     faqs: [
       { 
         question: "What is considered a genuinely good ROAS for Meta and Google Ads in 2026?", 
-        answer: "There is no universal 'good' ROAS because ROAS is meaningless without your product margins. A 4.0x ROAS is terrible if your gross margin is only 20% (you will actively lose cash on every sale). Conversely, a 1.8x ROAS is wildly profitable if you sell an 85% margin digital product or a high-LTV supplement with a 45% subscription renewal rate. In 2026, a 'good' ROAS is any return that generates your target net profit margin (typically 15%–25%) after deducting COGS, fulfillment, payment fees, and returns." 
+        answer: "There is no universal 'good' ROAS because ROAS is meaningless without your product margins. A 4.0x ROAS is unprofitable if your gross margin is only 20% (you will actively lose cash on every sale). Conversely, a 1.8x ROAS can be profitable if you sell an 85% margin digital product or a high-retention supplement with consistent subscription renewals. In 2026, a 'good' ROAS is any return that generates your target net profit margin (typically 15%–25%) after deducting COGS, fulfillment, payment fees, and returns." 
       },
       { 
         question: "Why does my ad manager report a profitable 3.0x ROAS while my business bank account is flat?", 
@@ -217,7 +217,7 @@ export const ALL_ROUTES = [
       },
       { 
         question: "Can an e-commerce brand scale aggressively with a ROAS below 2.0x?", 
-        answer: "Yes, absolutely—and many 8-figure DTC brands operate on first-order ROAS between 1.3x and 1.8x. This model works when a brand has strong backend monetization: (1) High gross margins (75%+), (2) High initial AOV through tiered volume bundles or post-purchase upsells, and (3) Reliable 60-day customer retention or subscription models where repeat orders require zero additional ad spend." 
+        answer: "Some DTC brands model first-order ROAS between 1.3x and 1.8x when supported by strong backend unit economics: high gross margins (75%+), high initial AOV, and documented 60-day customer retention or subscription renewals. However, breaking even on Day 1 does not guarantee profit: repeat purchase volume is an assumption, not a guarantee, and unexpected churn or return rates can produce net losses." 
       },
       {
         question: "How does this calculator handle decimal precision and rounding across fees and contributions?",
