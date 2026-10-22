@@ -154,6 +154,16 @@
   100% { transform: rotate(180deg) scale(0.9); }
 }
 
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
 /* Hover-activated relative classes */
 .group:hover .card-anim-heart {
   animation: relativeHeartbeat 1.4s ease-in-out infinite;

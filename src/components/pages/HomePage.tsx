@@ -155,7 +155,7 @@ const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
   // 1. Marketing & Advertising: Staggered Rising Bars (2px, 4px, 6px lift) + Floating Coin (+3px) + Glowing Arrow
   if (id.includes('marketing')) {
     return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-40 drop-shadow-2xl overflow-visible">
+      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
         <defs>
           <radialGradient id="markShadow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#000000" stopOpacity="0.5" />
@@ -238,7 +238,7 @@ const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
   // 2. E-Commerce & Shopify: 3D Order Gift Box Gentle Lift (2px) + Swinging Price Tag + Coin Float
   if (id.includes('ecommerce') || id.includes('shopify')) {
     return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-40 drop-shadow-2xl overflow-visible">
+      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
         <defs>
           <radialGradient id="ecomShadow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
@@ -294,7 +294,7 @@ const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
   // 3. PDF & Documents: Fanning Paper Stack (left/mid/right 2px) + Red PDF Seal Lift
   if (id.includes('pdf')) {
     return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-40 drop-shadow-2xl overflow-visible">
+      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
         <defs>
           <radialGradient id="pdfShadow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
@@ -355,7 +355,7 @@ const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
   // 4. SEO & Website: Turquoise Candle Breathing Flame + Sonar Radar Pulse
   if (id.includes('seo')) {
     return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-40 drop-shadow-2xl overflow-visible">
+      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
         <defs>
           <radialGradient id="candleShadow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
@@ -422,7 +422,7 @@ const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
   // 5. Social Media: 3D Glossy Puffy Heart Rhythmic Heartbeat + Rising +99k Pill
   if (id.includes('social')) {
     return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-40 drop-shadow-2xl overflow-visible">
+      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
         <defs>
           <radialGradient id="socShadow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
@@ -469,7 +469,7 @@ const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
   // 6. Image & Media: Camera Shutter Press (-1.5px) + Lens Focus Pull (scale 1.05) + Polaroid Eject (3px)
   if (id.includes('image') || id.includes('media')) {
     return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-40 drop-shadow-2xl overflow-visible">
+      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
         <defs>
           <radialGradient id="camShadow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
@@ -524,7 +524,7 @@ const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
   // 7. Developer Utilities: Terminal Monolith + Pulsing Cyan Code + Blinking LED
   if (id.includes('developer')) {
     return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-40 drop-shadow-2xl overflow-visible">
+      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
         <defs>
           <radialGradient id="devShadow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#000000" stopOpacity="0.6" />
@@ -579,7 +579,7 @@ const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
   // 8. Everyday Calculators: Calculator Keys Depress (+1px) + Rotating ÷ Symbol
   if (id.includes('everyday')) {
     return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-40 drop-shadow-2xl overflow-visible">
+      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
         <defs>
           <radialGradient id="calcShadow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
@@ -631,7 +631,7 @@ const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
   // 9. Text & Writing: Typography Kerning Shift + Pen Nib Calligraphy Tilt
   if (id.includes('text') || id.includes('writing')) {
     return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-40 drop-shadow-2xl overflow-visible">
+      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
         <defs>
           <radialGradient id="txtShadow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
@@ -683,7 +683,7 @@ const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
 
   // 10. Generators & Converters: Magic Cube Float + Spinning Sparkle Stars
   return (
-    <svg viewBox="0 0 240 160" fill="none" className="w-full h-40 drop-shadow-2xl overflow-visible">
+    <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
       <defs>
         <radialGradient id="genShadow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
@@ -741,25 +741,25 @@ const HomePageToolCard: React.FC<{
 
   return (
     <article
-      className={`relative rounded-[28px] sm:rounded-[32px] bg-gradient-to-br ${theme.gradient} border ${theme.border} p-5 sm:p-5.5 flex flex-col justify-between min-h-[290px] sm:min-h-[305px] aspect-square shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left`}
+      className={`relative rounded-2xl sm:rounded-[32px] bg-gradient-to-br ${theme.gradient} border ${theme.border} p-3.5 sm:p-5.5 flex flex-col justify-between min-h-[220px] sm:min-h-[305px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left`}
     >
       {/* Ambient Soft Glow Behind Card */}
-      <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-white/10 blur-xl pointer-events-none" />
+      <div className="absolute -top-12 -right-12 w-24 sm:w-32 h-24 sm:h-32 rounded-full bg-white/10 blur-xl pointer-events-none" />
 
       {/* Top Section: Category Kicker Pill & Live Status Badge */}
       <div className="relative z-10">
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider ${theme.badgeBg}`}>
+        <div className="flex items-center justify-between gap-1.5 mb-1.5 sm:mb-2">
+          <span className={`px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-full text-[8px] sm:text-[9px] font-black uppercase tracking-wider ${theme.badgeBg}`}>
             {CATEGORY_SHORT_NAMES[categoryId] || theme.kicker}
           </span>
 
           {isLive ? (
-            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 text-[9px] font-bold shrink-0">
+            <span className="inline-flex items-center space-x-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 text-[8px] sm:text-[9px] font-bold shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>Live</span>
             </span>
           ) : (
-            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-white/10 text-white/70 border border-white/15 text-[9px] font-medium shrink-0">
+            <span className="inline-flex items-center space-x-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-white/10 text-white/70 border border-white/15 text-[8px] sm:text-[9px] font-medium shrink-0">
               <Clock className="w-2.5 h-2.5" />
               <span>Preview</span>
             </span>
@@ -767,31 +767,32 @@ const HomePageToolCard: React.FC<{
         </div>
 
         {/* Title */}
-        <h4 className="text-base sm:text-lg font-extrabold text-white tracking-tight leading-snug line-clamp-1 mt-1.5">
+        <h4 className="text-xs sm:text-base md:text-lg font-bold sm:font-extrabold text-white tracking-tight leading-snug line-clamp-1 mt-1 sm:mt-1.5">
           <a href={tool.path} className="hover:underline">
             {tool.name}
           </a>
         </h4>
 
         {/* Description */}
-        <p className="text-xs text-white/75 font-normal leading-relaxed mt-1 line-clamp-2">
+        <p className="text-[10px] sm:text-xs text-white/75 font-normal leading-tight sm:leading-relaxed mt-0.5 sm:mt-1 line-clamp-2">
           {tool.description}
         </p>
       </div>
 
-      {/* Center Section: Floating Relevant Picture Icon (No Dark Box, Scales on Hover) */}
-      <div className="my-2 sm:my-3 flex items-center justify-center relative z-10 transform group-hover:scale-110 transition-transform duration-300">
-        <ToolVisualIcon toolId={tool.id} className="w-14 h-14 sm:w-16 sm:h-16 drop-shadow-xl" />
+      {/* Center Section: Floating Relevant Picture Icon */}
+      <div className="my-1.5 sm:my-3 flex items-center justify-center relative z-10 transform group-hover:scale-110 transition-transform duration-300">
+        <ToolVisualIcon toolId={tool.id} className="w-10 h-10 sm:w-16 sm:h-16 drop-shadow-xl" />
       </div>
 
       {/* Bottom Section: High-Contrast White Pill CTA Button */}
       <div className="relative z-10 pt-1">
         <a
           href={tool.path}
-          className="w-full py-2.5 px-4 rounded-full bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-1.5 cursor-pointer group-hover:shadow-white/20"
+          className="w-full py-1.5 sm:py-2.5 px-2.5 sm:px-4 rounded-full bg-white text-slate-900 hover:bg-slate-100 font-bold text-[10px] sm:text-xs shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-1 sm:space-x-1.5 cursor-pointer group-hover:shadow-white/20"
         >
-          <span>{isLive ? 'Launch Calculator' : 'View Tool Specs'}</span>
-          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+          <span className="truncate">{isLive ? 'Launch' : 'Preview'}</span>
+          <span className="hidden sm:inline">{isLive ? ' Calculator' : ' Tool Specs'}</span>
+          <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 group-hover:translate-x-1 transition-transform" />
         </a>
       </div>
     </article>
@@ -889,11 +890,11 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Category Pills Filter Bar (1 or 2 clean lines - No Icons inside Pills) */}
-        <div className="flex flex-col gap-4 mb-8">
+        {/* Category Pills Filter Bar (Horizontal scroll on mobile, wrap on sm+) */}
+        <div className="flex flex-col gap-3 sm:gap-4 mb-6 sm:mb-8">
           
           {/* 11 Filter Pills: Pill 1 = 'Categories' (Default), Pills 2–11 = Category Types */}
-          <div className="flex flex-wrap items-center gap-2" role="tablist">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap" role="tablist">
             
             {/* Pill 1: Categories (Default View) */}
             <button
@@ -902,7 +903,7 @@ export const HomePage: React.FC = () => {
                 setSelectedCategory('categories');
                 setSearchQuery('');
               }}
-              className={`inline-flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`inline-flex items-center space-x-1.5 sm:space-x-2 px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer shrink-0 ${
                 selectedCategory === 'categories'
                   ? 'bg-[#1B1B1B] text-white shadow-sm ring-2 ring-[#1B1B1B]/20'
                   : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
@@ -929,7 +930,7 @@ export const HomePage: React.FC = () => {
                     setSelectedCategory(cat.id);
                     setSearchQuery('');
                   }}
-                  className={`inline-flex items-center space-x-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                  className={`inline-flex items-center space-x-1.5 sm:space-x-2 px-3 sm:px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                     isSelected
                       ? 'bg-[#1B1B1B] text-white shadow-sm ring-2 ring-[#1B1B1B]/20'
                       : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
@@ -993,7 +994,7 @@ export const HomePage: React.FC = () => {
         {selectedCategory === 'categories' && !searchQuery.trim() && statusFilter === 'all' ? (
           
           /* 1. Default View: 10 Category Suite Cards with Direct "View Tools" CTA */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
             {CATEGORIES.map((category) => {
               const theme = getCategoryTheme(category);
               const liveInCat = category.tools.filter(t => t.status === 'live').length;
@@ -1001,26 +1002,26 @@ export const HomePage: React.FC = () => {
               return (
                 <article
                   key={category.id}
-                  className={`relative rounded-[32px] sm:rounded-[36px] bg-gradient-to-br ${theme.gradient} border ${theme.border} p-7 sm:p-8 flex flex-col justify-between min-h-[460px] sm:min-h-[480px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left`}
+                  className={`relative rounded-2xl sm:rounded-[36px] bg-gradient-to-br ${theme.gradient} border ${theme.border} p-3.5 sm:p-7 md:p-8 flex flex-col justify-between min-h-[250px] sm:min-h-[480px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left`}
                 >
                   {/* Ambient Soft Glow Behind Card */}
-                  <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+                  <div className="absolute -top-16 -right-16 w-32 sm:w-48 h-32 sm:h-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
 
                   {/* Top Section: Kicker Badge, Bold Heading, Small Description */}
                   <div className="relative z-10">
-                    <div className="flex items-center justify-between mb-3.5">
-                      <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${theme.badgeBg}`}>
+                    <div className="flex items-center justify-between mb-2 sm:mb-3.5">
+                      <span className={`px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[8px] sm:text-[10px] font-black uppercase tracking-widest ${theme.badgeBg}`}>
                         {theme.kicker}
                       </span>
                       {liveInCat > 0 && (
-                        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[9px] font-bold">
+                        <span className="inline-flex items-center space-x-1 px-1.5 sm:px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[8px] sm:text-[9px] font-bold">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                           <span>{liveInCat} Live</span>
                         </span>
                       )}
                     </div>
 
-                    <h3 className="text-2xl sm:text-[28px] font-extrabold text-white tracking-tight leading-snug">
+                    <h3 className="text-sm sm:text-2xl md:text-[28px] font-extrabold text-white tracking-tight leading-snug line-clamp-2 sm:line-clamp-none">
                       <button
                         type="button"
                         onClick={() => setSelectedCategory(category.id)}
@@ -1030,7 +1031,7 @@ export const HomePage: React.FC = () => {
                       </button>
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-white/80 font-normal leading-relaxed mt-2.5">
+                    <p className="text-[10px] sm:text-xs md:text-sm text-white/80 font-normal leading-tight sm:leading-relaxed mt-1 sm:mt-2.5 line-clamp-2 sm:line-clamp-none">
                       {category.description}
                     </p>
                   </div>
@@ -1038,28 +1039,28 @@ export const HomePage: React.FC = () => {
                   {/* Center Section: Tactile 3D Illustration */}
                   <div
                     onClick={() => setSelectedCategory(category.id)}
-                    className="my-6 flex items-center justify-center relative z-10 transform group-hover:scale-105 transition-transform duration-300 cursor-pointer"
+                    className="my-2 sm:my-6 flex items-center justify-center relative z-10 transform group-hover:scale-105 transition-transform duration-300 cursor-pointer"
                   >
                     <CategoryArtwork categoryId={category.id} />
                   </div>
 
                   {/* Bottom Section: View Tools Button (switches pill to category) + Hub Page Link */}
-                  <div className="relative z-10 pt-2 flex items-center space-x-2.5">
+                  <div className="relative z-10 pt-1.5 sm:pt-2 flex items-center space-x-1.5 sm:space-x-2.5">
                     <button
                       type="button"
                       onClick={() => setSelectedCategory(category.id)}
-                      className="flex-1 py-3 px-5 rounded-full bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 cursor-pointer group-hover:shadow-white/20"
+                      className="flex-1 py-2 sm:py-3 px-2 sm:px-5 rounded-full bg-white text-slate-900 hover:bg-slate-100 font-bold text-[11px] sm:text-xs md:text-sm shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-1 sm:space-x-2 cursor-pointer group-hover:shadow-white/20"
                     >
-                      <span>Explore {category.tools.length} Tools</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      <span className="truncate">{category.tools.length} Tools</span>
+                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
                     </button>
                     <a
                       href={category.path}
                       title={`Visit ${category.name} Hub`}
-                      className="p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer shrink-0"
+                      className="p-2 sm:p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer shrink-0"
                       aria-label={`Visit ${category.name} Hub`}
                     >
-                      <ArrowUpRight className="w-4 h-4" />
+                      <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </a>
                   </div>
                 </article>
@@ -1116,7 +1117,7 @@ export const HomePage: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+              <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
                 {displayedTools.map((tool) => (
                   <HomePageToolCard
                     key={tool.id}
@@ -1149,23 +1150,23 @@ export const HomePage: React.FC = () => {
           </p>
         </div>
 
-        {/* 3 Trust Pillars: Centered 3D Assets, Refined Proportions, No Highlighted Badges */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        {/* 3 Trust Pillars: Horizontal single-line row on mobile, 3-col grid on md+ */}
+        <div className="flex md:grid md:grid-cols-3 overflow-x-auto no-scrollbar snap-x snap-mandatory gap-4 sm:gap-6 lg:gap-8 -mx-4 px-4 md:mx-0 md:px-0 pb-2">
           
           {/* Pillar 1: 100% Client-Side Privacy */}
-          <div className="bg-white rounded-[32px] sm:rounded-[36px] border border-slate-200/90 p-8 sm:p-10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-[#3D3D3D] transition-all duration-300 group text-center">
+          <div className="w-[84vw] max-w-[340px] shrink-0 snap-center md:w-auto bg-white rounded-2xl sm:rounded-[36px] border border-slate-200/90 p-6 sm:p-8 md:p-10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-[#3D3D3D] transition-all duration-300 group text-center">
             <div>
               {/* Centered Real 3D Emerald Privacy Vault PNG */}
-              <div className="mb-7 flex items-center justify-center">
+              <div className="mb-4 sm:mb-7 flex items-center justify-center">
                 <img
                   src="/assets/trust/privacy_vault.png"
                   alt="100% Client-Side Air-Gapped Privacy"
-                  className="w-28 h-28 sm:w-32 sm:h-32 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1.5 transition-transform duration-300"
+                  className="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1.5 transition-transform duration-300"
                   loading="lazy"
                 />
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3 tracking-tight">
+              <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 mb-2 sm:mb-3 tracking-tight">
                 100% Client-Side Privacy
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-sm mx-auto">
@@ -1173,26 +1174,26 @@ export const HomePage: React.FC = () => {
               </p>
             </div>
 
-            <div className="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+            <div className="mt-5 sm:mt-8 pt-3 sm:pt-5 border-t border-slate-100 flex items-center justify-between text-[11px] sm:text-xs text-slate-500 font-medium whitespace-nowrap gap-2">
               <span>Local Sandbox Only</span>
               <span className="text-[#1B1B1B] font-bold">0 KB Cloud Payload ✓</span>
             </div>
           </div>
 
           {/* Pillar 2: Audited 2026 Fee Formulas */}
-          <div className="bg-white rounded-[32px] sm:rounded-[36px] border border-slate-200/90 p-8 sm:p-10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-sky-500/40 transition-all duration-300 group text-center">
+          <div className="w-[84vw] max-w-[340px] shrink-0 snap-center md:w-auto bg-white rounded-2xl sm:rounded-[36px] border border-slate-200/90 p-6 sm:p-8 md:p-10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-sky-500/40 transition-all duration-300 group text-center">
             <div>
               {/* Centered Real 3D Silicon Processor Chip PNG */}
-              <div className="mb-7 flex items-center justify-center">
+              <div className="mb-4 sm:mb-7 flex items-center justify-center">
                 <img
                   src="/assets/trust/audited_chip.png"
                   alt="Audited 2026 Platform Fee Formulas"
-                  className="w-28 h-28 sm:w-32 sm:h-32 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1.5 transition-transform duration-300"
+                  className="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1.5 transition-transform duration-300"
                   loading="lazy"
                 />
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3 tracking-tight">
+              <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 mb-2 sm:mb-3 tracking-tight">
                 Audited 2026 Fee Schedules
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-sm mx-auto">
@@ -1200,26 +1201,26 @@ export const HomePage: React.FC = () => {
               </p>
             </div>
 
-            <div className="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+            <div className="mt-5 sm:mt-8 pt-3 sm:pt-5 border-t border-slate-100 flex items-center justify-between text-[11px] sm:text-xs text-slate-500 font-medium whitespace-nowrap gap-2">
               <span>Automated Verification</span>
               <span className="text-sky-700 font-bold">21 Unit Tests Pass ✓</span>
             </div>
           </div>
 
           {/* Pillar 3: Reactive URL Permalinks */}
-          <div className="bg-white rounded-[32px] sm:rounded-[36px] border border-slate-200/90 p-8 sm:p-10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-amber-500/40 transition-all duration-300 group text-center">
+          <div className="w-[84vw] max-w-[340px] shrink-0 snap-center md:w-auto bg-white rounded-2xl sm:rounded-[36px] border border-slate-200/90 p-6 sm:p-8 md:p-10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-amber-500/40 transition-all duration-300 group text-center">
             <div>
               {/* Centered Real 3D Golden Permalink Node PNG */}
-              <div className="mb-7 flex items-center justify-center">
+              <div className="mb-4 sm:mb-7 flex items-center justify-center">
                 <img
                   src="/assets/trust/permalink_share.png"
                   alt="Reactive URL Permalinks Instant Share"
-                  className="w-28 h-28 sm:w-32 sm:h-32 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1.5 transition-transform duration-300"
+                  className="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1.5 transition-transform duration-300"
                   loading="lazy"
                 />
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3 tracking-tight">
+              <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 mb-2 sm:mb-3 tracking-tight">
                 Reactive URL Permalinks
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-sm mx-auto">
@@ -1227,7 +1228,7 @@ export const HomePage: React.FC = () => {
               </p>
             </div>
 
-            <div className="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+            <div className="mt-5 sm:mt-8 pt-3 sm:pt-5 border-t border-slate-100 flex items-center justify-between text-[11px] sm:text-xs text-slate-500 font-medium whitespace-nowrap gap-2">
               <span>Zero Database Required</span>
               <span className="text-amber-700 font-bold">1-Click Share ✓</span>
             </div>
