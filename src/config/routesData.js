@@ -352,6 +352,79 @@ export const ALL_ROUTES = [
     ]
   },
 
+  // 4b. Meta Ads Profit Calculator
+  {
+    slug: "meta-ads-profit-calculator",
+    path: "/meta-ads-profit-calculator",
+    title: "Meta Ads Profit Calculator — Facebook & Instagram Net ROAS Simulator | SwiftKitHub",
+    metaDescription: "Simulate Meta (Facebook & Instagram) ad profit, in-platform ROAS vs true POAS, blended customer acquisition cost (CPA), and post-ad cash net margin.",
+    h1: "Meta Ads Profit Calculator: Facebook & Instagram ROAS Simulator",
+    subtitle: "Model true net profit after COGS, merchant gateway cuts, unrecoverable returns, and Meta Advantage+ attribution overlap.",
+    targetKeyword: "Meta Ads Profit Calculator",
+    badge: "2026 Meta Ads Auction Engine • Reconciled POAS & Net Profit",
+    category: "core",
+    defaultInputs: {
+      price: 65.00,
+      shippingCharged: 0,
+      discount: 0,
+      cogs: 16.00,
+      shippingCost: 5.50,
+      referralFeePercent: 0,
+      listingFeeFixed: 0,
+      processingFeePercent: 2.9,
+      processingFeeFixed: 0.30,
+      affiliatePercent: 0,
+      offsiteAdsPercent: 0,
+      adSpendCpa: 22.00,
+      refundRatePercent: 3.0,
+      adSpend: 1500.00,
+      cpm: 24.50,
+      ctrPercent: 1.85,
+      cvrPercent: 2.60,
+      aov: 65.00,
+      agencyManagementFee: 0,
+      targetNetMarginPercent: 20.0,
+      attributionDiscountPercent: 15.0,
+    },
+    workedExample: {
+      sellingPrice: 65.00,
+      cogs: 16.00,
+      shipping: 5.50,
+      platformFeeLabel: "Merchant Gateway (2.9% + $0.30)",
+      platformFeeAmount: 2.19,
+      adSpend: 22.00,
+      grossProfitBeforeAds: 40.18,
+      breakEvenRoas: 1.62,
+      netProfit: 18.18,
+      netMargin: 27.97,
+      narrativeSteps: [
+        { step: "Step 1: Auction Delivery & Clicks", math: "$1,500 Daily Spend ÷ $24.50 CPM = 61,224 Impressions ➔ 1,133 Link Clicks at 1.85% CTR ($1.32 CPC)", explanation: "Standard US feed delivery efficiency." },
+        { step: "Step 2: Store Purchases & In-Platform CPA", math: "1,133 Clicks × 2.60% CVR = 29 Purchases ($51.72 In-Platform CPA)", explanation: "Reported purchases inside Meta Ads Manager." },
+        { step: "Step 3: Attribution Realism & Landed Costs", math: "29 Orders × 85% Realized Incremental Rate = 25 Realized Net Orders", explanation: "Discounts 15% view-through and phantom conversion overlap." },
+        { step: "Step 4: Net Cash Profit & POAS", math: "$1,625 Realized Revenue - ($400 COGS + $137 Shipping + $54 Processing + $1,500 Ad Spend) = -$466 Loss", explanation: "Shows why scaling without calculating unit contribution creates unexpected cash drains." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Apparel & Fashion Meta CPM", rate2026: "$18.00 – $28.00", condition: "1.6%–2.4% CTR, high return rate (10%–18%)" },
+      { feeType: "Beauty & Skincare Meta CPM", rate2026: "$22.00 – $34.00", condition: "1.8%–3.0% CTR, high LTV and subscription reorder" },
+      { feeType: "Health & Supplements Meta CPM", rate2026: "$28.00 – $48.00", condition: "High competition, 70%+ gross margin requirement" },
+      { feeType: "Home, Kitchen & Pets Meta CPM", rate2026: "$16.00 – $26.00", condition: "1.4%–2.2% CTR, moderate return rate (3%–5%)" },
+      { feeType: "Electronics & Gadgets Meta CPM", rate2026: "$20.00 – $32.00", condition: "Lower gross margins (40%–50%), sensitive to rising CPA" }
+    ],
+    tacticsList: [
+      { title: "Discount View-Through Attribution by 15%–30%", metricImpact: "Eliminates Phantom Margins", description: "Meta 7-day click and 1-day view attribution claims credit for shoppers who already intended to buy. Use a 15% attribution discount buffer." },
+      { title: "Automate Kill Point CPA Rules at 1.2x Floor", metricImpact: "Prevents Budget Bleed", description: "If an ad set exceeds 1.2x your break-even CPA after 500 impressions without purchase, pause immediately." },
+      { title: "Consolidate to Advantage+ Shopping Campaigns (ASC)", metricImpact: "+18% Liquidity Efficiency", description: "Reduce audience fragmentation by consolidating lookalikes and interest ad sets into broad ASC setups with creative diversity." }
+    ],
+    faqs: [
+      { question: "What is the difference between Meta ROAS and POAS?", answer: "Meta ROAS (Return on Ad Spend) is Gross Revenue divided by Ad Spend reported in Ads Manager. POAS (Profit On Ad Spend) is Net Cash Profit (Gross Revenue minus COGS, shipping, payment gateway fees, refunds, and ad spend) divided by Ad Spend. A 2.5x ROAS can still have a negative POAS if product margins are thin." },
+      { question: "How does 2026 Meta auction inflation impact Break-Even ROAS?", answer: "As Meta auction CPMs rise, your Cost Per Acquisition (CPA) increases unless your CTR or conversion rate improves. Your Break-Even ROAS is determined solely by your unit economics (Price ÷ Unit Contribution Before Ads), but higher CPMs make hitting that required floor harder." },
+      { question: "Why does Meta Ads Manager show higher purchases than Shopify?", answer: "Meta default attribution includes 1-day view-through and 7-day click attribution. If a customer views your Instagram ad and later purchases via Google or direct search, Meta takes full credit. Furthermore, ad blockers and iOS privacy settings cause reporting disparities between platform pixels and server-side Shopify orders." },
+      { question: "What is a healthy Cost Per Purchase (CPA) on Meta Ads in 2026?", answer: "A healthy CPA is any cost per purchase below your Kill Point CPA. For a $60 product with $25 in landed costs and gateway fees, your Kill Point CPA is $35.00. Achieving a $20 CPA yields a $15 net profit per customer." },
+      { question: "How should I calculate scaling headroom on Meta?", answer: "Scaling headroom is the gap between your current realized CPA and your break-even CPA floor. If your break-even CPA is $40 and current CPA is $22, you have $18 per order in margin buffer before losing money on aggressive daily budget scaling." }
+    ]
+  },
+
   // 5. TikTok Shop US Fee Calculator
   {
     slug: "tiktok-shop-fee-calculator-us",

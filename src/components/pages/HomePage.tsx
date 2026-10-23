@@ -740,8 +740,9 @@ const HomePageToolCard: React.FC<{
   const theme = getCategoryTheme({ id: categoryId, name: categoryName });
 
   return (
-    <article
-      className={`relative rounded-2xl sm:rounded-[32px] bg-gradient-to-br ${theme.gradient} border ${theme.border} p-3.5 sm:p-5.5 flex flex-col justify-between min-h-[220px] sm:min-h-[305px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left`}
+    <a
+      href={tool.path}
+      className={`relative rounded-2xl sm:rounded-[32px] bg-gradient-to-br ${theme.gradient} border ${theme.border} p-3.5 sm:p-5.5 flex flex-col justify-between min-h-[220px] sm:min-h-[305px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left cursor-pointer no-underline block`}
     >
       {/* Ambient Soft Glow Behind Card */}
       <div className="absolute -top-12 -right-12 w-24 sm:w-32 h-24 sm:h-32 rounded-full bg-white/10 blur-xl pointer-events-none" />
@@ -767,10 +768,8 @@ const HomePageToolCard: React.FC<{
         </div>
 
         {/* Title */}
-        <h4 className="text-xs sm:text-base md:text-lg font-bold sm:font-extrabold text-white tracking-tight leading-snug line-clamp-1 mt-1 sm:mt-1.5">
-          <a href={tool.path} className="hover:underline">
-            {tool.name}
-          </a>
+        <h4 className="text-xs sm:text-base md:text-lg font-bold sm:font-extrabold text-white tracking-tight leading-snug line-clamp-1 mt-1 sm:mt-1.5 group-hover:underline">
+          {tool.name}
         </h4>
 
         {/* Description */}
@@ -786,16 +785,15 @@ const HomePageToolCard: React.FC<{
 
       {/* Bottom Section: High-Contrast White Pill CTA Button */}
       <div className="relative z-10 pt-1">
-        <a
-          href={tool.path}
-          className="w-full py-1.5 sm:py-2.5 px-2.5 sm:px-4 rounded-full bg-white text-slate-900 hover:bg-slate-100 font-bold text-[10px] sm:text-xs shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-1 sm:space-x-1.5 cursor-pointer group-hover:shadow-white/20"
+        <div
+          className="w-full py-1.5 sm:py-2.5 px-2.5 sm:px-4 rounded-full bg-white text-slate-900 group-hover:bg-slate-100 font-bold text-[10px] sm:text-xs shadow-md group-hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-1 sm:space-x-1.5 group-hover:shadow-white/20"
         >
           <span className="truncate">{isLive ? 'Launch' : 'Preview'}</span>
           <span className="hidden sm:inline">{isLive ? ' Calculator' : ' Tool Specs'}</span>
           <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 group-hover:translate-x-1 transition-transform" />
-        </a>
+        </div>
       </div>
-    </article>
+    </a>
   );
 };
 

@@ -385,7 +385,31 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             </div>
 
-            {/* 3. All Tools Directory */}
+            {/* 3. ROAS Calculator */}
+            <a
+              href="/break-even-roas-calculator"
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors ${
+                currentPath === '/break-even-roas-calculator' || currentPath === '/roas-calculator' || currentPath === '/'
+                  ? 'text-white bg-white/10'
+                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              ROAS Calculator
+            </a>
+
+            {/* 4. Product Margin */}
+            <a
+              href="/product-margin-calculator"
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors ${
+                currentPath === '/product-margin-calculator'
+                  ? 'text-white bg-white/10'
+                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              Product Margin
+            </a>
+
+            {/* 5. All Tools Directory */}
             <a
               href="/tools"
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors ${
@@ -397,15 +421,7 @@ export const Header: React.FC<HeaderProps> = ({
               All Tools
             </a>
 
-            {/* 4. Popular Tools */}
-            <a
-              href="/#suites-catalog"
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
-            >
-              Popular Tools
-            </a>
-
-            {/* 5. Compare Fees */}
+            {/* 6. Fee Schedules */}
             <a
               href="/compare-platform-fees"
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors ${
@@ -658,8 +674,10 @@ export const Header: React.FC<HeaderProps> = ({
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-7">
                   {CATEGORIES.map((category) => {
                     const meta = getCategoryMetadata(category.id);
-                    // Take top 4 tools per category
-                    const topTools = category.tools.slice(0, 4);
+                    // Prioritize live tools first, then upcoming tools
+                    const liveTools = category.tools.filter(t => t.status === 'live');
+                    const upcomingTools = category.tools.filter(t => t.status !== 'live');
+                    const topTools = [...liveTools, ...upcomingTools].slice(0, 5);
 
                     return (
                       <div key={category.id} className="flex flex-col justify-between text-left group/col">
@@ -843,30 +861,37 @@ export const Header: React.FC<HeaderProps> = ({
                   <a
                     href="/"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
+                    className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-xs font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
                   >
                     Home
                   </a>
                   <a
-                    href="/#suites-catalog"
+                    href="/break-even-roas-calculator"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
+                    className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-xs font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
                   >
-                    Popular Tools
+                    ROAS Calculator
                   </a>
                   <a
-                    href="/tools"
+                    href="/product-margin-calculator"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
+                    className="p-3 rounded-xl bg-[#1B1B1B] border border-emerald-500/30 text-xs font-semibold text-emerald-300 hover:bg-[#3D3D3D]/50 text-center"
                   >
-                    All Tools
+                    Product Margin
                   </a>
                   <a
                     href="/compare-platform-fees"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-sm font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
+                    className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-xs font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
                   >
                     Fee Schedules
+                  </a>
+                  <a
+                    href="/tools"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="col-span-2 p-2.5 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#3D3D3D]/50 text-center"
+                  >
+                    All 10 Tool Suites Directory →
                   </a>
                 </div>
 

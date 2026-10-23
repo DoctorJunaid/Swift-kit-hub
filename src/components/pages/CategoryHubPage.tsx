@@ -615,6 +615,59 @@ export const ToolArtwork: React.FC<{ toolId: string; categoryId: string }> = ({ 
     );
   }
 
+  // 12. Product Margin & Markup: 3D Retail Price Tag with % Margin Badge & Keystone 2x Multiplier
+  if (id.includes('margin') || id.includes('markup')) {
+    return (
+      <svg viewBox="0 0 240 140" fill="none" className="w-full h-32 sm:h-36 drop-shadow-xl overflow-visible">
+        <defs>
+          <radialGradient id={`pmSh-${id}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={`pmTag-${id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#3b82f6" />
+            <stop offset="50%" stopColor="#2563eb" />
+            <stop offset="100%" stopColor="#1d4ed8" />
+          </linearGradient>
+          <linearGradient id={`pmBadge-${id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#10b981" />
+            <stop offset="100%" stopColor="#059669" />
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="120" cy="126" rx="74" ry="12" fill={`url(#pmSh-${id})`} className="transition-all duration-300 group-hover:opacity-40" />
+
+        {/* 3D Isometric Retail Tag */}
+        <g transform="translate(56, 18)">
+          <g className="transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:rotate-1" style={{ transformOrigin: '64px 50px' }}>
+            {/* Tag Base */}
+            <path d="M20 0 L100 0 L128 48 L100 96 L20 96 L0 48 Z" fill={`url(#pmTag-${id})`} stroke="#93c5fd" strokeWidth="1.5" />
+            {/* Tag Eyelet */}
+            <circle cx="16" cy="48" r="7" fill="#1e293b" stroke="#ffffff" strokeWidth="2" />
+            <circle cx="16" cy="48" r="3" fill="#ffffff" />
+            {/* String Thread */}
+            <path d="M16 41 Q0 20 -20 15" stroke="#e2e8f0" strokeWidth="2" fill="none" strokeDasharray="3 3" />
+
+            {/* Inner Tag Content */}
+            <rect x="36" y="20" width="72" height="28" rx="6" fill="#1e3a8a" fillOpacity="0.6" />
+            <text x="72" y="38" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="900" fontFamily="sans-serif">+50% MARGIN</text>
+
+            <rect x="36" y="54" width="72" height="24" rx="6" fill="#0f172a" fillOpacity="0.5" />
+            <text x="72" y="70" textAnchor="middle" fill="#93c5fd" fontSize="10" fontWeight="bold" fontFamily="monospace">100% MARKUP</text>
+          </g>
+        </g>
+
+        {/* Keystone 2.0x Floating Chip */}
+        <g transform="translate(148, 70)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-translate-y-1">
+            <rect x="0" y="0" width="70" height="24" rx="12" fill={`url(#pmBadge-${id})`} stroke="#6ee7b7" strokeWidth="1.2" />
+            <text x="35" y="16" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="900">2.0x KEYSTONE</text>
+          </g>
+        </g>
+      </svg>
+    );
+  }
+
   // Fallback: Modern 3D Isometric Geometric Engine Core
   return (
     <svg viewBox="0 0 240 140" fill="none" className="w-full h-32 sm:h-36 drop-shadow-xl overflow-visible">
@@ -730,9 +783,10 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
           const isLive = tool.status === 'live';
 
           return (
-            <article
+            <a
               key={tool.id}
-              className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[30px] sm:rounded-[34px] bg-gradient-to-br ${theme.gradient} border ${theme.border} min-h-[440px] sm:min-h-[460px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left`}
+              href={tool.path}
+              className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[30px] sm:rounded-[34px] bg-gradient-to-br ${theme.gradient} border ${theme.border} min-h-[440px] sm:min-h-[460px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left cursor-pointer no-underline block`}
             >
               {/* Ambient Soft Glow Behind Card */}
               <div className={`absolute -top-14 -right-14 w-44 h-44 rounded-full ${theme.glow} blur-2xl pointer-events-none`} />
@@ -743,15 +797,21 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
                   <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${theme.badgeBg}`}>
                     {kicker}
                   </span>
-                  <span className="text-[11px] font-mono font-bold text-white/50">
-                    #{String(index + 1).padStart(2, '0')}
-                  </span>
+                  <div className="flex items-center space-x-2">
+                    {isLive && (
+                      <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 text-[9px] font-bold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span>Live</span>
+                      </span>
+                    )}
+                    <span className="text-[11px] font-mono font-bold text-white/50">
+                      #{String(index + 1).padStart(2, '0')}
+                    </span>
+                  </div>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
-                  <a href={tool.path} className="hover:underline">
-                    {tool.name}
-                  </a>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug group-hover:underline">
+                  {tool.name}
                 </h3>
 
                 <p className="text-xs sm:text-sm text-white/80 font-normal leading-relaxed mt-2.5 line-clamp-3">
@@ -766,15 +826,14 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
 
               {/* Bottom Section: High-Contrast White Pill CTA Button (Kraving-Style) */}
               <div className="relative z-10 pt-2">
-                <a
-                  href={tool.path}
-                  className="w-full py-3.5 px-6 rounded-full bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 group-hover:shadow-white/20 cursor-pointer"
+                <div
+                  className="w-full py-3.5 px-6 rounded-full bg-white text-slate-900 group-hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-md group-hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 group-hover:shadow-white/20"
                 >
                   <span>{isLive ? 'Launch Calculator' : 'Launch Tool'}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </a>
+                </div>
               </div>
-            </article>
+            </a>
           );
         })}
       </div>

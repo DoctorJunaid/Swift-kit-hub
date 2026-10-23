@@ -12,6 +12,7 @@ import {
   simulateMonthlyScale,
   getAdVerdict,
   calculateProductMarginMetrics,
+  calculateMetaAdsMetrics,
 } from '../src/utils/calculatorMath.js';
 
 
@@ -538,6 +539,37 @@ const marginLoss = calculateProductMarginMetrics({
 });
 assert(marginLoss.netProfit === -10.00, 'Product Margin Loss: Net profit is negative (-$10.00)', -10.00, marginLoss.netProfit);
 assert(marginLoss.breakEvenUnits === null, 'Product Margin Loss: Break-even units is null for negative contribution', null, marginLoss.breakEvenUnits);
+
+// Test 23: Meta Ads Profit & ROAS Calculator Validation Suite
+const metaTest1 = calculateMetaAdsMetrics({
+  mode: 'budget-metrics',
+  adSpend: 1500.00,
+  cpm: 25.00,
+  ctrPercent: 2.00,
+  cvrPercent: 2.50,
+  aov: 70.00,
+  cogsPerUnit: 18.00,
+  shippingFulfillment: 6.00,
+  processingFeePercent: 2.9,
+  processingFeeFixed: 0.30,
+  refundRatePercent: 4.0,
+  agencyManagementFee: 0,
+  targetNetMarginPercent: 20.0,
+  attributionDiscountPercent: 10.0
+});
+
+assert(metaTest1.impressions === 60000, 'Meta Ads: 60,000 Impressions from $1,500 at $25 CPM', 60000, metaTest1.impressions);
+assert(metaTest1.clicks === 1200, 'Meta Ads: 1,200 Clicks at 2.0% CTR', 1200, metaTest1.clicks);
+assert(metaTest1.cpc === 1.25, 'Meta Ads: $1.25 CPC ($1500 / 1200 clicks)', 1.25, metaTest1.cpc);
+assert(metaTest1.orders === 30, 'Meta Ads: 30 Reported Purchases at 2.5% CVR', 30, metaTest1.orders);
+assert(metaTest1.cpa === 50.00, 'Meta Ads: $50.00 In-Platform CPA ($1500 / 30 orders)', 50.00, metaTest1.cpa);
+assert(metaTest1.realizedOrders === 27, 'Meta Ads: 27 Realized Purchases (10% attribution discount)', 27, metaTest1.realizedOrders);
+assert(metaTest1.grossRevenue === 2100.00, 'Meta Ads: $2,100 Reported Revenue', 2100.00, metaTest1.grossRevenue);
+assert(metaTest1.realizedGrossRevenue === 1890.00, 'Meta Ads: $1,890 Realized Revenue', 1890.00, metaTest1.realizedGrossRevenue);
+assert(metaTest1.inPlatformRoas === 1.40, 'Meta Ads: 1.40x Reported ROAS ($2100 / $1500)', 1.40, metaTest1.inPlatformRoas);
+assert(metaTest1.realizedRoas === 1.26, 'Meta Ads: 1.26x Realized ROAS ($1890 / $1500)', 1.26, metaTest1.realizedRoas);
+assert(metaTest1.breakEvenCpa > 0, 'Meta Ads: Break-Even CPA is positive', true, metaTest1.breakEvenCpa > 0);
+assert(metaTest1.breakEvenRoas > 1.0, 'Meta Ads: Break-Even ROAS is calculated correctly', true, metaTest1.breakEvenRoas > 1.0);
 
 
 

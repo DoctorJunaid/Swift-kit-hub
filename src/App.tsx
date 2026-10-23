@@ -14,6 +14,7 @@ import { CategoryHubPage } from './components/pages/CategoryHubPage';
 import { ComingSoonToolPage } from './components/common/ComingSoonToolPage';
 import { ComparePlatformFeesPage } from './components/pages/ComparePlatformFeesPage';
 import { ProductMarginCalculatorPage } from './components/pages/ProductMarginCalculatorPage';
+import { MetaAdsProfitCalculatorPage } from './components/pages/MetaAdsProfitCalculatorPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -129,6 +130,7 @@ export const App: React.FC = () => {
     { name: 'Lemon Squeezy vs Gumroad', path: '/lemon-squeezy-vs-gumroad-calculator' },
     { name: 'PayPal', path: '/paypal-fee-calculator' },
     { name: 'Dropshipping', path: '/dropshipping-profit-calculator' },
+    { name: 'Meta Ads Profit', path: '/meta-ads-profit-calculator' },
     { name: 'Product Margin', path: '/product-margin-calculator' },
     { name: 'Compare All Fees', path: '/compare-platform-fees' },
   ];
@@ -161,6 +163,8 @@ export const App: React.FC = () => {
               tool={comingSoonMatch.tool}
               categorySlug={comingSoonMatch.categorySlug}
             />
+          ) : activeRoute.slug === 'meta-ads-profit-calculator' ? (
+            <MetaAdsProfitCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'product-margin-calculator' ? (
             <ProductMarginCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'compare-platform-fees' ? (

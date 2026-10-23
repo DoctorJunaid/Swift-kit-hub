@@ -442,7 +442,10 @@ const ToolCard: React.FC<{ tool: EnrichedTool }> = ({ tool }) => {
   const isLive = tool.status === 'live';
 
   return (
-    <article className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 hover:border-slate-400 hover:shadow-lg transition-all duration-200 flex flex-col justify-between group text-left">
+    <a
+      href={tool.path}
+      className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 hover:border-slate-400 hover:shadow-lg transition-all duration-200 flex flex-col justify-between group text-left cursor-pointer no-underline block"
+    >
       <div>
         {/* Card Header: Category SVG + Status Badge */}
         <div className="flex items-center justify-between gap-2 mb-3">
@@ -468,9 +471,7 @@ const ToolCard: React.FC<{ tool: EnrichedTool }> = ({ tool }) => {
 
         {/* Title */}
         <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">
-          <a href={tool.path} className="hover:underline">
-            {tool.name}
-          </a>
+          {tool.name}
         </h3>
 
         {/* Description */}
@@ -481,18 +482,17 @@ const ToolCard: React.FC<{ tool: EnrichedTool }> = ({ tool }) => {
 
       {/* Bottom CTA Button */}
       <div className="mt-4 pt-3 border-t border-slate-100">
-        <a
-          href={tool.path}
-          className={`w-full py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer ${
+        <div
+          className={`w-full py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-between transition-colors ${
             isLive
-              ? 'bg-[#1B1B1B] text-white hover:bg-[#3D3D3D] shadow-2xs'
-              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              ? 'bg-[#1B1B1B] text-white group-hover:bg-[#3D3D3D] shadow-2xs'
+              : 'bg-slate-100 text-slate-700 group-hover:bg-slate-200'
           }`}
         >
           <span>{isLive ? 'Open Tool' : 'Preview Specs'}</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-        </a>
+        </div>
       </div>
-    </article>
+    </a>
   );
 };

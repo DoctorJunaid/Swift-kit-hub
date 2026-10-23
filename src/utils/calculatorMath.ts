@@ -492,3 +492,205 @@ export function getAdVerdict(
   };
 }
 
+export interface MetaAdsInputs {
+  mode?: 'budget-metrics' | 'direct-orders';
+  adSpend: number;
+  cpm: number;
+  ctrPercent: number;
+  cvrPercent: number;
+  aov: number;
+  cogsPerUnit: number;
+  shippingFulfillment: number;
+  processingFeePercent: number;
+  processingFeeFixed: number;
+  refundRatePercent: number;
+  agencyManagementFee: number;
+  targetNetMarginPercent: number;
+  attributionDiscountPercent: number;
+  directOrdersCount?: number;
+}
+
+export interface MetaAdsOutputs {
+  impressions: number;
+  clicks: number;
+  cpc: number;
+  rawCpc: number;
+  orders: number;
+  rawOrders: number;
+  realizedOrders: number;
+  rawRealizedOrders: number;
+  cpa: number;
+  rawCpa: number;
+  realizedCpa: number;
+  rawRealizedCpa: number;
+  grossRevenue: number;
+  rawGrossRevenue: number;
+  realizedGrossRevenue: number;
+  rawRealizedGrossRevenue: number;
+  totalCogs: number;
+  rawTotalCogs: number;
+  totalShipping: number;
+  rawTotalShipping: number;
+  totalProcessingFees: number;
+  rawTotalProcessingFees: number;
+  totalRefundLoss: number;
+  rawTotalRefundLoss: number;
+  totalAdSpend: number;
+  rawTotalAdSpend: number;
+  totalOperatingCosts: number;
+  rawTotalOperatingCosts: number;
+  netProfit: number;
+  rawNetProfit: number;
+  netMarginPercent: number;
+  rawNetMarginPercent: number;
+  inPlatformRoas: number;
+  rawInPlatformRoas: number;
+  realizedRoas: number;
+  rawRealizedRoas: number;
+  poas: number;
+  rawPoas: number;
+  unitContributionBeforeAds: number;
+  rawUnitContributionBeforeAds: number;
+  breakEvenCpa: number;
+  rawBreakEvenCpa: number;
+  breakEvenRoas: number;
+  rawBreakEvenRoas: number;
+  targetMaxCpa: number | null;
+  rawTargetMaxCpa: number | null;
+  targetRoas: number | null;
+  rawTargetRoas: number | null;
+  scalingSafetyRatio: number;
+}
+
+export function calculateMetaAdsMetrics(inputs: MetaAdsInputs): MetaAdsOutputs {
+  const mode = inputs.mode || 'budget-metrics';
+  const adSpend = Math.max(0, Number(inputs.adSpend) || 0);
+  const cpm = Math.max(0.01, Number(inputs.cpm) || 0);
+  const ctrPercent = Math.max(0, Number(inputs.ctrPercent) || 0);
+  const cvrPercent = Math.max(0, Number(inputs.cvrPercent) || 0);
+  const aov = Math.max(0, Number(inputs.aov) || 0);
+  const cogsPerUnit = Math.max(0, Number(inputs.cogsPerUnit) || 0);
+  const shippingFulfillment = Math.max(0, Number(inputs.shippingFulfillment) || 0);
+  const processingFeePercent = Math.max(0, Number(inputs.processingFeePercent) || 0);
+  const processingFeeFixed = Math.max(0, Number(inputs.processingFeeFixed) || 0);
+  const refundRatePercent = Math.max(0, Math.min(100, Number(inputs.refundRatePercent) || 0));
+  const agencyManagementFee = Math.max(0, Number(inputs.agencyManagementFee) || 0);
+  const targetNetMarginPercent = Math.max(0, Number(inputs.targetNetMarginPercent) || 0);
+  const attributionDiscountPercent = Math.max(0, Math.min(90, Number(inputs.attributionDiscountPercent) || 0));
+
+  let impressions = 0;
+  let clicks = 0;
+  let rawCpc = 0;
+  let rawOrders = 0;
+
+  if (mode === 'direct-orders') {
+    rawOrders = Math.max(0, Number(inputs.directOrdersCount) || 0);
+  } else {
+    impressions = cpm > 0 ? Math.round((adSpend / cpm) * 1000) : 0;
+    clicks = Math.round(impressions * (ctrPercent / 100));
+    rawCpc = clicks > 0 ? Number((adSpend / clicks).toFixed(4)) : 0;
+    rawOrders = Math.round(clicks * (cvrPercent / 100));
+  }
+
+  const rawCpa = rawOrders > 0 ? Number((adSpend / rawOrders).toFixed(4)) : 0;
+
+  // Realized Orders accounting for phantom/view-through attribution discount
+  const discountFactor = 1 - (attributionDiscountPercent / 100);
+  const rawRealizedOrders = Number((rawOrders * discountFactor).toFixed(2));
+  const realizedOrdersCount = Math.round(rawRealizedOrders);
+  const rawRealizedCpa = realizedOrdersCount > 0 ? Number((adSpend / realizedOrdersCount).toFixed(4)) : 0;
+
+  // Revenue
+  const rawGrossRevenue = Number((rawOrders * aov).toFixed(4));
+  const rawRealizedGrossRevenue = Number((realizedOrdersCount * aov).toFixed(4));
+
+  // Unit Economics
+  const rawProcessingFeePerUnit = Number(((aov * (processingFeePercent / 100)) + processingFeeFixed).toFixed(4));
+  const rawRefundLossPerUnit = Number(((refundRatePercent / 100) * (shippingFulfillment + rawProcessingFeePerUnit + (cogsPerUnit * 0.25))).toFixed(4));
+  const rawLandedCostPerUnit = Number((cogsPerUnit + shippingFulfillment + rawProcessingFeePerUnit + rawRefundLossPerUnit).toFixed(4));
+  const rawUnitContributionBeforeAds = Number((aov - rawLandedCostPerUnit).toFixed(4));
+
+  // Campaign Aggregates
+  const rawTotalCogs = Number((realizedOrdersCount * cogsPerUnit).toFixed(4));
+  const rawTotalShipping = Number((realizedOrdersCount * shippingFulfillment).toFixed(4));
+  const rawTotalProcessingFees = Number((realizedOrdersCount * rawProcessingFeePerUnit).toFixed(4));
+  const rawTotalRefundLoss = Number((realizedOrdersCount * rawRefundLossPerUnit).toFixed(4));
+  const rawTotalAdSpend = Number((adSpend + agencyManagementFee).toFixed(4));
+  const rawTotalOperatingCosts = Number((rawTotalCogs + rawTotalShipping + rawTotalProcessingFees + rawTotalRefundLoss + rawTotalAdSpend).toFixed(4));
+  const rawNetProfit = Number((rawRealizedGrossRevenue - rawTotalOperatingCosts).toFixed(4));
+  const rawNetMarginPercent = rawRealizedGrossRevenue > 0 ? Number(((rawNetProfit / rawRealizedGrossRevenue) * 100).toFixed(4)) : 0;
+
+  // ROAS & POAS
+  const rawInPlatformRoas = adSpend > 0 ? Number((rawGrossRevenue / adSpend).toFixed(4)) : 0;
+  const rawRealizedRoas = adSpend > 0 ? Number((rawRealizedGrossRevenue / adSpend).toFixed(4)) : 0;
+  const rawPoas = rawTotalAdSpend > 0 ? Number((rawNetProfit / rawTotalAdSpend).toFixed(4)) : 0;
+
+  // Break-even & Target Caps
+  const rawBreakEvenCpa = rawUnitContributionBeforeAds > 0 ? rawUnitContributionBeforeAds : 0;
+  const rawBreakEvenRoas = (aov > 0 && rawBreakEvenCpa > 0) ? Number((aov / rawBreakEvenCpa).toFixed(4)) : 0;
+
+  const targetProfitPerUnit = Number((aov * (targetNetMarginPercent / 100)).toFixed(4));
+  const rawTargetMaxCpa = (rawUnitContributionBeforeAds - targetProfitPerUnit) > 0
+    ? Number((rawUnitContributionBeforeAds - targetProfitPerUnit).toFixed(4))
+    : null;
+  const rawTargetRoas = (aov > 0 && rawTargetMaxCpa && rawTargetMaxCpa > 0)
+    ? Number((aov / rawTargetMaxCpa).toFixed(4))
+    : null;
+
+  const scalingSafetyRatio = (rawBreakEvenCpa > 0 && rawRealizedCpa > 0)
+    ? Number((rawBreakEvenCpa / rawRealizedCpa).toFixed(2))
+    : 0;
+
+  return {
+    impressions,
+    clicks,
+    cpc: round2(rawCpc),
+    rawCpc,
+    orders: rawOrders,
+    rawOrders,
+    realizedOrders: realizedOrdersCount,
+    rawRealizedOrders,
+    cpa: round2(rawCpa),
+    rawCpa,
+    realizedCpa: round2(rawRealizedCpa),
+    rawRealizedCpa,
+    grossRevenue: round2(rawGrossRevenue),
+    rawGrossRevenue,
+    realizedGrossRevenue: round2(rawRealizedGrossRevenue),
+    rawRealizedGrossRevenue,
+    totalCogs: round2(rawTotalCogs),
+    rawTotalCogs,
+    totalShipping: round2(rawTotalShipping),
+    rawTotalShipping,
+    totalProcessingFees: round2(rawTotalProcessingFees),
+    rawTotalProcessingFees,
+    totalRefundLoss: round2(rawTotalRefundLoss),
+    rawTotalRefundLoss,
+    totalAdSpend: round2(rawTotalAdSpend),
+    rawTotalAdSpend,
+    totalOperatingCosts: round2(rawTotalOperatingCosts),
+    rawTotalOperatingCosts,
+    netProfit: round2(rawNetProfit),
+    rawNetProfit,
+    netMarginPercent: round2(rawNetMarginPercent),
+    rawNetMarginPercent,
+    inPlatformRoas: round2(rawInPlatformRoas),
+    rawInPlatformRoas,
+    realizedRoas: round2(rawRealizedRoas),
+    rawRealizedRoas,
+    poas: round2(rawPoas),
+    rawPoas,
+    unitContributionBeforeAds: round2(rawUnitContributionBeforeAds),
+    rawUnitContributionBeforeAds,
+    breakEvenCpa: round2(rawBreakEvenCpa),
+    rawBreakEvenCpa,
+    breakEvenRoas: round2(rawBreakEvenRoas),
+    rawBreakEvenRoas,
+    targetMaxCpa: rawTargetMaxCpa !== null ? round2(rawTargetMaxCpa) : null,
+    rawTargetMaxCpa,
+    targetRoas: rawTargetRoas !== null ? round2(rawTargetRoas) : null,
+    rawTargetRoas,
+    scalingSafetyRatio,
+  };
+}
+

@@ -62,6 +62,27 @@ export const CATEGORIES: CategoryDefinition[] = [
         keywords: ['cpm', 'cpc', 'ctr', 'click through rate', 'impressions', 'clicks', 'ad metrics', 'cost per click']
       },
       {
+        id: 'product-margin-mkt',
+        name: 'Product Margin & Markup Calculator',
+        slug: 'product-margin-calculator',
+        path: '/product-margin-calculator',
+        description: 'Calculate gross margin, markup percentage, target retail pricing, and volume break-even.',
+        status: 'live',
+        badge: 'Live Tool',
+        keywords: [
+          'product margin',
+          'margin calculator',
+          'markup calculator',
+          'gross margin',
+          'target price',
+          'profit margin',
+          'cogs',
+          'wholesale pricing',
+          'retail markup',
+          'margin vs markup'
+        ]
+      },
+      {
         id: 'cpa-cost-per-lead',
         name: 'CPA and Cost-Per-Lead Calculator',
         slug: 'cpa-cost-per-lead-calculator',
@@ -94,9 +115,9 @@ export const CATEGORIES: CategoryDefinition[] = [
         name: 'Meta Ads Profit Calculator',
         slug: 'meta-ads-profit-calculator',
         path: '/meta-ads-profit-calculator',
-        description: 'Calculate Facebook & Instagram blended net profit after ad fatigue.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 2'
+        description: 'Simulate Facebook & Instagram net profit, ROAS vs POAS, and Kill Point CPA.',
+        status: 'live',
+        badge: 'Live Tool'
       }
     ]
   },
@@ -109,6 +130,27 @@ export const CATEGORIES: CategoryDefinition[] = [
     iconName: 'ShoppingCart',
     badge: 'Popular',
     tools: [
+      {
+        id: 'product-margin',
+        name: 'Product Margin & Markup Calculator',
+        slug: 'product-margin-calculator',
+        path: '/product-margin-calculator',
+        description: 'Calculate gross margin, markup percentage, target retail pricing, and volume break-even.',
+        status: 'live',
+        badge: 'Live Tool',
+        keywords: [
+          'product margin',
+          'margin calculator',
+          'markup calculator',
+          'gross margin',
+          'target price',
+          'profit margin',
+          'cogs',
+          'wholesale pricing',
+          'retail markup',
+          'margin vs markup'
+        ]
+      },
       {
         id: 'shopify-fee',
         name: 'Shopify Profit & Fee Calculator',
@@ -189,27 +231,6 @@ export const CATEGORIES: CategoryDefinition[] = [
         description: 'Calculate creator earnings, sample sourcing costs, and affiliate net profit.',
         status: 'live',
         badge: 'Live Tool'
-      },
-      {
-        id: 'product-margin',
-        name: 'Product Margin & Markup Calculator',
-        slug: 'product-margin-calculator',
-        path: '/product-margin-calculator',
-        description: 'Calculate gross margin, markup percentage, target retail pricing, and volume break-even.',
-        status: 'live',
-        badge: 'Live Tool',
-        keywords: [
-          'product margin',
-          'margin calculator',
-          'markup calculator',
-          'gross margin',
-          'target price',
-          'profit margin',
-          'cogs',
-          'wholesale pricing',
-          'retail markup',
-          'margin vs markup'
-        ]
       },
       {
         id: 'shipping-cost-fee',
