@@ -6,12 +6,12 @@ export const ALL_ROUTES = [
   {
     slug: "",
     path: "/",
-    title: "SwiftKitHub — E-Commerce Profit, Fee & ROAS Calculator Platform",
-    metaDescription: "Universal e-commerce profit, marketplace fee & break-even ROAS calculator. Simulate TikTok Shop, Etsy, Shopify, and Stripe profit margins in real-time.",
-    h1: "E-Commerce Profit, Platform Fee & Break-Even ROAS Calculator",
-    subtitle: "Real-time client-side financial simulator for online merchants, media buyers, and DTC founders.",
-    targetKeyword: "SwiftKitHub E-Commerce Calculators",
-    badge: "Documented Platform Fee Schedules • 100% Client-Side Execution",
+    title: "SwiftKitHub — Free Online Tools & Profit Calculators Platform (2026)",
+    metaDescription: "Universal web utility platform featuring 10 specialized suites and 100+ free online calculators. Simulate ROAS, audit marketplace fees, and format data with 100% client-side privacy.",
+    h1: "Powerful Online Tools. One Simple Platform.",
+    subtitle: "Search, calculate, and convert across 10 specialized tool suites. From ROAS ad profit accounting to PDF operations, web audits, and developer code helpers — free, instant, and private.",
+    targetKeyword: "SwiftKitHub Free Online Tools Platform",
+    badge: "10 Specialized Suites • 100+ Free Tools • 100% Client-Side Privacy",
     category: "core",
     defaultInputs: {
       price: 49.99,
