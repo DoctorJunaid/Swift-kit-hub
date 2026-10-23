@@ -159,12 +159,19 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
     }
   };
 
-  const handleInputBlur = (field: keyof CalculatorInputs) => {
-    const raw = rawInputs[field] ?? '';
+  // On blur, reconcile against the actual DOM value (source of truth for what the user sees).
+  // React's onChange is suppressed when the DOM value is assigned programmatically
+  // (browser autofill, extensions, automation tools), which previously left the field
+  // displaying one value while calculations used a stale one.
+  const handleInputBlur = (field: keyof CalculatorInputs, domValue: string) => {
+    const raw = domValue ?? '';
     const parsed = Number(raw);
     if (raw.trim() === '' || isNaN(parsed) || !isFinite(parsed) || parsed < 0) {
       setRawInputs(prev => ({ ...prev, [field]: String(inputs[field] ?? 0) }));
+      return;
     }
+    setRawInputs(prev => ({ ...prev, [field]: raw }));
+    setInputs(prev => (prev[field] === parsed ? prev : { ...prev, [field]: parsed }));
   };
 
   // Reset to 2026 Official Rate
@@ -300,7 +307,8 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 min="0"
                 value={rawInputs.price}
                 onChange={e => handleRawInputChange('price', e.target.value)}
-                onBlur={() => handleInputBlur('price')}
+                onInput={e => handleRawInputChange('price', e.currentTarget.value)}
+                onBlur={e => handleInputBlur('price', e.currentTarget.value)}
                 onWheel={e => e.currentTarget.blur()}
                 className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200/90 rounded-lg text-base font-normal text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
               />
@@ -322,7 +330,8 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 min="0"
                 value={rawInputs.cogs}
                 onChange={e => handleRawInputChange('cogs', e.target.value)}
-                onBlur={() => handleInputBlur('cogs')}
+                onInput={e => handleRawInputChange('cogs', e.currentTarget.value)}
+                onBlur={e => handleInputBlur('cogs', e.currentTarget.value)}
                 onWheel={e => e.currentTarget.blur()}
                 className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200/90 rounded-lg text-base font-normal text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
               />
@@ -344,7 +353,8 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 min="0"
                 value={rawInputs.shippingCost}
                 onChange={e => handleRawInputChange('shippingCost', e.target.value)}
-                onBlur={() => handleInputBlur('shippingCost')}
+                onInput={e => handleRawInputChange('shippingCost', e.currentTarget.value)}
+                onBlur={e => handleInputBlur('shippingCost', e.currentTarget.value)}
                 onWheel={e => e.currentTarget.blur()}
                 className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200/90 rounded-lg text-base font-normal text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
               />
@@ -748,7 +758,8 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       min="0"
                       value={rawInputs.shippingCharged}
                       onChange={e => handleRawInputChange('shippingCharged', e.target.value)}
-                      onBlur={() => handleInputBlur('shippingCharged')}
+                      onInput={e => handleRawInputChange('shippingCharged', e.currentTarget.value)}
+                      onBlur={e => handleInputBlur('shippingCharged', e.currentTarget.value)}
                       onWheel={e => e.currentTarget.blur()}
                       className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
                     />
@@ -761,7 +772,8 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       min="0"
                       value={rawInputs.discount}
                       onChange={e => handleRawInputChange('discount', e.target.value)}
-                      onBlur={() => handleInputBlur('discount')}
+                      onInput={e => handleRawInputChange('discount', e.currentTarget.value)}
+                      onBlur={e => handleInputBlur('discount', e.currentTarget.value)}
                       onWheel={e => e.currentTarget.blur()}
                       className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
                     />
@@ -777,7 +789,8 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       min="0"
                       value={rawInputs.refundRatePercent}
                       onChange={e => handleRawInputChange('refundRatePercent', e.target.value)}
-                      onBlur={() => handleInputBlur('refundRatePercent')}
+                      onInput={e => handleRawInputChange('refundRatePercent', e.currentTarget.value)}
+                      onBlur={e => handleInputBlur('refundRatePercent', e.currentTarget.value)}
                       onWheel={e => e.currentTarget.blur()}
                       className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
                     />
@@ -790,7 +803,8 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       min="0"
                       value={rawInputs.referralFeePercent}
                       onChange={e => handleRawInputChange('referralFeePercent', e.target.value)}
-                      onBlur={() => handleInputBlur('referralFeePercent')}
+                      onInput={e => handleRawInputChange('referralFeePercent', e.currentTarget.value)}
+                      onBlur={e => handleInputBlur('referralFeePercent', e.currentTarget.value)}
                       onWheel={e => e.currentTarget.blur()}
                       className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
                     />

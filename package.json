@@ -8,6 +8,7 @@
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test:math": "node scripts/verify-math.mjs",
+    "test:input": "node --experimental-websocket scripts/verify-input-browser.mjs",
     "audit:seo": "node scripts/audit-seo.mjs"
   },
   "dependencies": {
