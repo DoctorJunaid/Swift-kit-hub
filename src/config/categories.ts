@@ -45,7 +45,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         id: 'break-even-roas',
         name: 'Break-Even ROAS Calculator',
         slug: 'break-even-roas-calculator',
-        path: '/',
+        path: '/break-even-roas-calculator',
         description: 'Find the exact minimum ROAS floor needed to not lose money after COGS and fees.',
         status: 'live',
         badge: 'Live Tool',
