@@ -13,6 +13,7 @@ import { HomePage } from './components/pages/HomePage';
 import { CategoryHubPage } from './components/pages/CategoryHubPage';
 import { ComingSoonToolPage } from './components/common/ComingSoonToolPage';
 import { ComparePlatformFeesPage } from './components/pages/ComparePlatformFeesPage';
+import { ProductMarginCalculatorPage } from './components/pages/ProductMarginCalculatorPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -128,6 +129,7 @@ export const App: React.FC = () => {
     { name: 'Lemon Squeezy vs Gumroad', path: '/lemon-squeezy-vs-gumroad-calculator' },
     { name: 'PayPal', path: '/paypal-fee-calculator' },
     { name: 'Dropshipping', path: '/dropshipping-profit-calculator' },
+    { name: 'Product Margin', path: '/product-margin-calculator' },
     { name: 'Compare All Fees', path: '/compare-platform-fees' },
   ];
 
@@ -150,7 +152,7 @@ export const App: React.FC = () => {
           <HomePage />
         </main>
       ) : (
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-6 sm:pt-4 sm:pb-8">
+        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">
           {/* Route Branching */}
           {matchedCategory ? (
             <CategoryHubPage category={matchedCategory} />
@@ -159,6 +161,8 @@ export const App: React.FC = () => {
               tool={comingSoonMatch.tool}
               categorySlug={comingSoonMatch.categorySlug}
             />
+          ) : activeRoute.slug === 'product-margin-calculator' ? (
+            <ProductMarginCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'compare-platform-fees' ? (
             <ComparePlatformFeesPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'ecommerce-formulas-guide' ? (
@@ -182,27 +186,44 @@ export const App: React.FC = () => {
                 ]}
               />
 
-              {/* Compact Tool Header (Clean matte aesthetic, aligned with calculator card) */}
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4 pb-3 border-b border-slate-200">
-                <div>
-                  <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight font-sans">
-                    {activeRoute.h1}
-                  </h1>
-                  <p className="text-xs sm:text-sm text-slate-500 font-normal mt-0.5 max-w-2xl leading-snug">
-                    {activeRoute.subtitle}
-                  </p>
-                </div>
+              {/* Tool Header (Clean spacing and high-contrast typographic hierarchy) */}
+              {(() => {
+                const colonIdx = activeRoute.h1.indexOf(':');
+                const hasColon = colonIdx !== -1;
+                const titleMain = hasColon ? activeRoute.h1.slice(0, colonIdx).trim() : activeRoute.h1;
+                const titleSub = hasColon ? activeRoute.h1.slice(colonIdx + 1).trim() : null;
 
-                {/* Quick Platform Switcher Dropdown / Chip */}
-                <div className="shrink-0 self-start sm:self-end pb-0.5">
-                  <a
-                    href={parentCategory.path}
-                    className="inline-flex items-center text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:border-slate-300 rounded-lg px-3 py-1.5 transition-all shadow-xs"
-                  >
-                    All {parentCategory.name.split(' ')[0]} Tools →
-                  </a>
-                </div>
-              </div>
+                return (
+                  <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-slate-200">
+                    <div className="flex-1 min-w-0">
+                      <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                        <span>{titleMain}</span>
+                        {titleSub && (
+                          <>
+                            <span className="text-slate-300 font-light mx-2.5 hidden sm:inline">—</span>
+                            <span className="text-slate-600 font-semibold text-lg sm:text-2xl block sm:inline mt-1 sm:mt-0">
+                              {titleSub}
+                            </span>
+                          </>
+                        )}
+                      </h1>
+                      <p className="text-sm sm:text-base text-slate-600 font-normal mt-2.5 max-w-3xl leading-relaxed">
+                        {activeRoute.subtitle}
+                      </p>
+                    </div>
+
+                    {/* Quick Platform Switcher Dropdown / Chip */}
+                    <div className="shrink-0 self-start md:mt-1">
+                      <a
+                        href={parentCategory.path}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:border-slate-300 rounded-lg px-3.5 py-2 transition-all shadow-xs"
+                      >
+                        All {parentCategory.name.split(' ')[0]} Tools →
+                      </a>
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Tool-First: Universal Calculator Immediately Rendered Above The Fold */}
               <UniversalCalculator route={activeRoute} currencySymbol={activeSymbol} />

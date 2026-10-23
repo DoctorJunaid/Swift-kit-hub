@@ -8,11 +8,12 @@ export interface BreadcrumbItem {
 
 interface BreadcrumbsProps {
   items: BreadcrumbItem[];
+  className?: string;
 }
 
-export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
+export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = 'mb-3 sm:mb-4' }) => {
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center space-x-1.5 text-xs text-slate-500 font-normal mb-1.5">
+    <nav aria-label="Breadcrumb" className={`flex items-center space-x-1.5 text-xs text-slate-500 font-normal ${className}`}>
       <a
         href="/"
         className="flex items-center space-x-1 text-slate-500 hover:text-slate-900 transition-colors"

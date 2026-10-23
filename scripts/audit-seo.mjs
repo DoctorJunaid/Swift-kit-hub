@@ -31,7 +31,7 @@ assert(fs.existsSync(sitemapPath), 'dist/sitemap.xml exists');
 if (fs.existsSync(sitemapPath)) {
   const sitemapContent = fs.readFileSync(sitemapPath, 'utf-8');
   assert(sitemapContent.includes('<urlset') && sitemapContent.includes('https://roasprofitcalculator.com/'), 'sitemap.xml contains valid XML and root URL');
-  assert(ALL_ROUTES.every(r => sitemapContent.includes(r.slug ? `https://roasprofitcalculator.com/${r.slug}` : 'https://roasprofitcalculator.com/')), 'sitemap.xml lists all 18 canonical URLs');
+  assert(ALL_ROUTES.every(r => sitemapContent.includes(r.slug ? `https://roasprofitcalculator.com/${r.slug}` : 'https://roasprofitcalculator.com/')), `sitemap.xml lists all ${ALL_ROUTES.length} canonical URLs`);
 }
 
 const robotsPath = path.resolve(distDir, 'robots.txt');
@@ -109,6 +109,6 @@ console.log(`\nAudit Results: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {
   process.exit(1);
 } else {
-  console.log('\x1b[32m100% TECHNICAL SEO & ADSENSE COMPLIANCE VERIFIED ACROSS ALL 18 ROUTES.\x1b[0m\n');
+  console.log(`\x1b[32m100% TECHNICAL SEO & ADSENSE COMPLIANCE VERIFIED ACROSS ALL ${ALL_ROUTES.length} ROUTES.\x1b[0m\n`);
   process.exit(0);
 }

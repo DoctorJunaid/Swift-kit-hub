@@ -192,12 +192,24 @@ export const CATEGORIES: CategoryDefinition[] = [
       },
       {
         id: 'product-margin',
-        name: 'Product Margin Calculator',
+        name: 'Product Margin & Markup Calculator',
         slug: 'product-margin-calculator',
         path: '/product-margin-calculator',
-        description: 'Calculate gross margin, markup percentage, and net retail profitability.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 2'
+        description: 'Calculate gross margin, markup percentage, target retail pricing, and volume break-even.',
+        status: 'live',
+        badge: 'Live Tool',
+        keywords: [
+          'product margin',
+          'margin calculator',
+          'markup calculator',
+          'gross margin',
+          'target price',
+          'profit margin',
+          'cogs',
+          'wholesale pricing',
+          'retail markup',
+          'margin vs markup'
+        ]
       },
       {
         id: 'shipping-cost-fee',

@@ -122,7 +122,7 @@ for (const vp of viewports) {
 
   // 2. Audit ROAS Calculator Page
   await send('Page.navigate', { url: `${BASE_URL}/roas-calculator` });
-  await sleep(2500);
+  await sleep(3500);
 
   const roasMetrics = await evalJs(`(() => {
     const docEl = document.documentElement;
@@ -150,6 +150,36 @@ for (const vp of viewports) {
   assert(!roasMetrics.overflow, `[${vp.width}px ROAS] Zero horizontal page overflow on ROAS Calculator`, false, roasMetrics.overflow);
   assert(roasMetrics.inputsVisible, `[${vp.width}px ROAS] All primary numeric inputs visible & interactive`, true, roasMetrics.inputsVisible);
   assert(roasMetrics.resultHeader, `[${vp.width}px ROAS] Modeled results and metrics grid rendered`, true, roasMetrics.resultHeader);
+
+  // 3. Audit Product Margin Calculator
+  await send('Page.navigate', { url: `${BASE_URL}/product-margin-calculator` });
+  await sleep(2500);
+
+  const marginMetrics = await evalJs(`(() => {
+    const docEl = document.documentElement;
+    const body = document.body;
+    const scrollWidth = Math.max(docEl.scrollWidth, body.scrollWidth);
+    const clientWidth = docEl.clientWidth;
+    const overflow = scrollWidth > clientWidth + 1;
+
+    const hasModes = document.body.innerText.includes('Mode 1: Cost & Selling Price') &&
+                     document.body.innerText.includes('Mode 2: Find Price from Target Margin') &&
+                     document.body.innerText.includes('Mode 3: Find Price from Target Markup');
+    const hasConversionTable = document.body.innerText.includes('Margin vs. Markup Conversion Table');
+    const hasWholesaleTable = document.body.innerText.includes('Tiered Wholesale & Volume Pricing Matrix');
+
+    return {
+      overflow,
+      hasModes,
+      hasConversionTable,
+      hasWholesaleTable
+    };
+  })()`);
+
+  assert(!marginMetrics.overflow, `[${vp.width}px Margin Tool] Zero horizontal page overflow on Product Margin Calculator`, false, marginMetrics.overflow);
+  assert(marginMetrics.hasModes, `[${vp.width}px Margin Tool] All 3 calculation modes rendered`, true, marginMetrics.hasModes);
+  assert(marginMetrics.hasConversionTable, `[${vp.width}px Margin Tool] Margin vs Markup reference table rendered`, true, marginMetrics.hasConversionTable);
+  assert(marginMetrics.hasWholesaleTable, `[${vp.width}px Margin Tool] Wholesale tier pricing table rendered`, true, marginMetrics.hasWholesaleTable);
 }
 
 await send('Target.closeTarget', { targetId: target.id }).catch(() => {});

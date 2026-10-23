@@ -869,7 +869,71 @@ export const ALL_ROUTES = [
     ]
   },
 
-  // 13. Compare Platform Fees Showdown Hub
+  // 13. Product Margin & Markup Calculator
+  {
+    slug: "product-margin-calculator",
+    path: "/product-margin-calculator",
+    title: "Product Margin & Markup Calculator — Gross Margin, Markup % & Target Price | SwiftKitHub",
+    metaDescription: "Calculate gross margin, markup percentage, target selling price from desired margin, net profitability, and volume break-even for retail and e-commerce.",
+    h1: "Product Margin & Markup Calculator",
+    subtitle: "Solve for gross margin, markup percentage, or target selling price. Factor in shipping, payment fees, marketing, and fixed monthly overhead.",
+    targetKeyword: "Product Margin Calculator",
+    badge: "Interactive Retail Pricing Engine • Margin vs Markup",
+    category: "commerce",
+    defaultInputs: {
+      mode: "cost-and-price",
+      cost: 35.00,
+      price: 85.00,
+      targetMargin: 50.0,
+      targetMarkup: 100.0,
+      shippingCost: 5.50,
+      packagingCost: 1.50,
+      processingFeePercent: 2.9,
+      processingFeeFixed: 0.30,
+      marketingCost: 18.00,
+      monthlyOverhead: 3500.00,
+      monthlyUnits: 300,
+    },
+    workedExample: {
+      sellingPrice: 85.00,
+      cogs: 35.00,
+      shipping: 7.00,
+      platformFeeLabel: "Merchant Processing (2.9% + $0.30) & Ad Marketing",
+      platformFeeAmount: 20.77,
+      adSpend: 18.00,
+      grossProfitBeforeAds: 50.00,
+      breakEvenRoas: 1.70,
+      netProfit: 22.23,
+      netMargin: 26.15,
+      narrativeSteps: [
+        { step: "Step 1: Gross Profit & Margin", math: "$85.00 Price - $35.00 COGS = $50.00 Gross Profit", explanation: "Gross Margin is 58.82% ($50 ÷ $85), while Markup is 142.86% ($50 ÷ $35)." },
+        { step: "Step 2: Processing & Fulfillment Deductions", math: "($85 × 2.9% + $0.30) = $2.77 Processing + $7.00 Shipping & Packaging = $9.77", explanation: "Direct variable deductions to process transaction and deliver the parcel." },
+        { step: "Step 3: Marketing & Acquisition Cost", math: "$18.00 Ad CPA / Marketing Allocation", explanation: "Direct customer acquisition cost per unit sold." },
+        { step: "Step 4: Net Unit Take-Home", math: "$85.00 - $35.00 - $9.77 - $18.00 = $22.23 Net Profit", explanation: "Delivers a 26.15% net profit margin after all variable fulfillment and acquisition expenses." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "20% Gross Margin", rate2026: "25.0% Markup Required", condition: "1.25x Multiplier on Product Cost (e.g. $40 cost ➔ $50 retail)" },
+      { feeType: "33.3% Gross Margin", rate2026: "50.0% Markup Required", condition: "1.50x Multiplier on Product Cost (e.g. $40 cost ➔ $60 retail)" },
+      { feeType: "50.0% Gross Margin", rate2026: "100.0% Keystone Markup", condition: "2.00x Multiplier on Product Cost (e.g. $40 cost ➔ $80 retail)" },
+      { feeType: "60.0% Gross Margin", rate2026: "150.0% Markup Required", condition: "2.50x Multiplier on Product Cost (e.g. $40 cost ➔ $100 retail)" },
+      { feeType: "75.0% Gross Margin", rate2026: "300.0% Markup Required", condition: "4.00x Multiplier on Product Cost (e.g. $40 cost ➔ $160 retail)" }
+    ],
+    tacticsList: [
+      { title: "Never Confuse Markup with Profit Margin", metricImpact: "+16.7% Margin Protection", description: "A 50% markup on a $50 cost results in a $75 price and a 33.3% margin, NOT 50%. Confusing the two often leads to underpricing and cash-flow insolvency." },
+      { title: "Price for Net Contribution, Not Merely COGS", metricImpact: "Eliminate Hidden Losses", description: "Factoring in merchant processing (2.9% + $0.30) and return rates before finalizing retail prices prevents margin erosion from customer acquisition." },
+      { title: "Establish Keystone Wholesale Tiers", metricImpact: "2.0x Retail Anchor", description: "Traditional keystone pricing doubles manufacturing cost for wholesale, allowing retailers to double it again for standard 50% retail margins." }
+    ],
+    faqs: [
+      { question: "What is the difference between margin and markup?", answer: "Margin is profit as a percentage of the selling price: (Price - Cost) ÷ Price. Markup is profit as a percentage of the cost price: (Price - Cost) ÷ Cost. For example, if a product costs $50 and sells for $100, the markup is 100%, but the profit margin is 50%." },
+      { question: "How do I calculate target selling price from a desired profit margin?", answer: "Use the formula: Selling Price = Cost ÷ (1 - Margin % / 100). For example, if your cost is $40 and you desire a 40% gross margin, your selling price must be $40 ÷ (1 - 0.40) = $40 ÷ 0.60 = $66.67." },
+      { question: "How do I calculate target selling price from a desired markup?", answer: "Use the formula: Selling Price = Cost × (1 + Markup % / 100). For example, if your cost is $40 and you want a 50% markup, your selling price is $40 × 1.50 = $60.00." },
+      { question: "What is a good gross profit margin for e-commerce products?", answer: "Most successful e-commerce and direct-to-consumer (DTC) brands aim for a 60% to 75% gross margin. This leaves adequate room to absorb shipping, merchant fees, customer returns, overhead, and digital ad acquisition costs (CPA)." },
+      { question: "How does volume break-even work with fixed overhead?", answer: "Break-even volume is the number of units you must sell each month to cover fixed operational expenses like rent, salaries, and software subscriptions: Break-Even Units = Monthly Fixed Overhead ÷ Net Profit per Unit." }
+    ]
+  },
+
+  // 14. Compare Platform Fees Showdown Hub
   {
     slug: "compare-platform-fees",
     path: "/compare-platform-fees",

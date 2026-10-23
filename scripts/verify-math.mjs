@@ -11,6 +11,7 @@ import {
   generateSensitivityMatrix,
   simulateMonthlyScale,
   getAdVerdict,
+  calculateProductMarginMetrics,
 } from '../src/utils/calculatorMath.js';
 
 
@@ -474,6 +475,70 @@ const shipExtreme9000 = calculateOrderMetrics({
 assert(shipExtreme9000.currentPoas === -169.07, 'Scenario D ($9,000 Shipping, $53 CPA): Single canonical currentPoas (-8960.895 / 53) == -169.07x everywhere', -169.07, shipExtreme9000.currentPoas);
 const shipExtremeTarget = calculateTargetProfitMetrics(55.00, shipExtreme9000.grossProfitBeforeAds, 20);
 assert(shipExtremeTarget.targetRoas === null, 'Scenario D ($9,000 Shipping): Target ROAS is null (unattainable), preventing simulator fallback POAS (-170.26x)', null, shipExtremeTarget.targetRoas);
+
+// Test 22: Product Margin & Markup Calculator Validation Suite
+// Mode 1: Cost & Price ($40 Cost, $100 Price)
+const marginMode1 = calculateProductMarginMetrics({
+  mode: 'cost-and-price',
+  cost: 40.00,
+  price: 100.00
+});
+assert(marginMode1.grossProfit === 60.00, 'Product Margin Mode 1: Gross Profit == $60.00', 60.00, marginMode1.grossProfit);
+assert(marginMode1.grossMarginPercent === 60.00, 'Product Margin Mode 1: Gross Margin == 60.00%', 60.00, marginMode1.grossMarginPercent);
+assert(marginMode1.markupPercent === 150.00, 'Product Margin Mode 1: Markup == 150.00%', 150.00, marginMode1.markupPercent);
+
+// Mode 2: Cost & Target Margin ($25 Cost, 40% Target Margin)
+const marginMode2 = calculateProductMarginMetrics({
+  mode: 'cost-and-margin',
+  cost: 25.00,
+  targetMargin: 40.0
+});
+assert(marginMode2.price === 41.67, 'Product Margin Mode 2: Required Price == $41.67 ($25 / (1 - 0.40))', 41.67, marginMode2.price);
+assert(marginMode2.grossProfit === 16.67, 'Product Margin Mode 2: Gross Profit == $16.67', 16.67, marginMode2.grossProfit);
+assert(marginMode2.grossMarginPercent === 40.00, 'Product Margin Mode 2: Gross Margin == 40.00%', 40.00, marginMode2.grossMarginPercent);
+assert(marginMode2.markupPercent === 66.67, 'Product Margin Mode 2: Markup == 66.67%', 66.67, marginMode2.markupPercent);
+
+// Mode 3: Cost & Target Markup ($50 Cost, 50% Target Markup)
+const marginMode3 = calculateProductMarginMetrics({
+  mode: 'cost-and-markup',
+  cost: 50.00,
+  targetMarkup: 50.0
+});
+assert(marginMode3.price === 75.00, 'Product Margin Mode 3: Required Price == $75.00 ($50 * 1.50)', 75.00, marginMode3.price);
+assert(marginMode3.grossProfit === 25.00, 'Product Margin Mode 3: Gross Profit == $25.00', 25.00, marginMode3.grossProfit);
+assert(marginMode3.grossMarginPercent === 33.33, 'Product Margin Mode 3: 50% Markup yields 33.33% Margin', 33.33, marginMode3.grossMarginPercent);
+
+// Mode 4: Full Unit Economics with Shipping, Processing, Ad Spend & Overhead
+const marginComprehensive = calculateProductMarginMetrics({
+  mode: 'cost-and-price',
+  cost: 30.00,
+  price: 80.00,
+  shippingCost: 5.00,
+  packagingCost: 2.00,
+  processingFeePercent: 2.9,
+  processingFeeFixed: 0.30,
+  marketingCost: 15.00,
+  monthlyOverhead: 5000.00,
+  monthlyUnits: 500
+});
+assert(marginComprehensive.processingFee === 2.62, 'Product Margin Comprehensive: Processing fee ($80 * 2.9% + $0.30) == $2.62', 2.62, marginComprehensive.processingFee);
+assert(marginComprehensive.totalVariableCost === 54.62, 'Product Margin Comprehensive: Total variable cost ($30 + $5 + $2 + $2.62 + $15) == $54.62', 54.62, marginComprehensive.totalVariableCost);
+assert(marginComprehensive.netProfit === 25.38, 'Product Margin Comprehensive: Net profit ($80 - $54.62) == $25.38', 25.38, marginComprehensive.netProfit);
+assert(marginComprehensive.netMarginPercent === 31.73, 'Product Margin Comprehensive: Net margin (25.38 / 80) == 31.73%', 31.73, marginComprehensive.netMarginPercent);
+assert(marginComprehensive.unitOverhead === 10.00, 'Product Margin Comprehensive: Unit overhead ($5000 / 500 units) == $10.00', 10.00, marginComprehensive.unitOverhead);
+assert(marginComprehensive.operatingProfitPerUnit === 15.38, 'Product Margin Comprehensive: Operating profit per unit ($25.38 - $10.00) == $15.38', 15.38, marginComprehensive.operatingProfitPerUnit);
+assert(marginComprehensive.breakEvenUnits === 198, 'Product Margin Comprehensive: Break-even units (ceil($5000 / $25.38)) == 198 units', 198, marginComprehensive.breakEvenUnits);
+
+// Mode 5: Negative Contribution Break-Even Safety
+const marginLoss = calculateProductMarginMetrics({
+  mode: 'cost-and-price',
+  cost: 60.00,
+  price: 50.00,
+  monthlyOverhead: 2000.00
+});
+assert(marginLoss.netProfit === -10.00, 'Product Margin Loss: Net profit is negative (-$10.00)', -10.00, marginLoss.netProfit);
+assert(marginLoss.breakEvenUnits === null, 'Product Margin Loss: Break-even units is null for negative contribution', null, marginLoss.breakEvenUnits);
+
 
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);

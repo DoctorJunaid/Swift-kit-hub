@@ -17,7 +17,6 @@ import {
   DollarSign,
   Copy,
   Check,
-  Sparkles,
   ArrowRight,
   ShieldAlert,
   Zap,
@@ -635,8 +634,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
 
       {/* 4. MONETIZATION & HIGH-VALUE TOOL INTEGRATIONS */}
       <div className="bg-[#1B1B1B] text-white rounded-2xl p-6 sm:p-7 border border-[#3D3D3D] shadow-sm">
-        <div className="flex items-center space-x-2.5 mb-4">
-          <Sparkles className="w-4 h-4 text-slate-400" />
+        <div className="mb-4">
           <h3 className="text-sm sm:text-base font-semibold tracking-tight text-white">
             Media Buyer Stack: Recommended Tools to Beat Break-Even ROAS
           </h3>
