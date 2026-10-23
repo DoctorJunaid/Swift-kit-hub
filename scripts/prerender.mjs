@@ -576,10 +576,19 @@ ${sitemapUrls.map(url => `  <url>
   // Generate robots.txt
   const robotsTxt = `User-agent: *
 Allow: /
+
+# Canonical XML Sitemap
 Sitemap: https://roasprofitcalculator.com/sitemap.xml
 `;
   fs.writeFileSync(path.resolve(distDir, 'robots.txt'), robotsTxt, 'utf-8');
   console.log('✓ Generated dist/robots.txt');
+
+  // Copy or generate llms.txt in dist
+  const publicLlmsPath = path.resolve(__dirname, '../public/llms.txt');
+  if (fs.existsSync(publicLlmsPath)) {
+    fs.copyFileSync(publicLlmsPath, path.resolve(distDir, 'llms.txt'));
+    console.log('✓ Generated dist/llms.txt');
+  }
 
   console.log(`\n--- ALL ${ALL_ROUTES.length} STATIC ROUTES PRE-RENDERED SUCCESSFULLY ---`);
 }
