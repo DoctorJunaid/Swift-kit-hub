@@ -75,26 +75,23 @@ function generateHomeStaticContent(route) {
 
       <main class="flex-1 w-full">
         <!-- Hero Section -->
-        <section class="w-full min-h-[500px] bg-white border-b border-slate-200/80 relative flex flex-col justify-center items-center py-12 lg:py-16 px-4 sm:px-6 lg:px-8 select-none">
+        <section class="w-full min-h-[calc(100vh-64px)] bg-[#f8fafc] border-b border-slate-200/80 relative flex flex-col justify-center items-center py-10 lg:py-14 px-4 sm:px-6 lg:px-8 select-none">
           <div class="relative z-20 flex flex-col items-center text-center max-w-2xl mx-auto my-auto py-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200/80 text-[11px] font-medium text-slate-600 mb-4">
-              <span>10 Specialized Suites • 100+ Free Online Tools • 100% Client-Side Privacy</span>
-            </div>
             <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-[60px] font-light text-slate-900 tracking-[-0.035em] leading-[1.08] font-sans">
               Powerful Online Tools.
               <span class="font-normal block mt-1 text-slate-900">One Simple Platform.</span>
             </h1>
-            <p class="text-slate-600 text-sm sm:text-base font-normal max-w-xl mt-4 leading-relaxed font-sans">
-              Search, calculate, and convert across 10 specialized tool suites. From ROAS ad profit accounting to PDF operations, web audits, and developer code helpers — free, instant, and private.
+            <p class="text-slate-600 text-sm sm:text-base md:text-lg max-w-xl mx-auto mt-5 sm:mt-6 font-normal leading-relaxed">
+              Calculate profits, model ad ROAS, and optimize media with fast, 100% client-side tools that run private in your browser.
             </p>
-            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <a href="/tools" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm transition-all shadow-sm">
-                Explore All 100+ Free Tools →
+            <div class="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a href="#suites-catalog" class="inline-flex items-center justify-center space-x-2 px-8 py-3.5 sm:px-9 sm:py-4 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm sm:text-base rounded-xl sm:rounded-2xl shadow-lg shadow-amber-400/25">
+                <span>Explore All Tools ↓</span>
               </a>
-              <a href="/break-even-roas-calculator" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-medium text-sm transition-all">
-                ROAS Calculator
+              <a href="/break-even-roas-calculator" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-medium text-sm transition-all shadow-xs">
+                Break-Even ROAS
               </a>
-              <a href="/compare-platform-fees" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-medium text-sm transition-all">
+              <a href="/compare-platform-fees" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-medium text-sm transition-all shadow-xs">
                 Platform Fees
               </a>
             </div>
