@@ -247,7 +247,7 @@ export const BreakEvenSeoDeepDive: React.FC<BreakEvenSeoDeepDiveProps> = ({
             <div className="pt-6 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h4 className="text-base sm:text-lg font-bold text-slate-900">{current.title}</h4>
+                  <h4 className="text-base sm:text-lg font-medium text-slate-900">{current.title}</h4>
                   <p className="text-xs sm:text-sm text-slate-600 mt-0.5">{current.summary}</p>
                 </div>
                 <span className="self-start sm:self-auto text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full">
@@ -332,49 +332,49 @@ export const BreakEvenSeoDeepDive: React.FC<BreakEvenSeoDeepDiveProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-6">
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+            <div className="text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-1">
               Step 1: Gross Checkout
             </div>
-            <div className="text-xl font-bold text-slate-900 tabular-nums">
+            <div className="text-xl font-medium text-slate-900 tabular-nums">
               {formatCurrency(price, currencySymbol)}
             </div>
-            <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+            <p className="text-xs text-slate-500 mt-2 leading-relaxed font-normal">
               Customer charges card. Top-line revenue registered before fees.
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-rose-50/50 border border-rose-200">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-rose-500 mb-1">
+            <div className="text-[11px] font-medium uppercase tracking-wider text-rose-500 mb-1">
               Step 2: Landed COGS + Ship
             </div>
-            <div className="text-xl font-bold text-rose-700 tabular-nums">
+            <div className="text-xl font-medium text-rose-700 tabular-nums">
               -{formatCurrency(cogs + shippingCost, currencySymbol)}
             </div>
-            <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+            <p className="text-xs text-slate-600 mt-2 leading-relaxed font-normal">
               Factory unit cost ({formatCurrency(cogs, currencySymbol)}) plus packing & shipping ({formatCurrency(shippingCost, currencySymbol)}).
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-rose-50/50 border border-rose-200">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-rose-500 mb-1">
+            <div className="text-[11px] font-medium uppercase tracking-wider text-rose-500 mb-1">
               Step 3: Platform & Gateway Cuts
             </div>
-            <div className="text-xl font-bold text-rose-700 tabular-nums">
+            <div className="text-xl font-medium text-rose-700 tabular-nums">
               -{formatCurrency(price - (cogs + shippingCost) - grossProfitBeforeAds, currencySymbol)}
             </div>
-            <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+            <p className="text-xs text-slate-600 mt-2 leading-relaxed font-normal">
               Shopify / TikTok / Stripe merchant cuts, credit card fixed fees, and return allowances.
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-700 mb-1">
+            <div className="text-[11px] font-medium uppercase tracking-wider text-amber-700 mb-1">
               Step 4: Max Allowable CPA
             </div>
-            <div className="text-xl font-bold text-amber-900 tabular-nums">
+            <div className="text-xl font-medium text-amber-900 tabular-nums">
               {grossProfitBeforeAds > 0 ? formatCurrency(grossProfitBeforeAds, currencySymbol) : 'No viable CPA'}
             </div>
-            <p className="text-xs text-amber-800 mt-2 leading-relaxed">
+            <p className="text-xs text-amber-800 mt-2 leading-relaxed font-normal">
               {grossProfitBeforeAds > 0
                 ? `Your Kill Point CPA. At this exact cost per sale, Break-Even ROAS is ${formatMultiplier(breakEvenRoas)}.`
                 : `Unit contribution before ads is ${formatCurrency(grossProfitBeforeAds, currencySymbol)}. Break-Even ROAS is ${formatMultiplier(breakEvenRoas)}.`}
@@ -382,17 +382,17 @@ export const BreakEvenSeoDeepDive: React.FC<BreakEvenSeoDeepDiveProps> = ({
           </div>
         </div>
 
-        <div className="mt-6 p-4 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+        <div className="mt-6 p-4 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm font-normal">
           <div>
             {grossProfitBeforeAds > 0 ? (
               <>
-                <span className="font-semibold text-amber-400">The Media Buyer Rule:</span> Never let Meta or TikTok spend more than{' '}
-                <span className="font-bold underline text-white">{formatCurrency(grossProfitBeforeAds, currencySymbol)}</span> to acquire a sale on this SKU.
+                <span className="font-medium text-amber-400">The Media Buyer Rule:</span> Never let Meta or TikTok spend more than{' '}
+                <span className="font-medium underline text-white">{formatCurrency(grossProfitBeforeAds, currencySymbol)}</span> to acquire a sale on this SKU.
               </>
             ) : (
               <>
-                <span className="font-semibold text-rose-400">The Media Buyer Rule:</span> No viable CPA exists because unit contribution before ads is{' '}
-                <span className="font-bold underline text-white">{formatCurrency(grossProfitBeforeAds, currencySymbol)}</span>. Do not run paid ads until unit economics are positive.
+                <span className="font-medium text-rose-400">The Media Buyer Rule:</span> No viable CPA exists because unit contribution before ads is{' '}
+                <span className="font-medium underline text-white">{formatCurrency(grossProfitBeforeAds, currencySymbol)}</span>. Do not run paid ads until unit economics are positive.
               </>
             )}
           </div>
