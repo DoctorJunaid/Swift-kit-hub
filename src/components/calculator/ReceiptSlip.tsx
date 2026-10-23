@@ -19,11 +19,12 @@ export const ReceiptSlip: React.FC<ReceiptSlipProps> = ({
     grossRevenue,
     totalPlatformFees,
     totalFulfillmentCost,
-    totalMarketingCost,
+    adSpendCpa,
     netProfit,
     netMarginPercent,
     profitStatus
   } = outputs;
+  const totalMarketingCost = adSpendCpa;
 
   return (
     <div className="relative bg-white text-slate-800 rounded-xl p-5 shadow-sm border border-slate-200/80 font-sans text-xs select-none">

@@ -218,7 +218,7 @@ export const Header: React.FC<HeaderProps> = ({
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const currencyRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const searchContainerRef = useRef<HTMLDivElement>(null);

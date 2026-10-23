@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { Breadcrumbs } from '../common/Breadcrumbs';
 import { AdSlot } from '../common/AdSlot';
+import { MetaAdsSeoSection } from '../calculator/MetaAdsSeoSection';
 import {
   calculateMetaAdsMetrics,
   formatCurrency,
@@ -18,13 +19,11 @@ import {
   RotateCcw,
   Sliders,
   ShieldAlert,
-  Zap,
   Layers,
   ChevronDown,
   ChevronUp,
   HelpCircle,
   ArrowRight,
-  ShieldCheck,
   Target,
   BarChart3,
   CheckCircle2,
@@ -91,11 +90,11 @@ const META_NICHE_PRESETS: NichePreset[] = [
     shipping: 5.50,
     refundRate: 3.5,
     attributionDiscount: 15.0,
-    description: 'Competitive auction bidding with high 75%+ gross margins to absorb rising summer/Q4 CPMs.'
+    description: 'Competitive auction bidding with high 75%+ gross margins to absorb rising summer and Q4 CPMs.'
   },
   {
     id: 'home',
-    name: 'Home Goods & Decor',
+    name: 'Home Goods & Living',
     cpm: 19.50,
     ctr: 1.60,
     cvr: 2.10,
@@ -108,7 +107,7 @@ const META_NICHE_PRESETS: NichePreset[] = [
   },
   {
     id: 'gadgets',
-    name: 'Electronics & Gadgets',
+    name: 'Electronics & Gear',
     cpm: 24.00,
     ctr: 1.75,
     cvr: 1.90,
@@ -152,7 +151,6 @@ export const MetaAdsProfitCalculatorPage: React.FC<MetaAdsProfitCalculatorPagePr
 
   // UI state
   const [copiedSummary, setCopiedSummary] = useState<boolean>(false);
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   // Initialize from URL search parameters if available
   useEffect(() => {
@@ -245,7 +243,7 @@ export const MetaAdsProfitCalculatorPage: React.FC<MetaAdsProfitCalculatorPagePr
     if (metrics.breakEvenCpa <= 0) {
       return {
         status: 'kill',
-        badge: '🔴 NEGATIVE PRE-AD CONTRIBUTION',
+        badge: 'NEGATIVE PRE-AD CONTRIBUTION',
         textColor: 'text-rose-600',
         bgColor: 'bg-rose-50 border-rose-200',
         recommendation: `Unit economics are underwater before ad spend (-${formatCurrency(Math.abs(metrics.unitContributionBeforeAds), currencySymbol)} margin). Every order loses money even at $0 CPA. Increase AOV or lower sourcing/shipping before advertising.`
@@ -254,7 +252,7 @@ export const MetaAdsProfitCalculatorPage: React.FC<MetaAdsProfitCalculatorPagePr
     if (metrics.realizedCpa > metrics.breakEvenCpa) {
       return {
         status: 'kill',
-        badge: '🔴 KILL / PAUSE AD SET',
+        badge: 'KILL / PAUSE AD SET',
         textColor: 'text-rose-600',
         bgColor: 'bg-rose-50 border-rose-200',
         recommendation: `Realized CPA (${formatCurrency(metrics.realizedCpa, currencySymbol)}) exceeds your Kill Point CPA floor (${formatCurrency(metrics.breakEvenCpa, currencySymbol)}). You are burning cash on customer acquisition. Cut non-performing creatives immediately.`
@@ -263,7 +261,7 @@ export const MetaAdsProfitCalculatorPage: React.FC<MetaAdsProfitCalculatorPagePr
     if (metrics.targetMaxCpa === null || metrics.realizedCpa > metrics.targetMaxCpa) {
       return {
         status: 'caution',
-        badge: '🟡 MARGIN SQUEEZE (MAINTAIN)',
+        badge: 'MARGIN SQUEEZE (MAINTAIN)',
         textColor: 'text-amber-600',
         bgColor: 'bg-amber-50 border-amber-200',
         recommendation: `Realized CPA (${formatCurrency(metrics.realizedCpa, currencySymbol)}) is profitable per unit, but above your Target CPA cap (${metrics.targetMaxCpa ? formatCurrency(metrics.targetMaxCpa, currencySymbol) : 'N/A'}). Maintain current budget; do not increase daily ad spend yet.`
@@ -271,7 +269,7 @@ export const MetaAdsProfitCalculatorPage: React.FC<MetaAdsProfitCalculatorPagePr
     }
     return {
       status: 'scale',
-      badge: '🟢 TARGET ZONE (SCALE READY)',
+      badge: 'TARGET ZONE (SCALE READY)',
       textColor: 'text-emerald-600',
       bgColor: 'bg-emerald-50 border-emerald-200',
       recommendation: `Realized CPA (${formatCurrency(metrics.realizedCpa, currencySymbol)}) is below your Target CPA cap (${formatCurrency(metrics.targetMaxCpa, currencySymbol)}). You have ${formatCurrency(metrics.breakEvenCpa - metrics.realizedCpa, currencySymbol)} in margin safety headroom. Consider a 15%–20% daily budget increase.`
@@ -287,25 +285,25 @@ export const MetaAdsProfitCalculatorPage: React.FC<MetaAdsProfitCalculatorPagePr
 
   // Copy Summary to Clipboard
   const handleCopySummary = async () => {
-    const text = `📊 META ADS PROFIT & UNIT ECONOMICS REPORT
+    const text = `META ADS PROFIT & UNIT ECONOMICS REPORT
 Platform: Meta Ads (Facebook & Instagram)
 ----------------------------------------
-• Ad Spend: ${formatCurrency(metrics.totalAdSpend, currencySymbol)}
-• Realized Revenue: ${formatCurrency(metrics.realizedGrossRevenue, currencySymbol)} (${metrics.realizedOrders} purchases)
-• In-Platform ROAS: ${formatMultiplier(metrics.inPlatformRoas)}
-• Realized ROAS (Post-Discount): ${formatMultiplier(metrics.realizedRoas)}
-• True POAS (Profit On Ad Spend): ${formatMultiplier(metrics.poas)}
-• Net Cash Profit: ${formatCurrency(metrics.netProfit, currencySymbol)} (${formatPercent(metrics.netMarginPercent)} Net Margin)
+- Ad Spend: ${formatCurrency(metrics.totalAdSpend, currencySymbol)}
+- Realized Revenue: ${formatCurrency(metrics.realizedGrossRevenue, currencySymbol)} (${metrics.realizedOrders} purchases)
+- In-Platform ROAS: ${formatMultiplier(metrics.inPlatformRoas)}
+- Realized ROAS (Post-Discount): ${formatMultiplier(metrics.realizedRoas)}
+- True POAS (Profit On Ad Spend): ${formatMultiplier(metrics.poas)}
+- Net Cash Profit: ${formatCurrency(metrics.netProfit, currencySymbol)} (${formatPercent(metrics.netMarginPercent)} Net Margin)
 
 UNIT ECONOMICS GUARDRAILS
 ----------------------------------------
-• Average Order Value (AOV): ${formatCurrency(Number(rawAov) || 0, currencySymbol)}
-• Unit Contribution (Pre-Ads): ${formatCurrency(metrics.unitContributionBeforeAds, currencySymbol)}
-• Realized CPA: ${formatCurrency(metrics.realizedCpa, currencySymbol)}
-• Kill Point CPA (Break-Even): ${formatCurrency(metrics.breakEvenCpa, currencySymbol)}
-• Required Break-Even ROAS: ${formatMultiplier(metrics.breakEvenRoas)}
-• Target Max CPA (${rawTargetMargin}% Net): ${metrics.targetMaxCpa ? formatCurrency(metrics.targetMaxCpa, currencySymbol) : 'N/A'}
-• Decision Verdict: ${adTrafficLight.badge}
+- Average Order Value (AOV): ${formatCurrency(Number(rawAov) || 0, currencySymbol)}
+- Unit Contribution (Pre-Ads): ${formatCurrency(metrics.unitContributionBeforeAds, currencySymbol)}
+- Realized CPA: ${formatCurrency(metrics.realizedCpa, currencySymbol)}
+- Kill Point CPA (Break-Even): ${formatCurrency(metrics.breakEvenCpa, currencySymbol)}
+- Required Break-Even ROAS: ${formatMultiplier(metrics.breakEvenRoas)}
+- Target Max CPA (${rawTargetMargin}% Net): ${metrics.targetMaxCpa ? formatCurrency(metrics.targetMaxCpa, currencySymbol) : 'N/A'}
+- Decision Verdict: ${adTrafficLight.badge}
 
 Generated via SwiftKitHub: https://roasprofitcalculator.com/meta-ads-profit-calculator`;
 
@@ -340,30 +338,19 @@ Generated via SwiftKitHub: https://roasprofitcalculator.com/meta-ads-profit-calc
         ]}
       />
 
-      {/* 2. Top Header & Platform Badges */}
+      {/* 2. Top Header (No multi-color pills, clean authoritative typography) */}
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-slate-200">
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-              <Zap className="w-3 h-3 mr-1 text-blue-600" />
-              Meta Advantage+ & Feed Engine
-            </span>
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-              <ShieldCheck className="w-3 h-3 mr-1 text-emerald-600" />
-              Client-Side Privacy Verified
-            </span>
-          </div>
-
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
             <span>Meta Ads Profit Calculator</span>
-            <span className="text-slate-300 font-light mx-2.5 hidden sm:inline">—</span>
+            <span className="text-slate-400 font-light mx-2.5 hidden sm:inline">—</span>
             <span className="text-slate-600 font-semibold text-lg sm:text-2xl block sm:inline mt-1 sm:mt-0">
               Facebook & Instagram ROAS Simulator
             </span>
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 font-normal mt-2.5 max-w-3xl leading-relaxed">
-            Model true net cash profit after manufacturing COGS, merchant payment fees, customer return drag, and Meta view-through attribution overlap.
+            Model true net cash profit after product manufacturing COGS, merchant payment gateway cuts, customer return drag, and Meta Advantage+ view-through attribution overlap.
           </p>
         </div>
 
@@ -395,7 +382,7 @@ Generated via SwiftKitHub: https://roasprofitcalculator.com/meta-ads-profit-calc
         </div>
       </div>
 
-      {/* 3. NICHE BENCHMARK PRESET SELECTOR */}
+      {/* 3. NICHE BENCHMARK PRESET SELECTOR (No dots) */}
       <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center space-x-2">
@@ -426,7 +413,7 @@ Generated via SwiftKitHub: https://roasprofitcalculator.com/meta-ads-profit-calc
                   {preset.name}
                 </div>
                 <div className={`text-[11px] mt-0.5 ${isSelected ? 'text-slate-300' : 'text-slate-500'}`}>
-                  ${preset.cpm} CPM • ${preset.aov} AOV
+                  {currencySymbol}{preset.cpm} CPM / {currencySymbol}{preset.aov} AOV
                 </div>
               </button>
             );
@@ -834,10 +821,10 @@ Generated via SwiftKitHub: https://roasprofitcalculator.com/meta-ads-profit-calc
           {/* Right Column: Live KPI Cards & Decision Engine */}
           <div className="lg:col-span-5 p-4 sm:p-6 bg-slate-50/50 flex flex-col justify-between space-y-5">
             
-            {/* Top Traffic Light Verdict Card */}
+            {/* Top Traffic Light Verdict Card (No cheap emoji / clean status badge) */}
             <div className={`p-4 rounded-xl border ${adTrafficLight.bgColor} transition-all`}>
               <div className="flex items-center justify-between mb-1.5">
-                <span className={`text-xs font-bold ${adTrafficLight.textColor}`}>
+                <span className={`text-xs font-bold uppercase tracking-wider ${adTrafficLight.textColor}`}>
                   {adTrafficLight.badge}
                 </span>
                 <span className="text-[11px] font-semibold text-slate-500 uppercase">
@@ -912,12 +899,12 @@ Generated via SwiftKitHub: https://roasprofitcalculator.com/meta-ads-profit-calc
 
             </div>
 
-            {/* Quick Summary Metrics */}
+            {/* Quick Summary Metrics (No cheap bullet dots) */}
             <div className="bg-white rounded-xl border border-slate-200 p-3.5 space-y-2 text-xs">
               <div className="flex justify-between text-slate-600">
-                <span>Impressions / Clicks:</span>
+                <span>Impressions & Clicks:</span>
                 <span className="font-semibold text-slate-900">
-                  {metrics.impressions.toLocaleString()} views • {metrics.clicks.toLocaleString()} clicks ({formatCurrency(metrics.cpc, currencySymbol)} CPC)
+                  {metrics.impressions.toLocaleString()} views, {metrics.clicks.toLocaleString()} clicks ({formatCurrency(metrics.cpc, currencySymbol)} CPC)
                 </span>
               </div>
               <div className="flex justify-between text-slate-600">
@@ -946,7 +933,7 @@ Generated via SwiftKitHub: https://roasprofitcalculator.com/meta-ads-profit-calc
 
       </div>
 
-      {/* 5. VISUAL ALLOCATION BAR */}
+      {/* 5. VISUAL ALLOCATION BAR (Clean swatches, no cheap dots) */}
       <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
           <span className="font-bold text-slate-900 uppercase tracking-wider">
@@ -981,22 +968,22 @@ Generated via SwiftKitHub: https://roasprofitcalculator.com/meta-ads-profit-calc
           />
         </div>
 
-        {/* Legend */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs">
-          <div className="flex items-center space-x-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0" />
+        {/* Legend (Clean rectangular swatches, no dots) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 text-xs">
+          <div className="flex items-center space-x-2">
+            <span className="w-3.5 h-1.5 rounded-xs bg-blue-500 shrink-0" />
             <span className="text-slate-600 truncate">COGS ({cogsPct.toFixed(1)}%)</span>
           </div>
-          <div className="flex items-center space-x-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0" />
+          <div className="flex items-center space-x-2">
+            <span className="w-3.5 h-1.5 rounded-xs bg-amber-400 shrink-0" />
             <span className="text-slate-600 truncate">Fees & Returns ({feesAndShippingPct.toFixed(1)}%)</span>
           </div>
-          <div className="flex items-center space-x-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0" />
+          <div className="flex items-center space-x-2">
+            <span className="w-3.5 h-1.5 rounded-xs bg-rose-500 shrink-0" />
             <span className="text-slate-600 truncate">Meta Ad Spend ({adSpendPct.toFixed(1)}%)</span>
           </div>
-          <div className="flex items-center space-x-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
+          <div className="flex items-center space-x-2">
+            <span className="w-3.5 h-1.5 rounded-xs bg-emerald-500 shrink-0" />
             <span className="text-slate-600 font-semibold truncate">Net Cash ({netCashPct.toFixed(1)}%)</span>
           </div>
         </div>
@@ -1020,17 +1007,17 @@ Generated via SwiftKitHub: https://roasprofitcalculator.com/meta-ads-profit-calc
 
         <div className="space-y-2.5 text-xs">
           <div className="flex justify-between py-1">
-            <span className="font-semibold text-slate-800">1. Realized Gross Revenue ({metrics.realizedOrders} × {formatCurrency(Number(rawAov) || 0, currencySymbol)})</span>
+            <span className="font-semibold text-slate-800">1. Realized Gross Revenue ({metrics.realizedOrders} orders × {formatCurrency(Number(rawAov) || 0, currencySymbol)})</span>
             <span className="font-bold text-slate-900">+{formatCurrency(metrics.realizedGrossRevenue, currencySymbol)}</span>
           </div>
 
           <div className="flex justify-between py-1 text-slate-600">
-            <span>2. Landed Product COGS ({metrics.realizedOrders} × {formatCurrency(Number(rawCogs) || 0, currencySymbol)})</span>
+            <span>2. Landed Product COGS ({metrics.realizedOrders} units × {formatCurrency(Number(rawCogs) || 0, currencySymbol)})</span>
             <span className="font-semibold text-rose-600">-{formatCurrency(metrics.totalCogs, currencySymbol)}</span>
           </div>
 
           <div className="flex justify-between py-1 text-slate-600">
-            <span>3. Pick, Pack & Shipping ({metrics.realizedOrders} × {formatCurrency(Number(rawShipping) || 0, currencySymbol)})</span>
+            <span>3. Pick, Pack & Shipping ({metrics.realizedOrders} parcels × {formatCurrency(Number(rawShipping) || 0, currencySymbol)})</span>
             <span className="font-semibold text-rose-600">-{formatCurrency(metrics.totalShipping, currencySymbol)}</span>
           </div>
 
@@ -1187,153 +1174,66 @@ Generated via SwiftKitHub: https://roasprofitcalculator.com/meta-ads-profit-calc
         </div>
       </div>
 
-      {/* 9. DEEP-DIVE SEO & FORMULA GUIDE */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-6 text-slate-800">
-        <div>
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-            How to Calculate True Meta Ads Profitability in 2026
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-            Many direct-to-consumer (DTC) brands run into cash flow crises despite celebrating high ROAS inside Meta Ads Manager. Understanding the mathematical difference between in-platform ROAS, Realized ROAS, and POAS is essential for survival.
-          </p>
-        </div>
+      {/* 9. DEEP-DIVE SEO, BENCHMARKS, FORMULAS & FAQS (Modeled on ROAS Calculator page) */}
+      <MetaAdsSeoSection
+        adSpend={Number(rawAdSpend) || 1500}
+        cpm={Number(rawCpm) || 22.5}
+        ctr={Number(rawCtr) || 1.85}
+        cvr={Number(rawCvr) || 2.2}
+        aov={Number(rawAov) || 68}
+        cogs={Number(rawCogs) || 18}
+        shipping={Number(rawShipping) || 6}
+        processingPercent={Number(rawProcessingPercent) || 2.9}
+        processingFixed={Number(rawProcessingFixed) || 0.3}
+        refundRate={Number(rawRefundRate) || 12}
+        attributionDiscount={Number(rawAttributionDiscount) || 15}
+        realizedOrders={metrics.realizedOrders}
+        realizedRevenue={metrics.realizedGrossRevenue}
+        netProfit={metrics.netProfit}
+        netMarginPercent={metrics.netMarginPercent}
+        inPlatformRoas={metrics.inPlatformRoas}
+        realizedRoas={metrics.realizedRoas}
+        poas={metrics.poas}
+        breakEvenCpa={metrics.breakEvenCpa}
+        breakEvenRoas={metrics.breakEvenRoas}
+        targetMaxCpa={metrics.targetMaxCpa}
+        targetRoas={metrics.targetRoas}
+        currencySymbol={currencySymbol}
+      />
 
-        {/* Step-by-Step Mathematical Framework */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 className="font-bold text-slate-900 mb-1">The True Unit Contribution Formula</h3>
-            <p className="font-mono bg-white p-2.5 rounded border border-slate-200 text-slate-800 text-[11px] mb-2">
-              Unit Contribution = AOV - (COGS + Shipping + Gateway Fees + Refund Allowance)
-            </p>
-            <p className="text-slate-600 leading-relaxed">
-              This is the absolute maximum dollar amount you can pay Meta to acquire a customer before losing cash on the order. This is your <strong>Kill Point CPA</strong>.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 className="font-bold text-slate-900 mb-1">The Break-Even ROAS Floor</h3>
-            <p className="font-mono bg-white p-2.5 rounded border border-slate-200 text-slate-800 text-[11px] mb-2">
-              Break-Even ROAS = Average Order Value (AOV) ÷ Unit Contribution
-            </p>
-            <p className="text-slate-600 leading-relaxed">
-              If your product sells for $68.00 and your unit contribution is $34.00, your Break-Even ROAS is <strong>2.00x</strong> ($68 ÷ $34). Any ROAS below 2.00x results in a net cash loss.
-            </p>
-          </div>
-        </div>
-
-        {/* 2026 Meta Ads Benchmark Table */}
-        <div>
-          <h3 className="text-sm font-bold text-slate-900 mb-2">
-            2026 Meta Ads Industry Benchmarks Across Key Verticals
-          </h3>
-          <div className="overflow-x-auto border border-slate-200 rounded-lg">
-            <table className="w-full text-xs text-left">
-              <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-slate-700">
-                  <th className="py-2.5 px-3 font-semibold">Vertical / Niche</th>
-                  <th className="py-2.5 px-3 font-semibold">Average CPM</th>
-                  <th className="py-2.5 px-3 font-semibold">Average CTR</th>
-                  <th className="py-2.5 px-3 font-semibold">Average CVR</th>
-                  <th className="py-2.5 px-3 font-semibold">Target ROAS</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                <tr>
-                  <td className="py-2 px-3 font-medium text-slate-900">Apparel & Fashion</td>
-                  <td className="py-2 px-3 text-slate-600">$18.00 – $28.00</td>
-                  <td className="py-2 px-3 text-slate-600">1.60% – 2.40%</td>
-                  <td className="py-2 px-3 text-slate-600">1.80% – 2.60%</td>
-                  <td className="py-2 px-3 font-semibold text-slate-900">2.2x – 2.8x</td>
-                </tr>
-                <tr>
-                  <td className="py-2 px-3 font-medium text-slate-900">Beauty & Skincare</td>
-                  <td className="py-2 px-3 text-slate-600">$22.00 – $34.00</td>
-                  <td className="py-2 px-3 text-slate-600">1.80% – 3.00%</td>
-                  <td className="py-2 px-3 text-slate-600">2.50% – 4.00%</td>
-                  <td className="py-2 px-3 font-semibold text-slate-900">1.9x – 2.4x</td>
-                </tr>
-                <tr>
-                  <td className="py-2 px-3 font-medium text-slate-900">Health & Supplements</td>
-                  <td className="py-2 px-3 text-slate-600">$28.00 – $48.00</td>
-                  <td className="py-2 px-3 text-slate-600">1.70% – 2.50%</td>
-                  <td className="py-2 px-3 text-slate-600">2.20% – 3.50%</td>
-                  <td className="py-2 px-3 font-semibold text-slate-900">1.8x – 2.2x</td>
-                </tr>
-                <tr>
-                  <td className="py-2 px-3 font-medium text-slate-900">Home Goods & Decor</td>
-                  <td className="py-2 px-3 text-slate-600">$16.00 – $26.00</td>
-                  <td className="py-2 px-3 text-slate-600">1.40% – 2.20%</td>
-                  <td className="py-2 px-3 text-slate-600">1.60% – 2.50%</td>
-                  <td className="py-2 px-3 font-semibold text-slate-900">2.4x – 3.2x</td>
-                </tr>
-                <tr>
-                  <td className="py-2 px-3 font-medium text-slate-900">Consumer Electronics</td>
-                  <td className="py-2 px-3 text-slate-600">$20.00 – $32.00</td>
-                  <td className="py-2 px-3 text-slate-600">1.50% – 2.10%</td>
-                  <td className="py-2 px-3 text-slate-600">1.40% – 2.20%</td>
-                  <td className="py-2 px-3 font-semibold text-slate-900">2.6x – 3.5x</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* 10. FAQ ACCORDION */}
-        <div className="pt-4 border-t border-slate-100">
-          <h3 className="text-base font-bold text-slate-900 mb-3">
-            Frequently Asked Questions: Meta Advertising Economics
-          </h3>
-
-          <div className="space-y-2">
-            {[
-              {
-                q: "What is the difference between Meta ROAS and POAS?",
-                a: "Meta ROAS is simply in-platform reported revenue divided by ad spend. POAS (Profit On Ad Spend) is your actual bottom-line net profit divided by ad spend. If you spend $1,000 to generate $2,500 in revenue (2.5x ROAS), but your COGS, shipping, and fees total $1,800, your net profit is only $700. Your POAS is 0.70x ($700 ÷ $1,000)."
-              },
-              {
-                q: "Why does Meta Ads Manager report more purchases than Shopify?",
-                a: "Meta uses a default 7-day click and 1-day view attribution window. If a customer sees your Instagram reel, doesn't click, but later searches your brand on Google and purchases, Meta takes 100% credit for that sale. We recommend discounting Meta reported orders by 15% to 25% when calculating true incremental margin."
-              },
-              {
-                q: "How does customer refund rate affect my Kill Point CPA?",
-                a: "Refunds create a hidden, permanent cash drag. When a customer returns an item, you permanently lose the pick-and-pack shipping fee, merchant payment processing fees (which gateways rarely refund), and often incur product restocking damages. Factoring in a 3% to 12% return buffer lowers your allowable CPA to keep unit economics safe."
-              },
-              {
-                q: "How often should I scale daily budgets on Meta?",
-                a: "In 2026, scaling daily budgets by more than 20% in a 24-hour period often resets the Meta auction learning phase, temporarily spiking your CPA. Scale high-performing Advantage+ shopping ad sets by 15% every 48 to 72 hours only when current CPA remains safely below your Target CPA cap."
-              },
-              {
-                q: "What is Blended MER and how does it relate to Meta Ads?",
-                a: "Blended MER (Marketing Efficiency Ratio) is Total Store Revenue divided by Total Combined Ad Spend across all channels. While Meta Ads Manager tracks isolated campaign performance, MER is the ultimate ground-truth indicator of whether your advertising creates company-wide net profitability."
+      {/* 10. Schema.org JSON-LD Structured Data for SPA Hydration */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              "name": "Meta Ads Profit Calculator",
+              "operatingSystem": "All",
+              "applicationCategory": "BusinessApplication",
+              "description": "Calculate Facebook and Instagram advertising profit, break-even ROAS, POAS, and Kill Point CPA after landed COGS and attribution overlap.",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
               }
-            ].map((faq, index) => {
-              const isOpen = activeFaq === index;
-              return (
-                <div key={index} className="border border-slate-200 rounded-lg overflow-hidden">
-                  <button
-                    onClick={() => setActiveFaq(isOpen ? null : index)}
-                    className="w-full flex items-center justify-between p-3.5 text-left bg-white hover:bg-slate-50/70 transition-colors"
-                  >
-                    <span className="text-xs font-semibold text-slate-900">{faq.q}</span>
-                    {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-slate-500 shrink-0 ml-2" />
-                    ) : (
-                      <ChevronDown className="w-4 h-4 text-slate-500 shrink-0 ml-2" />
-                    )}
-                  </button>
-                  {isOpen && (
-                    <div className="p-3.5 pt-0 bg-white text-xs text-slate-600 leading-relaxed border-t border-slate-100">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-      </div>
-
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": route.faqs.map(f => ({
+                "@type": "Question",
+                "name": f.question,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": f.answer
+                }
+              }))
+            }
+          ])
+        }}
+      />
     </div>
   );
 };

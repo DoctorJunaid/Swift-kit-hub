@@ -694,3 +694,131 @@ export function calculateMetaAdsMetrics(inputs: MetaAdsInputs): MetaAdsOutputs {
   };
 }
 
+export interface ProductMarginInputs {
+  mode?: 'cost-and-price' | 'cost-and-margin' | 'cost-and-markup';
+  cost: number;
+  price?: number;
+  targetMargin?: number;
+  targetMarkup?: number;
+  shippingCost?: number;
+  packagingCost?: number;
+  processingFeePercent?: number;
+  processingFeeFixed?: number;
+  marketingCost?: number;
+  monthlyOverhead?: number;
+  monthlyUnits?: number;
+}
+
+export interface ProductMarginOutputs {
+  price: number;
+  rawPrice: number;
+  grossProfit: number;
+  rawGrossProfit: number;
+  grossMarginPercent: number;
+  rawGrossMarginPercent: number;
+  markupPercent: number;
+  rawMarkupPercent: number;
+  processingFee: number;
+  rawProcessingFee: number;
+  totalVariableCost: number;
+  rawTotalVariableCost: number;
+  netProfit: number;
+  rawNetProfit: number;
+  netMarginPercent: number;
+  rawNetMarginPercent: number;
+  unitOverhead: number;
+  rawUnitOverhead: number;
+  operatingProfitPerUnit: number;
+  rawOperatingProfitPerUnit: number;
+  projectedMonthlyRevenue: number;
+  rawProjectedMonthlyRevenue: number;
+  projectedMonthlyGrossProfit: number;
+  rawProjectedMonthlyGrossProfit: number;
+  projectedMonthlyNetProfit: number;
+  rawProjectedMonthlyNetProfit: number;
+  breakEvenUnits: number | null;
+}
+
+export function calculateProductMarginMetrics(inputs: ProductMarginInputs): ProductMarginOutputs {
+  const mode = inputs.mode || 'cost-and-price';
+  const cost = Math.max(0, Number(inputs.cost) || 0);
+  let price = Math.max(0, Number(inputs.price) || 0);
+  const targetMargin = Number(inputs.targetMargin) || 0;
+  const targetMarkup = Number(inputs.targetMarkup) || 0;
+
+  const shippingCost = Math.max(0, Number(inputs.shippingCost) || 0);
+  const packagingCost = Math.max(0, Number(inputs.packagingCost) || 0);
+  const processingFeePercent = Math.max(0, Number(inputs.processingFeePercent) || 0);
+  const processingFeeFixed = Math.max(0, Number(inputs.processingFeeFixed) || 0);
+  const marketingCost = Math.max(0, Number(inputs.marketingCost) || 0);
+  const monthlyOverhead = Math.max(0, Number(inputs.monthlyOverhead) || 0);
+  const monthlyUnits = Math.max(0, Number(inputs.monthlyUnits) || 0);
+
+  if (mode === 'cost-and-margin') {
+    if (targetMargin >= 100) {
+      price = 0;
+    } else {
+      price = Number((cost / (1 - (targetMargin / 100))).toFixed(4));
+    }
+  } else if (mode === 'cost-and-markup') {
+    price = Number((cost * (1 + (targetMarkup / 100))).toFixed(4));
+  }
+
+  const rawGrossProfit = Number((price - cost).toFixed(4));
+  const rawGrossMarginPercent = price > 0 ? Number(((rawGrossProfit / price) * 100).toFixed(4)) : 0;
+  const rawMarkupPercent = cost > 0 ? Number(((rawGrossProfit / cost) * 100).toFixed(4)) : 0;
+
+  const rawProcessingFee = Number(((price * (processingFeePercent / 100)) + processingFeeFixed).toFixed(4));
+  const rawTotalVariableCost = Number((cost + shippingCost + packagingCost + rawProcessingFee + marketingCost).toFixed(4));
+  const rawNetProfit = Number((price - rawTotalVariableCost).toFixed(4));
+  const rawNetMarginPercent = price > 0 ? Number(((rawNetProfit / price) * 100).toFixed(4)) : 0;
+
+  const rawUnitOverhead = monthlyUnits > 0 ? Number((monthlyOverhead / monthlyUnits).toFixed(4)) : 0;
+  const rawOperatingProfitPerUnit = Number((rawNetProfit - rawUnitOverhead).toFixed(4));
+  const rawProjectedMonthlyRevenue = Number((price * monthlyUnits).toFixed(4));
+  const rawProjectedMonthlyGrossProfit = Number((rawGrossProfit * monthlyUnits).toFixed(4));
+  const rawProjectedMonthlyNetProfit = Number(((rawNetProfit * monthlyUnits) - monthlyOverhead).toFixed(4));
+
+  let breakEvenUnits: number | null = null;
+  if (monthlyOverhead > 0) {
+    if (rawNetProfit > 0) {
+      breakEvenUnits = Math.ceil(monthlyOverhead / rawNetProfit);
+    } else {
+      breakEvenUnits = null;
+    }
+  } else {
+    breakEvenUnits = 0;
+  }
+
+  return {
+    price: round2(price),
+    rawPrice: price,
+    grossProfit: round2(rawGrossProfit),
+    rawGrossProfit,
+    grossMarginPercent: round2(rawGrossMarginPercent),
+    rawGrossMarginPercent,
+    markupPercent: round2(rawMarkupPercent),
+    rawMarkupPercent,
+    processingFee: round2(rawProcessingFee),
+    rawProcessingFee,
+    totalVariableCost: round2(rawTotalVariableCost),
+    rawTotalVariableCost,
+    netProfit: round2(rawNetProfit),
+    rawNetProfit,
+    netMarginPercent: round2(rawNetMarginPercent),
+    rawNetMarginPercent,
+    unitOverhead: round2(rawUnitOverhead),
+    rawUnitOverhead,
+    operatingProfitPerUnit: round2(rawOperatingProfitPerUnit),
+    rawOperatingProfitPerUnit,
+    projectedMonthlyRevenue: round2(rawProjectedMonthlyRevenue),
+    rawProjectedMonthlyRevenue,
+    projectedMonthlyGrossProfit: round2(rawProjectedMonthlyGrossProfit),
+    rawProjectedMonthlyGrossProfit,
+    projectedMonthlyNetProfit: round2(rawProjectedMonthlyNetProfit),
+    rawProjectedMonthlyNetProfit,
+    breakEvenUnits,
+  };
+}
+
+

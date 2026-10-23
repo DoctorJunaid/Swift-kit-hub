@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { Breadcrumbs } from '../common/Breadcrumbs';
 import { AdSlot } from '../common/AdSlot';
+import { ProductMarginSeoSection } from '../calculator/ProductMarginSeoSection';
 import { calculateProductMarginMetrics, formatCurrency, formatPercent } from '../../utils/calculatorMath';
 import {
   DollarSign,
@@ -272,18 +273,9 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
         ]}
       />
 
-      {/* 2. Top Header & Platform Badge */}
+      {/* 2. Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-slate-200">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-              <ShieldCheck className="w-3 h-3 mr-1" />
-              100% Client-Side Privacy
-            </span>
-            <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-              2026 Retail Formula Engine
-            </span>
-          </div>
           <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight font-sans">
             {route.h1}
           </h1>
@@ -738,7 +730,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
                 <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                   Calculated Economics
                 </span>
-                <span className={`px-2 py-0.5 rounded text-[11px] font-semibold border ${health.color}`}>
+                <span className="text-xs font-medium text-slate-500">
                   {health.label}
                 </span>
               </div>
@@ -966,14 +958,14 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
                   <tr
                     key={idx}
                     className={`transition-colors ${
-                      isClosest ? 'bg-amber-50/70 font-medium' : 'hover:bg-slate-50/60'
+                      isClosest ? 'bg-slate-100 font-medium' : 'hover:bg-slate-50/60'
                     }`}
                   >
                     <td className="py-2.5 px-3 font-semibold text-slate-900">
                       {tier.margin}%
                       {isClosest && (
-                        <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-amber-200 text-amber-900 font-bold">
-                          Current Tier
+                        <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-slate-800 text-white font-medium">
+                          Current
                         </span>
                       )}
                     </td>
@@ -1067,130 +1059,22 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
       {/* 6. In-Content Ad Placement */}
       <AdSlot position="mid-results" />
 
-      {/* 7. EDUCATIONAL GUIDE: MARGIN VS MARKUP DEEP DIVE */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-xs space-y-6 text-slate-700 text-sm">
-        
-        <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
-            The Critical Difference Between Profit Margin and Markup
-          </h2>
-          <p className="leading-relaxed mb-3">
-            In retail and e-commerce, confusing <strong>profit margin</strong> with <strong>markup</strong> is the single most common mathematical mistake that causes merchant insolvency. While both metrics measure profitability, they use completely different denominators:
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-            <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
-              <h3 className="font-bold text-slate-900 text-sm mb-1">Profit Margin (%)</h3>
-              <p className="text-xs text-slate-600 mb-2">
-                Profit margin represents how much profit you keep out of every revenue dollar collected from customers:
-              </p>
-              <div className="bg-white p-2.5 rounded border border-slate-200 font-mono text-xs font-semibold text-slate-800">
-                Margin % = ((Selling Price - Cost) ÷ Selling Price) × 100
-              </div>
-              <p className="text-[11px] text-slate-500 mt-2">
-                <strong>Example:</strong> A $50 cost sold for $100 yields a $50 profit. Margin = ($50 ÷ $100) = <strong>50%</strong>.
-              </p>
-            </div>
-
-            <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
-              <h3 className="font-bold text-slate-900 text-sm mb-1">Markup (%)</h3>
-              <p className="text-xs text-slate-600 mb-2">
-                Markup represents the percentage added on top of your product cost to establish the retail selling price:
-              </p>
-              <div className="bg-white p-2.5 rounded border border-slate-200 font-mono text-xs font-semibold text-slate-800">
-                Markup % = ((Selling Price - Cost) ÷ Cost) × 100
-              </div>
-              <p className="text-[11px] text-slate-500 mt-2">
-                <strong>Example:</strong> A $50 cost sold for $100 yields a $50 profit. Markup = ($50 ÷ $50) = <strong>100%</strong>.
-              </p>
-            </div>
-          </div>
-
-          <div className="p-3.5 bg-amber-50 rounded-lg border border-amber-200 text-xs text-amber-900">
-            <strong>Key Warning:</strong> If you desire a 50% profit margin and mistakenly apply a 50% markup, you will price your $50 product at $75 instead of $100, earning only a 33.3% margin.
-          </div>
-        </div>
-
-        {/* Tactical Levers Section */}
-        <div className="pt-4 border-t border-slate-200">
-          <h3 className="text-base font-bold text-slate-900 mb-3">
-            3 Practical Strategies to Protect E-Commerce Product Margins
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
-              <span className="inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono font-bold text-xs mb-2">
-                2.0x Keystone Anchor
-              </span>
-              <h4 className="font-bold text-slate-900 text-xs mb-1">
-                Establish Keystone Pricing
-              </h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Wholesale your products at 2x manufacturing cost, allowing retail partners to markup another 2x to maintain 50% retail margins.
-              </p>
-            </div>
-
-            <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
-              <span className="inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono font-bold text-xs mb-2">
-                Absorb Merchant Fees
-              </span>
-              <h4 className="font-bold text-slate-900 text-xs mb-1">
-                Factor 2.9% + $0.30 Into Sticker Price
-              </h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Never calculate retail price solely from COGS. Add payment processing and packaging before applying markup to preserve take-home profit.
-              </p>
-            </div>
-
-            <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
-              <span className="inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono font-bold text-xs mb-2">
-                Volume Scaling
-              </span>
-              <h4 className="font-bold text-slate-900 text-xs mb-1">
-                Amortize Fixed Monthly Overhead
-              </h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Track your monthly break-even unit volume so fixed costs like software subscriptions and warehouse rent do not eat operating cash flow.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Interactive FAQ Section */}
-        <div className="pt-4 border-t border-slate-200">
-          <h3 className="text-base font-bold text-slate-900 mb-3">
-            Frequently Asked Questions: Product Margins & Pricing
-          </h3>
-          <div className="space-y-3">
-            {route.faqs.map((faq, idx) => {
-              const isOpen = activeFaq === idx;
-              return (
-                <div
-                  key={idx}
-                  className="border border-slate-200 rounded-lg overflow-hidden bg-slate-50/50"
-                >
-                  <button
-                    onClick={() => setActiveFaq(isOpen ? null : idx)}
-                    className="w-full p-3.5 text-left flex items-center justify-between text-xs font-semibold text-slate-900 hover:bg-slate-100/60 transition-colors"
-                  >
-                    <span>{faq.question}</span>
-                    {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-slate-500 shrink-0 ml-2" />
-                    ) : (
-                      <ChevronDown className="w-4 h-4 text-slate-500 shrink-0 ml-2" />
-                    )}
-                  </button>
-                  {isOpen && (
-                    <div className="p-3.5 pt-0 text-xs text-slate-600 leading-relaxed border-t border-slate-100 bg-white">
-                      {faq.answer}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-      </div>
+      {/* 7. DEDICATED PRODUCT MARGIN & MARKUP SEO SECTION */}
+      <ProductMarginSeoSection
+        cost={cost}
+        price={effectivePrice}
+        targetMargin={targetMargin}
+        targetMarkup={targetMarkup}
+        grossProfit={metrics.grossProfit}
+        grossMarginPercent={metrics.grossMarginPercent}
+        markupPercent={metrics.markupPercent}
+        netProfit={metrics.netProfit}
+        netMarginPercent={metrics.netMarginPercent}
+        breakEvenUnits={metrics.breakEvenUnits}
+        currencySymbol={currencySymbol}
+        totalVariableCost={metrics.totalVariableCost}
+        monthlyOverhead={monthlyOverhead}
+      />
 
     </div>
   );

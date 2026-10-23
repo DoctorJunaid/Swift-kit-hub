@@ -78,9 +78,9 @@ async function runPrerender() {
 
         <main class="max-w-7xl w-full mx-auto px-4 py-8 flex-1">
           <div class="mb-6">
-            <div class="flex items-center justify-between gap-3 mb-2">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
               <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${route.h1}</h1>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-mono">${route.badge}</span>
+              <span class="text-xs font-mono text-slate-500">${route.badge}</span>
             </div>
             <p class="text-sm text-slate-600 max-w-3xl">${route.subtitle}</p>
           </div>
