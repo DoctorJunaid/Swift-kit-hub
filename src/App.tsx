@@ -15,6 +15,7 @@ import { ComingSoonToolPage } from './components/common/ComingSoonToolPage';
 import { ComparePlatformFeesPage } from './components/pages/ComparePlatformFeesPage';
 import { ProductMarginCalculatorPage } from './components/pages/ProductMarginCalculatorPage';
 import { MetaAdsProfitCalculatorPage } from './components/pages/MetaAdsProfitCalculatorPage';
+import { BreakEvenCalculatorPage } from './components/pages/BreakEvenCalculatorPage';
 import { RoasCalculatorPage } from './components/pages/RoasCalculatorPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
@@ -179,7 +180,9 @@ export const App: React.FC = () => {
             />
           ) : activeRoute.slug === 'meta-ads-profit-calculator' ? (
             <MetaAdsProfitCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
-          ) : activeRoute.slug === 'roas-calculator' || activeRoute.slug === 'break-even-roas-calculator' ? (
+          ) : activeRoute.slug === 'break-even-roas-calculator' ? (
+            <BreakEvenCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+          ) : activeRoute.slug === 'roas-calculator' ? (
             <RoasCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'product-margin-calculator' ? (
             <ProductMarginCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />

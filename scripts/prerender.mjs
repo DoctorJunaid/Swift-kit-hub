@@ -47,6 +47,9 @@ function getPrerenderHeader(activePath = '/') {
           <nav class="hidden lg:flex items-center space-x-1">
             <a href="/" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${isHome ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs' : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'}">Home</a>
             <a href="/category/marketing-advertising-calculators" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${isCategories ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs' : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'}">Categories</a>
+            <a href="/break-even-roas-calculator" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${activePath === '/break-even-roas-calculator' ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs' : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'}">Break-Even ROAS</a>
+            <a href="/roas-calculator" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${activePath === '/roas-calculator' ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs' : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'}">ROAS Calculator</a>
+            <a href="/product-margin-calculator" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${activePath === '/product-margin-calculator' ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs' : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'}">Product Margin</a>
             <a href="/compare-platform-fees" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${isPlatformFees ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs' : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'}">Platform Fees</a>
             <a href="/tools" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${isTools ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs' : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'}">All Tools</a>
           </nav>
@@ -433,6 +436,27 @@ async function runPrerender() {
       }
     };
 
+    // Build HowTo Schema if workedExample is present
+    let howToSchema = null;
+    if (route.workedExample && Array.isArray(route.workedExample.narrativeSteps) && route.workedExample.narrativeSteps.length > 0) {
+      howToSchema = {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": `How to Calculate ${route.shortTitle || route.h1}`,
+        "description": route.workedExample.headline || route.metaDescription,
+        "step": route.workedExample.narrativeSteps.map((stepItem, idx) => {
+          const stepName = typeof stepItem === 'string' ? stepItem.split(':')[0] : (stepItem.step || `Step ${idx + 1}`);
+          const stepText = typeof stepItem === 'string' ? stepItem : `${stepItem.step || ''}: ${stepItem.math || ''}. ${stepItem.explanation || ''}`.trim();
+          return {
+            "@type": "HowToStep",
+            "position": idx + 1,
+            "name": stepName,
+            "text": stepText
+          };
+        })
+      };
+    }
+
     // Construct rich indexable HTML matching the actual component mounted on this route
     const staticContent = isHome
       ? generateHomeStaticContent(route)
@@ -468,6 +492,10 @@ async function runPrerender() {
     <script type="application/ld+json">
     ${JSON.stringify(faqSchema, null, 2)}
     </script>
+    ${howToSchema ? `
+    <script type="application/ld+json">
+    ${JSON.stringify(howToSchema, null, 2)}
+    </script>` : ''}
     `;
     routeHtml = routeHtml.replace('</head>', `${jsonLdBlock}\n</head>`);
 

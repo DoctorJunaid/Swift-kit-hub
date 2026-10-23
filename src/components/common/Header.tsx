@@ -394,7 +394,43 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             </div>
 
-            {/* 3. Platform Fees */}
+            {/* 3. Break-Even ROAS */}
+            <a
+              href="/break-even-roas-calculator"
+              className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
+                currentPath === '/break-even-roas-calculator'
+                  ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs'
+                  : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'
+              }`}
+            >
+              Break-Even ROAS
+            </a>
+
+            {/* 4. ROAS Calculator */}
+            <a
+              href="/roas-calculator"
+              className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
+                currentPath === '/roas-calculator'
+                  ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs'
+                  : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'
+              }`}
+            >
+              ROAS Calculator
+            </a>
+
+            {/* 5. Product Margin */}
+            <a
+              href="/product-margin-calculator"
+              className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
+                currentPath === '/product-margin-calculator'
+                  ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs'
+                  : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'
+              }`}
+            >
+              Product Margin
+            </a>
+
+            {/* 6. Platform Fees */}
             <a
               href="/compare-platform-fees"
               className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
@@ -406,7 +442,7 @@ export const Header: React.FC<HeaderProps> = ({
               Platform Fees
             </a>
 
-            {/* 4. All Tools Directory */}
+            {/* 7. All Tools Directory */}
             <a
               href="/tools"
               className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
@@ -856,6 +892,27 @@ export const Header: React.FC<HeaderProps> = ({
                     Home
                   </a>
                   <a
+                    href="/break-even-roas-calculator"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-3 rounded-xl bg-[#242424] border border-[#383838] text-xs font-medium text-white hover:bg-[#2E2E2E] text-center"
+                  >
+                    Break-Even ROAS
+                  </a>
+                  <a
+                    href="/roas-calculator"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-3 rounded-xl bg-[#242424] border border-[#383838] text-xs font-normal text-white hover:bg-[#2E2E2E] text-center"
+                  >
+                    ROAS Calculator
+                  </a>
+                  <a
+                    href="/product-margin-calculator"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-3 rounded-xl bg-[#242424] border border-[#383838] text-xs font-normal text-white hover:bg-[#2E2E2E] text-center"
+                  >
+                    Product Margin
+                  </a>
+                  <a
                     href="/compare-platform-fees"
                     onClick={() => setMobileMenuOpen(false)}
                     className="p-3 rounded-xl bg-[#242424] border border-[#383838] text-xs font-normal text-white hover:bg-[#2E2E2E] text-center"
@@ -863,18 +920,18 @@ export const Header: React.FC<HeaderProps> = ({
                     Platform Fees
                   </a>
                   <a
+                    href="/tools"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-3 rounded-xl bg-[#242424] border border-[#383838] text-xs font-medium text-white hover:bg-[#2E2E2E] text-center"
+                  >
+                    All Tools
+                  </a>
+                  <a
                     href="/ecommerce-formulas-guide"
                     onClick={() => setMobileMenuOpen(false)}
                     className="col-span-2 p-2.5 rounded-xl bg-[#242424] border border-[#383838] text-xs font-normal text-slate-300 hover:text-white hover:bg-[#2E2E2E] text-center"
                   >
                     Formulas & Guide →
-                  </a>
-                  <a
-                    href="/tools"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="col-span-2 p-2.5 rounded-xl bg-[#242424] border border-[#383838] text-xs font-medium text-white hover:bg-[#2E2E2E] text-center"
-                  >
-                    All 10 Tool Suites Directory →
                   </a>
                 </div>
 
