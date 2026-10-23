@@ -731,40 +731,40 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
 
           {/* Out-of-pocket Deficit Callout for Negative Margin */}
           {netProfitPerUnit < 0 && (
-            <div className="mt-3 px-3.5 py-2 rounded-xl bg-rose-50/80 border border-rose-200/90 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-rose-900 gap-1">
-              <span className="font-medium flex items-center space-x-1.5">
-                <span className="w-2 h-2 rounded-full bg-rose-600 shrink-0" />
+            <div className="mt-3.5 px-4 py-2.5 rounded-xl bg-rose-50/80 border border-rose-200/90 flex flex-col sm:flex-row sm:items-center justify-between text-xs sm:text-sm text-rose-900 gap-1.5 font-normal">
+              <span className="font-medium flex items-center space-x-2">
+                <span className="w-3.5 h-1.5 rounded-xs bg-rose-600 shrink-0" />
                 <span>Negative Net Return: Out-of-pocket deficit on every sale at current CPA</span>
               </span>
-              <span className="font-bold tabular-nums text-rose-700">
+              <span className="font-semibold tabular-nums text-rose-700">
                 -{formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)} ({formatPercent(netMarginPercentVal)} of gross retail price)
               </span>
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between text-[11px] text-slate-500 mt-2.5 gap-y-1">
+          <div className="flex flex-wrap items-center justify-between text-xs text-slate-500 mt-3 gap-y-2 font-normal">
             <span className="flex items-center space-x-1.5">
-              <span className="w-2 h-2 rounded-full bg-slate-400 inline-block" />
+              <span className="w-3.5 h-1.5 rounded-xs bg-slate-400 inline-block" />
               <span>COGS ({formatCurrency(cogsVal, currencySymbol)})</span>
             </span>
             <span className="flex items-center space-x-1.5">
-              <span className="w-2 h-2 rounded-full bg-slate-300 inline-block" />
+              <span className="w-3.5 h-1.5 rounded-xs bg-slate-300 inline-block" />
               <span>Shipping ({formatCurrency(shippingVal, currencySymbol)})</span>
             </span>
             <span className="flex items-center space-x-1.5">
-              <span className="w-2 h-2 rounded-full bg-amber-400 inline-block" />
+              <span className="w-3.5 h-1.5 rounded-xs bg-amber-400 inline-block" />
               <span>Gateway Fee ({formatCurrency(processingVal, currencySymbol)})</span>
             </span>
             <span className="flex items-center space-x-1.5">
-              <span className="w-2 h-2 rounded-full bg-slate-600 inline-block" />
+              <span className="w-3.5 h-1.5 rounded-xs bg-slate-600 inline-block" />
               <span>Ad Spend ({formatCurrency(cpaVal, currencySymbol)})</span>
             </span>
             <span className="flex items-center space-x-1.5">
-              <span className={`w-2 h-2 rounded-full inline-block ${netProfitPerUnit >= 0 ? 'bg-emerald-600' : 'bg-rose-500'}`} />
-              <span className={netProfitPerUnit >= 0 ? 'text-slate-700' : 'text-rose-700 font-semibold'}>
+              <span className={`w-3.5 h-1.5 rounded-xs inline-block ${netProfitPerUnit >= 0 ? 'bg-emerald-600' : 'bg-rose-500'}`} />
+              <span className={netProfitPerUnit >= 0 ? 'text-slate-700 font-medium' : 'text-rose-700 font-medium'}>
                 {netProfitPerUnit >= 0 
-                  ? `Net Profit (${formatCurrency(netProfitPerUnit, currencySymbol)} • ${formatPercent(netMarginPercentVal)} of gross)` 
-                  : `Net Loss (-${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)} • ${formatPercent(netMarginPercentVal)} of gross)`}
+                  ? `Net Profit (${formatCurrency(netProfitPerUnit, currencySymbol)} / ${formatPercent(netMarginPercentVal)} of gross)` 
+                  : `Net Loss (-${formatCurrency(Math.abs(netProfitPerUnit), currencySymbol)} / ${formatPercent(netMarginPercentVal)} of gross)`}
               </span>
             </span>
           </div>

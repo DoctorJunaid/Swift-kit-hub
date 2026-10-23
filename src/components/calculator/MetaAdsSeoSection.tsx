@@ -1,23 +1,7 @@
 import React, { useState } from 'react';
-import { formatCurrency, formatMultiplier, formatPercent, round2 } from '../../utils/calculatorMath';
-import {
-  HelpCircle,
-  TrendingUp,
-  ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  DollarSign,
-  ChevronDown,
-  ChevronUp,
-  Scale,
-  Target,
-  BarChart3,
-  Lock,
-  Zap,
-  Layers,
-  AlertTriangle,
-  Info
-} from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { formatCurrency, formatMultiplier, formatPercent } from '../../utils/calculatorMath';
+import { ChevronDown } from 'lucide-react';
 
 interface MetaAdsSeoSectionProps {
   adSpend: number;
@@ -286,319 +270,416 @@ export const MetaAdsSeoSection: React.FC<MetaAdsSeoSectionProps> = ({
   ];
 
   return (
-    <div className="space-y-8 mt-8 text-slate-800">
+    <div className="max-w-5xl mx-auto space-y-16 text-slate-900 font-sans">
       
-      {/* SECTION 1: METRIC COMPARISON TABS */}
-      <section className="bg-white rounded-xl border border-slate-200 p-6 sm:p-7 shadow-xs">
-        <div className="mb-5">
-          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
+      {/* ========================================================================= */}
+      {/* SECTION 1: METRIC COMPARISONS (EDITORIAL SPLIT FLOW)                      */}
+      {/* ========================================================================= */}
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.45 }}
+        className="space-y-6"
+      >
+        <div>
+          <span className="text-xs font-medium tracking-wider text-[#EB760C] uppercase block mb-1.5">
             Attribution & Profit Architecture
-          </div>
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-            Key Financial Differences: Meta Reported vs. Realized Cash Flow
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-medium text-slate-900 tracking-tight">
+            Key Financial Differences: <span className="font-normal text-slate-500">Meta Reported vs. Realized Cash Flow</span>
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Select a comparison below to examine how advertising platform reporting differs from balance sheet reality.
+          <p className="text-sm sm:text-base text-slate-600 font-normal mt-2 leading-relaxed max-w-3xl">
+            Understand how advertising platform metrics diverge from commercial balance sheet reality before allocating ad capital.
           </p>
         </div>
 
-        {/* Tab Controls */}
-        <div className="flex flex-wrap gap-2 mb-6 border-b border-slate-100 pb-4">
+        {/* Minimalist Segmented Navigation Tab */}
+        <div className="flex items-center gap-1.5 p-1 bg-white rounded-xl max-w-fit flex-wrap border border-slate-200 shadow-xs">
           {[
-            { id: 'blended-platform', label: 'Meta ROAS vs. Blended MER' },
+            { id: 'blended-platform', label: 'Meta ROAS vs. MER' },
             { id: 'roas-poas', label: 'ROAS vs. POAS' },
             { id: 'attribution-windows', label: '7-Day Click vs. 1-Day View' },
             { id: 'asc-manual', label: 'Advantage+ vs. Manual Stacks' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveDiffTab(tab.id as any)}
-              className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
-                activeDiffTab === tab.id
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+          ].map((tab) => {
+            const isActive = activeDiffTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveDiffTab(tab.id as any)}
+                className={`relative px-4 py-2 rounded-lg text-xs sm:text-sm font-normal transition-colors cursor-pointer ${
+                  isActive ? 'text-white bg-slate-900 font-medium shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                }`}
+              >
+                <span className="relative z-10">{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Active Comparison Content */}
-        <div className="space-y-4">
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 className="text-sm font-bold text-slate-900 mb-1">{activeDiff.title}</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">{activeDiff.summary}</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            {/* Left Card */}
-            <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
-              <div className="font-bold text-slate-900 text-sm">{activeDiff.left.label}</div>
-              <div className="font-mono bg-slate-50 p-2 rounded text-[11px] text-slate-800 border border-slate-200">
-                {activeDiff.left.formula}
-              </div>
-              <p className="text-slate-600 leading-relaxed">
-                <strong className="text-slate-800">Advantage:</strong> {activeDiff.left.pros}
-              </p>
-              <p className="text-slate-600 leading-relaxed">
-                <strong className="text-rose-600">Hidden Danger:</strong> {activeDiff.left.danger}
-              </p>
-              <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 italic">
-                Example: {activeDiff.left.example}
-              </div>
+        {/* Comparison Content Flow (One Continuous Story, High Contrast Typography) */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeDiffTab}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="space-y-6 pt-2"
+          >
+            {/* Header Sentence */}
+            <div className="border-l-4 border-[#EB760C] pl-4 sm:pl-5 py-0.5">
+              <h3 className="text-lg sm:text-xl font-medium text-slate-900">{activeDiff.title}</h3>
+              <p className="text-sm sm:text-base text-slate-600 mt-1 leading-relaxed font-normal">{activeDiff.summary}</p>
             </div>
 
-            {/* Right Card */}
-            <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
-              <div className="font-bold text-slate-900 text-sm">{activeDiff.right.label}</div>
-              <div className="font-mono bg-slate-50 p-2 rounded text-[11px] text-slate-800 border border-slate-200">
-                {activeDiff.right.formula}
+            {/* 2-Column Comparative Editorial Layout */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
+              
+              {/* Left Column */}
+              <div className="space-y-3">
+                <div className="text-base font-medium text-slate-900 tracking-tight">
+                  {activeDiff.left.label}
+                </div>
+                <div className="text-xs sm:text-sm font-mono font-normal text-amber-900 bg-amber-50/80 border border-amber-200/80 rounded-lg px-3.5 py-2">
+                  {activeDiff.left.formula}
+                </div>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+                  <span className="text-slate-900 font-medium">Advantage:</span> {activeDiff.left.pros}
+                </p>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+                  <span className="text-slate-900 font-medium">Hidden Danger:</span> {activeDiff.left.danger}
+                </p>
+                <div className="text-xs sm:text-sm text-slate-500 font-normal italic pt-2 border-t border-slate-200">
+                  Example: {activeDiff.left.example}
+                </div>
               </div>
-              <p className="text-slate-600 leading-relaxed">
-                <strong className="text-slate-800">Advantage:</strong> {activeDiff.right.pros}
-              </p>
-              <p className="text-slate-600 leading-relaxed">
-                <strong className="text-amber-600">Operational Scope:</strong> {activeDiff.right.danger}
-              </p>
-              <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 italic">
-                Example: {activeDiff.right.example}
+
+              {/* Right Column */}
+              <div className="space-y-3">
+                <div className="text-base font-medium text-slate-900 tracking-tight">
+                  {activeDiff.right.label}
+                </div>
+                <div className="text-xs sm:text-sm font-mono font-normal text-slate-800 bg-slate-100 border border-slate-200 rounded-lg px-3.5 py-2">
+                  {activeDiff.right.formula}
+                </div>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+                  <span className="text-slate-900 font-medium">Advantage:</span> {activeDiff.right.pros}
+                </p>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+                  <span className="text-slate-900 font-medium">Scope:</span> {activeDiff.right.danger}
+                </p>
+                <div className="text-xs sm:text-sm text-slate-500 font-normal italic pt-2 border-t border-slate-200">
+                  Example: {activeDiff.right.example}
+                </div>
               </div>
+
             </div>
-          </div>
 
-          <div className="p-3.5 rounded-lg bg-slate-900 text-white text-xs font-medium leading-relaxed">
-            {activeDiff.verdict}
-          </div>
-        </div>
-      </section>
+            {/* Bottom Strategic Verdict */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 text-sm sm:text-base text-slate-700 leading-relaxed font-normal shadow-xs">
+              <span className="font-medium text-slate-900">Strategic Takeaway: </span>
+              {activeDiff.verdict}
+            </div>
 
-      {/* SECTION 2: DYNAMIC WORKED REAL-WORLD MATHEMATICAL EXAMPLE */}
-      <section className="bg-white rounded-xl border border-slate-200 p-6 sm:p-7 shadow-xs">
-        <div className="mb-4">
-          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
+          </motion.div>
+        </AnimatePresence>
+      </motion.section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 2: STEP-BY-STEP RECONCILIATION (FLOWING TIMELINE SEQUENCE)       */}
+      {/* ========================================================================= */}
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.45 }}
+        className="space-y-6 pt-4 border-t border-slate-200"
+      >
+        <div>
+          <span className="text-xs font-medium tracking-wider text-[#EB760C] uppercase block mb-1.5">
             Grounded Calculations
-          </div>
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-            Step-by-Step Unit Economics Reconciliation
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-medium text-slate-900 tracking-tight">
+            Step-by-Step <span className="font-normal text-slate-500">Unit Economics Reconciliation</span>
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Live mathematical derivation reflecting your active inputs ({formatCurrency(aov, currencySymbol)} AOV, {formatCurrency(cogs, currencySymbol)} COGS, and {formatCurrency(adSpend, currencySymbol)} daily spend).
+          <p className="text-sm sm:text-base text-slate-600 font-normal mt-2 leading-relaxed max-w-3xl">
+            Mathematical derivation reflecting your live inputs ({formatCurrency(aov, currencySymbol)} AOV, {formatCurrency(cogs, currencySymbol)} landed COGS, and {formatCurrency(adSpend, currencySymbol)} ad spend).
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs my-4">
+        {/* 4-Step Open Linear Flow */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
+          
           {/* Step 1 */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <div className="font-bold text-slate-900 uppercase text-[11px]">Step 1: Gross Order Revenue</div>
-            <div className="font-mono font-bold text-slate-900 text-sm">
-              {formatCurrency(aov, currencySymbol)} AOV
+          <div className="space-y-2 border-t-2 border-slate-200 pt-4">
+            <span className="text-xs font-mono font-normal text-slate-400">01</span>
+            <div className="text-xs uppercase tracking-wider font-medium text-slate-600">Gross Order Revenue</div>
+            <div className="text-xl sm:text-2xl font-medium text-slate-900 tabular-nums">
+              {formatCurrency(aov, currencySymbol)} <span className="text-xs text-slate-400 font-normal">AOV</span>
             </div>
-            <p className="text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-normal">
               Customer checkout total before subtracting product manufacturing, logistics packaging, and merchant gateway charges.
             </p>
           </div>
 
           {/* Step 2 */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <div className="font-bold text-slate-900 uppercase text-[11px]">Step 2: Landed COGS & Processing Deductions</div>
-            <div className="font-mono font-bold text-rose-600 text-sm">
-              -{formatCurrency(totalLandedUnit, currencySymbol)} / order
+          <div className="space-y-2 border-t-2 border-slate-200 pt-4">
+            <span className="text-xs font-mono font-normal text-slate-400">02</span>
+            <div className="text-xs uppercase tracking-wider font-medium text-slate-600">Landed COGS & Processing Deductions</div>
+            <div className="text-xl sm:text-2xl font-medium text-rose-600 tabular-nums">
+              -{formatCurrency(totalLandedUnit, currencySymbol)} <span className="text-xs text-slate-400 font-normal">/ unit</span>
             </div>
-            <p className="text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-normal">
               Combined product manufacturing ({formatCurrency(cogs, currencySymbol)}), shipping ({formatCurrency(shipping, currencySymbol)}), gateway fees ({formatCurrency(processingFeeUnit, currencySymbol)}), and refund allowance ({formatCurrency(refundCostUnit, currencySymbol)}).
             </p>
           </div>
 
           {/* Step 3 */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <div className="font-bold text-slate-900 uppercase text-[11px]">Step 3: Pre-Ad Unit Contribution (Kill Point CPA)</div>
-            <div className="font-mono font-bold text-emerald-600 text-sm">
-              +{formatCurrency(unitContribution, currencySymbol)} Margin ({formatPercent((unitContribution / (aov || 1)) * 100)})
+          <div className="space-y-2 border-t-2 border-[#EB760C] pt-4">
+            <span className="text-xs font-mono font-normal text-[#EB760C]">03</span>
+            <div className="text-xs uppercase tracking-wider font-medium text-slate-900">Pre-Ad Contribution (Kill Point CPA)</div>
+            <div className="text-xl sm:text-2xl font-medium text-slate-900 tabular-nums">
+              +{formatCurrency(unitContribution, currencySymbol)} <span className="text-xs text-emerald-600 font-medium">({formatPercent((unitContribution / (aov || 1)) * 100)})</span>
             </div>
-            <p className="text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-normal">
               Maximum allowable acquisition cost per customer. If Meta Cost Per Purchase exceeds {formatCurrency(unitContribution, currencySymbol)}, every order creates an operating loss.
             </p>
           </div>
 
           {/* Step 4 */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <div className="font-bold text-slate-900 uppercase text-[11px]">Step 4: Break-Even ROAS Floor</div>
-            <div className="font-mono font-bold text-slate-900 text-sm">
+          <div className="space-y-2 border-t-2 border-slate-200 pt-4">
+            <span className="text-xs font-mono font-normal text-slate-400">04</span>
+            <div className="text-xs uppercase tracking-wider font-medium text-slate-600">Break-Even ROAS Floor</div>
+            <div className="text-xl sm:text-2xl font-medium text-slate-900 tabular-nums">
               {dynamicBreakEvenRoas ? `${formatMultiplier(dynamicBreakEvenRoas)} Floor` : 'N/A (Loss)'}
             </div>
-            <p className="text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-normal">
               Formula: {formatCurrency(aov, currencySymbol)} ÷ {formatCurrency(unitContribution, currencySymbol)}. Below this multiplier, ad spend exhausts all gross product contribution.
             </p>
           </div>
+
         </div>
 
-        <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
-          <strong className="text-slate-900">Summary:</strong> Under these unit economics, generating {realizedOrders} realized orders produces {formatCurrency(realizedRevenue, currencySymbol)} in gross sales. After all landed manufacturing, fulfillment, payment fees, and {formatCurrency(adSpend, currencySymbol)} in Meta ad spend, your modeled net profit is <strong className={netProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'}>{formatCurrency(netProfit, currencySymbol)}</strong> ({formatPercent(netMarginPercent)} net margin).
+        {/* Grounded Summary Callout */}
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 text-sm sm:text-base text-slate-700 leading-relaxed font-normal shadow-xs">
+          <span className="text-slate-900 font-medium">Summary:</span> Under these unit economics, generating {realizedOrders} realized orders produces {formatCurrency(realizedRevenue, currencySymbol)} in gross sales. After all landed manufacturing, fulfillment, payment fees, and {formatCurrency(adSpend, currencySymbol)} in Meta ad spend, your modeled net profit is <span className="text-slate-900 font-medium tabular-nums">{formatCurrency(netProfit, currencySymbol)}</span> ({formatPercent(netMarginPercent)} net margin).
         </div>
-      </section>
+      </motion.section>
 
-      {/* SECTION 3: 2026 INDUSTRY VERTICAL BENCHMARKS */}
-      <section className="bg-white rounded-xl border border-slate-200 p-6 sm:p-7 shadow-xs">
-        <div className="mb-4">
-          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
+      {/* ========================================================================= */}
+      {/* SECTION 3: INDUSTRY BENCHMARKS                                            */}
+      {/* ========================================================================= */}
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.45 }}
+        className="space-y-6 pt-4 border-t border-slate-200"
+      >
+        <div>
+          <span className="text-xs font-medium tracking-wider text-[#EB760C] uppercase block mb-1.5">
             2026 Meta Ads Benchmarks
-          </div>
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-            Performance Metrics Across E-Commerce Verticals
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-medium text-slate-900 tracking-tight">
+            Performance Metrics <span className="font-normal text-slate-500">Across E-Commerce Verticals</span>
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Verified 2026 auction averages across domestic United States feed and Advantage+ inventory.
+          <p className="text-sm sm:text-base text-slate-600 font-normal mt-2 leading-relaxed max-w-3xl">
+            Verified 2026 auction averages across domestic United States feed and Advantage+ shopping inventory.
           </p>
         </div>
 
-        {/* Niche Tabs */}
-        <div className="flex flex-wrap gap-2 mb-5">
-          {Object.entries(benchmarksData).map(([key, data]) => (
-            <button
-              key={key}
-              onClick={() => setActiveBenchmark(key as any)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                activeBenchmark === key
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
-              }`}
-            >
-              {data.name}
-            </button>
-          ))}
+        {/* Minimalist Vertical Switcher Tabs */}
+        <div className="flex items-center gap-1.5 p-1 bg-white rounded-xl max-w-fit flex-wrap border border-slate-200 shadow-xs">
+          {Object.entries(benchmarksData).map(([key, data]) => {
+            const isActive = activeBenchmark === key;
+            return (
+              <button
+                key={key}
+                onClick={() => setActiveBenchmark(key as any)}
+                className={`relative px-4 py-2 rounded-lg text-xs sm:text-sm font-normal transition-colors cursor-pointer ${
+                  isActive ? 'text-white bg-slate-900 font-medium shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                }`}
+              >
+                <span className="relative z-10">{data.name}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Active Niche Details Table */}
-        <div className="overflow-x-auto border border-slate-200 rounded-lg mb-4">
-          <table className="w-full text-xs text-left">
-            <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-700">
-                <th className="py-2.5 px-3 font-semibold">Average CPM</th>
-                <th className="py-2.5 px-3 font-semibold">Outbound CTR</th>
-                <th className="py-2.5 px-3 font-semibold">Store CVR</th>
-                <th className="py-2.5 px-3 font-semibold">Gross Margin</th>
-                <th className="py-2.5 px-3 font-semibold">Return Rate</th>
-                <th className="py-2.5 px-3 font-semibold">Break-Even ROAS</th>
-                <th className="py-2.5 px-3 font-semibold">Target ROAS</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="font-mono text-slate-800">
-                <td className="py-2.5 px-3 font-semibold text-slate-900">{activeBench.cpmRange}</td>
-                <td className="py-2.5 px-3">{activeBench.ctrRange}</td>
-                <td className="py-2.5 px-3">{activeBench.cvrRange}</td>
-                <td className="py-2.5 px-3">{activeBench.grossMargin}</td>
-                <td className="py-2.5 px-3 text-rose-600">{activeBench.returnRate}</td>
-                <td className="py-2.5 px-3 font-semibold text-slate-900">{activeBench.beRoas}</td>
-                <td className="py-2.5 px-3 font-bold text-emerald-600">{activeBench.targetRoas}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p className="text-xs text-slate-600 leading-relaxed mb-3">
-          {activeBench.summary}
-        </p>
-
-        <div className="space-y-1.5 text-xs text-slate-700">
-          <div className="font-semibold text-slate-900 text-[11px] uppercase tracking-wider">
-            Operational Tactics for {activeBench.name}:
+        {/* Benchmarks Table */}
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs sm:text-sm text-left">
+              <thead>
+                <tr className="bg-white border-b border-slate-200 text-slate-500 font-medium text-xs">
+                  <th className="py-3 px-4">Average CPM</th>
+                  <th className="py-3 px-4">Outbound CTR</th>
+                  <th className="py-3 px-4">Store CVR</th>
+                  <th className="py-3 px-4">Gross Margin</th>
+                  <th className="py-3 px-4">Return Rate</th>
+                  <th className="py-3 px-4">Break-Even ROAS</th>
+                  <th className="py-3 px-4 font-medium text-slate-700">Target ROAS</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                <tr className="text-slate-800">
+                  <td className="py-3.5 px-4 font-medium text-slate-900 tabular-nums">{activeBench.cpmRange}</td>
+                  <td className="py-3.5 px-4 font-normal tabular-nums">{activeBench.ctrRange}</td>
+                  <td className="py-3.5 px-4 font-normal tabular-nums">{activeBench.cvrRange}</td>
+                  <td className="py-3.5 px-4 font-normal tabular-nums">{activeBench.grossMargin}</td>
+                  <td className="py-3.5 px-4 font-normal tabular-nums">{activeBench.returnRate}</td>
+                  <td className="py-3.5 px-4 font-medium text-slate-900 tabular-nums">{activeBench.beRoas}</td>
+                  <td className="py-3.5 px-4 font-medium text-[#EB760C] tabular-nums">{activeBench.targetRoas}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          {activeBench.tactics.map((tactic, idx) => (
-            <div key={idx} className="flex items-start gap-2">
-              <span className="text-slate-400 font-mono text-xs">{idx + 1}.</span>
-              <span className="leading-relaxed">{tactic}</span>
+        </div>
+
+        {/* Tactical Narrative Summary */}
+        <div className="space-y-4 pt-1">
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+            {activeBench.summary}
+          </p>
+
+          <div className="space-y-2 pt-2 border-t border-slate-200">
+            <div className="font-medium text-slate-900 text-xs sm:text-sm uppercase tracking-wider">
+              Operational Tactics for {activeBench.name}:
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 4: STRATEGIC MEDIA BUYING SCALING TRAPS */}
-      <section className="bg-white rounded-xl border border-slate-200 p-6 sm:p-7 shadow-xs">
-        <div className="mb-4">
-          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
-            Media Buyer Guardrails
+            {activeBench.tactics.map((tactic, idx) => (
+              <div key={idx} className="flex items-start gap-3 text-sm sm:text-base text-slate-600 font-normal">
+                <span className="text-[#EB760C] font-mono text-sm font-normal shrink-0 tabular-nums">{idx + 1}.</span>
+                <span className="leading-relaxed">{tactic}</span>
+              </div>
+            ))}
           </div>
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-            4 Costly Scaling Traps in Meta Ads Management
+        </div>
+
+      </motion.section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 4: 4 COSTLY SCALING TRAPS (EDITORIAL OPEN GRID)                   */}
+      {/* ========================================================================= */}
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.45 }}
+        className="space-y-6 pt-4 border-t border-slate-200"
+      >
+        <div>
+          <span className="text-xs font-medium tracking-wider text-[#EB760C] uppercase block mb-1.5">
+            Media Buyer Guardrails
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-medium text-slate-900 tracking-tight">
+            4 Costly Scaling Traps <span className="font-normal text-slate-500">in Meta Ads Management</span>
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Common algorithmic and attribution pitfalls that lead to cash flow deficits.
+          <p className="text-sm sm:text-base text-slate-600 font-normal mt-2 leading-relaxed max-w-3xl">
+            Common algorithmic and attribution pitfalls that lead to severe cash flow deficits during budget scaling.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <h3 className="font-bold text-slate-900">1. The 1-Day View Attribution Mirage</h3>
-            <p className="text-slate-600 leading-relaxed">
+        {/* Open 2-Column Editorial Flow */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 pt-2">
+          
+          <div className="space-y-2 border-t-2 border-slate-200 pt-4">
+            <span className="text-xs font-mono font-normal text-[#EB760C] tracking-wider">TRAP 01</span>
+            <h3 className="text-base sm:text-lg font-medium text-slate-900">The 1-Day View Attribution Mirage</h3>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
               Meta default settings count purchases when a shopper simply scrolls past an ad without clicking. In high-intent categories, up to 35% of reported orders were customers already planning to buy. Always discount reported numbers by 15% to 25% when assessing cash flow.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <h3 className="font-bold text-slate-900">2. The 20% Budget Scaling Reset</h3>
-            <p className="text-slate-600 leading-relaxed">
+          <div className="space-y-2 border-t-2 border-slate-200 pt-4">
+            <span className="text-xs font-mono font-normal text-[#EB760C] tracking-wider">TRAP 02</span>
+            <h3 className="text-base sm:text-lg font-medium text-slate-900">The 20% Budget Scaling Reset</h3>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
               Increasing daily ad spend by more than 20% inside 24 hours resets the Meta auction machine learning phase. This triggers volatile bid auctions and spikes CPA. Scale successful Advantage+ shopping ad sets in 15% increments every 48 to 72 hours.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <h3 className="font-bold text-slate-900">3. Creative Hook Fatigue & Frequency Saturation</h3>
-            <p className="text-slate-600 leading-relaxed">
+          <div className="space-y-2 border-t-2 border-slate-200 pt-4">
+            <span className="text-xs font-mono font-normal text-[#EB760C] tracking-wider">TRAP 03</span>
+            <h3 className="text-base sm:text-lg font-medium text-slate-900">Creative Hook Fatigue & Frequency Saturation</h3>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
               When frequency surpasses 2.5 on a 7-day trailing basis in broad ad sets, creative fatigue causes CTR to collapse and CPC to double. Maintain a structured creative testing sandbox producing 3 to 5 new video hooks weekly.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <h3 className="font-bold text-slate-900">4. Gateway Forfeiture on Customer Returns</h3>
-            <p className="text-slate-600 leading-relaxed">
+          <div className="space-y-2 border-t-2 border-slate-200 pt-4">
+            <span className="text-xs font-mono font-normal text-[#EB760C] tracking-wider">TRAP 04</span>
+            <h3 className="text-base sm:text-lg font-medium text-slate-900">Gateway Forfeiture on Customer Returns</h3>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
               Credit card processors (Stripe, Shopify Payments, PayPal) retain their 2.9% + $0.30 fee even when a transaction is refunded. In categories with 15% return rates, gateway fees alone erode 0.5% to 1.0% of total revenue.
             </p>
           </div>
-        </div>
-      </section>
 
-      {/* SECTION 5: COMPREHENSIVE FAQ ACCORDION */}
-      <section className="bg-white rounded-xl border border-slate-200 p-6 sm:p-7 shadow-xs">
-        <div className="mb-5">
-          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
+        </div>
+      </motion.section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 5: FAQS (SEAMLESS ACCORDION LIST)                                 */}
+      {/* ========================================================================= */}
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.45 }}
+        className="space-y-6 pt-4 border-t border-slate-200"
+      >
+        <div>
+          <span className="text-xs font-medium tracking-wider text-[#EB760C] uppercase block mb-1.5">
             Questions & Answers
-          </div>
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-            Frequently Asked Questions: Meta Advertising Economics
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-medium text-slate-900 tracking-tight">
+            Frequently Asked Questions: <span className="font-normal text-slate-500">Meta Advertising Economics</span>
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
+          <p className="text-sm sm:text-base text-slate-600 font-normal mt-2 leading-relaxed max-w-3xl">
             Detailed answers regarding Meta ad algorithms, attribution windows, and margin preservation.
           </p>
         </div>
 
-        <div className="space-y-2">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs divide-y divide-slate-200 overflow-hidden">
           {faqs.map((faq, index) => {
             const isOpen = openFaq === index;
             return (
-              <div key={index} className="border border-slate-200 rounded-lg overflow-hidden">
+              <div key={index}>
                 <button
                   onClick={() => toggleFaq(index)}
-                  className="w-full flex items-center justify-between p-4 text-left bg-white hover:bg-slate-50/70 transition-colors"
+                  className="w-full flex items-center justify-between py-4 sm:py-5 px-6 text-left bg-white hover:bg-slate-50 transition-colors cursor-pointer group"
                 >
-                  <span className="text-xs font-semibold text-slate-900 pr-3">{faq.q}</span>
-                  {isOpen ? (
-                    <ChevronUp className="w-4 h-4 text-slate-500 shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" />
-                  )}
+                  <span className="text-base sm:text-lg font-medium text-slate-900 group-hover:text-[#EB760C] transition-colors pr-4">
+                    {faq.q}
+                  </span>
+                  <motion.div
+                    animate={{ rotate: isOpen ? 180 : 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="shrink-0 text-slate-400 group-hover:text-[#EB760C]"
+                  >
+                    <ChevronDown className="w-5 h-5 stroke-[2]" />
+                  </motion.div>
                 </button>
-                {isOpen && (
-                  <div className="p-4 pt-0 bg-white text-xs text-slate-600 leading-relaxed border-t border-slate-100">
-                    {faq.a}
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: 'easeInOut' }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-6 pb-5 pt-0 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+                        {faq.a}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
         </div>
-      </section>
+      </motion.section>
 
     </div>
   );

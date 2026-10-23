@@ -247,25 +247,25 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
   };
 
   return (
-    <div className="mt-6 max-w-6xl mx-auto space-y-6 font-sans">
+    <div className="mt-8 max-w-6xl mx-auto space-y-8 font-sans">
       
       {/* 1. BUSINESS MODEL 1-CLICK PRESETS */}
-      <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-slate-100 gap-2">
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-100 gap-2">
           <div>
-            <h3 className="text-sm sm:text-base font-semibold text-slate-900 tracking-tight flex items-center space-x-2">
+            <h3 className="text-base sm:text-lg font-semibold text-slate-900 tracking-tight flex items-center space-x-2">
               <span>1-Click Business Model Presets</span>
-              <span className="text-[11px] font-normal text-slate-400">
+              <span className="text-xs font-normal text-slate-400">
                 (Published Schedules)
               </span>
             </h3>
-            <p className="text-xs text-slate-500 font-normal mt-0.5">
+            <p className="text-xs sm:text-sm text-slate-500 font-normal mt-0.5">
               Auto-populates published payment gateways, marketplace take-rates, and standard refund drag buffers.
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-5">
           {businessModels.map(model => {
             const isSelected = activeModel === model.id;
             return (
@@ -273,19 +273,19 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
                 key={model.id}
                 type="button"
                 onClick={() => handleApplyModel(model)}
-                className={`text-left p-3 rounded-xl border transition-all ${
+                className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
                     : 'bg-slate-50 hover:bg-slate-100/80 text-slate-800 border-slate-200/80'
                 }`}
               >
                 <div className="flex items-center space-x-2 mb-1.5">
-                  <div className={`p-1 rounded-md ${isSelected ? 'bg-white/10 text-white' : 'bg-white text-slate-700 border border-slate-200'}`}>
+                  <div className={`p-1 rounded-lg ${isSelected ? 'bg-white/10 text-white' : 'bg-white text-slate-700 border border-slate-200'}`}>
                     {model.icon}
                   </div>
-                  <span className="text-xs font-semibold">{model.label}</span>
+                  <span className="text-xs sm:text-sm font-semibold">{model.label}</span>
                 </div>
-                <div className={`text-[10px] leading-tight ${isSelected ? 'text-slate-300' : 'text-slate-500 font-light'}`}>
+                <div className={`text-xs leading-tight ${isSelected ? 'text-slate-300' : 'text-slate-500 font-normal'}`}>
                   {model.tag}
                 </div>
               </button>
@@ -297,24 +297,24 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
         {(() => {
           const activePresetMeta = businessModels.find(m => m.id === activeModel) || businessModels[0];
           return (
-            <div className="mt-4 pt-3.5 border-t border-slate-100 bg-slate-50/80 rounded-xl p-3.5 sm:p-4 text-xs text-slate-600">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 pb-2.5 border-b border-slate-200/70">
-                <div className="flex items-center space-x-1.5 font-medium text-slate-800">
-                  <Info className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                  <span>Preset Scope & Official Source: <strong className="text-slate-900">{activePresetMeta.label}</strong></span>
+            <div className="mt-5 pt-4 border-t border-slate-100 bg-slate-50/80 rounded-xl p-4 sm:p-5 text-xs sm:text-sm text-slate-600">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-200/70">
+                <div className="flex items-center space-x-2 font-medium text-slate-800">
+                  <Info className="w-4 h-4 text-slate-500 shrink-0" />
+                  <span>Preset Scope & Official Source: <strong className="text-slate-900 font-semibold">{activePresetMeta.label}</strong></span>
                 </div>
                 <a
                   href={activePresetMeta.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-1 text-[11px] text-slate-700 hover:text-slate-950 font-medium underline underline-offset-2"
+                  className="inline-flex items-center space-x-1 text-xs text-slate-700 hover:text-slate-950 font-medium underline underline-offset-2"
                 >
                   <span>{activePresetMeta.officialSource}</span>
-                  <ExternalLink className="w-3 h-3" />
+                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 text-[11px] leading-relaxed">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-3.5 text-xs leading-relaxed">
                 <div>
                   <span className="font-semibold text-slate-800 block mb-0.5">Market & Scope:</span>
                   <span className="text-slate-600 font-light">{activePresetMeta.market}</span>
@@ -333,7 +333,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
                 </div>
               </div>
 
-              <div className="mt-2.5 pt-2 border-t border-slate-200/50 text-[10px] text-slate-500 font-light leading-relaxed">
+              <div className="mt-3 pt-2.5 border-t border-slate-200/50 text-xs text-slate-500 font-light leading-relaxed">
                 <span className="font-medium text-slate-700">Scope Note: </span>
                 {activePresetMeta.nature} All calculator inputs remain 100% editable to model your exact merchant contract terms.
               </div>
@@ -346,10 +346,10 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         
         {/* Left Column: Target Margin & Cushion Slider */}
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-              <div className="flex items-center space-x-2.5">
+              <div className="flex items-center space-x-3">
                 <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-xs">
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="12" r="10" />
@@ -358,23 +358,23 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-slate-900 tracking-tight">
+                  <h3 className="text-base sm:text-lg font-semibold text-slate-900 tracking-tight">
                     Target Profit Margin Cushion
                   </h3>
-                  <p className="text-xs text-slate-500 font-light">
+                  <p className="text-xs sm:text-sm text-slate-500 font-light">
                     Never scale ads for $0 break-even. Lock in your desired net profit per unit.
                   </p>
                 </div>
               </div>
-              <span className="text-sm font-bold text-slate-900 tabular-nums bg-slate-100 px-3 py-1 rounded-md border border-slate-200">
+              <span className="text-sm font-semibold text-slate-900 tabular-nums bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">
                 {targetMargin}% Net
               </span>
             </div>
 
             {/* Slider Control */}
             <div className="pt-6 pb-4">
-              <div className="flex items-center justify-between text-xs font-medium text-slate-500 mb-2">
-                <span>0% (Break-Even Floor)</span>
+              <div className="flex items-center justify-between text-xs font-normal text-slate-500 mb-2">
+                <span>0% (Floor)</span>
                 <span>15% (Healthy DTC)</span>
                 <span>25% (High Profit)</span>
                 <span>35% (Digital)</span>
@@ -391,37 +391,37 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
             </div>
 
             {/* Dual Display: Break-Even Floor vs Target Scale Line */}
-            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+              <div className="p-4 sm:p-5 rounded-xl bg-slate-50/80 border border-slate-200/80 shadow-2xs">
+                <div className="text-xs font-medium uppercase tracking-wider text-slate-400 mb-1">
                   Break-Even Floor (0% Profit)
                 </div>
-                <div className="text-2xl font-semibold text-slate-900 tabular-nums">
+                <div className="text-2xl sm:text-3xl font-normal sm:font-medium text-slate-900 tabular-nums">
                   {outputs.breakEvenRoas !== null ? formatMultiplier(outputs.breakEvenRoas) : 'N/A'}
                 </div>
-                <div className="text-xs text-slate-500 mt-1">
+                <div className="text-xs text-slate-500 mt-1.5 font-normal">
                   Kill Point CPA:{' '}
                   {outputs.grossProfitBeforeAds > 0 ? (
-                    <span className="font-medium text-slate-700">{formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}</span>
+                    <span className="font-medium text-slate-800">{formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}</span>
                   ) : (
-                    <span className="font-medium text-crimson-600">
-                      No viable CPA (pre-ad contribution: {formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)})
+                    <span className="font-semibold text-crimson-600">
+                      No viable CPA (pre-ad: {formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)})
                     </span>
                   )}
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-amber-50/60 border border-amber-200/80">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-amber-700 mb-1">
-                  Target ROAS ({targetMargin}% Net Profit)
+              <div className="p-4 sm:p-5 rounded-xl bg-amber-50/40 border border-amber-200/80 shadow-2xs">
+                <div className="text-xs font-medium uppercase tracking-wider text-amber-800 mb-1">
+                  Target ROAS ({targetMargin}% Net)
                 </div>
-                <div className="text-2xl font-semibold text-amber-700 tabular-nums">
+                <div className="text-2xl sm:text-3xl font-normal sm:font-medium text-amber-900 tabular-nums">
                   {targetMetrics.targetRoas !== null ? formatMultiplier(targetMetrics.targetRoas) : 'N/A'}
                 </div>
-                <div className="text-xs text-amber-800 mt-1">
+                <div className="text-xs text-amber-800 mt-1.5 font-normal">
                   Target Max CPA:{' '}
                   {targetMetrics.targetAllowableCpa !== null ? (
-                    <span className="font-semibold text-amber-900">{formatCurrency(targetMetrics.targetAllowableCpa, currencySymbol)}</span>
+                    <span className="font-semibold text-amber-950">{formatCurrency(targetMetrics.targetAllowableCpa, currencySymbol)}</span>
                   ) : (
                     <span className="font-semibold text-crimson-700">N/A</span>
                   )}
@@ -430,7 +430,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
             </div>
           </div>
 
-          <div className="pt-4 mt-4 border-t border-slate-100 flex flex-col gap-1.5 text-xs text-slate-500 font-light">
+          <div className="pt-4 mt-4 border-t border-slate-100 flex flex-col gap-1.5 text-xs sm:text-sm text-slate-500 font-light">
             <div className="flex items-center justify-between">
               <span>Required net profit per order:</span>
               <span className="font-semibold text-slate-800 tabular-nums">
@@ -438,7 +438,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
               </span>
             </div>
             {targetMetrics.unachievableReason && (
-              <div className="text-[11px] text-amber-900 bg-amber-50/90 border border-amber-200/80 rounded-lg p-2.5 mt-1 leading-relaxed">
+              <div className="text-xs text-amber-900 bg-amber-50/90 border border-amber-200/80 rounded-xl p-3 mt-1 leading-relaxed">
                 <strong>Target Unattainable:</strong> {targetMetrics.unachievableReason}
               </div>
             )}
@@ -446,7 +446,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
         </div>
 
         {/* Right Column: Actionable "Kill or Scale" Ad Rule Verdict */}
-        <div className="lg:col-span-5 bg-[#1B1B1B] text-white rounded-2xl p-6 sm:p-7 shadow-md flex flex-col justify-between border border-[#3D3D3D]">
+        <div className="lg:col-span-5 bg-[#1B1B1B] text-white rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between border border-[#3D3D3D]">
           <div>
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div className="flex items-center space-x-2">
@@ -459,12 +459,12 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
               </div>
             </div>
 
-            <div className="py-5 space-y-3.5 text-xs sm:text-sm">
-              <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
-                <div className="text-slate-400 text-[11px] uppercase tracking-wider mb-1">
+            <div className="py-5 space-y-4 text-xs sm:text-sm">
+              <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div className="text-slate-400 text-xs uppercase tracking-wider mb-1 font-light">
                   Your Current Ad CPA
                 </div>
-                <div className="text-xl font-bold text-white tabular-nums">
+                <div className="text-2xl sm:text-3xl font-normal sm:font-medium text-white tabular-nums">
                   {formatCurrency(inputs.adSpendCpa, currencySymbol)}
                   <span className="text-xs font-normal text-slate-400 ml-2">
                     ({formatMultiplier(outputs.actualRoas)} current ROAS)
@@ -472,7 +472,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
                 </div>
               </div>
 
-              <p className="text-xs text-slate-300 leading-relaxed font-normal">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
                 {adVerdict.recommendation}
               </p>
             </div>
@@ -482,7 +482,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
           <div className="pt-4 border-t border-white/10">
             <button
               onClick={handleCopyMediaPlan}
-              className="w-full py-2.5 px-4 bg-white text-slate-900 hover:bg-slate-100 rounded-xl text-xs font-semibold transition-all flex items-center justify-center space-x-2 active:scale-95 shadow-sm"
+              className="w-full py-3 px-4 bg-white text-slate-900 hover:bg-slate-100 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center space-x-2 active:scale-95 shadow-sm cursor-pointer"
             >
               {copiedPlan ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
               <span>{copiedPlan ? 'Brief Copied to Clipboard!' : 'Copy Media Plan Brief for Team/Client'}</span>
@@ -568,54 +568,54 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
           </div>
         )}
 
-        {/* 4 Simulation Metric Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-6">
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+        {/* 4 Simulation Metric Cards (Clean, Thin, Confident Poppins Numbers) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6">
+          <div className="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 shadow-2xs">
             <div className="text-xs text-slate-400 font-medium uppercase tracking-wider mb-1">
               Required Orders
             </div>
-            <div className="text-2xl font-bold text-slate-900 tabular-nums">
+            <div className="text-2xl sm:text-3xl font-normal sm:font-medium text-slate-900 tabular-nums">
               {simulation ? simulation.estimatedOrders.toLocaleString() : 'N/A'}
             </div>
-            <div className="text-[11px] text-slate-500 mt-1">
+            <div className="text-xs text-slate-500 mt-1 font-normal">
               {simulation ? `~${Math.round(simulation.estimatedOrders / 30)} orders/day` : 'Target ROAS is N/A — projection disabled'}
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div className="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 shadow-2xs">
             <div className="text-xs text-slate-400 font-medium uppercase tracking-wider mb-1">
               Projected Gross Revenue
             </div>
-            <div className="text-2xl font-bold text-slate-900 tabular-nums">
+            <div className="text-2xl sm:text-3xl font-normal sm:font-medium text-slate-900 tabular-nums">
               {simulation ? formatCurrency(simulation.projectedGrossRevenue, currencySymbol) : 'N/A'}
             </div>
-            <div className="text-[11px] text-slate-500 mt-1">
+            <div className="text-xs text-slate-500 mt-1 font-normal">
               {simulation ? `At ${formatMultiplier(simulation.simulatedRoas)} Target ROAS` : 'Target ROAS is N/A — projection disabled'}
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div className="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 shadow-2xs">
             <div className="text-xs text-slate-400 font-medium uppercase tracking-wider mb-1">
               Estimated Net Profit
             </div>
-            <div className="text-2xl font-bold text-slate-900 tabular-nums">
+            <div className="text-2xl sm:text-3xl font-normal sm:font-medium text-slate-900 tabular-nums">
               {simulation ? formatCurrency(simulation.projectedNetProfit, currencySymbol) : 'N/A'}
             </div>
-            <div className="text-[11px] text-slate-500 font-medium mt-1">
-              {simulation ? `${formatPercent(simulation.projectedNetMarginPercent)} Net Profit Margin` : 'Target ROAS is N/A — projection disabled'}
+            <div className="text-xs text-slate-500 font-normal mt-1">
+              {simulation ? `${formatPercent(simulation.projectedNetMarginPercent)} Net Margin` : 'Target ROAS is N/A — projection disabled'}
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div className="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 shadow-2xs">
             <div className="text-xs text-slate-400 font-medium uppercase tracking-wider mb-1">
-              Projected POAS (At Target ROAS)
+              Projected POAS (Target)
             </div>
-            <div className="text-2xl font-bold text-slate-900 tabular-nums">
+            <div className="text-2xl sm:text-3xl font-normal sm:font-medium text-slate-900 tabular-nums">
               {simulation ? formatMultiplier(simulation.poas) : 'N/A'}
             </div>
-            <div className="text-[11px] text-slate-500 mt-1">
+            <div className="text-xs text-slate-500 mt-1 font-light">
               {simulation
-                ? (simulation.poas >= 1.0 ? '≥1.0x (Contribution exceeds ad spend)' : '<1.0x (Ad spend exceeds contribution)')
+                ? (simulation.poas >= 1.0 ? '≥1.0x (Contribution exceeds ads)' : '<1.0x (Ads exceed contribution)')
                 : 'Target ROAS is N/A — projection disabled'}
             </div>
           </div>
@@ -623,8 +623,8 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
 
         {/* Integer Order Volume Notice */}
         {simulation && (
-          <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-start space-x-2 text-[11px] text-slate-500 font-light">
-            <Info className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+          <div className="mt-5 pt-4 border-t border-slate-100 flex items-start space-x-2.5 text-xs text-slate-500 font-light">
+            <Info className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
             <span className="leading-relaxed">
               <strong className="font-semibold text-slate-700">Integer Order Volume Notice:</strong> Modeled planning projection. Volume is derived in whole customer orders ({simulation.estimatedOrders.toLocaleString()} units), causing natural variance ({formatPercent(simulation.projectedNetMarginPercent)} modeled vs. {formatPercent(targetMargin)} target margin) from discrete unit fulfillment rather than continuous fractional orders. Internal calculations retain unrounded contribution values ({formatCurrency(outputs.rawGrossProfitBeforeAds ?? outputs.grossProfitBeforeAds, currencySymbol, 3)} per unit in the default scenario) to prevent cumulative multi-order drift, while displayed financial figures are rounded to two decimal places ({formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)}). Realized margins will vary with ad platform delivery, returns, and operating costs.
             </span>

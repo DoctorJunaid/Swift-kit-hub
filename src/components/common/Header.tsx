@@ -317,10 +317,10 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="sticky top-0 z-50 bg-[#1B1B1B] border-b border-[#3D3D3D] text-white">
       
       {/* 1. Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-4 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 overflow-hidden">
         
         {/* Left: Brand Logo & Desktop Navigation */}
-        <div className="flex items-center space-x-3 sm:space-x-6 xl:space-x-8 min-w-0">
+        <div className="flex items-center space-x-3 sm:space-x-5 xl:space-x-7 min-w-0">
           
           {/* Logo */}
           <a
@@ -334,10 +334,10 @@ export const Header: React.FC<HeaderProps> = ({
               <circle cx="22" cy="16" r="2" fill="#3D3D3D"/>
             </svg>
             <div className="flex flex-col">
-              <span className="text-sm sm:text-lg font-bold tracking-tight text-white leading-tight">
+              <span className="text-sm sm:text-lg font-medium tracking-tight text-white leading-tight">
                 SwiftKitHub
               </span>
-              <span className="text-[10px] text-slate-400 font-medium tracking-wider uppercase hidden sm:inline">
+              <span className="text-[10px] text-slate-400 font-normal tracking-wider uppercase hidden sm:inline">
                 ROAS & Ad Profit Tools
               </span>
             </div>
@@ -346,16 +346,16 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Desktop Nav Items */}
           <nav
             ref={navRef}
-            className="hidden lg:flex items-center space-x-1 xl:space-x-2"
+            className="hidden lg:flex items-center space-x-0.5 xl:space-x-1"
             onMouseLeave={handleMouseLeaveCategories}
           >
             {/* 1. Home */}
             <a
               href="/"
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
                 currentPath === '/'
-                  ? 'text-white bg-white/10'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs'
+                  : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'
               }`}
             >
               Home
@@ -373,10 +373,10 @@ export const Header: React.FC<HeaderProps> = ({
                   setIsSearchFocused(false);
                   setCategoriesOpen(!categoriesOpen);
                 }}
-                className={`flex items-center space-x-1 px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors cursor-pointer ${
-                  categoriesOpen
-                    ? 'text-white bg-white/15'
-                    : 'text-slate-300 hover:text-white hover:bg-white/5'
+                className={`flex items-center space-x-1 px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all cursor-pointer ${
+                  categoriesOpen || (currentPath.startsWith('/category/') && currentPath !== '/category/marketing-advertising-calculators' && currentPath !== '/category/ecommerce-shopify-calculators')
+                    ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs'
+                    : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'
                 }`}
                 aria-expanded={categoriesOpen}
               >
@@ -385,52 +385,64 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             </div>
 
-            {/* 3. ROAS Calculator */}
+            {/* 3. Marketing & Ads (General Category) */}
             <a
-              href="/break-even-roas-calculator"
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors ${
-                currentPath === '/break-even-roas-calculator' || currentPath === '/roas-calculator' || currentPath === '/'
-                  ? 'text-white bg-white/10'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+              href="/category/marketing-advertising-calculators"
+              className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
+                currentPath === '/category/marketing-advertising-calculators' || currentPath === '/meta-ads-profit-calculator' || (currentPath === '/roas-calculator' && currentPath !== '/') || currentPath === '/cpm-cpc-ctr-calculator'
+                  ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs'
+                  : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'
               }`}
             >
-              ROAS Calculator
+              Marketing & Ads
             </a>
 
-            {/* 4. Product Margin */}
+            {/* 4. E-Commerce (General Category) */}
             <a
-              href="/product-margin-calculator"
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors ${
-                currentPath === '/product-margin-calculator'
-                  ? 'text-white bg-white/10'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+              href="/category/ecommerce-shopify-calculators"
+              className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
+                currentPath === '/category/ecommerce-shopify-calculators' || currentPath === '/dropshipping-profit-calculator' || currentPath.includes('tiktok') || currentPath.includes('shopify') || currentPath.includes('etsy') || currentPath.includes('stripe') || currentPath.includes('paypal') || currentPath === '/product-margin-calculator'
+                  ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs'
+                  : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'
               }`}
             >
-              Product Margin
+              E-Commerce
             </a>
 
-            {/* 5. All Tools Directory */}
+            {/* 5. Platform Fees */}
+            <a
+              href="/compare-platform-fees"
+              className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
+                currentPath === '/compare-platform-fees'
+                  ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs'
+                  : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'
+              }`}
+            >
+              Platform Fees
+            </a>
+
+            {/* 6. Formulas Guide (Visible on XL) */}
+            <a
+              href="/ecommerce-formulas-guide"
+              className={`hidden xl:inline-block px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
+                currentPath === '/ecommerce-formulas-guide'
+                  ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs'
+                  : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'
+              }`}
+            >
+              Formulas Guide
+            </a>
+
+            {/* 7. All Tools Directory */}
             <a
               href="/tools"
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
                 currentPath === '/tools'
-                  ? 'text-white bg-white/10'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs'
+                  : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'
               }`}
             >
               All Tools
-            </a>
-
-            {/* 6. Fee Schedules */}
-            <a
-              href="/compare-platform-fees"
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors ${
-                currentPath === '/compare-platform-fees'
-                  ? 'text-white bg-white/10'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              Fee Schedules
             </a>
 
           </nav>
@@ -440,7 +452,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center space-x-1 sm:space-x-3 shrink-0">
           
           {/* Desktop Global Search Bar */}
-          <div ref={searchContainerRef} className="relative hidden md:block w-48 lg:w-60 xl:w-72">
+          <div ref={searchContainerRef} className="relative hidden md:block w-40 lg:w-48 xl:w-60">
             <div className="relative flex items-center">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none" />
               <input
@@ -452,14 +464,19 @@ export const Header: React.FC<HeaderProps> = ({
                   setCategoriesOpen(false);
                   setIsSearchFocused(true);
                 }}
-                placeholder="Search tools... ⌘K"
-                className="w-full bg-[#1B1B1B] text-white placeholder-slate-400 text-xs rounded-xl pl-9 pr-8 py-2 border border-[#3D3D3D] focus:border-white focus:bg-[#1B1B1B] focus:outline-none transition-all"
+                placeholder="Search tools..."
+                className="w-full bg-[#242424] text-white placeholder-slate-400 text-xs rounded-xl pl-9 pr-9 py-2 border border-[#383838] focus:border-slate-400 focus:bg-[#282828] focus:outline-none transition-all font-normal"
               />
+              {!searchQuery && (
+                <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-white/5 border border-white/10 rounded pointer-events-none">
+                  ⌘K
+                </kbd>
+              )}
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 text-slate-400 hover:text-white p-0.5"
+                  className="absolute right-2.5 text-slate-400 hover:text-white p-0.5 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -474,9 +491,9 @@ export const Header: React.FC<HeaderProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.98 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 mt-2 w-80 lg:w-96 bg-[#1B1B1B] border border-[#3D3D3D] rounded-2xl shadow-2xl p-2 z-50 text-xs divide-y divide-[#3D3D3D]"
+                  className="absolute right-0 mt-2 w-80 lg:w-96 bg-[#1B1B1B] border border-[#383838] rounded-2xl shadow-2xl p-2 z-50 text-xs divide-y divide-[#383838]"
                 >
-                  <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                  <div className="px-3 py-1.5 text-[10px] font-medium uppercase tracking-wider text-slate-400 flex items-center justify-between">
                     <span>Search Results ({searchResults.length})</span>
                     <span>Press Esc to close</span>
                   </div>
@@ -498,18 +515,18 @@ export const Header: React.FC<HeaderProps> = ({
                             <div className="flex items-center space-x-2.5">
                               <CategoryHeaderSvg categoryId={category.id} className="w-7 h-7" />
                               <div className="text-left">
-                                <div className="text-white font-medium text-xs group-hover:text-white transition-colors">
+                                <div className="text-white font-normal text-xs group-hover:text-white transition-colors">
                                   {tool.name}
                                 </div>
-                                <div className="text-[10px] text-slate-400">
+                                <div className="text-[10px] text-slate-400 font-normal">
                                   {meta.shortTitle}
                                 </div>
                               </div>
                             </div>
-                            <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
+                            <span className={`text-[9px] font-medium px-2 py-0.5 rounded-full ${
                               tool.status === 'live'
-                                ? 'bg-[#3D3D3D] text-[#FFFFFF] border border-white/20'
-                                : 'bg-[#1B1B1B] text-slate-400 border border-[#3D3D3D]'
+                                ? 'bg-[#2E2E2E] text-white border border-white/20'
+                                : 'bg-[#1B1B1B] text-slate-400 border border-[#383838]'
                             }`}>
                               {tool.status === 'live' ? 'Live' : 'Preview'}
                             </span>
@@ -517,7 +534,7 @@ export const Header: React.FC<HeaderProps> = ({
                         );
                       })
                     ) : (
-                      <div className="p-4 text-center text-slate-400 text-xs">
+                      <div className="p-4 text-center text-slate-400 text-xs font-normal">
                         No tools found matching "{searchQuery}"
                       </div>
                     )}
@@ -536,13 +553,13 @@ export const Header: React.FC<HeaderProps> = ({
                 setIsSearchFocused(false);
                 setCurrencyOpen(!currencyOpen);
               }}
-              className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white hover:bg-[#3D3D3D]/60 transition-colors cursor-pointer border border-[#3D3D3D]"
+              className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl text-xs font-normal text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer border border-[#383838]"
               aria-label="Select Currency"
               aria-expanded={currencyOpen}
             >
               <currentCurrencyObj.Flag className="w-4 h-3 rounded-[2px]" />
-              <span className="font-mono font-bold text-white">{currentCurrencyObj.symbol}</span>
-              <span className="font-medium text-slate-300 hidden sm:inline">{currentCurrencyObj.code}</span>
+              <span className="font-mono font-medium text-white">{currentCurrencyObj.symbol}</span>
+              <span className="font-normal text-slate-300 hidden sm:inline">{currentCurrencyObj.code}</span>
               <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform duration-150 ${currencyOpen ? 'rotate-180' : ''}`} />
             </button>
 
@@ -553,9 +570,9 @@ export const Header: React.FC<HeaderProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.98 }}
                   transition={{ duration: 0.15, ease: 'easeOut' }}
-                  className="absolute right-0 mt-2 w-60 bg-[#1B1B1B] border border-[#3D3D3D] rounded-2xl shadow-2xl p-2 z-50 text-xs text-white divide-y divide-[#3D3D3D]"
+                  className="absolute right-0 mt-2 w-60 bg-[#1B1B1B] border border-[#383838] rounded-2xl shadow-2xl p-2 z-50 text-xs text-white divide-y divide-[#383838]"
                 >
-                  <div className="px-2.5 py-1.5 text-[10px] uppercase font-semibold text-white/80 tracking-wider">
+                  <div className="px-2.5 py-1.5 text-[10px] uppercase font-medium text-slate-400 tracking-wider">
                     Select Currency & Region
                   </div>
                   <div className="pt-1 space-y-0.5">
@@ -572,8 +589,8 @@ export const Header: React.FC<HeaderProps> = ({
                           }}
                           className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-left transition-colors cursor-pointer ${
                             isSelected
-                              ? 'bg-[#3D3D3D] text-white font-semibold border border-white/20'
-                              : 'text-slate-300 hover:bg-[#3D3D3D]/50 hover:text-white font-normal'
+                              ? 'bg-[#2E2E2E] text-white font-medium border border-white/20'
+                              : 'text-slate-300 hover:bg-[#2E2E2E]/50 hover:text-white font-normal'
                           }`}
                         >
                           <div className="flex items-center space-x-2.5">
@@ -650,20 +667,20 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="max-w-7xl mx-auto">
                 
                 {/* Mega Menu Top Kicker Bar */}
-                <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#3D3D3D] text-xs">
+                <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#383838] text-xs">
                   <div className="flex items-center gap-3">
-                    <span className="text-white font-bold tracking-tight">
+                    <span className="text-white font-medium tracking-tight">
                       All 10 Tool Suites
                     </span>
                     <span className="text-slate-500">•</span>
-                    <span className="text-slate-400">
+                    <span className="text-slate-400 font-normal">
                       10 Specialized Suites • 100% Client-Side Privacy
                     </span>
                   </div>
                   <a
                     href="/tools"
                     onClick={() => setCategoriesOpen(false)}
-                    className="text-white hover:text-slate-300 font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="text-white hover:text-slate-300 font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <span>All Tools Directory</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -683,16 +700,16 @@ export const Header: React.FC<HeaderProps> = ({
                       <div key={category.id} className="flex flex-col justify-between text-left group/col">
                         <div>
                           {/* Custom Beautiful SVG Category Header */}
-                          <div className="flex items-start space-x-3 pb-2.5 mb-2.5 border-b border-[#3D3D3D]">
+                          <div className="flex items-start space-x-3 pb-2.5 mb-2.5 border-b border-[#383838]">
                             <CategoryHeaderSvg
                               categoryId={category.id}
                               className="w-9 h-9 group-hover/col:scale-105 transition-transform duration-200"
                             />
                             <div className="min-w-0 flex-1">
-                              <h4 className="text-[12px] font-bold text-white tracking-wider uppercase group-hover/col:text-slate-200 transition-colors leading-snug">
+                              <h4 className="text-[12px] font-medium text-white tracking-wider uppercase group-hover/col:text-slate-200 transition-colors leading-snug">
                                 {meta.shortTitle}
                               </h4>
-                              <p className="text-[11px] text-slate-400 leading-tight mt-0.5 truncate">
+                              <p className="text-[11px] text-slate-400 font-normal leading-tight mt-0.5 truncate">
                                 {meta.tagline}
                               </p>
                             </div>
@@ -705,7 +722,7 @@ export const Header: React.FC<HeaderProps> = ({
                                 <a
                                   href={tool.path}
                                   onClick={() => setCategoriesOpen(false)}
-                                  className="text-[12px] text-slate-300 hover:text-white flex items-center justify-between py-0.5 transition-colors group/item"
+                                  className="text-[12px] text-slate-300 hover:text-white flex items-center justify-between py-0.5 transition-colors group/item font-normal"
                                 >
                                   <span className="truncate pr-1 group-hover/item:text-white">
                                     {tool.name}
@@ -720,7 +737,7 @@ export const Header: React.FC<HeaderProps> = ({
                         <a
                           href={category.path}
                           onClick={() => setCategoriesOpen(false)}
-                          className="inline-flex items-center space-x-1 text-[11px] font-semibold text-slate-400 hover:text-white transition-colors mt-3 pt-2 border-t border-[#3D3D3D]/50 cursor-pointer"
+                          className="inline-flex items-center space-x-1 text-[11px] font-normal text-slate-400 hover:text-white transition-colors mt-3 pt-2 border-t border-[#383838]/60 cursor-pointer"
                         >
                           <span>View all</span>
                           <ArrowRight className="w-3 h-3" />
@@ -772,7 +789,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* If Mobile User is actively searching, show instant search list */}
             {searchQuery.trim() ? (
               <div className="space-y-1">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                <div className="text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-2">
                   Search Results ({searchResults.length})
                 </div>
                 {searchResults.map(({ tool, category }) => {
@@ -782,13 +799,13 @@ export const Header: React.FC<HeaderProps> = ({
                       key={tool.id}
                       href={tool.path}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-left hover:bg-[#3D3D3D]/50"
+                      className="flex items-center justify-between p-3 rounded-xl bg-[#242424] border border-[#383838] text-left hover:bg-[#2E2E2E]"
                     >
                       <div className="flex items-center space-x-3">
                         <CategoryHeaderSvg categoryId={category.id} className="w-8 h-8" />
                         <div>
-                          <div className="text-sm font-semibold text-white">{tool.name}</div>
-                          <div className="text-xs text-slate-400">{meta.shortTitle}</div>
+                          <div className="text-sm font-medium text-white">{tool.name}</div>
+                          <div className="text-xs text-slate-400 font-normal">{meta.shortTitle}</div>
                         </div>
                       </div>
                       <ChevronRight className="w-4 h-4 text-slate-500" />
@@ -802,18 +819,18 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={() => setMobileActiveCategory(null)}
-                  className="flex items-center space-x-2 text-sm font-bold text-white hover:text-slate-300 mb-4 py-1"
+                  className="flex items-center space-x-2 text-sm font-medium text-white hover:text-slate-300 mb-4 py-1 cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back to Categories</span>
                 </button>
 
                 {/* Category Header */}
-                <div className="flex items-center space-x-3 pb-3 mb-3 border-b border-[#3D3D3D]">
+                <div className="flex items-center space-x-3 pb-3 mb-3 border-b border-[#383838]">
                   <CategoryHeaderSvg categoryId={mobileActiveCategory.id} className="w-11 h-11" />
                   <div>
-                    <h3 className="text-base font-bold text-white">{mobileActiveCategory.name}</h3>
-                    <p className="text-xs text-slate-400">{getCategoryMetadata(mobileActiveCategory.id).tagline}</p>
+                    <h3 className="text-base font-medium text-white">{mobileActiveCategory.name}</h3>
+                    <p className="text-xs text-slate-400 font-normal">{getCategoryMetadata(mobileActiveCategory.id).tagline}</p>
                   </div>
                 </div>
 
@@ -824,18 +841,18 @@ export const Header: React.FC<HeaderProps> = ({
                       key={tool.id}
                       href={tool.path}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] hover:bg-[#3D3D3D]/50 text-left"
+                      className="flex items-center justify-between p-3 rounded-xl bg-[#242424] border border-[#383838] hover:bg-[#2E2E2E] text-left"
                     >
                       <div>
-                        <div className="text-sm font-semibold text-white">{tool.name}</div>
-                        <div className="text-xs text-slate-400 line-clamp-1">{tool.description}</div>
+                        <div className="text-sm font-medium text-white">{tool.name}</div>
+                        <div className="text-xs text-slate-400 line-clamp-1 font-normal">{tool.description}</div>
                       </div>
                       {tool.status === 'live' ? (
-                        <span className="text-[10px] font-bold text-[#FFFFFF] bg-[#3D3D3D] border border-white/20 px-2 py-0.5 rounded-full shrink-0">
+                        <span className="text-[10px] font-medium text-white bg-[#2E2E2E] border border-white/20 px-2 py-0.5 rounded-full shrink-0">
                           Live
                         </span>
                       ) : (
-                        <span className="text-[10px] text-slate-500 shrink-0">
+                        <span className="text-[10px] text-slate-500 font-normal shrink-0">
                           Phase 2
                         </span>
                       )}
@@ -847,7 +864,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <a
                   href={mobileActiveCategory.path}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3 bg-[#3D3D3D] hover:bg-[#4D4D4D] text-white font-semibold text-center rounded-xl block mt-4 border border-white/20"
+                  className="w-full py-3 bg-[#2E2E2E] hover:bg-[#383838] text-white font-medium text-center rounded-xl block mt-4 border border-white/20"
                 >
                   View all {mobileActiveCategory.name} →
                 </a>
@@ -857,39 +874,46 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="space-y-4">
                 
                 {/* Quick Navigation Items */}
-                <div className="grid grid-cols-2 gap-2 pb-3 border-b border-[#3D3D3D]">
+                <div className="grid grid-cols-2 gap-2 pb-3 border-b border-[#383838]">
                   <a
                     href="/"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-xs font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
+                    className="p-3 rounded-xl bg-[#242424] border border-[#383838] text-xs font-normal text-white hover:bg-[#2E2E2E] text-center"
                   >
                     Home
                   </a>
                   <a
-                    href="/break-even-roas-calculator"
+                    href="/category/marketing-advertising-calculators"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-xs font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
+                    className="p-3 rounded-xl bg-[#242424] border border-[#383838] text-xs font-normal text-white hover:bg-[#2E2E2E] text-center"
                   >
-                    ROAS Calculator
+                    Marketing & Ads
                   </a>
                   <a
-                    href="/product-margin-calculator"
+                    href="/category/ecommerce-shopify-calculators"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-3 rounded-xl bg-[#1B1B1B] border border-emerald-500/30 text-xs font-semibold text-emerald-300 hover:bg-[#3D3D3D]/50 text-center"
+                    className="p-3 rounded-xl bg-[#242424] border border-[#383838] text-xs font-normal text-white hover:bg-[#2E2E2E] text-center"
                   >
-                    Product Margin
+                    E-Commerce
                   </a>
                   <a
                     href="/compare-platform-fees"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-xs font-semibold text-white hover:bg-[#3D3D3D]/50 text-center"
+                    className="p-3 rounded-xl bg-[#242424] border border-[#383838] text-xs font-normal text-white hover:bg-[#2E2E2E] text-center"
                   >
-                    Fee Schedules
+                    Platform Fees
+                  </a>
+                  <a
+                    href="/ecommerce-formulas-guide"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="col-span-2 p-2.5 rounded-xl bg-[#242424] border border-[#383838] text-xs font-normal text-slate-300 hover:text-white hover:bg-[#2E2E2E] text-center"
+                  >
+                    Formulas & Guide →
                   </a>
                   <a
                     href="/tools"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="col-span-2 p-2.5 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#3D3D3D]/50 text-center"
+                    className="col-span-2 p-2.5 rounded-xl bg-[#242424] border border-[#383838] text-xs font-medium text-white hover:bg-[#2E2E2E] text-center"
                   >
                     All 10 Tool Suites Directory →
                   </a>
@@ -897,7 +921,7 @@ export const Header: React.FC<HeaderProps> = ({
 
                 {/* Category Drilldown List */}
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-2">
                     Browse Categories
                   </div>
                   <div className="space-y-1.5">
@@ -907,13 +931,13 @@ export const Header: React.FC<HeaderProps> = ({
                           key={category.id}
                           type="button"
                           onClick={() => setMobileActiveCategory(category)}
-                          className="w-full flex items-center justify-between p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] hover:bg-[#3D3D3D]/50 transition-colors cursor-pointer text-left"
+                          className="w-full flex items-center justify-between p-3 rounded-xl bg-[#242424] border border-[#383838] hover:bg-[#2E2E2E] transition-colors cursor-pointer text-left"
                         >
                           <div className="flex items-center space-x-3">
                             <CategoryHeaderSvg categoryId={category.id} className="w-9 h-9" />
                             <div>
-                              <div className="text-sm font-semibold text-white">{category.name}</div>
-                              <div className="text-[11px] text-slate-400">{category.tools.length} Tools</div>
+                              <div className="text-sm font-medium text-white">{category.name}</div>
+                              <div className="text-[11px] text-slate-400 font-normal">{category.tools.length} Tools</div>
                             </div>
                           </div>
                           <ChevronRight className="w-4 h-4 text-slate-500" />
@@ -924,8 +948,8 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
 
                 {/* Mobile Drawer Footer Trust Badge */}
-                <div className="pt-4 mt-4 border-t border-[#3D3D3D]">
-                  <div className="p-3 rounded-xl bg-[#1B1B1B] border border-[#3D3D3D] text-[11px] text-slate-400 text-center leading-tight">
+                <div className="pt-4 mt-4 border-t border-[#383838]">
+                  <div className="p-3 rounded-xl bg-[#242424] border border-[#383838] text-[11px] text-slate-400 text-center leading-tight font-normal">
                     100% In-Browser Execution. Zero Cloud Storage.
                   </div>
                 </div>

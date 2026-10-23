@@ -43,9 +43,9 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
-        mono: ['Inter', 'ui-monospace', 'monospace'],
-        display: ['Montserrat', 'Inter', 'sans-serif'],
+        sans: ['Poppins', 'sans-serif'],
+        display: ['Poppins', 'sans-serif'],
+        mono: ['Poppins', 'sans-serif'],
       },
       boxShadow: {
         'subtle': '0 1px 2px rgba(15, 23, 42, 0.04)',

@@ -136,7 +136,7 @@ export const App: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F0F2F5] text-slate-900 font-sans antialiased selection:bg-orange-100 selection:text-orange-900">
+    <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased selection:bg-orange-100 selection:text-orange-900">
       {/* 1. Minimalist Top Utility Header */}
       <Header
         currentPath={currentPath}
@@ -200,18 +200,18 @@ export const App: React.FC = () => {
                 return (
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-slate-200">
                     <div className="flex-1 min-w-0">
-                      <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                      <h1 className="text-2xl sm:text-3xl md:text-4xl font-medium text-slate-900 tracking-tight leading-tight font-sans">
                         <span>{titleMain}</span>
                         {titleSub && (
                           <>
                             <span className="text-slate-300 font-light mx-2.5 hidden sm:inline">—</span>
-                            <span className="text-slate-600 font-semibold text-lg sm:text-2xl block sm:inline mt-1 sm:mt-0">
+                            <span className="text-slate-500 font-normal text-lg sm:text-2xl block sm:inline mt-1 sm:mt-0">
                               {titleSub}
                             </span>
                           </>
                         )}
                       </h1>
-                      <p className="text-sm sm:text-base text-slate-600 font-normal mt-2.5 max-w-3xl leading-relaxed">
+                      <p className="text-sm sm:text-base md:text-lg text-slate-500 font-light mt-2.5 max-w-3xl leading-relaxed font-sans">
                         {activeRoute.subtitle}
                       </p>
                     </div>

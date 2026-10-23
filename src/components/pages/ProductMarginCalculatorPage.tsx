@@ -312,41 +312,41 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
         </div>
       </div>
 
-      {/* 3. MASTER CALCULATOR CARD */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+      {/* 3. MASTER CALCULATOR CARD (Clean Poppins Typography & Spaceship Spacing) */}
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         
         {/* Solver Mode Navigation Tabs */}
-        <div className="bg-slate-50/80 px-4 pt-3 border-b border-slate-200">
-          <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2">
+        <div className="bg-slate-50/80 px-6 pt-5 pb-4 border-b border-slate-200">
+          <div className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2.5">
             Calculation Mode:
           </div>
-          <div className="flex flex-wrap gap-2 pb-3">
+          <div className="flex flex-wrap gap-2.5">
             <button
               onClick={() => handleModeChange('cost-and-price')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shadow-2xs ${
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all shadow-2xs cursor-pointer ${
                 mode === 'cost-and-price'
                   ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                  : 'bg-white text-slate-700 hover:text-slate-950 border border-slate-200'
               }`}
             >
               Mode 1: Cost & Selling Price
             </button>
             <button
               onClick={() => handleModeChange('cost-and-margin')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shadow-2xs ${
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all shadow-2xs cursor-pointer ${
                 mode === 'cost-and-margin'
                   ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                  : 'bg-white text-slate-700 hover:text-slate-950 border border-slate-200'
               }`}
             >
               Mode 2: Find Price from Target Margin %
             </button>
             <button
               onClick={() => handleModeChange('cost-and-markup')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shadow-2xs ${
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all shadow-2xs cursor-pointer ${
                 mode === 'cost-and-markup'
                   ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                  : 'bg-white text-slate-700 hover:text-slate-950 border border-slate-200'
               }`}
             >
               Mode 3: Find Price from Target Markup %
@@ -355,21 +355,21 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
         </div>
 
         {/* Inputs & Hero Display Split */}
-        <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
           
           {/* Left Column: Direct Inputs (7 Cols) */}
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-7 space-y-6">
             
             {/* Primary Inputs Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               
               {/* Input: Cost of Goods (COGS) */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5">
                   Product Cost (COGS)
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-medium text-sm">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-light text-base">
                     {currencySymbol}
                   </span>
                   <input
@@ -381,10 +381,10 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
                       setRawCost(e.target.value);
                       updateUrlParams('cost', e.target.value);
                     }}
-                    className="w-full pl-8 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-base font-semibold text-slate-800 shadow-2xs focus:ring-2 focus:ring-slate-900 focus:outline-none tabular-nums"
+                    className="w-full pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 shadow-2xs focus:ring-2 focus:ring-slate-900 focus:outline-none tabular-nums"
                   />
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-xs text-slate-500 mt-1.5 font-light">
                   Manufacturing, supplier wholesale, or purchase price.
                 </p>
               </div>
@@ -392,11 +392,11 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
               {/* Dynamic Second Input depending on Mode */}
               {mode === 'cost-and-price' && (
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5">
                     Selling Price (Retail)
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-medium text-sm">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-light text-base">
                       {currencySymbol}
                     </span>
                     <input
@@ -408,10 +408,10 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
                         setRawPrice(e.target.value);
                         updateUrlParams('price', e.target.value);
                       }}
-                      className="w-full pl-8 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-base font-semibold text-slate-800 shadow-2xs focus:ring-2 focus:ring-slate-900 focus:outline-none tabular-nums"
+                      className="w-full pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 shadow-2xs focus:ring-2 focus:ring-slate-900 focus:outline-none tabular-nums"
                     />
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <p className="text-xs text-slate-500 mt-1.5 font-light">
                     Customer checkout or catalogue sticker price.
                   </p>
                 </div>
@@ -419,11 +419,11 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
 
               {mode === 'cost-and-margin' && (
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5">
                     Desired Profit Margin %
                   </label>
                   <div className="relative">
-                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 font-medium text-sm">
+                    <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-light text-base">
                       %
                     </span>
                     <input
@@ -436,10 +436,10 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
                         setRawTargetMargin(e.target.value);
                         updateUrlParams('margin', e.target.value);
                       }}
-                      className="w-full pl-3 pr-8 py-2 bg-white border border-slate-200 rounded-lg text-base font-semibold text-slate-800 shadow-2xs focus:ring-2 focus:ring-slate-900 focus:outline-none tabular-nums"
+                      className="w-full pl-4 pr-9 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 shadow-2xs focus:ring-2 focus:ring-slate-900 focus:outline-none tabular-nums"
                     />
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <p className="text-xs text-slate-500 mt-1.5 font-light">
                     Profit as percentage of selling price (e.g. 50%).
                   </p>
                 </div>
@@ -447,11 +447,11 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
 
               {mode === 'cost-and-markup' && (
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5">
                     Desired Markup %
                   </label>
                   <div className="relative">
-                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 font-medium text-sm">
+                    <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-light text-base">
                       %
                     </span>
                     <input
@@ -463,10 +463,10 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
                         setRawTargetMarkup(e.target.value);
                         updateUrlParams('markup', e.target.value);
                       }}
-                      className="w-full pl-3 pr-8 py-2 bg-white border border-slate-200 rounded-lg text-base font-semibold text-slate-800 shadow-2xs focus:ring-2 focus:ring-slate-900 focus:outline-none tabular-nums"
+                      className="w-full pl-4 pr-9 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 shadow-2xs focus:ring-2 focus:ring-slate-900 focus:outline-none tabular-nums"
                     />
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <p className="text-xs text-slate-500 mt-1.5 font-light">
                     Percentage added to cost price (e.g. 100% doubles cost).
                   </p>
                 </div>
@@ -475,8 +475,8 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
 
             {/* Quick Margin Preset Chips for Target Margin Mode */}
             {mode === 'cost-and-margin' && (
-              <div className="flex items-center space-x-1.5 pt-1">
-                <span className="text-[11px] font-medium text-slate-500">Quick Margins:</span>
+              <div className="flex items-center space-x-2 pt-1">
+                <span className="text-xs font-medium text-slate-500">Quick Margins:</span>
                 {[20, 30, 40, 50, 60, 75].map(m => (
                   <button
                     key={m}
@@ -484,7 +484,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
                       setRawTargetMargin(m.toString());
                       updateUrlParams('margin', m.toString());
                     }}
-                    className={`px-2 py-0.5 rounded text-[11px] font-semibold border transition-colors ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                       parseFloat(rawTargetMargin) === m
                         ? 'bg-slate-900 text-white border-slate-900'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -498,8 +498,8 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
 
             {/* Quick Markup Preset Chips for Target Markup Mode */}
             {mode === 'cost-and-markup' && (
-              <div className="flex items-center space-x-1.5 pt-1">
-                <span className="text-[11px] font-medium text-slate-500">Quick Markups:</span>
+              <div className="flex items-center space-x-2 pt-1">
+                <span className="text-xs font-medium text-slate-500">Quick Markups:</span>
                 {[25, 50, 66.7, 100, 150, 300].map(mk => (
                   <button
                     key={mk}
@@ -507,7 +507,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
                       setRawTargetMarkup(mk.toString());
                       updateUrlParams('markup', mk.toString());
                     }}
-                    className={`px-2 py-0.5 rounded text-[11px] font-semibold border transition-colors ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                       parseFloat(rawTargetMarkup) === mk
                         ? 'bg-slate-900 text-white border-slate-900'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -722,12 +722,12 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
           </div>
 
           {/* Right Column: Hero Metrics Scorecard (5 Cols) */}
-          <div className="lg:col-span-5 bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200 flex flex-col justify-between space-y-4">
+          <div className="lg:col-span-5 bg-slate-50/70 rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-col justify-between space-y-5">
             
             {/* Top Scorecard Header */}
             <div>
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
-                <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+              <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
+                <span className="text-sm font-semibold text-slate-900 font-sans">
                   Calculated Economics
                 </span>
                 <span className="text-xs font-medium text-slate-500">
@@ -736,56 +736,56 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
               </div>
 
               {/* Primary Output: Selling Price */}
-              <div className="pt-3 pb-2">
-                <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">
+              <div className="pt-4 pb-2">
+                <div className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">
                   Target Selling Price
                 </div>
-                <div className="text-3xl font-extrabold text-slate-900 tracking-tight tabular-nums">
+                <div className="text-3xl sm:text-4xl font-normal sm:font-medium text-slate-900 tracking-tight tabular-nums">
                   {formatCurrency(effectivePrice, currencySymbol)}
                 </div>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Cost: {formatCurrency(cost, currencySymbol)} • Profit per unit: {formatCurrency(metrics.grossProfit, currencySymbol)}
+                <p className="text-xs sm:text-sm text-slate-500 mt-1 font-normal">
+                  Cost: {formatCurrency(cost, currencySymbol)} / Profit per unit: {formatCurrency(metrics.grossProfit, currencySymbol)}
                 </p>
               </div>
 
               {/* Two-Column Core Metric Tiles */}
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="bg-white p-3 rounded-lg border border-slate-200 shadow-2xs">
-                  <div className="text-[11px] font-semibold text-slate-500 uppercase">Gross Margin</div>
-                  <div className="text-xl font-bold text-slate-900 tabular-nums mt-0.5">
+              <div className="grid grid-cols-2 gap-3.5 pt-3">
+                <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs">
+                  <div className="text-xs font-medium uppercase tracking-wider text-slate-400">Gross Margin</div>
+                  <div className="text-2xl sm:text-3xl font-normal sm:font-medium text-slate-900 tabular-nums mt-1">
                     {formatPercent(metrics.grossMarginPercent)}
                   </div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">
-                    (Profit ÷ Selling Price)
+                  <div className="text-xs text-slate-400 mt-1 font-light">
+                    (Profit / Selling Price)
                   </div>
                 </div>
 
-                <div className="bg-white p-3 rounded-lg border border-slate-200 shadow-2xs">
-                  <div className="text-[11px] font-semibold text-slate-500 uppercase">Markup</div>
-                  <div className="text-xl font-bold text-slate-900 tabular-nums mt-0.5">
+                <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs">
+                  <div className="text-xs font-medium uppercase tracking-wider text-slate-400">Markup</div>
+                  <div className="text-2xl sm:text-3xl font-normal sm:font-medium text-slate-900 tabular-nums mt-1">
                     {formatPercent(metrics.markupPercent)}
                   </div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">
-                    (Profit ÷ Cost Price)
+                  <div className="text-xs text-slate-400 mt-1 font-light">
+                    (Profit / Cost Price)
                   </div>
                 </div>
               </div>
 
               {/* Advanced Net Profit Display if enabled */}
               {showAdvancedCosts && (
-                <div className="mt-3 p-3 bg-white rounded-lg border border-slate-200 shadow-2xs">
+                <div className="mt-4 p-4 bg-white rounded-xl border border-slate-200/80 shadow-2xs">
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="text-[11px] font-semibold text-slate-500 uppercase">Net Profit (Post-Fulfillment & Ads)</div>
-                      <div className="text-lg font-bold text-emerald-600 tabular-nums mt-0.5">
+                      <div className="text-xs font-medium uppercase tracking-wider text-slate-400">Net Profit (Post-Fulfillment & Ads)</div>
+                      <div className="text-xl sm:text-2xl font-normal sm:font-medium text-emerald-600 tabular-nums mt-1">
                         {formatCurrency(metrics.netProfit, currencySymbol)}{' '}
-                        <span className="text-xs font-semibold text-slate-500">
+                        <span className="text-xs font-normal text-slate-500">
                           ({formatPercent(metrics.netMarginPercent)} net)
                         </span>
                       </div>
                     </div>
                   </div>
-                  <div className="text-[10px] text-slate-400 mt-1">
+                  <div className="text-xs text-slate-400 mt-1 font-light">
                     Total landed cost: {formatCurrency(metrics.totalVariableCost, currencySymbol)}
                   </div>
                 </div>
@@ -793,11 +793,11 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
 
               {/* Overhead & Volume Break-Even Summary if enabled */}
               {showOverhead && monthlyOverhead > 0 && (
-                <div className="mt-3 p-3 bg-white rounded-lg border border-slate-200 shadow-2xs">
+                <div className="mt-4 p-4 bg-white rounded-xl border border-slate-200/80 shadow-2xs">
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="text-[11px] font-semibold text-slate-500 uppercase">Volume Break-Even</div>
-                      <div className="text-lg font-bold text-slate-900 tabular-nums mt-0.5">
+                      <div className="text-xs font-medium uppercase tracking-wider text-slate-400">Volume Break-Even</div>
+                      <div className="text-xl font-medium text-slate-900 tabular-nums mt-1">
                         {metrics.breakEvenUnits !== null ? (
                           <>
                             {metrics.breakEvenUnits}{' '}
@@ -809,13 +809,13 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-[11px] font-semibold text-slate-500 uppercase">Projected Net</div>
-                      <div className={`text-base font-bold tabular-nums mt-0.5 ${metrics.projectedMonthlyNetProfit >= 0 ? 'text-slate-900' : 'text-rose-600'}`}>
+                      <div className="text-xs font-medium uppercase tracking-wider text-slate-400">Projected Net</div>
+                      <div className={`text-lg font-medium tabular-nums mt-1 ${metrics.projectedMonthlyNetProfit >= 0 ? 'text-slate-900' : 'text-rose-600'}`}>
                         {formatCurrency(metrics.projectedMonthlyNetProfit, currencySymbol)}
                       </div>
                     </div>
                   </div>
-                  <div className="text-[10px] text-slate-400 mt-1">
+                  <div className="text-xs text-slate-400 mt-1 font-light">
                     Monthly Revenue: {formatCurrency(metrics.projectedMonthlyRevenue, currencySymbol)} @ {monthlyUnits} units
                   </div>
                 </div>
@@ -823,11 +823,11 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
             </div>
 
             {/* Bottom Quick Insight Callout */}
-            <div className="bg-white/80 p-3 rounded-lg border border-slate-200 text-xs text-slate-600 leading-relaxed">
-              <div className="flex items-start space-x-2">
+            <div className="bg-white p-4 rounded-xl border border-slate-200/80 text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
+              <div className="flex items-start space-x-2.5">
                 <Info className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                 <span>
-                  <strong>Multiplier:</strong> Selling price is{' '}
+                  <strong className="font-medium text-slate-800">Multiplier:</strong> Selling price is{' '}
                   <span className="font-semibold text-slate-900">
                     {(effectivePrice / (cost || 1)).toFixed(2)}x
                   </span>{' '}
@@ -845,13 +845,13 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
         </div>
 
         {/* Visual Revenue Allocation Bar */}
-        <div className="px-4 sm:px-6 py-4 bg-slate-50/70 border-t border-slate-200">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-700 mb-2">
+        <div className="px-6 sm:px-8 py-5 bg-slate-50/70 border-t border-slate-200">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-700 mb-2.5">
             <span>Visual Selling Price Allocation</span>
             <span className="font-mono text-slate-500">{formatCurrency(effectivePrice, currencySymbol)} (100%)</span>
           </div>
 
-          <div className="w-full h-4 rounded-full overflow-hidden flex bg-slate-200">
+          <div className="w-full h-3 rounded-full overflow-hidden flex bg-slate-200">
             <div
               style={{ width: `${costPct}%` }}
               className="bg-slate-700 transition-all duration-300"
@@ -887,32 +887,32 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2.5 text-[11px] text-slate-600">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3 text-xs text-slate-600 font-normal">
             <span className="flex items-center">
-              <span className="w-2.5 h-2.5 rounded-sm bg-slate-700 mr-1.5" />
+              <span className="w-3.5 h-1.5 rounded-xs bg-slate-700 mr-2" />
               COGS ({costPct.toFixed(1)}%)
             </span>
             {fulfillmentPct > 0 && (
               <span className="flex items-center">
-                <span className="w-2.5 h-2.5 rounded-sm bg-blue-500 mr-1.5" />
+                <span className="w-3.5 h-1.5 rounded-xs bg-blue-500 mr-2" />
                 Shipping & Packaging ({fulfillmentPct.toFixed(1)}%)
               </span>
             )}
             {processingPct > 0 && (
               <span className="flex items-center">
-                <span className="w-2.5 h-2.5 rounded-sm bg-amber-500 mr-1.5" />
+                <span className="w-3.5 h-1.5 rounded-xs bg-amber-500 mr-2" />
                 Processing ({processingPct.toFixed(1)}%)
               </span>
             )}
             {marketingPct > 0 && (
               <span className="flex items-center">
-                <span className="w-2.5 h-2.5 rounded-sm bg-purple-500 mr-1.5" />
+                <span className="w-3.5 h-1.5 rounded-xs bg-purple-500 mr-2" />
                 Marketing ({marketingPct.toFixed(1)}%)
               </span>
             )}
             {netProfitPct > 0 && (
               <span className="flex items-center font-semibold text-emerald-700">
-                <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500 mr-1.5" />
+                <span className="w-3.5 h-1.5 rounded-xs bg-emerald-500 mr-2" />
                 Net Profit ({netProfitPct.toFixed(1)}%)
               </span>
             )}
