@@ -54,11 +54,15 @@ export const App: React.FC = () => {
       const handlePopState = () => {
         const newPath = window.location.pathname.replace(/\/$/, '') || '/';
         setCurrentPath(newPath);
+        window.scrollTo({ top: 0, behavior: 'instant' });
       };
       window.addEventListener('popstate', handlePopState);
 
       // Intercept local internal anchor clicks for instant SPA routing
       const handleAnchorClick = (e: MouseEvent) => {
+        // Allow default browser behavior for modifier keys (Cmd/Ctrl/Shift/Alt/middle click)
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
         const target = (e.target as HTMLElement).closest('a');
         if (!target) return;
         const href = target.getAttribute('href');
@@ -76,15 +80,24 @@ export const App: React.FC = () => {
           return;
         }
 
-        // Intercept root-relative URLs
-        if (href.startsWith('/')) {
-          e.preventDefault();
-          const cleanPath = href.split('#')[0].replace(/\/$/, '') || '/';
-          if (cleanPath !== window.location.pathname.replace(/\/$/, '') || '') {
-            window.history.pushState({}, '', href);
-            setCurrentPath(cleanPath);
-            window.scrollTo({ top: 0, behavior: 'instant' });
+        try {
+          const url = new URL(href, window.location.origin);
+          // Only handle internal same-origin URLs
+          if (url.origin === window.location.origin) {
+            e.preventDefault();
+            const cleanPath = url.pathname.replace(/\/$/, '') || '/';
+            const currentCleanPath = window.location.pathname.replace(/\/$/, '') || '/';
+            const isDifferentPath = cleanPath !== currentCleanPath;
+            const isDifferentSearch = url.search !== window.location.search;
+
+            if (isDifferentPath || isDifferentSearch) {
+              window.history.pushState({}, '', url.pathname + url.search + url.hash);
+              setCurrentPath(cleanPath);
+              window.scrollTo({ top: 0, behavior: 'instant' });
+            }
           }
+        } catch {
+          // If URL parsing fails, fallback to default navigation
         }
       };
 

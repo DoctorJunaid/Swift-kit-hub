@@ -300,6 +300,15 @@ export const Header: React.FC<HeaderProps> = ({
     };
   }, []);
 
+  // Auto-close any open menus, drawers, and search states on navigation or browser back/forward
+  useEffect(() => {
+    setCategoriesOpen(false);
+    setMobileMenuOpen(false);
+    setMobileActiveCategory(null);
+    setIsSearchFocused(false);
+    setSearchQuery('');
+  }, [currentPath]);
+
   const handleMouseEnterCategories = () => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     setCurrencyOpen(false);
@@ -317,7 +326,7 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="sticky top-0 z-50 bg-[#1B1B1B] border-b border-[#3D3D3D] text-white">
       
       {/* 1. Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3 sm:gap-6 relative">
         
         {/* Left: Brand Logo & Desktop Navigation */}
         <div className="flex items-center space-x-3 sm:space-x-5 xl:space-x-7 min-w-0">
@@ -346,7 +355,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Desktop Nav Items */}
           <nav
             ref={navRef}
-            className="hidden lg:flex items-center space-x-0.5 xl:space-x-1"
+            className="hidden lg:flex items-center space-x-1"
             onMouseLeave={handleMouseLeaveCategories}
           >
             {/* 1. Home */}
@@ -374,7 +383,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setCategoriesOpen(!categoriesOpen);
                 }}
                 className={`flex items-center space-x-1 px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all cursor-pointer ${
-                  categoriesOpen || (currentPath.startsWith('/category/') && currentPath !== '/category/marketing-advertising-calculators' && currentPath !== '/category/ecommerce-shopify-calculators')
+                  categoriesOpen || currentPath.startsWith('/category/')
                     ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs'
                     : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'
                 }`}
@@ -385,31 +394,7 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             </div>
 
-            {/* 3. Marketing & Ads (General Category) */}
-            <a
-              href="/category/marketing-advertising-calculators"
-              className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
-                currentPath === '/category/marketing-advertising-calculators' || currentPath === '/meta-ads-profit-calculator' || (currentPath === '/roas-calculator' && currentPath !== '/') || currentPath === '/cpm-cpc-ctr-calculator'
-                  ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs'
-                  : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'
-              }`}
-            >
-              Marketing & Ads
-            </a>
-
-            {/* 4. E-Commerce (General Category) */}
-            <a
-              href="/category/ecommerce-shopify-calculators"
-              className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
-                currentPath === '/category/ecommerce-shopify-calculators' || currentPath === '/dropshipping-profit-calculator' || currentPath.includes('tiktok') || currentPath.includes('shopify') || currentPath.includes('etsy') || currentPath.includes('stripe') || currentPath.includes('paypal') || currentPath === '/product-margin-calculator'
-                  ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs'
-                  : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'
-              }`}
-            >
-              E-Commerce
-            </a>
-
-            {/* 5. Platform Fees */}
+            {/* 3. Platform Fees */}
             <a
               href="/compare-platform-fees"
               className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
@@ -421,19 +406,7 @@ export const Header: React.FC<HeaderProps> = ({
               Platform Fees
             </a>
 
-            {/* 6. Formulas Guide (Visible on XL) */}
-            <a
-              href="/ecommerce-formulas-guide"
-              className={`hidden xl:inline-block px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
-                currentPath === '/ecommerce-formulas-guide'
-                  ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs'
-                  : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'
-              }`}
-            >
-              Formulas Guide
-            </a>
-
-            {/* 7. All Tools Directory */}
+            {/* 4. All Tools Directory */}
             <a
               href="/tools"
               className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
@@ -881,20 +854,6 @@ export const Header: React.FC<HeaderProps> = ({
                     className="p-3 rounded-xl bg-[#242424] border border-[#383838] text-xs font-normal text-white hover:bg-[#2E2E2E] text-center"
                   >
                     Home
-                  </a>
-                  <a
-                    href="/category/marketing-advertising-calculators"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="p-3 rounded-xl bg-[#242424] border border-[#383838] text-xs font-normal text-white hover:bg-[#2E2E2E] text-center"
-                  >
-                    Marketing & Ads
-                  </a>
-                  <a
-                    href="/category/ecommerce-shopify-calculators"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="p-3 rounded-xl bg-[#242424] border border-[#383838] text-xs font-normal text-white hover:bg-[#2E2E2E] text-center"
-                  >
-                    E-Commerce
                   </a>
                   <a
                     href="/compare-platform-fees"
