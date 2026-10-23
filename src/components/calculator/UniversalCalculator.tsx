@@ -130,14 +130,12 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
     });
   };
 
-  // Track calculator usage with debounce
+  // Track calculator usage with debounce (privacy-preserving: only tool slug is recorded, zero sensitive financial figures)
   useEffect(() => {
     debouncedTrackCalculation('calculator_used', {
       tool_slug: route.slug,
-      net_margin_pct: outputs.netMarginPercent,
-      price: inputs.price,
     });
-  }, [inputs, outputs.netMarginPercent, route.slug]);
+  }, [route.slug]);
 
   // Handle Numeric / Slider Input Changes
   const handleInputChange = (field: keyof CalculatorInputs, value: number) => {

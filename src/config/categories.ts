@@ -7,6 +7,7 @@ export interface ToolItem {
   status: 'live' | 'coming-soon';
   badge?: string;
   estimatedTime?: string; // e.g. "Q4 2026" or "Coming Soon"
+  keywords?: string[];
 }
 
 export interface CategoryDefinition {
@@ -37,7 +38,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         path: '/roas-calculator',
         description: 'Calculate target return on ad spend and revenue generated from advertising budgets.',
         status: 'live',
-        badge: 'Live Tool'
+        badge: 'Live Tool',
+        keywords: ['roas', 'ad spend', 'cpa', 'return on ad spend', 'advertising profit', 'target roas', 'media buying']
       },
       {
         id: 'break-even-roas',
@@ -46,7 +48,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         path: '/',
         description: 'Find the exact minimum ROAS floor needed to not lose money after COGS and fees.',
         status: 'live',
-        badge: 'Live Tool'
+        badge: 'Live Tool',
+        keywords: ['break even', 'roas floor', 'kill point', 'zero profit', 'cogs', 'poas', 'margin defense', 'breakeven']
       },
       {
         id: 'cpm-cpc-ctr',
@@ -55,7 +58,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         path: '/cpm-cpc-ctr-calculator',
         description: 'Interlock impressions, clicks, click-through rates, and acquisition costs.',
         status: 'live',
-        badge: 'Live Tool'
+        badge: 'Live Tool',
+        keywords: ['cpm', 'cpc', 'ctr', 'click through rate', 'impressions', 'clicks', 'ad metrics', 'cost per click']
       },
       {
         id: 'cpa-cost-per-lead',
@@ -64,6 +68,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         path: '/cpa-cost-per-lead-calculator',
         description: 'Calculate target cost per acquisition and maximum allowable lead generation cost.',
         status: 'coming-soon',
+        keywords: ['cpa', 'cpl', 'cost per lead', 'lead generation', 'customer acquisition'],
         estimatedTime: 'Phase 2'
       },
       {
@@ -248,6 +253,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         path: '/merge-split-pdf',
         description: 'Combine multiple PDF files or extract pages into separate documents.',
         status: 'coming-soon',
+        keywords: ['merge pdf', 'combine pdf', 'split pdf'],
         estimatedTime: 'Phase 3'
       },
       {
@@ -257,6 +263,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         path: '/compress-pdf',
         description: 'Reduce PDF file size without degrading visual document readability.',
         status: 'coming-soon',
+        keywords: ['compress pdf', 'reduce pdf', 'shrink pdf', 'pdf size'],
         estimatedTime: 'Phase 3'
       },
       {
@@ -303,6 +310,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         path: '/serp-preview',
         description: 'Simulate Google search desktop and mobile snippet appearance and pixel widths.',
         status: 'coming-soon',
+        keywords: ['serp preview', 'google search preview', 'meta title', 'meta description'],
         estimatedTime: 'Phase 4'
       },
       {
@@ -312,6 +320,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         path: '/open-graph-preview',
         description: 'Preview how URLs render on Twitter/X, Facebook, LinkedIn, and Slack.',
         status: 'coming-soon',
+        keywords: ['open graph', 'og image', 'social card preview', 'twitter card'],
         estimatedTime: 'Phase 4'
       },
       {
@@ -376,6 +385,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         path: '/image-compressor',
         description: 'Compress PNG and JPG images with zero quality degradation in browser.',
         status: 'coming-soon',
+        keywords: ['compress image', 'shrink photo', 'reduce image size', 'tinypng', 'optimize image'],
         estimatedTime: 'Phase 4'
       },
       {
@@ -385,6 +395,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         path: '/image-resizer',
         description: 'Resize images by pixel dimensions or percentages with aspect-ratio lock.',
         status: 'coming-soon',
+        keywords: ['resize image', 'scale image', 'dimensions', 'crop photo'],
         estimatedTime: 'Phase 4'
       },
       {
@@ -641,6 +652,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         path: '/word-counter',
         description: 'Count words, characters, sentences, paragraphs, and reading time in real-time.',
         status: 'coming-soon',
+        keywords: ['word count', 'character count', 'reading time', 'text length'],
         estimatedTime: 'Phase 6'
       },
       {
@@ -705,6 +717,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         path: '/qr-code-generator',
         description: 'Create custom QR codes for URLs, WiFi access, and contact cards instantly.',
         status: 'coming-soon',
+        keywords: ['qr code', 'generate qr', 'custom qr'],
         estimatedTime: 'Phase 6'
       },
       {

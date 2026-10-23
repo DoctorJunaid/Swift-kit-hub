@@ -235,7 +235,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   const currentCurrencyObj = currencies.find(c => c.code === currency) || currencies[0];
 
-  // Flattened searchable tools
+  // Flattened searchable tools with keyword matching & live tool prioritization
   const searchResults = useMemo(() => {
     if (!searchQuery.trim()) return [];
     const q = searchQuery.toLowerCase().trim();
@@ -243,19 +243,25 @@ export const Header: React.FC<HeaderProps> = ({
 
     for (const cat of CATEGORIES) {
       for (const t of cat.tools) {
+        const matchesKeyword = t.keywords && t.keywords.some(k => k.toLowerCase().includes(q) || q.includes(k.toLowerCase()));
         if (
           t.name.toLowerCase().includes(q) ||
           t.description.toLowerCase().includes(q) ||
           t.slug.toLowerCase().includes(q) ||
-          cat.name.toLowerCase().includes(q)
+          cat.name.toLowerCase().includes(q) ||
+          matchesKeyword
         ) {
           results.push({ tool: t, category: cat });
-          if (results.length >= 10) break;
         }
       }
-      if (results.length >= 10) break;
     }
-    return results;
+    // Sort so live tools appear before coming-soon tools in search dropdown
+    results.sort((a, b) => {
+      if (a.tool.status === 'live' && b.tool.status !== 'live') return -1;
+      if (a.tool.status !== 'live' && b.tool.status === 'live') return 1;
+      return 0;
+    });
+    return results.slice(0, 10);
   }, [searchQuery]);
 
   // Click outside listener
@@ -311,24 +317,24 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="sticky top-0 z-50 bg-[#1B1B1B] border-b border-[#3D3D3D] text-white">
       
       {/* 1. Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-4 overflow-hidden">
         
         {/* Left: Brand Logo & Desktop Navigation */}
-        <div className="flex items-center space-x-6 xl:space-x-8">
+        <div className="flex items-center space-x-3 sm:space-x-6 xl:space-x-8 min-w-0">
           
           {/* Logo */}
           <a
             href="/"
-            className="flex items-center space-x-2.5 text-white transition-opacity hover:opacity-90 py-0.5 shrink-0"
+            className="flex items-center space-x-2 text-white transition-opacity hover:opacity-90 py-0.5 shrink-0"
           >
             {/* Precision Geometric SVG Logomark in Matte Black & Charcoal */}
-            <svg viewBox="0 0 32 32" className="w-8 h-8 shrink-0" fill="none" aria-hidden="true">
+            <svg viewBox="0 0 32 32" className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" fill="none" aria-hidden="true">
               <rect width="32" height="32" rx="8" fill="#1B1B1B" stroke="#3D3D3D" strokeWidth="1.5"/>
               <path d="M10 9h12v3l-7 4 7 4v3H10v-3l7-4-7-4V9z" fill="#FFFFFF"/>
               <circle cx="22" cy="16" r="2" fill="#3D3D3D"/>
             </svg>
             <div className="flex flex-col">
-              <span className="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">
+              <span className="text-sm sm:text-lg font-bold tracking-tight text-white leading-tight">
                 SwiftKitHub
               </span>
               <span className="text-[10px] text-slate-400 font-medium tracking-wider uppercase hidden sm:inline">
@@ -415,7 +421,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Right Actions: Global Search + Currency Selector + Mobile Hamburger */}
-        <div className="flex items-center space-x-2 sm:space-x-3">
+        <div className="flex items-center space-x-1 sm:space-x-3 shrink-0">
           
           {/* Desktop Global Search Bar */}
           <div ref={searchContainerRef} className="relative hidden md:block w-48 lg:w-60 xl:w-72">
@@ -635,7 +641,7 @@ export const Header: React.FC<HeaderProps> = ({
                     </span>
                     <span className="text-slate-500">•</span>
                     <span className="text-slate-400">
-                      80+ Client-Side Calculators & Financial Audits
+                      10 Specialized Suites • 100% Client-Side Privacy
                     </span>
                   </div>
                   <a

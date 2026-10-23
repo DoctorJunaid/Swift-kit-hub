@@ -293,17 +293,14 @@ export const HeroSection: React.FC = () => {
       <div className="relative z-20 flex flex-col items-center text-center max-w-2xl mx-auto my-auto py-4">
         
         {/* Two-Tone Thin Long Editorial Headline */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[62px] font-light text-slate-900 tracking-[-0.035em] leading-[1.08] font-sans">
-          Calculate, convert, and
-          <span className="font-normal block mt-0.5">audit</span>
-          <span className="text-slate-400 font-extralight block mt-1 tracking-[-0.035em]">
-            all in one place
-          </span>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[60px] font-light text-slate-900 tracking-[-0.035em] leading-[1.08] font-sans">
+          Powerful Online Tools.
+          <span className="font-normal block mt-1 text-slate-900">One Simple Platform.</span>
         </h1>
 
         {/* Clean Subtitle for 10 Suites */}
         <p className="text-slate-600 text-sm sm:text-base md:text-lg max-w-xl mx-auto mt-5 sm:mt-6 font-normal leading-relaxed">
-          80+ fast, client-side tools across 10 specialized suites: financial models, format converters, developer utilities, PDF tools, and SEO audits — 100% private in your browser.
+          Calculate profits, model ad ROAS, and optimize media with fast, 100% client-side tools that run private in your browser.
         </p>
 
         {/* Primary CTA Button: Vibrant Yellow Amber with Dark Text */}
@@ -313,7 +310,7 @@ export const HeroSection: React.FC = () => {
             onClick={handleScrollToCatalog}
             className="inline-flex items-center justify-center space-x-2.5 px-8 py-3.5 sm:px-9 sm:py-4 bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 font-bold text-sm sm:text-base rounded-xl sm:rounded-2xl shadow-lg shadow-amber-400/25 hover:shadow-amber-400/40 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer group"
           >
-            <span>Show All Tools</span>
+            <span>Explore All Tools</span>
             <ArrowDown className="w-4 h-4 stroke-[2.5] group-hover:translate-y-0.5 transition-transform" />
           </a>
         </div>

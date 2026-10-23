@@ -68,7 +68,8 @@ export const ToolsDirectoryPage: React.FC = () => {
           const matchName = tool.name.toLowerCase().includes(q);
           const matchDesc = tool.description.toLowerCase().includes(q);
           const matchCat = tool.categoryName.toLowerCase().includes(q);
-          if (!matchName && !matchDesc && !matchCat) {
+          const matchKeyword = tool.keywords && tool.keywords.some(k => k.toLowerCase().includes(q) || q.includes(k.toLowerCase()));
+          if (!matchName && !matchDesc && !matchCat && !matchKeyword) {
             return false;
           }
         }
@@ -128,7 +129,7 @@ export const ToolsDirectoryPage: React.FC = () => {
               Universal Directory
             </span>
             <span className="text-slate-400 text-xs">•</span>
-            <span className="text-xs text-slate-400 font-medium">80+ Client-Side Engines</span>
+            <span className="text-xs text-slate-400 font-medium">10 Specialized Suites</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
@@ -174,7 +175,7 @@ export const ToolsDirectoryPage: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search 80+ tools by name, keyword, or suite..."
+              placeholder="Search tools by name, keyword, or suite..."
               className="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-slate-800 focus:ring-1 focus:ring-slate-800 transition-all"
             />
             {searchQuery && (

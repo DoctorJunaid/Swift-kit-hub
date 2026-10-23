@@ -837,13 +837,14 @@ export const HomePage: React.FC = () => {
         return false;
       }
 
-      // 3. Search query
+      // 3. Search query (matches name, description, category, and keywords)
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
         const matchesName = tool.name.toLowerCase().includes(q);
         const matchesDesc = tool.description.toLowerCase().includes(q);
         const matchesCat = tool.categoryName.toLowerCase().includes(q);
-        if (!matchesName && !matchesDesc && !matchesCat) {
+        const matchesKeyword = tool.keywords && tool.keywords.some(k => k.toLowerCase().includes(q) || q.includes(k.toLowerCase()));
+        if (!matchesName && !matchesDesc && !matchesCat && !matchesKeyword) {
           return false;
         }
       }
@@ -955,7 +956,7 @@ export const HomePage: React.FC = () => {
                 type="text"
                 placeholder={
                   selectedCategory === 'categories'
-                    ? "Search all 80+ tools & calculators..."
+                    ? "Search all tools by name, suite, or keyword (e.g. ROAS, Shopify, Image)..."
                     : `Search in ${activeCategoryObj?.name || 'tools'}...`
                 }
                 value={searchQuery}
