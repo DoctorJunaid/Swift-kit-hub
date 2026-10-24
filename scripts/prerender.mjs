@@ -324,10 +324,7 @@ function generateToolsDirectoryStaticContent(route) {
               </div>
               <div class="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
                 <span class="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">Live Calculators</span>
-                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1 flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#12B76A]"></span>
-                  15 Live
-                </div>
+                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">15 Live</div>
                 <p class="text-[11px] text-[var(--ink-2)] mt-1">199/199 math tests pass</p>
               </div>
               <div class="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
@@ -344,39 +341,15 @@ function generateToolsDirectoryStaticContent(route) {
           </div>
         </section>
 
-        <!-- Fast Launch Local Workbench Strip -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-          <div class="flex items-center justify-between mb-3 px-1">
-            <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)]">FAST LAUNCH • LOCAL WORKBENCH</span>
-            <span class="font-mono text-[11px] text-[var(--ink-2)]">Hover to invert</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="p-4 sm:p-5 rounded-[20px] bg-[#111113] text-[#FFC21A] border border-[#111113] shadow-card flex flex-col justify-between min-h-[148px]">
-              <span class="font-mono text-[11px] font-bold uppercase text-[#FFC21A]/80">Marketing & Ads</span>
-              <a href="/break-even-roas-calculator" class="font-display font-bold text-[17px] text-[#FFC21A]">Break-Even ROAS Calculator</a>
-              <div class="flex items-center justify-between pt-2.5 border-t border-white/12 font-mono text-[11px]"><span>BE-ROAS = 1 ÷ Margin</span><span>Open →</span></div>
-            </div>
-            <div class="p-4 sm:p-5 rounded-[20px] bg-[#111113] text-[#FFC21A] border border-[#111113] shadow-card flex flex-col justify-between min-h-[148px]">
-              <span class="font-mono text-[11px] font-bold uppercase text-[#FFC21A]/80">Marketing & Ads</span>
-              <a href="/roas-calculator" class="font-display font-bold text-[17px] text-[#FFC21A]">ROAS & Ad Profit Calculator</a>
-              <div class="flex items-center justify-between pt-2.5 border-t border-white/12 font-mono text-[11px]"><span>Net = (Rev − Spend) ÷ Spend</span><span>Open →</span></div>
-            </div>
-            <div class="p-4 sm:p-5 rounded-[20px] bg-[#111113] text-[#FFC21A] border border-[#111113] shadow-card flex flex-col justify-between min-h-[148px]">
-              <span class="font-mono text-[11px] font-bold uppercase text-[#FFC21A]/80">E-Commerce & Shopify</span>
-              <a href="/tiktok-shop-fee-calculator-us" class="font-display font-bold text-[17px] text-[#FFC21A]">TikTok Shop US Fee Calculator</a>
-              <div class="flex items-center justify-between pt-2.5 border-t border-white/12 font-mono text-[11px]"><span>6.0% Referral + FBT</span><span>Open →</span></div>
-            </div>
-            <div class="p-4 sm:p-5 rounded-[20px] bg-[#111113] text-[#FFC21A] border border-[#111113] shadow-card flex flex-col justify-between min-h-[148px]">
-              <span class="font-mono text-[11px] font-bold uppercase text-[#FFC21A]/80">E-Commerce & Shopify</span>
-              <a href="/product-margin-calculator" class="font-display font-bold text-[17px] text-[#FFC21A]">Product Margin & Markup Calculator</a>
-              <div class="flex items-center justify-between pt-2.5 border-t border-white/12 font-mono text-[11px]"><span>Margin = (Price − COGS) ÷ Price</span><span>Open →</span></div>
-            </div>
-          </div>
-        </section>
-
         <!-- 10 Curated Tool Suites Catalog -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-[var(--ink)]">10 Specialized Digital Suites</h2>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-[var(--line)]">
+            <div>
+              <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">10 CURATED WORKBENCH SUITES</span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-[var(--ink)] tracking-tight">Specialized Digital Suites</h2>
+            </div>
+            <span class="font-mono text-xs text-[var(--ink-2)]">72 In-Browser Utilities</span>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             ${CATEGORIES_DATA.map((cat, idx) => `
               <div class="p-6 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
@@ -401,47 +374,274 @@ function generateToolsDirectoryStaticContent(route) {
           </div>
         </section>
 
-        <!-- Directory In-Depth Architecture Overview -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div class="bg-[var(--surface)] text-[var(--ink)] p-8 sm:p-10 rounded-[24px] border border-[var(--line)] shadow-card space-y-4">
-            <h2 class="font-display font-bold text-xl sm:text-2xl text-[var(--ink)]">Deterministic Mathematical Computing & Privacy Architecture</h2>
-            <p class="text-sm text-[var(--ink-2)] leading-relaxed">
-              SwiftKitHub provides an exhaustive library of specialized computational web applications covering digital marketing attribution, e-commerce fee auditing, PDF manipulation, SEO technical audits, media conversion, and developer utilities. Every single utility executes 100% locally inside the browser's V8 engine or WebAssembly environment, guaranteeing zero data leakage, sub-millisecond responsiveness, and complete protection of confidential business data.
-            </p>
-            <p class="text-sm text-[var(--ink-2)] leading-relaxed">
-              Whether you are evaluating complex multi-channel e-commerce fees across TikTok Shop, Shopify Payments, Stripe, and Etsy, determining exact Break-Even ROAS floors for paid advertising campaigns, or converting media assets, your financial inputs and proprietary business metrics never leave your local device. Every tool is optimized for high-speed client-side performance, instant reactivity, and seamless scenario sharing via encrypted URL permalinks.
-            </p>
-            <p class="text-sm text-[var(--ink-2)] leading-relaxed">
-              Unlike conventional SaaS platforms that require server logins, store customer records, or track user activity across ad campaigns, SwiftKitHub enforces an air-gapped computational model. When you perform Break-Even ROAS simulations or calculate net margins, calculations occur dynamically through mathematical formulas evaluated strictly in JavaScript memory. This client-centric paradigm delivers instantaneous recalculations on every keystroke without latency or cloud server outages.
-            </p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-[var(--line)]">
-              <div class="p-4 bg-[var(--surface-2)] rounded-xl border border-[var(--line)]">
-                <h3 class="font-display font-bold text-sm text-[var(--ink)] mb-1">100% In-Browser Execution</h3>
-                <p class="text-xs text-[var(--ink-2)] leading-relaxed">All computations run locally on your device with zero cloud database queries and zero external API dependencies.</p>
+        <!-- Master Zero-Telemetry Architecture & Sandbox Engine -->
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-8 mt-16 pt-12 border-t border-[var(--line)] text-left">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left 7 Columns: 3-Step Execution Model & Trust Guarantees -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#12B76A]">
+                ZERO-TELEMETRY ARCHITECTURE • 100% IN-BROWSER EXECUTION
               </div>
-              <div class="p-4 bg-[var(--surface-2)] rounded-xl border border-[var(--line)]">
-                <h3 class="font-display font-bold text-sm text-[var(--ink)] mb-1">Audited Platform Presets</h3>
-                <p class="text-xs text-[var(--ink-2)] leading-relaxed">Regularly updated with documented 2026 fee schedules for TikTok Shop, Shopify Payments, Etsy, PayPal, and Stripe with 199 unit tests.</p>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[44px] text-[var(--ink)] tracking-[-0.035em] leading-[1.05]">
+                Why Every Tool Runs <span class="font-serif-italic font-normal text-[var(--ink)]">Locally.</span>
+              </h2>
+              <p class="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed max-w-2xl">
+                Your supplier quotes, confidential margins, and customer order metrics never touch remote servers. SwiftKitHub executes every arithmetic formula, PDF stream, and media converter strictly inside your device's browser memory sandbox.
+              </p>
+              <p class="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed max-w-2xl">
+                Unlike conventional SaaS platforms that require server logins, store customer records, or track user activity across ad campaigns, SwiftKitHub enforces an air-gapped computational model. When you perform Break-Even ROAS simulations or calculate net margins, calculations occur dynamically through mathematical formulas evaluated strictly in JavaScript memory. This client-centric paradigm delivers instantaneous recalculations on every keystroke without latency or cloud server outages.
+              </p>
+
+              <!-- 3-Step Execution Workflow Cards -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div class="p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                  <div>
+                    <div class="font-mono text-xs font-bold text-[#FFC21A] bg-[#111113] inline-block px-2.5 py-0.5 rounded-full mb-3">
+                      01 OPEN
+                    </div>
+                    <h3 class="font-display font-bold text-base text-[var(--ink)] mb-1">
+                      Hit ⌘K or Pick a Suite
+                    </h3>
+                    <p class="text-xs text-[var(--ink-2)] leading-relaxed">
+                      Instant zero-latency launch across all 72 calculators with zero signup walls or forced accounts.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                  <div>
+                    <div class="font-mono text-xs font-bold text-[#FFC21A] bg-[#111113] inline-block px-2.5 py-0.5 rounded-full mb-3">
+                      02 INPUT
+                    </div>
+                    <h3 class="font-display font-bold text-base text-[var(--ink)] mb-1">
+                      Model Unit Economics
+                    </h3>
+                    <p class="text-xs text-[var(--ink-2)] leading-relaxed">
+                      Load pre-audited 2026 platform take-rates or enter custom landed COGS and ad CPA targets.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                  <div>
+                    <div class="font-mono text-xs font-bold text-[#FFC21A] bg-[#111113] inline-block px-2.5 py-0.5 rounded-full mb-3">
+                      03 AUDIT
+                    </div>
+                    <h3 class="font-display font-bold text-base text-[var(--ink)] mb-1">
+                      Deterministic Output
+                    </h3>
+                    <p class="text-xs text-[var(--ink-2)] leading-relaxed">
+                      Recalculates in under 16ms with 64-bit precision and exportable stateless URL permalinks.
+                    </p>
+                  </div>
+                </div>
               </div>
-              <div class="p-4 bg-[var(--surface-2)] rounded-xl border border-[var(--line)]">
-                <h3 class="font-display font-bold text-sm text-[var(--ink)] mb-1">Stateless Scenario Permalinks</h3>
-                <p class="text-xs text-[var(--ink-2)] leading-relaxed">Easily share calculations and audit models with teammates or clients by copying reactive URL permalinks with zero login friction.</p>
+
+              <!-- 3 Core Security Badges -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                <div class="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)]">
+                  <div class="font-mono text-xs font-bold text-[var(--ink)]">0 KB Cloud Storage</div>
+                  <div class="text-[11px] text-[var(--ink-2)]">Air-gapped privacy</div>
+                </div>
+                <div class="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)]">
+                  <div class="font-mono text-xs font-bold text-[var(--ink)]">199 Math Tests</div>
+                  <div class="text-[11px] text-[var(--ink-2)]">Audited formulas</div>
+                </div>
+                <div class="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)]">
+                  <div class="font-mono text-xs font-bold text-[var(--ink)]">Stateless Permalinks</div>
+                  <div class="text-[11px] text-[var(--ink-2)]">1-Click scenario share</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Columns: Browser Sandbox Inspector Terminal Card -->
+            <div class="lg:col-span-5">
+              <div class="rounded-[24px] bg-[#111113] text-white p-6 sm:p-7 border border-white/10 shadow-2xl">
+                <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+                  <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#FFC21A]">
+                    BROWSER SANDBOX INSPECTOR
+                  </div>
+                  <span class="font-mono text-[10px] text-[#12B76A] font-bold bg-[#12B76A]/15 px-2.5 py-0.5 rounded-full border border-[#12B76A]/30">
+                    ACTIVE
+                  </span>
+                </div>
+
+                <div class="space-y-3 font-mono text-xs">
+                  <div class="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                    <span class="text-white/70">Execution Engine</span>
+                    <span class="text-[#FFC21A] font-bold text-right">V8 / WebAssembly Local</span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                    <span class="text-white/70">Data Ingestion</span>
+                    <span class="text-[#12B76A] font-bold text-right">0 KB Cloud Transmission</span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                    <span class="text-white/70">Mathematical Precision</span>
+                    <span class="text-white font-bold text-right">64-bit IEEE 754 Floating</span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                    <span class="text-white/70">Platform Fee Presets</span>
+                    <span class="text-[#FFC21A] font-bold text-right">2026 Merchant Terms</span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                    <span class="text-white/70">Client Privacy Audit</span>
+                    <span class="text-[#12B76A] font-bold text-right">100% Air-Gapped Sandbox</span>
+                  </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
+                  <span>Latency: &lt; 16ms</span>
+                  <span class="text-[#FFC21A] font-semibold">Zero-Log Architecture</span>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         <!-- Frequently Asked Questions -->
-        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <h2 class="font-display font-bold text-xl sm:text-2xl text-[var(--ink)] mb-6 text-center">Frequently Asked Questions</h2>
-          <div class="space-y-3">
-            ${route.faqs.map(faq => `
-              <div class="p-5 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] shadow-2xs">
-                <h3 class="font-display font-bold text-[var(--ink)] text-sm mb-2">${faq.question}</h3>
-                <p class="text-xs text-[var(--ink-2)] leading-relaxed font-normal">${faq.answer}</p>
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-8 mt-20 pt-12 border-t border-[var(--line)]">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)] mb-2">
+                DOCUMENTATION &amp; DIRECTORY METHODOLOGY
               </div>
-            `).join('')}
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-[var(--ink)] tracking-tight mb-4">
+                Frequently Asked <span class="font-serif-italic font-normal">Questions.</span>
+              </h2>
+              <p class="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed mb-6">
+                Everything you need to know about our client-side sandboxing, 2026 marketplace take-rates, and shareable scenario permalinks across all 72 tools.
+              </p>
+              <a href="/ecommerce-formulas-guide" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--surface)] border border-[var(--line)] font-mono text-xs font-semibold text-[var(--ink)]">
+                Read Complete E-Commerce Formulas Guide &rarr;
+              </a>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3">
+              ${route.faqs.map(faq => `
+                <div class="p-5 rounded-[18px] bg-[var(--surface)] border border-[var(--line)] shadow-2xs">
+                  <h3 class="font-display font-bold text-[var(--ink)] text-sm mb-2">${faq.question}</h3>
+                  <p class="text-xs text-[var(--ink-2)] leading-relaxed font-normal">${faq.answer}</p>
+                </div>
+              `).join('')}
+            </div>
           </div>
+        </section>
+
+        <!-- Genuine Editorial SEO Foundation: Less Text, More Impact Cards -->
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-8 mt-16 pt-12 border-t border-[var(--line)] space-y-8">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <article class="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">ABOUT SWIFTKITHUB</span>
+                <h3 class="font-display font-bold text-xl text-[var(--ink)] tracking-tight my-2">Why Operators Choose the SwiftKitHub Workbench</h3>
+                <p class="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed mb-4">Engineering-led deterministic computation for DTC founders, media buyers, and creators. Also known as Swift Kit Hub or the SwiftKit suite.</p>
+              </div>
+              <div class="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
+                <div class="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                  <strong class="text-[var(--ink)] block">Exact Cent Reconciled</strong>
+                  <span class="text-[11px] text-[var(--ink-2)]">Gateway fixed fees, referral tiers, affiliate rev-shares &amp; return drag</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                  <strong class="text-[var(--ink)] block">Zero Fluff Formulas</strong>
+                  <span class="text-[11px] text-[var(--ink-2)]">No naive 1 ÷ Margin shortcuts; real landed economics</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">US • UK • EU • CA • AU</span>
+                <h3 class="font-display font-bold text-xl text-[var(--ink)] tracking-tight my-2">Regional 2026 Fee Schedules &amp; Multi-Currency Math</h3>
+                <p class="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed mb-4">1-Click currency header toggle across USD ($), GBP (&pound;), EUR (&euro;), CAD (C$), and AUD (A$).</p>
+              </div>
+              <div class="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
+                <div class="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                  <strong class="text-[var(--ink)] block">US Marketplace Schedules</strong>
+                  <span class="text-[11px] text-[var(--ink-2)]">TikTok Shop US 6.0% referral tier, Shopify Payments 2.9% + $0.30</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                  <strong class="text-[var(--ink)] block">UK &amp; EU VAT Isolation</strong>
+                  <span class="text-[11px] text-[var(--ink-2)]">TikTok Shop UK 5–9%, 20% VAT net margin, Etsy regulatory fees</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">199 UNIT TESTS PASS</span>
+                <h3 class="font-display font-bold text-xl text-[var(--ink)] tracking-tight my-2">Built for Direct Tool Discovery &amp; Instant Permalinks</h3>
+                <p class="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed mb-4">Permanent bookmarkable URLs with worked examples, reactive query-string state, and zero server round-trips.</p>
+              </div>
+              <div class="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
+                <div class="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                  <strong class="text-[var(--ink)] block">Sub-16ms Execution</strong>
+                  <span class="text-[11px] text-[var(--ink-2)]">100% in-browser 64-bit IEEE 754 precision math</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                  <strong class="text-[var(--ink)] block">1-Click Shareable Links</strong>
+                  <span class="text-[11px] text-[var(--ink-2)]">Stateless URL parameters preserve entire scenario state</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Direct Calculator & Tool URL Directory -->
+          <nav aria-label="Direct Calculator &amp; Suite Index" class="p-6 sm:p-8 rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-[var(--line)]">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">INDEXED CRAWLABLE PERMALINKS</span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-[var(--ink)] tracking-tight">Direct Calculator &amp; Tool URL Directory</h3>
+                <p class="text-xs text-[var(--ink-2)] mt-0.5">Direct permalinks to audited production calculators and specialized suites with zero-latency client-side routing.</p>
+              </div>
+              <a href="/tools" class="font-mono text-xs font-semibold text-[var(--ink)] px-3.5 py-2 rounded-full bg-[var(--surface-2)] border border-[var(--line)]">Full 72-Tool Sitemap &rarr;</a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
+              <div>
+                <div class="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)] mb-3 pb-2 border-b border-[var(--line)] flex justify-between"><span>ROAS &amp; Ad Profit</span><span>01</span></div>
+                <ul class="space-y-2">
+                  <li><a href="/break-even-roas-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Break-Even ROAS Calculator</a></li>
+                  <li><a href="/roas-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">ROAS &amp; Ad Profit Calculator</a></li>
+                  <li><a href="/meta-ads-profit-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Meta Ads Profit &amp; CPA</a></li>
+                  <li><a href="/cpm-cpc-ctr-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">CPM, CPC &amp; CTR Funnel</a></li>
+                  <li><a href="/dropshipping-profit-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Dropshipping Profit Margin</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)] mb-3 pb-2 border-b border-[var(--line)] flex justify-between"><span>Marketplace Fees</span><span>02</span></div>
+                <ul class="space-y-2">
+                  <li><a href="/tiktok-shop-fee-calculator-us" class="text-[var(--ink-2)] hover:text-[var(--ink)]">TikTok Shop US Fee Calculator</a></li>
+                  <li><a href="/tiktok-shop-fee-calculator-uk" class="text-[var(--ink-2)] hover:text-[var(--ink)]">TikTok Shop UK Commission</a></li>
+                  <li><a href="/tiktok-affiliate-profit-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">TikTok Creator Margin</a></li>
+                  <li><a href="/etsy-fee-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Etsy Seller Fee &amp; Offsite Ads</a></li>
+                  <li><a href="/compare-platform-fees" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Compare 2026 Platform Fees</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)] mb-3 pb-2 border-b border-[var(--line)] flex justify-between"><span>Payment Gateways</span><span>03</span></div>
+                <ul class="space-y-2">
+                  <li><a href="/shopify-fee-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Shopify Payments Fee Calculator</a></li>
+                  <li><a href="/stripe-fee-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Stripe Fee &amp; Net-to-Gross</a></li>
+                  <li><a href="/paypal-fee-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">PayPal Merchant Fee Calculator</a></li>
+                  <li><a href="/lemon-squeezy-vs-gumroad-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Lemon Squeezy vs. Gumroad</a></li>
+                  <li><a href="/product-margin-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Product Margin &amp; Markup</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)] mb-3 pb-2 border-b border-[var(--line)] flex justify-between"><span>Specialized Suites</span><span>04</span></div>
+                <ul class="space-y-2">
+                  <li><a href="/category/marketing-advertising-calculators" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Marketing &amp; Advertising Hub</a></li>
+                  <li><a href="/category/ecommerce-shopify-calculators" class="text-[var(--ink-2)] hover:text-[var(--ink)]">E-Commerce &amp; Shopify Hub</a></li>
+                  <li><a href="/category/pdf-document-tools" class="text-[var(--ink-2)] hover:text-[var(--ink)]">PDF &amp; Document Tools Hub</a></li>
+                  <li><a href="/category/seo-website-tools" class="text-[var(--ink-2)] hover:text-[var(--ink)]">SEO &amp; Web Auditing Hub</a></li>
+                  <li><a href="/ecommerce-formulas-guide" class="text-[var(--ink-2)] hover:text-[var(--ink)]">E-Commerce Formulas Guide</a></li>
+                </ul>
+              </div>
+            </div>
+          </nav>
         </section>
       </main>
 

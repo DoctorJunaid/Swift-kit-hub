@@ -1170,136 +1170,256 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="mt-12 pt-10 border-t border-[var(--line)] space-y-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Column 1: Brand & Deterministic Methodology */}
-            <article className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--line)] space-y-3">
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-3)]">
-                ABOUT SWIFTKITHUB (SWIFT KIT HUB)
+            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">
+                    ABOUT SWIFTKITHUB
+                  </span>
+                  <span className="font-mono text-[10px] text-[#12B76A] font-bold">AIR-GAPPED</span>
+                </div>
+                <h3 className="font-display font-bold text-xl text-[var(--ink)] tracking-tight mb-2">
+                  Why Operators Choose the SwiftKitHub Workbench
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed mb-4">
+                  Engineering-led deterministic computation for DTC founders, media buyers, and creators. Also known as <strong className="text-[var(--ink)]">Swift Kit Hub</strong> or the <strong className="text-[var(--ink)]">SwiftKit</strong> suite.
+                </p>
               </div>
-              <h3 className="font-display font-bold text-lg text-[var(--ink)]">
-                Why Operators Choose the SwiftKitHub Workbench
-              </h3>
-              <p className="text-sm text-[var(--ink-2)] leading-relaxed">
-                <strong>SwiftKitHub</strong> (frequently searched as <strong>Swift Kit Hub</strong>, <strong>SwiftKit Hub</strong>, or the <strong>SwiftKit</strong> calculator suite) is an independent, engineering-led utility platform built for direct-to-consumer founders, performance media buyers, marketplace sellers, and technical creators.
-              </p>
-              <p className="text-sm text-[var(--ink-2)] leading-relaxed">
-                Most free calculators rely on oversimplified textbook formulas like <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--surface-2)]">1 ÷ Gross Margin</code> that ignore payment gateway fixed fees, marketplace referral tiers, creator affiliate cuts, and customer return drag. Every SwiftKitHub instrument reconciles unit economics down to the exact cent inside your local browser sandbox.
-              </p>
+
+              <div className="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
+                <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">01</div>
+                  <div>
+                    <span className="font-bold text-[var(--ink)] block">Exact Cent Reconciled</span>
+                    <span className="text-[11px] text-[var(--ink-2)] font-sans">Gateway fixed fees, referral tiers, affiliate rev-shares &amp; return drag</span>
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">02</div>
+                  <div>
+                    <span className="font-bold text-[var(--ink)] block">Zero Fluff Formulas</span>
+                    <span className="text-[11px] text-[var(--ink-2)] font-sans">No naive <code className="px-1 py-0.2 bg-[var(--surface)] rounded border border-[var(--line)]">1 ÷ Margin</code> shortcuts; real landed economics</span>
+                  </div>
+                </div>
+              </div>
             </article>
 
             {/* Column 2: Regional & Multi-Jurisdiction Fee Coverage */}
-            <article className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--line)] space-y-3">
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-3)]">
-                US • UK • EU • CANADA • AUSTRALIA
+            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">
+                    US • UK • EU • CA • AU
+                  </span>
+                  <span className="font-mono text-[10px] text-[#0081FB] font-bold">5 REGIONS</span>
+                </div>
+                <h3 className="font-display font-bold text-xl text-[var(--ink)] tracking-tight mb-2">
+                  Regional 2026 Fee Schedules &amp; Multi-Currency Math
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed mb-4">
+                  1-Click currency header toggle across <strong className="text-[var(--ink)]">USD ($)</strong>, <strong className="text-[var(--ink)]">GBP (£)</strong>, <strong className="text-[var(--ink)]">EUR (€)</strong>, <strong className="text-[var(--ink)]">CAD (C$)</strong>, and <strong className="text-[var(--ink)]">AUD (A$)</strong>.
+                </p>
               </div>
-              <h3 className="font-display font-bold text-lg text-[var(--ink)]">
-                Regional 2026 Fee Schedules &amp; Multi-Currency Math
-              </h3>
-              <p className="text-sm text-[var(--ink-2)] leading-relaxed">
-                Merchant take-rates vary substantially by country and settlement currency. Switch between <strong>USD ($)</strong>, <strong>GBP (£)</strong>, <strong>EUR (€)</strong>, <strong>CAD (C$)</strong>, and <strong>AUD (A$)</strong> in the header to model regional unit economics:
-              </p>
-              <ul className="text-xs sm:text-sm text-[var(--ink-2)] space-y-1.5 leading-relaxed list-disc pl-4">
-                <li>
-                  <strong>United States (US):</strong> TikTok Shop US 6.0% standard referral rate, Shopify Payments 2.9% + $0.30 domestic card rate, and state marketplace facilitator tax handling.
-                </li>
-                <li>
-                  <strong>United Kingdom (UK) &amp; European Union (EU):</strong> TikTok Shop UK 5.0%–9.0% category commissions, 20% VAT-inclusive retail margin isolation, and Etsy UK/EU regulatory operating fees.
-                </li>
-                <li>
-                  <strong>Canada, Australia &amp; Cross-Border:</strong> Stripe and PayPal international card surcharges (+1.50%) plus 1.0%–2.0% currency conversion spreads.
-                </li>
-              </ul>
+
+              <div className="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
+                <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">US</div>
+                  <div>
+                    <span className="font-bold text-[var(--ink)] block">US Marketplace Schedules</span>
+                    <span className="text-[11px] text-[var(--ink-2)] font-sans">TikTok Shop US 6.0% referral tier, Shopify Payments 2.9% + $0.30</span>
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">EU</div>
+                  <div>
+                    <span className="font-bold text-[var(--ink)] block">UK &amp; EU VAT Isolation</span>
+                    <span className="text-[11px] text-[var(--ink-2)] font-sans">TikTok Shop UK 5–9%, 20% VAT net margin, Etsy regulatory fees</span>
+                  </div>
+                </div>
+              </div>
             </article>
 
             {/* Column 3: Direct Formula & Verification Guarantee */}
-            <article className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--line)] space-y-3">
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-3)]">
-                DETERMINISTIC ACCURACY • 199 UNIT TESTS
+            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">
+                    199 UNIT TESTS PASS
+                  </span>
+                  <span className="font-mono text-[10px] text-[#FFC21A] font-bold">&lt; 16MS</span>
+                </div>
+                <h3 className="font-display font-bold text-xl text-[var(--ink)] tracking-tight mb-2">
+                  Built for Direct Tool Discovery &amp; Instant Permalinks
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed mb-4">
+                  Permanent bookmarkable URLs with worked examples, reactive query-string state, and zero server round-trips.
+                </p>
               </div>
-              <h3 className="font-display font-bold text-lg text-[var(--ink)]">
-                Built for Direct Tool Discovery &amp; Instant Permalinks
-              </h3>
-              <p className="text-sm text-[var(--ink-2)] leading-relaxed">
-                Every calculator on SwiftKitHub lives at its own permanent, bookmarkable URL with dedicated mathematical documentation, worked step-by-step examples, and shareable query-string state.
-              </p>
-              <p className="text-sm text-[var(--ink-2)] leading-relaxed">
-                Whether you land directly on our <a href="/break-even-roas-calculator" className="underline font-medium text-[var(--ink)]">Break-Even ROAS Calculator</a>, <a href="/tiktok-shop-fee-calculator-us" className="underline font-medium text-[var(--ink)]">TikTok Shop US Fee Calculator</a>, or <a href="/compare-platform-fees" className="underline font-medium text-[var(--ink)]">2026 Platform Fee Comparison Matrix</a>, your inputs execute in under 16 milliseconds with zero server round-trips.
-              </p>
+
+              <div className="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
+                <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">01</div>
+                  <div>
+                    <span className="font-bold text-[var(--ink)] block">Sub-16ms Execution</span>
+                    <span className="text-[11px] text-[var(--ink-2)] font-sans">100% in-browser 64-bit IEEE 754 precision math</span>
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">02</div>
+                  <div>
+                    <span className="font-bold text-[var(--ink)] block">1-Click Shareable Links</span>
+                    <span className="text-[11px] text-[var(--ink-2)] font-sans">Stateless URL parameters preserve entire scenario state</span>
+                  </div>
+                </div>
+              </div>
             </article>
           </div>
 
           {/* Crawlable Direct-Link Directory for Search Engines & Fast Navigation */}
           <nav
             aria-label="Direct Calculator & Suite Index"
-            className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--line)]"
+            className="p-6 sm:p-8 rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-[var(--line)]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-[var(--line)]">
               <div>
-                <h3 className="font-display font-bold text-base sm:text-lg text-[var(--ink)]">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">
+                  INDEXED CRAWLABLE PERMALINKS
+                </span>
+                <h3 className="font-display font-bold text-lg sm:text-xl text-[var(--ink)] tracking-tight">
                   Direct Calculator &amp; Tool URL Directory
                 </h3>
                 <p className="text-xs text-[var(--ink-2)] mt-0.5">
-                  Jump directly to any live production calculator or specialized tool suite on SwiftKitHub.
+                  Direct permalinks to audited production calculators and specialized suites with zero-latency client-side routing.
                 </p>
               </div>
               <a
                 href="/tools"
-                className="font-mono text-xs font-semibold text-[var(--ink)] hover:underline inline-flex items-center gap-1"
+                className="font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] inline-flex items-center gap-1.5 transition-colors self-start sm:self-auto px-3.5 py-2 rounded-full bg-[var(--surface-2)] border border-[var(--line)] hover:border-[var(--ink)]"
               >
-                <span>Full 72-Tool Sitemap Directory</span>
+                <span>Full 72-Tool Sitemap</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
-              <div>
-                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink-3)] mb-2.5">
-                  ROAS &amp; Ad Profit Calculators
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {/* Suite 1 */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)]">
+                    ROAS &amp; Ad Profit
+                  </span>
+                  <span className="font-mono text-[10px] text-[var(--ink-3)]">01</span>
                 </div>
-                <ul className="space-y-2">
-                  <li><a href="/break-even-roas-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Break-Even ROAS Calculator</a></li>
-                  <li><a href="/roas-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">ROAS &amp; Ad Profit Calculator</a></li>
-                  <li><a href="/meta-ads-profit-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Meta Ads Profit &amp; CPA Calculator</a></li>
-                  <li><a href="/cpm-cpc-ctr-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">CPM, CPC &amp; CTR Funnel Calculator</a></li>
-                  <li><a href="/dropshipping-profit-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Dropshipping Profit Margin Calculator</a></li>
-                </ul>
+                <div className="space-y-1">
+                  {[
+                    { href: '/break-even-roas-calculator', label: 'Break-Even ROAS Calculator' },
+                    { href: '/roas-calculator', label: 'ROAS & Ad Profit Calculator' },
+                    { href: '/meta-ads-profit-calculator', label: 'Meta Ads Profit & CPA' },
+                    { href: '/cpm-cpc-ctr-calculator', label: 'CPM, CPC & CTR Funnel' },
+                    { href: '/dropshipping-profit-calculator', label: 'Dropshipping Profit Margin' },
+                  ].map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="group flex items-center justify-between p-2 rounded-xl hover:bg-[var(--surface-2)] border border-transparent hover:border-[var(--line)] transition-all"
+                    >
+                      <span className="text-xs font-medium text-[var(--ink-2)] group-hover:text-[var(--ink)] transition-colors">
+                        {item.label}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ink-3)] group-hover:text-[var(--ink)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-1" />
+                    </a>
+                  ))}
+                </div>
               </div>
 
-              <div>
-                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink-3)] mb-2.5">
-                  2026 Marketplace Fee Calculators
+              {/* Suite 2 */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)]">
+                    Marketplace Fees
+                  </span>
+                  <span className="font-mono text-[10px] text-[var(--ink-3)]">02</span>
                 </div>
-                <ul className="space-y-2">
-                  <li><a href="/tiktok-shop-fee-calculator-us" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">TikTok Shop US Fee Calculator</a></li>
-                  <li><a href="/tiktok-shop-fee-calculator-uk" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">TikTok Shop UK Commission &amp; VAT Calculator</a></li>
-                  <li><a href="/tiktok-affiliate-profit-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">TikTok Affiliate Creator Margin Calculator</a></li>
-                  <li><a href="/etsy-fee-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Etsy Seller Fee &amp; Offsite Ads Calculator</a></li>
-                  <li><a href="/compare-platform-fees" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Compare All 2026 Platform Fees</a></li>
-                </ul>
+                <div className="space-y-1">
+                  {[
+                    { href: '/tiktok-shop-fee-calculator-us', label: 'TikTok Shop US Fee Calculator' },
+                    { href: '/tiktok-shop-fee-calculator-uk', label: 'TikTok Shop UK Commission' },
+                    { href: '/tiktok-affiliate-profit-calculator', label: 'TikTok Creator Margin' },
+                    { href: '/etsy-fee-calculator', label: 'Etsy Seller Fee & Offsite Ads' },
+                    { href: '/compare-platform-fees', label: 'Compare 2026 Platform Fees' },
+                  ].map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="group flex items-center justify-between p-2 rounded-xl hover:bg-[var(--surface-2)] border border-transparent hover:border-[var(--line)] transition-all"
+                    >
+                      <span className="text-xs font-medium text-[var(--ink-2)] group-hover:text-[var(--ink)] transition-colors">
+                        {item.label}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ink-3)] group-hover:text-[var(--ink)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-1" />
+                    </a>
+                  ))}
+                </div>
               </div>
 
-              <div>
-                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink-3)] mb-2.5">
-                  Payment Gateways &amp; Unit Margin
+              {/* Suite 3 */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)]">
+                    Payment Gateways
+                  </span>
+                  <span className="font-mono text-[10px] text-[var(--ink-3)]">03</span>
                 </div>
-                <ul className="space-y-2">
-                  <li><a href="/shopify-fee-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Shopify Profit &amp; Payments Fee Calculator</a></li>
-                  <li><a href="/stripe-fee-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Stripe Fee &amp; Net-to-Gross Reverse Calculator</a></li>
-                  <li><a href="/paypal-fee-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">PayPal Merchant Fee &amp; Invoice Calculator</a></li>
-                  <li><a href="/lemon-squeezy-vs-gumroad-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Lemon Squeezy vs. Gumroad MoR Calculator</a></li>
-                  <li><a href="/product-margin-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Product Margin &amp; Markup Calculator</a></li>
-                </ul>
+                <div className="space-y-1">
+                  {[
+                    { href: '/shopify-fee-calculator', label: 'Shopify Payments Fee Calculator' },
+                    { href: '/stripe-fee-calculator', label: 'Stripe Fee & Net-to-Gross' },
+                    { href: '/paypal-fee-calculator', label: 'PayPal Merchant Fee Calculator' },
+                    { href: '/lemon-squeezy-vs-gumroad-calculator', label: 'Lemon Squeezy vs. Gumroad' },
+                    { href: '/product-margin-calculator', label: 'Product Margin & Markup' },
+                  ].map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="group flex items-center justify-between p-2 rounded-xl hover:bg-[var(--surface-2)] border border-transparent hover:border-[var(--line)] transition-all"
+                    >
+                      <span className="text-xs font-medium text-[var(--ink-2)] group-hover:text-[var(--ink)] transition-colors">
+                        {item.label}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ink-3)] group-hover:text-[var(--ink)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-1" />
+                    </a>
+                  ))}
+                </div>
               </div>
 
-              <div>
-                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink-3)] mb-2.5">
-                  Specialized Utility Suites
+              {/* Suite 4 */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)]">
+                    Specialized Suites
+                  </span>
+                  <span className="font-mono text-[10px] text-[var(--ink-3)]">04</span>
                 </div>
-                <ul className="space-y-2">
-                  <li><a href="/category/marketing-advertising-calculators" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Marketing &amp; Advertising Suite</a></li>
-                  <li><a href="/category/ecommerce-shopify-calculators" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">E-Commerce &amp; Shopify Suite</a></li>
-                  <li><a href="/category/pdf-document-tools" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">PDF &amp; Document Tools Suite</a></li>
-                  <li><a href="/category/seo-website-tools" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">SEO &amp; Web Auditing Suite</a></li>
-                  <li><a href="/ecommerce-formulas-guide" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">E-Commerce Unit Economics Formulas Guide</a></li>
-                </ul>
+                <div className="space-y-1">
+                  {[
+                    { href: '/category/marketing-advertising-calculators', label: 'Marketing & Advertising Hub' },
+                    { href: '/category/ecommerce-shopify-calculators', label: 'E-Commerce & Shopify Hub' },
+                    { href: '/category/pdf-document-tools', label: 'PDF & Document Tools Hub' },
+                    { href: '/category/seo-website-tools', label: 'SEO & Web Auditing Hub' },
+                    { href: '/ecommerce-formulas-guide', label: 'E-Commerce Formulas Guide' },
+                  ].map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="group flex items-center justify-between p-2 rounded-xl hover:bg-[var(--surface-2)] border border-transparent hover:border-[var(--line)] transition-all"
+                    >
+                      <span className="text-xs font-medium text-[var(--ink-2)] group-hover:text-[var(--ink)] transition-colors">
+                        {item.label}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ink-3)] group-hover:text-[var(--ink)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-1" />
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </nav>

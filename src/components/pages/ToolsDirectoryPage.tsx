@@ -15,12 +15,10 @@ import {
 } from '../../lib/tools-registry';
 import {
   SuiteCard,
-  MostUsedCard,
   CategoryPill,
   PinButton,
-  ArrowButton,
 } from '../home/WorkbenchCards';
-import { triggerHaptic } from '../mobile/MobilePrimitives';
+import { AccordionRow, triggerHaptic } from '../mobile/MobilePrimitives';
 import {
   Search,
   ArrowRight,
@@ -34,8 +32,9 @@ import {
   Lock,
   ShieldCheck,
   Share2,
-  Bookmark,
-  Check,
+  Terminal,
+  CheckCircle2,
+  Cpu,
 } from 'lucide-react';
 
 interface ToolsDirectoryPageProps {
@@ -55,7 +54,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'live' | 'coming-soon'>('all');
   const [sortBy, setSortBy] = useState<'featured' | 'name-asc' | 'name-desc' | 'category' | 'live-first'>('featured');
-  // 3 View Modes: 'suites' (10 colorful Bento SuiteCards), 'grid' (all 72 colorful 3D tool cards), 'grouped' (category sections)
+  // 3 High-End Views: 'suites' (10 colorful Bento SuiteCards), 'grid' (all 72 colorful 3D tool cards), 'grouped' (suite sections)
   const [viewMode, setViewMode] = useState<'suites' | 'grid' | 'grouped'>('suites');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [pinnedIds, setPinnedIds] = useState<string[]>(() => getPinnedToolIds());
@@ -82,21 +81,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
   const liveCount = ALL_REGISTRY_TOOLS.filter((t) => t.status === 'live').length;
   const comingSoonCount = totalCount - liveCount;
 
-  // Curated Quick-Access Workbench tools (pinned or top recommended)
-  const quickWorkbenchTools: RegistryTool[] = useMemo(() => {
-    if (pinnedIds.length >= 2) {
-      const pins = pinnedIds
-        .map((id) => ALL_REGISTRY_TOOLS.find((t) => t.id === id))
-        .filter((t): t is RegistryTool => Boolean(t))
-        .slice(0, 4);
-      if (pins.length > 0) return pins;
-    }
-    return ['break-even-roas', 'roas-calculator', 'tiktok-shop-us', 'product-margin']
-      .map((id) => ALL_REGISTRY_TOOLS.find((t) => t.id === id))
-      .filter((t): t is RegistryTool => Boolean(t));
-  }, [pinnedIds]);
-
-  // Filter and sort all registry tools
+  // Filter and sort all registry tools across all 10 suites
   const filteredTools = useMemo(() => {
     return ALL_REGISTRY_TOOLS.filter((tool) => {
       // 1. Category filter
@@ -199,9 +184,9 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
   ];
 
   return (
-    <div className="w-full min-h-screen bg-[var(--bg)] text-[var(--ink)] font-sans antialiased pb-24 overflow-x-hidden">
+    <div className="w-full min-h-screen bg-[var(--bg)] text-[var(--ink)] font-sans antialiased pb-28 overflow-x-hidden">
       {/* ========================================================================= */}
-      {/* 1. MASTER WORKBENCH HERO BANNER                                           */}
+      {/* 1. MASTER EDITORIAL HERO BANNER                                           */}
       {/* ========================================================================= */}
       <section className="w-full bg-workbench-dots border-b border-[var(--line)] relative py-12 lg:py-16 px-4 sm:px-6 lg:px-10 overflow-hidden">
         {/* Subtle Radial Paper Vignette */}
@@ -224,7 +209,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
             <Breadcrumbs items={[{ label: 'All Tools Directory' }]} />
           </motion.div>
 
-          {/* Master Display Headline with Animated Underline */}
+          {/* Master Display Headline with Signature Yellow SVG Underline */}
           <motion.h1
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -253,7 +238,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
             </span>
           </motion.h1>
 
-          {/* Editorial Sub-copy */}
+          {/* Editorial Subtitle */}
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -263,7 +248,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
             Search, filter, and launch across 10 specialized tool suites and {totalCount} utilities. 100% client-side execution, zero server telemetry, and instant mathematical precision.
           </motion.p>
 
-          {/* Mono Trust Strip */}
+          {/* Mono Trust Row */}
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-2)]">
             <span>100% CLIENT-SIDE</span>
             <span>0 KB SERVER LOGS</span>
@@ -290,8 +275,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                 LIVE CALCULATORS
               </span>
               <div className="mt-2 flex items-baseline justify-between">
-                <span className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight tabular-nums flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#12B76A]" />
+                <span className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight tabular-nums">
                   {liveCount} Live
                 </span>
               </div>
@@ -326,70 +310,9 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. QUICK-ACCESS WORKBENCH STRIP (MATCHING HOMEPAGE SECTION 2)             */}
+      {/* 2. INTERACTIVE COCKPIT CONTROLS (SEARCH, FILTERS, SORTS & VIEW MODES)     */}
       {/* ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-        <div className="flex items-center justify-between mb-3 px-1">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)]">
-              FAST LAUNCH • LOCAL WORKBENCH
-            </span>
-          </div>
-          <span className="font-mono text-[11px] text-[var(--ink-2)]">
-            Hover to invert
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {quickWorkbenchTools.map((tool) => {
-            const isPinned = pinnedIds.includes(tool.id);
-            return (
-              <div
-                key={tool.id}
-                className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-[20px] bg-[#111113] hover:bg-[#FFC21A] active:bg-[#FFC21A] text-[#FFC21A] hover:text-[#14120A] active:text-[#14120A] border border-[#111113] hover:border-[#E5CE52] shadow-card transition-all duration-200 min-h-[148px]"
-              >
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#FFC21A]/80 group-hover:text-[#14120A]/80 transition-colors truncate">
-                    {tool.categoryShortName}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label={isPinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
-                    aria-pressed={isPinned}
-                    onClick={(e) => handleTogglePin(e, tool.id)}
-                    className="relative z-20 p-1 -mr-1 -mt-1 rounded-full text-[#FFC21A] group-hover:text-[#14120A] transition-colors cursor-pointer"
-                  >
-                    <Bookmark className={`w-4 h-4 ${isPinned ? 'fill-current' : ''}`} />
-                  </button>
-                </div>
-
-                <a
-                  href={tool.path}
-                  onClick={() => recordRecentTool(tool.id)}
-                  className="font-display font-bold text-[17px] text-[#FFC21A] group-hover:text-[#14120A] leading-snug mb-3 after:absolute after:inset-0 after:z-10 focus-visible:outline-none transition-colors line-clamp-2"
-                >
-                  {tool.name}
-                </a>
-
-                <div className="flex items-center justify-between pt-2.5 border-t border-white/12 group-hover:border-[#14120A]/15 transition-colors gap-2">
-                  <span className="font-mono text-[11px] font-medium text-[#FFC21A]/85 group-hover:text-[#14120A]/85 tabular-nums truncate transition-colors">
-                    {tool.formula}
-                  </span>
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#FFC21A] group-hover:text-[#14120A] shrink-0 transition-colors">
-                    <span>Open</span>
-                    <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 3. INTERACTIVE COCKPIT CONTROLS (SEARCH, FILTERS, SORTS & TABS)           */}
-      {/* ========================================================================= */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 relative z-30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-30">
         <section className="bg-[var(--surface)] rounded-[24px] border border-[var(--line)] shadow-card p-4 sm:p-5 space-y-3.5 text-left">
           {/* Top Row: Search Input + Status Filter + Sort + View Mode */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -433,13 +356,12 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setStatusFilter('live')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-all cursor-pointer ${
                     statusFilter === 'live'
                       ? 'bg-[#111113] text-white shadow-xs'
                       : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                   }`}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#12B76A]" />
                   <span>Live ({liveCount})</span>
                 </button>
                 <button
@@ -475,7 +397,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                 </select>
               </div>
 
-              {/* View Mode Switcher: 3 Options (10 Bento Suites, 72 Colorful Tools, Grouped List) */}
+              {/* View Mode Switcher: 3 Options (10 Bento Suites, 72 Multicolor Cards, Grouped List) */}
               <div className="inline-flex p-1 bg-[var(--surface-2)] rounded-full border border-[var(--line)] text-xs gap-1">
                 <button
                   type="button"
@@ -498,10 +420,10 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                       ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                       : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                   }`}
-                  title="72 High-Quality 3D Tools Grid"
+                  title="72 High-End Multicolor Cards Grid"
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">72 Tools</span>
+                  <span className="hidden sm:inline">72 Cards</span>
                 </button>
                 <button
                   type="button"
@@ -597,7 +519,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
       </div>
 
       {/* ========================================================================= */}
-      {/* 4. MAIN CARDS PRESENTATION (SUITES BENTO / 3D CARDS GRID / GROUPED)       */}
+      {/* 3. MAIN CARDS PRESENTATION (SUITES BENTO / MULTICOLOR CARDS / GROUPED)    */}
       {/* ========================================================================= */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         {filteredTools.length === 0 ? (
@@ -619,7 +541,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
           </div>
         ) : viewMode === 'suites' && selectedCategory === 'all' && !searchQuery && statusFilter === 'all' ? (
           /* ===================================================================== */
-          /* 4A. VIEW 1: THE RICH, COLORFUL 10 BENTO SUITE CARDS (FROM HOMEPAGE)   */
+          /* 3A. VIEW 1: THE 10 RICH BENTO SUITE CARDS (COLORFUL GRADIENTS + 3D)   */
           /* ===================================================================== */
           <div className="space-y-6">
             <div className="flex items-center justify-between mb-2 px-1">
@@ -636,7 +558,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                 onClick={() => setViewMode('grid')}
                 className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] transition-colors cursor-pointer"
               >
-                <span>View all individual cards →</span>
+                <span>Switch to 72 individual multicolor cards →</span>
               </button>
             </div>
 
@@ -658,21 +580,25 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
           </div>
         ) : viewMode === 'grouped' ? (
           /* ===================================================================== */
-          /* 4B. VIEW 2: GROUPED CATEGORIES WITH COLORFUL 3D TACTILE TOOL CARDS    */
+          /* 3B. VIEW 2: GROUPED SUITES WITH HIGH-END MULTICOLOR 3D TOOL CARDS     */
           /* ===================================================================== */
           <div className="space-y-12">
             {groupedCategories.map((cat, catIdx) => {
               const pal = getCategoryPalette(cat.id);
               return (
                 <section key={cat.id} id={cat.id} className="text-left">
-                  {/* Category Header */}
+                  {/* Category Header with Authentic Gradient Accent */}
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 mb-6 border-b border-[var(--line)]">
                     <div>
                       <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">
                         SUITE #{String(catIdx + 1).padStart(2, '0')} • {pal.eyebrow}
                       </span>
-                      <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--ink)] tracking-tight">
-                        {cat.name}
+                      <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--ink)] tracking-tight flex items-center gap-3">
+                        <span>{cat.name}</span>
+                        <span
+                          className="h-2.5 w-12 rounded-full hidden sm:inline-block"
+                          style={{ background: `linear-gradient(90deg, ${pal.from}, ${pal.to})` }}
+                        />
                       </h2>
                       <p className="text-xs sm:text-sm text-[var(--ink-2)] max-w-2xl leading-relaxed mt-1">
                         {cat.description}
@@ -688,10 +614,10 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                     </a>
                   </div>
 
-                  {/* 4-Column Responsive Grid of Colorful 3D Tool Cards */}
+                  {/* 4-Column Responsive Grid of High-End Multicolor 3D Tool Cards */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                     {cat.matchingTools.map((tool, idx) => (
-                      <ColorfulTactileToolCard
+                      <HighEndMultiColorToolCard
                         key={tool.id}
                         tool={tool}
                         rank={tool.rank || idx + 1}
@@ -706,11 +632,11 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
           </div>
         ) : (
           /* ===================================================================== */
-          /* 4C. VIEW 3: FLAT GRID OF 72 HIGH-QUALITY COLORFUL 3D TOOL CARDS       */
+          /* 3C. VIEW 3: FLAT GRID OF 72 HIGH-END MULTICOLOR 3D TOOL CARDS         */
           /* ===================================================================== */
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {filteredTools.map((tool, idx) => (
-              <ColorfulTactileToolCard
+              <HighEndMultiColorToolCard
                 key={tool.id}
                 tool={tool}
                 rank={tool.rank || idx + 1}
@@ -723,199 +649,459 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
       </main>
 
       {/* ========================================================================= */}
-      {/* 5. COMPREHENSIVE BENTO SEO & PLATFORM ARCHITECTURE OVERVIEW               */}
+      {/* 4. MASTER ZERO-TELEMETRY ARCHITECTURE & SANDBOX ENGINE (HOME PAGE SYSTEM)  */}
       {/* ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 text-left">
-        <div className="bg-[var(--surface)] text-[var(--ink)] rounded-[24px] border border-[var(--line)] shadow-card p-6 sm:p-8 lg:p-10 space-y-10">
-          {/* Header */}
-          <div className="max-w-3xl">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-2">
-              UNIVERSAL ARCHITECTURE &amp; DIRECTORY STANDARD
-            </span>
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--ink)] tracking-tight">
-              Deterministic Computing Across 10 Digital Suites
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 mt-24 pt-12 border-t border-[var(--line)] text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left 7 Columns: 3-Step Execution Model & Trust Guarantees */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#12B76A]">
+              <Lock className="w-3.5 h-3.5 text-[#12B76A]" />
+              <span>ZERO-TELEMETRY ARCHITECTURE • 100% IN-BROWSER EXECUTION</span>
+            </div>
+
+            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-[44px] text-[var(--ink)] tracking-[-0.035em] leading-[1.05]">
+              Why Every Tool Runs{' '}
+              <span className="font-serif italic font-normal text-[var(--ink)]">Locally.</span>
             </h2>
-            <p className="text-sm text-[var(--ink-2)] font-normal mt-2.5 leading-relaxed">
-              SwiftKitHub organizes {totalCount} specialized tools into 10 digital suites. Unlike traditional SaaS applications that upload proprietary sales metrics, confidential customer orders, and sensitive media files to remote servers, our platform executes 100% of arithmetic, data transformations, and media formatting inside your local browser memory sandbox.
+
+            <p className="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed max-w-2xl">
+              Your supplier quotes, confidential margins, and customer order metrics never touch remote servers. SwiftKitHub executes every arithmetic formula, PDF stream, and media converter strictly inside your device's browser memory sandbox.
             </p>
-          </div>
 
-          {/* 10 Tool Suites Overview Grid with Palette Gradients */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {CATEGORIES.map((cat, idx) => {
-              const pal = getCategoryPalette(cat.id);
-              const toolCount = ALL_REGISTRY_TOOLS.filter((t) => t.categoryId === cat.id).length;
-              return (
-                <div
-                  key={cat.id}
-                  className="p-5 rounded-[20px] bg-[var(--surface-2)] border border-[var(--line)] hover:border-[#FFC21A]/50 transition-all flex flex-col justify-between group/hub relative overflow-hidden"
-                >
-                  <div
-                    className="absolute top-0 left-0 right-0 h-1"
-                    style={{ background: `linear-gradient(90deg, ${pal.from}, ${pal.to})` }}
-                  />
-                  <div>
-                    <div className="flex items-center justify-between mb-2.5">
-                      <span className="font-mono text-[10px] font-bold text-[var(--ink-3)] uppercase">
-                        SUITE #{String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] font-semibold text-[var(--ink)]">
-                        {toolCount} Tools
-                      </span>
-                    </div>
-                    <h3 className="font-display font-bold text-sm text-[var(--ink)] mb-1 group-hover/hub:text-[#FFC21A] transition-colors">
-                      {pal.shortName}
-                    </h3>
-                    <p className="text-xs text-[var(--ink-2)] leading-relaxed font-normal">
-                      {cat.description}
-                    </p>
+            {/* 3-Step Execution Workflow Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+              <div className="p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                <div>
+                  <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[#111113] inline-block px-2.5 py-0.5 rounded-full mb-3">
+                    01 OPEN
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[var(--line)] flex items-center justify-between">
-                    <a
-                      href={cat.path}
-                      className="font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] inline-flex items-center gap-1 transition-colors"
-                    >
-                      <span>View Suite Hub</span>
-                      <span>→</span>
-                    </a>
-                  </div>
+                  <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
+                    Hit ⌘K or Pick a Suite
+                  </h3>
+                  <p className="text-xs text-[var(--ink-2)] leading-relaxed">
+                    Instant zero-latency launch across all 72 calculators with zero signup walls or forced accounts.
+                  </p>
                 </div>
-              );
-            })}
+              </div>
+
+              <div className="p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                <div>
+                  <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[#111113] inline-block px-2.5 py-0.5 rounded-full mb-3">
+                    02 INPUT
+                  </div>
+                  <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
+                    Model Unit Economics
+                  </h3>
+                  <p className="text-xs text-[var(--ink-2)] leading-relaxed">
+                    Load pre-audited 2026 platform take-rates or enter custom landed COGS and ad CPA targets.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                <div>
+                  <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[#111113] inline-block px-2.5 py-0.5 rounded-full mb-3">
+                    03 AUDIT
+                  </div>
+                  <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
+                    Deterministic Output
+                  </h3>
+                  <p className="text-xs text-[var(--ink-2)] leading-relaxed">
+                    Recalculates in under 16ms with 64-bit precision and exportable stateless URL permalinks.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* 3 Core Security Badges */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div className="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-[#12B76A]/15 text-[#12B76A] flex items-center justify-center shrink-0">
+                  <Lock className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="font-mono text-xs font-bold text-[var(--ink)]">0 KB Cloud Storage</div>
+                  <div className="text-[11px] text-[var(--ink-2)]">Air-gapped privacy</div>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-[#0081FB]/15 text-[#0081FB] flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="font-mono text-xs font-bold text-[var(--ink)]">199 Math Tests</div>
+                  <div className="text-[11px] text-[var(--ink-2)]">Audited formulas</div>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-[#FFC21A]/20 text-[#D97706] dark:text-[#FFC21A] flex items-center justify-center shrink-0">
+                  <Share2 className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="font-mono text-xs font-bold text-[var(--ink)]">Stateless Permalinks</div>
+                  <div className="text-[11px] text-[var(--ink-2)]">1-Click scenario share</div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* 3 Core Trust Pillars */}
-          <div className="pt-8 border-t border-[var(--line)]">
-            <div className="text-center max-w-2xl mx-auto mb-8">
-              <h3 className="font-display font-bold text-xl text-[var(--ink)] tracking-tight">
-                Platform Integrity &amp; Security Guarantees
-              </h3>
-              <p className="text-xs text-[var(--ink-2)] mt-1">
-                Zero server telemetry, audited arithmetic formulas, and instant stateless sharing.
+          {/* Right 5 Columns: Browser Sandbox Inspector Terminal Card */}
+          <div className="lg:col-span-5">
+            <div className="rounded-[24px] bg-[#111113] text-white p-6 sm:p-7 border border-white/10 shadow-2xl">
+              <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+                <div className="flex items-center gap-2">
+                  <Terminal className="w-4 h-4 text-[#FFC21A]" />
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider">
+                    BROWSER SANDBOX INSPECTOR
+                  </span>
+                </div>
+                <span className="inline-flex items-center font-mono text-[10px] text-[#12B76A] font-bold bg-[#12B76A]/15 px-2.5 py-0.5 rounded-full border border-[#12B76A]/30">
+                  ACTIVE
+                </span>
+              </div>
+
+              <div className="space-y-3 font-mono text-xs">
+                <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                  <span className="text-white/70">Execution Engine</span>
+                  <span className="text-[#FFC21A] font-bold text-right">V8 / WebAssembly Local</span>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                  <span className="text-white/70">Data Ingestion</span>
+                  <span className="text-[#12B76A] font-bold text-right">0 KB Cloud Transmission</span>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                  <span className="text-white/70">Mathematical Precision</span>
+                  <span className="text-white font-bold text-right">64-bit IEEE 754 Floating</span>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                  <span className="text-white/70">Platform Fee Presets</span>
+                  <span className="text-[#FFC21A] font-bold text-right">2026 Merchant Terms</span>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                  <span className="text-white/70">Client Privacy Audit</span>
+                  <span className="text-[#12B76A] font-bold text-right">100% Air-Gapped Sandbox</span>
+                </div>
+              </div>
+
+              <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
+                <span>Latency: &lt; 16ms</span>
+                <span className="text-[#FFC21A] font-semibold">Zero-Log Architecture</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ===================================================================== */}
+        {/* 5. HOMEPAGE-ALIGNED FAQ ACCORDION + SMOOTH ANIMATION                   */}
+        {/* ===================================================================== */}
+        <div className="mt-20 pt-12 border-t border-[var(--line)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-5">
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)] mb-2">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#12B76A]" />
+                <span>DOCUMENTATION &amp; DIRECTORY METHODOLOGY</span>
+              </div>
+              <h2
+                className="font-display font-bold text-[var(--ink)] tracking-[-0.035em] leading-[1.05] mb-4 text-3xl sm:text-4xl"
+              >
+                Frequently Asked <span className="font-serif italic font-normal">Questions.</span>
+              </h2>
+              <p className="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed mb-6">
+                Everything you need to know about our client-side sandboxing, 2026 marketplace take-rates, and shareable scenario permalinks across all 72 tools.
               </p>
+              <a
+                href="/ecommerce-formulas-guide"
+                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--ink)] font-mono text-xs font-semibold text-[var(--ink)] transition-colors"
+              >
+                <span>Read Complete E-Commerce Formulas Guide</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {/* Pillar 1 */}
-              <div className="p-6 rounded-[20px] bg-[var(--surface-2)] border border-[var(--line)] flex flex-col justify-between text-left">
-                <div>
-                  <div className="w-10 h-10 rounded-full bg-[#12B76A]/10 text-[#12B76A] flex items-center justify-center mb-4">
-                    <Lock className="w-5 h-5" />
-                  </div>
-                  <h4 className="font-display font-bold text-sm text-[var(--ink)] mb-1.5">
-                    100% Client-Side Air-Gapped Privacy
-                  </h4>
-                  <p className="text-xs text-[var(--ink-2)] leading-relaxed font-normal">
-                    Zero telemetry. Your financial margins, customer order volumes, and supplier costs never touch a remote server or cloud database.
-                  </p>
-                </div>
-                <span className="mt-4 font-mono text-[10px] font-bold text-[#12B76A] uppercase tracking-wider">
-                  0 KB Cloud Payload ✓
-                </span>
-              </div>
-
-              {/* Pillar 2 */}
-              <div className="p-6 rounded-[20px] bg-[var(--surface-2)] border border-[var(--line)] flex flex-col justify-between text-left">
-                <div>
-                  <div className="w-10 h-10 rounded-full bg-[#0081FB]/10 text-[#0081FB] flex items-center justify-center mb-4">
-                    <ShieldCheck className="w-5 h-5" />
-                  </div>
-                  <h4 className="font-display font-bold text-sm text-[var(--ink)] mb-1.5">
-                    Documented 2026 Fee Schedules
-                  </h4>
-                  <p className="text-xs text-[var(--ink-2)] leading-relaxed font-normal">
-                    Pre-configured with published merchant rates for TikTok Shop (US/UK), Shopify Payments, Stripe, and Etsy. Validated with 199 unit tests.
-                  </p>
-                </div>
-                <span className="mt-4 font-mono text-[10px] font-bold text-[#0081FB] uppercase tracking-wider">
-                  199 Math Tests Pass ✓
-                </span>
-              </div>
-
-              {/* Pillar 3 */}
-              <div className="p-6 rounded-[20px] bg-[var(--surface-2)] border border-[var(--line)] flex flex-col justify-between text-left">
-                <div>
-                  <div className="w-10 h-10 rounded-full bg-[#FFC21A]/10 text-[#FFC21A] flex items-center justify-center mb-4">
-                    <Share2 className="w-5 h-5" />
-                  </div>
-                  <h4 className="font-display font-bold text-sm text-[var(--ink)] mb-1.5">
-                    Reactive Stateless Permalinks
-                  </h4>
-                  <p className="text-xs text-[var(--ink-2)] leading-relaxed font-normal">
-                    All calculation variables serialize directly to the browser URL query string. Share exact audit models with teammates with zero login friction.
-                  </p>
-                </div>
-                <span className="mt-4 font-mono text-[10px] font-bold text-[#FFC21A] uppercase tracking-wider">
-                  Stateless 1-Click Share ✓
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* 8 Expandable Frequently Asked Questions */}
-          <div className="pt-8 border-t border-[var(--line)]">
-            <div className="text-center max-w-2xl mx-auto mb-8">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">
-                SEARCH &amp; USAGE GUIDANCE
-              </span>
-              <h3 className="font-display font-bold text-xl sm:text-2xl text-[var(--ink)] tracking-tight">
-                Frequently Asked Questions About All Tools
-              </h3>
-            </div>
-
-            <div className="space-y-2.5 max-w-4xl mx-auto">
+            <div className="lg:col-span-7 space-y-3">
               {directoryFaqs.map((faq, index) => {
                 const isOpen = openFaqIndex === index;
                 return (
-                  <div
-                    key={index}
-                    className="border border-[var(--line)] rounded-[16px] overflow-hidden transition-all bg-[var(--surface-2)]"
+                  <AccordionRow
+                    key={faq.q}
+                    title={faq.q}
+                    isOpen={isOpen}
+                    onToggle={() => setOpenFaqIndex(isOpen ? null : index)}
                   >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaqIndex(isOpen ? null : index)}
-                      className="w-full py-4 px-5 text-left font-display font-bold text-[var(--ink)] flex justify-between items-center text-sm hover:bg-[var(--surface)] transition-colors cursor-pointer"
-                    >
-                      <span>{faq.q}</span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[var(--ink-3)] transition-transform duration-200 shrink-0 ml-4 ${
-                          isOpen ? 'rotate-180 text-[#FFC21A]' : ''
-                        }`}
-                      />
-                    </button>
-                    {isOpen && (
-                      <div className="px-5 pb-4 pt-1 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed border-t border-[var(--line)] bg-[var(--surface)]">
-                        {faq.a}
-                      </div>
-                    )}
-                  </div>
+                    {faq.a}
+                  </AccordionRow>
                 );
               })}
             </div>
           </div>
+        </div>
 
-          {/* Direct Links to Core Live Tools */}
-          <div className="pt-6 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-[var(--ink-2)]">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-bold text-[var(--ink)] uppercase">Featured Tools:</span>
-              <a href="/break-even-roas-calculator" className="hover:text-[var(--ink)] hover:underline">Break-Even ROAS</a>
-              <span>•</span>
-              <a href="/roas-calculator" className="hover:text-[var(--ink)] hover:underline">ROAS Calculator</a>
-              <span>•</span>
-              <a href="/meta-ads-profit-calculator" className="hover:text-[var(--ink)] hover:underline">Meta Ads Profit</a>
-              <span>•</span>
-              <a href="/product-margin-calculator" className="hover:text-[var(--ink)] hover:underline">Product Margin</a>
-              <span>•</span>
-              <a href="/compare-platform-fees" className="hover:text-[var(--ink)] hover:underline">Platform Fees</a>
-            </div>
-            <a
-              href="/compare-platform-fees"
-              className="inline-flex items-center gap-1.5 font-bold text-[var(--ink)] hover:text-[#FFC21A] transition-colors"
-            >
-              <span>Compare 2026 Take-Rates</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
+        {/* ===================================================================== */}
+        {/* 6. GENUINE EDITORIAL SEO FOUNDATION: LESS TEXT, MORE IMPACT CARDS      */}
+        {/* ===================================================================== */}
+        <div className="mt-16 pt-12 border-t border-[var(--line)] space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Column 1: Brand & Deterministic Methodology */}
+            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">
+                    ABOUT SWIFTKITHUB
+                  </span>
+                  <span className="font-mono text-[10px] text-[#12B76A] font-bold">AIR-GAPPED</span>
+                </div>
+                <h3 className="font-display font-bold text-xl text-[var(--ink)] tracking-tight mb-2">
+                  Why Operators Choose the SwiftKitHub Workbench
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed mb-4">
+                  Engineering-led deterministic computation for DTC founders, media buyers, and creators. Also known as <strong className="text-[var(--ink)]">Swift Kit Hub</strong> or the <strong className="text-[var(--ink)]">SwiftKit</strong> suite.
+                </p>
+              </div>
+
+              <div className="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
+                <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">01</div>
+                  <div>
+                    <span className="font-bold text-[var(--ink)] block">Exact Cent Reconciled</span>
+                    <span className="text-[11px] text-[var(--ink-2)] font-sans">Gateway fixed fees, referral tiers, affiliate rev-shares &amp; return drag</span>
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">02</div>
+                  <div>
+                    <span className="font-bold text-[var(--ink)] block">Zero Fluff Formulas</span>
+                    <span className="text-[11px] text-[var(--ink-2)] font-sans">No naive <code className="px-1 py-0.2 bg-[var(--surface)] rounded border border-[var(--line)]">1 ÷ Margin</code> shortcuts; real landed economics</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            {/* Column 2: Regional & Multi-Jurisdiction Fee Coverage */}
+            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">
+                    US • UK • EU • CA • AU
+                  </span>
+                  <span className="font-mono text-[10px] text-[#0081FB] font-bold">5 REGIONS</span>
+                </div>
+                <h3 className="font-display font-bold text-xl text-[var(--ink)] tracking-tight mb-2">
+                  Regional 2026 Fee Schedules &amp; Multi-Currency Math
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed mb-4">
+                  1-Click currency header toggle across <strong className="text-[var(--ink)]">USD ($)</strong>, <strong className="text-[var(--ink)]">GBP (£)</strong>, <strong className="text-[var(--ink)]">EUR (€)</strong>, <strong className="text-[var(--ink)]">CAD (C$)</strong>, and <strong className="text-[var(--ink)]">AUD (A$)</strong>.
+                </p>
+              </div>
+
+              <div className="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
+                <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">US</div>
+                  <div>
+                    <span className="font-bold text-[var(--ink)] block">US Marketplace Schedules</span>
+                    <span className="text-[11px] text-[var(--ink-2)] font-sans">TikTok Shop US 6.0% referral tier, Shopify Payments 2.9% + $0.30</span>
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">EU</div>
+                  <div>
+                    <span className="font-bold text-[var(--ink)] block">UK &amp; EU VAT Isolation</span>
+                    <span className="text-[11px] text-[var(--ink-2)] font-sans">TikTok Shop UK 5–9%, 20% VAT net margin, Etsy regulatory fees</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            {/* Column 3: Direct Formula & Verification Guarantee */}
+            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">
+                    199 UNIT TESTS PASS
+                  </span>
+                  <span className="font-mono text-[10px] text-[#FFC21A] font-bold">&lt; 16MS</span>
+                </div>
+                <h3 className="font-display font-bold text-xl text-[var(--ink)] tracking-tight mb-2">
+                  Built for Direct Tool Discovery &amp; Instant Permalinks
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed mb-4">
+                  Permanent bookmarkable URLs with worked examples, reactive query-string state, and zero server round-trips.
+                </p>
+              </div>
+
+              <div className="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
+                <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">01</div>
+                  <div>
+                    <span className="font-bold text-[var(--ink)] block">Sub-16ms Execution</span>
+                    <span className="text-[11px] text-[var(--ink-2)] font-sans">100% in-browser 64-bit IEEE 754 precision math</span>
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">02</div>
+                  <div>
+                    <span className="font-bold text-[var(--ink)] block">1-Click Shareable Links</span>
+                    <span className="text-[11px] text-[var(--ink-2)] font-sans">Stateless URL parameters preserve entire scenario state</span>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
+
+          {/* Crawlable Direct-Link Directory for Search Engines & Fast Navigation */}
+          <nav
+            aria-label="Direct Calculator & Suite Index"
+            className="p-6 sm:p-8 rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-[var(--line)]">
+              <div>
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">
+                  INDEXED CRAWLABLE PERMALINKS
+                </span>
+                <h3 className="font-display font-bold text-lg sm:text-xl text-[var(--ink)] tracking-tight">
+                  Direct Calculator &amp; Tool URL Directory
+                </h3>
+                <p className="text-xs text-[var(--ink-2)] mt-0.5">
+                  Direct permalinks to audited production calculators and specialized suites with zero-latency client-side routing.
+                </p>
+              </div>
+              <a
+                href="/tools"
+                className="font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] inline-flex items-center gap-1.5 transition-colors self-start sm:self-auto px-3.5 py-2 rounded-full bg-[var(--surface-2)] border border-[var(--line)] hover:border-[var(--ink)]"
+              >
+                <span>Full 72-Tool Sitemap</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {/* Suite 1 */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)]">
+                    ROAS &amp; Ad Profit
+                  </span>
+                  <span className="font-mono text-[10px] text-[var(--ink-3)]">01</span>
+                </div>
+                <div className="space-y-1">
+                  {[
+                    { href: '/break-even-roas-calculator', label: 'Break-Even ROAS Calculator' },
+                    { href: '/roas-calculator', label: 'ROAS & Ad Profit Calculator' },
+                    { href: '/meta-ads-profit-calculator', label: 'Meta Ads Profit & CPA' },
+                    { href: '/cpm-cpc-ctr-calculator', label: 'CPM, CPC & CTR Funnel' },
+                    { href: '/dropshipping-profit-calculator', label: 'Dropshipping Profit Margin' },
+                  ].map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="group flex items-center justify-between p-2 rounded-xl hover:bg-[var(--surface-2)] border border-transparent hover:border-[var(--line)] transition-all"
+                    >
+                      <span className="text-xs font-medium text-[var(--ink-2)] group-hover:text-[var(--ink)] transition-colors">
+                        {item.label}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ink-3)] group-hover:text-[var(--ink)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-1" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              {/* Suite 2 */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)]">
+                    Marketplace Fees
+                  </span>
+                  <span className="font-mono text-[10px] text-[var(--ink-3)]">02</span>
+                </div>
+                <div className="space-y-1">
+                  {[
+                    { href: '/tiktok-shop-fee-calculator-us', label: 'TikTok Shop US Fee Calculator' },
+                    { href: '/tiktok-shop-fee-calculator-uk', label: 'TikTok Shop UK Commission' },
+                    { href: '/tiktok-affiliate-profit-calculator', label: 'TikTok Creator Margin' },
+                    { href: '/etsy-fee-calculator', label: 'Etsy Seller Fee & Offsite Ads' },
+                    { href: '/compare-platform-fees', label: 'Compare 2026 Platform Fees' },
+                  ].map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="group flex items-center justify-between p-2 rounded-xl hover:bg-[var(--surface-2)] border border-transparent hover:border-[var(--line)] transition-all"
+                    >
+                      <span className="text-xs font-medium text-[var(--ink-2)] group-hover:text-[var(--ink)] transition-colors">
+                        {item.label}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ink-3)] group-hover:text-[var(--ink)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-1" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              {/* Suite 3 */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)]">
+                    Payment Gateways
+                  </span>
+                  <span className="font-mono text-[10px] text-[var(--ink-3)]">03</span>
+                </div>
+                <div className="space-y-1">
+                  {[
+                    { href: '/shopify-fee-calculator', label: 'Shopify Payments Fee Calculator' },
+                    { href: '/stripe-fee-calculator', label: 'Stripe Fee & Net-to-Gross' },
+                    { href: '/paypal-fee-calculator', label: 'PayPal Merchant Fee Calculator' },
+                    { href: '/lemon-squeezy-vs-gumroad-calculator', label: 'Lemon Squeezy vs. Gumroad' },
+                    { href: '/product-margin-calculator', label: 'Product Margin & Markup' },
+                  ].map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="group flex items-center justify-between p-2 rounded-xl hover:bg-[var(--surface-2)] border border-transparent hover:border-[var(--line)] transition-all"
+                    >
+                      <span className="text-xs font-medium text-[var(--ink-2)] group-hover:text-[var(--ink)] transition-colors">
+                        {item.label}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ink-3)] group-hover:text-[var(--ink)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-1" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              {/* Suite 4 */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)]">
+                    Specialized Suites
+                  </span>
+                  <span className="font-mono text-[10px] text-[var(--ink-3)]">04</span>
+                </div>
+                <div className="space-y-1">
+                  {[
+                    { href: '/category/marketing-advertising-calculators', label: 'Marketing & Advertising Hub' },
+                    { href: '/category/ecommerce-shopify-calculators', label: 'E-Commerce & Shopify Hub' },
+                    { href: '/category/pdf-document-tools', label: 'PDF & Document Tools Hub' },
+                    { href: '/category/seo-website-tools', label: 'SEO & Web Auditing Hub' },
+                    { href: '/ecommerce-formulas-guide', label: 'E-Commerce Formulas Guide' },
+                  ].map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="group flex items-center justify-between p-2 rounded-xl hover:bg-[var(--surface-2)] border border-transparent hover:border-[var(--line)] transition-all"
+                    >
+                      <span className="text-xs font-medium text-[var(--ink-2)] group-hover:text-[var(--ink)] transition-colors">
+                        {item.label}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ink-3)] group-hover:text-[var(--ink)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-1" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </nav>
         </div>
       </section>
     </div>
@@ -923,16 +1109,16 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 };
 
 /* ============================================================================
-   COLORFUL, HIGH-QUALITY TACTILE 3D TOOL CARD (AWWWARDS-LEVEL INTERACTIVE CARD)
+   HIGH-END MULTICOLOR 3D TOOL CARD (AWWWARDS-LEVEL INTERACTIVE CARD)
 ============================================================================ */
-interface ColorfulTactileToolCardProps {
+interface HighEndMultiColorToolCardProps {
   tool: RegistryTool;
   rank: number;
   pinned: boolean;
   onTogglePin: (e: React.MouseEvent<HTMLButtonElement>, toolId: string) => void;
 }
 
-const ColorfulTactileToolCard: React.FC<ColorfulTactileToolCardProps> = ({
+const HighEndMultiColorToolCard: React.FC<HighEndMultiColorToolCardProps> = ({
   tool,
   rank,
   pinned,
@@ -943,37 +1129,33 @@ const ColorfulTactileToolCard: React.FC<ColorfulTactileToolCardProps> = ({
   const rankFormatted = String(rank).padStart(2, '0');
 
   return (
-    <article className="group/card relative rounded-[22px] bg-[var(--surface)] border border-[var(--line)] hover:border-[#FFC21A]/60 p-5 flex flex-col justify-between overflow-hidden shadow-card hover:shadow-[0_20px_35px_-10px_rgba(0,0,0,0.12)] transition-all duration-300 ease-[var(--ease-out)] hover:-translate-y-1.5 min-h-[310px]">
-      {/* Top Category Vibrant Gradient Highlight Stripe */}
+    <article className="group/card relative rounded-[22px] bg-[var(--surface)] border border-[var(--line)] hover:border-[#FFC21A]/70 flex flex-col justify-between overflow-hidden shadow-card hover:shadow-[0_22px_45px_-12px_rgba(0,0,0,0.18)] transition-all duration-300 ease-[var(--ease-out)] hover:-translate-y-1.5 min-h-[320px]">
+      {/* Top Multi-Color Gradient Banner with 3D Icon & Category Eyebrow */}
       <div
-        className="absolute top-0 left-0 right-0 h-1.5 opacity-80 group-hover/card:opacity-100 transition-opacity"
+        className="relative p-4 sm:p-5 text-white overflow-hidden transition-all duration-300"
         style={{
-          background: `linear-gradient(90deg, ${theme.from}, ${theme.to})`,
+          background: `linear-gradient(135deg, ${theme.from} 0%, ${theme.to} 100%)`,
         }}
-      />
+      >
+        {/* Subtle decorative radial light */}
+        <div
+          className="absolute -right-6 -bottom-6 w-28 h-28 rounded-full pointer-events-none opacity-25"
+          style={{ background: theme.accent }}
+        />
 
-      {/* Card Header: Category Pill Left | Rank + Pin Right */}
-      <div>
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <span
-            className="px-2.5 py-1 rounded-[8px] font-mono text-[10px] font-bold uppercase tracking-[0.06em] truncate"
-            style={{
-              backgroundColor: `${theme.to}18`,
-              color: theme.to,
-              border: `1px solid ${theme.to}35`,
-            }}
-          >
+        {/* Top Eyebrow + Rank + Pin */}
+        <div className="relative z-10 flex items-center justify-between gap-2 mb-3">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] px-2 py-0.5 rounded-full bg-white/15 text-white/95 backdrop-blur-xs">
             {tool.categoryShortName}
           </span>
 
           <div className="flex items-center gap-2 shrink-0">
             {isLive ? (
-              <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#12B76A] bg-[#12B76A]/10 px-2 py-0.5 rounded-full border border-[#12B76A]/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#12B76A]" />
+              <span className="inline-flex items-center font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/25 text-[#7CF2B6] border border-emerald-400/40">
                 LIVE
               </span>
             ) : (
-              <span className="font-mono text-[10px] font-medium text-[var(--ink-3)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full border border-[var(--line)]">
+              <span className="font-mono text-[10px] font-semibold text-white/70 bg-white/10 px-2 py-0.5 rounded-full">
                 SOON
               </span>
             )}
@@ -983,62 +1165,59 @@ const ColorfulTactileToolCard: React.FC<ColorfulTactileToolCardProps> = ({
               active={pinned}
               label={pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
               onToggle={(e) => onTogglePin(e, tool.id)}
-              surface="light"
+              surface="suite"
             />
           </div>
         </div>
 
-        {/* Center: Tactile 3D Icon within Ambient Gradient Glow Container */}
-        <div className="my-3.5 flex items-center justify-between">
-          <div
-            className="w-16 h-16 rounded-[16px] flex items-center justify-center p-2 border border-[var(--line)] transition-all duration-300 group-hover/card:scale-105 group-hover/card:shadow-md"
-            style={{
-              background: `radial-gradient(circle at 50% 50%, ${theme.to}15, var(--surface-2) 85%)`,
-            }}
-          >
-            <ToolVisualIcon toolId={tool.id} className="w-11 h-11 drop-shadow-md" />
+        {/* Center: 3D Clay/Vector Art + Large Tabular Rank */}
+        <div className="relative z-10 flex items-center justify-between pt-1">
+          <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center p-2 backdrop-blur-sm group-hover/card:scale-110 group-hover/card:rotate-2 transition-transform duration-300 shadow-lg">
+            <ToolVisualIcon toolId={tool.id} className="w-10 h-10 drop-shadow-md" />
           </div>
 
-          {/* Large Tabular Rank Display */}
           <div className="text-right">
-            <span className="font-display font-extrabold text-3xl sm:text-4xl text-[var(--ink-3)] group-hover/card:text-[var(--ink)] tabular-nums transition-colors duration-200">
+            <span className="font-display font-extrabold text-3xl sm:text-4xl text-white/90 group-hover/card:text-white tabular-nums tracking-tight">
               {rankFormatted}
             </span>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-3)]">
+            <div className="font-mono text-[10px] uppercase tracking-wider text-white/75">
               {tool.shortTag}
             </div>
           </div>
         </div>
-
-        {/* Title (Stretched Link covers entire card) */}
-        <h3 className="font-display font-bold text-[18px] sm:text-[19px] leading-[1.25] tracking-[-0.02em] text-[var(--ink)] group-hover/card:text-[#FFC21A] line-clamp-2 transition-colors duration-200">
-          <a
-            href={tool.path}
-            onClick={() => recordRecentTool(tool.id)}
-            className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none"
-          >
-            {tool.name}
-          </a>
-        </h3>
-
-        {/* Description */}
-        <p className="text-xs text-[var(--ink-2)] font-normal leading-relaxed mt-1.5 line-clamp-2">
-          {tool.description}
-        </p>
       </div>
 
-      {/* Bottom Footer: Formula Chip + Arrow Button */}
-      <div className="mt-4 pt-3 border-t border-[var(--line)] flex items-center justify-between gap-2">
-        <code className="flex-1 min-w-0 truncate px-2.5 py-1 rounded-[8px] bg-[var(--surface-2)] font-mono text-[11px] font-medium text-[var(--ink-2)] border border-[var(--line)] tabular-nums">
-          {tool.formula}
-        </code>
+      {/* Bottom Content Body */}
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between text-left">
+        <div>
+          <h3 className="font-display font-bold text-[18px] sm:text-[19px] leading-[1.22] tracking-[-0.02em] text-[var(--ink)] group-hover/card:text-[#FFC21A] transition-colors line-clamp-2">
+            <a
+              href={tool.path}
+              onClick={() => recordRecentTool(tool.id)}
+              className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none"
+            >
+              {tool.name}
+            </a>
+          </h3>
 
-        <span
-          aria-hidden="true"
-          className="w-8 h-8 rounded-full bg-[var(--surface-2)] group-hover/card:bg-[#111113] group-hover/card:text-[#FFC21A] text-[var(--ink)] flex items-center justify-center transition-all duration-300 ease-[var(--ease-out)] group-hover/card:rotate-45 shrink-0"
-        >
-          <ArrowUpRight className="w-3.5 h-3.5" />
-        </span>
+          <p className="text-xs text-[var(--ink-2)] font-normal leading-relaxed mt-1.5 line-clamp-2">
+            {tool.description}
+          </p>
+        </div>
+
+        {/* Formula Chip + Interactive Arrow Button */}
+        <div className="mt-4 pt-3 border-t border-[var(--line)] flex items-center justify-between gap-2">
+          <code className="flex-1 min-w-0 truncate px-2.5 py-1 rounded-[8px] bg-[var(--surface-2)] font-mono text-[11px] font-medium text-[var(--ink-2)] border border-[var(--line)] tabular-nums">
+            {tool.formula}
+          </code>
+
+          <span
+            aria-hidden="true"
+            className="w-8 h-8 rounded-full bg-[var(--surface-2)] group-hover/card:bg-[#111113] group-hover/card:text-[#FFC21A] text-[var(--ink)] flex items-center justify-center transition-all duration-300 ease-[var(--ease-out)] group-hover/card:rotate-45 shrink-0"
+          >
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </span>
+        </div>
       </div>
     </article>
   );
