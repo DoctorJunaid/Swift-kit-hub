@@ -25,12 +25,9 @@ import {
   BarChart3,
   TrendingUp,
   Target,
-  ArrowRight,
   Sparkles,
-  Zap,
-  HelpCircle,
-  Calculator,
-  ShieldCheck,
+  Layers,
+  Receipt,
 } from 'lucide-react';
 
 interface CpmCpcCtrCalculatorPageProps {
@@ -160,7 +157,6 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
   const [isHudVisible, setIsHudVisible] = useState<boolean>(true);
   const [isHudExpanded, setIsHudExpanded] = useState<boolean>(false);
   const lastScrollY = useRef<number>(0);
-  const resultsRef = useRef<HTMLDivElement>(null);
 
   // Apply channel preset
   const handleSelectPreset = (preset: ChannelPreset) => {
@@ -256,7 +252,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
 
     navigator.clipboard.writeText(brief).then(() => {
       setCopiedBrief(true);
-      setTimeout(() => setCopiedBrief(false), 2500);
+      setTimeout(() => setCopiedBrief(false), 2200);
     });
   };
 
@@ -272,7 +268,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
     const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
     navigator.clipboard.writeText(url).then(() => {
       setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 2500);
+      setTimeout(() => setCopiedLink(false), 2000);
     });
   };
 
@@ -314,7 +310,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
     document.body.removeChild(link);
   };
 
-  // Insight banner object
+  // Modeled ad derived state for InsightBanner
   const derivedInsight = {
     currentRoas: metrics.roas,
     breakEvenRoas: metrics.breakEvenRoas,
@@ -324,30 +320,31 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
     profitStatus: metrics.profitStatus,
   };
 
-  // Color theme helpers
+  // Color theme helpers strictly matching ROAS Workbench
   const isLoss = metrics.profitStatus === 'loss';
   const isTight = metrics.profitStatus === 'tight';
-  const heroColor = isLoss ? '#F04438' : (isTight ? '#FFC21A' : '#12B76A');
-  const heroBg = isLoss ? 'rgba(240, 68, 56, 0.08)' : (isTight ? 'rgba(255, 194, 26, 0.08)' : 'rgba(18, 183, 106, 0.08)');
-  const heroBorder = isLoss ? 'rgba(240, 68, 56, 0.25)' : (isTight ? 'rgba(255, 194, 26, 0.25)' : 'rgba(18, 183, 106, 0.25)');
+  const profitColor = isLoss ? 'text-[#F04438]' : (isTight ? 'text-[#FFC21A]' : 'text-[#12B76A]');
+  const profitStatusLabel = isLoss
+    ? 'Loss (Sub-Break-Even)'
+    : (isTight ? 'Narrow Margin Cushion' : 'Profitable Acquisition');
 
-  // 1. Inputs Panel
+  // 1. Inputs Panel Card (Clean, light/dark responsive)
   const inputsPanel = (
     <div className="w-full h-full p-4 sm:p-6 rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between text-left">
       <div>
-        {/* Header & Mode Switcher */}
+        {/* Header & Mode Switcher Segmented Control */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--line)] mb-4">
           <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-2)]">
             1 · FUNNEL STAGES &amp; CONVERSIONS
           </span>
-          <div className="inline-flex rounded-lg p-0.5 bg-neutral-900 border border-neutral-800 self-start sm:self-auto">
+          <div className="inline-flex p-1 rounded-full bg-[var(--surface-2)] border border-[var(--line)] font-mono text-xs font-bold gap-1 self-start sm:self-auto">
             <button
               type="button"
               onClick={() => handleSwitchMode('forward-rates')}
-              className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-all ${
+              className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                 mode === 'forward-rates'
-                  ? 'bg-amber-400 text-neutral-950 shadow-xs'
-                  : 'text-neutral-400 hover:text-white'
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
               }`}
             >
               Forward Simulator
@@ -355,10 +352,10 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
             <button
               type="button"
               onClick={() => handleSwitchMode('diagnostic-counts')}
-              className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-all ${
+              className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                 mode === 'diagnostic-counts'
-                  ? 'bg-amber-400 text-neutral-950 shadow-xs'
-                  : 'text-neutral-400 hover:text-white'
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
               }`}
             >
               Diagnostic Audit
@@ -448,27 +445,24 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
         </div>
 
         {/* Collapsible Unit Economics Section */}
-        <div className="mt-5 pt-4 border-t border-[var(--line)]">
+        <div className="mt-3.5 pt-3 border-t border-[var(--line)]">
           <button
             type="button"
             onClick={() => setShowEconomics(!showEconomics)}
-            className="w-full flex items-center justify-between text-left py-1 text-xs font-semibold text-[var(--ink-2)] hover:text-white transition-colors"
+            className="flex items-center justify-between w-full text-xs font-mono font-semibold text-[var(--ink-2)] hover:text-[var(--ink)] cursor-pointer"
           >
-            <span className="flex items-center gap-1.5 font-mono uppercase tracking-[0.08em] text-[11px]">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-amber-400" />
-              2 · Unit Economics &amp; Margin Guardrails
-            </span>
-            <span className="text-[var(--ink-3)] flex items-center gap-1 text-[11px]">
-              {showEconomics ? 'Collapse' : 'Expand'}
-              {showEconomics ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-            </span>
+            <div className="flex items-center gap-1.5">
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>Unit economics &amp; margin guardrails</span>
+            </div>
+            {showEconomics ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
 
           {showEconomics && (
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-3 pt-2">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-3 pt-2 border-t border-[var(--line)] animate-in slide-in-from-top-1 duration-150">
               <NumberField
                 id="funnel-aov"
-                label="Average Order Value (AOV)"
+                label="Retail Selling Price (AOV)"
                 value={aov}
                 onChange={(val) => setAov(val)}
                 prefix={currencySymbol}
@@ -511,244 +505,229 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
         </div>
       </div>
 
-      {/* Action Footer */}
-      <div className="mt-5 pt-4 border-t border-[var(--line)] flex items-center justify-between gap-3">
+      {/* Preset Status Footer inside input card */}
+      <div className="mt-4 pt-3 border-t border-[var(--line)] flex items-center justify-between text-[11px] font-mono text-[var(--ink-3)]">
+        <span>Active Channel: <strong className="text-[var(--ink)]">{CHANNEL_PRESETS.find((p) => p.id === activePreset)?.name}</strong></span>
         <button
           type="button"
           onClick={handleReset}
-          className="text-xs text-[var(--ink-3)] hover:text-white underline underline-offset-2 transition-colors"
+          className="text-xs font-semibold text-[var(--ink-2)] hover:text-[var(--ink)] underline cursor-pointer"
         >
-          Reset to Meta Default
+          Reset to default
         </button>
-        <span className="text-[11px] font-mono text-[var(--ink-3)]">
-          {mode === 'forward-rates' ? 'Simulating from auction rates' : 'Auditing raw campaign counts'}
-        </span>
       </div>
     </div>
   );
 
-  // 2. Results Panel
+  // 2. Results Panel Card (Signature Vibrant Green/Red/Yellow Hierarchy matching ROAS Workbench)
   const resultsPanel = (
-    <div
-      ref={resultsRef}
-      className="w-full h-full p-4 sm:p-6 rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between text-left"
-    >
+    <div className="w-full h-full p-4 sm:p-6 rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between text-left">
       <div>
-        <div className="flex items-center justify-between pb-3 border-b border-[var(--line)] mb-4">
-          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-2)]">
-            2 · FUNNEL EFFICIENCY &amp; CPA VERDICT
-          </span>
-          <span
-            className="font-mono text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider"
-            style={{ color: heroColor, backgroundColor: heroBg, border: `1px solid ${heroBorder}` }}
-          >
-            {isLoss ? 'Negative Contribution' : (isTight ? 'Narrow Margin Cushion' : 'Profitable Acquisition')}
-          </span>
-        </div>
-
-        {/* Hero Result Card */}
-        <div
-          className="p-4 sm:p-5 rounded-2xl mb-4 border transition-all"
-          style={{ backgroundColor: heroBg, borderColor: heroBorder }}
-        >
-          <div className="flex items-center justify-between mb-1">
-            <span className="font-mono text-xs uppercase tracking-wider text-[var(--ink-2)] font-semibold">
-              Cost Per Acquisition (CPA)
+        {/* Result Hero Headline: Clean typography matching ResultHero.tsx */}
+        <div className="w-full pb-4 mb-4 border-b border-[var(--line)] text-left">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)]">
+              REALIZED COST PER ACQUISITION (CPA)
             </span>
-            <span className="text-xs font-mono font-medium text-[var(--ink-3)]">
-              Max Allowable: {formatCurrency(metrics.maxAllowableCpa, currencySymbol)}
-            </span>
+            <div className="flex items-center font-mono text-[11px] font-bold" role="status">
+              <span className={profitColor}>{profitStatusLabel}</span>
+            </div>
           </div>
 
-          <div className="flex items-baseline gap-3 my-1">
-            <span
-              className="text-3xl sm:text-4xl font-extrabold tracking-tight font-mono"
-              style={{ color: heroColor }}
+          <div className="flex items-baseline gap-3">
+            <div
+              className={`font-display font-black text-[42px] sm:text-[54px] lg:text-[62px] leading-[0.95] tracking-[-0.04em] tabular-nums transition-colors duration-250 ${profitColor}`}
             >
               {formatCurrency(metrics.cpa, currencySymbol)}
-            </span>
+            </div>
             <span className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
               {metrics.cpaCushion >= 0 ? (
-                <span className="text-emerald-400">+{formatCurrency(metrics.cpaCushion, currencySymbol)} cushion/order</span>
+                <span className="text-[#12B76A]">+{formatCurrency(metrics.cpaCushion, currencySymbol)} cushion/order</span>
               ) : (
-                <span className="text-rose-400">-{formatCurrency(Math.abs(metrics.cpaCushion), currencySymbol)} loss/order</span>
+                <span className="text-[#F04438]">-{formatCurrency(Math.abs(metrics.cpaCushion), currencySymbol)} loss/order</span>
               )}
             </span>
           </div>
 
-          {/* Sub-headline Badges */}
-          <div className="flex flex-wrap items-center gap-2 mt-3 pt-2.5 border-t border-[var(--line)] text-xs text-[var(--ink-2)]">
-            <span className="inline-flex items-center gap-1 font-mono font-medium">
-              <Target className="w-3.5 h-3.5 text-amber-400" />
-              ROAS: <strong className="text-white">{formatMultiplier(metrics.roas)}</strong>
-            </span>
-            <span>•</span>
-            <span className="font-mono">
-              Net Profit: <strong className={metrics.netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}>
-                {metrics.netProfit >= 0 ? '+' : ''}{formatCurrency(metrics.netProfit, currencySymbol)}
-              </strong>
-            </span>
-            <span>•</span>
-            <span className="font-mono">
-              Net Margin: <strong className={metrics.netMarginPercent >= 0 ? 'text-emerald-400' : 'text-rose-400'}>
-                {formatPercent(metrics.netMarginPercent)}
-              </strong>
+          {/* Clean Editorial Metric Readout */}
+          <div className="mt-2.5 font-mono text-xs text-[var(--ink-2)] flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="font-bold text-[var(--ink)]">Max Allowable: {formatCurrency(metrics.maxAllowableCpa, currencySymbol)}</span>
+            <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
+            <span className="font-bold text-[var(--ink)]">{formatMultiplier(metrics.roas)} ROAS</span>
+            <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
+            <span className="font-bold text-[var(--ink)]">{formatPercent(metrics.netMarginPercent)} Net Margin</span>
+            <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
+            <span className={`font-semibold ${metrics.netProfit >= 0 ? 'text-[#12B76A]' : 'text-[#F04438]'}`}>
+              {metrics.netProfit >= 0 ? '+' : ''}{formatCurrency(metrics.netProfit, currencySymbol)} Net Cash
             </span>
           </div>
         </div>
 
-        {/* 4 Unclipped KPI Tiles */}
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 mb-4">
+        {/* 4 KPI Tiles Grid (1 row desktop, 2x2 phone/tablet) matching KpiTile.tsx */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-4">
           <KpiTile
             label="Calculated CPC"
             value={formatCurrency(metrics.cpc, currencySymbol)}
-            subtext={`${metrics.clicks.toLocaleString()} total clicks`}
-            badge={metrics.cpc <= 1.0 ? 'Efficient' : (metrics.cpc <= 2.5 ? 'Moderate' : 'High')}
-            badgeColor={metrics.cpc <= 1.0 ? 'green' : (metrics.cpc <= 2.5 ? 'yellow' : 'red')}
+            subnote={`${metrics.clicks.toLocaleString()} link clicks`}
+            formula="Ad Spend ÷ Total Clicks"
+            tooltipText="Effective traffic cost per outbound visitor."
           />
           <KpiTile
             label="Outbound CTR"
             value={formatPercent(metrics.ctrPercent)}
-            subtext="Click-Through Rate"
-            badge={metrics.ctrPercent >= 2.0 ? 'Strong Hook' : (metrics.ctrPercent >= 1.0 ? 'Average' : 'Low Hook')}
-            badgeColor={metrics.ctrPercent >= 2.0 ? 'green' : (metrics.ctrPercent >= 1.0 ? 'yellow' : 'red')}
+            subnote={metrics.ctrPercent >= 1.8 ? 'Strong Hook' : 'Creative Refresh'}
+            formula="(Clicks ÷ Impressions) × 100"
+            tooltipText="Click-through rate of ad creative & video hooks."
           />
           <KpiTile
             label="Effective CPM"
             value={formatCurrency(metrics.cpm, currencySymbol)}
-            subtext={`${metrics.impressions.toLocaleString()} views`}
-            badge={metrics.cpm <= 15 ? 'Low Cost' : (metrics.cpm <= 30 ? 'Normal' : 'High CPM')}
-            badgeColor={metrics.cpm <= 15 ? 'green' : (metrics.cpm <= 30 ? 'yellow' : 'red')}
+            subnote={`${metrics.impressions.toLocaleString()} views`}
+            formula="(Ad Spend ÷ Impressions) × 1000"
+            tooltipText="Auction cost per 1,000 ad impressions."
           />
           <KpiTile
             label="Store CVR"
             value={formatPercent(metrics.cvrPercent)}
-            subtext={`${metrics.orders.toLocaleString()} purchases`}
-            badge={metrics.cvrPercent >= 3.0 ? 'High CVR' : (metrics.cvrPercent >= 1.5 ? 'Normal' : 'Leaking')}
-            badgeColor={metrics.cvrPercent >= 3.0 ? 'green' : (metrics.cvrPercent >= 1.5 ? 'yellow' : 'red')}
+            subnote={`${metrics.orders.toLocaleString()} purchases`}
+            formula="(Orders ÷ Clicks) × 100"
+            tooltipText="Landing page and checkout conversion rate."
           />
         </div>
 
-        {/* Diagnostic Insight Banner */}
+        {/* Insight Banner */}
         <div className="mb-4">
-          <InsightBanner derived={derivedInsight} currencySymbol={currencySymbol} />
+          <InsightBanner derived={derivedInsight} currencySymbol={currencySymbol} onCopyBrief={handleCopyPlan} />
         </div>
 
-        {/* Mini Funnel Step Breakdown */}
-        <div className="p-3.5 rounded-xl bg-neutral-900/60 border border-[var(--line)] text-xs">
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-neutral-800 text-[11px] font-mono text-[var(--ink-2)]">
-            <span className="font-semibold uppercase tracking-wider">Funnel Conversion Stream</span>
-            <span className="text-[var(--ink-3)]">Top ➔ Mid ➔ Bottom</span>
+        {/* Mini Breakdown Summary matching ROAS Workbench (4 rows) */}
+        <div className="p-3.5 sm:p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] space-y-2 font-mono text-xs">
+          <div className="flex items-center justify-between text-[var(--ink-2)]">
+            <span>Top funnel visibility (Impressions):</span>
+            <span className="font-bold text-[var(--ink)]">
+              {metrics.impressions.toLocaleString()} views ({formatCurrency(metrics.cpm, currencySymbol)} CPM)
+            </span>
           </div>
-
-          <div className="space-y-1.5 font-mono text-[11px]">
-            <div className="flex items-center justify-between">
-              <span className="text-neutral-400">1. Top Funnel (Impressions):</span>
-              <span className="font-semibold text-white">
-                {metrics.impressions.toLocaleString()} views ({formatCurrency(metrics.cpm, currencySymbol)} CPM)
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-neutral-400">2. Mid Funnel (Link Clicks):</span>
-              <span className="font-semibold text-white">
-                {metrics.clicks.toLocaleString()} clicks ({formatPercent(metrics.ctrPercent)} CTR | {formatCurrency(metrics.cpc, currencySymbol)} CPC)
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-neutral-400">3. Bottom Funnel (Purchases):</span>
-              <span className="font-semibold text-white">
-                {metrics.orders.toLocaleString()} orders ({formatPercent(metrics.cvrPercent)} CVR | {formatCurrency(metrics.cpa, currencySymbol)} CPA)
-              </span>
-            </div>
+          <div className="flex items-center justify-between text-[var(--ink-2)]">
+            <span>Mid funnel traffic (Link Clicks):</span>
+            <span className="font-bold text-[var(--ink)]">
+              {metrics.clicks.toLocaleString()} clicks ({formatPercent(metrics.ctrPercent)} CTR • {formatCurrency(metrics.cpc, currencySymbol)} CPC)
+            </span>
+          </div>
+          <div className="flex items-center justify-between text-[var(--ink-2)]">
+            <span>Bottom funnel conversion (Orders):</span>
+            <span className="font-bold text-[var(--ink)]">
+              {metrics.orders.toLocaleString()} orders ({formatPercent(metrics.cvrPercent)} CVR • {formatCurrency(metrics.cpa, currencySymbol)} CPA)
+            </span>
+          </div>
+          <div className="flex items-center justify-between text-[var(--ink-2)]">
+            <span>Total campaign gross profit (pre-ads):</span>
+            <span className="font-bold text-[var(--ink)]">
+              {formatCurrency(metrics.grossProfitBeforeAds, currencySymbol)} (Max CPA: {formatCurrency(metrics.maxAllowableCpa, currencySymbol)})
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Primary Actions */}
-      <div className="mt-5 pt-4 border-t border-[var(--line)] flex flex-wrap items-center gap-2.5">
+      {/* Primary Actions Row (Brand Yellow Primary matching Home & ROAS) */}
+      <div className="mt-4 pt-3 border-t border-[var(--line)] flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={handleCopyPlan}
-          className="flex-1 min-w-[140px] flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#FFC21A] hover:bg-[#e6ad15] text-[#111113] transition-all shadow-md active:scale-[0.98]"
+          className="flex-1 min-h-[44px] px-5 rounded-full bg-[#FFC21A] hover:bg-white text-[#14120A] border border-[#E5CE52] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           {copiedBrief ? <Check className="w-4 h-4 text-emerald-800" /> : <Copy className="w-4 h-4" />}
-          {copiedBrief ? 'Copied to Clipboard' : 'Copy Funnel Plan'}
+          <span>{copiedBrief ? 'Copied to Clipboard' : 'Copy Funnel Plan'}</span>
         </button>
 
         <button
           type="button"
           onClick={handleShareLink}
-          className="px-3 py-2.5 rounded-xl text-xs font-semibold bg-neutral-900 border border-[var(--line)] hover:border-neutral-700 text-white flex items-center gap-1.5 transition-colors"
+          className="min-h-[44px] px-4 rounded-full bg-[var(--surface)] text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)] hover:border-[var(--ink-2)] font-mono text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs"
           title="Share calculation link"
         >
-          {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5 text-neutral-400" />}
-          {copiedLink ? 'Link Copied' : 'Share'}
+          {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5" />}
+          <span>{copiedLink ? 'Link Copied' : 'Share'}</span>
         </button>
 
         <button
           type="button"
           onClick={handleExportCsv}
-          className="px-3 py-2.5 rounded-xl text-xs font-semibold bg-neutral-900 border border-[var(--line)] hover:border-neutral-700 text-white flex items-center gap-1.5 transition-colors"
+          className="min-h-[44px] px-4 rounded-full bg-[var(--surface)] text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)] hover:border-[var(--ink-2)] font-mono text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs"
           title="Download CSV Audit"
         >
-          <Download className="w-3.5 h-3.5 text-neutral-400" />
-          CSV
+          <Download className="w-3.5 h-3.5" />
+          <span>CSV</span>
         </button>
       </div>
     </div>
   );
 
-  // 3. Preset Channel Selector Bar
+  // 3. Preset Channel Selector Bar matching PresetRow.tsx
   const channelPresetBar = (
-    <div className="w-full flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none text-left">
-      <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--ink-3)] shrink-0 font-semibold flex items-center gap-1">
-        <Sparkles className="w-3 h-3 text-amber-400" />
-        Channel Presets:
-      </span>
-      {CHANNEL_PRESETS.map((preset) => (
-        <button
-          key={preset.id}
-          type="button"
-          onClick={() => handleSelectPreset(preset)}
-          className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all border flex items-center gap-1.5 ${
-            activePreset === preset.id
-              ? 'bg-amber-400/10 text-amber-400 border-amber-400/40 shadow-xs'
-              : 'bg-[var(--surface)] text-[var(--ink-2)] border-[var(--line)] hover:border-neutral-700 hover:text-white'
-          }`}
-        >
-          <span>{preset.name}</span>
-          <span className="text-[10px] font-mono opacity-70">(${preset.cpm} CPM)</span>
-        </button>
-      ))}
+    <div className="w-full flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--line)]">
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-0.5 flex-1 min-w-0">
+        <span className="text-[11px] font-mono font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] shrink-0 hidden md:inline mr-1">
+          CHANNEL PRESET:
+        </span>
+        {CHANNEL_PRESETS.map((preset) => {
+          const isActive = preset.id === activePreset;
+          return (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => handleSelectPreset(preset)}
+              className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
+                isActive
+                  ? 'bg-[#111113] text-[#FFC21A] border border-[#111113] shadow-xs'
+                  : 'bg-[var(--surface)] text-[var(--ink-2)] border border-[var(--line)] hover:border-[var(--ink)] hover:text-[var(--ink)]'
+              }`}
+            >
+              <span>{preset.name}</span>
+              <span className={`text-[10px] font-mono ${isActive ? 'text-[#FFC21A]/80' : 'text-[var(--ink-3)]'}`}>
+                (${preset.cpm} CPM)
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold">
+        <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">ACTIVE:</span>
+        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+          {CHANNEL_PRESETS.find((p) => p.id === activePreset)?.name || 'Custom'}
+        </span>
+      </div>
     </div>
   );
 
-  // 4. Interactive Analysis Tabs Component
+  // 4. Interactive Analysis Tabs Component matching AnalysisTabs.tsx
   const analysisTabsContent = (
-    <div className="w-full rounded-[24px] bg-[var(--surface)] border border-[var(--line)] p-4 sm:p-6 shadow-card text-left">
-      {/* Tabs navigation */}
-      <div className="flex items-center gap-2 border-b border-[var(--line)] pb-3 overflow-x-auto scrollbar-none">
+    <div className="w-full rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card p-4 sm:p-6 text-left">
+      {/* Tab Switcher matching Segmented Control */}
+      <div className="flex items-center gap-1.5 p-1 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] mb-5 overflow-x-auto no-scrollbar">
         {[
-          { id: 'funnel', label: 'Funnel Stage Loss', icon: TrendingUp },
-          { id: 'benchmarks', label: 'Platform Benchmarks', icon: BarChart3 },
-          { id: 'matrix', label: 'CTR × CVR Matrix', icon: Target },
-          { id: 'scale', label: 'Budget Scaling Curve', icon: SlidersHorizontal },
+          { id: 'funnel', label: 'Funnel Stage Loss', icon: <TrendingUp className="w-3.5 h-3.5" /> },
+          { id: 'benchmarks', label: 'Platform Benchmarks', icon: <BarChart3 className="w-3.5 h-3.5" /> },
+          { id: 'matrix', label: 'CTR × CVR Matrix', icon: <Target className="w-3.5 h-3.5" /> },
+          { id: 'scale', label: 'Budget Scaling Curve', icon: <SlidersHorizontal className="w-3.5 h-3.5" /> },
         ].map((tab) => {
-          const Icon = tab.icon;
           const isActive = activeTab === tab.id;
           return (
             <button
               key={tab.id}
               type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all shrink-0 ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-[12px] font-mono text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-amber-400 text-neutral-950 font-bold shadow-xs'
-                  : 'text-[var(--ink-2)] hover:text-white hover:bg-neutral-900/60'
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  : 'text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface)]'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
-              {tab.label}
+              {tab.icon}
+              <span>{tab.label}</span>
             </button>
           );
         })}
@@ -756,11 +735,16 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
 
       {/* Tab 1: Funnel Stage Loss */}
       {activeTab === 'funnel' && (
-        <div className="pt-4">
-          <h4 className="text-sm font-bold text-white mb-2">Step-by-Step Conversion Stage Drop-Off</h4>
-          <p className="text-xs text-[var(--ink-2)] mb-4">
-            Auditing where marketing capital is lost across the buyer journey from auction view to confirmed revenue.
-          </p>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+            <div>
+              <h3 className="font-display font-bold text-base text-[var(--ink)]">Step-by-Step Conversion Stage Drop-Off</h3>
+              <p className="text-xs text-[var(--ink-2)]">Auditing where marketing capital is lost across the buyer journey from auction view to confirmed revenue.</p>
+            </div>
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-3)] shrink-0">
+              100% Itemized
+            </span>
+          </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse font-mono">
@@ -773,42 +757,42 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
                   <th className="py-2.5 px-3">Stage Diagnostic</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--line)] text-neutral-300">
+              <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
                 <tr>
-                  <td className="py-2.5 px-3 font-semibold text-white">1. Ad Impressions</td>
+                  <td className="py-2.5 px-3 font-semibold">1. Ad Impressions</td>
                   <td className="py-2.5 px-3">{metrics.impressions.toLocaleString()} views</td>
-                  <td className="py-2.5 px-3 text-neutral-400">100.0% (Top of Funnel)</td>
-                  <td className="py-2.5 px-3">{formatCurrency(metrics.cpm, currencySymbol)} CPM</td>
-                  <td className="py-2.5 px-3 text-emerald-400">Auction Visibility Baseline</td>
+                  <td className="py-2.5 px-3 text-[var(--ink-2)]">100.0% (Top of Funnel)</td>
+                  <td className="py-2.5 px-3 font-bold">{formatCurrency(metrics.cpm, currencySymbol)} CPM</td>
+                  <td className="py-2.5 px-3 text-[#12B76A] font-medium">Auction Visibility Baseline</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3 font-semibold text-white">2. Link Clicks</td>
+                  <td className="py-2.5 px-3 font-semibold">2. Link Clicks</td>
                   <td className="py-2.5 px-3">{metrics.clicks.toLocaleString()} clicks</td>
-                  <td className="py-2.5 px-3 text-amber-400">{formatPercent(metrics.ctrPercent)} Outbound CTR</td>
-                  <td className="py-2.5 px-3">{formatCurrency(metrics.cpc, currencySymbol)} CPC</td>
-                  <td className="py-2.5 px-3 text-neutral-300">
+                  <td className="py-2.5 px-3 text-[var(--ink)] font-bold">{formatPercent(metrics.ctrPercent)} Outbound CTR</td>
+                  <td className="py-2.5 px-3 font-bold">{formatCurrency(metrics.cpc, currencySymbol)} CPC</td>
+                  <td className="py-2.5 px-3 text-[var(--ink-2)]">
                     {metrics.ctrPercent >= 1.8 ? 'Strong Creative Hook' : 'Creative Refresh Recommended'}
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3 font-semibold text-white">3. Customer Purchases</td>
+                  <td className="py-2.5 px-3 font-semibold">3. Customer Purchases</td>
                   <td className="py-2.5 px-3">{metrics.orders.toLocaleString()} orders</td>
-                  <td className="py-2.5 px-3 text-emerald-400">{formatPercent(metrics.cvrPercent)} Store CVR</td>
-                  <td className="py-2.5 px-3 font-bold" style={{ color: heroColor }}>
+                  <td className="py-2.5 px-3 text-[var(--ink)] font-bold">{formatPercent(metrics.cvrPercent)} Store CVR</td>
+                  <td className="py-2.5 px-3 font-bold" style={{ color: isLoss ? '#F04438' : (isTight ? '#FFC21A' : '#12B76A') }}>
                     {formatCurrency(metrics.cpa, currencySymbol)} CPA
                   </td>
-                  <td className="py-2.5 px-3 text-neutral-300">
+                  <td className="py-2.5 px-3 text-[var(--ink-2)]">
                     {metrics.cpa <= metrics.maxAllowableCpa ? 'Profitable Contribution' : 'Margin Drag'}
                   </td>
                 </tr>
-                <tr className="bg-neutral-900/40 font-bold">
-                  <td className="py-2.5 px-3 text-amber-400">Total Campaign Value</td>
-                  <td className="py-2.5 px-3 text-white">{formatCurrency(metrics.revenue, currencySymbol)} Rev</td>
-                  <td className="py-2.5 px-3 text-white">{formatMultiplier(metrics.roas)} ROAS</td>
-                  <td className="py-2.5 px-3 text-emerald-400">
+                <tr className="bg-[var(--surface-2)] font-bold">
+                  <td className="py-2.5 px-3 text-[var(--ink)]">Total Campaign Value</td>
+                  <td className="py-2.5 px-3 text-[var(--ink)]">{formatCurrency(metrics.revenue, currencySymbol)} Rev</td>
+                  <td className="py-2.5 px-3 text-[var(--ink)]">{formatMultiplier(metrics.roas)} ROAS</td>
+                  <td className={`py-2.5 px-3 ${metrics.netProfit >= 0 ? 'text-[#12B76A]' : 'text-[#F04438]'}`}>
                     {metrics.netProfit >= 0 ? '+' : ''}{formatCurrency(metrics.netProfit, currencySymbol)} Net
                   </td>
-                  <td className="py-2.5 px-3 text-white">{formatPercent(metrics.netMarginPercent)} Net Margin</td>
+                  <td className="py-2.5 px-3 text-[var(--ink)]">{formatPercent(metrics.netMarginPercent)} Net Margin</td>
                 </tr>
               </tbody>
             </table>
@@ -818,11 +802,16 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
 
       {/* Tab 2: Channel Benchmarks */}
       {activeTab === 'benchmarks' && (
-        <div className="pt-4">
-          <h4 className="text-sm font-bold text-white mb-2">2026 Paid Advertising Platform Benchmarks</h4>
-          <p className="text-xs text-[var(--ink-2)] mb-4">
-            Compare your active campaign metrics against industry averages across major ad networks.
-          </p>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+            <div>
+              <h3 className="font-display font-bold text-base text-[var(--ink)]">2026 Paid Advertising Platform Benchmarks</h3>
+              <p className="text-xs text-[var(--ink-2)]">Compare your active campaign metrics against industry averages across major ad networks.</p>
+            </div>
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-3)] shrink-0">
+              Cross-Platform
+            </span>
+          </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse font-mono">
@@ -836,21 +825,21 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
                   <th className="py-2.5 px-3">Typical CPA</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--line)] text-neutral-300">
+              <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
                 {CHANNEL_PRESETS.map((p) => {
                   const implCpc = p.ctr > 0 ? p.cpm / (10 * p.ctr) : 0;
                   const implCpa = p.cvr > 0 ? implCpc / (p.cvr / 100) : 0;
                   const isCurrent = activePreset === p.id;
                   return (
-                    <tr key={p.id} className={isCurrent ? 'bg-amber-400/10 text-white font-semibold' : ''}>
+                    <tr key={p.id} className={isCurrent ? 'bg-[var(--surface-2)] font-bold' : ''}>
                       <td className="py-2.5 px-3 flex items-center gap-1.5">
-                        {p.name} {isCurrent && <span className="text-[10px] text-amber-400 font-bold">(ACTIVE)</span>}
+                        {p.name} {isCurrent && <span className="text-[10px] text-[#FFC21A] bg-[#111113] px-1.5 py-0.5 rounded-full font-bold">ACTIVE</span>}
                       </td>
                       <td className="py-2.5 px-3">${p.cpm.toFixed(2)}</td>
                       <td className="py-2.5 px-3">{p.ctr.toFixed(2)}%</td>
                       <td className="py-2.5 px-3">${implCpc.toFixed(2)}</td>
                       <td className="py-2.5 px-3">{p.cvr.toFixed(2)}%</td>
-                      <td className="py-2.5 px-3 font-semibold text-amber-400">${implCpa.toFixed(2)}</td>
+                      <td className="py-2.5 px-3 font-semibold text-[var(--ink)]">${implCpa.toFixed(2)}</td>
                     </tr>
                   );
                 })}
@@ -862,37 +851,42 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
 
       {/* Tab 3: Sensitivity Matrix */}
       {activeTab === 'matrix' && (
-        <div className="pt-4">
-          <h4 className="text-sm font-bold text-white mb-2">CTR vs CVR Acquisition Cost Matrix</h4>
-          <p className="text-xs text-[var(--ink-2)] mb-4">
-            Shows resulting CPA at varying combinations of click-through rate and store conversion rate at current ${metrics.cpm.toFixed(2)} CPM.
-          </p>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+            <div>
+              <h3 className="font-display font-bold text-base text-[var(--ink)]">CTR vs CVR Acquisition Cost Matrix</h3>
+              <p className="text-xs text-[var(--ink-2)]">Shows resulting CPA at varying combinations of click-through rate and store conversion rate at current ${metrics.cpm.toFixed(2)} CPM.</p>
+            </div>
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-3)] shrink-0">
+              Sensitivity
+            </span>
+          </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-center border-collapse font-mono">
               <thead>
                 <tr className="border-b border-[var(--line)] text-[var(--ink-3)] text-[10px] uppercase">
-                  <th className="py-2 px-2 text-left">CTR \ CVR</th>
-                  <th className="py-2 px-2">1.5% CVR</th>
-                  <th className="py-2 px-2">2.5% CVR</th>
-                  <th className="py-2 px-2">3.5% CVR</th>
-                  <th className="py-2 px-2">5.0% CVR</th>
+                  <th className="py-2.5 px-3 text-left">CTR \ CVR</th>
+                  <th className="py-2.5 px-3">1.5% CVR</th>
+                  <th className="py-2.5 px-3">2.5% CVR</th>
+                  <th className="py-2.5 px-3">3.5% CVR</th>
+                  <th className="py-2.5 px-3">5.0% CVR</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--line)]">
                 {[1.0, 1.5, 2.0, 2.5, 3.0].map((testCtr) => {
                   const testCpc = testCtr > 0 ? metrics.cpm / (10 * testCtr) : 0;
                   return (
-                    <tr key={testCtr} className="hover:bg-neutral-900/40">
-                      <td className="py-2 px-2 text-left font-bold text-white">{testCtr.toFixed(1)}% CTR</td>
+                    <tr key={testCtr} className="hover:bg-[var(--surface-2)]">
+                      <td className="py-2.5 px-3 text-left font-bold text-[var(--ink)]">{testCtr.toFixed(1)}% CTR</td>
                       {[1.5, 2.5, 3.5, 5.0].map((testCvr) => {
                         const testCpa = testCvr > 0 ? testCpc / (testCvr / 100) : 0;
                         const isProfitable = testCpa <= metrics.maxAllowableCpa;
                         return (
                           <td
                             key={testCvr}
-                            className={`py-2 px-2 font-semibold ${
-                              isProfitable ? 'text-emerald-400' : 'text-rose-400'
+                            className={`py-2.5 px-3 font-semibold ${
+                              isProfitable ? 'text-[#12B76A]' : 'text-[#F04438]'
                             }`}
                           >
                             ${testCpa.toFixed(2)}
@@ -910,11 +904,16 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
 
       {/* Tab 4: Scaling Curve */}
       {activeTab === 'scale' && (
-        <div className="pt-4">
-          <h4 className="text-sm font-bold text-white mb-2">Monthly Budget Scaling Projections</h4>
-          <p className="text-xs text-[var(--ink-2)] mb-4">
-            Projected monthly traffic volume, orders, and net profit assuming current efficiency holds.
-          </p>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+            <div>
+              <h3 className="font-display font-bold text-base text-[var(--ink)]">Monthly Budget Scaling Projections</h3>
+              <p className="text-xs text-[var(--ink-2)]">Projected monthly traffic volume, orders, and net profit assuming current efficiency holds.</p>
+            </div>
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-3)] shrink-0">
+              Growth Curve
+            </span>
+          </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse font-mono">
@@ -928,7 +927,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
                   <th className="py-2.5 px-3">Net Profit</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--line)] text-neutral-300">
+              <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
                 {[500, 1000, 2500, 5000, 10000].map((spendTier) => {
                   const impr = metrics.cpm > 0 ? Math.round((spendTier / metrics.cpm) * 1000) : 0;
                   const clk = Math.round(impr * (metrics.ctrPercent / 100));
@@ -937,13 +936,13 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
                   const cogsTotal = ord * (cogs + shipping + fees);
                   const net = rev - cogsTotal - spendTier;
                   return (
-                    <tr key={spendTier} className={spendTier === adSpend ? 'bg-amber-400/10 text-white font-bold' : ''}>
-                      <td className="py-2.5 px-3 text-white font-semibold">${spendTier.toLocaleString()}</td>
+                    <tr key={spendTier} className={spendTier === adSpend ? 'bg-[var(--surface-2)] font-bold' : ''}>
+                      <td className="py-2.5 px-3 font-semibold text-[var(--ink)]">${spendTier.toLocaleString()}</td>
                       <td className="py-2.5 px-3">{impr.toLocaleString()}</td>
                       <td className="py-2.5 px-3">{clk.toLocaleString()}</td>
-                      <td className="py-2.5 px-3 font-semibold text-amber-400">{ord.toLocaleString()}</td>
+                      <td className="py-2.5 px-3 font-semibold text-[var(--ink)]">{ord.toLocaleString()}</td>
                       <td className="py-2.5 px-3">${rev.toLocaleString()}</td>
-                      <td className={`py-2.5 px-3 font-bold ${net >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                      <td className={`py-2.5 px-3 font-bold ${net >= 0 ? 'text-[#12B76A]' : 'text-[#F04438]'}`}>
                         {net >= 0 ? '+' : ''}${net.toLocaleString()}
                       </td>
                     </tr>
@@ -957,7 +956,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
     </div>
   );
 
-  // 5. Sticky Mobile HUD Component
+  // 5. Sticky Mobile HUD Component (Pinned right under navbar on <1024px)
   const stickyHud = (
     <div
       className={`lg:hidden sticky top-[56px] z-40 w-full bg-[#111113]/95 text-white backdrop-blur-md border-b border-white/10 shadow-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -971,18 +970,16 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
               REALIZED CPA
             </span>
             <span
-              className="font-mono font-black text-[21px] leading-none tabular-nums tracking-tight"
-              style={{ color: heroColor }}
+              className={`font-mono font-black text-[21px] leading-none tabular-nums tracking-tight ${profitColor}`}
             >
               {formatCurrency(metrics.cpa, currencySymbol)}
             </span>
           </div>
 
           <span
-            className="hidden min-[360px]:inline-block font-mono text-[11px] font-bold uppercase tracking-wider"
-            style={{ color: heroColor }}
+            className={`hidden min-[360px]:inline-block font-mono text-[11px] font-bold uppercase tracking-wider ${profitColor}`}
           >
-            {isLoss ? 'Loss Drag' : (isTight ? 'Tight Margin' : 'Profitable')}
+            {profitStatusLabel}
           </span>
         </div>
 
@@ -993,7 +990,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
             </span>
             <span className="text-[10px]">
               Net{' '}
-              <strong className={metrics.netProfit >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
+              <strong className={metrics.netProfit >= 0 ? 'text-[#12B76A] font-bold' : 'text-[#F04438] font-bold'}>
                 {metrics.netProfit >= 0 ? '+' : ''}{formatCurrency(metrics.netProfit, currencySymbol)}
               </strong>
             </span>
@@ -1031,7 +1028,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">
               {formatCurrency(metrics.cpm, currencySymbol)}
             </span>
-            <span className="font-mono text-[10px] text-white/60">Per 1k impressions</span>
+            <span className="font-mono text-[10px] text-white/60">Per 1k views</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
             <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Store CVR</span>
@@ -1063,11 +1060,11 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
         <GuideAccordion title="The 2026 Media Buying Funnel Guide: CPM, CPC, CTR & CPA Diagnostics">
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed">
             <div>
-              <h3 className="text-base font-bold text-white mb-2">1. The Mathematical Funnel Cascade</h3>
+              <h3 className="text-base font-bold text-[var(--ink)] mb-2">1. The Mathematical Funnel Cascade</h3>
               <p>
                 Every paid advertising campaign follows a rigid mathematical cascade from top-of-funnel auction delivery to confirmed bottom-of-funnel cash margin:
               </p>
-              <div className="p-4 rounded-xl bg-neutral-900 border border-[var(--line)] font-mono text-xs text-neutral-300 mt-2 space-y-1">
+              <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-xs text-[var(--ink)] mt-2 space-y-1">
                 <div>• Impressions = (Ad Spend ÷ CPM) × 1,000</div>
                 <div>• Clicks = Impressions × (CTR ÷ 100)</div>
                 <div>• CPC = Ad Spend ÷ Clicks = CPM ÷ (10 × CTR)</div>
@@ -1078,24 +1075,24 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
             </div>
 
             <div>
-              <h3 className="text-base font-bold text-white mb-2">2. Why CTR Is the Ultimate Leverage Point</h3>
+              <h3 className="text-base font-bold text-[var(--ink)] mb-2">2. Why CTR Is the Ultimate Leverage Point</h3>
               <p>
-                Because <span className="font-mono text-white">CPC = CPM ÷ (10 × CTR)</span>, doubling your click-through rate from 1.0% to 2.0% instantly cuts your traffic cost in half without needing auction discounts or bidding tricks. When CPC drops by 50%, your acquisition cost (CPA) drops by 50%, immediately widening your unit profit margin cushion.
+                Because <span className="font-mono text-[var(--ink)] font-bold">CPC = CPM ÷ (10 × CTR)</span>, doubling your click-through rate from 1.0% to 2.0% instantly cuts your traffic cost in half without needing auction discounts or bidding tricks. When CPC drops by 50%, your acquisition cost (CPA) drops by 50%, immediately widening your unit profit margin cushion.
               </p>
             </div>
 
             <div>
-              <h3 className="text-base font-bold text-white mb-2">3. Diagnosing Media Buying Bottlenecks</h3>
+              <h3 className="text-base font-bold text-[var(--ink)] mb-2">3. Diagnosing Media Buying Bottlenecks</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
-                <div className="p-3.5 rounded-xl bg-neutral-900/80 border border-[var(--line)]">
-                  <h4 className="font-bold text-amber-400 text-xs mb-1">Scenario A: High CTR + Low CVR</h4>
-                  <p className="text-xs text-neutral-400">
+                <div className="p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                  <h4 className="font-bold text-[#FFC21A] text-xs mb-1">Scenario A: High CTR + Low CVR</h4>
+                  <p className="text-xs text-[var(--ink-2)]">
                     Your ad creative and hooks are compelling, but shoppers bounce on your landing page. Audit mobile load times, pricing transparency, and checkout friction.
                   </p>
                 </div>
-                <div className="p-3.5 rounded-xl bg-neutral-900/80 border border-[var(--line)]">
-                  <h4 className="font-bold text-rose-400 text-xs mb-1">Scenario B: High CPM + Low CTR</h4>
-                  <p className="text-xs text-neutral-400">
+                <div className="p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                  <h4 className="font-bold text-[#F04438] text-xs mb-1">Scenario B: High CPM + Low CTR</h4>
+                  <p className="text-xs text-[var(--ink-2)]">
                     Audience fatigue or poor hook retention. Meta and TikTok algorithms charge higher CPMs when user engagement drops. Test fresh creative hooks in the first 3 seconds.
                   </p>
                 </div>
