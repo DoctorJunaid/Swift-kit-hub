@@ -58,14 +58,14 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-0.5">
               <nav className="font-mono text-[11px] sm:text-[12px] text-[var(--ink-3)] truncate" aria-label="Breadcrumb">
-                <a href="/" className="hover:underline">Home</a> &gt; <a href="/category/marketing-advertising-calculators" className="hover:underline">Marketing &amp; Ads</a> &gt; <span className="text-[var(--ink)] font-medium">{route.shortTitle || 'ROAS Calculator'}</span>
+                <a href="/" className="hover:underline">Home</a> &gt; <a href="/category/marketing-advertising-calculators" className="hover:underline">Marketing &amp; Ads</a> &gt; <span className="text-[var(--ink)] font-medium">{route.shortTitle || route.targetKeyword || 'ROAS Calculator'}</span>
               </nav>
             </div>
 
             <h1 className="font-display font-extrabold text-[19px] sm:text-[28px] lg:text-[32px] text-[var(--ink)] tracking-[-0.035em] leading-[1.05] truncate">
-              {route.shortTitle || 'ROAS & Ad Profit'}{' '}
+              {route.shortTitle || (route.targetKeyword ? route.targetKeyword.replace(/ Calculator/i, '') : 'ROAS & Ad Profit')}{' '}
               <span className="font-serif italic font-normal text-[var(--ink)]">Workbench.</span>
-              <span className="sr-only">: Calculate Break-Even ROAS and Ad Profit</span>
+              <span className="sr-only">: {route.h1 || 'Calculate Break-Even ROAS and Ad Profit'}</span>
             </h1>
           </div>
 
