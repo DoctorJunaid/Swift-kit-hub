@@ -30,37 +30,41 @@ function getPrerenderHeader(activePath = '/') {
   const isTools = activePath === '/tools';
 
   return `
-    <header class="sticky top-0 z-50 bg-[#1B1B1B] border-b border-[#3D3D3D] text-white">
-      <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3 sm:gap-6 relative">
-        <div class="flex items-center space-x-3 sm:space-x-5 xl:space-x-7 min-w-0">
-          <a href="/" class="flex items-center space-x-2 text-white transition-opacity hover:opacity-90 py-0.5 shrink-0">
-            <svg viewBox="0 0 32 32" class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" fill="none" aria-hidden="true">
-              <rect width="32" height="32" rx="8" fill="#1B1B1B" stroke="#3D3D3D" stroke-width="1.5"/>
-              <path d="M10 9h12v3l-7 4 7 4v3H10v-3l7-4-7-4V9z" fill="#FFFFFF"/>
-              <circle cx="22" cy="16" r="2" fill="#3D3D3D"/>
-            </svg>
-            <div class="flex flex-col">
-              <span class="text-sm sm:text-lg font-medium tracking-tight text-white leading-tight">SwiftKitHub</span>
-              <span class="text-[10px] text-slate-400 font-normal tracking-wider uppercase hidden sm:inline">ROAS & Ad Profit Tools</span>
+    <header class="sticky top-0 z-50 bg-[#111113]/95 backdrop-blur-[14px] border-b border-white/10 text-[#F3F2EE]">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-2.5 h-14 md:h-[68px] lg:h-[72px]">
+        <div class="flex items-center gap-3 xl:gap-7 min-w-0">
+          <a href="/" class="flex items-center gap-2.5 text-[#F3F2EE] hover:opacity-95 transition-opacity shrink-0 group min-h-[44px]">
+            <div class="w-9 h-9 rounded-[12px] bg-[#1B1B1F] border border-white/15 flex items-center justify-center shadow-inner">
+              <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none" aria-hidden="true">
+                <path d="M9 8h14v3.2l-7.5 4.8 7.5 4.8V24H9v-3.2l7.5-4.8L9 11.2V8z" fill="#FFFFFF" />
+                <circle cx="23" cy="16" r="2.2" fill="#FFC21A" />
+              </svg>
+            </div>
+            <div class="hidden min-[360px]:flex flex-col">
+              <span class="font-display font-bold text-base sm:text-[19px] tracking-[-0.03em] text-white leading-none">SwiftKitHub</span>
             </div>
           </a>
-          <nav class="hidden lg:flex items-center space-x-1">
-            <a href="/" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${isHome ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs' : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'}">Home</a>
-            <a href="/category/marketing-advertising-calculators" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${isCategories ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs' : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'}">Categories</a>
-            <a href="/break-even-roas-calculator" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${activePath === '/break-even-roas-calculator' ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs' : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'}">Break-Even ROAS</a>
-            <a href="/roas-calculator" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${activePath === '/roas-calculator' ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs' : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'}">ROAS Calculator</a>
-            <a href="/product-margin-calculator" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${activePath === '/product-margin-calculator' ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs' : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'}">Product Margin</a>
-            <a href="/compare-platform-fees" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${isPlatformFees ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs' : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'}">Platform Fees</a>
-            <a href="/tools" class="px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${isTools ? 'text-white font-medium bg-white/[0.1] border border-white/[0.08] shadow-xs' : 'text-slate-400 hover:text-white hover:bg-white/[0.06] font-normal'}">All Tools</a>
+          <nav class="hidden lg:flex items-center gap-1.5" aria-label="Main Navigation">
+            <a href="/" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${isHome ? 'bg-[#1B1B1F] text-white border border-white/10 shadow-xs' : 'text-[#F3F2EE]/75 hover:text-white hover:bg-white/[0.06]'}">Home</a>
+            <a href="/category/marketing-advertising-calculators" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${isCategories ? 'bg-[#1B1B1F] text-white border border-white/10' : 'text-[#F3F2EE]/75 hover:text-white hover:bg-white/[0.06]'}">
+              <span>Categories</span>
+              <span class="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-white/10 text-[#FFC21A]">10</span>
+            </a>
+            <a href="/tools" class="inline-flex px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${isTools ? 'bg-[#1B1B1F] text-white border border-white/10 shadow-xs' : 'text-[#F3F2EE]/75 hover:text-white hover:bg-white/[0.06]'}">All Tools</a>
+            <a href="/compare-platform-fees" class="inline-flex px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${isPlatformFees ? 'bg-[#1B1B1F] text-white border border-white/10 shadow-xs' : 'text-[#F3F2EE]/75 hover:text-white hover:bg-white/[0.06]'}">Platform Fees</a>
           </nav>
         </div>
-        <div class="flex items-center space-x-1 sm:space-x-3 shrink-0">
-          <div class="relative hidden md:block w-40 lg:w-48 xl:w-60">
-            <input type="text" placeholder="Search tools..." class="w-full bg-[#242424] text-white placeholder-slate-400 text-xs rounded-xl pl-4 pr-4 py-2 border border-[#383838]" readonly />
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center justify-center sm:justify-between gap-3 bg-[#1B1B1F] text-[#F3F2EE]/80 text-xs rounded-full sm:pl-3.5 sm:pr-2.5 min-w-[44px] min-h-[44px] sm:h-10 border border-white/10 w-11 sm:w-56 md:w-64 lg:w-72">
+            <span class="flex items-center gap-2 truncate">
+              <span class="hidden sm:inline truncate text-[#8C8A83]">Search 72 tools…</span>
+            </span>
+            <kbd class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-white/[0.07] border border-white/10 font-mono text-[10px] text-[#F3F2EE]/80 shrink-0">⌘K</kbd>
           </div>
-          <div class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl text-xs font-normal text-slate-300 border border-[#383838]">
-            <span class="font-mono font-medium text-white">$</span>
-            <span class="font-normal text-slate-300 hidden sm:inline">USD</span>
+          <div class="hidden md:inline-flex items-center gap-1.5 min-h-[44px] sm:h-10 px-3 rounded-full bg-[#1B1B1F] border border-white/10 text-xs font-mono text-[#F3F2EE]">
+            <span class="text-xs leading-none" aria-hidden="true">🇺🇸</span>
+            <span class="font-semibold text-[#FFC21A]">$</span>
+            <span class="hidden sm:inline text-[11px]">USD</span>
           </div>
         </div>
       </div>
@@ -70,30 +74,83 @@ function getPrerenderHeader(activePath = '/') {
 
 function generateHomeStaticContent(route) {
   return `
-    <div class="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased">
+    <div class="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased">
       ${getPrerenderHeader('/')}
 
       <main class="flex-1 w-full">
-        <!-- Hero Section -->
-        <section class="w-full min-h-[calc(100vh-64px)] bg-[#f8fafc] border-b border-slate-200/80 relative flex flex-col justify-center items-center py-10 lg:py-14 px-4 sm:px-6 lg:px-8 select-none">
-          <div class="relative z-20 flex flex-col items-center text-center max-w-2xl mx-auto my-auto py-4">
-            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-[60px] font-light text-slate-900 tracking-[-0.035em] leading-[1.08] font-sans">
+        <!-- Hero Section (Aligned with HeroSection.tsx to prevent hydration flash) -->
+        <section class="w-full min-h-[calc(100vh-72px)] bg-workbench-dots border-b border-[var(--line)] relative flex flex-col justify-center items-center py-12 lg:py-16 px-4 sm:px-6 lg:px-10 overflow-hidden">
+          <div class="relative z-20 flex flex-col items-center text-center max-w-[780px] mx-auto my-auto">
+            <h1 style="font-size: var(--fs-mega)" class="font-display font-bold text-[var(--ink)] tracking-[-0.045em] leading-[0.94]">
               Powerful Online Tools.
-              <span class="font-normal block mt-1 text-slate-900">One Simple Platform.</span>
+              <span class="block mt-1">
+                One Simple
+                <span class="relative inline-block font-serif-italic font-normal tracking-normal px-1">
+                  Platform.
+                  <svg viewBox="0 0 220 16" fill="none" class="absolute -bottom-1 left-0 w-full h-3 sm:h-4 pointer-events-none" aria-hidden="true">
+                    <path d="M4 11.5C58 4.5 148 3.5 216 10.5" stroke="#FFC21A" stroke-width="6" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </span>
             </h1>
-            <p class="text-slate-600 text-sm sm:text-base md:text-lg max-w-xl mx-auto mt-5 sm:mt-6 font-normal leading-relaxed">
+            <p class="text-[var(--ink-2)] text-base sm:text-lg max-w-[52ch] mx-auto mt-5 font-normal leading-[1.55]">
               Calculate profits, model ad ROAS, and optimize media with fast, 100% client-side tools that run private in your browser.
             </p>
-            <div class="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
-              <a href="#suites-catalog" class="inline-flex items-center justify-center space-x-2 px-8 py-3.5 sm:px-9 sm:py-4 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm sm:text-base rounded-xl sm:rounded-2xl shadow-lg shadow-amber-400/25">
-                <span>Explore All Tools ↓</span>
+
+            <!-- Instant Break-Even ROAS Workbench Card -->
+            <div class="w-full max-w-[650px] mt-7 bg-[var(--surface)] text-[var(--ink)] rounded-[24px] border border-[var(--line)] shadow-card p-4 sm:p-5 text-left">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[var(--line)]">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)]">
+                    INSTANT BREAK-EVEN ROAS WORKBENCH
+                  </span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold bg-[#111113] text-white">TikTok 6%</span>
+                  <span class="px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold bg-[var(--surface-2)] text-[var(--ink-2)]">Shopify 2.9%</span>
+                  <span class="px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold bg-[var(--surface-2)] text-[var(--ink-2)]">Etsy 9.5%</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+                <div class="sm:col-span-3">
+                  <span class="block font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--ink-2)] mb-1">SALE PRICE</span>
+                  <div class="w-full h-11 px-3 rounded-[12px] bg-[var(--surface-2)] border border-[var(--line)] font-mono text-sm font-bold text-[var(--ink)] flex items-center">$ 55.00</div>
+                </div>
+                <div class="sm:col-span-3">
+                  <span class="block font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--ink-2)] mb-1">LANDED COGS</span>
+                  <div class="w-full h-11 px-3 rounded-[12px] bg-[var(--surface-2)] border border-[var(--line)] font-mono text-sm font-bold text-[var(--ink)] flex items-center">$ 16.50</div>
+                </div>
+                <div class="sm:col-span-2">
+                  <span class="block font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--ink-2)] mb-1">FEE %</span>
+                  <div class="w-full h-11 px-2.5 rounded-[12px] bg-[var(--surface-2)] border border-[var(--line)] font-mono text-sm font-bold text-[var(--ink)] flex items-center justify-between"><span>6.0</span><span class="text-xs text-[var(--ink-3)]">%</span></div>
+                </div>
+                <div class="sm:col-span-4 rounded-[14px] bg-[#111113] text-white px-3.5 py-2 flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8C8A83]">BREAK-EVEN ROAS</span>
+                    <span class="font-mono text-[10px] font-semibold text-[#FFC21A]">Max CPA $34.90</span>
+                  </div>
+                  <div class="flex items-baseline justify-between mt-0.5">
+                    <span class="font-mono text-2xl font-extrabold text-[#FFC21A] tabular-nums tracking-tight">1.58x</span>
+                    <a href="/break-even-roas-calculator" class="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-white">Full Audit →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <a href="#suites-catalog" class="btn-swift-yellow inline-flex items-center justify-center gap-2.5 h-14 px-8 rounded-full font-display font-bold text-base">
+                <span>Explore All Tools</span>
+                <span>↓</span>
               </a>
-              <a href="/break-even-roas-calculator" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-medium text-sm transition-all shadow-xs">
-                Break-Even ROAS
+              <a href="/tools" class="inline-flex items-center justify-center gap-2.5 h-14 px-6 rounded-full bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] font-mono text-xs font-semibold uppercase tracking-[0.06em]">
+                <span>Press ⌘K to search</span>
               </a>
-              <a href="/compare-platform-fees" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-medium text-sm transition-all shadow-xs">
-                Platform Fees
-              </a>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-2)]">
+              <span>100% CLIENT-SIDE</span>
+              <span>NO SIGNUP</span>
+              <span>2026 FEE SCHEDULES</span>
+              <span>72 TOOLS</span>
             </div>
           </div>
         </section>

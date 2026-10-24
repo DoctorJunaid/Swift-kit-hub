@@ -390,10 +390,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* ========================================================================= */}
       <div className="relative z-20 flex flex-col items-center text-center max-w-[780px] mx-auto my-auto">
         {/* Mega Display Headline with Instrument Serif Italic "Platform." */}
-        <motion.h1
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        <h1
           style={{ fontSize: 'var(--fs-mega)' }}
           className="font-display font-bold text-[var(--ink)] tracking-[-0.045em] leading-[0.94]"
         >
@@ -411,7 +408,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <motion.path
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.75, delay: 0.35, ease: 'easeOut' }}
+                  transition={{ duration: 0.65, ease: 'easeOut' }}
                   d="M4 11.5C58 4.5 148 3.5 216 10.5"
                   stroke="#FFC21A"
                   strokeWidth="6"
@@ -420,27 +417,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </svg>
             </span>
           </span>
-        </motion.h1>
+        </h1>
 
         {/* Sub-copy (max 52ch, big and fully readable on mobile & desktop) */}
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-[var(--ink-2)] text-base sm:text-lg max-w-[52ch] mx-auto mt-5 font-normal leading-[1.55]"
-        >
+        <p className="text-[var(--ink-2)] text-base sm:text-lg max-w-[52ch] mx-auto mt-5 font-normal leading-[1.55]">
           Calculate profits, model ad ROAS, and optimize media with fast, 100% client-side tools that run private in your browser.
-        </motion.p>
+        </p>
 
         {/* ===================================================================== */}
         {/* WORKING 3-FIELD QUICK-CALC WIDGET (Try in 3 Seconds)                  */}
         {/* ===================================================================== */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.16 }}
-          className="w-full max-w-[650px] mt-7 bg-[var(--surface)] text-[var(--ink)] rounded-[24px] border border-[var(--line)] shadow-card p-4 sm:p-5 text-left"
-        >
+        <div className="w-full max-w-[650px] mt-7 bg-[var(--surface)] text-[var(--ink)] rounded-[24px] border border-[var(--line)] shadow-card p-4 sm:p-5 text-left">
           {/* Widget Header & Preset Chips */}
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[var(--line)]">
             <div className="flex items-center gap-2">
@@ -576,7 +563,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Primary & Secondary CTAs */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
