@@ -7,7 +7,7 @@ import { ALL_ROUTES, RouteDefinition } from '../config/routesData';
 import { CATEGORIES } from '../config/categories';
 import { ALL_REGISTRY_TOOLS } from '../lib/tools-registry';
 
-export const SITE_ORIGIN = 'https://roasprofitcalculator.com';
+export const SITE_ORIGIN = 'https://swiftkithub.com';
 
 export const BRAND_ALTERNATE_NAMES = [
   'SwiftKitHub',

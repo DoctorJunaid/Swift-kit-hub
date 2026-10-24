@@ -65,7 +65,7 @@ export const BUSINESS_MODEL_PRESETS = [
     lastAudited: 'October 2026',
     includedFees: 'Payment gateway fee, currency processing margin buffer.',
     excludedFees: 'Extended delivery customer return disputes, chargeback claim penalties ($15 per inquiry).',
-    sourceUrl: 'https://roasprofitcalculator.com/compare-platform-fees',
+    sourceUrl: 'https://swiftkithub.com/compare-platform-fees',
   },
 ];
 

@@ -30,8 +30,8 @@ const sitemapPath = path.resolve(distDir, 'sitemap.xml');
 assert(fs.existsSync(sitemapPath), 'dist/sitemap.xml exists');
 if (fs.existsSync(sitemapPath)) {
   const sitemapContent = fs.readFileSync(sitemapPath, 'utf-8');
-  assert(sitemapContent.includes('<urlset') && sitemapContent.includes('https://roasprofitcalculator.com/'), 'sitemap.xml contains valid XML and root URL');
-  assert(ALL_ROUTES.every(r => sitemapContent.includes(r.slug ? `https://roasprofitcalculator.com/${r.slug}` : 'https://roasprofitcalculator.com/')), `sitemap.xml lists all ${ALL_ROUTES.length} canonical URLs`);
+  assert(sitemapContent.includes('<urlset') && sitemapContent.includes('https://swiftkithub.com/'), 'sitemap.xml contains valid XML and root URL');
+  assert(ALL_ROUTES.every(r => sitemapContent.includes(r.slug ? `https://swiftkithub.com/${r.slug}` : 'https://swiftkithub.com/')), `sitemap.xml lists all ${ALL_ROUTES.length} canonical URLs`);
 }
 
 const robotsPath = path.resolve(distDir, 'robots.txt');
@@ -75,7 +75,7 @@ for (const route of ALL_ROUTES) {
 
   // Canonical tag audit
   const canonicalMatch = html.match(/<link rel="canonical" href="([\s\S]*?)" \/>/i);
-  assert(canonicalMatch && canonicalMatch[1].trim().startsWith('https://roasprofitcalculator.com'), `Route ${route.path} has absolute canonical tag`);
+  assert(canonicalMatch && canonicalMatch[1].trim().startsWith('https://swiftkithub.com'), `Route ${route.path} has absolute canonical tag`);
   if (canonicalMatch) {
     const canon = canonicalMatch[1].trim();
     assert(!canonicalsSeen.has(canon), `Route ${route.path} has UNIQUE canonical URL`);

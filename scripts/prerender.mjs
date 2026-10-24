@@ -1304,7 +1304,7 @@ async function runPrerender() {
   for (const route of ALL_ROUTES) {
     const slug = route.slug;
     const isHome = slug === '';
-    const routeUrl = isHome ? 'https://roasprofitcalculator.com/' : `https://roasprofitcalculator.com/${slug}`;
+    const routeUrl = isHome ? 'https://swiftkithub.com/' : `https://swiftkithub.com/${slug}`;
     sitemapUrls.push(routeUrl);
 
     // Build FAQPage schema
@@ -1378,7 +1378,7 @@ async function runPrerender() {
       "@graph": [
         {
           "@type": "Organization",
-          "@id": "https://roasprofitcalculator.com/#organization",
+          "@id": "https://swiftkithub.com/#organization",
           "name": "SwiftKitHub",
           "alternateName": [
             "Swift Kit Hub",
@@ -1391,19 +1391,19 @@ async function runPrerender() {
             "SwifKitHub",
             "SwiftKithub"
           ],
-          "url": "https://roasprofitcalculator.com/",
+          "url": "https://swiftkithub.com/",
           "areaServed": ["United States", "United Kingdom", "European Union", "Canada", "Australia", "Global"]
         },
         {
           "@type": "WebSite",
-          "@id": "https://roasprofitcalculator.com/#website",
-          "url": "https://roasprofitcalculator.com/",
+          "@id": "https://swiftkithub.com/#website",
+          "url": "https://swiftkithub.com/",
           "name": "SwiftKitHub — Free Online Tools, ROAS & Profit Calculators",
           "alternateName": ["Swift Kit Hub", "SwiftKit Hub", "Swift KitHub", "SwiftKit"],
-          "publisher": { "@id": "https://roasprofitcalculator.com/#organization" },
+          "publisher": { "@id": "https://swiftkithub.com/#organization" },
           "potentialAction": {
             "@type": "SearchAction",
-            "target": "https://roasprofitcalculator.com/tools?q={search_term_string}",
+            "target": "https://swiftkithub.com/tools?q={search_term_string}",
             "query-input": "required name=search_term_string"
           }
         },
@@ -1411,17 +1411,17 @@ async function runPrerender() {
           ? [
               {
                 "@type": "CollectionPage",
-                "@id": "https://roasprofitcalculator.com/tools#collection",
-                "url": "https://roasprofitcalculator.com/tools",
+                "@id": "https://swiftkithub.com/tools#collection",
+                "url": "https://swiftkithub.com/tools",
                 "name": "Universal Tools Directory — 72 In-Browser Calculators & Utilities",
                 "description": "Comprehensive directory of 72 privacy-first online tools and deterministic calculators across 10 specialized suites. Zero server storage, runs 100% locally in your browser on SwiftKitHub.",
-                "isPartOf": { "@id": "https://roasprofitcalculator.com/#website" }
+                "isPartOf": { "@id": "https://swiftkithub.com/#website" }
               },
               {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                  { "@type": "ListItem", "position": 1, "name": "SwiftKitHub", "item": "https://roasprofitcalculator.com/" },
-                  { "@type": "ListItem", "position": 2, "name": "All Tools Directory", "item": "https://roasprofitcalculator.com/tools" }
+                  { "@type": "ListItem", "position": 1, "name": "SwiftKitHub", "item": "https://swiftkithub.com/" },
+                  { "@type": "ListItem", "position": 2, "name": "All Tools Directory", "item": "https://swiftkithub.com/tools" }
                 ]
               },
               {
@@ -1434,7 +1434,7 @@ async function runPrerender() {
                   "position": idx + 1,
                   "name": t.name,
                   "description": t.description,
-                  "url": `https://roasprofitcalculator.com${t.path}`
+                  "url": `https://swiftkithub.com${t.path}`
                 }))
               }
             ]
@@ -1448,7 +1448,7 @@ async function runPrerender() {
                   "position": i + 1,
                   "name": r.targetKeyword || r.h1,
                   "description": r.metaDescription,
-                  "url": `https://roasprofitcalculator.com/${r.slug}`
+                  "url": `https://swiftkithub.com/${r.slug}`
                 }))
               }
             ]
@@ -1456,8 +1456,8 @@ async function runPrerender() {
               {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                  { "@type": "ListItem", "position": 1, "name": "SwiftKitHub", "item": "https://roasprofitcalculator.com/" },
-                  ...(parentCat ? [{ "@type": "ListItem", "position": 2, "name": parentCat.name, "item": `https://roasprofitcalculator.com/category/${parentCat.slug}` }] : []),
+                  { "@type": "ListItem", "position": 1, "name": "SwiftKitHub", "item": "https://swiftkithub.com/" },
+                  ...(parentCat ? [{ "@type": "ListItem", "position": 2, "name": parentCat.name, "item": `https://swiftkithub.com/category/${parentCat.slug}` }] : []),
                   { "@type": "ListItem", "position": parentCat ? 3 : 2, "name": route.targetKeyword || route.h1, "item": routeUrl }
                 ]
               }
@@ -1507,7 +1507,7 @@ async function runPrerender() {
 
     // Replace OpenGraph & Twitter tags
     const ogImageFilename = isHome ? 'default.png' : `${slug}.png`;
-    const ogImageUrl = `https://roasprofitcalculator.com/og/${ogImageFilename}`;
+    const ogImageUrl = `https://swiftkithub.com/og/${ogImageFilename}`;
     routeHtml = routeHtml.replace(/<meta property="og:title" content="[\s\S]*?" \/>/i, `<meta property="og:title" content="${route.title}" />`);
     routeHtml = routeHtml.replace(/<meta property="og:description" content="[\s\S]*?" \/>/i, `<meta property="og:description" content="${route.metaDescription}" />`);
     routeHtml = routeHtml.replace(/<meta property="og:image" content="[\s\S]*?" \/>/i, `<meta property="og:image" content="${ogImageUrl}" />`);
@@ -1563,7 +1563,7 @@ async function runPrerender() {
 
   // Pre-render all 10 Category Hub Pages with full indexable static HTML and rich JSON-LD schemas
   for (const cat of CATEGORIES_FULL) {
-    const catUrl = `https://roasprofitcalculator.com/category/${cat.slug}`;
+    const catUrl = `https://swiftkithub.com/category/${cat.slug}`;
     sitemapUrls.push(catUrl);
 
     const catTools = cat.tools;
@@ -1578,15 +1578,15 @@ async function runPrerender() {
       "name": `${cat.name} — Free 2026 Online Tools`,
       "description": cat.description,
       "url": catUrl,
-      "isPartOf": { "@id": "https://roasprofitcalculator.com/#website" }
+      "isPartOf": { "@id": "https://swiftkithub.com/#website" }
     };
 
     const catBreadcrumbsSchema = {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "SwiftKitHub", "item": "https://roasprofitcalculator.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Categories", "item": "https://roasprofitcalculator.com/tools" },
+        { "@type": "ListItem", "position": 1, "name": "SwiftKitHub", "item": "https://swiftkithub.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Categories", "item": "https://swiftkithub.com/tools" },
         { "@type": "ListItem", "position": 3, "name": cat.name, "item": catUrl }
       ]
     };
@@ -1602,7 +1602,7 @@ async function runPrerender() {
         "position": idx + 1,
         "name": t.name,
         "description": t.description,
-        "url": `https://roasprofitcalculator.com${t.path}`
+        "url": `https://swiftkithub.com${t.path}`
       }))
     };
 
@@ -1624,7 +1624,7 @@ async function runPrerender() {
       "@graph": [
         {
           "@type": "Organization",
-          "@id": "https://roasprofitcalculator.com/#organization",
+          "@id": "https://swiftkithub.com/#organization",
           "name": "SwiftKitHub",
           "alternateName": [
             "Swift Kit Hub",
@@ -1637,16 +1637,16 @@ async function runPrerender() {
             "SwifKitHub",
             "SwiftKithub"
           ],
-          "url": "https://roasprofitcalculator.com/",
+          "url": "https://swiftkithub.com/",
           "areaServed": ["United States", "United Kingdom", "European Union", "Canada", "Australia", "Global"]
         },
         {
           "@type": "WebSite",
-          "@id": "https://roasprofitcalculator.com/#website",
-          "url": "https://roasprofitcalculator.com/",
+          "@id": "https://swiftkithub.com/#website",
+          "url": "https://swiftkithub.com/",
           "name": "SwiftKitHub — Free Online Tools, ROAS & Profit Calculators",
           "alternateName": ["Swift Kit Hub", "SwiftKit Hub", "Swift KitHub", "SwiftKit"],
-          "publisher": { "@id": "https://roasprofitcalculator.com/#organization" }
+          "publisher": { "@id": "https://swiftkithub.com/#organization" }
         }
       ]
     };
@@ -1701,7 +1701,7 @@ async function runPrerender() {
 
   // Pre-render /popular and /new routes
   for (const extra of ['popular', 'new']) {
-    const extraUrl = `https://roasprofitcalculator.com/${extra}`;
+    const extraUrl = `https://swiftkithub.com/${extra}`;
     sitemapUrls.push(extraUrl);
     const extraSubdir = path.resolve(distDir, extra);
     if (!fs.existsSync(extraSubdir)) {
@@ -1720,7 +1720,7 @@ ${sitemapUrls.map(url => `  <url>
     <loc>${url}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>${url === 'https://roasprofitcalculator.com/' ? '1.0' : '0.8'}</priority>
+    <priority>${url === 'https://swiftkithub.com/' ? '1.0' : '0.8'}</priority>
   </url>`).join('\n')}
 </urlset>
 `;
@@ -1733,7 +1733,7 @@ ${sitemapUrls.map(url => `  <url>
 Allow: /
 
 # Canonical XML Sitemap
-Sitemap: https://roasprofitcalculator.com/sitemap.xml
+Sitemap: https://swiftkithub.com/sitemap.xml
 `;
   fs.writeFileSync(path.resolve(distDir, 'robots.txt'), robotsTxt, 'utf-8');
   fs.writeFileSync(path.resolve(rootDir, 'public/robots.txt'), robotsTxt, 'utf-8');

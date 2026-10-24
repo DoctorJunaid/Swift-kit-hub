@@ -4,32 +4,32 @@
 
 ## Core Financial & Advertising Calculators
 
-- [ROAS Calculator](https://roasprofitcalculator.com/roas-calculator): Calculate target return on ad spend, net profit, break-even thresholds, POAS (Profit on Ad Spend), and multi-tier ad spend scaling projections.
-- [Break-Even ROAS Calculator](https://roasprofitcalculator.com/break-even-roas-calculator): Precision unit economics cockpit to identify your exact minimum ROAS floor, kill-point CPA, and automated stop-loss pause rules before spending on ads.
-- [Meta Ads Profit Calculator](https://roasprofitcalculator.com/meta-ads-profit-calculator): Facebook & Instagram advertising profit simulator accounting for CPM, CTR, CVR, landed COGS, and 15%-25% view-through attribution overlap.
-- [Product Margin & Markup Calculator](https://roasprofitcalculator.com/product-margin-calculator): Dual-mode margin and markup simulator covering cost-and-price, cost-and-margin, and cost-and-markup with wholesale tier tables and unit volume break-even.
-- [Dropshipping Profit Calculator](https://roasprofitcalculator.com/dropshipping-profit-calculator): Net margin and supplier cost simulator factoring in landed shipping drag, dispute reserves, and ad CPA.
-- [CPM, CPC, CTR & ROAS Calculator](https://roasprofitcalculator.com/cpm-cpc-ctr-calculator): Full-funnel interlocking paid ad metrics calculator connecting impressions, clicks, click-through rates, and acquisition costs.
+- [ROAS Calculator](https://swiftkithub.com/roas-calculator): Calculate target return on ad spend, net profit, break-even thresholds, POAS (Profit on Ad Spend), and multi-tier ad spend scaling projections.
+- [Break-Even ROAS Calculator](https://swiftkithub.com/break-even-roas-calculator): Precision unit economics cockpit to identify your exact minimum ROAS floor, kill-point CPA, and automated stop-loss pause rules before spending on ads.
+- [Meta Ads Profit Calculator](https://swiftkithub.com/meta-ads-profit-calculator): Facebook & Instagram advertising profit simulator accounting for CPM, CTR, CVR, landed COGS, and 15%-25% view-through attribution overlap.
+- [Product Margin & Markup Calculator](https://swiftkithub.com/product-margin-calculator): Dual-mode margin and markup simulator covering cost-and-price, cost-and-margin, and cost-and-markup with wholesale tier tables and unit volume break-even.
+- [Dropshipping Profit Calculator](https://swiftkithub.com/dropshipping-profit-calculator): Net margin and supplier cost simulator factoring in landed shipping drag, dispute reserves, and ad CPA.
+- [CPM, CPC, CTR & ROAS Calculator](https://swiftkithub.com/cpm-cpc-ctr-calculator): Full-funnel interlocking paid ad metrics calculator connecting impressions, clicks, click-through rates, and acquisition costs.
 
 ## Marketplace & Payment Gateway Fee Simulators
 
-- [Compare Platform Fees](https://roasprofitcalculator.com/compare-platform-fees): Direct head-to-head fee comparison across TikTok Shop US, Etsy, Shopify Payments, Stripe, Lemon Squeezy, and PayPal.
-- [TikTok Shop US Fee & Profit Calculator](https://roasprofitcalculator.com/tiktok-shop-fee-calculator-us): Models the official 8% referral fee, creator affiliate commissions, and fulfillment subsidies.
-- [TikTok Shop UK Commission Calculator](https://roasprofitcalculator.com/tiktok-shop-fee-calculator-uk): UK seller take-rates, referral commissions, and VAT drag.
-- [TikTok Affiliate Profit Calculator](https://roasprofitcalculator.com/tiktok-affiliate-profit-calculator): Creator affiliate net commission and seller margin tool.
-- [Shopify Payments & Profit Calculator](https://roasprofitcalculator.com/shopify-fee-calculator): Basic, Shopify, and Advanced plan credit card rates (2.9% + $0.30 to 2.4% + $0.30) and third-party transaction fee modeling.
-- [Etsy Seller Fee Calculator](https://roasprofitcalculator.com/etsy-fee-calculator): Listing fee ($0.20), transaction fee (6.5%), payment processing (3% + $0.25), regulatory fees, and 15% offsite ads.
-- [Stripe Fee & Reverse Invoice Calculator](https://roasprofitcalculator.com/stripe-fee-calculator): Standard 2.9% + $0.30 fee calculations with forward fee deductions and reverse invoicing gross-up formulas.
-- [Lemon Squeezy vs Gumroad Calculator](https://roasprofitcalculator.com/lemon-squeezy-vs-gumroad-calculator): Merchant of Record (MoR) fee comparison for digital product creators.
-- [PayPal Fee & Reverse Net Calculator](https://roasprofitcalculator.com/paypal-fee-calculator): Commercial standard 3.49% + $0.49 and international transaction charges.
+- [Compare Platform Fees](https://swiftkithub.com/compare-platform-fees): Direct head-to-head fee comparison across TikTok Shop US, Etsy, Shopify Payments, Stripe, Lemon Squeezy, and PayPal.
+- [TikTok Shop US Fee & Profit Calculator](https://swiftkithub.com/tiktok-shop-fee-calculator-us): Models the official 8% referral fee, creator affiliate commissions, and fulfillment subsidies.
+- [TikTok Shop UK Commission Calculator](https://swiftkithub.com/tiktok-shop-fee-calculator-uk): UK seller take-rates, referral commissions, and VAT drag.
+- [TikTok Affiliate Profit Calculator](https://swiftkithub.com/tiktok-affiliate-profit-calculator): Creator affiliate net commission and seller margin tool.
+- [Shopify Payments & Profit Calculator](https://swiftkithub.com/shopify-fee-calculator): Basic, Shopify, and Advanced plan credit card rates (2.9% + $0.30 to 2.4% + $0.30) and third-party transaction fee modeling.
+- [Etsy Seller Fee Calculator](https://swiftkithub.com/etsy-fee-calculator): Listing fee ($0.20), transaction fee (6.5%), payment processing (3% + $0.25), regulatory fees, and 15% offsite ads.
+- [Stripe Fee & Reverse Invoice Calculator](https://swiftkithub.com/stripe-fee-calculator): Standard 2.9% + $0.30 fee calculations with forward fee deductions and reverse invoicing gross-up formulas.
+- [Lemon Squeezy vs Gumroad Calculator](https://swiftkithub.com/lemon-squeezy-vs-gumroad-calculator): Merchant of Record (MoR) fee comparison for digital product creators.
+- [PayPal Fee & Reverse Net Calculator](https://swiftkithub.com/paypal-fee-calculator): Commercial standard 3.49% + $0.49 and international transaction charges.
 
 ## Reference Guides & Educational Documentation
 
-- [E-Commerce Accounting & Formulas Guide](https://roasprofitcalculator.com/ecommerce-formulas-guide): Complete mathematical handbook covering Break-Even ROAS, POAS, MER, Contribution Margin, Kill-Point CPA, and inventory turnover formulas.
-- [All Tools Directory](https://roasprofitcalculator.com/tools): Complete catalog of all 10 specialized tool suites.
-- [About SwiftKitHub](https://roasprofitcalculator.com/about): Mission, client-side zero-telemetry architecture, and computational philosophy.
-- [Privacy Policy](https://roasprofitcalculator.com/privacy-policy): Client-side execution model ensuring sensitive financial inputs never leave the user's browser.
-- [Terms of Service](https://roasprofitcalculator.com/terms-of-service): Usage guidelines and informational financial disclaimer.
+- [E-Commerce Accounting & Formulas Guide](https://swiftkithub.com/ecommerce-formulas-guide): Complete mathematical handbook covering Break-Even ROAS, POAS, MER, Contribution Margin, Kill-Point CPA, and inventory turnover formulas.
+- [All Tools Directory](https://swiftkithub.com/tools): Complete catalog of all 10 specialized tool suites.
+- [About SwiftKitHub](https://swiftkithub.com/about): Mission, client-side zero-telemetry architecture, and computational philosophy.
+- [Privacy Policy](https://swiftkithub.com/privacy-policy): Client-side execution model ensuring sensitive financial inputs never leave the user's browser.
+- [Terms of Service](https://swiftkithub.com/terms-of-service): Usage guidelines and informational financial disclaimer.
 
 ## Technical & Architectural Principles
 

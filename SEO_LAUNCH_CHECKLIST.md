@@ -41,7 +41,7 @@ Every live indexable page meets the 7 core requirements for organic Google searc
 ### Audit of Priority Live Pages
 
 #### Page A: Homepage (`/`)
-- **Canonical URL:** `https://roasprofitcalculator.com/`
+- **Canonical URL:** `https://swiftkithub.com/`
 - **Page Title:** `SwiftKitHub — E-Commerce Profit, Fee & ROAS Calculator Platform`
 - **Meta Description:** `Universal e-commerce profit, marketplace fee & break-even ROAS calculator. Simulate TikTok Shop, Etsy, Shopify, and Stripe profit margins in real-time.`
 - **H1:** `E-Commerce Profit, Platform Fee & Break-Even ROAS Calculator`
@@ -50,7 +50,7 @@ Every live indexable page meets the 7 core requirements for organic Google searc
 - **Structured Data:** `SoftwareApplication` Schema + `FAQPage` Schema with audited Q&As.
 
 #### Page B: ROAS & Ad Profit Calculator (`/roas-calculator`)
-- **Canonical URL:** `https://roasprofitcalculator.com/roas-calculator`
+- **Canonical URL:** `https://swiftkithub.com/roas-calculator`
 - **Page Title:** `Free ROAS Calculator: Break-Even & Target ROAS | SwiftKitHub`
 - **Meta Description:** `Calculate return on ad spend, break-even ROAS, target ROAS, maximum CPA, and estimated profit per order with our interactive advertising calculator.`
 - **H1:** `ROAS Calculator: Calculate Break-Even ROAS and Ad Profit`
@@ -66,7 +66,7 @@ Every live indexable page meets the 7 core requirements for organic Google searc
   - At $38 Ad Spend CPA: Net Profit = `-$4.40` (-8.00% Net Margin), ROAS = `1.45x`
 - **Educational Content:** Reconciled Dollar Allocation Waterfall, Stop-Loss Ad Rule engine, ROAS vs ROI vs POAS comparison table, 6 in-depth FAQs.
 - **Related Links:** Break-Even ROAS Calculator, Dropshipping Profit Calculator, CPM/CPC/CTR Calculator, Etsy Fee Calculator.
-- **Canonical URL:** `https://roasprofitcalculator.com/roas-calculator`
+- **Canonical URL:** `https://swiftkithub.com/roas-calculator`
 - **Page Title:** `ROAS Calculator & Ad Profit Margin Simulator (2026) — Net Profit, Target ROAS & Max CPA`
 - **Meta Description:** `Calculate true net profit, Target ROAS, and Maximum Allowable CPA across Meta, Google, and TikTok Ads. Free media buying simulator with 2026 e-commerce benchmarks.`
 - **H1:** `ROAS & Ad Profit Calculator`
@@ -75,7 +75,7 @@ Every live indexable page meets the 7 core requirements for organic Google searc
 - **Related Links:** Break-Even ROAS Calculator, Dropshipping Profit Calculator, CPM/CPC/CTR Calculator, Etsy Fee Calculator.
 
 #### Page C: Break-Even ROAS Calculator (`/break-even-roas-calculator`)
-- **Canonical URL:** `https://roasprofitcalculator.com/break-even-roas-calculator`
+- **Canonical URL:** `https://swiftkithub.com/break-even-roas-calculator`
 - **Page Title:** `Break-Even ROAS Calculator — Instant Ad Profit Margin & Target ROAS Formula (2026)`
 - **Meta Description:** `Calculate your exact break-even ROAS and maximum allowable CPA before spending on Meta, TikTok, or Google Ads. 100% free, private client-side calculator.`
 - **H1:** `Break-Even ROAS Calculator`
@@ -102,7 +102,7 @@ Before submitting your sitemap in Google Search Console, verify each of the foll
 - [x] **4. Zero Accidental Noindex:**
   - All pre-rendered files contain `<meta name="robots" content="index, follow" />`.
 - [x] **5. Robots.txt Compliance:**
-  - `dist/robots.txt` specifies `User-agent: *`, `Allow: /`, and references `Sitemap: https://roasprofitcalculator.com/sitemap.xml`.
+  - `dist/robots.txt` specifies `User-agent: *`, `Allow: /`, and references `Sitemap: https://swiftkithub.com/sitemap.xml`.
 - [x] **6. Canonical URL Integrity:**
   - Every page points to its exact permanent HTTPS URL (preventing duplicate trailing-slash or query-string penalties).
 - [x] **7. Zero NaN/Infinity Edge Case Protection:**
@@ -167,7 +167,7 @@ Do not attempt to rank all 80+ tools simultaneously against established authorit
 1. **Domain Setup:** Connect custom production domain in Vercel settings.
 2. **Google Search Console (GSC):**
    - Add property via Domain DNS TXT record verification.
-   - Submit `https://roasprofitcalculator.com/sitemap.xml`.
+   - Submit `https://swiftkithub.com/sitemap.xml`.
    - Run URL Inspection on homepage and `/roas-calculator` to confirm Googlebot renders clean HTML.
 3. **Portfolio Backlink Syndication:**
    - Add a dedicated feature card on `muhammadjunaid.dev` under Projects.

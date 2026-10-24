@@ -211,7 +211,7 @@ function createOgHtml(route) {
 
   <div class="footer">
     <span>Instant Client-Side Financial Simulation • Zero Latency</span>
-    <span class="url">roasprofitcalculator.com/${route.slug}</span>
+    <span class="url">swiftkithub.com/${route.slug}</span>
   </div>
 </body>
 </html>`;

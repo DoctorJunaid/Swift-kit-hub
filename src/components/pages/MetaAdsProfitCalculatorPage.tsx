@@ -267,7 +267,7 @@ UNIT ECONOMICS GUARDRAILS
 - Target Max CPA (${rawTargetMargin}% Net): ${metrics.targetMaxCpa ? formatCurrency(metrics.targetMaxCpa, currencySymbol) : 'N/A'}
 - Status: ${adTrafficLight.badge}
 
-Generated via SwiftKitHub: https://roasprofitcalculator.com/meta-ads-profit-calculator`;
+Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
 
     try {
       await navigator.clipboard.writeText(text);

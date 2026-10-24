@@ -286,7 +286,7 @@ AUTOMATED STOP-LOSS PAUSE RULE
 ----------------------------------------
 IF 3-Day Trailing ROAS < ${outputs.breakEvenRoas ? outputs.breakEvenRoas.toFixed(2) : '1.90'}x AND Spend > ${formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)} THEN PAUSE AD SET
 
-Generated via SwiftKitHub: https://roasprofitcalculator.com/break-even-roas-calculator`;
+Generated via SwiftKitHub: https://swiftkithub.com/break-even-roas-calculator`;
 
     try {
       await navigator.clipboard.writeText(text);

@@ -42,7 +42,7 @@
 
 ### Iteration 3: Programmatic SSG Pipeline & Technical SEO Audits
 - **Action**: Authored `scripts/prerender.mjs` to generate standalone HTML files (`[slug]/index.html` and `[slug].html`) for all 18 routes, injecting:
-  - Canonical tags (`https://roasprofitcalculator.com/[slug]`)
+  - Canonical tags (`https://swiftkithub.com/[slug]`)
   - Schema JSON-LD (`SoftwareApplication` with rating 4.9/5 and `FAQPage` with 5 questions)
   - 999 to 1,095 words of scannable, indexable content per route
   - Dynamic `sitemap.xml` and crawler-optimized `robots.txt`

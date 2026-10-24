@@ -110,7 +110,7 @@ export const ContactPage: React.FC<ContactProps> = ({ route, currencySymbol = '$
 
         <div className="mt-6 pt-6 border-t border-border flex items-center justify-between text-[11px] text-slate-500">
           <span>Direct Support Email:</span>
-          <span className="font-mono font-medium text-slate-800">support@roasprofitcalculator.com</span>
+          <span className="font-mono font-medium text-slate-800">support@swiftkithub.com</span>
         </div>
       </div>
 
