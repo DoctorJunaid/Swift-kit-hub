@@ -384,7 +384,12 @@ export const App: React.FC = () => {
 
       {currentPath === '/tools' ? (
         <main className="flex-1 w-full">
-          <ToolsDirectoryPage />
+          <ToolsDirectoryPage
+            currencySymbol={activeSymbol}
+            currencyCode={currency}
+            onOpenCommandPalette={handleOpenCommandPalette}
+            onOpenCategorySheet={handleOpenCategorySheet}
+          />
         </main>
       ) : currentPath === '/' || currentPath === '/popular' || currentPath === '/new' ? (
         <main className="flex-1 w-full">

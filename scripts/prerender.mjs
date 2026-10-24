@@ -292,67 +292,76 @@ function generateHomeStaticContent(route) {
 
 function generateToolsDirectoryStaticContent(route) {
   return `
-    <div class="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased">
+    <div class="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased">
       ${getPrerenderHeader('/tools')}
 
-      <main class="max-w-7xl w-full mx-auto px-4 py-8 flex-1 space-y-8">
-        <div>
-          <nav class="text-xs text-slate-500 mb-2">
-            <a href="/" class="hover:underline">Home</a> &gt; <span>All Tools Directory</span>
-          </nav>
-          <h1 class="text-3xl sm:text-4xl font-medium tracking-tight text-slate-900 font-sans">
-            ${route.h1}
-          </h1>
-          <p class="text-sm sm:text-base text-slate-600 font-normal mt-1.5 max-w-2xl leading-relaxed">
-            ${route.subtitle}
-          </p>
-        </div>
+      <main class="w-full flex-1">
+        <!-- Workbench Hero Banner -->
+        <section class="w-full bg-workbench-dots border-b border-[var(--line)] relative py-12 lg:py-16 px-4 sm:px-6 lg:px-10 overflow-hidden">
+          <div class="relative z-20 max-w-5xl mx-auto text-center flex flex-col items-center">
+            <nav class="font-mono text-xs text-[var(--ink-3)] mb-4">
+              <a href="/" class="hover:underline">Home</a> &gt; <span>All Tools Directory</span>
+            </nav>
+            <h1 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[54px] text-[var(--ink)] tracking-[-0.04em] leading-[1.0] [text-wrap:balance]">
+              Universal Tools
+              <span class="relative inline-block font-serif-italic font-normal tracking-normal px-1">
+                Directory.
+                <svg viewBox="0 0 220 16" fill="none" class="absolute -bottom-1 left-0 w-full h-3 sm:h-4 pointer-events-none" aria-hidden="true">
+                  <path d="M4 11.5C58 4.5 148 3.5 216 10.5" stroke="#FFC21A" stroke-width="6" stroke-linecap="round" />
+                </svg>
+              </span>
+            </h1>
+            <p class="text-[var(--ink-2)] text-base sm:text-lg max-w-[62ch] mx-auto mt-4 font-normal leading-[1.55]">
+              ${route.subtitle}
+            </p>
 
-        <!-- Executive 4-Stat Scorecard -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-            <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Total Utilities</span>
-            <div class="text-2xl font-extrabold text-slate-900 mt-1">100+ Free Tools</div>
-            <p class="text-[11px] text-slate-500 mt-1">Across 10 distinct digital suites</p>
-          </div>
-          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-            <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Live Calculators</span>
-            <div class="text-2xl font-extrabold text-slate-900 mt-1 flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-              6 Live Now
+            <!-- Executive 4-Stat Scorecard -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8 w-full max-w-4xl text-left">
+              <div class="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                <span class="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">Total Utilities</span>
+                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">72 Tools</div>
+                <p class="text-[11px] text-[var(--ink-2)] mt-1">Across 10 distinct digital suites</p>
+              </div>
+              <div class="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                <span class="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">Live Calculators</span>
+                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#12B76A]"></span>
+                  15 Live
+                </div>
+                <p class="text-[11px] text-[var(--ink-2)] mt-1">199/199 math tests pass</p>
+              </div>
+              <div class="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                <span class="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">Privacy Standard</span>
+                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">100% Local</div>
+                <p class="text-[11px] text-[var(--ink-2)] mt-1">0 KB server storage or logging</p>
+              </div>
+              <div class="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                <span class="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">Platform Presets</span>
+                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">2026 Live</div>
+                <p class="text-[11px] text-[var(--ink-2)] mt-1">TikTok, Shopify, Etsy & Stripe</p>
+              </div>
             </div>
-            <p class="text-[11px] text-slate-500 mt-1">Production audited & verified</p>
           </div>
-          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-            <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Privacy Standard</span>
-            <div class="text-2xl font-extrabold text-slate-900 mt-1">100% Client-Side</div>
-            <p class="text-[11px] text-slate-500 mt-1">0 KB server storage or logging</p>
-          </div>
-          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-            <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Specialized Suites</span>
-            <div class="text-2xl font-extrabold text-slate-900 mt-1">10 Suites</div>
-            <p class="text-[11px] text-slate-500 mt-1">ROAS, Fees, PDF, Dev & Media</p>
-          </div>
-        </div>
+        </section>
 
         <!-- 10 Curated Tool Suites Catalog -->
-        <section class="space-y-6">
-          <h2 class="text-2xl font-bold text-slate-900">10 Specialized Digital Suites</h2>
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-[var(--ink)]">10 Specialized Digital Suites</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             ${CATEGORIES_DATA.map((cat, idx) => `
-              <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between">
+              <div class="p-6 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-3">
-                    <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Suite #${idx + 1}</span>
-                    <span class="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-600">Client-Side Free</span>
+                    <span class="font-mono text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-wider">Suite #${String(idx + 1).padStart(2, '0')}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[10px] font-mono font-semibold text-[var(--ink)]">Client-Side Free</span>
                   </div>
-                  <h3 class="text-lg font-medium text-slate-900 tracking-tight mb-2">
-                    <a href="/category/${cat.slug}" class="hover:text-slate-700 transition-colors">${cat.name}</a>
+                  <h3 class="font-display font-bold text-lg text-[var(--ink)] tracking-tight mb-2">
+                    <a href="/category/${cat.slug}" class="hover:text-[#FFC21A] transition-colors">${cat.name}</a>
                   </h3>
-                  <p class="text-xs text-slate-500 leading-relaxed font-normal mb-4">${cat.desc}</p>
+                  <p class="text-xs text-[var(--ink-2)] leading-relaxed font-normal mb-4">${cat.desc}</p>
                 </div>
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <a href="/category/${cat.slug}" class="text-xs font-medium text-slate-900 hover:underline inline-flex items-center gap-1">
+                <div class="pt-4 border-t border-[var(--line)] flex items-center justify-between">
+                  <a href="/category/${cat.slug}" class="font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] inline-flex items-center gap-1 transition-colors">
                     <span>Explore Suite</span>
                     <span>→</span>
                   </a>
@@ -363,55 +372,57 @@ function generateToolsDirectoryStaticContent(route) {
         </section>
 
         <!-- Directory In-Depth Architecture Overview -->
-        <section class="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-xs space-y-4">
-          <h2 class="text-xl font-bold text-slate-900">Deterministic Mathematical Computing & Privacy Architecture</h2>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            SwiftKitHub provides an exhaustive library of specialized computational web applications covering digital marketing attribution, e-commerce fee auditing, PDF manipulation, SEO technical audits, media conversion, and developer utilities. Every single utility executes 100% locally inside the browser's V8 engine or WebAssembly environment, guaranteeing zero data leakage, sub-millisecond responsiveness, and complete protection of confidential business data.
-          </p>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Whether you are evaluating complex multi-channel e-commerce fees across TikTok Shop, Shopify Payments, Stripe, and Etsy, determining exact Break-Even ROAS floors for paid advertising campaigns, or converting media assets, your financial inputs and proprietary business metrics never leave your local device. Every tool is optimized for high-speed client-side performance, instant reactivity, and seamless scenario sharing via encrypted URL permalinks.
-          </p>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Unlike conventional SaaS platforms that require server logins, store customer records, or track user activity across ad campaigns, SwiftKitHub enforces an air-gapped computational model. When you perform Break-Even ROAS simulations or calculate net margins, calculations occur dynamically through mathematical formulas evaluated strictly in JavaScript memory. This client-centric paradigm delivers instantaneous recalculations on every keystroke without latency or cloud server outages.
-          </p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-slate-100">
-            <div class="p-4 bg-slate-50 rounded-xl">
-              <h3 class="text-sm font-semibold text-slate-900 mb-1">100% In-Browser Execution</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">All computations run locally on your device with zero cloud database queries and zero external API dependencies.</p>
-            </div>
-            <div class="p-4 bg-slate-50 rounded-xl">
-              <h3 class="text-sm font-semibold text-slate-900 mb-1">Audited Platform Presets</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">Regularly updated with documented 2026 fee schedules for TikTok Shop, Shopify Payments, Etsy, PayPal, and Stripe with 199 unit tests.</p>
-            </div>
-            <div class="p-4 bg-slate-50 rounded-xl">
-              <h3 class="text-sm font-semibold text-slate-900 mb-1">Stateless Scenario Permalinks</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">Easily share calculations and audit models with teammates or clients by copying reactive URL permalinks with zero login friction.</p>
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+          <div class="bg-[var(--surface)] text-[var(--ink)] p-8 sm:p-10 rounded-[24px] border border-[var(--line)] shadow-card space-y-4">
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-[var(--ink)]">Deterministic Mathematical Computing & Privacy Architecture</h2>
+            <p class="text-sm text-[var(--ink-2)] leading-relaxed">
+              SwiftKitHub provides an exhaustive library of specialized computational web applications covering digital marketing attribution, e-commerce fee auditing, PDF manipulation, SEO technical audits, media conversion, and developer utilities. Every single utility executes 100% locally inside the browser's V8 engine or WebAssembly environment, guaranteeing zero data leakage, sub-millisecond responsiveness, and complete protection of confidential business data.
+            </p>
+            <p class="text-sm text-[var(--ink-2)] leading-relaxed">
+              Whether you are evaluating complex multi-channel e-commerce fees across TikTok Shop, Shopify Payments, Stripe, and Etsy, determining exact Break-Even ROAS floors for paid advertising campaigns, or converting media assets, your financial inputs and proprietary business metrics never leave your local device. Every tool is optimized for high-speed client-side performance, instant reactivity, and seamless scenario sharing via encrypted URL permalinks.
+            </p>
+            <p class="text-sm text-[var(--ink-2)] leading-relaxed">
+              Unlike conventional SaaS platforms that require server logins, store customer records, or track user activity across ad campaigns, SwiftKitHub enforces an air-gapped computational model. When you perform Break-Even ROAS simulations or calculate net margins, calculations occur dynamically through mathematical formulas evaluated strictly in JavaScript memory. This client-centric paradigm delivers instantaneous recalculations on every keystroke without latency or cloud server outages.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-[var(--line)]">
+              <div class="p-4 bg-[var(--surface-2)] rounded-xl border border-[var(--line)]">
+                <h3 class="font-display font-bold text-sm text-[var(--ink)] mb-1">100% In-Browser Execution</h3>
+                <p class="text-xs text-[var(--ink-2)] leading-relaxed">All computations run locally on your device with zero cloud database queries and zero external API dependencies.</p>
+              </div>
+              <div class="p-4 bg-[var(--surface-2)] rounded-xl border border-[var(--line)]">
+                <h3 class="font-display font-bold text-sm text-[var(--ink)] mb-1">Audited Platform Presets</h3>
+                <p class="text-xs text-[var(--ink-2)] leading-relaxed">Regularly updated with documented 2026 fee schedules for TikTok Shop, Shopify Payments, Etsy, PayPal, and Stripe with 199 unit tests.</p>
+              </div>
+              <div class="p-4 bg-[var(--surface-2)] rounded-xl border border-[var(--line)]">
+                <h3 class="font-display font-bold text-sm text-[var(--ink)] mb-1">Stateless Scenario Permalinks</h3>
+                <p class="text-xs text-[var(--ink-2)] leading-relaxed">Easily share calculations and audit models with teammates or clients by copying reactive URL permalinks with zero login friction.</p>
+              </div>
             </div>
           </div>
         </section>
 
         <!-- Frequently Asked Questions -->
-        <section class="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-xs">
-          <h2 class="text-xl font-bold text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
-          <div class="space-y-4 max-w-4xl mx-auto">
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-[var(--ink)] mb-6 text-center">Frequently Asked Questions</h2>
+          <div class="space-y-3">
             ${route.faqs.map(faq => `
-              <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80">
-                <h3 class="font-medium text-slate-900 text-sm mb-2">${faq.question}</h3>
-                <p class="text-xs text-slate-600 leading-relaxed font-normal">${faq.answer}</p>
+              <div class="p-5 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] shadow-2xs">
+                <h3 class="font-display font-bold text-[var(--ink)] text-sm mb-2">${faq.question}</h3>
+                <p class="text-xs text-[var(--ink-2)] leading-relaxed font-normal">${faq.answer}</p>
               </div>
             `).join('')}
           </div>
         </section>
       </main>
 
-      <footer class="bg-white border-t border-slate-200 p-8 text-xs text-slate-500 text-center font-normal">
+      <footer class="bg-[var(--surface)] border-t border-[var(--line)] p-8 text-xs text-[var(--ink-2)] text-center font-normal">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>© 2026 SwiftKitHub. 100% Client-Side Privacy Guaranteed.</p>
           <div class="flex items-center space-x-4">
-            <a href="/tools" class="hover:text-slate-900">All Tools</a>
-            <a href="/compare-platform-fees" class="hover:text-slate-900">Platform Fees</a>
-            <a href="/privacy-policy" class="hover:text-slate-900">Privacy Policy</a>
-            <a href="/terms-of-service" class="hover:text-slate-900">Terms of Service</a>
+            <a href="/tools" class="hover:text-[var(--ink)]">All Tools</a>
+            <a href="/compare-platform-fees" class="hover:text-[var(--ink)]">Platform Fees</a>
+            <a href="/privacy-policy" class="hover:text-[var(--ink)]">Privacy Policy</a>
+            <a href="/terms-of-service" class="hover:text-[var(--ink)]">Terms of Service</a>
           </div>
         </div>
       </footer>
