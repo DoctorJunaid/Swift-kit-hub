@@ -1,11 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { ALL_ROUTES, RouteDefinition } from './config/routesData';
 import { CATEGORIES, ToolItem } from './config/categories';
+import {
+  CURRENCY_MAP,
+  recordRecentTool,
+  getPinnedToolIds,
+  togglePinnedToolId,
+  ALL_REGISTRY_TOOLS,
+  RegistryTool,
+} from './lib/tools-registry';
 import { Header } from './components/common/Header';
 import { Footer } from './components/common/Footer';
+import { CommandPalette } from './components/common/CommandPalette';
 import { Breadcrumbs } from './components/common/Breadcrumbs';
 import { AdSlot } from './components/common/AdSlot';
-import { ProUpsellCard } from './components/common/ProUpsellCard';
 import { ProPreviewModal } from './components/common/ProPreviewModal';
 import { UniversalCalculator } from './components/calculator/UniversalCalculator';
 import { BentoSeoSection } from './components/calculator/BentoSeoSection';
@@ -23,6 +31,17 @@ import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
 import { TermsPage } from './components/pages/TermsPage';
 import { ContactPage } from './components/pages/ContactPage';
 import { ToolsDirectoryPage } from './components/pages/ToolsDirectoryPage';
+import {
+  BottomTabBar,
+  CategoryBottomSheet,
+  BottomSheet,
+  triggerHaptic,
+} from './components/mobile/MobilePrimitives';
+import { ArrowRight, Bookmark } from 'lucide-react';
+import { syncDocumentHeadForPath } from './utils/seoSchema';
+
+const THEME_STORAGE_KEY = 'swiftkithub_theme_v1';
+const CURRENCY_STORAGE_KEY = 'swiftkithub_currency_v1';
 
 export const App: React.FC = () => {
   const [currentPath, setCurrentPath] = useState<string>(() => {
@@ -31,27 +50,139 @@ export const App: React.FC = () => {
     }
     return '/';
   });
-  const [currency, setCurrency] = useState<string>('USD');
-  const [isProModalOpen, setIsProModalOpen] = useState<boolean>(false);
 
-  // Currency Symbols Map
-  const currencySymbols: Record<string, string> = {
-    USD: '$',
-    GBP: '£',
-    EUR: '€',
-    CAD: 'CA$',
-    AUD: 'A$',
-    PKR: 'Rs ',
-    INR: '₹'
+  const [currency, setCurrency] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        return localStorage.getItem(CURRENCY_STORAGE_KEY) || 'USD';
+      } catch {
+        return 'USD';
+      }
+    }
+    return 'USD';
+  });
+
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved === 'dark' || saved === 'light') return saved;
+      } catch {
+        // ignore
+      }
+    }
+    return 'light';
+  });
+
+  const [isProModalOpen, setIsProModalOpen] = useState<boolean>(false);
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
+  const [commandPaletteQuery, setCommandPaletteQuery] = useState<string>('');
+
+  // Mobile sheet states (Categories & Pinned Tools)
+  const [isCategorySheetOpen, setIsCategorySheetOpen] = useState<boolean>(false);
+  const [selectedSheetCategoryId, setSelectedSheetCategoryId] = useState<string | null>(null);
+  const [isPinnedSheetOpen, setIsPinnedSheetOpen] = useState<boolean>(false);
+  const [pinnedIds, setPinnedIds] = useState<string[]>([]);
+
+  const activeSymbol = CURRENCY_MAP[currency]?.symbol || '$';
+
+  // Sync pinned tools for mobile bottom tab bar badge & pinned sheet
+  useEffect(() => {
+    const syncPins = () => {
+      setPinnedIds(getPinnedToolIds());
+    };
+    syncPins();
+    window.addEventListener('swiftkithub-pins-updated', syncPins);
+    return () => window.removeEventListener('swiftkithub-pins-updated', syncPins);
+  }, []);
+
+  const handleTogglePin = (e: React.MouseEvent, toolId: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    triggerHaptic(6);
+    const updated = togglePinnedToolId(toolId);
+    setPinnedIds(updated);
   };
-  const activeSymbol = currencySymbols[currency] || '$';
+
+  // Sync theme to document root
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.dataset.theme = theme;
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      } catch {
+        // ignore
+      }
+    }
+  }, [theme]);
+
+  // Persist currency selection
+  const handleCurrencyChange = (newCurrency: string) => {
+    setCurrency(newCurrency);
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(CURRENCY_STORAGE_KEY, newCurrency);
+      } catch {
+        // ignore
+      }
+    }
+  };
+
+  const handleOpenCommandPalette = (initialQuery = '') => {
+    setCommandPaletteQuery(initialQuery);
+    setIsCommandPaletteOpen(true);
+  };
+
+  const handleOpenCategorySheet = (categoryId: string | null = null) => {
+    setSelectedSheetCategoryId(categoryId);
+    setIsCategorySheetOpen(true);
+  };
+
+  // Global keyboard shortcuts: Cmd/Ctrl + K or "/" (when not typing in an input)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isEditable =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandPaletteQuery('');
+        setIsCommandPaletteOpen((prev) => !prev);
+        return;
+      }
+
+      if (!isEditable && e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setCommandPaletteQuery('');
+        setIsCommandPaletteOpen(true);
+      }
+    };
+
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, []);
+
+  // Record recent tool visits automatically when navigating to a tool route & sync SEO Head + JSON-LD Schema
+  useEffect(() => {
+    syncDocumentHeadForPath(currentPath);
+    if (currentPath && currentPath !== '/' && currentPath !== '/tools') {
+      const slug = currentPath.replace(/^\//, '');
+      recordRecentTool(slug);
+    }
+  }, [currentPath]);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const path = window.location.pathname.replace(/\/$/, '') || '/';
       setCurrentPath(path);
 
-      // Handle browser back/forward buttons
       const handlePopState = () => {
         const newPath = window.location.pathname.replace(/\/$/, '') || '/';
         setCurrentPath(newPath);
@@ -59,9 +190,7 @@ export const App: React.FC = () => {
       };
       window.addEventListener('popstate', handlePopState);
 
-      // Intercept local internal anchor clicks for instant SPA routing
       const handleAnchorClick = (e: MouseEvent) => {
-        // Allow default browser behavior for modifier keys (Cmd/Ctrl/Shift/Alt/middle click)
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
 
         const target = (e.target as HTMLElement).closest('a');
@@ -69,7 +198,6 @@ export const App: React.FC = () => {
         const href = target.getAttribute('href');
         if (!href) return;
 
-        // Skip external links, mailto, tel, target="_blank", or page hash jumps
         if (
           href.startsWith('http://') ||
           href.startsWith('https://') ||
@@ -83,7 +211,6 @@ export const App: React.FC = () => {
 
         try {
           const url = new URL(href, window.location.origin);
-          // Only handle internal same-origin URLs
           if (url.origin === window.location.origin) {
             e.preventDefault();
             const cleanPath = url.pathname.replace(/\/$/, '') || '/';
@@ -94,11 +221,18 @@ export const App: React.FC = () => {
             if (isDifferentPath || isDifferentSearch) {
               window.history.pushState({}, '', url.pathname + url.search + url.hash);
               setCurrentPath(cleanPath);
-              window.scrollTo({ top: 0, behavior: 'instant' });
+              if (url.hash) {
+                setTimeout(() => {
+                  const el = document.querySelector(url.hash);
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }, 50);
+              } else {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+              }
             }
           }
         } catch {
-          // If URL parsing fails, fallback to default navigation
+          // fallback to default navigation
         }
       };
 
@@ -111,54 +245,142 @@ export const App: React.FC = () => {
     }
   }, []);
 
-  // 1. Check if route is a Category Hub Page
-  const matchedCategory = CATEGORIES.find(c => c.path === currentPath);
+  const matchedCategory = CATEGORIES.find((c) => c.path === currentPath);
 
-  // 2. Check if route is a Coming Soon Tool Page
   let comingSoonMatch: { tool: ToolItem; categorySlug: string } | null = null;
   for (const cat of CATEGORIES) {
-    const t = cat.tools.find(tool => tool.path === currentPath && tool.status === 'coming-soon');
+    const t = cat.tools.find((tool) => tool.path === currentPath && tool.status === 'coming-soon');
     if (t) {
       comingSoonMatch = { tool: t, categorySlug: cat.slug };
       break;
     }
   }
 
-  // 3. Match Live Tool Route
-  const activeRoute: RouteDefinition = ALL_ROUTES.find(r => {
-    if (r.path === '/' && (currentPath === '/' || currentPath === '')) return true;
-    return r.path === currentPath;
-  }) || ALL_ROUTES[0];
+  const activeRoute: RouteDefinition =
+    ALL_ROUTES.find((r) => {
+      if (r.path === '/' && (currentPath === '/' || currentPath === '')) return true;
+      return r.path === currentPath;
+    }) || ALL_ROUTES[0];
 
-  // Parent category for breadcrumb navigation
-  const parentCategory = CATEGORIES.find(c =>
-    c.tools.some(t => t.path === currentPath || (currentPath === '/' && t.path === '/break-even-roas-calculator'))
-  ) || CATEGORIES[0];
+  const parentCategory =
+    CATEGORIES.find((c) =>
+      c.tools.some(
+        (t) =>
+          t.path === currentPath ||
+          (currentPath === '/' && t.path === '/break-even-roas-calculator')
+      )
+    ) || CATEGORIES[0];
 
-  const quickPlatforms = [
-    { name: 'Universal Hub', path: '/break-even-roas-calculator' },
-    { name: 'TikTok Shop US', path: '/tiktok-shop-fee-calculator-us' },
-    { name: 'TikTok Shop UK', path: '/tiktok-shop-fee-calculator-uk' },
-    { name: 'Etsy', path: '/etsy-fee-calculator' },
-    { name: 'Shopify', path: '/shopify-fee-calculator' },
-    { name: 'Stripe', path: '/stripe-fee-calculator' },
-    { name: 'Lemon Squeezy vs Gumroad', path: '/lemon-squeezy-vs-gumroad-calculator' },
-    { name: 'PayPal', path: '/paypal-fee-calculator' },
-    { name: 'Dropshipping', path: '/dropshipping-profit-calculator' },
-    { name: 'Meta Ads Profit', path: '/meta-ads-profit-calculator' },
-    { name: 'Product Margin', path: '/product-margin-calculator' },
-    { name: 'Compare All Fees', path: '/compare-platform-fees' },
-  ];
+  const pinnedToolsList: RegistryTool[] = pinnedIds
+    .map((id) => ALL_REGISTRY_TOOLS.find((t) => t.id === id))
+    .filter((t): t is RegistryTool => Boolean(t));
+
+  // Hide the bottom tab bar on UniversalCalculator tool pages where StickyResultBar is shown
+  const isUniversalCalcPage =
+    currentPath !== '/' &&
+    currentPath !== '/tools' &&
+    !matchedCategory &&
+    !comingSoonMatch &&
+    ![
+      'meta-ads-profit-calculator',
+      'break-even-roas-calculator',
+      'roas-calculator',
+      'product-margin-calculator',
+      'compare-platform-fees',
+      'ecommerce-formulas-guide',
+      'about',
+      'privacy-policy',
+      'terms-of-service',
+      'contact',
+    ].includes(activeRoute.slug);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased selection:bg-orange-100 selection:text-orange-900">
-      {/* 1. Minimalist Top Utility Header */}
+    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased selection:bg-[#FFC21A]/30">
+      {/* 1. Workbench Sticky Dark Header */}
       <Header
         currentPath={currentPath}
         currency={currency}
-        onCurrencyChange={setCurrency}
+        onCurrencyChange={handleCurrencyChange}
         onOpenProModal={() => setIsProModalOpen(true)}
+        onOpenCommandPalette={handleOpenCommandPalette}
+        onOpenCategorySheet={handleOpenCategorySheet}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
       />
+
+      {/* Global Command Palette (⌘K / Ctrl+K / /) */}
+      <CommandPalette
+        isOpen={isCommandPaletteOpen}
+        onClose={() => setIsCommandPaletteOpen(false)}
+        initialQuery={commandPaletteQuery}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+      />
+
+      {/* Mobile & Tablet Category Bottom Sheet */}
+      <CategoryBottomSheet
+        isOpen={isCategorySheetOpen}
+        onClose={() => setIsCategorySheetOpen(false)}
+        selectedCategoryId={selectedSheetCategoryId}
+        onSelectCategoryId={setSelectedSheetCategoryId}
+        pinnedIds={pinnedIds}
+        onTogglePin={handleTogglePin}
+      />
+
+      {/* Mobile Pinned Tools Bottom Sheet */}
+      <BottomSheet
+        isOpen={isPinnedSheetOpen}
+        onClose={() => setIsPinnedSheetOpen(false)}
+        title="Pinned Instruments"
+        subtitle={`${pinnedToolsList.length} tools saved in your browser`}
+      >
+        {pinnedToolsList.length === 0 ? (
+          <div className="py-10 text-center space-y-3">
+            <div className="w-12 h-12 rounded-full bg-[var(--surface-2)] text-[var(--ink-2)] flex items-center justify-center mx-auto">
+              <Bookmark className="w-5 h-5" />
+            </div>
+            <div className="font-display font-bold text-base text-[var(--ink)]">
+              No pinned tools yet
+            </div>
+            <p className="text-sm text-[var(--ink-2)] max-w-xs mx-auto">
+              Tap the bookmark icon on any calculator or suite row to pin it here for instant thumb access.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {pinnedToolsList.map((tool) => (
+              <div
+                key={tool.id}
+                className="relative min-h-[56px] px-3.5 py-2.5 rounded-[14px] bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors group"
+              >
+                <a
+                  href={tool.path}
+                  onClick={() => {
+                    recordRecentTool(tool.id);
+                    setIsPinnedSheetOpen(false);
+                  }}
+                  className="min-w-0 flex-1 after:absolute after:inset-0 after:z-10"
+                >
+                  <div className="font-display font-bold text-[15px] text-[var(--ink)] group-hover:text-[#14120A] truncate">
+                    {tool.name}
+                  </div>
+                  <div className="font-mono text-[11px] text-[var(--ink-2)] group-hover:text-[#14120A]/80 truncate mt-0.5">
+                    {tool.formula}
+                  </div>
+                </a>
+                <button
+                  type="button"
+                  aria-label={`Unpin ${tool.name}`}
+                  onClick={(e) => handleTogglePin(e, tool.id)}
+                  className="relative z-20 w-11 h-11 rounded-full flex items-center justify-center text-[#D97706] group-hover:text-[#14120A] cursor-pointer"
+                >
+                  <Bookmark className="w-4 h-4 fill-current" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </BottomSheet>
 
       {currentPath === '/tools' ? (
         <main className="flex-1 w-full">
@@ -166,11 +388,15 @@ export const App: React.FC = () => {
         </main>
       ) : currentPath === '/' || currentPath === '/popular' || currentPath === '/new' ? (
         <main className="flex-1 w-full">
-          <HomePage />
+          <HomePage
+            currencySymbol={activeSymbol}
+            currencyCode={currency}
+            onOpenCommandPalette={handleOpenCommandPalette}
+            onOpenCategorySheet={handleOpenCategorySheet}
+          />
         </main>
       ) : (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">
-          {/* Route Branching */}
           {matchedCategory ? (
             <CategoryHubPage category={matchedCategory} />
           ) : comingSoonMatch ? (
@@ -199,21 +425,20 @@ export const App: React.FC = () => {
           ) : activeRoute.slug === 'contact' ? (
             <ContactPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : (
-            /* Tool-First Landing Page Layout (Tool Above-the-fold, Text/Info Below) */
             <div className="max-w-6xl mx-auto">
-              {/* Breadcrumb Navigation */}
               <Breadcrumbs
                 items={[
                   { label: parentCategory.name, path: parentCategory.path },
-                  { label: activeRoute.targetKeyword || activeRoute.h1 }
+                  { label: activeRoute.targetKeyword || activeRoute.h1 },
                 ]}
               />
 
-              {/* Tool Header (Clean spacing and high-contrast typographic hierarchy) */}
               {(() => {
                 const colonIdx = activeRoute.h1.indexOf(':');
                 const hasColon = colonIdx !== -1;
-                const titleMain = hasColon ? activeRoute.h1.slice(0, colonIdx).trim() : activeRoute.h1;
+                const titleMain = hasColon
+                  ? activeRoute.h1.slice(0, colonIdx).trim()
+                  : activeRoute.h1;
                 const titleSub = hasColon ? activeRoute.h1.slice(colonIdx + 1).trim() : null;
 
                 return (
@@ -223,7 +448,9 @@ export const App: React.FC = () => {
                         <span>{titleMain}</span>
                         {titleSub && (
                           <>
-                            <span className="text-slate-300 font-light mx-2.5 hidden sm:inline">—</span>
+                            <span className="text-slate-300 font-light mx-2.5 hidden sm:inline">
+                              —
+                            </span>
                             <span className="text-slate-500 font-normal text-lg sm:text-2xl block sm:inline mt-1 sm:mt-0">
                               {titleSub}
                             </span>
@@ -235,11 +462,10 @@ export const App: React.FC = () => {
                       </p>
                     </div>
 
-                    {/* Quick Platform Switcher Dropdown / Chip */}
                     <div className="shrink-0 self-start md:mt-1">
                       <a
                         href={parentCategory.path}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:border-slate-300 rounded-lg px-3.5 py-2 transition-all shadow-xs"
+                        className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:border-slate-300 rounded-lg px-3.5 py-2 transition-all shadow-xs"
                       >
                         All {parentCategory.name.split(' ')[0]} Tools →
                       </a>
@@ -248,25 +474,30 @@ export const App: React.FC = () => {
                 );
               })()}
 
-              {/* Tool-First: Universal Calculator Immediately Rendered Above The Fold */}
               <UniversalCalculator route={activeRoute} currencySymbol={activeSymbol} />
-
-              {/* In-Content Ad Placement (CLS Safe) */}
               <AdSlot position="mid-results" />
 
-              {/* Explanatory Content, Formulas, Fee Tables, and FAQs for other tools */}
-              {activeRoute.slug !== 'break-even-roas-calculator' && activeRoute.slug !== 'roas-calculator' && (
-                <BentoSeoSection route={activeRoute} currencySymbol={activeSymbol} />
-              )}
+              {activeRoute.slug !== 'break-even-roas-calculator' &&
+                activeRoute.slug !== 'roas-calculator' && (
+                  <BentoSeoSection route={activeRoute} currencySymbol={activeSymbol} />
+                )}
             </div>
           )}
         </main>
       )}
 
-      {/* Footer */}
       <Footer />
 
-      {/* Pro Preview Modal */}
+      {/* Mobile Fixed Thumb-Zone Bottom Tab Bar (<768px) */}
+      <BottomTabBar
+        currentPath={currentPath}
+        pinnedCount={pinnedIds.length}
+        onOpenCategories={() => handleOpenCategorySheet(null)}
+        onOpenSearch={() => handleOpenCommandPalette('')}
+        onOpenPinned={() => setIsPinnedSheetOpen(true)}
+        hidden={isUniversalCalcPage}
+      />
+
       <ProPreviewModal
         isOpen={isProModalOpen}
         onClose={() => setIsProModalOpen(false)}
@@ -275,4 +506,3 @@ export const App: React.FC = () => {
     </div>
   );
 };
-

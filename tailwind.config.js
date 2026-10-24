@@ -7,12 +7,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: '#F8FAFC',
-        surface: '#FFFFFF',
-        subtle: '#F1F5F9',
+        canvas: 'var(--bg)',
+        surface: 'var(--surface)',
+        'surface-2': 'var(--surface-2)',
+        ink: 'var(--ink)',
+        'ink-2': 'var(--ink-2)',
+        'ink-3': 'var(--ink-3)',
+        line: 'var(--line)',
+        swift: {
+          yellow: '#FFC21A',
+          hover: '#FFB300',
+          ink: '#14120A',
+        },
+        chrome: {
+          DEFAULT: '#111113',
+          2: '#1B1B1F',
+          ink: '#F3F2EE',
+        },
+        status: {
+          live: '#12B76A',
+          warn: '#F79009',
+          loss: '#F04438',
+          focus: '#3B6BFF',
+        },
+        subtle: '#F0EEE8',
         border: '#E2E8F0',
-        matte: '#1B1B1B',
-        charcoal: '#3D3D3D',
+        matte: '#111113',
+        charcoal: '#2E2E34',
         brand: {
           50: '#EFF6FF',
           100: '#DBEAFE',
@@ -43,17 +64,22 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Poppins', 'sans-serif'],
-        display: ['Poppins', 'sans-serif'],
-        mono: ['Poppins', 'sans-serif'],
-      },
-      boxShadow: {
-        'subtle': '0 1px 2px rgba(15, 23, 42, 0.04)',
-        'card': '0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03)',
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'Poppins', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+        handwriting: ['Caveat', 'cursive'],
       },
       borderRadius: {
-        'input': '6px',
-        'card': '8px',
+        card: '24px',
+        widget: '16px',
+        input: '16px',
+        pill: '999px',
+      },
+      boxShadow: {
+        subtle: '0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06)',
+        card: '0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06)',
+        lift: '0 4px 12px rgba(0, 0, 0, 0.06), 0 20px 44px -8px rgba(14, 14, 16, 0.16)',
       }
     },
   },

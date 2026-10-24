@@ -1,1241 +1,1349 @@
-import React, { useState, useMemo } from 'react';
-import { CATEGORIES, ToolItem } from '../../config/categories';
+import React, { useState, useEffect, useMemo } from 'react';
+import { CATEGORIES } from '../../config/categories';
 import { HeroSection } from '../home/HeroSection';
-import { CategoryHeaderSvg } from '../common/CategoryHeaderSvg';
+import {
+  FilterBar,
+  SuiteCard,
+  MostUsedCard,
+} from '../home/WorkbenchCards';
+import {
+  SegmentedControl,
+  SnapRail,
+  MiniSuiteTile,
+  CompactListRow,
+  AccordionRow,
+  triggerHaptic,
+} from '../mobile/MobilePrimitives';
 import { ToolVisualIcon } from '../common/ToolVisualIcon';
+import {
+  getCategoryPalette,
+  ALL_REGISTRY_TOOLS,
+  LIVE_FEE_SCHEDULE_2026,
+  USE_CASE_BUNDLES,
+  getPinnedToolIds,
+  togglePinnedToolId,
+  getRecentToolEntries,
+  recordRecentTool,
+  topTools,
+  mostUsed,
+  TOTAL_TOOLS_COUNT,
+  LIVE_TOOLS_COUNT,
+  RegistryTool,
+} from '../../lib/tools-registry';
 import {
   ArrowRight,
   ArrowUpRight,
   Search,
   ShieldCheck,
-  Cpu,
-  Share2 as ShareIcon,
-  TrendingUp,
-  Percent,
   Lock,
-  Coins,
-  ChevronDown,
+  Bookmark,
+  CheckCircle2,
+  ArrowUpDown,
+  Zap,
+  Layers,
+  Terminal,
   LayoutGrid,
-  Clock,
-  Sparkles,
-  Filter
+  List,
 } from 'lucide-react';
 
-/* --- CATEGORY SHORT LABELS FOR CLEAN 1-2 LINE PILLS --- */
-const CATEGORY_SHORT_NAMES: Record<string, string> = {
-  'marketing-advertising': 'Marketing & Ads',
-  'ecommerce-shopify': 'E-Commerce & Shopify',
-  'pdf-document-tools': 'PDF Tools',
-  'seo-webmaster-tools': 'SEO & Web',
-  'image-media-tools': 'Image & Media',
-  'developer-code-utilities': 'Development',
-  'social-media-growth-calculators': 'Social Media',
-  'finance-personal-calculators': 'Calculators',
-  'text-writing-tools': 'Text & Writing',
-  'converters-format-utilities': 'Converters',
-};
-
-/* --- TACTILE 3D ISOMETRIC CATEGORY ILLUSTRATIONS (Inspired by Kraving Mobile App Reference) --- */
-
-interface CategoryTheme {
-  gradient: string;
-  border: string;
-  badgeBg: string;
-  kicker: string;
-  heading: string;
-  ctaText: string;
+interface HomePageProps {
+  currencySymbol?: string;
+  currencyCode?: string;
+  onOpenCommandPalette?: (initialQuery?: string) => void;
+  onOpenCategorySheet?: (categoryId?: string | null) => void;
 }
 
-const getCategoryTheme = (category: { id: string; name: string }): CategoryTheme => {
-  const id = category.id.toLowerCase();
+/* --- FAQ ITEMS --- */
+const WORKBENCH_FAQS = [
+  {
+    q: 'Does SwiftKitHub really run 100% client-side with zero server storage?',
+    a: 'Yes. Every financial formula, fee schedule lookup, PDF stream operation, and image compression routine executes locally inside your browser JavaScript/WebAssembly memory sandbox. Your unit costs, supplier quotes, and ad spend figures never leave your device (0 KB network payload).',
+  },
+  {
+    q: 'How often are the 2026 platform fee schedules (TikTok Shop, Shopify, Etsy, Stripe) audited?',
+    a: 'All merchant fee schedules are audited monthly against official published documentation—including TikTok Shop US 6.0% standard referral rates, UK 5.0%/9.0% VAT-inclusive rules, Etsy 6.5% transaction + regulatory operating fees, and Shopify/Stripe international FX surcharges. You can also override any rate in real time.',
+  },
+  {
+    q: 'What is the exact difference between the Break-Even ROAS Calculator and the ROAS & Ad Profit Calculator?',
+    a: 'The Break-Even ROAS Calculator solves for your pre-campaign survival floor (1 ÷ Contribution Margin %) and Maximum Allowable CPA before you spend a dollar. The ROAS & Ad Profit Calculator evaluates active campaign performance—modeling total ad spend, revenue, blended MER, and net dollar profit after fixed overhead.',
+  },
+  {
+    q: 'How do Pinned Tools and "Continue Where You Left Off" work without an account?',
+    a: 'Your pinned calculators, recent tool history, theme preference, and active currency symbol are stored privately in your browser’s localStorage. You get a personalized workbench immediately on every visit without creating an account or handing over an email address.',
+  },
+  {
+    q: 'Can I share a pre-filled calculation with my media buyer or finance team?',
+    a: 'Yes. Live calculators encode your scenario parameters into stateless URL query strings so you can copy a permalink and send an exact profit audit or fee comparison to a client or teammate in one click.',
+  },
+  {
+    q: 'Why are 15 tools marked "Live" while 57 are in the catalog pipeline?',
+    a: 'We refuse to ship thin wrapper tools. Each calculator only graduates to Live status after passing our deterministic math verification suite (199/199 unit tests) and full 2026 fee schedule audit.',
+  },
+];
 
-  if (id.includes('marketing')) {
-    return {
-      gradient: 'from-[#1B1B1B] via-[#2A2A2A] to-[#141414]',
-      border: 'border-[#3D3D3D]',
-      badgeBg: 'bg-[#3D3D3D] text-[#FFFFFF]',
-      kicker: 'ADVERTISING & ROAS',
-      heading: 'Marketing & Ads',
-      ctaText: 'Explore Marketing Suite'
+export const HomePage: React.FC<HomePageProps> = ({
+  currencySymbol = '$',
+  currencyCode = 'USD',
+  onOpenCommandPalette,
+  onOpenCategorySheet,
+}) => {
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [liveOnlyFilter, setLiveOnlyFilter] = useState<boolean>(false);
+  const [pinnedIds, setPinnedIds] = useState<string[]>([]);
+  const [recentIds, setRecentIds] = useState<string[]>([]);
+  const [activeWorkspaceTab, setActiveWorkspaceTab] = useState<'recent' | 'pinned' | 'recommended'>('recommended');
+  const [activeUseCaseId, setActiveUseCaseId] = useState<string>(USE_CASE_BUNDLES[0].id);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [feeSortField, setFeeSortField] = useState<'platform' | 'effective'>('effective');
+  const [feeSortAsc, setFeeSortAsc] = useState<boolean>(true);
+
+  // Mobile-specific progressive disclosure states
+  const [mobileSuiteViewMode, setMobileSuiteViewMode] = useState<'grid' | 'accordion'>('grid');
+  const [openMobileSuiteId, setOpenMobileSuiteId] = useState<string | null>('marketing-ad-profit');
+  const [showAllMobileMostUsed, setShowAllMobileMostUsed] = useState<boolean>(false);
+  const [openFeeId, setOpenFeeId] = useState<string | null>('tiktok-us');
+
+  const cleanSymbol = currencySymbol.trim() || '$';
+
+  // Sync pinned & recent tools from localStorage
+  useEffect(() => {
+    const syncStorage = () => {
+      const pins = getPinnedToolIds();
+      const recents = getRecentToolEntries().map((r) => r.id);
+      setPinnedIds(pins);
+      setRecentIds(recents);
     };
-  }
-  if (id.includes('ecommerce') || id.includes('shopify')) {
-    return {
-      gradient: 'from-[#ff5875] via-[#f43f5e] to-[#e11d48]',
-      border: 'border-rose-400/30',
-      badgeBg: 'bg-white/20 text-white',
-      kicker: 'MERCHANT SUITE',
-      heading: 'E-Commerce & Shopify',
-      ctaText: 'Explore E-Commerce Suite'
+    syncStorage();
+    window.addEventListener('swiftkithub-pins-updated', syncStorage);
+    window.addEventListener('swiftkithub-recents-updated', syncStorage);
+    return () => {
+      window.removeEventListener('swiftkithub-pins-updated', syncStorage);
+      window.removeEventListener('swiftkithub-recents-updated', syncStorage);
     };
-  }
-  if (id.includes('pdf')) {
-    return {
-      gradient: 'from-[#4338ca] via-[#3730a3] to-[#1e1b4b]',
-      border: 'border-indigo-400/25',
-      badgeBg: 'bg-white/20 text-white',
-      kicker: 'IN-BROWSER PRIVACY',
-      heading: 'PDF & Documents',
-      ctaText: 'Open PDF Suite'
-    };
-  }
-  if (id.includes('seo')) {
-    return {
-      gradient: 'from-[#0284c7] via-[#0369a1] to-[#082f49]',
-      border: 'border-sky-400/25',
-      badgeBg: 'bg-white/20 text-white',
-      kicker: 'AUDIT & CRAWLING',
-      heading: 'SEO & Web Auditing',
-      ctaText: 'Launch SEO Tools'
-    };
-  }
-  if (id.includes('social')) {
-    return {
-      gradient: 'from-[#f43f5e] via-[#e11d48] to-[#9f1239]',
-      border: 'border-rose-400/25',
-      badgeBg: 'bg-white/20 text-white',
-      kicker: 'CREATOR METRICS',
-      heading: 'Social Media Analytics',
-      ctaText: 'Calculate Engagement'
-    };
-  }
-  if (id.includes('image') || id.includes('media')) {
-    return {
-      gradient: 'from-[#9333ea] via-[#7c3aed] to-[#4c1d95]',
-      border: 'border-purple-400/25',
-      badgeBg: 'bg-white/20 text-white',
-      kicker: 'CANVAS & PIXELS',
-      heading: 'Image & Media Tools',
-      ctaText: 'Open Media Suite'
-    };
-  }
-  if (id.includes('developer')) {
-    return {
-      gradient: 'from-[#1e293b] via-[#0f172a] to-[#020617]',
-      border: 'border-cyan-500/30',
-      badgeBg: 'bg-cyan-500/20 text-cyan-300',
-      kicker: 'OFFLINE & SECURE',
-      heading: 'Developer Utilities',
-      ctaText: 'Explore Dev Utilities'
-    };
-  }
-  if (id.includes('everyday')) {
-    return {
-      gradient: 'from-[#0d9488] via-[#0f766e] to-[#115e59]',
-      border: 'border-teal-400/25',
-      badgeBg: 'bg-white/20 text-white',
-      kicker: 'RAPID UTILITIES',
-      heading: 'Everyday Calculators',
-      ctaText: 'Open Daily Calculators'
-    };
-  }
-  if (id.includes('text')) {
-    return {
-      gradient: 'from-[#475569] via-[#334155] to-[#1e293b]',
-      border: 'border-slate-400/25',
-      badgeBg: 'bg-white/20 text-white',
-      kicker: 'CLEAN EDITING',
-      heading: 'Text & Writing Utilities',
-      ctaText: 'Open Text Tools'
-    };
-  }
-  return {
-    gradient: 'from-[#d97706] via-[#b45309] to-[#78350f]',
-    border: 'border-amber-400/25',
-    badgeBg: 'bg-white/20 text-white',
-    kicker: 'INSTANT ASSETS',
-    heading: 'Generators & Converters',
-    ctaText: 'Open Generators'
-  };
-};
-
-const CategoryArtwork: React.FC<{ categoryId: string }> = ({ categoryId }) => {
-  const id = categoryId.toLowerCase();
-
-  // 1. Marketing & Advertising: Staggered Rising Bars (2px, 4px, 6px lift) + Floating Coin (+3px) + Glowing Arrow
-  if (id.includes('marketing')) {
-    return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
-        <defs>
-          <radialGradient id="markShadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#000000" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="markBarTop" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#E2E8F0" />
-          </linearGradient>
-          <linearGradient id="markBarLeft" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#71717A" />
-            <stop offset="100%" stopColor="#3D3D3D" />
-          </linearGradient>
-          <linearGradient id="markBarRight" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#3D3D3D" />
-            <stop offset="100%" stopColor="#1B1B1B" />
-          </linearGradient>
-          <linearGradient id="markGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#fef08a" />
-            <stop offset="50%" stopColor="#eab308" />
-            <stop offset="100%" stopColor="#a16207" />
-          </linearGradient>
-        </defs>
-
-        {/* Ambient base shadow */}
-        <ellipse cx="120" cy="142" rx="85" ry="14" fill="url(#markShadow)" className="transition-all duration-300 group-hover:opacity-40" />
-
-        {/* 3D Bar 1 - lifts 2px */}
-        <g transform="translate(45, 60)">
-          <g className="transition-transform duration-300 ease-out group-hover:-translate-y-1">
-            <path d="M0 20 L22 8 L44 20 L22 32 Z" fill="url(#markBarTop)" />
-            <path d="M0 20 L22 32 L22 72 L0 60 Z" fill="url(#markBarLeft)" />
-            <path d="M44 20 L22 32 L22 72 L44 60 Z" fill="url(#markBarRight)" />
-          </g>
-        </g>
-
-        {/* 3D Bar 2 - lifts 3.5px */}
-        <g transform="translate(80, 38)">
-          <g className="transition-transform duration-300 ease-out delay-75 group-hover:-translate-y-2">
-            <path d="M0 20 L22 8 L44 20 L22 32 Z" fill="#E4E4E7" />
-            <path d="M0 20 L22 32 L22 94 L0 82 Z" fill="#A1A1AA" />
-            <path d="M44 20 L22 32 L22 94 L44 82 Z" fill="#52525B" />
-          </g>
-        </g>
-
-        {/* 3D Bar 3 - lifts 5px */}
-        <g transform="translate(115, 12)">
-          <g className="transition-transform duration-300 ease-out delay-150 group-hover:-translate-y-3">
-            <path d="M0 20 L22 8 L44 20 L22 32 Z" fill="#FFFFFF" />
-            <path d="M0 20 L22 32 L22 120 L0 108 Z" fill="#D4D4D8" />
-            <path d="M44 20 L22 32 L22 120 L44 108 Z" fill="#71717A" />
-          </g>
-        </g>
-
-        {/* 3D Gold Coin - Lifts 3px with tiny 4deg shimmer */}
-        <g transform="translate(160, 42)">
-          <g className="transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:rotate-6" style={{ transformOrigin: '20px 20px' }}>
-            <ellipse cx="20" cy="20" rx="18" ry="18" fill="url(#markGold)" stroke="#fef9c3" strokeWidth="1.5" />
-            <ellipse cx="20" cy="20" rx="14" ry="14" fill="none" stroke="#713f12" strokeWidth="1" strokeDasharray="2 2" />
-            <text x="20" y="26" textAnchor="middle" fill="#713f12" fontSize="16" fontWeight="900" fontFamily="sans-serif">$</text>
-          </g>
-        </g>
-
-        {/* Growth Curve - Glows and thickens on hover */}
-        <g className="transition-all duration-300 group-hover:brightness-110">
-          <path
-            d="M50 90 Q100 45 155 18"
-            stroke="#3dd598"
-            strokeWidth="5"
-            strokeLinecap="round"
-            fill="none"
-            filter="drop-shadow(0 2px 8px rgba(61,213,152,0.8))"
-          />
-          <polygon points="152,10 166,16 156,26" fill="#3dd598" />
-        </g>
-      </svg>
-    );
-  }
-
-  // 2. E-Commerce & Shopify: 3D Order Gift Box Gentle Lift (2px) + Swinging Price Tag + Coin Float
-  if (id.includes('ecommerce') || id.includes('shopify')) {
-    return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
-        <defs>
-          <radialGradient id="ecomShadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="goldRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#fef08a" />
-            <stop offset="50%" stopColor="#facc15" />
-            <stop offset="100%" stopColor="#ca8a04" />
-          </linearGradient>
-        </defs>
-
-        <ellipse cx="120" cy="144" rx="80" ry="14" fill="url(#ecomShadow)" className="transition-all duration-300 group-hover:opacity-40" />
-
-        {/* 3D Isometric Gift Box */}
-        <g transform="translate(70, 32)">
-          <g className="transition-transform duration-300 ease-out group-hover:-translate-y-1.5">
-            <path d="M50 0 L100 25 L50 50 L0 25 Z" fill="#ffffff" />
-            <path d="M0 25 L50 50 L50 95 L0 70 Z" fill="#ffe4e6" />
-            <path d="M100 25 L50 50 L50 95 L100 70 Z" fill="#fecdd3" />
-
-            <path d="M25 12.5 L75 37.5 L67 41.5 L17 16.5 Z" fill="url(#goldRibbon)" />
-            <path d="M75 12.5 L25 37.5 L33 41.5 L83 16.5 Z" fill="url(#goldRibbon)" />
-            <path d="M21 35.5 L29 39.5 L29 84.5 L21 80.5 Z" fill="url(#goldRibbon)" />
-            <path d="M71 39.5 L79 35.5 L79 80.5 L71 84.5 Z" fill="url(#goldRibbon)" />
-
-            <ellipse cx="44" cy="20" rx="9" ry="5" fill="#fef08a" transform="rotate(-25 44 20)" />
-            <ellipse cx="56" cy="20" rx="9" ry="5" fill="#fef08a" transform="rotate(25 56 20)" />
-            <circle cx="50" cy="22" r="5" fill="#ca8a04" />
-
-            {/* Merchant 2026 Tag - Smooth Pendulum Swing */}
-            <g transform="translate(78, 48)">
-              <g className="card-anim-tag">
-                <polygon points="0,0 24,12 24,28 0,16" fill="#003e39" />
-                <circle cx="6" cy="6" r="2" fill="#fff" />
-                <text x="14" y="20" fill="#3dd598" fontSize="8" fontWeight="bold">2026</text>
-              </g>
-            </g>
-          </g>
-        </g>
-
-        {/* Currency Coin - Smooth 2.5px hover lift */}
-        <g transform="translate(170, 75)">
-          <g className="transition-transform duration-300 ease-out group-hover:-translate-y-2">
-            <ellipse cx="14" cy="14" rx="12" ry="12" fill="url(#goldRibbon)" stroke="#fef08a" strokeWidth="1" />
-            <text x="14" y="18" textAnchor="middle" fill="#713f12" fontSize="11" fontWeight="bold">₨</text>
-          </g>
-        </g>
-      </svg>
-    );
-  }
-
-  // 3. PDF & Documents: Fanning Paper Stack (left/mid/right 2px) + Red PDF Seal Lift
-  if (id.includes('pdf')) {
-    return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
-        <defs>
-          <radialGradient id="pdfShadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="pdfRed" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ef4444" />
-            <stop offset="100%" stopColor="#b91c1c" />
-          </linearGradient>
-        </defs>
-
-        <ellipse cx="120" cy="142" rx="75" ry="14" fill="url(#pdfShadow)" className="transition-all duration-300 group-hover:opacity-40" />
-
-        {/* Back Sheet - subtle fan left */}
-        <g transform="translate(65, 20)">
-          <g className="transition-transform duration-300 ease-out group-hover:-translate-x-1.5 group-hover:rotate-[-2deg]" style={{ transformOrigin: '30px 85px' }}>
-            <polygon points="20,10 85,0 95,75 30,85" fill="#64748b" opacity="0.4" />
-          </g>
-        </g>
-
-        {/* Middle Sheet - subtle lift */}
-        <g transform="translate(75, 26)">
-          <g className="transition-transform duration-300 ease-out delay-75 group-hover:-translate-y-1">
-            <polygon points="15,10 80,0 90,80 25,90" fill="#cbd5e1" opacity="0.7" />
-          </g>
-        </g>
-
-        {/* Front Main Sheet - subtle fan right */}
-        <g transform="translate(85, 34)">
-          <g className="transition-transform duration-300 ease-out delay-100 group-hover:translate-x-1 group-hover:-translate-y-1.5">
-            <polygon points="0,15 70,0 85,85 15,100" fill="#ffffff" />
-            <polygon points="70,0 85,85 70,16" fill="#e2e8f0" />
-            <polygon points="70,0 85,15 70,15" fill="#cbd5e1" />
-
-            <line x1="16" y1="28" x2="62" y2="18" stroke="#3b82f6" strokeWidth="3" strokeLinecap="round" />
-            <line x1="18" y1="40" x2="66" y2="30" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
-            <line x1="20" y1="52" x2="68" y2="42" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
-            <line x1="22" y1="64" x2="55" y2="57" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
-
-            {/* Verified seal with pulse */}
-            <circle cx="58" cy="74" r="8" fill="#10b981" className="transition-transform duration-300 group-hover:scale-105" style={{ transformOrigin: '58px 74px' }} />
-            <path d="M54 74 L57 77 L62 71" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </g>
-        </g>
-
-        {/* Red 3D PDF Badge - Lifts 2px forward */}
-        <g transform="translate(55, 80)">
-          <g className="transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-translate-y-1.5" style={{ transformOrigin: '23px 13px' }}>
-            <rect x="0" y="4" width="46" height="26" rx="6" fill="#7f1d1d" />
-            <rect x="0" y="0" width="46" height="26" rx="6" fill="url(#pdfRed)" stroke="#fca5a5" strokeWidth="1" />
-            <text x="23" y="18" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="900" letterSpacing="1">PDF</text>
-          </g>
-        </g>
-      </svg>
-    );
-  }
-
-  // 4. SEO & Website: Turquoise Candle Breathing Flame + Sonar Radar Pulse
-  if (id.includes('seo')) {
-    return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
-        <defs>
-          <radialGradient id="candleShadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="glassBody" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.8" />
-            <stop offset="50%" stopColor="#0284c7" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#0369a1" stopOpacity="0.9" />
-          </linearGradient>
-          <radialGradient id="innerGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#fef08a" />
-            <stop offset="40%" stopColor="#38bdf8" />
-            <stop offset="100%" stopColor="#0284c7" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        <ellipse cx="120" cy="144" rx="70" ry="14" fill="url(#candleShadow)" className="transition-all duration-300 group-hover:opacity-40" />
-
-        {/* Glass Vessel Body */}
-        <g transform="translate(85, 25)">
-          <g className="transition-transform duration-300 ease-out group-hover:-translate-y-1">
-            <ellipse cx="35" cy="95" rx="32" ry="12" fill="#082f49" />
-
-            <path
-              d="M3 35 C3 35 3 95 3 95 C3 102 67 102 67 95 C67 95 67 35 67 35 Z"
-              fill="url(#glassBody)"
-              stroke="#7dd3fc"
-              strokeWidth="1.5"
-            />
-
-            <path
-              d="M8 48 C8 48 8 90 8 90 C8 96 62 96 62 90 C62 90 62 48 62 48 Z"
-              fill="#0284c7"
-              opacity="0.85"
-            />
-
-            <ellipse cx="35" cy="35" rx="32" ry="12" fill="#bae6fd" stroke="#ffffff" strokeWidth="1.5" opacity="0.9" />
-            <ellipse cx="35" cy="35" rx="26" ry="9" fill="#0369a1" />
-
-            {/* Breathing Organic Flame */}
-            <g className="card-anim-flame">
-              <ellipse cx="35" cy="22" rx="9" ry="16" fill="url(#innerGlow)" />
-              <circle cx="35" cy="24" r="5" fill="#fef9c3" />
-            </g>
-
-            <path d="M12 40 L12 88" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
-            <path d="M18 45 L18 75" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
-          </g>
-        </g>
-
-        {/* Radar Pin + Sonar Expanding Wave */}
-        <g transform="translate(155, 60)">
-          <g className="transition-transform duration-300 ease-out group-hover:-translate-y-1">
-            <circle cx="16" cy="16" r="14" fill="none" stroke="#3dd598" strokeWidth="2" className="card-anim-radar" />
-            <circle cx="16" cy="16" r="14" fill="#003e39" stroke="#3dd598" strokeWidth="2" />
-            <circle cx="16" cy="16" r="5" fill="#3dd598" />
-          </g>
-        </g>
-      </svg>
-    );
-  }
-
-  // 5. Social Media: 3D Glossy Puffy Heart Rhythmic Heartbeat + Rising +99k Pill
-  if (id.includes('social')) {
-    return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
-        <defs>
-          <radialGradient id="socShadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="25%" stopColor="#fda4af" />
-            <stop offset="70%" stopColor="#e11d48" />
-            <stop offset="100%" stopColor="#881337" />
-          </linearGradient>
-        </defs>
-
-        <ellipse cx="120" cy="144" rx="70" ry="14" fill="url(#socShadow)" className="transition-all duration-300 group-hover:opacity-40" />
-
-        {/* 3D Heart - Rhythmic Heartbeat Pulse (centered on itself) */}
-        <g transform="translate(70, 20)">
-          <g className="card-anim-heart">
-            <path
-              d="M50 88 C15 65 0 45 0 26 C0 11 11 0 26 0 C36 0 45 6 50 15 C55 6 64 0 74 0 C89 0 100 11 100 26 C100 45 85 65 50 88 Z"
-              fill="url(#heartGrad)"
-              stroke="#fff1f2"
-              strokeWidth="2"
-              filter="drop-shadow(0 10px 15px rgba(136,19,55,0.4))"
-            />
-
-            <ellipse cx="25" cy="18" rx="14" ry="7" fill="#ffffff" opacity="0.6" transform="rotate(-30 25 18)" />
-            <circle cx="16" cy="14" r="3" fill="#ffffff" opacity="0.8" />
-          </g>
-        </g>
-
-        {/* +99k Engagement Pill - Lifts 2.5px */}
-        <g transform="translate(140, 70)">
-          <g className="transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:rotate-[-2deg]">
-            <rect x="0" y="0" width="56" height="24" rx="12" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" />
-            <circle cx="12" cy="12" r="5" fill="#f43f5e" />
-            <text x="32" y="16" textAnchor="middle" fill="#881337" fontSize="10" fontWeight="900">+99k</text>
-          </g>
-        </g>
-      </svg>
-    );
-  }
-
-  // 6. Image & Media: Camera Shutter Press (-1.5px) + Lens Focus Pull (scale 1.05) + Polaroid Eject (3px)
-  if (id.includes('image') || id.includes('media')) {
-    return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
-        <defs>
-          <radialGradient id="camShadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="lensRing" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#c084fc" />
-            <stop offset="50%" stopColor="#6b21a8" />
-            <stop offset="100%" stopColor="#3b0764" />
-          </linearGradient>
-        </defs>
-
-        <ellipse cx="120" cy="142" rx="75" ry="14" fill="url(#camShadow)" className="transition-all duration-300 group-hover:opacity-40" />
-
-        {/* 3D Camera Body */}
-        <g transform="translate(65, 30)">
-          <g className="transition-transform duration-300 ease-out group-hover:-translate-y-1">
-            <path d="M15 30 L65 8 L110 28 L60 50 Z" fill="#c084fc" />
-            <path d="M15 30 L60 50 L60 90 L15 70 Z" fill="#7e22ce" />
-            <path d="M110 28 L60 50 L60 90 L110 68 Z" fill="#581c87" />
-
-            {/* Shutter Button - Depresses 1.5px like a real camera shutter click */}
-            <g className="transition-transform duration-150 ease-out group-hover:translate-y-1">
-              <path d="M35 18 L48 12 L53 14 L40 20 Z" fill="#fbbf24" />
-              <path d="M35 18 L40 20 L40 24 L35 22 Z" fill="#d97706" />
-            </g>
-
-            <path d="M75 14 L90 8 L95 10 L80 16 Z" fill="#ffffff" />
-
-            {/* Camera Lens - Optical Focus Pull (scale 1.05 around center) */}
-            <g className="transition-transform duration-300 ease-out group-hover:scale-105" style={{ transformOrigin: '60px 62px' }}>
-              <ellipse cx="60" cy="62" rx="24" ry="16" fill="url(#lensRing)" stroke="#ffffff" strokeWidth="2" />
-              <ellipse cx="60" cy="62" rx="16" ry="10" fill="#0f172a" />
-              <ellipse cx="60" cy="62" rx="10" ry="6" fill="#38bdf8" opacity="0.8" />
-              <ellipse cx="58" cy="60" rx="3" ry="2" fill="#ffffff" />
-            </g>
-          </g>
-        </g>
-
-        {/* Ejecting Polaroid Snapshot - Slides out 3px */}
-        <g transform="translate(150, 20)">
-          <g className="transition-transform duration-300 ease-out group-hover:translate-x-2 group-hover:-translate-y-2 group-hover:rotate-3" style={{ transformOrigin: '11px 50px' }}>
-            <polygon points="5,5 38,0 44,45 11,50" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
-            <polygon points="9,9 35,5 39,33 13,37" fill="#818cf8" />
-            <circle cx="20" cy="18" r="4" fill="#fde047" />
-          </g>
-        </g>
-      </svg>
-    );
-  }
-
-  // 7. Developer Utilities: Terminal Monolith + Pulsing Cyan Code + Blinking LED
-  if (id.includes('developer')) {
-    return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
-        <defs>
-          <radialGradient id="devShadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#000000" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        <ellipse cx="120" cy="144" rx="80" ry="14" fill="url(#devShadow)" className="transition-all duration-300 group-hover:opacity-40" />
-        <ellipse cx="120" cy="142" rx="55" ry="8" fill="#06b6d4" opacity="0.15" />
-
-        {/* Terminal Screen */}
-        <g transform="translate(60, 25)">
-          <g className="transition-transform duration-300 ease-out group-hover:-translate-y-1">
-            <path d="M15 25 L85 0 L125 22 L55 47 Z" fill="#334155" />
-            <path d="M15 25 L55 47 L55 95 L15 73 Z" fill="#0f172a" />
-            <path d="M125 22 L55 47 L55 95 L125 70 Z" fill="#020617" stroke="#06b6d4" strokeWidth="1.5" />
-
-            {/* Status LEDs */}
-            <circle cx="68" cy="46" r="2.5" fill="#ef4444" />
-            <circle cx="76" cy="43" r="2.5" fill="#f59e0b" />
-            <circle cx="84" cy="40" r="2.5" fill="#10b981" className="transition-opacity duration-300 group-hover:animate-pulse" />
-
-            {/* Neon Glowing Code Glyphs </ > - Glows on hover */}
-            <text
-              x="88"
-              y="68"
-              fill="#38bdf8"
-              fontSize="20"
-              fontWeight="900"
-              fontFamily="monospace"
-              className="card-anim-code"
-            >
-              &lt;/&gt;
-            </text>
-
-            <line x1="68" y1="76" x2="108" y2="62" stroke="#64748b" strokeWidth="2" strokeLinecap="round" />
-            <line x1="72" y1="84" x2="114" y2="70" stroke="#10b981" strokeWidth="2" strokeLinecap="round" />
-          </g>
-        </g>
-
-        {/* Cyber Hex Chip - Rotates 15deg on hover */}
-        <g transform="translate(165, 45)">
-          <g className="transition-transform duration-500 ease-out group-hover:rotate-12 group-hover:scale-105" style={{ transformOrigin: '12px 12px' }}>
-            <polygon points="12,0 24,6 24,18 12,24 0,18 0,6" fill="#0284c7" stroke="#38bdf8" strokeWidth="1.5" />
-            <circle cx="12" cy="12" r="3" fill="#ffffff" />
-          </g>
-        </g>
-      </svg>
-    );
-  }
-
-  // 8. Everyday Calculators: Calculator Keys Depress (+1px) + Rotating ÷ Symbol
-  if (id.includes('everyday')) {
-    return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
-        <defs>
-          <radialGradient id="calcShadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        <ellipse cx="120" cy="144" rx="75" ry="14" fill="url(#calcShadow)" className="transition-all duration-300 group-hover:opacity-40" />
-
-        {/* Calculator Body */}
-        <g transform="translate(70, 22)">
-          <g className="transition-transform duration-300 ease-out group-hover:-translate-y-1">
-            <path d="M15 28 L65 5 L105 24 L55 47 Z" fill="#99f6e4" />
-            <path d="M15 28 L55 47 L55 98 L15 79 Z" fill="#0d9488" />
-            <path d="M105 24 L55 47 L55 98 L105 75 Z" fill="#115e59" />
-
-            {/* LCD Screen Display */}
-            <path d="M35 30 L65 17 L88 28 L58 41 Z" fill="#042f2e" stroke="#2dd4bf" strokeWidth="1" />
-            <text x="62" y="34" fill="#5eead4" fontSize="9" fontWeight="bold" fontFamily="monospace" className="transition-all duration-300 group-hover:brightness-125">100.00%</text>
-
-            {/* Round Keys - Keypress wave depression */}
-            <g className="transition-transform duration-200 ease-out group-hover:translate-y-[1px]">
-              <ellipse cx="38" cy="52" rx="6" ry="4" fill="#ffffff" />
-              <ellipse cx="52" cy="46" rx="6" ry="4" fill="#ffffff" />
-              <ellipse cx="66" cy="40" rx="6" ry="4" fill="#ffffff" />
-
-              <ellipse cx="44" cy="64" rx="6" ry="4" fill="#ffffff" />
-              <ellipse cx="58" cy="58" rx="6" ry="4" fill="#ffffff" />
-              <ellipse cx="72" cy="52" rx="6" ry="4" fill="#facc15" />
-
-              <ellipse cx="50" cy="76" rx="6" ry="4" fill="#ffffff" />
-              <ellipse cx="64" cy="70" rx="6" ry="4" fill="#38bdf8" />
-              <ellipse cx="78" cy="64" rx="6" ry="4" fill="#f43f5e" />
-            </g>
-          </g>
-        </g>
-
-        {/* Floating Arithmetic Symbol - Smooth 45deg rotation on hover */}
-        <g transform="translate(160, 48)">
-          <g className="transition-transform duration-300 ease-out group-hover:rotate-45 group-hover:-translate-y-1" style={{ transformOrigin: '16px 16px' }}>
-            <circle cx="16" cy="16" r="14" fill="#ffffff" stroke="#99f6e4" strokeWidth="2" />
-            <text x="16" y="21" textAnchor="middle" fill="#0f766e" fontSize="16" fontWeight="bold">÷</text>
-          </g>
-        </g>
-      </svg>
-    );
-  }
-
-  // 9. Text & Writing: Typography Kerning Shift + Pen Nib Calligraphy Tilt
-  if (id.includes('text') || id.includes('writing')) {
-    return (
-      <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
-        <defs>
-          <radialGradient id="txtShadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="nibGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#fef08a" />
-            <stop offset="50%" stopColor="#eab308" />
-            <stop offset="100%" stopColor="#a16207" />
-          </linearGradient>
-        </defs>
-
-        <ellipse cx="120" cy="144" rx="75" ry="14" fill="url(#txtShadow)" className="transition-all duration-300 group-hover:opacity-40" />
-
-        {/* Typography Monolith "A" - Lifts 1.5px */}
-        <g transform="translate(65, 30)">
-          <g className="transition-transform duration-300 ease-out group-hover:-translate-y-1">
-            <text x="32" y="77" fill="#1e293b" fontSize="62" fontWeight="900" fontFamily="serif">A</text>
-            <text x="30" y="75" fill="#f8fafc" fontSize="62" fontWeight="900" fontFamily="serif">A</text>
-          </g>
-        </g>
-
-        {/* Lowercase "a" - Shifts 2px right */}
-        <g transform="translate(115, 52)">
-          <g className="transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1">
-            <text x="16" y="49" fill="#0f172a" fontSize="42" fontWeight="900" fontFamily="serif">a</text>
-            <text x="15" y="48" fill="#38bdf8" fontSize="42" fontWeight="900" fontFamily="serif">a</text>
-          </g>
-        </g>
-
-        {/* Fountain Pen Nib - Cursive tilt motion (rotates -5deg around its tip) */}
-        <g transform="translate(145, 20)">
-          <g className="transition-transform duration-300 ease-out group-hover:rotate-[-6deg]" style={{ transformOrigin: '20px 45px' }}>
-            <polygon points="15,0 35,40 25,60 15,60 5,40" fill="url(#nibGold)" stroke="#fef08a" strokeWidth="1" />
-            <line x1="20" y1="10" x2="20" y2="45" stroke="#713f12" strokeWidth="1.5" />
-            <circle cx="20" cy="45" r="2.5" fill="#713f12" />
-          </g>
-        </g>
-
-        {/* Quotation Marks */}
-        <g transform="translate(45, 35)">
-          <g className="transition-transform duration-300 ease-out group-hover:-translate-y-1">
-            <text x="0" y="24" fill="#94a3b8" fontSize="32" fontWeight="bold">“</text>
-          </g>
-        </g>
-      </svg>
-    );
-  }
-
-  // 10. Generators & Converters: Magic Cube Float + Spinning Sparkle Stars
-  return (
-    <svg viewBox="0 0 240 160" fill="none" className="w-full h-20 sm:h-36 drop-shadow-2xl overflow-visible">
-      <defs>
-        <radialGradient id="genShadow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      <ellipse cx="120" cy="144" rx="75" ry="14" fill="url(#genShadow)" className="transition-all duration-300 group-hover:opacity-40" />
-
-      {/* 3D Magic Cube - Lifts 2px */}
-      <g transform="translate(75, 30)">
-        <g className="transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:rotate-1" style={{ transformOrigin: '45px 44px' }}>
-          <path d="M45 0 L90 22 L45 44 L0 22 Z" fill="#fbbf24" />
-          <path d="M0 22 L45 44 L45 88 L0 66 Z" fill="#d97706" />
-          <path d="M90 22 L45 44 L45 88 L90 66 Z" fill="#92400e" />
-
-          <line x1="15" y1="15" x2="60" y2="37" stroke="#78350f" strokeWidth="1.5" />
-          <line x1="30" y1="7" x2="75" y2="29" stroke="#78350f" strokeWidth="1.5" />
-          <line x1="30" y1="29" x2="75" y2="7" stroke="#78350f" strokeWidth="1.5" />
-          <line x1="15" y1="22" x2="60" y2="0" stroke="#78350f" strokeWidth="1.5" />
-
-          <rect x="12" y="38" width="8" height="8" fill="#ffffff" />
-          <rect x="25" y="44" width="8" height="8" fill="#fef08a" />
-          <rect x="18" y="58" width="8" height="8" fill="#ffffff" />
-
-          <rect x="55" y="44" width="8" height="8" fill="#38bdf8" />
-          <rect x="68" y="38" width="8" height="8" fill="#ffffff" />
-          <rect x="62" y="58" width="8" height="8" fill="#38bdf8" />
-        </g>
-      </g>
-
-      {/* 4-Point Sparkle Stars - Spin smoothly on hover */}
-      <g transform="translate(165, 30)">
-        <g className="card-anim-star">
-          <path d="M12 0 Q12 12 24 12 Q12 12 12 24 Q12 12 0 12 Q12 12 12 0 Z" fill="#fef08a" />
-        </g>
-      </g>
-      <g transform="translate(50, 75)">
-        <g className="card-anim-star">
-          <path d="M8 0 Q8 8 16 8 Q8 8 8 16 Q8 8 0 8 Q8 8 8 0 Z" fill="#ffffff" />
-        </g>
-      </g>
-    </svg>
-  );
-};
-
-/* --- INDIVIDUAL TOOL CARD COMPONENT FOR HOME EXPLORER (Matches Colorful 3D Category Aesthetic) --- */
-const HomePageToolCard: React.FC<{
-  tool: ToolItem;
-  categoryId: string;
-  categoryName: string;
-}> = ({ tool, categoryId, categoryName }) => {
-  const isLive = tool.status === 'live';
-  const theme = getCategoryTheme({ id: categoryId, name: categoryName });
-
-  return (
-    <a
-      href={tool.path}
-      className={`relative rounded-2xl sm:rounded-[32px] bg-gradient-to-br ${theme.gradient} border ${theme.border} p-3.5 sm:p-5.5 flex flex-col justify-between min-h-[220px] sm:min-h-[305px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left cursor-pointer no-underline block`}
-    >
-      {/* Ambient Soft Glow Behind Card */}
-      <div className="absolute -top-12 -right-12 w-24 sm:w-32 h-24 sm:h-32 rounded-full bg-white/10 blur-xl pointer-events-none" />
-
-      {/* Top Section: Category Kicker Pill & Live Status Badge */}
-      <div className="relative z-10">
-        <div className="flex items-center justify-between gap-1.5 mb-1.5 sm:mb-2">
-          <span className={`px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-full text-[8px] sm:text-[9px] font-black uppercase tracking-wider ${theme.badgeBg}`}>
-            {CATEGORY_SHORT_NAMES[categoryId] || theme.kicker}
-          </span>
-
-          {isLive ? (
-            <span className="inline-flex items-center space-x-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 text-[8px] sm:text-[9px] font-bold shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Live</span>
-            </span>
-          ) : (
-            <span className="inline-flex items-center space-x-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-white/10 text-white/70 border border-white/15 text-[8px] sm:text-[9px] font-medium shrink-0">
-              <Clock className="w-2.5 h-2.5" />
-              <span>Preview</span>
-            </span>
-          )}
-        </div>
-
-        {/* Title */}
-        <h4 className="text-xs sm:text-base md:text-lg font-bold sm:font-extrabold text-white tracking-tight leading-snug line-clamp-1 mt-1 sm:mt-1.5 group-hover:underline">
-          {tool.name}
-        </h4>
-
-        {/* Description */}
-        <p className="text-[10px] sm:text-xs text-white/75 font-normal leading-tight sm:leading-relaxed mt-0.5 sm:mt-1 line-clamp-2">
-          {tool.description}
-        </p>
-      </div>
-
-      {/* Center Section: Floating Relevant Picture Icon */}
-      <div className="my-1.5 sm:my-3 flex items-center justify-center relative z-10 transform group-hover:scale-110 transition-transform duration-300">
-        <ToolVisualIcon toolId={tool.id} className="w-10 h-10 sm:w-16 sm:h-16 drop-shadow-xl" />
-      </div>
-
-      {/* Bottom Section: High-Contrast White Pill CTA Button */}
-      <div className="relative z-10 pt-1">
-        <div
-          className="w-full py-1.5 sm:py-2.5 px-2.5 sm:px-4 rounded-full bg-white text-slate-900 group-hover:bg-slate-100 font-bold text-[10px] sm:text-xs shadow-md group-hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-1 sm:space-x-1.5 group-hover:shadow-white/20"
-        >
-          <span className="truncate">{isLive ? 'Launch' : 'Preview'}</span>
-          <span className="hidden sm:inline">{isLive ? ' Calculator' : ' Tool Specs'}</span>
-          <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 group-hover:translate-x-1 transition-transform" />
-        </div>
-      </div>
-    </a>
-  );
-};
-
-export const HomePage: React.FC = () => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('categories');
-  const [statusFilter, setStatusFilter] = useState<'all' | 'live'>('all');
-
-  // Flatten all tools across all categories
-  const allTools = useMemo(() => {
-    return CATEGORIES.flatMap(cat =>
-      cat.tools.map(tool => ({
-        ...tool,
-        categoryId: cat.id,
-        categoryName: cat.name
-      }))
-    );
   }, []);
 
-  const totalTools = allTools.length;
-  const totalLive = allTools.filter(t => t.status === 'live').length;
+  const handleTogglePin = (e: React.MouseEvent, toolId: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    triggerHaptic(6);
+    const updated = togglePinnedToolId(toolId);
+    setPinnedIds(updated);
+  };
 
-  // Active category object if a specific category pill is selected
-  const activeCategoryObj = useMemo(() => {
-    if (selectedCategory === 'categories') return null;
-    return CATEGORIES.find(c => c.id === selectedCategory) || null;
-  }, [selectedCategory]);
+  // Workspace strip items (max 4 cards)
+  const workspaceTools: RegistryTool[] = useMemo(() => {
+    if (activeWorkspaceTab === 'pinned' && pinnedIds.length > 0) {
+      return pinnedIds
+        .map((id) => ALL_REGISTRY_TOOLS.find((t) => t.id === id))
+        .filter((t): t is RegistryTool => Boolean(t))
+        .slice(0, 4);
+    }
+    if (activeWorkspaceTab === 'recent' && recentIds.length > 0) {
+      return recentIds
+        .map((id) => ALL_REGISTRY_TOOLS.find((t) => t.id === id))
+        .filter((t): t is RegistryTool => Boolean(t))
+        .slice(0, 4);
+    }
+    // Default recommended starter workbench
+    return ['break-even-roas', 'roas-calculator', 'tiktok-shop-us', 'product-margin']
+      .map((id) => ALL_REGISTRY_TOOLS.find((t) => t.id === id))
+      .filter((t): t is RegistryTool => Boolean(t));
+  }, [activeWorkspaceTab, pinnedIds, recentIds]);
 
-  // Filter tools based on active category, search query, and status filter
-  const displayedTools = useMemo(() => {
-    return allTools.filter(tool => {
-      // 1. Category filter (if not on 'categories' suite overview)
-      if (selectedCategory !== 'categories' && tool.categoryId !== selectedCategory) {
-        return false;
+  // Filtered categories for Bento Grid
+  const visibleCategories = useMemo(() => {
+    if (selectedCategory === 'all') {
+      if (liveOnlyFilter) {
+        return CATEGORIES.filter((cat) => cat.tools.some((t) => t.status === 'live'));
       }
+      return CATEGORIES;
+    }
+    return CATEGORIES.filter((cat) => cat.id === selectedCategory || cat.slug === selectedCategory);
+  }, [selectedCategory, liveOnlyFilter]);
 
-      // 2. Status filter
-      if (statusFilter === 'live' && tool.status !== 'live') {
-        return false;
-      }
-
-      // 3. Search query (matches name, description, category, and keywords)
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase().trim();
-        const matchesName = tool.name.toLowerCase().includes(q);
-        const matchesDesc = tool.description.toLowerCase().includes(q);
-        const matchesCat = tool.categoryName.toLowerCase().includes(q);
-        const matchesKeyword = tool.keywords && tool.keywords.some(k => k.toLowerCase().includes(q) || q.includes(k.toLowerCase()));
-        if (!matchesName && !matchesDesc && !matchesCat && !matchesKeyword) {
-          return false;
-        }
-      }
-
-      return true;
+  // Filtered individual tools when user selects a specific category or "Live Only"
+  const filteredToolsList = useMemo(() => {
+    return ALL_REGISTRY_TOOLS.filter((tool) => {
+      const matchesCat =
+        selectedCategory === 'all' || tool.categoryId === selectedCategory;
+      const matchesLive = !liveOnlyFilter || tool.status === 'live';
+      return matchesCat && matchesLive;
     });
-  }, [allTools, selectedCategory, statusFilter, searchQuery]);
+  }, [selectedCategory, liveOnlyFilter]);
 
-  return (
-    <div className="w-full flex flex-col">
-      
-      {/* ========================================================================= */}
-      {/* 1. HERO SECTION (ChronoTask Style with Interactive Floating SVG Cards)    */}
-      {/* ========================================================================= */}
-      <HeroSection />
+  // Most-Used 01-08 tools (single source of truth from registry)
+  const mostUsedTools = useMemo(() => {
+    return mostUsed();
+  }, []);
 
-      {/* ========================================================================= */}
-      {/* 2. OUR TOOLS & CALCULATORS (Interactive Category Pills & Cards Explorer)  */}
-      {/* ========================================================================= */}
-      <section id="suites-catalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 w-full">
-        
-        {/* Section Heading */}
-        <div className="mb-8 pb-5 border-b border-slate-200 flex flex-col md:flex-row md:items-end justify-between gap-4 text-left">
-          <div>
-            <div className="inline-flex items-center space-x-2 text-[11px] font-bold uppercase tracking-wider text-[#1B1B1B] mb-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#1B1B1B]" />
-              <span>Interactive Utility Catalog</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">
-              Our Tools & Calculators
-            </h2>
-            <p className="text-sm text-slate-600 font-normal mt-1 max-w-2xl leading-relaxed">
-              Explore client-side calculators, conversion utilities, and media processors. Select a category below or search across all tools.
-            </p>
-          </div>
+  // Sortable 2026 Fee Schedule rows
+  const sortedFeeSchedule = useMemo(() => {
+    const copy = [...LIVE_FEE_SCHEDULE_2026];
+    copy.sort((a, b) => {
+      if (feeSortField === 'platform') {
+        return feeSortAsc ? a.platform.localeCompare(b.platform) : b.platform.localeCompare(a.platform);
+      }
+      return feeSortAsc ? a.effectiveOn50 - b.effectiveOn50 : b.effectiveOn50 - a.effectiveOn50;
+    });
+    return copy;
+  }, [feeSortField, feeSortAsc]);
 
-          <div className="flex items-center space-x-3 text-xs text-slate-500 shrink-0">
-            <span className="inline-flex items-center space-x-1 font-semibold text-slate-900 bg-slate-100 px-3 py-1.5 rounded-full">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{totalLive} Live Calculators</span>
-            </span>
-            <span className="text-slate-400">•</span>
-            <span>{totalTools} Total in Catalog</span>
-          </div>
-        </div>
+  const handleFeeSort = (field: 'platform' | 'effective') => {
+    if (feeSortField === field) {
+      setFeeSortAsc(!feeSortAsc);
+    } else {
+      setFeeSortField(field);
+      setFeeSortAsc(true);
+    }
+  };
 
-        {/* Category Pills Filter Bar (Horizontal scroll on mobile, wrap on sm+) */}
-        <div className="flex flex-col gap-3 sm:gap-4 mb-6 sm:mb-8">
-          
-          {/* 11 Filter Pills: Pill 1 = 'Categories' (Default), Pills 2–11 = Category Types */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap" role="tablist">
-            
-            {/* Pill 1: Categories (Default View) */}
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedCategory('categories');
-                setSearchQuery('');
-              }}
-              className={`inline-flex items-center space-x-1.5 sm:space-x-2 px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer shrink-0 ${
-                selectedCategory === 'categories'
-                  ? 'bg-[#1B1B1B] text-white shadow-sm ring-2 ring-[#1B1B1B]/20'
-                  : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+  // Render helper for a single Continue Where You Left Off card (Black BG + Yellow Text -> Yellow BG + Black Text on hover)
+  const renderWorkspaceCard = (tool: RegistryTool, isMobileRail = false) => {
+    const isPinned = pinnedIds.includes(tool.id);
+    return (
+      <div
+        key={tool.id}
+        className={`group relative flex flex-col justify-between p-4 sm:p-5 rounded-[var(--r-inner)] bg-[#111113] hover:bg-[#FFC21A] active:bg-[#FFC21A] text-[#FFC21A] hover:text-[#14120A] active:text-[#14120A] border border-[#111113] hover:border-[#E5CE52] shadow-[var(--shadow-rest)] transition-colors duration-200 ${
+          isMobileRail ? 'snap-start shrink-0 w-[78vw] max-w-[280px] min-h-[140px]' : 'min-h-[140px]'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#FFC21A]/75 group-hover:text-[#14120A]/75 transition-colors truncate">
+            {tool.categoryShortName}
+          </span>
+          <button
+            type="button"
+            aria-label={isPinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
+            aria-pressed={isPinned}
+            onClick={(e) => handleTogglePin(e, tool.id)}
+            className={`relative z-20 w-11 h-11 -mr-2 -mt-2 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer ${
+              isPinned
+                ? 'text-[#FFC21A] group-hover:text-[#14120A]'
+                : 'text-[#FFC21A]/70 group-hover:text-[#14120A]'
+            }`}
+          >
+            <span
+              className={`w-7 h-7 rounded-full flex items-center justify-center border transition-colors ${
+                isPinned
+                  ? 'bg-[#FFC21A]/15 group-hover:bg-[#14120A]/15 border-[#FFC21A]/40 group-hover:border-[#14120A]/30'
+                  : 'bg-transparent border-white/15 group-hover:border-[#14120A]/20'
               }`}
             >
-              <span>Categories</span>
-              <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
-                selectedCategory === 'categories' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-              }`}>
-                {CATEGORIES.length}
-              </span>
-            </button>
-
-            {/* Pills 2–11: Category Suites (Clean Text + Count) */}
-            {CATEGORIES.map((cat) => {
-              const isSelected = selectedCategory === cat.id;
-              const shortName = CATEGORY_SHORT_NAMES[cat.id] || cat.name;
-
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => {
-                    setSelectedCategory(cat.id);
-                    setSearchQuery('');
-                  }}
-                  className={`inline-flex items-center space-x-1.5 sm:space-x-2 px-3 sm:px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer shrink-0 ${
-                    isSelected
-                      ? 'bg-[#1B1B1B] text-white shadow-sm ring-2 ring-[#1B1B1B]/20'
-                      : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
-                  }`}
-                >
-                  <span>{shortName}</span>
-                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
-                    isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-                  }`}>
-                    {cat.tools.length}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Search Row */}
-          <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100">
-            <div className="relative max-w-md w-full">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder={
-                  selectedCategory === 'categories'
-                    ? "Search all tools by name, suite, or keyword (e.g. ROAS, Shopify, Image)..."
-                    : `Search in ${activeCategoryObj?.name || 'tools'}...`
-                }
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-8 py-2 text-xs bg-white border border-slate-200 rounded-full text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1B1B1B] shadow-2xs"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold p-1 cursor-pointer"
-                  aria-label="Clear search"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-
-            {selectedCategory !== 'categories' && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory('categories');
-                  setSearchQuery('');
-                }}
-                className="inline-flex items-center space-x-1 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer shrink-0"
-              >
-                <span>← All Categories</span>
-              </button>
-            )}
-          </div>
-
+              <Bookmark className={`w-3.5 h-3.5 ${isPinned ? 'fill-current' : ''}`} />
+            </span>
+          </button>
         </div>
 
-        {/* Dynamic Display Area: Categories Suites Overview VS Category Tool Cards */}
-        {selectedCategory === 'categories' && !searchQuery.trim() && statusFilter === 'all' ? (
-          
-          /* 1. Default View: 10 Category Suite Cards with Direct "View Tools" CTA */
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
-            {CATEGORIES.map((category) => {
-              const theme = getCategoryTheme(category);
-              const liveInCat = category.tools.filter(t => t.status === 'live').length;
+        <a
+          href={tool.path}
+          onClick={() => recordRecentTool(tool.id)}
+          className="font-display font-bold text-[17px] sm:text-base text-[#FFC21A] group-hover:text-[#14120A] leading-snug mb-3 after:absolute after:inset-0 after:z-10 focus-visible:outline-none transition-colors line-clamp-2"
+        >
+          {tool.name}
+        </a>
 
-              return (
-                <article
-                  key={category.id}
-                  className={`relative rounded-2xl sm:rounded-[36px] bg-gradient-to-br ${theme.gradient} border ${theme.border} p-3.5 sm:p-7 md:p-8 flex flex-col justify-between min-h-[250px] sm:min-h-[480px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left`}
-                >
-                  {/* Ambient Soft Glow Behind Card */}
-                  <div className="absolute -top-16 -right-16 w-32 sm:w-48 h-32 sm:h-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+        <div className="flex items-center justify-between pt-2.5 border-t border-white/12 group-hover:border-[#14120A]/15 transition-colors gap-2">
+          <span className="font-mono text-[11px] font-medium text-[#FFC21A]/80 group-hover:text-[#14120A]/80 tabular-nums truncate transition-colors">
+            {tool.formula}
+          </span>
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#FFC21A] group-hover:text-[#14120A] shrink-0 transition-colors">
+            <span>Open</span>
+            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </div>
+      </div>
+    );
+  };
 
-                  {/* Top Section: Kicker Badge, Bold Heading, Small Description */}
-                  <div className="relative z-10">
-                    <div className="flex items-center justify-between mb-2 sm:mb-3.5">
-                      <span className={`px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[8px] sm:text-[10px] font-black uppercase tracking-widest ${theme.badgeBg}`}>
-                        {theme.kicker}
-                      </span>
-                      {liveInCat > 0 && (
-                        <span className="inline-flex items-center space-x-1 px-1.5 sm:px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[8px] sm:text-[9px] font-bold">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          <span>{liveInCat} Live</span>
-                        </span>
-                      )}
-                    </div>
+  return (
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] font-sans selection:bg-[#FFC21A]/30">
+      {/* =====================================================================
+          0. HERO SECTION ("THE WORKBENCH" + LIVE QUICK-CALC + SNAP RAIL)
+      ===================================================================== */}
+      <HeroSection
+        currencySymbol={currencySymbol}
+        currencyCode={currencyCode}
+        onOpenCommandPalette={onOpenCommandPalette}
+      />
 
-                    <h3 className="text-sm sm:text-2xl md:text-[28px] font-extrabold text-white tracking-tight leading-snug line-clamp-2 sm:line-clamp-none">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedCategory(category.id)}
-                        className="hover:underline text-left cursor-pointer"
-                      >
-                        {theme.heading}
-                      </button>
-                    </h3>
+      {/* =====================================================================
+          1. CONTINUE WHERE YOU LEFT OFF (RECENTS / PINNED / RECOMMENDED STRIP)
+      ===================================================================== */}
+      <section
+        aria-label="Personal Workbench Strip"
+        className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-4"
+      >
+        <div className="rounded-[var(--r-card)] bg-[var(--card-bg)] border border-[var(--card-border)] p-4 sm:p-6 shadow-[var(--shadow-rest)]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[var(--card-border)]">
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)]">
+                CONTINUE WHERE YOU LEFT OFF • LOCAL WORKBENCH
+              </span>
+            </div>
 
-                    <p className="text-[10px] sm:text-xs md:text-sm text-white/80 font-normal leading-tight sm:leading-relaxed mt-1 sm:mt-2.5 line-clamp-2 sm:line-clamp-none">
-                      {category.description}
-                    </p>
-                  </div>
-
-                  {/* Center Section: Tactile 3D Illustration */}
-                  <div
-                    onClick={() => setSelectedCategory(category.id)}
-                    className="my-2 sm:my-6 flex items-center justify-center relative z-10 transform group-hover:scale-105 transition-transform duration-300 cursor-pointer"
-                  >
-                    <CategoryArtwork categoryId={category.id} />
-                  </div>
-
-                  {/* Bottom Section: View Tools Button (switches pill to category) + Hub Page Link */}
-                  <div className="relative z-10 pt-1.5 sm:pt-2 flex items-center space-x-1.5 sm:space-x-2.5">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedCategory(category.id)}
-                      className="flex-1 py-2 sm:py-3 px-2 sm:px-5 rounded-full bg-white text-slate-900 hover:bg-slate-100 font-bold text-[11px] sm:text-xs md:text-sm shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-1 sm:space-x-2 cursor-pointer group-hover:shadow-white/20"
-                    >
-                      <span className="truncate">{category.tools.length} Tools</span>
-                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
-                    </button>
-                    <a
-                      href={category.path}
-                      title={`Visit ${category.name} Hub`}
-                      className="p-2 sm:p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer shrink-0"
-                      aria-label={`Visit ${category.name} Hub`}
-                    >
-                      <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
+            {/* Segmented Mode Switcher (40px+ Touch Targets) */}
+            <SegmentedControl
+              ariaLabel="Workbench tool group"
+              value={activeWorkspaceTab}
+              onChange={setActiveWorkspaceTab}
+              options={[
+                { id: 'recommended', label: 'Starter', count: 4 },
+                { id: 'pinned', label: 'Pinned', count: pinnedIds.length },
+                { id: 'recent', label: 'Recent', count: recentIds.length },
+              ]}
+            />
           </div>
 
-        ) : (
+          {/* PHONE (<768px): Horizontal Snap Rail (1.25 cards per view) */}
+          <div className="md:hidden">
+            <SnapRail
+              ariaLabel="Workspace quick access cards"
+              itemCount={workspaceTools.length}
+            >
+              {workspaceTools.map((tool) => renderWorkspaceCard(tool, true))}
+            </SnapRail>
+          </div>
 
-          /* 2. Specific Category Selected OR Filter/Search Active: Show Tool Cards Directly */
+          {/* TABLET (2x2 Grid) & DESKTOP (4-Col Row) */}
+          <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {workspaceTools.map((tool) => renderWorkspaceCard(tool, false))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          2. INTERACTIVE UTILITY CATALOG + STICKY FILTER BAR + BENTO SUITE CARDS
+      ===================================================================== */}
+      <section
+        id="tools-catalog"
+        className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 sm:py-16 lg:py-20 scroll-mt-16"
+      >
+        {/* Catalog Header Row */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-5 sm:mb-6">
           <div>
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)] mb-2">
+              <span>INTERACTIVE UTILITY CATALOG</span>
+            </div>
+            <h2
+              className="font-display font-bold text-[var(--ink)] tracking-[-0.035em] leading-[1.02]"
+              style={{ fontSize: 'var(--fs-h2)' }}
+            >
+              Our Tools &amp;{' '}
+              <span className="font-serif italic font-normal">Calculators.</span>
+            </h2>
+          </div>
 
-            {/* Filter Summary when searching or filtering on Categories view */}
-            {!activeCategoryObj && (
-              <div className="flex items-center justify-between mb-6 text-xs text-slate-600">
-                <span>
-                  Showing <strong className="text-slate-900">{displayedTools.length}</strong> matching tools
-                  {searchQuery && <> for "<strong>{searchQuery}</strong>"</>}
-                  {statusFilter === 'live' && ' (Live Only)'}
-                </span>
+          {/* Right Live Filter + Full-Width Search Trigger on Mobile */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+            <button
+              type="button"
+              onClick={() => setLiveOnlyFilter(!liveOnlyFilter)}
+              className={`inline-flex items-center justify-center gap-2 min-h-[44px] h-11 px-4 rounded-[var(--r-pill)] font-mono text-xs font-semibold border transition-colors cursor-pointer ${
+                liveOnlyFilter
+                  ? 'bg-[#111113] text-[#FFC21A] border-[#111113] shadow-xs'
+                  : 'bg-[var(--card-bg)] text-[var(--ink)] border-[var(--card-border)] hover:bg-[#FFC21A] hover:border-[#E5CE52] hover:text-[#14120A]'
+              }`}
+            >
+              <span className="tabular-nums">{LIVE_TOOLS_COUNT} Live Calculators</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenCommandPalette && onOpenCommandPalette('')}
+              className="flex-1 sm:flex-initial sm:w-72 md:w-80 min-h-[48px] sm:min-h-[44px] h-12 sm:h-11 px-4 rounded-[var(--r-pill)] bg-[var(--card-bg)] hover:bg-white text-[var(--ink)] border border-[var(--line-strong)] hover:border-[#111113] inline-flex items-center justify-between gap-3 font-sans text-sm transition-all shadow-2xs cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-2.5 text-[var(--ink-2)] truncate">
+                <Search className="w-4 h-4 text-[var(--ink)] shrink-0" />
+                <span className="truncate">Search {TOTAL_TOOLS_COUNT} tools &amp; formulas…</span>
+              </span>
+              <kbd className="px-2 py-0.5 text-[11px] font-mono font-semibold rounded-md bg-[var(--surface-2)] text-[var(--ink-2)] border border-[var(--card-border)] shrink-0">
+                ⌘K
+              </kbd>
+            </button>
+          </div>
+        </div>
+
+        {/* Screen-Reader Polite Announcement for Filter Changes */}
+        <div className="sr-only" aria-live="polite" aria-atomic="true">
+          Showing {visibleCategories.length} suites ({filteredToolsList.length} tools)
+        </div>
+
+        {/* FAMILY C: Non-Overlapping Sticky Category Filter Pill Bar */}
+        <FilterBar
+          categories={CATEGORIES}
+          value={selectedCategory}
+          onChange={setSelectedCategory}
+          onOpenSearch={() => onOpenCommandPalette && onOpenCommandPalette('')}
+          onOpenCategorySheet={() => onOpenCategorySheet && onOpenCategorySheet(null)}
+        />
+
+        {/* =================================================================
+            MOBILE (<768px) 3-TIER SUITE ARCHITECTURE (WHEN VIEWING ALL SUITES)
+            Tier 1: Featured 2 Suites in Horizontal SnapRail
+            Tier 2: Remaining 8 Suites in Compact 2-Column MiniSuiteTile Grid
+            Tier 3: Toggleable Single-Column Suite Accordion View
+        ================================================================= */}
+        {selectedCategory === 'all' && !liveOnlyFilter && (
+          <div className="md:hidden space-y-6">
+            {/* Mobile View Mode Switcher Header */}
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-2)]">
+                {mobileSuiteViewMode === 'grid'
+                  ? 'FEATURED SUITES • SWIPE'
+                  : 'ALL 10 SUITES • ACCORDION'}
+              </span>
+              <div className="inline-flex items-center p-1 rounded-full bg-[var(--surface-2)] border border-[var(--card-border)]">
                 <button
                   type="button"
-                  onClick={() => {
-                    setSearchQuery('');
-                    setStatusFilter('all');
-                  }}
-                  className="font-semibold text-slate-700 hover:text-black hover:underline cursor-pointer"
+                  onClick={() => setMobileSuiteViewMode('grid')}
+                  className={`inline-flex items-center gap-1 min-h-[34px] px-3 rounded-full font-mono text-[11px] font-semibold transition-colors cursor-pointer ${
+                    mobileSuiteViewMode === 'grid'
+                      ? 'bg-[#111113] text-[#FFC21A]'
+                      : 'text-[var(--ink-2)]'
+                  }`}
                 >
-                  Reset Filter
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  <span>Rail + Grid</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileSuiteViewMode('accordion')}
+                  className={`inline-flex items-center gap-1 min-h-[34px] px-3 rounded-full font-mono text-[11px] font-semibold transition-colors cursor-pointer ${
+                    mobileSuiteViewMode === 'accordion'
+                      ? 'bg-[#111113] text-[#FFC21A]'
+                      : 'text-[var(--ink-2)]'
+                  }`}
+                >
+                  <List className="w-3.5 h-3.5" />
+                  <span>Accordion</span>
                 </button>
               </div>
-            )}
+            </div>
 
-            {/* Tool Cards Grid */}
-            {displayedTools.length === 0 ? (
-              <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center max-w-lg mx-auto shadow-xs my-8">
-                <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-4 text-slate-500">
-                  <Search className="w-6 h-6" />
+            {mobileSuiteViewMode === 'grid' ? (
+              <>
+                {/* TIER 1: Featured Suites Horizontal Snap Rail */}
+                <SnapRail
+                  ariaLabel="Featured tool suites"
+                  itemCount={2}
+                >
+                  {visibleCategories.slice(0, 2).map((category) => {
+                    const suiteTools = topTools(category.id, 3, pinnedIds);
+                    return (
+                      <div
+                        key={category.id}
+                        className="snap-start shrink-0 w-[86vw] max-w-[356px]"
+                      >
+                        <SuiteCard
+                          category={category}
+                          tools={suiteTools}
+                          pinnedIds={pinnedIds}
+                          onTogglePin={handleTogglePin}
+                          currencySymbol={cleanSymbol}
+                        />
+                      </div>
+                    );
+                  })}
+                </SnapRail>
+
+                {/* TIER 2: Remaining 8 Suites as Compact 2-Column Mini Tiles */}
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-2)]">
+                      MORE UTILITY SUITES (8)
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onOpenCategorySheet && onOpenCategorySheet(null)}
+                      className="font-mono text-[11px] font-semibold text-[var(--ink)] underline cursor-pointer"
+                    >
+                      Browse Sheet →
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    {visibleCategories.slice(2).map((category) => (
+                      <MiniSuiteTile
+                        key={category.id}
+                        category={category}
+                        onOpenSheet={(catId) => {
+                          if (onOpenCategorySheet) {
+                            onOpenCategorySheet(catId);
+                          } else {
+                            setSelectedCategory(catId);
+                          }
+                        }}
+                      />
+                    ))}
+                  </div>
                 </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-1">No matching tools found</h3>
-                <p className="text-xs text-slate-500 mb-6">
-                  No tools found matching your current filter. Try adjusting your search query or reset filters.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery('');
-                    setStatusFilter('all');
-                    setSelectedCategory('categories');
-                  }}
-                  className="px-4 py-2 rounded-full bg-[#1B1B1B] text-white text-xs font-bold hover:bg-[#3D3D3D] transition-colors cursor-pointer"
-                >
-                  View All Categories
-                </button>
-              </div>
+              </>
             ) : (
-              <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
-                {displayedTools.map((tool) => (
-                  <HomePageToolCard
-                    key={tool.id}
-                    tool={tool}
-                    categoryId={tool.categoryId}
-                    categoryName={tool.categoryName}
-                  />
-                ))}
+              /* TIER 3: Expandable Single-Column Suite Accordions */
+              <div className="space-y-2.5">
+                {visibleCategories.map((category) => {
+                  const pal = getCategoryPalette(category.id);
+                  const catTools = ALL_REGISTRY_TOOLS.filter(
+                    (t) => t.categoryId === category.id
+                  );
+                  const isOpen = openMobileSuiteId === category.id;
+                  return (
+                    <AccordionRow
+                      key={category.id}
+                      isOpen={isOpen}
+                      onToggle={() =>
+                        setOpenMobileSuiteId(isOpen ? null : category.id)
+                      }
+                      title={pal.shortName}
+                      rightBadge={
+                        <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--chip-bg)] text-[var(--ink-2)]">
+                          {catTools.length} tools
+                        </span>
+                      }
+                    >
+                      <div className="space-y-1.5 pt-1">
+                        {catTools.map((tool) => (
+                          <a
+                            key={tool.id}
+                            href={tool.path}
+                            onClick={() => recordRecentTool(tool.id)}
+                            className="min-h-[44px] px-3 py-2 rounded-xl bg-[var(--bg)] hover:bg-[#FFC21A] text-[var(--ink)] hover:text-[#14120A] flex items-center justify-between gap-2 transition-colors"
+                          >
+                            <span className="font-sans font-medium text-sm truncate">
+                              {tool.name}
+                            </span>
+                            <ArrowRight className="w-4 h-4 shrink-0" />
+                          </a>
+                        ))}
+                      </div>
+                    </AccordionRow>
+                  );
+                })}
               </div>
             )}
           </div>
         )}
+
+        {/* TABLET & DESKTOP (WHEN VIEWING ALL SUITES): 12-Col Bento Suite Category Cards */}
+        {selectedCategory === 'all' && !liveOnlyFilter && (
+          <div className="hidden md:grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            {visibleCategories.map((category) => {
+              const palette = getCategoryPalette(category.id);
+              const rowCount = palette.featured ? 4 : 3;
+              const suiteTools = topTools(category.id, rowCount, pinnedIds);
+
+              return (
+                <SuiteCard
+                  key={category.id}
+                  category={category}
+                  tools={suiteTools}
+                  pinnedIds={pinnedIds}
+                  onTogglePin={handleTogglePin}
+                  currencySymbol={cleanSymbol}
+                />
+              );
+            })}
+          </div>
+        )}
+
+        {/* FILTERED VIEW (WHEN A SPECIFIC SUITE PILL OR "LIVE CALCULATORS" IS SELECTED):
+            Uses the exact MostUsedCard design from "Most-Used Right Now." */}
+        {(selectedCategory !== 'all' || liveOnlyFilter) && (
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div className="flex flex-wrap items-center gap-3">
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-[var(--ink)]">
+                  {selectedCategory !== 'all'
+                    ? `${getCategoryPalette(selectedCategory).shortName} (${filteredToolsList.length})`
+                    : `Live Calculators (${filteredToolsList.length})`}
+                </h3>
+                {selectedCategory !== 'all' && (
+                  <a
+                    href={`/category/${selectedCategory}`}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--chip-bg)] hover:bg-[#FFC21A] text-[var(--ink)] hover:text-[#14120A] font-mono text-[11px] font-semibold transition-colors"
+                  >
+                    <span>Open Suite Page</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </a>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory('all');
+                  setLiveOnlyFilter(false);
+                }}
+                className="min-h-[40px] px-4 rounded-full bg-[var(--card-bg)] hover:bg-[#FFC21A] text-[var(--ink)] hover:text-[#14120A] border border-[var(--card-border)] font-mono text-xs font-semibold transition-colors cursor-pointer"
+              >
+                Reset to All Suites
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {filteredToolsList.map((tool, idx) => (
+                <MostUsedCard
+                  key={tool.id}
+                  tool={tool}
+                  rank={idx + 1}
+                  pinned={pinnedIds.includes(tool.id)}
+                  onTogglePin={handleTogglePin}
+                />
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
-      {/* ========================================================================= */}
-      {/* 3. VALUE PILLARS & ARCHITECTURAL GUARANTEE (Refined Minimal Trust Cards)   */}
-      {/* ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 w-full" aria-labelledby="architecture-heading">
-        
-        {/* Section Header: Centered, Authoritative Editorial Tone (Removed Top-Right Badges) */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-[#1B1B1B] block mb-2.5">
-            Platform Principles & Architecture
-          </span>
-          <h2 id="architecture-heading" className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">
-            Deterministic Math. Zero Server Transmission.
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 font-normal mt-3 leading-relaxed">
-            Every formula executes client-side directly in your browser's V8 engine. Your unit costs, profit margins, and sales volumes are never sent to a cloud server or database.
-          </p>
+      {/* =====================================================================
+          3. FAMILY A: MOST-USED TOOLS RIGHT NOW (RANKED 01–08)
+             - Phone (<768px): Compact Ranked List (5 visible + "See all 8")
+             - Tablet (768-1023px): 2-Column Grid of Compact Cards
+             - Desktop (>=1024px): 4-Column Grid of Compact Cards
+      ===================================================================== */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 sm:py-16 border-t border-[var(--card-border)]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+          <div>
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)] mb-2">
+              <Zap className="w-3.5 h-3.5 text-[#FFC21A] fill-[#FFC21A]" />
+              <span>HIGH-FREQUENCY INSTRUMENTS • RANKED 01–08</span>
+            </div>
+            <h2
+              className="font-display font-bold text-[var(--ink)] tracking-[-0.035em]"
+              style={{ fontSize: 'var(--fs-h2)' }}
+            >
+              Most-Used <span className="font-serif italic font-normal">Right Now.</span>
+            </h2>
+          </div>
+          <a
+            href="/tools"
+            className="inline-flex items-center gap-2 min-h-[44px] font-mono text-xs font-semibold text-[var(--ink)] hover:underline"
+          >
+            <span>View Full 72-Tool Directory</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
         </div>
 
-        {/* 3 Trust Pillars: Horizontal single-line row on mobile, 3-col grid on md+ */}
-        <div className="flex md:grid md:grid-cols-3 overflow-x-auto no-scrollbar snap-x snap-mandatory gap-4 sm:gap-6 lg:gap-8 -mx-4 px-4 md:mx-0 md:px-0 pb-2">
-          
-          {/* Pillar 1: 100% Client-Side Privacy */}
-          <div className="w-[84vw] max-w-[340px] shrink-0 snap-center md:w-auto bg-white rounded-2xl sm:rounded-[36px] border border-slate-200/90 p-6 sm:p-8 md:p-10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-[#3D3D3D] transition-all duration-300 group text-center">
-            <div>
-              {/* Centered Real 3D Emerald Privacy Vault PNG */}
-              <div className="mb-4 sm:mb-7 flex items-center justify-center">
-                <img
-                  src="/assets/trust/privacy_vault.png"
-                  alt="100% Client-Side Air-Gapped Privacy"
-                  className="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1.5 transition-transform duration-300"
-                  loading="lazy"
-                />
-              </div>
+        {/* PHONE (<768px): Ranked Compact List Rows */}
+        <div className="md:hidden space-y-2.5">
+          {(showAllMobileMostUsed ? mostUsedTools : mostUsedTools.slice(0, 5)).map(
+            (tool, index) => (
+              <CompactListRow
+                key={tool.id}
+                tool={tool}
+                rank={tool.rank || index + 1}
+                pinned={pinnedIds.includes(tool.id)}
+                onTogglePin={handleTogglePin}
+              />
+            )
+          )}
 
-              <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 mb-2 sm:mb-3 tracking-tight">
-                100% Client-Side Privacy
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-sm mx-auto">
-                Your private revenue, margins, and supplier unit costs never leave your device. Zero server transmission, zero cloud databases, and zero tracking cookies.
-              </p>
-            </div>
+          {mostUsedTools.length > 5 && (
+            <button
+              type="button"
+              onClick={() => setShowAllMobileMostUsed(!showAllMobileMostUsed)}
+              className="w-full min-h-[48px] mt-2 rounded-full bg-[var(--surface)] hover:bg-[#FFC21A] text-[var(--ink)] hover:text-[#14120A] border border-[var(--card-border)] font-mono text-xs font-semibold uppercase tracking-[0.06em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <span>
+                {showAllMobileMostUsed
+                  ? 'Show Top 5 Only'
+                  : `See All ${mostUsedTools.length} Ranked Instruments →`}
+              </span>
+            </button>
+          )}
+        </div>
 
-            <div className="mt-5 sm:mt-8 pt-3 sm:pt-5 border-t border-slate-100 flex items-center justify-between text-[11px] sm:text-xs text-slate-500 font-medium whitespace-nowrap gap-2">
-              <span>Local Sandbox Only</span>
-              <span className="text-[#1B1B1B] font-bold">0 KB Cloud Payload ✓</span>
-            </div>
-          </div>
-
-          {/* Pillar 2: Audited 2026 Fee Formulas */}
-          <div className="w-[84vw] max-w-[340px] shrink-0 snap-center md:w-auto bg-white rounded-2xl sm:rounded-[36px] border border-slate-200/90 p-6 sm:p-8 md:p-10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-sky-500/40 transition-all duration-300 group text-center">
-            <div>
-              {/* Centered Real 3D Silicon Processor Chip PNG */}
-              <div className="mb-4 sm:mb-7 flex items-center justify-center">
-                <img
-                  src="/assets/trust/audited_chip.png"
-                  alt="Audited 2026 Platform Fee Formulas"
-                  className="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1.5 transition-transform duration-300"
-                  loading="lazy"
-                />
-              </div>
-
-              <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 mb-2 sm:mb-3 tracking-tight">
-                Documented Platform Fee Schedules
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-sm mx-auto">
-                Every calculation is modeled on published merchant terms across TikTok Shop, Etsy, Shopify, Stripe, and Lemon Squeezy with automated test suites.
-              </p>
-            </div>
-
-            <div className="mt-5 sm:mt-8 pt-3 sm:pt-5 border-t border-slate-100 flex items-center justify-between text-[11px] sm:text-xs text-slate-500 font-medium whitespace-nowrap gap-2">
-              <span>Automated Verification</span>
-              <span className="text-sky-700 font-bold">47 Unit Tests Pass ✓</span>
-            </div>
-          </div>
-
-          {/* Pillar 3: Reactive URL Permalinks */}
-          <div className="w-[84vw] max-w-[340px] shrink-0 snap-center md:w-auto bg-white rounded-2xl sm:rounded-[36px] border border-slate-200/90 p-6 sm:p-8 md:p-10 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-amber-500/40 transition-all duration-300 group text-center">
-            <div>
-              {/* Centered Real 3D Golden Permalink Node PNG */}
-              <div className="mb-4 sm:mb-7 flex items-center justify-center">
-                <img
-                  src="/assets/trust/permalink_share.png"
-                  alt="Reactive URL Permalinks Instant Share"
-                  className="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain filter drop-shadow-md group-hover:scale-105 group-hover:-translate-y-1.5 transition-transform duration-300"
-                  loading="lazy"
-                />
-              </div>
-
-              <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 mb-2 sm:mb-3 tracking-tight">
-                Reactive URL Permalinks
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-sm mx-auto">
-                Share scenarios effortlessly. All calculator inputs cleanly serialize to URL query strings, allowing your team to reproduce exact financial models instantly.
-              </p>
-            </div>
-
-            <div className="mt-5 sm:mt-8 pt-3 sm:pt-5 border-t border-slate-100 flex items-center justify-between text-[11px] sm:text-xs text-slate-500 font-medium whitespace-nowrap gap-2">
-              <span>Zero Database Required</span>
-              <span className="text-amber-700 font-bold">1-Click Share ✓</span>
-            </div>
-          </div>
-
+        {/* TABLET (2-Col) & DESKTOP (4-Col): Compact Cards */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {mostUsedTools.map((tool, index) => (
+            <MostUsedCard
+              key={tool.id}
+              tool={tool}
+              rank={tool.rank || index + 1}
+              pinned={pinnedIds.includes(tool.id)}
+              onTogglePin={handleTogglePin}
+            />
+          ))}
         </div>
       </section>
 
+      {/* =====================================================================
+          4. USE-CASE RAIL (PERSONA TABS FOR MEDIA BUYERS, SHOPIFY, DEVS, CREATORS)
+      ===================================================================== */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 sm:py-16 border-t border-[var(--line)]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-6 sm:mb-8">
+          <div>
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)] mb-2">
+              <Layers className="w-3.5 h-3.5 text-[#3B6BFF]" />
+              <span>ROLE-BASED WORKFLOW BUNDLES</span>
+            </div>
+            <h2
+              className="font-display font-bold text-[var(--ink)] tracking-[-0.035em]"
+              style={{ fontSize: 'var(--fs-h2)' }}
+            >
+              Built for How You <span className="font-serif italic font-normal">Work.</span>
+            </h2>
+          </div>
+
+          {/* 4 Persona Tabs (Horizontal scroll on narrow phones, 44px touch height) */}
+          <div className="flex items-center gap-1.5 bg-[var(--surface-2)] p-1.5 rounded-2xl overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-1.5">
+            {USE_CASE_BUNDLES.map((bundle) => {
+              const isSelected = bundle.id === activeUseCaseId;
+              return (
+                <button
+                  key={bundle.id}
+                  type="button"
+                  onClick={() => setActiveUseCaseId(bundle.id)}
+                  className={`min-h-[40px] px-4 py-2 rounded-xl font-sans text-xs font-bold transition-all shrink-0 cursor-pointer ${
+                    isSelected
+                      ? 'bg-[var(--chrome)] text-[#FFC21A] shadow-sm'
+                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  {bundle.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Active Use-Case Bundle Panel */}
+        {(() => {
+          const activeBundle =
+            USE_CASE_BUNDLES.find((b) => b.id === activeUseCaseId) || USE_CASE_BUNDLES[0];
+          const bundleTools = activeBundle.toolIds
+            .map((id) => ALL_REGISTRY_TOOLS.find((t) => t.id === id))
+            .filter((t): t is RegistryTool => Boolean(t));
+
+          return (
+            <div className="rounded-[24px] bg-[var(--surface)] border border-[var(--line)] p-5 sm:p-8 shadow-[var(--shadow-card)]">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-[var(--line)]">
+                <div>
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#12B76A]">
+                    {activeBundle.persona}
+                  </span>
+                  <h3 className="font-display font-bold text-xl sm:text-2xl text-[var(--ink)] mt-1">
+                    {activeBundle.headline}
+                  </h3>
+                  <p className="text-sm text-[var(--ink-2)] mt-1">
+                    {activeBundle.description}
+                  </p>
+                </div>
+              </div>
+
+              {/* PHONE (<768px): Horizontal Snap Rail */}
+              <div className="md:hidden">
+                <SnapRail
+                  ariaLabel={`${activeBundle.label} workflow steps`}
+                  itemCount={bundleTools.length}
+                >
+                  {bundleTools.map((tool, i) => (
+                    <a
+                      key={tool.id}
+                      href={tool.path}
+                      onClick={() => recordRecentTool(tool.id)}
+                      className="snap-start shrink-0 w-[78vw] max-w-[280px] p-4 rounded-2xl bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--line)] transition-all flex flex-col justify-between group"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-3)] group-hover:text-[#14120A]/70 mb-2">
+                          <span>STEP 0{i + 1}</span>
+                        </div>
+                        <div className="font-display font-bold text-[17px] text-[var(--ink)] group-hover:text-[#14120A] mb-1.5">
+                          {tool.name}
+                        </div>
+                        <p className="text-sm text-[var(--ink-2)] group-hover:text-[#14120A]/80 line-clamp-2 mb-4">
+                          {tool.shortDescription}
+                        </p>
+                      </div>
+                      <div className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[var(--ink)] group-hover:text-[#14120A]">
+                        <span>Open Instrument</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </div>
+                    </a>
+                  ))}
+                </SnapRail>
+              </div>
+
+              {/* TABLET & DESKTOP: 2/4-Col Grid */}
+              <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {bundleTools.map((tool, i) => (
+                  <a
+                    key={tool.id}
+                    href={tool.path}
+                    onClick={() => recordRecentTool(tool.id)}
+                    className="group p-4 rounded-2xl bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--line)] transition-all flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-3)] group-hover:text-[#14120A]/70 mb-2">
+                        <span>STEP 0{i + 1}</span>
+                      </div>
+                      <div className="font-display font-bold text-base text-[var(--ink)] group-hover:text-[#14120A] mb-1.5 group-hover:underline">
+                        {tool.name}
+                      </div>
+                      <p className="text-xs text-[var(--ink-2)] group-hover:text-[#14120A]/80 line-clamp-2 mb-4">
+                        {tool.shortDescription}
+                      </p>
+                    </div>
+                    <div className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[var(--ink)] group-hover:text-[#14120A]">
+                      <span>Open Instrument</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
+      </section>
+
+      {/* =====================================================================
+          5. LIVE 2026 FEE SCHEDULE LEDGER
+             - Phone (<768px): Expandable Per-Platform Accordion Cards
+             - Tablet/Desktop (>=768px): Sortable Table with Yellow Hover
+      ===================================================================== */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 sm:py-16 border-t border-[var(--line)]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 sm:mb-8">
+          <div>
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#12B76A] mb-2">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>LAST AUDITED: OCT 2026 • PUBLISHED MERCHANT TERMS</span>
+            </div>
+            <h2
+              className="font-display font-bold text-[var(--ink)] tracking-[-0.035em]"
+              style={{ fontSize: 'var(--fs-h2)' }}
+            >
+              2026 Platform Fee <span className="font-serif italic font-normal">Ledger.</span>
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--ink-2)] mt-2 max-w-2xl">
+              Compare baseline referral commissions, payment gateway deductions, and effective take-rates on a{' '}
+              <span className="font-mono font-semibold text-[var(--ink)] tabular-nums">
+                {cleanSymbol}50.00
+              </span>{' '}
+              order across all major e-commerce ecosystems.
+            </p>
+          </div>
+
+          <a
+            href="/compare-platform-fees"
+            className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-[var(--chrome)] text-white font-mono text-xs font-semibold hover:bg-[var(--chrome-2)] transition-colors self-start lg:self-auto"
+          >
+            <span>Interactive Side-by-Side Matrix</span>
+            <ArrowUpRight className="w-4 h-4 text-[#FFC21A]" />
+          </a>
+        </div>
+
+        {/* PHONE (<768px): Per-Platform Expandable Accordion Cards */}
+        <div className="md:hidden space-y-2.5">
+          {sortedFeeSchedule.map((row) => {
+            const pctOf50 = ((row.effectiveOn50 / 50) * 100).toFixed(1);
+            const isOpen = openFeeId === row.id;
+            return (
+              <AccordionRow
+                key={row.id}
+                isOpen={isOpen}
+                onToggle={() => setOpenFeeId(isOpen ? null : row.id)}
+                title={
+                  <div>
+                    <div className="font-display font-bold text-[16px]">
+                      {row.platform}
+                    </div>
+                    <div className="font-mono text-[11px] font-normal opacity-75">
+                      {row.category}
+                    </div>
+                  </div>
+                }
+                rightBadge={
+                  <span className="px-2.5 py-1 rounded-md bg-[#111113] text-[#FFC21A] font-mono text-[11px] font-bold tabular-nums">
+                    {cleanSymbol}
+                    {row.effectiveOn50.toFixed(2)} ({pctOf50}%)
+                  </span>
+                }
+              >
+                <div className="space-y-2.5 pt-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-[var(--ink-2)]">Referral / Marketplace Fee</span>
+                    <span className="font-mono font-semibold text-[var(--ink)] tabular-nums">
+                      {row.referralRate}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-[var(--ink-2)]">Processing / Fixed Fee</span>
+                    <span className="font-mono font-semibold text-[var(--ink)] tabular-nums">
+                      {row.processingFee}
+                      {row.fixedFeeUsd > 0
+                        ? ` + ${cleanSymbol}${row.fixedFeeUsd.toFixed(2)}`
+                        : ''}
+                    </span>
+                  </div>
+                  <div className="text-xs text-[var(--ink-2)] pt-1 border-t border-[var(--line)]">
+                    {row.sourceNote}
+                  </div>
+                  <div className="pt-2">
+                    <a
+                      href={row.calculatorPath}
+                      className="w-full min-h-[44px] px-4 rounded-xl bg-[#111113] text-[#FFC21A] font-mono text-xs font-bold inline-flex items-center justify-center gap-2"
+                    >
+                      <span>Model {row.platform} Profit</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </AccordionRow>
+            );
+          })}
+        </div>
+
+        {/* TABLET & DESKTOP (>=768px): Sortable Table with Yellow Hover */}
+        <div className="hidden md:block rounded-[24px] bg-[var(--surface)] border border-[var(--line)] overflow-hidden shadow-[var(--shadow-card)]">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-[var(--surface-2)] border-b border-[var(--line)] font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-2)]">
+                  <th className="py-3.5 px-4 sm:px-6 hover:bg-[#FFC21A] hover:text-[#14120A] transition-colors">
+                    <button
+                      type="button"
+                      onClick={() => handleFeeSort('platform')}
+                      className="inline-flex items-center gap-1.5 font-semibold hover:text-inherit cursor-pointer"
+                    >
+                      <span>Platform / Gateway</span>
+                      <ArrowUpDown className="w-3 h-3" />
+                    </button>
+                  </th>
+                  <th className="py-3.5 px-4 hover:bg-[#FFC21A] hover:text-[#14120A] transition-colors">
+                    Referral / Marketplace Fee
+                  </th>
+                  <th className="py-3.5 px-4 hover:bg-[#FFC21A] hover:text-[#14120A] transition-colors">
+                    Processing / Fixed Fee
+                  </th>
+                  <th className="py-3.5 px-4 hover:bg-[#FFC21A] hover:text-[#14120A] transition-colors">
+                    <button
+                      type="button"
+                      onClick={() => handleFeeSort('effective')}
+                      className="inline-flex items-center gap-1.5 font-semibold hover:text-inherit cursor-pointer"
+                    >
+                      <span>Effective on {cleanSymbol}50 Order</span>
+                      <ArrowUpDown className="w-3 h-3" />
+                    </button>
+                  </th>
+                  <th className="py-3.5 px-4 hidden lg:table-cell hover:bg-[#FFC21A] hover:text-[#14120A] transition-colors">
+                    2026 Audit Notes
+                  </th>
+                  <th className="py-3.5 px-4 sm:px-6 text-right hover:bg-[#FFC21A] hover:text-[#14120A] transition-colors">
+                    Calculator
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--line)] text-xs sm:text-sm">
+                {sortedFeeSchedule.map((row) => {
+                  const pctOf50 = ((row.effectiveOn50 / 50) * 100).toFixed(1);
+                  return (
+                    <tr
+                      key={row.id}
+                      className="group/fee hover:bg-[#FFC21A] transition-colors duration-150"
+                    >
+                      <td className="py-4 px-4 sm:px-6 font-display font-bold text-[var(--ink)] group-hover/fee:text-[#14120A]">
+                        <div>{row.platform}</div>
+                        <div className="font-mono text-[11px] font-normal text-[var(--ink-3)] group-hover/fee:text-[#14120A]/70">
+                          {row.category}
+                        </div>
+                      </td>
+                      <td className="py-4 px-4 font-mono text-xs text-[var(--ink)] group-hover/fee:text-[#14120A] tabular-nums">
+                        {row.referralRate}
+                      </td>
+                      <td className="py-4 px-4 font-mono text-xs text-[var(--ink-2)] group-hover/fee:text-[#14120A]/85 tabular-nums">
+                        {row.processingFee}
+                        {row.fixedFeeUsd > 0 ? ` + ${cleanSymbol}${row.fixedFeeUsd.toFixed(2)}` : ''}
+                      </td>
+                      <td className="py-4 px-4">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#FFC21A]/15 text-[var(--ink)] group-hover/fee:bg-[#14120A] group-hover/fee:text-[#FFC21A] font-mono text-xs font-bold tabular-nums transition-colors">
+                          {cleanSymbol}
+                          {row.effectiveOn50.toFixed(2)} ({pctOf50}%)
+                        </span>
+                      </td>
+                      <td className="py-4 px-4 text-xs text-[var(--ink-2)] group-hover/fee:text-[#14120A]/85 hidden lg:table-cell">
+                        {row.sourceNote}
+                      </td>
+                      <td className="py-4 px-4 sm:px-6 text-right">
+                        <a
+                          href={row.calculatorPath}
+                          className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[var(--ink)] group-hover/fee:text-[#14120A] hover:underline transition-colors"
+                        >
+                          <span>Model</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </a>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          6. HOW IT WORKS / WHY 100% CLIENT-SIDE (3 STEPS + BROWSER SANDBOX DIAGRAM)
+      ===================================================================== */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 sm:py-16 border-t border-[var(--line)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Left 7 Cols: 3-Step Architecture */}
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)]">
+              <Lock className="w-3.5 h-3.5 text-[#12B76A]" />
+              <span>ZERO-TELEMETRY ARCHITECTURE</span>
+            </div>
+            <h2
+              className="font-display font-bold text-[var(--ink)] tracking-[-0.035em] leading-[1.02]"
+              style={{ fontSize: 'var(--fs-h2)' }}
+            >
+              Why Every Tool Runs <span className="font-serif italic font-normal">Locally.</span>
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed max-w-2xl">
+              Your supplier quotes, landed COGS, and ad account conversion rates are proprietary trade secrets. SwiftKitHub executes every calculation inside your local browser memory—never transmitting financial inputs to external cloud servers.
+            </p>
+
+            {/* PHONE (<768px): 3-Step Horizontal Snap Stepper */}
+            <div className="md:hidden pt-1">
+              <SnapRail ariaLabel="3-step local execution workflow" itemCount={3}>
+                <div className="snap-start shrink-0 w-[80vw] max-w-[290px] p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
+                  <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2.5 py-0.5 rounded mb-3">
+                    01 OPEN
+                  </div>
+                  <h3 className="font-display font-bold text-[17px] text-[var(--ink)] mb-1">
+                    Hit ⌘K or Pick a Suite
+                  </h3>
+                  <p className="text-sm text-[var(--ink-2)] leading-relaxed">
+                    Jump straight into any calculator in ≤2 taps with zero signup walls or paywalls.
+                  </p>
+                </div>
+
+                <div className="snap-start shrink-0 w-[80vw] max-w-[290px] p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
+                  <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2.5 py-0.5 rounded mb-3">
+                    02 INPUT
+                  </div>
+                  <h3 className="font-display font-bold text-[17px] text-[var(--ink)] mb-1">
+                    Model Unit Economics
+                  </h3>
+                  <p className="text-sm text-[var(--ink-2)] leading-relaxed">
+                    Load pre-audited 2026 platform fee presets or enter custom supplier COGS, shipping, and ad CPA targets.
+                  </p>
+                </div>
+
+                <div className="snap-start shrink-0 w-[80vw] max-w-[290px] p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
+                  <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2.5 py-0.5 rounded mb-3">
+                    03 AUDIT
+                  </div>
+                  <h3 className="font-display font-bold text-[17px] text-[var(--ink)] mb-1">
+                    Instant Deterministic Output
+                  </h3>
+                  <p className="text-sm text-[var(--ink-2)] leading-relaxed">
+                    See break-even ROAS, net profit per order, and sensitivity matrices in under 16ms.
+                  </p>
+                </div>
+              </SnapRail>
+            </div>
+
+            {/* TABLET & DESKTOP (>=768px): 3-Col Grid */}
+            <div className="hidden md:grid md:grid-cols-3 gap-4 pt-2">
+              <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
+                <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2 py-0.5 rounded mb-3">
+                  01 OPEN
+                </div>
+                <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
+                  Hit ⌘K or Pick a Suite
+                </h3>
+                <p className="text-xs text-[var(--ink-2)] leading-relaxed">
+                  Jump straight into any calculator in ≤2 keystrokes with zero signup walls or paywalls.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
+                <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2 py-0.5 rounded mb-3">
+                  02 INPUT
+                </div>
+                <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
+                  Model Unit Economics
+                </h3>
+                <p className="text-xs text-[var(--ink-2)] leading-relaxed">
+                  Load pre-audited 2026 platform fee presets or enter custom supplier COGS, shipping, and ad CPA targets.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
+                <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2 py-0.5 rounded mb-3">
+                  03 AUDIT
+                </div>
+                <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
+                  Instant Deterministic Output
+                </h3>
+                <p className="text-xs text-[var(--ink-2)] leading-relaxed">
+                  See break-even ROAS, net profit per order, and sensitivity matrices in under 16ms.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right 5 Cols: Client-Side Sandbox Diagram Card */}
+          <div className="lg:col-span-5">
+            <div className="rounded-[24px] bg-[var(--chrome)] text-white p-5 sm:p-7 border border-white/10 shadow-2xl">
+              <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+                <div className="flex items-center gap-2">
+                  <Terminal className="w-4 h-4 text-[#FFC21A]" />
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider">
+                    BROWSER SANDBOX INSPECTOR
+                  </span>
+                </div>
+              </div>
+
+              <div className="space-y-3 font-mono text-xs">
+                <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                  <span className="text-white/70">Execution Engine</span>
+                  <span className="text-[#FFC21A] font-bold text-right">V8 / WebAssembly Local</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                  <span className="text-white/70">External API Calls</span>
+                  <span className="text-[#12B76A] font-bold text-right">0 Requests (Blocked)</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                  <span className="text-white/70">Math Verification Suite</span>
+                  <span className="text-white font-bold text-right">199 / 199 Tests Passing</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                  <span className="text-white/70">State Persistence</span>
+                  <span className="text-white/90 text-right">URL Query + localStorage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          7. FAQ ACCORDION + SEO EDITORIAL FOUNDATION
+      ===================================================================== */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 sm:py-16 border-t border-[var(--line)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-5">
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)] mb-2">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#12B76A]" />
+              <span>DOCUMENTATION &amp; METHODOLOGY</span>
+            </div>
+            <h2
+              className="font-display font-bold text-[var(--ink)] tracking-[-0.035em] leading-[1.05] mb-4"
+              style={{ fontSize: 'var(--fs-h2)' }}
+            >
+              Frequently Asked <span className="font-serif italic font-normal">Questions.</span>
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed mb-6">
+              Everything you need to know about our deterministic unit-economics formulas, 2026 marketplace fee audits, and client-side privacy guarantees.
+            </p>
+            <a
+              href="/ecommerce-formulas-guide"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--ink)] font-mono text-xs font-semibold text-[var(--ink)] transition-colors"
+            >
+              <span>Read Complete E-Commerce Formulas Guide</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="lg:col-span-7 space-y-3">
+            {WORKBENCH_FAQS.map((faq, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <AccordionRow
+                  key={faq.q}
+                  title={faq.q}
+                  isOpen={isOpen}
+                  onToggle={() => setOpenFaqIndex(isOpen ? null : idx)}
+                >
+                  {faq.a}
+                </AccordionRow>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* =================================================================
+            7B. GENUINE EDITORIAL SEO FOUNDATION:
+                - Brand Entity Disambiguation (SwiftKitHub / Swift Kit Hub / SwiftKit)
+                - Regional & Multi-Currency Merchant Accounting (US, UK, EU, CA, AU)
+                - Crawlable Direct-Rank Tool Index (Passes PageRank to Every Tool URL)
+        ================================================================= */}
+        <div className="mt-12 pt-10 border-t border-[var(--line)] space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Column 1: Brand & Deterministic Methodology */}
+            <article className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--line)] space-y-3">
+              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-3)]">
+                ABOUT SWIFTKITHUB (SWIFT KIT HUB)
+              </div>
+              <h3 className="font-display font-bold text-lg text-[var(--ink)]">
+                Why Operators Choose the SwiftKitHub Workbench
+              </h3>
+              <p className="text-sm text-[var(--ink-2)] leading-relaxed">
+                <strong>SwiftKitHub</strong> (frequently searched as <strong>Swift Kit Hub</strong>, <strong>SwiftKit Hub</strong>, or the <strong>SwiftKit</strong> calculator suite) is an independent, engineering-led utility platform built for direct-to-consumer founders, performance media buyers, marketplace sellers, and technical creators.
+              </p>
+              <p className="text-sm text-[var(--ink-2)] leading-relaxed">
+                Most free calculators rely on oversimplified textbook formulas like <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--surface-2)]">1 ÷ Gross Margin</code> that ignore payment gateway fixed fees, marketplace referral tiers, creator affiliate cuts, and customer return drag. Every SwiftKitHub instrument reconciles unit economics down to the exact cent inside your local browser sandbox.
+              </p>
+            </article>
+
+            {/* Column 2: Regional & Multi-Jurisdiction Fee Coverage */}
+            <article className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--line)] space-y-3">
+              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-3)]">
+                US • UK • EU • CANADA • AUSTRALIA
+              </div>
+              <h3 className="font-display font-bold text-lg text-[var(--ink)]">
+                Regional 2026 Fee Schedules &amp; Multi-Currency Math
+              </h3>
+              <p className="text-sm text-[var(--ink-2)] leading-relaxed">
+                Merchant take-rates vary substantially by country and settlement currency. Switch between <strong>USD ($)</strong>, <strong>GBP (£)</strong>, <strong>EUR (€)</strong>, <strong>CAD (C$)</strong>, and <strong>AUD (A$)</strong> in the header to model regional unit economics:
+              </p>
+              <ul className="text-xs sm:text-sm text-[var(--ink-2)] space-y-1.5 leading-relaxed list-disc pl-4">
+                <li>
+                  <strong>United States (US):</strong> TikTok Shop US 6.0% standard referral rate, Shopify Payments 2.9% + $0.30 domestic card rate, and state marketplace facilitator tax handling.
+                </li>
+                <li>
+                  <strong>United Kingdom (UK) &amp; European Union (EU):</strong> TikTok Shop UK 5.0%–9.0% category commissions, 20% VAT-inclusive retail margin isolation, and Etsy UK/EU regulatory operating fees.
+                </li>
+                <li>
+                  <strong>Canada, Australia &amp; Cross-Border:</strong> Stripe and PayPal international card surcharges (+1.50%) plus 1.0%–2.0% currency conversion spreads.
+                </li>
+              </ul>
+            </article>
+
+            {/* Column 3: Direct Formula & Verification Guarantee */}
+            <article className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--line)] space-y-3">
+              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-3)]">
+                DETERMINISTIC ACCURACY • 199 UNIT TESTS
+              </div>
+              <h3 className="font-display font-bold text-lg text-[var(--ink)]">
+                Built for Direct Tool Discovery &amp; Instant Permalinks
+              </h3>
+              <p className="text-sm text-[var(--ink-2)] leading-relaxed">
+                Every calculator on SwiftKitHub lives at its own permanent, bookmarkable URL with dedicated mathematical documentation, worked step-by-step examples, and shareable query-string state.
+              </p>
+              <p className="text-sm text-[var(--ink-2)] leading-relaxed">
+                Whether you land directly on our <a href="/break-even-roas-calculator" className="underline font-medium text-[var(--ink)]">Break-Even ROAS Calculator</a>, <a href="/tiktok-shop-fee-calculator-us" className="underline font-medium text-[var(--ink)]">TikTok Shop US Fee Calculator</a>, or <a href="/compare-platform-fees" className="underline font-medium text-[var(--ink)]">2026 Platform Fee Comparison Matrix</a>, your inputs execute in under 16 milliseconds with zero server round-trips.
+              </p>
+            </article>
+          </div>
+
+          {/* Crawlable Direct-Link Directory for Search Engines & Fast Navigation */}
+          <nav
+            aria-label="Direct Calculator & Suite Index"
+            className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--line)]"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-[var(--line)]">
+              <div>
+                <h3 className="font-display font-bold text-base sm:text-lg text-[var(--ink)]">
+                  Direct Calculator &amp; Tool URL Directory
+                </h3>
+                <p className="text-xs text-[var(--ink-2)] mt-0.5">
+                  Jump directly to any live production calculator or specialized tool suite on SwiftKitHub.
+                </p>
+              </div>
+              <a
+                href="/tools"
+                className="font-mono text-xs font-semibold text-[var(--ink)] hover:underline inline-flex items-center gap-1"
+              >
+                <span>Full 72-Tool Sitemap Directory</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
+              <div>
+                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink-3)] mb-2.5">
+                  ROAS &amp; Ad Profit Calculators
+                </div>
+                <ul className="space-y-2">
+                  <li><a href="/break-even-roas-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Break-Even ROAS Calculator</a></li>
+                  <li><a href="/roas-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">ROAS &amp; Ad Profit Calculator</a></li>
+                  <li><a href="/meta-ads-profit-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Meta Ads Profit &amp; CPA Calculator</a></li>
+                  <li><a href="/cpm-cpc-ctr-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">CPM, CPC &amp; CTR Funnel Calculator</a></li>
+                  <li><a href="/dropshipping-profit-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Dropshipping Profit Margin Calculator</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink-3)] mb-2.5">
+                  2026 Marketplace Fee Calculators
+                </div>
+                <ul className="space-y-2">
+                  <li><a href="/tiktok-shop-fee-calculator-us" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">TikTok Shop US Fee Calculator</a></li>
+                  <li><a href="/tiktok-shop-fee-calculator-uk" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">TikTok Shop UK Commission &amp; VAT Calculator</a></li>
+                  <li><a href="/tiktok-affiliate-profit-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">TikTok Affiliate Creator Margin Calculator</a></li>
+                  <li><a href="/etsy-fee-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Etsy Seller Fee &amp; Offsite Ads Calculator</a></li>
+                  <li><a href="/compare-platform-fees" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Compare All 2026 Platform Fees</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink-3)] mb-2.5">
+                  Payment Gateways &amp; Unit Margin
+                </div>
+                <ul className="space-y-2">
+                  <li><a href="/shopify-fee-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Shopify Profit &amp; Payments Fee Calculator</a></li>
+                  <li><a href="/stripe-fee-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Stripe Fee &amp; Net-to-Gross Reverse Calculator</a></li>
+                  <li><a href="/paypal-fee-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">PayPal Merchant Fee &amp; Invoice Calculator</a></li>
+                  <li><a href="/lemon-squeezy-vs-gumroad-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Lemon Squeezy vs. Gumroad MoR Calculator</a></li>
+                  <li><a href="/product-margin-calculator" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Product Margin &amp; Markup Calculator</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink-3)] mb-2.5">
+                  Specialized Utility Suites
+                </div>
+                <ul className="space-y-2">
+                  <li><a href="/category/marketing-advertising-calculators" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">Marketing &amp; Advertising Suite</a></li>
+                  <li><a href="/category/ecommerce-shopify-calculators" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">E-Commerce &amp; Shopify Suite</a></li>
+                  <li><a href="/category/pdf-document-tools" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">PDF &amp; Document Tools Suite</a></li>
+                  <li><a href="/category/seo-website-tools" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">SEO &amp; Web Auditing Suite</a></li>
+                  <li><a href="/ecommerce-formulas-guide" className="text-[var(--ink-2)] hover:text-[var(--ink)] hover:underline">E-Commerce Unit Economics Formulas Guide</a></li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          8. FINAL FULL-BLEED SWIFTYELLOW CTA BLOCK ("DO IT FASTER.")
+      ===================================================================== */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-4 sm:pt-6 pb-12 sm:pb-16">
+        <div className="relative rounded-[28px] sm:rounded-[32px] bg-[#FFC21A] text-[#14120A] p-6 sm:p-12 lg:p-16 overflow-hidden shadow-xl">
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
+            <div className="max-w-2xl">
+              <h2
+                className="font-display font-extrabold tracking-[-0.045em] leading-[0.96] text-[#14120A] mb-3 sm:mb-4"
+                style={{ fontSize: 'var(--fs-h1)' }}
+              >
+                Do it <span className="font-serif italic font-normal">faster.</span>
+              </h2>
+              <p className="text-base sm:text-lg text-[#14120A]/85 font-medium max-w-xl">
+                Audit your break-even ROAS, compare 2026 marketplace fee schedules, or run client-side media utilities in seconds.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <a
+                href="/tools"
+                className="btn-swift-dark inline-flex items-center justify-center gap-2.5 min-h-[52px] sm:h-14 px-7 sm:px-8 rounded-full font-display font-bold text-[15px] sm:text-base cursor-pointer group"
+              >
+                <span>Explore All 72 Tools</span>
+                <ArrowRight className="w-4 h-4 text-[#FFC21A] group-hover:text-[#14120A] group-hover:translate-x-0.5 transition-all" />
+              </a>
+              <button
+                type="button"
+                onClick={() => onOpenCommandPalette && onOpenCommandPalette('')}
+                className="inline-flex items-center justify-center gap-2.5 min-h-[48px] sm:h-14 px-6 rounded-full bg-white hover:bg-[#14120A] text-[#14120A] hover:text-white border border-[#14120A]/15 font-mono text-xs font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer shadow-2xs"
+              >
+                <Search className="w-3.5 h-3.5" />
+                <span>Search 72 Tools</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

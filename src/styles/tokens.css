@@ -1,0 +1,126 @@
+:root {
+  /* Strict Mobile-First Breakpoint Tokens */
+  --bp-sm: 480px;   /* large phones / small landscape */
+  --bp-md: 768px;   /* tablets portrait */
+  --bp-lg: 1024px;  /* tablets landscape / laptops */
+  --bp-xl: 1280px;
+
+  /* 8pt Spacing Scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+
+  /* Responsive Layout & Touch Tokens */
+  --gutter: 16px;
+  --gutter-md: 24px;
+  --gutter-lg: 40px;
+  --section-y: 56px;
+  --section-y-md: 88px;
+  --card-pad: 16px;
+  --card-pad-lg: 24px;
+  --tap: 44px;
+  --topbar-h: 56px;
+  --tabbar-h: 60px;
+
+  /* Radii: Mobile-first adaptive */
+  --r-card: 20px;     /* phone cards (24px on >=768px) */
+  --r-inner: 14px;    /* inner panels (16px on >=768px) */
+  --r-row: 12px;      /* tool rows, chips with content */
+  --r-pill: 999px;    /* tags, pills, buttons */
+
+  /* Header height for sticky FilterBar */
+  --header-h: 56px;
+
+  /* Neutrals (Light Theme Default — Warm Paper Workbench) */
+  --bg:            #F7F6F2;
+  --bg-dotted:     rgba(11, 11, 12, 0.075);
+  --surface:       #FFFFFF;
+  --surface-2:     #F0EEE8;
+  --card-bg:       #FFFFFF;
+  --card-border:   rgba(14, 14, 16, 0.08);
+  --card-border-hover: rgba(14, 14, 16, 0.18);
+  --chip-bg:       #F1EFE9;
+
+  /* Ink */
+  --ink:           #0E0E10;
+  --ink-2:         #55534D;
+  --ink-3:         #8C8A83;
+  --line:          rgba(14, 14, 16, 0.08);
+  --line-strong:   rgba(14, 14, 16, 0.18);
+
+  /* Brand Accent (SwiftKit Yellow) */
+  --yellow:        #FFC21A;
+  --yellow-hover:  #FFB300;
+  --yellow-ink:    #14120A;
+  --yellow-soft:   #FFF4CF;
+  --yellow-line:   #F5D77A;
+
+  /* Status */
+  --live:          #12B76A;
+  --live-bg:       rgba(18, 183, 106, 0.14);
+  --warn:          #F79009;
+  --loss:          #F04438;
+  --focus:         #3B6BFF;
+
+  /* Dark Chrome (Header, Footer, Sandbox) */
+  --chrome:        #111113;
+  --chrome-2:      #1B1B1F;
+  --chrome-ink:    #F3F2EE;
+  --chrome-line:   rgba(255, 255, 255, 0.10);
+
+  /* Shadows */
+  --shadow-rest:   0 1px 2px rgba(14, 14, 16, 0.04), 0 6px 20px rgba(14, 14, 16, 0.05);
+  --shadow-hover:  0 2px 4px rgba(14, 14, 16, 0.06), 0 18px 44px rgba(14, 14, 16, 0.12);
+  --shadow-card:   var(--shadow-rest);
+  --shadow-card-hover: var(--shadow-hover);
+  --shadow-float:  0 18px 40px -12px rgba(14, 14, 16, 0.14), 0 4px 12px -2px rgba(14, 14, 16, 0.06);
+
+  /* Fluid Typography Scale */
+  --fs-mega:  clamp(2.75rem, 1.35rem + 5.8vw, 6.4rem);
+  --fs-hero:  var(--fs-mega);
+  --fs-h1:    clamp(2.5rem, 1.5rem + 4.5vw, 5.25rem);
+  --fs-h2:    clamp(1.875rem, 1.3rem + 2.6vw, 4rem);
+  --fs-h3:    clamp(1.375rem, 1.15rem + 1.1vw, 1.75rem);
+  --fs-lead:  clamp(1rem, 0.9rem + 0.5vw, 1.375rem);
+  --fs-body:  1rem;
+  --fs-small: 0.875rem;
+  --fs-label: max(11px, 0.6875rem);
+
+  /* Easing */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --r-card: 24px;
+    --r-inner: 16px;
+    --header-h: 64px;
+  }
+}
+
+[data-theme="dark"] {
+  --bg:            #0C0C0E;
+  --bg-dotted:     rgba(255, 255, 255, 0.06);
+  --surface:       #151518;
+  --surface-2:     #1C1C20;
+  --card-bg:       #151518;
+  --card-border:   rgba(255, 255, 255, 0.10);
+  --card-border-hover: rgba(255, 255, 255, 0.22);
+  --chip-bg:       #1E1E24;
+  --ink:           #F3F2EE;
+  --ink-2:         #B5B3AB;
+  --ink-3:         #7C7A74;
+  --line:          rgba(255, 255, 255, 0.10);
+  --line-strong:   rgba(255, 255, 255, 0.22);
+  --yellow-soft:   rgba(255, 194, 26, 0.16);
+  --yellow-line:   rgba(255, 194, 26, 0.45);
+  --shadow-rest:   0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.28);
+  --shadow-hover:  0 4px 12px rgba(0, 0, 0, 0.45), 0 20px 48px rgba(0, 0, 0, 0.50);
+}

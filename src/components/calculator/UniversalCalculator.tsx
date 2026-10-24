@@ -10,6 +10,7 @@ import { SensitivityMatrixTable } from './SensitivityMatrixTable';
 import { BreakEvenAdvancedEngine } from './BreakEvenAdvancedEngine';
 import { BreakEvenSeoDeepDive } from './BreakEvenSeoDeepDive';
 import { RoasCalculatorSeoSection } from './RoasCalculatorSeoSection';
+import { StickyResultBar } from '../mobile/MobilePrimitives';
 import { debouncedTrackCalculation, trackEvent } from '../../utils/analytics';
 import { RotateCcw, Link2, Copy, Check, Share2, ChevronDown, ChevronUp, Sliders, ArrowUpRight, ArrowRight, Target } from 'lucide-react';
 
@@ -301,6 +302,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
               </span>
               <input
                 type="number"
+                inputMode="decimal"
                 step="0.01"
                 min="0"
                 value={rawInputs.price}
@@ -308,7 +310,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 onInput={e => handleRawInputChange('price', e.currentTarget.value)}
                 onBlur={e => handleInputBlur('price', e.currentTarget.value)}
                 onWheel={e => e.currentTarget.blur()}
-                className="w-full pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
+                className="w-full min-h-[48px] pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
               />
             </div>
           </div>
@@ -324,6 +326,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
               </span>
               <input
                 type="number"
+                inputMode="decimal"
                 step="0.01"
                 min="0"
                 value={rawInputs.cogs}
@@ -331,7 +334,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 onInput={e => handleRawInputChange('cogs', e.currentTarget.value)}
                 onBlur={e => handleInputBlur('cogs', e.currentTarget.value)}
                 onWheel={e => e.currentTarget.blur()}
-                className="w-full pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
+                className="w-full min-h-[48px] pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
               />
             </div>
           </div>
@@ -347,6 +350,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
               </span>
               <input
                 type="number"
+                inputMode="decimal"
                 step="0.01"
                 min="0"
                 value={rawInputs.shippingCost}
@@ -354,7 +358,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 onInput={e => handleRawInputChange('shippingCost', e.currentTarget.value)}
                 onBlur={e => handleInputBlur('shippingCost', e.currentTarget.value)}
                 onWheel={e => e.currentTarget.blur()}
-                className="w-full pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
+                className="w-full min-h-[48px] pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
               />
             </div>
           </div>
@@ -907,31 +911,52 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
         />
       )}
 
-      {/* MOBILE BOTTOM PROFIT BAR */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 p-3 shadow-lg flex items-center justify-between text-slate-900">
-        <div>
-          <div className="text-[10px] uppercase font-medium text-slate-400 font-sans">Net Profit</div>
-          <div className={`text-base font-medium tabular-nums ${
-            outputs.profitStatus === 'profitable' ? 'text-emerald-600' : 'text-rose-600'
-          }`}>
-            {outputs.netProfit >= 0 ? '+' : ''}{formatCurrency(outputs.netProfit, currencySymbol)} ({formatPercent(outputs.netMarginPercent)})
-          </div>
-        </div>
-
-        <div className="text-right">
-          <div className="text-[10px] uppercase font-medium text-slate-400 font-sans">BE ROAS</div>
-          <div className="text-base font-normal tabular-nums text-slate-800">
-            {formatMultiplier(outputs.breakEvenRoas)}
-          </div>
-        </div>
-
-        <button
-          onClick={handleCopyLink}
-          className="px-4 py-1.5 bg-[#F97316] text-white rounded-lg text-xs font-medium shadow-xs"
-        >
-          {copiedLink ? 'Copied' : 'Share'}
-        </button>
-      </div>
+      {/* MOBILE STICKY RESULT BAR + BREAKDOWN SHEET */}
+      <StickyResultBar
+        primaryLabel="NET PROFIT"
+        primaryValue={`${outputs.netProfit >= 0 ? '+' : ''}${formatCurrency(outputs.netProfit, currencySymbol)}`}
+        statusLabel={`${formatPercent(outputs.netMarginPercent)} margin`}
+        statusTone={outputs.profitStatus === 'profitable' ? 'healthy' : 'loss'}
+        secondaryLabel="BE ROAS"
+        secondaryValue={formatMultiplier(outputs.breakEvenRoas)}
+        onCopySummary={handleCopySummary}
+        onShareLink={handleCopyLink}
+        onReset={handleResetToOfficial}
+        breakdownRows={[
+          {
+            label: 'Gross Retail Revenue',
+            value: `+${formatCurrency(outputs.grossRevenue, currencySymbol)}`,
+          },
+          {
+            label: 'Product Sourcing (COGS)',
+            value: `-${formatCurrency(inputs.cogs, currencySymbol)}`,
+          },
+          {
+            label: 'Shipping & Packaging',
+            value: `-${formatCurrency(inputs.shippingCost, currencySymbol)}`,
+          },
+          {
+            label: `Platform & Payment Fees (${formatPercent(outputs.effectiveTakeRatePercent)})`,
+            value: `-${formatCurrency(outputs.totalPlatformFees, currencySymbol)}`,
+          },
+          {
+            label: 'Target Ad Spend (CPA)',
+            value: `-${formatCurrency(inputs.adSpendCpa, currencySymbol)}`,
+          },
+          {
+            label: 'Max Allowable CPA (Kill Point)',
+            value:
+              outputs.grossProfitBeforeAds > 0
+                ? formatCurrency(outputs.grossProfitBeforeAds, currencySymbol)
+                : 'No viable CPA',
+          },
+          {
+            label: 'Net Profit Per Order',
+            value: `${outputs.netProfit >= 0 ? '+' : ''}${formatCurrency(outputs.netProfit, currencySymbol)} (${formatPercent(outputs.netMarginPercent)})`,
+            highlight: true,
+          },
+        ]}
+      />
     </div>
   );
 };

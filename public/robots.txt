@@ -3,8 +3,3 @@ Allow: /
 
 # Canonical XML Sitemap
 Sitemap: https://roasprofitcalculator.com/sitemap.xml
-
-# LLM & AI Discovery Endpoint
-# https://llmstxt.org/
-# Allows ChatGPT, Perplexity, Claude, and Gemini to index markdown reference documentation
-Disallow: 

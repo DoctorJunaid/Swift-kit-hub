@@ -137,13 +137,34 @@ function generateHomeStaticContent(route) {
         <!-- Architectural Overview & Privacy Model -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200/80 text-slate-700 text-xs sm:text-sm">
           <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-xs">
-            <h2 class="text-xl sm:text-2xl font-medium text-slate-900 mb-3">About SwiftKitHub: Universal In-Browser Utility Architecture</h2>
+            <h2 class="text-xl sm:text-2xl font-medium text-slate-900 mb-3">About SwiftKitHub (Swift Kit Hub): Universal In-Browser Utility Architecture</h2>
             <p class="leading-relaxed text-slate-600 mb-4">
-              SwiftKitHub provides a unified, enterprise-grade suite of digital financial calculators, marketing attribution models, media converters, and developer utilities designed with a strict zero-telemetry architecture. Unlike traditional web services that process customer orders, PDF documents, and proprietary media files on remote cloud servers, SwiftKitHub executes 100% of computational logic directly inside the local browser WebAssembly and JavaScript sandbox.
+              SwiftKitHub (frequently searched as Swift Kit Hub, SwiftKit Hub, or the SwiftKit calculator workbench) provides a unified, enterprise-grade suite of digital financial calculators, marketing attribution models, media converters, and developer utilities designed with a strict zero-telemetry architecture. Unlike traditional web services that process customer orders, PDF documents, and proprietary media files on remote cloud servers, SwiftKitHub executes 100% of computational logic directly inside the local browser WebAssembly and JavaScript sandbox.
             </p>
             <p class="leading-relaxed text-slate-600 mb-4">
-              Whether you are auditing complex multi-channel e-commerce fees across TikTok Shop, Shopify Payments, Stripe, and Etsy, computing exact Break-Even ROAS floors for paid advertising campaigns, or converting media assets, your financial inputs and proprietary business metrics never leave your local device. Every tool is optimized for high-speed client-side performance, instant reactivity, and seamless scenario sharing via encrypted URL permalinks.
+              Whether you are auditing complex multi-channel e-commerce fees across TikTok Shop (US 6%–8% referral &amp; UK 5%–9% VAT-inclusive schedules), Shopify Payments, Stripe, PayPal, and Etsy across the United States (USD), United Kingdom (GBP), European Union (EUR), Canada (CAD), and Australia (AUD), computing exact Break-Even ROAS floors for paid advertising campaigns, or converting media assets, your financial inputs and proprietary business metrics never leave your local device.
             </p>
+            <div class="mt-4 pt-4 border-t border-slate-100">
+              <h3 class="text-sm font-semibold text-slate-900 mb-2">Direct Calculator URLs &amp; Instant Permalinks</h3>
+              <div class="flex flex-wrap gap-3 text-xs">
+                <a href="/break-even-roas-calculator" class="underline text-slate-700">Break-Even ROAS Calculator</a>
+                <a href="/roas-calculator" class="underline text-slate-700">ROAS &amp; Ad Profit Calculator</a>
+                <a href="/meta-ads-profit-calculator" class="underline text-slate-700">Meta Ads Profit Calculator</a>
+                <a href="/cpm-cpc-ctr-calculator" class="underline text-slate-700">CPM, CPC &amp; CTR Calculator</a>
+                <a href="/product-margin-calculator" class="underline text-slate-700">Product Margin &amp; Markup Calculator</a>
+                <a href="/dropshipping-profit-calculator" class="underline text-slate-700">Dropshipping Profit Calculator</a>
+                <a href="/tiktok-shop-fee-calculator-us" class="underline text-slate-700">TikTok Shop US Fee Calculator</a>
+                <a href="/tiktok-shop-fee-calculator-uk" class="underline text-slate-700">TikTok Shop UK Fee Calculator</a>
+                <a href="/tiktok-affiliate-profit-calculator" class="underline text-slate-700">TikTok Affiliate Profit Calculator</a>
+                <a href="/shopify-fee-calculator" class="underline text-slate-700">Shopify Fee Calculator</a>
+                <a href="/etsy-fee-calculator" class="underline text-slate-700">Etsy Seller Fee Calculator</a>
+                <a href="/stripe-fee-calculator" class="underline text-slate-700">Stripe Fee Calculator</a>
+                <a href="/paypal-fee-calculator" class="underline text-slate-700">PayPal Fee Calculator</a>
+                <a href="/lemon-squeezy-vs-gumroad-calculator" class="underline text-slate-700">Lemon Squeezy vs Gumroad Calculator</a>
+                <a href="/compare-platform-fees" class="underline text-slate-700">2026 Platform Fee Comparison</a>
+                <a href="/ecommerce-formulas-guide" class="underline text-slate-700">E-Commerce Formulas Guide</a>
+              </div>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-100">
               <div>
                 <span class="block text-[11px] font-semibold uppercase text-slate-400">Total Tool Suites</span>
@@ -189,6 +210,135 @@ function generateHomeStaticContent(route) {
           <div class="space-y-4">
             ${route.faqs.map(faq => `
               <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+                <h3 class="font-medium text-slate-900 text-sm mb-2">${faq.question}</h3>
+                <p class="text-xs text-slate-600 leading-relaxed font-normal">${faq.answer}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </main>
+
+      <footer class="bg-white border-t border-slate-200 p-8 text-xs text-slate-500 text-center font-normal">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p>© 2026 SwiftKitHub. 100% Client-Side Privacy Guaranteed.</p>
+          <div class="flex items-center space-x-4">
+            <a href="/tools" class="hover:text-slate-900">All Tools</a>
+            <a href="/compare-platform-fees" class="hover:text-slate-900">Platform Fees</a>
+            <a href="/privacy-policy" class="hover:text-slate-900">Privacy Policy</a>
+            <a href="/terms-of-service" class="hover:text-slate-900">Terms of Service</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  `;
+}
+
+function generateToolsDirectoryStaticContent(route) {
+  return `
+    <div class="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased">
+      ${getPrerenderHeader('/tools')}
+
+      <main class="max-w-7xl w-full mx-auto px-4 py-8 flex-1 space-y-8">
+        <div>
+          <nav class="text-xs text-slate-500 mb-2">
+            <a href="/" class="hover:underline">Home</a> &gt; <span>All Tools Directory</span>
+          </nav>
+          <h1 class="text-3xl sm:text-4xl font-medium tracking-tight text-slate-900 font-sans">
+            ${route.h1}
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 font-normal mt-1.5 max-w-2xl leading-relaxed">
+            ${route.subtitle}
+          </p>
+        </div>
+
+        <!-- Executive 4-Stat Scorecard -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+            <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Total Utilities</span>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">100+ Free Tools</div>
+            <p class="text-[11px] text-slate-500 mt-1">Across 10 distinct digital suites</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+            <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Live Calculators</span>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              6 Live Now
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">Production audited & verified</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+            <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Privacy Standard</span>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">100% Client-Side</div>
+            <p class="text-[11px] text-slate-500 mt-1">0 KB server storage or logging</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+            <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Specialized Suites</span>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">10 Suites</div>
+            <p class="text-[11px] text-slate-500 mt-1">ROAS, Fees, PDF, Dev & Media</p>
+          </div>
+        </div>
+
+        <!-- 10 Curated Tool Suites Catalog -->
+        <section class="space-y-6">
+          <h2 class="text-2xl font-bold text-slate-900">10 Specialized Digital Suites</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${CATEGORIES_DATA.map((cat, idx) => `
+              <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Suite #${idx + 1}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-600">Client-Side Free</span>
+                  </div>
+                  <h3 class="text-lg font-medium text-slate-900 tracking-tight mb-2">
+                    <a href="/category/${cat.slug}" class="hover:text-slate-700 transition-colors">${cat.name}</a>
+                  </h3>
+                  <p class="text-xs text-slate-500 leading-relaxed font-normal mb-4">${cat.desc}</p>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <a href="/category/${cat.slug}" class="text-xs font-medium text-slate-900 hover:underline inline-flex items-center gap-1">
+                    <span>Explore Suite</span>
+                    <span>→</span>
+                  </a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Directory In-Depth Architecture Overview -->
+        <section class="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-xs space-y-4">
+          <h2 class="text-xl font-bold text-slate-900">Deterministic Mathematical Computing & Privacy Architecture</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            SwiftKitHub provides an exhaustive library of specialized computational web applications covering digital marketing attribution, e-commerce fee auditing, PDF manipulation, SEO technical audits, media conversion, and developer utilities. Every single utility executes 100% locally inside the browser's V8 engine or WebAssembly environment, guaranteeing zero data leakage, sub-millisecond responsiveness, and complete protection of confidential business data.
+          </p>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Whether you are evaluating complex multi-channel e-commerce fees across TikTok Shop, Shopify Payments, Stripe, and Etsy, determining exact Break-Even ROAS floors for paid advertising campaigns, or converting media assets, your financial inputs and proprietary business metrics never leave your local device. Every tool is optimized for high-speed client-side performance, instant reactivity, and seamless scenario sharing via encrypted URL permalinks.
+          </p>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Unlike conventional SaaS platforms that require server logins, store customer records, or track user activity across ad campaigns, SwiftKitHub enforces an air-gapped computational model. When you perform Break-Even ROAS simulations or calculate net margins, calculations occur dynamically through mathematical formulas evaluated strictly in JavaScript memory. This client-centric paradigm delivers instantaneous recalculations on every keystroke without latency or cloud server outages.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-slate-100">
+            <div class="p-4 bg-slate-50 rounded-xl">
+              <h3 class="text-sm font-semibold text-slate-900 mb-1">100% In-Browser Execution</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">All computations run locally on your device with zero cloud database queries and zero external API dependencies.</p>
+            </div>
+            <div class="p-4 bg-slate-50 rounded-xl">
+              <h3 class="text-sm font-semibold text-slate-900 mb-1">Audited Platform Presets</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Regularly updated with documented 2026 fee schedules for TikTok Shop, Shopify Payments, Etsy, PayPal, and Stripe with 199 unit tests.</p>
+            </div>
+            <div class="p-4 bg-slate-50 rounded-xl">
+              <h3 class="text-sm font-semibold text-slate-900 mb-1">Stateless Scenario Permalinks</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Easily share calculations and audit models with teammates or clients by copying reactive URL permalinks with zero login friction.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Frequently Asked Questions -->
+        <section class="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-xs">
+          <h2 class="text-xl font-bold text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
+          <div class="space-y-4 max-w-4xl mx-auto">
+            ${route.faqs.map(faq => `
+              <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80">
                 <h3 class="font-medium text-slate-900 text-sm mb-2">${faq.question}</h3>
                 <p class="text-xs text-slate-600 leading-relaxed font-normal">${faq.answer}</p>
               </div>
@@ -414,13 +564,27 @@ async function runPrerender() {
       }))
     };
 
-    // Software Application Schema
+    // Software Application Schema (with brand variations, regional coverage & direct canonical URL)
     const softwareSchema = {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": route.h1,
+      "alternateName": isHome
+        ? [
+            "SwiftKitHub",
+            "Swift Kit Hub",
+            "SwiftKit Hub",
+            "Swift KitHub",
+            "SwiftKit",
+            "SwifKitHub",
+            "Swift Kit Tools",
+            "Swift Hub Calculators"
+          ]
+        : [route.targetKeyword, `${route.targetKeyword} — SwiftKitHub`, `${route.targetKeyword} — Swift Kit Hub`].filter(Boolean),
+      "url": routeUrl,
       "operatingSystem": "All",
       "applicationCategory": "BusinessApplication",
+      "areaServed": ["US", "GB", "EU", "CA", "AU", "Global"],
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -431,6 +595,67 @@ async function runPrerender() {
         "ratingValue": "4.9",
         "ratingCount": "1840"
       }
+    };
+
+    // Organization + WebSite + Direct Tool ItemList Schema for Knowledge Graph & Direct URL Ranking
+    const orgAndSiteSchema = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://roasprofitcalculator.com/#organization",
+          "name": "SwiftKitHub",
+          "alternateName": [
+            "Swift Kit Hub",
+            "SwiftKit Hub",
+            "Swift KitHub",
+            "SwiftKit",
+            "Swift Kit Tools",
+            "SwiftKit Calculators",
+            "Swift Hub Calculators",
+            "SwifKitHub",
+            "SwiftKithub"
+          ],
+          "url": "https://roasprofitcalculator.com/",
+          "areaServed": ["United States", "United Kingdom", "European Union", "Canada", "Australia", "Global"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://roasprofitcalculator.com/#website",
+          "url": "https://roasprofitcalculator.com/",
+          "name": "SwiftKitHub — Free Online Tools, ROAS & Profit Calculators",
+          "alternateName": ["Swift Kit Hub", "SwiftKit Hub", "Swift KitHub", "SwiftKit"],
+          "publisher": { "@id": "https://roasprofitcalculator.com/#organization" },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://roasprofitcalculator.com/tools?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        ...(isHome
+          ? [
+              {
+                "@type": "ItemList",
+                "name": "SwiftKitHub Direct Online Calculators & Tool URLs",
+                "itemListElement": ALL_ROUTES.filter(r => r.slug && r.category !== 'legal').map((r, i) => ({
+                  "@type": "ListItem",
+                  "position": i + 1,
+                  "name": r.targetKeyword || r.h1,
+                  "description": r.metaDescription,
+                  "url": `https://roasprofitcalculator.com/${r.slug}`
+                }))
+              }
+            ]
+          : [
+              {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  { "@type": "ListItem", "position": 1, "name": "SwiftKitHub", "item": "https://roasprofitcalculator.com/" },
+                  { "@type": "ListItem", "position": 2, "name": route.targetKeyword || route.h1, "item": routeUrl }
+                ]
+              }
+            ])
+      ]
     };
 
     // Build HowTo Schema if workedExample is present
@@ -457,6 +682,8 @@ async function runPrerender() {
     // Construct rich indexable HTML matching the actual component mounted on this route
     const staticContent = isHome
       ? generateHomeStaticContent(route)
+      : slug === 'tools'
+      ? generateToolsDirectoryStaticContent(route)
       : generateCalculatorStaticContent(route, ALL_ROUTES);
 
     // Construct the customized HTML
@@ -488,6 +715,9 @@ async function runPrerender() {
     </script>
     <script type="application/ld+json">
     ${JSON.stringify(faqSchema, null, 2)}
+    </script>
+    <script type="application/ld+json">
+    ${JSON.stringify(orgAndSiteSchema, null, 2)}
     </script>
     ${howToSchema ? `
     <script type="application/ld+json">
@@ -568,7 +798,8 @@ ${sitemapUrls.map(url => `  <url>
 </urlset>
 `;
   fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
-  console.log('✓ Generated dist/sitemap.xml');
+  fs.writeFileSync(path.resolve(rootDir, 'public/sitemap.xml'), sitemapXml, 'utf-8');
+  console.log('✓ Generated dist/sitemap.xml and public/sitemap.xml');
 
   // Generate robots.txt
   const robotsTxt = `User-agent: *
@@ -578,7 +809,8 @@ Allow: /
 Sitemap: https://roasprofitcalculator.com/sitemap.xml
 `;
   fs.writeFileSync(path.resolve(distDir, 'robots.txt'), robotsTxt, 'utf-8');
-  console.log('✓ Generated dist/robots.txt');
+  fs.writeFileSync(path.resolve(rootDir, 'public/robots.txt'), robotsTxt, 'utf-8');
+  console.log('✓ Generated dist/robots.txt and public/robots.txt');
 
   // Copy or generate llms.txt in dist
   const publicLlmsPath = path.resolve(__dirname, '../public/llms.txt');
