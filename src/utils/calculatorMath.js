@@ -245,6 +245,141 @@ export function calculateAdCampaignMetrics(inputs) {
   };
 }
 
+/**
+ * Media Funnel Diagnostics Engine (CPM, CPC, CTR, CVR, CPA, ROAS, Net Profit)
+ */
+export function calculateCpmFunnelMetrics(inputs) {
+  const adSpend = Math.max(0, Number(inputs.adSpend) || 0);
+  const aov = Math.max(0, Number(inputs.aov) || 0);
+  const cogsPerOrder = Math.max(0, Number(inputs.cogsPerOrder) || 0);
+  const shippingPerOrder = Math.max(0, Number(inputs.shippingPerOrder) || 0);
+  const feesPerOrder = Math.max(0, Number(inputs.feesPerOrder) || 0);
+  const totalUnitCost = cogsPerOrder + shippingPerOrder + feesPerOrder;
+  const contributionMarginPerOrder = Math.max(0, aov - totalUnitCost);
+  const maxAllowableCpa = contributionMarginPerOrder;
+  const breakEvenRoas = contributionMarginPerOrder > 0 ? round2(aov / contributionMarginPerOrder) : null;
+
+  let impressions = 0;
+  let clicks = 0;
+  let orders = 0;
+  let cpm = 0;
+  let ctrPercent = 0;
+  let cvrPercent = 0;
+  let cpc = 0;
+
+  if (inputs.mode === 'diagnostic-counts') {
+    impressions = Math.max(0, Math.round(Number(inputs.directImpressions) || 0));
+    clicks = Math.max(0, Math.round(Number(inputs.directClicks) || 0));
+    orders = Math.max(0, Math.round(Number(inputs.directOrders) || 0));
+
+    cpm = impressions > 0 ? round2((adSpend / impressions) * 1000) : 0;
+    ctrPercent = impressions > 0 ? round2((clicks / impressions) * 100) : 0;
+    cpc = clicks > 0 ? round2(adSpend / clicks) : 0;
+    cvrPercent = clicks > 0 ? round2((orders / clicks) * 100) : 0;
+  } else {
+    cpm = Math.max(0, Number(inputs.cpm) || 0);
+    ctrPercent = Math.max(0, Number(inputs.ctrPercent) || 0);
+    cvrPercent = Math.max(0, Number(inputs.cvrPercent) || 0);
+
+    impressions = cpm > 0 ? Math.round((adSpend / cpm) * 1000) : 0;
+    clicks = Math.round(impressions * (ctrPercent / 100));
+    cpc = clicks > 0 ? round2(adSpend / clicks) : (cpm > 0 && ctrPercent > 0 ? round2(cpm / (10 * ctrPercent)) : 0);
+    orders = Math.round(clicks * (cvrPercent / 100));
+  }
+
+  const cpa = orders > 0 ? round2(adSpend / orders) : (clicks > 0 && cvrPercent > 0 ? round2(cpc / (cvrPercent / 100)) : 0);
+  const revenue = round2(orders * aov);
+  const roas = adSpend > 0 ? round2(revenue / adSpend) : null;
+  const totalCogs = round2(orders * totalUnitCost);
+  const grossProfitBeforeAds = round2(revenue - totalCogs);
+  const netProfit = round2(grossProfitBeforeAds - adSpend);
+  const netMarginPercent = revenue > 0 ? round2((netProfit / revenue) * 100) : 0;
+  const cpaCushion = round2(maxAllowableCpa - cpa);
+
+  // Diagnostic Profit Status & Insight
+  const isLoss = netProfit < 0 || (orders > 0 && cpa > maxAllowableCpa);
+  const isTight = !isLoss && (cpaCushion < 5 || (breakEvenRoas !== null && roas !== null && roas < breakEvenRoas * 1.15));
+  const profitStatus = isLoss ? 'loss' : (isTight ? 'tight' : 'healthy');
+
+  let diagnosticInsight;
+
+  if (adSpend > 0 && impressions === 0) {
+    diagnosticInsight = {
+      title: 'Zero Impressions Recorded',
+      description: 'Your campaign has spend allocated but zero impressions are being served.',
+      type: 'alert',
+      recommendation: 'Check ad approval status, billing restrictions, or loosen strict audience targeting rules.',
+    };
+  } else if (impressions > 0 && clicks === 0) {
+    diagnosticInsight = {
+      title: 'Creative Hook Fatigue (0 Clicks)',
+      description: `Served ${impressions.toLocaleString()} views with zero link clicks. Creative hook has failed to capture attention.`,
+      type: 'alert',
+      recommendation: 'Redesign video hook in the first 3 seconds, sharpen thumbnail contrast, and test compelling offer text.',
+    };
+  } else if (clicks > 0 && orders === 0) {
+    diagnosticInsight = {
+      title: 'Landing Page Drop-Off (0 Conversions)',
+      description: `Traffic generated ${clicks.toLocaleString()} clicks at $${cpc.toFixed(2)} CPC, but 0 users completed checkout.`,
+      type: 'alert',
+      recommendation: 'Audit mobile loading speed, review checkout form errors, and ensure landing page copy matches ad promise.',
+    };
+  } else if (isLoss) {
+    diagnosticInsight = {
+      title: 'Unprofitable Acquisition Drag',
+      description: `Acquisition cost ($${cpa.toFixed(2)}) exceeds maximum allowable product margin ($${maxAllowableCpa.toFixed(2)}). Losing $${Math.abs(netProfit).toLocaleString()} overall.`,
+      type: 'alert',
+      recommendation: 'Increase AOV via product bundles, lift site CVR through checkout optimization, or lower auction CPM.',
+    };
+  } else if (ctrPercent < 1.0) {
+    diagnosticInsight = {
+      title: 'Below-Average Click-Through Rate',
+      description: `CTR of ${ctrPercent.toFixed(2)}% is below the 1.5% e-commerce benchmark, inflating effective CPC to $${cpc.toFixed(2)}.`,
+      type: 'warning',
+      recommendation: 'Iterate video headlines, enhance visual contrast, and experiment with clear call-to-action overlays.',
+    };
+  } else if (cvrPercent < 1.5 && ctrPercent >= 1.5) {
+    diagnosticInsight = {
+      title: 'Strong Ads, Weak Store Conversion',
+      description: `High click interest (${ctrPercent.toFixed(2)}% CTR), but on-site conversion (${cvrPercent.toFixed(2)}% CVR) lags behind benchmark.`,
+      type: 'warning',
+      recommendation: 'Add customer reviews, social proof, one-click Apple Pay/Shop Pay, and free shipping thresholds.',
+    };
+  } else {
+    diagnosticInsight = {
+      title: 'Scalable Funnel Unit Economics',
+      description: `Healthy funnel delivering $${cpa.toFixed(2)} CPA with $${cpaCushion.toFixed(2)} profit cushion per order and ${netMarginPercent.toFixed(1)}% net margin.`,
+      type: 'positive',
+      recommendation: 'Safe to increase daily campaign spend by 15-20% weekly while watching for auction CPM saturation.',
+    };
+  }
+
+  return {
+    adSpend,
+    impressions,
+    cpm,
+    clicks,
+    ctrPercent,
+    cpc,
+    orders,
+    cvrPercent,
+    cpa,
+    aov,
+    revenue,
+    roas,
+    totalCogs,
+    grossProfitBeforeAds,
+    netProfit,
+    netMarginPercent,
+    contributionMarginPerOrder,
+    breakEvenRoas,
+    maxAllowableCpa,
+    cpaCushion,
+    profitStatus,
+    diagnosticInsight,
+  };
+}
+
 export function calculateTargetProfitMetrics(grossRevenue, grossProfitBeforeAds, targetMarginPercent) {
   const rev = Math.max(0, grossRevenue);
   const profitBeforeAds = grossProfitBeforeAds;

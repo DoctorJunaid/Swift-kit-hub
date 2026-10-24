@@ -23,6 +23,7 @@ import { ComingSoonToolPage } from './components/common/ComingSoonToolPage';
 import { ComparePlatformFeesPage } from './components/pages/ComparePlatformFeesPage';
 import { ProductMarginCalculatorPage } from './components/pages/ProductMarginCalculatorPage';
 import { MetaAdsProfitCalculatorPage } from './components/pages/MetaAdsProfitCalculatorPage';
+import { CpmCpcCtrCalculatorPage } from './components/pages/CpmCpcCtrCalculatorPage';
 import { BreakEvenCalculatorPage } from './components/pages/BreakEvenCalculatorPage';
 import { RoasCalculatorPage } from './components/pages/RoasCalculatorPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
@@ -282,6 +283,7 @@ export const App: React.FC = () => {
     !matchedCategory &&
     !comingSoonMatch &&
     ![
+      'cpm-cpc-ctr-calculator',
       'meta-ads-profit-calculator',
       'break-even-roas-calculator',
       'roas-calculator',
@@ -413,6 +415,8 @@ export const App: React.FC = () => {
               tool={comingSoonMatch.tool}
               categorySlug={comingSoonMatch.categorySlug}
             />
+          ) : activeRoute.slug === 'cpm-cpc-ctr-calculator' ? (
+            <CpmCpcCtrCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'meta-ads-profit-calculator' ? (
             <MetaAdsProfitCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'break-even-roas-calculator' ? (

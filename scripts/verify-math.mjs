@@ -13,6 +13,7 @@ import {
   getAdVerdict,
   calculateProductMarginMetrics,
   calculateMetaAdsMetrics,
+  calculateCpmFunnelMetrics,
 } from '../src/utils/calculatorMath.js';
 
 
@@ -570,6 +571,65 @@ assert(metaTest1.inPlatformRoas === 1.40, 'Meta Ads: 1.40x Reported ROAS ($2100 
 assert(metaTest1.realizedRoas === 1.26, 'Meta Ads: 1.26x Realized ROAS ($1890 / $1500)', 1.26, metaTest1.realizedRoas);
 assert(metaTest1.breakEvenCpa > 0, 'Meta Ads: Break-Even CPA is positive', true, metaTest1.breakEvenCpa > 0);
 assert(metaTest1.breakEvenRoas > 1.0, 'Meta Ads: Break-Even ROAS is calculated correctly', true, metaTest1.breakEvenRoas > 1.0);
+
+// Test 24: CPM, CPC, CTR & Media Funnel Simulator Validation Suite
+const cpmTest1 = calculateCpmFunnelMetrics({
+  mode: 'forward-rates',
+  adSpend: 2000.00,
+  cpm: 20.00,
+  ctrPercent: 2.00,
+  cvrPercent: 5.00,
+  aov: 60.00,
+  cogsPerOrder: 15.00,
+  shippingPerOrder: 5.00,
+  feesPerOrder: 2.04
+});
+
+assert(cpmTest1.impressions === 100000, 'CPM Funnel: 100,000 Impressions at $20 CPM ($2,000 Spend)', 100000, cpmTest1.impressions);
+assert(cpmTest1.clicks === 2000, 'CPM Funnel: 2,000 Clicks at 2.0% CTR', 2000, cpmTest1.clicks);
+assert(cpmTest1.cpc === 1.00, 'CPM Funnel: $1.00 CPC ($2,000 / 2,000 clicks)', 1.00, cpmTest1.cpc);
+assert(cpmTest1.orders === 100, 'CPM Funnel: 100 Orders at 5.0% CVR', 100, cpmTest1.orders);
+assert(cpmTest1.cpa === 20.00, 'CPM Funnel: $20.00 CPA ($2,000 / 100 orders)', 20.00, cpmTest1.cpa);
+assert(cpmTest1.revenue === 6000.00, 'CPM Funnel: $6,000.00 Revenue (100 orders * $60 AOV)', 6000.00, cpmTest1.revenue);
+assert(cpmTest1.roas === 3.00, 'CPM Funnel: 3.00x ROAS ($6,000 / $2,000)', 3.00, cpmTest1.roas);
+assert(cpmTest1.totalCogs === 2204.00, 'CPM Funnel: $2,204 Total COGS + Fulfillment + Fees', 2204.00, cpmTest1.totalCogs);
+assert(cpmTest1.netProfit === 1796.00, 'CPM Funnel: $1,796.00 Net Cash Profit ($6,000 - $2,204 - $2,000)', 1796.00, cpmTest1.netProfit);
+assert(cpmTest1.profitStatus === 'healthy', 'CPM Funnel: Profit status is healthy', 'healthy', cpmTest1.profitStatus);
+
+// Test 24b: Diagnostic Counts Mode (Audit of actual existing campaign)
+const cpmTest2 = calculateCpmFunnelMetrics({
+  mode: 'diagnostic-counts',
+  adSpend: 1500.00,
+  cpm: 0,
+  ctrPercent: 0,
+  cvrPercent: 0,
+  directImpressions: 60000,
+  directClicks: 1200,
+  directOrders: 30,
+  aov: 70.00,
+  cogsPerOrder: 20.00
+});
+
+assert(cpmTest2.cpm === 25.00, 'CPM Audit: $25.00 CPM ($1,500 / 60k * 1000)', 25.00, cpmTest2.cpm);
+assert(cpmTest2.ctrPercent === 2.00, 'CPM Audit: 2.00% CTR (1,200 / 60,000)', 2.00, cpmTest2.ctrPercent);
+assert(cpmTest2.cpc === 1.25, 'CPM Audit: $1.25 CPC ($1,500 / 1,200)', 1.25, cpmTest2.cpc);
+assert(cpmTest2.cvrPercent === 2.50, 'CPM Audit: 2.50% CVR (30 / 1,200)', 2.50, cpmTest2.cvrPercent);
+assert(cpmTest2.cpa === 50.00, 'CPM Audit: $50.00 CPA ($1,500 / 30)', 50.00, cpmTest2.cpa);
+assert(cpmTest2.roas === 1.40, 'CPM Audit: 1.40x ROAS ($2,100 / $1,500)', 1.40, cpmTest2.roas);
+
+// Test 24c: Zero boundary safety (0 NaN, 0 Infinity)
+const cpmZero = calculateCpmFunnelMetrics({
+  mode: 'forward-rates',
+  adSpend: 0,
+  cpm: 0,
+  ctrPercent: 0,
+  cvrPercent: 0,
+  aov: 0
+});
+assert(cpmZero.cpc === 0, 'Zero CPC is 0, not NaN', 0, cpmZero.cpc);
+assert(cpmZero.cpa === 0, 'Zero CPA is 0, not NaN', 0, cpmZero.cpa);
+assert(cpmZero.roas === null, 'Zero ROAS is null', null, cpmZero.roas);
+
 
 
 
