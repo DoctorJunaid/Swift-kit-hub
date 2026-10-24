@@ -204,7 +204,7 @@ export function computeRoasDerived(inputs) {
       profitStatusLabel = 'Profitable Campaign';
     } else {
       profitStatus = 'warning';
-      profitStatusLabel = 'Thin Margin Cushion';
+      profitStatusLabel = 'Tight Margin';
     }
   } else if (Math.abs(netProfitPerOrder) < 0.05) {
     profitStatus = 'warning';
@@ -335,7 +335,8 @@ class RoasStore {
   }
 
   applyBusinessModel(presetId) {
-    const preset = BUSINESS_MODEL_PRESETS.find((p) => p.id === presetId);
+    const id = typeof presetId === 'string' ? presetId : presetId?.id;
+    const preset = BUSINESS_MODEL_PRESETS.find((p) => p.id === id);
     if (!preset) return;
 
     this.setMultipleInputs({
@@ -347,7 +348,8 @@ class RoasStore {
   }
 
   applySampleData(sampleId) {
-    const sample = SAMPLE_DATA_PRESETS.find((s) => s.id === sampleId);
+    const id = typeof sampleId === 'string' ? sampleId : sampleId?.id;
+    const sample = SAMPLE_DATA_PRESETS.find((s) => s.id === id);
     if (!sample) return;
 
     this.setMultipleInputs({

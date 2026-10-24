@@ -7,7 +7,8 @@ import { Check, ExternalLink, ShoppingBag, Video, Package, Zap, Truck } from 'lu
 
 interface ModelsTabProps {
   activeModelId: string;
-  onSelectModel: (preset: BusinessModelPreset) => void;
+  onSelectModel: (presetId: string) => void;
+  currencySymbol?: string;
 }
 
 export const ModelsTab: React.FC<ModelsTabProps> = ({ activeModelId, onSelectModel }) => {
@@ -44,7 +45,7 @@ export const ModelsTab: React.FC<ModelsTabProps> = ({ activeModelId, onSelectMod
           return (
             <div
               key={preset.id}
-              onClick={() => onSelectModel(preset)}
+              onClick={() => onSelectModel(preset.id)}
               className={`p-4 rounded-[16px] border transition-all cursor-pointer ${
                 isActive
                   ? 'border-[var(--brand)] bg-[var(--brand)]/5 shadow-xs'
@@ -86,7 +87,7 @@ export const ModelsTab: React.FC<ModelsTabProps> = ({ activeModelId, onSelectMod
 
                   <button
                     type="button"
-                    onClick={() => onSelectModel(preset)}
+                    onClick={() => onSelectModel(preset.id)}
                     className={`px-3 py-1.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[#111113] text-white'

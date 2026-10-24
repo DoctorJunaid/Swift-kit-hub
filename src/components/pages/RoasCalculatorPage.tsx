@@ -242,14 +242,14 @@ export const RoasCalculatorPage: React.FC<RoasCalculatorPageProps> = ({
           />
           <NumberField
             id="targetMarginPercent"
-            label="Target Margin Cushion"
+            label="Target Profit Margin (%)"
             value={inputs.targetMarginPercent}
             onChange={(val) => setInput('targetMarginPercent', val)}
             suffix="%"
             step={1}
             min={0}
             max={90}
-            helpText="Required profit margin buffer"
+            helpText="Required net profit margin goal"
           />
         </div>
 

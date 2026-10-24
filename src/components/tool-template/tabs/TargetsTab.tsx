@@ -32,8 +32,8 @@ export const TargetsTab: React.FC<TargetsTabProps> = ({
     <div className="space-y-5 text-left">
       <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
         <div>
-          <h3 className="font-display font-bold text-base text-[var(--ink)]">Target Profit Margin Cushion</h3>
-          <p className="text-xs text-[var(--ink-2)]">Never scale campaigns at $0 break-even. Protect a net profit buffer.</p>
+          <h3 className="font-display font-bold text-base text-[var(--ink)]">Target Profit Margin</h3>
+          <p className="text-xs text-[var(--ink-2)]">Never scale campaigns at $0 break-even. Protect your net profit target.</p>
         </div>
         <div className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#111113] text-[#FFC21A]">
           {formatPercentSafe(targetMarginPercent)} Target
@@ -44,7 +44,7 @@ export const TargetsTab: React.FC<TargetsTabProps> = ({
       <div className="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <label htmlFor="target-margin-slider" className="text-xs font-semibold text-[var(--ink)]">
-            Required Net Profit Margin Buffer:
+            Required Net Profit Margin:
           </label>
           <div className="flex items-center gap-1">
             {quickPicks.map((pick) => (

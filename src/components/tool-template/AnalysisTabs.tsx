@@ -60,7 +60,7 @@ export const AnalysisTabs: React.FC<AnalysisTabsProps> = ({
   const tabs = [
     { id: 'ledger' as AnalysisTabId, label: 'Ledger Waterfall', icon: <Receipt className="w-3.5 h-3.5" /> },
     { id: 'scenarios' as AnalysisTabId, label: 'Sensitivity Matrix', icon: <BarChart3 className="w-3.5 h-3.5" /> },
-    { id: 'targets' as AnalysisTabId, label: 'Target Cushion', icon: <Target className="w-3.5 h-3.5" /> },
+    { id: 'targets' as AnalysisTabId, label: 'Target Margin', icon: <Target className="w-3.5 h-3.5" /> },
     { id: 'scale' as AnalysisTabId, label: 'Scale Simulator', icon: <TrendingUp className="w-3.5 h-3.5" /> },
     { id: 'models' as AnalysisTabId, label: 'Fee Schedules', icon: <Layers className="w-3.5 h-3.5" /> },
   ];

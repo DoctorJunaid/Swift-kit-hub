@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   RoasDerivedOutputs,
   formatCurrencySafe,
   formatMultiplierSafe,
 } from '../../stores/roasStore';
-import { ChevronDown, ChevronUp, AlertCircle, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 
 interface ResultHudProps {
   derived: RoasDerivedOutputs;
@@ -13,6 +13,9 @@ interface ResultHudProps {
 
 export const ResultHud: React.FC<ResultHudProps> = ({ derived, currencySymbol = '$' }) => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const [isVisible, setIsVisible] = useState<boolean>(true);
+  const lastScrollY = useRef<number>(0);
+
   const { netProfitPerOrder, breakEvenRoas, currentRoas, currentPoas, contributionMargin, targetCpa } = derived;
 
   const isLoss = netProfitPerOrder < -0.05;
@@ -20,28 +23,47 @@ export const ResultHud: React.FC<ResultHudProps> = ({ derived, currencySymbol = 
   const isProfit = netProfitPerOrder > 0.05;
 
   let profitColor = 'text-[#F04438]';
-  let badgeClass = 'bg-[#F04438]/20 text-[#F04438] border-[#F04438]/30';
-  let StatusIcon = AlertCircle;
   let statusText = 'Loss';
 
   if (isProfit) {
     profitColor = 'text-[#12B76A]';
-    badgeClass = 'bg-[#12B76A]/20 text-[#12B76A] border-[#12B76A]/30';
-    StatusIcon = CheckCircle2;
     statusText = 'Profit';
   } else if (isBreakEven) {
     profitColor = 'text-[#FFC21A]';
-    badgeClass = 'bg-[#FFC21A]/20 text-[#FFC21A] border-[#FFC21A]/30';
-    StatusIcon = AlertTriangle;
     statusText = 'Break-Even';
   }
+
+  // Scroll listener: slide up on scroll down, slide down on scroll up
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY <= 40) {
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY.current + 8) {
+        // Scrolling down -> animate up
+        setIsVisible(false);
+        setIsExpanded(false);
+      } else if (currentScrollY < lastScrollY.current - 8) {
+        // Scrolling up -> animate back down
+        setIsVisible(true);
+      }
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const formattedProfit = formatCurrencySafe(netProfitPerOrder, currencySymbol);
 
   return (
-    <div className="lg:hidden sticky top-[56px] z-40 w-full bg-[#111113]/95 text-white backdrop-blur-md border-b border-white/10 shadow-lg transition-all">
+    <div
+      className={`lg:hidden sticky top-[56px] z-40 w-full bg-[#111113]/95 text-white backdrop-blur-md border-b border-white/10 shadow-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
+      }`}
+    >
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
-        {/* Left: Net Profit Number & Status Pill */}
+        {/* Left: Net Profit Number & Clean Minimal Status */}
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
             <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
@@ -52,10 +74,9 @@ export const ResultHud: React.FC<ResultHudProps> = ({ derived, currencySymbol = 
             </span>
           </div>
 
-          <div className={`hidden min-[360px]:inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold shrink-0 ${badgeClass}`}>
-            <StatusIcon className="w-2.5 h-2.5" />
-            <span>{statusText}</span>
-          </div>
+          <span className={`hidden min-[360px]:inline-block font-mono text-[11px] font-bold uppercase tracking-wider ${profitColor}`}>
+            {statusText}
+          </span>
         </div>
 
         {/* Right: BE ROAS & POAS mini stats + Expand Button */}

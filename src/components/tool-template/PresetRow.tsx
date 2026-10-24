@@ -10,8 +10,8 @@ import { ShoppingBag, Video, Package, Zap, Truck, Info, ChevronDown, Check } fro
 interface PresetRowProps {
   activeModelId: string;
   activeSampleId: string;
-  onSelectModel: (preset: BusinessModelPreset) => void;
-  onSelectSample: (sample: SampleDataPreset) => void;
+  onSelectModel: (presetId: string) => void;
+  onSelectSample: (sampleId: string) => void;
 }
 
 export const PresetRow: React.FC<PresetRowProps> = ({
@@ -67,10 +67,14 @@ export const PresetRow: React.FC<PresetRowProps> = ({
         {BUSINESS_MODEL_PRESETS.map((preset) => {
           const isActive = preset.id === activeModelId;
           return (
-            <div key={preset.id} className="relative inline-flex items-center shrink-0">
+            <div key={preset.id} className="relative inline-flex items-center shrink-0 z-10">
               <button
                 type="button"
-                onClick={() => onSelectModel(preset)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onSelectModel(preset.id);
+                }}
                 className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer ${
                   isActive
                     ? 'bg-[#111113] text-[#FFC21A] border border-[#111113] shadow-xs'
@@ -86,7 +90,11 @@ export const PresetRow: React.FC<PresetRowProps> = ({
               {isActive && (
                 <button
                   type="button"
-                  onClick={() => setSelectedInfoPreset(preset)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedInfoPreset(preset);
+                  }}
                   className="w-5 h-5 -ml-2 mr-1 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors cursor-pointer"
                   title="View fee audit & schedule details"
                   aria-label={`View ${preset.name} details`}
@@ -123,7 +131,7 @@ export const PresetRow: React.FC<PresetRowProps> = ({
                 key={sample.id}
                 type="button"
                 onClick={() => {
-                  onSelectSample(sample);
+                  onSelectSample(sample.id);
                   setShowSampleDropdown(false);
                 }}
                 className={`w-full flex items-center justify-between p-2 rounded-[10px] text-xs transition-colors cursor-pointer ${

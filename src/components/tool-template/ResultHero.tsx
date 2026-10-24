@@ -14,14 +14,11 @@ export const ResultHero: React.FC<ResultHeroProps> = ({ derived, currencySymbol 
   const isProfit = netProfitPerOrder > 0.05;
 
   let profitColor = 'text-[#F04438]';
-  let dotColor = 'bg-[#F04438]';
 
   if (isProfit) {
     profitColor = 'text-[#12B76A]';
-    dotColor = 'bg-[#12B76A]';
   } else if (isBreakEven) {
     profitColor = 'text-[#FFC21A]';
-    dotColor = 'bg-[#FFC21A]';
   }
 
   const formattedProfit = formatCurrencySafe(netProfitPerOrder, currencySymbol);
@@ -30,13 +27,12 @@ export const ResultHero: React.FC<ResultHeroProps> = ({ derived, currencySymbol 
 
   return (
     <div className="w-full pb-4 mb-4 border-b border-[var(--line)] text-left">
-      {/* Top Header: Clean Mono Label + Subtle Minimal Status Indicator (NO PILLS) */}
+      {/* Top Header: Clean Mono Label + Subtle Minimal Status Indicator (NO PILLS, NO DOTS) */}
       <div className="flex items-center justify-between gap-2 mb-2">
         <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)]">
           MODELED NET CASH PROFIT / ORDER
         </span>
-        <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold" role="status">
-          <span className={`w-2 h-2 rounded-full ${dotColor}`} />
+        <div className="flex items-center font-mono text-[11px] font-bold" role="status">
           <span className={profitColor}>{profitStatusLabel}</span>
         </div>
       </div>
