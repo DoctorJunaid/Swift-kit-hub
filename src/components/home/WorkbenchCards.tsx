@@ -336,6 +336,7 @@ export const MostUsedCard: React.FC<MostUsedCardProps> = ({
   pinned,
   onTogglePin,
 }) => {
+  const isLive = tool.status === 'live';
   const rankFormatted = String(rank).padStart(2, '0');
 
   return (
@@ -365,27 +366,37 @@ export const MostUsedCard: React.FC<MostUsedCardProps> = ({
         </div>
       </div>
 
-      {/* Row 2: Title (Clamped to 2 lines, Stretched Link covers whole card) */}
+      {/* Row 2: Title (Clamped to 2 lines, Stretched Link covers whole card if live) */}
       <div className="mt-auto pt-1">
         <h3 className="font-display font-bold text-[18px] lg:text-[20px] leading-[1.2] tracking-[-0.02em] text-[var(--ink)] group-hover/most:text-[#14120A] line-clamp-2 [text-wrap:balance] transition-colors duration-200">
-          <a
-            href={tool.path}
-            onClick={() => recordRecentTool(tool.id)}
-            className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none text-inherit"
-          >
-            {tool.name}
-          </a>
+          {isLive ? (
+            <a
+              href={tool.path}
+              onClick={() => recordRecentTool(tool.id)}
+              className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none text-inherit"
+            >
+              {tool.name}
+            </a>
+          ) : (
+            <span className="text-inherit select-none cursor-default">{tool.name}</span>
+          )}
         </h3>
       </div>
 
-      {/* Hairline Divider + Row 3: Formula Chip (2-line capable on tablet, no truncation) + Arrow Button */}
+      {/* Hairline Divider + Row 3: Formula Chip (2-line capable on tablet, no truncation) + Arrow Button or Soon Pill */}
       <div>
         <div className="h-px w-full bg-[var(--card-border)] group-hover/most:bg-[#14120A]/15 my-2.5 transition-colors duration-200" />
         <div className="flex items-center justify-between gap-2.5">
           <code className="flex-1 min-w-0 line-clamp-2 lg:truncate min-h-[28px] px-2.5 py-1 rounded-[var(--r-row)] bg-[var(--chip-bg)] group-hover/most:bg-[#14120A]/10 inline-flex items-center font-mono text-[12px] font-medium leading-[1.3] text-[var(--ink-2)] group-hover/most:text-[#14120A] tabular-nums transition-colors duration-200">
-            {tool.formula}
+            {isLive ? tool.formula : 'Specification In Dev'}
           </code>
-          <ArrowButton size={32} variant="chip" />
+          {isLive ? (
+            <ArrowButton size={32} variant="chip" />
+          ) : (
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-[var(--r-row)] bg-[var(--chip-bg)] text-[var(--ink-3)]">
+              Soon
+            </span>
+          )}
         </div>
       </div>
     </article>

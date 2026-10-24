@@ -501,19 +501,34 @@ export const HomePage: React.FC<HomePageProps> = ({
                       }
                     >
                       <div className="space-y-1.5 pt-1">
-                        {catTools.map((tool) => (
-                          <a
-                            key={tool.id}
-                            href={tool.path}
-                            onClick={() => recordRecentTool(tool.id)}
-                            className="min-h-[44px] px-3 py-2 rounded-xl bg-[var(--bg)] hover:bg-[#FFC21A] text-[var(--ink)] hover:text-[#14120A] flex items-center justify-between gap-2 transition-colors"
-                          >
-                            <span className="font-sans font-medium text-sm truncate">
-                              {tool.name}
-                            </span>
-                            <ArrowRight className="w-4 h-4 shrink-0" />
-                          </a>
-                        ))}
+                        {catTools.map((tool) => {
+                          const isLive = tool.status === 'live';
+                          return isLive ? (
+                            <a
+                              key={tool.id}
+                              href={tool.path}
+                              onClick={() => recordRecentTool(tool.id)}
+                              className="min-h-[44px] px-3 py-2 rounded-xl bg-[var(--bg)] hover:bg-[#FFC21A] text-[var(--ink)] hover:text-[#14120A] flex items-center justify-between gap-2 transition-colors"
+                            >
+                              <span className="font-sans font-medium text-sm truncate">
+                                {tool.name}
+                              </span>
+                              <ArrowRight className="w-4 h-4 shrink-0" />
+                            </a>
+                          ) : (
+                            <div
+                              key={tool.id}
+                              className="min-h-[44px] px-3 py-2 rounded-xl bg-[var(--bg)] text-[var(--ink-3)] flex items-center justify-between gap-2 opacity-60 select-none cursor-default"
+                            >
+                              <span className="font-sans font-medium text-sm truncate">
+                                {tool.name}
+                              </span>
+                              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-[var(--ink-2)]">
+                                Soon
+                              </span>
+                            </div>
+                          );
+                        })}
                       </div>
                     </AccordionRow>
                   );
@@ -735,59 +750,111 @@ export const HomePage: React.FC<HomePageProps> = ({
                   ariaLabel={`${activeBundle.label} workflow steps`}
                   itemCount={bundleTools.length}
                 >
-                  {bundleTools.map((tool, i) => (
-                    <a
-                      key={tool.id}
-                      href={tool.path}
-                      onClick={() => recordRecentTool(tool.id)}
-                      className="snap-start shrink-0 w-[78vw] max-w-[280px] p-4 rounded-2xl bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--line)] transition-all flex flex-col justify-between group"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-3)] group-hover:text-[#14120A]/70 mb-2">
-                          <span>STEP 0{i + 1}</span>
+                  {bundleTools.map((tool, i) => {
+                    const isLive = tool.status === 'live';
+                    return isLive ? (
+                      <a
+                        key={tool.id}
+                        href={tool.path}
+                        onClick={() => recordRecentTool(tool.id)}
+                        className="snap-start shrink-0 w-[78vw] max-w-[280px] p-4 rounded-2xl bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--line)] transition-all flex flex-col justify-between group"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-3)] group-hover:text-[#14120A]/70 mb-2">
+                            <span>STEP 0{i + 1}</span>
+                          </div>
+                          <div className="font-display font-bold text-[17px] text-[var(--ink)] group-hover:text-[#14120A] mb-1.5">
+                            {tool.name}
+                          </div>
+                          <p className="text-sm text-[var(--ink-2)] group-hover:text-[#14120A]/80 line-clamp-2 mb-4">
+                            {tool.shortDescription}
+                          </p>
                         </div>
-                        <div className="font-display font-bold text-[17px] text-[var(--ink)] group-hover:text-[#14120A] mb-1.5">
-                          {tool.name}
+                        <div className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[var(--ink)] group-hover:text-[#14120A]">
+                          <span>Open Instrument</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
                         </div>
-                        <p className="text-sm text-[var(--ink-2)] group-hover:text-[#14120A]/80 line-clamp-2 mb-4">
-                          {tool.shortDescription}
-                        </p>
+                      </a>
+                    ) : (
+                      <div
+                        key={tool.id}
+                        className="snap-start shrink-0 w-[78vw] max-w-[280px] p-4 rounded-2xl bg-[var(--bg)] border border-[var(--line)] opacity-65 flex flex-col justify-between select-none"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-3)] mb-2">
+                            <span>STEP 0{i + 1}</span>
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-[var(--ink-2)]">
+                              In Development
+                            </span>
+                          </div>
+                          <div className="font-display font-bold text-[17px] text-[var(--ink)] mb-1.5">
+                            {tool.name}
+                          </div>
+                          <p className="text-sm text-[var(--ink-2)] line-clamp-2 mb-4">
+                            {tool.shortDescription}
+                          </p>
+                        </div>
+                        <div className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--ink-3)]">
+                          <span>Specification Locked</span>
+                        </div>
                       </div>
-                      <div className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[var(--ink)] group-hover:text-[#14120A]">
-                        <span>Open Instrument</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </div>
-                    </a>
-                  ))}
+                    );
+                  })}
                 </SnapRail>
               </div>
 
               {/* TABLET & DESKTOP: 2/4-Col Grid */}
               <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-                {bundleTools.map((tool, i) => (
-                  <a
-                    key={tool.id}
-                    href={tool.path}
-                    onClick={() => recordRecentTool(tool.id)}
-                    className="group p-4 rounded-2xl bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--line)] transition-all flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-3)] group-hover:text-[#14120A]/70 mb-2">
-                        <span>STEP 0{i + 1}</span>
+                {bundleTools.map((tool, i) => {
+                  const isLive = tool.status === 'live';
+                  return isLive ? (
+                    <a
+                      key={tool.id}
+                      href={tool.path}
+                      onClick={() => recordRecentTool(tool.id)}
+                      className="group p-4 rounded-2xl bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--line)] transition-all flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-3)] group-hover:text-[#14120A]/70 mb-2">
+                          <span>STEP 0{i + 1}</span>
+                        </div>
+                        <div className="font-display font-bold text-base text-[var(--ink)] group-hover:text-[#14120A] mb-1.5 group-hover:underline">
+                          {tool.name}
+                        </div>
+                        <p className="text-xs text-[var(--ink-2)] group-hover:text-[#14120A]/80 line-clamp-2 mb-4">
+                          {tool.shortDescription}
+                        </p>
                       </div>
-                      <div className="font-display font-bold text-base text-[var(--ink)] group-hover:text-[#14120A] mb-1.5 group-hover:underline">
-                        {tool.name}
+                      <div className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[var(--ink)] group-hover:text-[#14120A]">
+                        <span>Open Instrument</span>
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                       </div>
-                      <p className="text-xs text-[var(--ink-2)] group-hover:text-[#14120A]/80 line-clamp-2 mb-4">
-                        {tool.shortDescription}
-                      </p>
+                    </a>
+                  ) : (
+                    <div
+                      key={tool.id}
+                      className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--line)] opacity-65 flex flex-col justify-between select-none"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-3)] mb-2">
+                          <span>STEP 0{i + 1}</span>
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-[var(--ink-2)]">
+                            In Development
+                          </span>
+                        </div>
+                        <div className="font-display font-bold text-base text-[var(--ink)] mb-1.5">
+                          {tool.name}
+                        </div>
+                        <p className="text-xs text-[var(--ink-2)] line-clamp-2 mb-4">
+                          {tool.shortDescription}
+                        </p>
+                      </div>
+                      <div className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--ink-3)]">
+                        <span>Specification Locked</span>
+                      </div>
                     </div>
-                    <div className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[var(--ink)] group-hover:text-[#14120A]">
-                      <span>Open Instrument</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                    </div>
-                  </a>
-                ))}
+                  );
+                })}
               </div>
             </div>
           );

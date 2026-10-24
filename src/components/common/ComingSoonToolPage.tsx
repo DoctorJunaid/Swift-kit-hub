@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Breadcrumbs } from './Breadcrumbs';
 import { CATEGORIES, ToolItem } from '../../config/categories';
 import { ArrowLeft, Clock, Bell, Check, ExternalLink } from 'lucide-react';
@@ -11,6 +11,16 @@ interface ComingSoonToolPageProps {
 export const ComingSoonToolPage: React.FC<ComingSoonToolPageProps> = ({ tool, categorySlug }) => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+
+  useEffect(() => {
+    let meta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'robots';
+      document.head.appendChild(meta);
+    }
+    meta.content = 'noindex, nofollow';
+  }, []);
 
   const category = CATEGORIES.find(c => c.slug === categorySlug) || CATEGORIES[0];
   const liveTools = category.tools.filter(t => t.status === 'live');

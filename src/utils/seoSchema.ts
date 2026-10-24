@@ -171,6 +171,14 @@ export function syncDocumentHeadForPath(currentPath: string) {
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', description);
 
+  // Set robots meta: noindex, nofollow for any unreleased/coming-soon tool placeholder
+  const isComingSoon = matchedTool ? matchedTool.status !== 'live' : false;
+  if (isComingSoon) {
+    setMeta('name', 'robots', 'noindex, nofollow');
+  } else {
+    setMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+  }
+
   // Update <link rel="canonical">
   let canonicalEl = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
   if (!canonicalEl) {

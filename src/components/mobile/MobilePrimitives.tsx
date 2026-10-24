@@ -237,21 +237,33 @@ export const CategoryBottomSheet: React.FC<CategoryBottomSheetProps> = ({
                 key={tool.id}
                 className="relative min-h-[56px] px-3.5 py-2.5 rounded-[14px] bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors group"
               >
-                <a
-                  href={tool.path}
-                  onClick={() => {
-                    recordRecentTool(tool.id);
-                    onClose();
-                  }}
-                  className="min-w-0 flex-1 after:absolute after:inset-0 after:z-10"
-                >
-                  <div className="font-display font-bold text-[15px] text-[var(--ink)] group-hover:text-[#14120A] truncate">
-                    {tool.name}
+                {isLive ? (
+                  <a
+                    href={tool.path}
+                    onClick={() => {
+                      recordRecentTool(tool.id);
+                      onClose();
+                    }}
+                    className="min-w-0 flex-1 after:absolute after:inset-0 after:z-10"
+                  >
+                    <div className="font-display font-bold text-[15px] text-[var(--ink)] group-hover:text-[#14120A] truncate">
+                      {tool.name}
+                    </div>
+                    <div className="font-mono text-[11px] text-[var(--ink-2)] group-hover:text-[#14120A]/80 truncate mt-0.5">
+                      {tool.formula}
+                    </div>
+                  </a>
+                ) : (
+                  <div className="min-w-0 flex-1 select-none cursor-default">
+                    <div className="font-display font-bold text-[15px] text-[var(--ink-2)] truncate flex items-center gap-2">
+                      <span>{tool.name}</span>
+                      <span className="font-mono text-[9px] px-1.5 py-0.2 rounded-full bg-black/10 dark:bg-white/10 text-[var(--ink-3)] uppercase">Soon</span>
+                    </div>
+                    <div className="font-mono text-[11px] text-[var(--ink-3)] truncate mt-0.5">
+                      Specification In Development
+                    </div>
                   </div>
-                  <div className="font-mono text-[11px] text-[var(--ink-2)] group-hover:text-[#14120A]/80 truncate mt-0.5">
-                    {isLive ? tool.formula : 'Specification Preview'}
-                  </div>
-                </a>
+                )}
 
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
@@ -640,6 +652,7 @@ export const CompactListRow: React.FC<CompactListRowProps> = ({
   onTogglePin,
 }) => {
   const rankFormatted = String(rank).padStart(2, '0');
+  const isLive = tool.status === 'live';
 
   return (
     <div className="touch-press group relative min-h-[74px] px-4 py-3 rounded-[16px] bg-[var(--card-bg)] hover:bg-[#FFC21A] active:bg-[#FFC21A] border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors">
@@ -650,16 +663,20 @@ export const CompactListRow: React.FC<CompactListRowProps> = ({
 
         <div className="min-w-0 flex-1">
           <h3 className="font-display font-bold text-[17px] leading-[1.2] tracking-[-0.02em] text-[var(--ink)] group-hover:text-[#14120A] truncate">
-            <a
-              href={tool.path}
-              onClick={() => recordRecentTool(tool.id)}
-              className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none"
-            >
-              {tool.name}
-            </a>
+            {isLive ? (
+              <a
+                href={tool.path}
+                onClick={() => recordRecentTool(tool.id)}
+                className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none"
+              >
+                {tool.name}
+              </a>
+            ) : (
+              <span className="select-none cursor-default">{tool.name}</span>
+            )}
           </h3>
           <div className="font-mono text-[12px] text-[var(--ink-2)] group-hover:text-[#14120A]/80 truncate mt-0.5 tabular-nums">
-            {tool.formula}
+            {isLive ? tool.formula : 'Specification In Dev'}
           </div>
         </div>
       </div>

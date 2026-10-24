@@ -1191,13 +1191,17 @@ const HighEndMultiColorToolCard: React.FC<HighEndMultiColorToolCardProps> = ({
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between text-left">
         <div>
           <h3 className="font-display font-bold text-[18px] sm:text-[19px] leading-[1.22] tracking-[-0.02em] text-[var(--ink)] group-hover/card:text-[#FFC21A] transition-colors line-clamp-2">
-            <a
-              href={tool.path}
-              onClick={() => recordRecentTool(tool.id)}
-              className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none"
-            >
-              {tool.name}
-            </a>
+            {isLive ? (
+              <a
+                href={tool.path}
+                onClick={() => recordRecentTool(tool.id)}
+                className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none"
+              >
+                {tool.name}
+              </a>
+            ) : (
+              <span className="select-none cursor-default">{tool.name}</span>
+            )}
           </h3>
 
           <p className="text-xs text-[var(--ink-2)] font-normal leading-relaxed mt-1.5 line-clamp-2">
@@ -1205,18 +1209,24 @@ const HighEndMultiColorToolCard: React.FC<HighEndMultiColorToolCardProps> = ({
           </p>
         </div>
 
-        {/* Formula Chip + Interactive Arrow Button */}
+        {/* Formula Chip + Interactive Arrow Button or Soon Pill */}
         <div className="mt-4 pt-3 border-t border-[var(--line)] flex items-center justify-between gap-2">
           <code className="flex-1 min-w-0 truncate px-2.5 py-1 rounded-[8px] bg-[var(--surface-2)] font-mono text-[11px] font-medium text-[var(--ink-2)] border border-[var(--line)] tabular-nums">
-            {tool.formula}
+            {isLive ? tool.formula : 'Specification Locked'}
           </code>
 
-          <span
-            aria-hidden="true"
-            className="w-8 h-8 rounded-full bg-[var(--surface-2)] group-hover/card:bg-[#111113] group-hover/card:text-[#FFC21A] text-[var(--ink)] flex items-center justify-center transition-all duration-300 ease-[var(--ease-out)] group-hover/card:rotate-45 shrink-0"
-          >
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </span>
+          {isLive ? (
+            <span
+              aria-hidden="true"
+              className="w-8 h-8 rounded-full bg-[var(--surface-2)] group-hover/card:bg-[#111113] group-hover/card:text-[#FFC21A] text-[var(--ink)] flex items-center justify-center transition-all duration-300 ease-[var(--ease-out)] group-hover/card:rotate-45 shrink-0"
+            >
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </span>
+          ) : (
+            <span className="px-2.5 py-1 rounded-full bg-[var(--surface-2)] font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-3)] shrink-0 select-none">
+              Soon
+            </span>
+          )}
         </div>
       </div>
     </article>

@@ -306,16 +306,24 @@ function generateCategoryStaticContent(cat, categoryTools) {
                     </span>
                   </div>
                   <h3 class="font-display font-bold text-xl text-[var(--ink)] tracking-tight mb-2">
-                    <a href="${tool.path}" class="hover:text-[#FFC21A] transition-colors">${tool.name}</a>
+                    ${tool.status === 'live'
+                      ? `<a href="${tool.path}" class="hover:text-[#FFC21A] transition-colors">${tool.name}</a>`
+                      : `<span class="cursor-default select-none">${tool.name}</span>`
+                    }
                   </h3>
                   <p class="text-xs text-[var(--ink-2)] leading-relaxed font-normal mb-4">${tool.description}</p>
                 </div>
                 <div class="pt-4 border-t border-[var(--line)] flex items-center justify-between">
                   <span class="font-mono text-[10px] text-[var(--ink-3)] truncate max-w-[160px]">${tool.keywords?.[0] || 'Client-Side'}</span>
-                  <a href="${tool.path}" class="font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] inline-flex items-center gap-1 transition-colors">
-                    <span>${tool.status === 'live' ? 'Launch Tool' : 'View Tool'}</span>
-                    <span>→</span>
-                  </a>
+                  ${tool.status === 'live'
+                    ? `<a href="${tool.path}" class="font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] inline-flex items-center gap-1 transition-colors">
+                        <span>Launch Tool</span>
+                        <span>→</span>
+                      </a>`
+                    : `<span class="font-mono text-xs font-medium text-[var(--ink-3)] inline-flex items-center gap-1 select-none">
+                        <span>Coming Soon</span>
+                      </span>`
+                  }
                 </div>
               </div>
             `).join('')}

@@ -782,12 +782,8 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
           const kicker = getToolKicker(tool, index);
           const isLive = tool.status === 'live';
 
-          return (
-            <a
-              key={tool.id}
-              href={tool.path}
-              className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[30px] sm:rounded-[34px] bg-gradient-to-br ${theme.gradient} border ${theme.border} min-h-[440px] sm:min-h-[460px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left cursor-pointer no-underline block`}
-            >
+          const cardContent = (
+            <>
               {/* Ambient Soft Glow Behind Card */}
               <div className={`absolute -top-14 -right-14 w-44 h-44 rounded-full ${theme.glow} blur-2xl pointer-events-none`} />
 
@@ -798,10 +794,14 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
                     {kicker}
                   </span>
                   <div className="flex items-center space-x-2">
-                    {isLive && (
+                    {isLive ? (
                       <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 text-[9px] font-bold">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                         <span>Live</span>
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-white/10 text-white/70 text-[9px] font-mono font-semibold uppercase">
+                        Coming Soon
                       </span>
                     )}
                     <span className="text-[11px] font-mono font-bold text-white/50">
@@ -810,7 +810,7 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
                   </div>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug group-hover:underline">
+                <h3 className={`text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug ${isLive ? 'group-hover:underline' : ''}`}>
                   {tool.name}
                 </h3>
 
@@ -820,20 +820,45 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
               </div>
 
               {/* Center Section: Tactile 3D SVG Artwork with Hover Motion */}
-              <div className="my-5 flex items-center justify-center relative z-10 transform group-hover:scale-105 transition-transform duration-300">
+              <div className={`my-5 flex items-center justify-center relative z-10 transform ${isLive ? 'group-hover:scale-105' : ''} transition-transform duration-300`}>
                 <ToolArtwork toolId={tool.id} categoryId={category.id} />
               </div>
 
-              {/* Bottom Section: High-Contrast White Pill CTA Button (Kraving-Style) */}
+              {/* Bottom Section: High-Contrast White Pill CTA Button or Coming Soon notice */}
               <div className="relative z-10 pt-2">
-                <div
-                  className="w-full py-3.5 px-6 rounded-full bg-white text-slate-900 group-hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-md group-hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 group-hover:shadow-white/20"
-                >
-                  <span>{isLive ? 'Launch Calculator' : 'Launch Tool'}</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </div>
+                {isLive ? (
+                  <div
+                    className="w-full py-3.5 px-6 rounded-full bg-white text-slate-900 group-hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-md group-hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 group-hover:shadow-white/20"
+                  >
+                    <span>Launch Calculator</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                ) : (
+                  <div
+                    className="w-full py-3 px-6 rounded-full bg-black/25 text-white/80 font-mono text-[11px] font-semibold flex items-center justify-center select-none"
+                  >
+                    <span>Coming Soon • In Development</span>
+                  </div>
+                )}
               </div>
+            </>
+          );
+
+          return isLive ? (
+            <a
+              key={tool.id}
+              href={tool.path}
+              className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[30px] sm:rounded-[34px] bg-gradient-to-br ${theme.gradient} border ${theme.border} min-h-[440px] sm:min-h-[460px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left cursor-pointer no-underline block`}
+            >
+              {cardContent}
             </a>
+          ) : (
+            <div
+              key={tool.id}
+              className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[30px] sm:rounded-[34px] bg-gradient-to-br ${theme.gradient} border ${theme.border} min-h-[440px] sm:min-h-[460px] shadow-lg opacity-85 overflow-hidden text-left cursor-default select-none block`}
+            >
+              {cardContent}
+            </div>
           );
         })}
       </div>

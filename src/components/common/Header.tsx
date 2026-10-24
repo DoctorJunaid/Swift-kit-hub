@@ -247,17 +247,27 @@ export const Header: React.FC<HeaderProps> = ({
                                 </span>
                               </a>
                               <ul className="space-y-1">
-                                {top3.map((tool) => (
-                                  <li key={tool.id}>
-                                    <a
-                                      href={tool.path}
-                                      onClick={() => setIsMegaOpen(false)}
-                                      className="flex items-center justify-between gap-1 text-[11px] text-[#F3F2EE]/70 hover:text-white py-0.5 rounded transition-colors truncate"
-                                    >
-                                      <span className="truncate">{tool.name.replace(' Calculator', '')}</span>
-                                    </a>
-                                  </li>
-                                ))}
+                                {top3.map((tool) => {
+                                  const isLive = tool.status === 'live';
+                                  return (
+                                    <li key={tool.id}>
+                                      {isLive ? (
+                                        <a
+                                          href={tool.path}
+                                          onClick={() => setIsMegaOpen(false)}
+                                          className="flex items-center justify-between gap-1 text-[11px] text-[#F3F2EE]/70 hover:text-white py-0.5 rounded transition-colors truncate"
+                                        >
+                                          <span className="truncate">{tool.name.replace(' Calculator', '')}</span>
+                                        </a>
+                                      ) : (
+                                        <div className="flex items-center justify-between gap-1 text-[11px] text-[#F3F2EE]/40 py-0.5 select-none cursor-default truncate">
+                                          <span className="truncate">{tool.name.replace(' Calculator', '')}</span>
+                                          <span className="font-mono text-[9px] px-1 py-0.2 rounded bg-white/10 text-white/50 shrink-0">Soon</span>
+                                        </div>
+                                      )}
+                                    </li>
+                                  );
+                                })}
                               </ul>
                             </div>
                           </div>
@@ -334,28 +344,38 @@ export const Header: React.FC<HeaderProps> = ({
                   <span className="font-mono text-[10px] text-[#FFC21A]">{pinnedTools.length} saved</span>
                 </div>
                 <div className="space-y-1 max-h-64 overflow-y-auto">
-                  {pinnedTools.map((t) => (
-                    <div
-                      key={t.id}
-                      className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-[12px] hover:bg-white/[0.07] transition-colors"
-                    >
-                      <a
-                        href={t.path}
-                        onClick={() => setIsPinsOpen(false)}
-                        className="flex items-center gap-2 text-xs text-white font-medium truncate flex-1 min-h-[40px]"
+                  {pinnedTools.map((t) => {
+                    const isLive = t.status === 'live';
+                    return (
+                      <div
+                        key={t.id}
+                        className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-[12px] hover:bg-white/[0.07] transition-colors"
                       >
-                        <span className="truncate">{t.name}</span>
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => setPinnedIds(togglePinnedToolId(t.id))}
-                        className="text-[#8C8A83] hover:text-white p-1 cursor-pointer"
-                        title="Unpin"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </div>
-                  ))}
+                        {isLive ? (
+                          <a
+                            href={t.path}
+                            onClick={() => setIsPinsOpen(false)}
+                            className="flex items-center gap-2 text-xs text-white font-medium truncate flex-1 min-h-[40px]"
+                          >
+                            <span className="truncate">{t.name}</span>
+                          </a>
+                        ) : (
+                          <div className="flex items-center justify-between gap-2 text-xs text-white/45 font-medium truncate flex-1 min-h-[40px] select-none cursor-default">
+                            <span className="truncate">{t.name}</span>
+                            <span className="font-mono text-[9px] px-1.5 py-0.5 rounded-full bg-white/10 text-white/50">Soon</span>
+                          </div>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setPinnedIds(togglePinnedToolId(t.id))}
+                          className="text-[#8C8A83] hover:text-white p-1 cursor-pointer"
+                          title="Unpin"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             )}
