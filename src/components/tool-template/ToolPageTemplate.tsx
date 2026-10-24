@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { RouteDefinition } from '../../config/routesData';
-import { RotateCcw, Share2, MoreHorizontal, Check, Lock, ShieldCheck } from 'lucide-react';
+import { RotateCcw, Share2, MoreHorizontal, Check, ShieldCheck } from 'lucide-react';
 import { CalculationMode } from '../../stores/roasStore';
 
 interface ToolPageTemplateProps {
@@ -60,10 +60,6 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <nav className="font-mono text-[11px] sm:text-[12px] text-[var(--ink-3)] truncate" aria-label="Breadcrumb">
                 <a href="/" className="hover:underline">Home</a> &gt; <a href="/category/marketing-advertising-calculators" className="hover:underline">Marketing &amp; Ads</a> &gt; <span className="text-[var(--ink)] font-medium">{route.shortTitle || 'ROAS Calculator'}</span>
               </nav>
-              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--surface-2)] border border-[var(--line)] font-mono text-[10px] font-bold text-[#12B76A]">
-                <Lock className="w-2.5 h-2.5" />
-                <span>0 KB CLOUD</span>
-              </span>
             </div>
 
             <h1 className="font-display font-extrabold text-[19px] sm:text-[28px] lg:text-[32px] text-[var(--ink)] tracking-[-0.035em] leading-[1.05] truncate">
