@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   RoasDerivedOutputs,
   formatCurrencySafe,
   formatMultiplierSafe,
 } from '../../stores/roasStore';
 import { ChevronDown, ChevronUp } from 'lucide-react';
+import { useStickyHudScroll } from './useStickyHudScroll';
 
 interface ResultHudProps {
   derived: RoasDerivedOutputs;
@@ -13,8 +14,13 @@ interface ResultHudProps {
 
 export const ResultHud: React.FC<ResultHudProps> = ({ derived, currencySymbol = '$' }) => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
-  const [isVisible, setIsVisible] = useState<boolean>(true);
-  const lastScrollY = useRef<number>(0);
+  const { isVisible, isHeaderHidden } = useStickyHudScroll();
+
+  useEffect(() => {
+    if (!isVisible) {
+      setIsExpanded(false);
+    }
+  }, [isVisible]);
 
   const { netProfitPerOrder, breakEvenRoas, currentRoas, currentPoas, contributionMargin, targetCpa } = derived;
 
@@ -33,32 +39,12 @@ export const ResultHud: React.FC<ResultHudProps> = ({ derived, currencySymbol = 
     statusText = 'Break-Even';
   }
 
-  // Scroll listener: slide up on scroll down, slide down on scroll up
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY <= 40) {
-        setIsVisible(true);
-      } else if (currentScrollY > lastScrollY.current + 8) {
-        // Scrolling down -> animate up
-        setIsVisible(false);
-        setIsExpanded(false);
-      } else if (currentScrollY < lastScrollY.current - 8) {
-        // Scrolling up -> animate back down
-        setIsVisible(true);
-      }
-      lastScrollY.current = currentScrollY;
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   const formattedProfit = formatCurrencySafe(netProfitPerOrder, currencySymbol);
 
   return (
     <div
-      className={`lg:hidden sticky top-[56px] z-40 w-full bg-[#111113]/95 text-white backdrop-blur-md border-b border-white/10 shadow-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      style={{ top: isHeaderHidden ? '0px' : 'var(--header-offset, 56px)' }}
+      className={`lg:hidden sticky z-40 w-full bg-[#111113]/95 text-white backdrop-blur-md border-b border-white/10 shadow-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
       }`}
     >

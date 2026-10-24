@@ -207,6 +207,9 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           {analysisTabs}
         </section>
 
+        {/* Sentinel boundary marking the end of calculator inputs and outputs (HUD disappears past this point) */}
+        <div id="calculator-workbench-boundary" className="w-full h-px pointer-events-none" aria-hidden="true" />
+
         {/* Recommended Tools Rail (Slim cards) */}
         {recommendedRail && (
           <section aria-label="Recommended Media Stack" className="w-full">

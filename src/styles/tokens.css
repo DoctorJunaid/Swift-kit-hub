@@ -38,8 +38,9 @@
   --r-row: 12px;      /* tool rows, chips with content */
   --r-pill: 999px;    /* tags, pills, buttons */
 
-  /* Header height for sticky FilterBar */
+  /* Header height for sticky FilterBar & Mobile HUD offset */
   --header-h: 56px;
+  --header-offset: 56px;
 
   /* Neutrals (Light Theme Default — Warm Paper Workbench) */
   --bg:            #F7F6F2;
@@ -106,6 +107,10 @@
   /* Easing */
   --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
   --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root[data-header-hidden="true"] {
+  --header-offset: 0px;
 }
 
 @media (min-width: 768px) {

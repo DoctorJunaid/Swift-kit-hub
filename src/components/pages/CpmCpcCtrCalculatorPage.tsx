@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
+import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
 import { NumberField } from '../tool-template/NumberField';
 import { KpiTile } from '../tool-template/KpiTile';
 import { InsightBanner } from '../tool-template/InsightBanner';
@@ -154,9 +155,14 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
   const [copiedBrief, setCopiedBrief] = useState<boolean>(false);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<'funnel' | 'benchmarks' | 'matrix' | 'scale'>('funnel');
-  const [isHudVisible, setIsHudVisible] = useState<boolean>(true);
+  const { isVisible: isHudVisible, isHeaderHidden } = useStickyHudScroll();
   const [isHudExpanded, setIsHudExpanded] = useState<boolean>(false);
-  const lastScrollY = useRef<number>(0);
+
+  useEffect(() => {
+    if (!isHudVisible) {
+      setIsHudExpanded(false);
+    }
+  }, [isHudVisible]);
 
   // Apply channel preset
   const handleSelectPreset = (preset: ChannelPreset) => {
@@ -215,25 +221,6 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
       setDirectOrders(metrics.orders);
     }
   };
-
-  // Mobile HUD scroll listener (sticky top-[56px] below navbar)
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY <= 40) {
-        setIsHudVisible(true);
-      } else if (currentScrollY > lastScrollY.current + 8) {
-        setIsHudVisible(false);
-        setIsHudExpanded(false);
-      } else if (currentScrollY < lastScrollY.current - 8) {
-        setIsHudVisible(true);
-      }
-      lastScrollY.current = currentScrollY;
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Copy plan summary
   const handleCopyPlan = () => {
@@ -956,10 +943,11 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
     </div>
   );
 
-  // 5. Sticky Mobile HUD Component (Pinned right under navbar on <1024px)
+  // 5. Sticky Mobile HUD Component (Pinned right under navbar, snaps to top-0 when scrolled down)
   const stickyHud = (
     <div
-      className={`lg:hidden sticky top-[56px] z-40 w-full bg-[#111113]/95 text-white backdrop-blur-md border-b border-white/10 shadow-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      style={{ top: isHeaderHidden ? '0px' : 'var(--header-offset, 56px)' }}
+      className={`lg:hidden sticky z-40 w-full bg-[#111113]/95 text-white backdrop-blur-md border-b border-white/10 shadow-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isHudVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
       }`}
     >

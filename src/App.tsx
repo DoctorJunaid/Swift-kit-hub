@@ -406,6 +406,18 @@ export const App: React.FC = () => {
         <main className="flex-1 w-full">
           <RoasCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
+      ) : activeRoute.slug === 'break-even-roas-calculator' ? (
+        <main className="flex-1 w-full">
+          <BreakEvenCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'cpm-cpc-ctr-calculator' ? (
+        <main className="flex-1 w-full">
+          <CpmCpcCtrCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'meta-ads-profit-calculator' ? (
+        <main className="flex-1 w-full">
+          <MetaAdsProfitCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
       ) : (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">
           {matchedCategory ? (
@@ -415,12 +427,6 @@ export const App: React.FC = () => {
               tool={comingSoonMatch.tool}
               categorySlug={comingSoonMatch.categorySlug}
             />
-          ) : activeRoute.slug === 'cpm-cpc-ctr-calculator' ? (
-            <CpmCpcCtrCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
-          ) : activeRoute.slug === 'meta-ads-profit-calculator' ? (
-            <MetaAdsProfitCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
-          ) : activeRoute.slug === 'break-even-roas-calculator' ? (
-            <BreakEvenCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'product-margin-calculator' ? (
             <ProductMarginCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'compare-platform-fees' ? (

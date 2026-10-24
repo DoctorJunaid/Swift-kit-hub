@@ -78,15 +78,15 @@ export const Header: React.FC<HeaderProps> = ({
     return () => window.removeEventListener('swiftkithub-pins-updated', syncPins);
   }, []);
 
-  // Scroll behavior: on mobile (<768px) hide on scroll down & reveal on scroll up (250ms); on desktop shrink smoothly
+  // Scroll behavior: on mobile/tablet (<1024px) hide on scroll down & reveal on scroll up (250ms); on desktop shrink smoothly
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
       setIsCompact(y > 24);
-      if (window.innerWidth < 768 && !isMobileOpen) {
-        if (y > 140 && y > lastScrollY.current + 10) {
+      if (window.innerWidth < 1024 && !isMobileOpen) {
+        if (y > 40 && y > lastScrollY.current + 4) {
           setIsHidden(true);
-        } else if (y < lastScrollY.current - 6 || y <= 80) {
+        } else if (y < lastScrollY.current - 4 || y <= 40) {
           setIsHidden(false);
         }
       } else {
@@ -97,6 +97,21 @@ export const Header: React.FC<HeaderProps> = ({
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [isMobileOpen]);
+
+  // Sync data-header-hidden attribute on root document and broadcast visibility event for sticky HUDs
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.dataset.headerHidden = isHidden ? 'true' : 'false';
+      window.dispatchEvent(
+        new CustomEvent('swiftkithub-header-visibility', { detail: { hidden: isHidden } })
+      );
+    }
+    return () => {
+      if (typeof document !== 'undefined') {
+        document.documentElement.dataset.headerHidden = 'false';
+      }
+    };
+  }, [isHidden]);
 
   // Close dropdowns on outside click
   useEffect(() => {
