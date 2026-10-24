@@ -15,7 +15,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
 
-  const { workedExample, feeScheduleTable, tacticsList, faqs } = route;
+  const { workedExample, feeScheduleTable, tacticsList, faqs } = route || {};
 
   return (
     <div className="mt-12 space-y-10">

@@ -20,17 +20,21 @@
   --gutter: 16px;
   --gutter-md: 24px;
   --gutter-lg: 40px;
+  --container: 1280px;
   --section-y: 56px;
   --section-y-md: 88px;
   --card-pad: 16px;
   --card-pad-lg: 24px;
   --tap: 44px;
   --topbar-h: 56px;
+  --titlebar-h: 56px;
+  --hud-h: 68px;
   --tabbar-h: 60px;
 
   /* Radii: Mobile-first adaptive */
   --r-card: 20px;     /* phone cards (24px on >=768px) */
   --r-inner: 14px;    /* inner panels (16px on >=768px) */
+  --r-input: 12px;    /* numeric & form inputs */
   --r-row: 12px;      /* tool rows, chips with content */
   --r-pill: 999px;    /* tags, pills, buttons */
 
@@ -64,9 +68,16 @@
   /* Status */
   --live:          #12B76A;
   --live-bg:       rgba(18, 183, 106, 0.14);
+  --profit:        #12B76A;
+  --profit-bg:     rgba(18, 183, 106, 0.12);
   --warn:          #F79009;
+  --breakeven:     #F79009;
+  --breakeven-bg:  rgba(247, 144, 9, 0.14);
   --loss:          #F04438;
+  --loss-bg:       rgba(240, 68, 56, 0.12);
   --focus:         #3B6BFF;
+  --brand:         #FFC21A;
+  --brand-ink:     #14120A;
 
   /* Dark Chrome (Header, Footer, Sandbox) */
   --chrome:        #111113;
