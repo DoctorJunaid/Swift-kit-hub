@@ -5,7 +5,6 @@ interface KpiTileProps {
   value: string;
   subnote: string;
   formula: string;
-  accentColor?: string; // e.g. '#12B76A' or '#F04438' or '#F79009'
   tooltipText?: string;
 }
 
@@ -14,15 +13,13 @@ export const KpiTile: React.FC<KpiTileProps> = ({
   value,
   subnote,
   formula,
-  accentColor = '#FFC21A',
   tooltipText,
 }) => {
   const [showTooltip, setShowTooltip] = useState<boolean>(false);
 
   return (
     <div
-      className="relative flex flex-col justify-between p-3 sm:p-3.5 h-[88px] rounded-[14px] bg-[var(--surface-2)] border border-[var(--line)] shadow-2xs text-left group transition-all hover:border-[var(--line-strong)]"
-      style={{ borderLeftWidth: '3px', borderLeftColor: accentColor }}
+      className="relative flex flex-col justify-between p-3.5 sm:p-4 min-h-[92px] rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] hover:border-[var(--line-strong)] shadow-2xs text-left group transition-all cursor-default select-none"
       onMouseEnter={() => setShowTooltip(true)}
       onMouseLeave={() => setShowTooltip(false)}
       onClick={() => setShowTooltip(!showTooltip)}
@@ -37,18 +34,18 @@ export const KpiTile: React.FC<KpiTileProps> = ({
         {value}
       </div>
 
-      <div className="text-[11px] text-[var(--ink-2)] truncate font-normal">
+      <div className="font-mono text-[10px] sm:text-[11px] text-[var(--ink-2)] truncate font-medium">
         {subnote}
       </div>
 
-      {/* Floating Formula Tooltip on hover/tap */}
+      {/* Floating Formula Tooltip on hover/tap matching Home Page dark card */}
       {showTooltip && (
-        <div className="absolute left-0 bottom-full mb-1.5 w-52 p-2.5 rounded-[12px] bg-[#111113] text-white text-[11px] shadow-xl z-30 pointer-events-none animate-in fade-in duration-150">
+        <div className="absolute left-0 bottom-full mb-1.5 w-56 p-3 rounded-[14px] bg-[#111113] text-white text-[11px] shadow-2xl z-30 pointer-events-none animate-in fade-in zoom-in-95 duration-100 border border-white/10">
           <div className="font-mono text-[9px] text-[#FFC21A] font-bold uppercase tracking-wider mb-0.5">
-            Formula Definition
+            Deterministic Formula
           </div>
-          <div className="font-mono text-white/90 font-medium">{formula}</div>
-          {tooltipText && <div className="text-white/70 text-[10px] mt-1">{tooltipText}</div>}
+          <div className="font-mono text-white/90 font-bold">{formula}</div>
+          {tooltipText && <div className="text-white/70 text-[10px] mt-1 leading-snug">{tooltipText}</div>}
         </div>
       )}
     </div>

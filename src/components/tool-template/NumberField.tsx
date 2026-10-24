@@ -40,7 +40,6 @@ export const NumberField: React.FC<NumberFieldProps> = ({
   }, [value, isFocused]);
 
   const parseCleanNumber = (val: string): number => {
-    // Forgiving parsing: strip commas, currency symbols, percent signs, and spaces
     const clean = val.replace(/[^0-9.-]/g, '');
     const parsed = parseFloat(clean);
     return isNaN(parsed) ? 0 : parsed;
@@ -92,20 +91,23 @@ export const NumberField: React.FC<NumberFieldProps> = ({
   };
 
   return (
-    <div className={`flex flex-col text-left group ${className}`}>
-      <label htmlFor={id} className="text-[12px] sm:text-[12.5px] font-semibold text-[var(--ink)] mb-1 truncate block">
+    <div className={`flex flex-col text-left group min-w-0 ${className}`}>
+      <label
+        htmlFor={id}
+        className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--ink-2)] mb-1 truncate block"
+      >
         {label}
       </label>
 
       <div
-        className={`relative flex items-center h-12 sm:h-11 rounded-[12px] bg-[var(--surface)] border transition-all ${
+        className={`relative flex items-center h-11 sm:h-12 rounded-[14px] bg-[var(--surface-2)] border transition-all ${
           isFocused
-            ? 'border-[var(--brand)] ring-2 ring-[var(--brand)]/20 shadow-xs'
-            : 'border-[var(--line-strong)] hover:border-[var(--ink-2)]'
+            ? 'bg-[var(--surface)] border-[#FFC21A] ring-2 ring-[#FFC21A]/20 shadow-xs'
+            : 'border-[var(--line)] hover:border-[var(--line-strong)]'
         }`}
       >
         {prefix && (
-          <span className="pl-3 pr-1 text-sm font-mono font-medium text-[var(--ink-3)] select-none">
+          <span className="pl-3 pr-1 font-mono text-xs sm:text-sm font-semibold text-[var(--ink-3)] select-none shrink-0">
             {prefix}
           </span>
         )}
@@ -121,23 +123,23 @@ export const NumberField: React.FC<NumberFieldProps> = ({
           onFocus={handleFocus}
           onBlur={handleBlur}
           onKeyDown={handleKeyDown}
-          className="w-full h-full bg-transparent font-mono text-[16px] font-medium text-[var(--ink)] px-2.5 focus:outline-none tabular-nums placeholder-[var(--ink-3)]"
+          className="w-full h-full bg-transparent font-mono text-[16px] font-bold text-[var(--ink)] px-2 focus:outline-none tabular-nums placeholder-[var(--ink-3)] min-w-0"
           aria-label={label}
         />
 
         {suffix && (
-          <span className="pr-3 pl-1 text-xs font-mono font-semibold text-[var(--ink-3)] select-none">
+          <span className="pr-3 pl-1 font-mono text-xs font-semibold text-[var(--ink-3)] select-none shrink-0">
             {suffix}
           </span>
         )}
 
-        {/* Custom ± Steppers (Revealed on hover/focus, 32px touch target) */}
-        <div className="flex items-center gap-0.5 pr-1.5 opacity-90 sm:opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+        {/* Custom ± Steppers: Hidden on mobile touch screens to preserve 100% width, revealed on desktop hover */}
+        <div className="hidden sm:flex items-center gap-0.5 pr-1.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity shrink-0">
           <button
             type="button"
             tabIndex={-1}
             onClick={() => applyDelta(-(step || 1))}
-            className="w-7 h-7 sm:w-6 sm:h-6 flex items-center justify-center rounded-[6px] bg-[var(--surface-2)] text-[var(--ink)] hover:bg-[var(--line-strong)] active:scale-95 transition-all cursor-pointer"
+            className="w-6 h-6 flex items-center justify-center rounded-[6px] bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] hover:border-[var(--ink)] active:scale-95 transition-all cursor-pointer shadow-2xs"
             aria-label={`Decrease ${label}`}
           >
             <Minus className="w-3 h-3" />
@@ -146,7 +148,7 @@ export const NumberField: React.FC<NumberFieldProps> = ({
             type="button"
             tabIndex={-1}
             onClick={() => applyDelta(step || 1)}
-            className="w-7 h-7 sm:w-6 sm:h-6 flex items-center justify-center rounded-[6px] bg-[var(--surface-2)] text-[var(--ink)] hover:bg-[var(--line-strong)] active:scale-95 transition-all cursor-pointer"
+            className="w-6 h-6 flex items-center justify-center rounded-[6px] bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] hover:border-[var(--ink)] active:scale-95 transition-all cursor-pointer shadow-2xs"
             aria-label={`Increase ${label}`}
           >
             <Plus className="w-3 h-3" />
@@ -155,7 +157,7 @@ export const NumberField: React.FC<NumberFieldProps> = ({
       </div>
 
       {helpText && (
-        <span className="text-[11px] text-[var(--ink-3)] mt-0.5 truncate block">
+        <span className="font-mono text-[10px] text-[var(--ink-3)] mt-0.5 truncate block">
           {helpText}
         </span>
       )}

@@ -9,7 +9,7 @@ interface LedgerTabProps {
 
 export const LedgerTab: React.FC<LedgerTabProps> = ({ inputs, derived, currencySymbol = '$' }) => {
   const { effectiveAov, cogs, ship, feePercent, feeFixed, referralPercent, refundPercent } = inputs;
-  const { feeAmount, totalPlatformFees, refundDrag, contributionMargin, effectiveCpa, netProfitPerOrder } = derived;
+  const { feeAmount, refundDrag, contributionMargin, effectiveCpa, netProfitPerOrder } = derived;
 
   const rows = [
     {
@@ -83,45 +83,61 @@ export const LedgerTab: React.FC<LedgerTabProps> = ({ inputs, derived, currencyS
           <h3 className="font-display font-bold text-base text-[var(--ink)]">Per-Order Cashflow Ledger</h3>
           <p className="text-xs text-[var(--ink-2)]">Exact 1-unit itemized waterfall from gross checkout to net cash deposit.</p>
         </div>
-        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--profit)] bg-[var(--profit-bg)] px-2.5 py-1 rounded-full border border-[var(--profit)]/20 shrink-0">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-3)] shrink-0">
           100% Itemized
         </span>
       </div>
 
-      <div className="divide-y divide-[var(--line)]">
+      <div className="divide-y divide-[var(--line)] font-mono text-xs">
         {rows.map((row, idx) => {
           const isNet = row.type === 'net';
           const isHighlight = row.type === 'highlight';
-          const isDebit = row.type === 'debit';
-
-          let bgClass = 'hover:bg-[var(--surface-2)]/50';
-          let amountColor = 'text-[var(--ink)]';
 
           if (isHighlight) {
-            bgClass = 'bg-[#111113] text-white rounded-[10px] px-3 my-1';
-            amountColor = 'text-[#FFC21A]';
-          } else if (isNet) {
-            bgClass = row.amount >= 0 ? 'bg-[var(--profit-bg)] rounded-[10px] px-3 mt-1' : 'bg-[var(--loss-bg)] rounded-[10px] px-3 mt-1';
-            amountColor = row.amount >= 0 ? 'text-[var(--profit)]' : 'text-[var(--loss)]';
-          } else if (isDebit) {
-            amountColor = 'text-[var(--loss)]';
+            return (
+              <div
+                key={idx}
+                className="py-3 px-3 my-1 rounded-[12px] bg-[#111113] text-[#FFC21A] flex items-center justify-between gap-3"
+              >
+                <div>
+                  <div className="font-bold text-xs sm:text-sm text-white">{row.label}</div>
+                  <div className="text-[10px] text-white/60 font-sans">{row.note}</div>
+                </div>
+                <div className="font-mono font-extrabold text-sm sm:text-base tabular-nums text-[#FFC21A] shrink-0">
+                  {formatCurrencySafe(row.amount, currencySymbol)}
+                </div>
+              </div>
+            );
+          }
+
+          if (isNet) {
+            const isPos = row.amount >= 0;
+            return (
+              <div
+                key={idx}
+                className="py-3 px-3 mt-1 rounded-[12px] bg-[var(--surface-2)] flex items-center justify-between gap-3 border border-[var(--line)]"
+              >
+                <div>
+                  <div className="font-bold text-xs sm:text-sm text-[var(--ink)]">{row.label}</div>
+                  <div className="text-[10px] text-[var(--ink-3)] font-sans">{row.note}</div>
+                </div>
+                <div className={`font-mono font-black text-sm sm:text-base tabular-nums shrink-0 ${isPos ? 'text-[#12B76A]' : 'text-[#F04438]'}`}>
+                  {row.amount > 0 ? `+${formatCurrencySafe(row.amount, currencySymbol)}` : formatCurrencySafe(row.amount, currencySymbol)}
+                </div>
+              </div>
+            );
           }
 
           return (
             <div
               key={idx}
-              className={`flex items-center justify-between py-2.5 sm:py-3 transition-colors ${bgClass}`}
+              className="py-2.5 px-2 flex items-center justify-between gap-3 hover:bg-[var(--surface-2)]/40 transition-colors"
             >
-              <div className="pr-2 min-w-0">
-                <div className={`font-semibold text-xs sm:text-[13px] truncate ${isHighlight ? 'text-white' : 'text-[var(--ink)]'}`}>
-                  {row.label}
-                </div>
-                <div className={`text-[10px] sm:text-[11px] truncate ${isHighlight ? 'text-white/60' : 'text-[var(--ink-3)]'}`}>
-                  {row.note}
-                </div>
+              <div className="min-w-0">
+                <div className="font-medium text-[var(--ink)] truncate">{row.label}</div>
+                <div className="text-[10px] text-[var(--ink-3)] font-sans truncate">{row.note}</div>
               </div>
-
-              <div className={`font-mono font-bold text-xs sm:text-sm tabular-nums shrink-0 ${amountColor}`}>
+              <div className={`font-mono font-semibold tabular-nums shrink-0 ${row.type === 'debit' ? 'text-[var(--ink-2)]' : 'text-[var(--ink)]'}`}>
                 {row.amount > 0 ? `+${formatCurrencySafe(row.amount, currencySymbol)}` : formatCurrencySafe(row.amount, currencySymbol)}
               </div>
             </div>

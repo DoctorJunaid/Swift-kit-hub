@@ -19,12 +19,12 @@ export const GuideAccordion: React.FC<GuideAccordionProps> = ({
   ];
 
   return (
-    <section className="w-full rounded-[20px] bg-[var(--surface)] border border-[var(--line-strong)] shadow-card overflow-hidden text-left">
+    <section className="w-full rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card overflow-hidden text-left">
       {/* Header & TL;DR Box (Always Visible) */}
-      <div className="p-5 sm:p-6 pb-4">
+      <div className="p-5 sm:p-7 pb-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[var(--line)]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-[10px] bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-[12px] bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>
@@ -40,7 +40,7 @@ export const GuideAccordion: React.FC<GuideAccordionProps> = ({
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--surface-2)] hover:bg-[var(--line-strong)] text-[var(--ink)] font-mono text-xs font-semibold border border-[var(--line)] transition-all cursor-pointer self-start sm:self-auto shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111113] hover:bg-[#FFC21A] text-[#FFC21A] hover:text-[#14120A] border border-[#111113] hover:border-[#E5CE52] font-mono text-xs font-bold transition-all cursor-pointer self-start sm:self-auto shrink-0 shadow-xs"
             aria-expanded={isOpen}
           >
             <span>{isOpen ? 'Collapse Guide' : 'Read Full Editorial Guide'}</span>

@@ -125,13 +125,13 @@ export const RoasCalculatorPage: React.FC<RoasCalculatorPageProps> = ({
 
   // 1. Inputs Panel Card
   const inputsPanel = (
-    <div className="w-full h-full p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line-strong)] shadow-card flex flex-col justify-between text-left">
+    <div className="w-full h-full p-4 sm:p-6 rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between text-left">
       <div>
         <div className="flex items-center justify-between pb-3 border-b border-[var(--line)] mb-4">
-          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)]">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-2)]">
             1 · ORDER ECONOMICS &amp; AD SPEND
           </span>
-          <span className="font-mono text-[10px] text-[var(--ink-3)]">
+          <span className="font-mono text-[10px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">
             {inputs.mode === 'unit-order' ? 'Single Order Unit Mode' : 'Campaign Totals Mode'}
           </span>
         </div>
@@ -325,35 +325,32 @@ export const RoasCalculatorPage: React.FC<RoasCalculatorPageProps> = ({
 
   // 2. Results Panel Card
   const resultPanel = (
-    <div className="w-full h-full p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line-strong)] shadow-card flex flex-col justify-between text-left">
+    <div className="w-full h-full p-4 sm:p-6 rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between text-left">
       <div>
         {/* Result Hero Headline */}
         <ResultHero derived={derived} currencySymbol={currencySymbol} />
 
         {/* 4 KPI Tiles Grid (1 row desktop, 2x2 phone/tablet) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-4">
           <KpiTile
             label="Break-Even ROAS"
             value={formatMultiplierSafe(derived.breakEvenRoas)}
-            subnote="Kill threshold floor"
+            subnote="Survival floor"
             formula="AOV ÷ Contribution Margin"
-            accentColor="#F04438"
             tooltipText="Minimum ad return needed to avoid losing money."
           />
           <KpiTile
             label="Current ROAS"
             value={formatMultiplierSafe(derived.currentRoas)}
-            subnote={derived.targetRoas ? `Target: ${formatMultiplierSafe(derived.targetRoas)}` : 'Realized ROAS'}
+            subnote={derived.targetRoas ? `Goal: ${formatMultiplierSafe(derived.targetRoas)}` : 'Realized return'}
             formula="AOV ÷ Ad CPA"
-            accentColor="#3B6BFF"
             tooltipText="Current revenue generated per dollar of ad spend."
           />
           <KpiTile
             label="Kill-Point CPA"
             value={formatCurrencySafe(derived.contributionMargin, currencySymbol)}
-            subnote={derived.targetCpa ? `Target: ${formatCurrencySafe(derived.targetCpa, currencySymbol)}` : 'Pre-ad contribution'}
+            subnote={derived.targetCpa ? `Goal: ${formatCurrencySafe(derived.targetCpa, currencySymbol)}` : 'Pre-ad margin'}
             formula="Gross Revenue − COGS − Fees − Ship"
-            accentColor="#F79009"
             tooltipText="Maximum allowable acquisition cost before operating at a loss."
           />
           <KpiTile
@@ -361,7 +358,6 @@ export const RoasCalculatorPage: React.FC<RoasCalculatorPageProps> = ({
             value={formatMultiplierSafe(derived.currentPoas)}
             subnote={derived.currentPoas !== null && derived.currentPoas >= 1.0 ? 'Cash Accretive' : 'Cash Dilutive'}
             formula="Contribution Margin ÷ Ad CPA"
-            accentColor={derived.currentPoas !== null && derived.currentPoas >= 1.0 ? '#12B76A' : '#F04438'}
             tooltipText="Profit On Ad Spend: real cash profit earned per ad dollar."
           />
         </div>
@@ -372,7 +368,7 @@ export const RoasCalculatorPage: React.FC<RoasCalculatorPageProps> = ({
         </div>
 
         {/* Mini Breakdown Summary (4 rows) */}
-        <div className="p-3 sm:p-3.5 rounded-[14px] bg-[var(--surface-2)] border border-[var(--line)] space-y-1.5 font-mono text-xs">
+        <div className="p-3.5 sm:p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] space-y-2 font-mono text-xs">
           <div className="flex items-center justify-between text-[var(--ink-2)]">
             <span>Gross contribution (pre-ads):</span>
             <span className="font-bold text-[var(--ink)]">
@@ -400,12 +396,12 @@ export const RoasCalculatorPage: React.FC<RoasCalculatorPageProps> = ({
         </div>
       </div>
 
-      {/* Primary Actions Row (Brand Yellow Primary) */}
+      {/* Primary Actions Row (Brand Yellow Primary matching Home) */}
       <div className="mt-4 pt-3 border-t border-[var(--line)] flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={handleCopyBrief}
-          className="flex-1 min-h-[44px] px-5 rounded-full bg-[#FFC21A] hover:bg-[#FFB300] text-[#14120A] font-bold text-xs sm:text-[13px] shadow-sm active:scale-95 transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          className="flex-1 min-h-[44px] px-5 rounded-full bg-[#FFC21A] hover:bg-white text-[#14120A] border border-[#E5CE52] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           {copiedBrief ? <Check className="w-4 h-4 text-[#14120A]" /> : <Copy className="w-4 h-4 text-[#14120A]" />}
           <span>{copiedBrief ? 'Executive Brief Copied!' : 'Copy Executive Brief'}</span>
@@ -414,7 +410,7 @@ export const RoasCalculatorPage: React.FC<RoasCalculatorPageProps> = ({
         <button
           type="button"
           onClick={handleCopyLink}
-          className="min-h-[44px] px-4 rounded-full bg-[var(--surface-2)] hover:bg-[var(--line-strong)] text-[var(--ink)] font-mono text-xs font-semibold border border-[var(--line)] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          className="min-h-[44px] px-4 rounded-full bg-[var(--surface-2)] hover:bg-[#111113] hover:text-white text-[var(--ink)] font-mono text-xs font-bold border border-[var(--line)] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
           title="Share calculation link"
         >
           {copiedLink ? <Check className="w-3.5 h-3.5 text-[#12B76A]" /> : <Share2 className="w-3.5 h-3.5" />}
@@ -424,7 +420,7 @@ export const RoasCalculatorPage: React.FC<RoasCalculatorPageProps> = ({
         <button
           type="button"
           onClick={handleDownloadCsv}
-          className="min-h-[44px] px-4 rounded-full bg-[var(--surface-2)] hover:bg-[var(--line-strong)] text-[var(--ink)] font-mono text-xs font-semibold border border-[var(--line)] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          className="min-h-[44px] px-4 rounded-full bg-[var(--surface-2)] hover:bg-[#111113] hover:text-white text-[var(--ink)] font-mono text-xs font-bold border border-[var(--line)] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
           title="Export CSV audit file"
         >
           <Download className="w-3.5 h-3.5" />

@@ -1,109 +1,100 @@
 import React, { useState, useEffect } from 'react';
-import { RoasInputs, RoasDerivedOutputs, BusinessModelPreset } from '../../stores/roasStore';
+import { RoasDerivedOutputs, RoasInputs } from '../../stores/roasStore';
 import { LedgerTab } from './tabs/LedgerTab';
 import { ScenariosTab } from './tabs/ScenariosTab';
 import { TargetsTab } from './tabs/TargetsTab';
 import { ScaleTab } from './tabs/ScaleTab';
 import { ModelsTab } from './tabs/ModelsTab';
-import { FileText, Sliders, Target, TrendingUp, Layers } from 'lucide-react';
+import { Receipt, BarChart3, Target, TrendingUp, Layers } from 'lucide-react';
+
+export type AnalysisTabId = 'ledger' | 'scenarios' | 'targets' | 'scale' | 'models';
 
 interface AnalysisTabsProps {
   inputs: RoasInputs;
   derived: RoasDerivedOutputs;
-  onUpdateTargetMargin: (margin: number) => void;
-  onUpdateMonthlyBudget: (budget: number) => void;
-  onSelectModel: (preset: BusinessModelPreset) => void;
   currencySymbol?: string;
-}
-
-type TabKey = 'ledger' | 'scenarios' | 'targets' | 'scale' | 'models';
-
-interface TabItem {
-  key: TabKey;
-  label: string;
-  icon: React.ReactNode;
-  badge?: string;
+  onUpdateTargetMargin?: (margin: number) => void;
+  onTargetMarginChange?: (margin: number) => void;
+  onUpdateMonthlyBudget?: (budget: number) => void;
+  onScaleOrdersChange?: (orders: number) => void;
+  onSelectModel?: (presetId: string) => void;
+  onSelectModelPreset?: (presetId: string) => void;
 }
 
 export const AnalysisTabs: React.FC<AnalysisTabsProps> = ({
   inputs,
   derived,
-  onUpdateTargetMargin,
-  onUpdateMonthlyBudget,
-  onSelectModel,
   currencySymbol = '$',
+  onUpdateTargetMargin,
+  onTargetMarginChange,
+  onUpdateMonthlyBudget,
+  onScaleOrdersChange,
+  onSelectModel,
+  onSelectModelPreset,
 }) => {
-  const [activeTab, setActiveTab] = useState<TabKey>(() => {
+  const [activeTab, setActiveTab] = useState<AnalysisTabId>('ledger');
+
+  const handleMarginChange = onUpdateTargetMargin || onTargetMarginChange || (() => {});
+  const handleBudgetChange = onUpdateMonthlyBudget || onScaleOrdersChange || (() => {});
+  const handleModelSelect = onSelectModel || onSelectModelPreset || (() => {});
+
+  useEffect(() => {
     if (typeof window !== 'undefined') {
-      const param = new URLSearchParams(window.location.search).get('tab') as TabKey;
-      if (['ledger', 'scenarios', 'targets', 'scale', 'models'].includes(param)) {
-        return param;
-      }
-      const saved = localStorage.getItem('swiftkit_roas_active_tab') as TabKey;
-      if (['ledger', 'scenarios', 'targets', 'scale', 'models'].includes(saved)) {
-        return saved;
+      const params = new URLSearchParams(window.location.search);
+      const urlTab = params.get('tab') as AnalysisTabId | null;
+      if (urlTab && ['ledger', 'scenarios', 'targets', 'scale', 'models'].includes(urlTab)) {
+        setActiveTab(urlTab);
       }
     }
-    return 'ledger';
-  });
+  }, []);
 
-  const handleTabChange = (key: TabKey) => {
-    setActiveTab(key);
+  const handleTabChange = (tabId: AnalysisTabId) => {
+    setActiveTab(tabId);
     if (typeof window !== 'undefined') {
-      try {
-        localStorage.setItem('swiftkit_roas_active_tab', key);
-        const url = new URL(window.location.href);
-        url.searchParams.set('tab', key);
-        window.history.replaceState({}, '', url.toString());
-      } catch {
-        // Ignore
-      }
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', tabId);
+      window.history.replaceState({}, '', url.toString());
     }
   };
 
-  const tabs: TabItem[] = [
-    { key: 'ledger', label: 'Cashflow Ledger', icon: <FileText className="w-3.5 h-3.5" /> },
-    { key: 'scenarios', label: 'ROAS Sensitivity', icon: <Sliders className="w-3.5 h-3.5" />, badge: '5 Tiers' },
-    { key: 'targets', label: 'Margin Cushion', icon: <Target className="w-3.5 h-3.5" /> },
-    { key: 'scale', label: 'Scale Simulator', icon: <TrendingUp className="w-3.5 h-3.5" /> },
-    { key: 'models', label: '2026 Models', icon: <Layers className="w-3.5 h-3.5" /> },
+  const tabs = [
+    { id: 'ledger' as AnalysisTabId, label: 'Ledger Waterfall', icon: <Receipt className="w-3.5 h-3.5" /> },
+    { id: 'scenarios' as AnalysisTabId, label: 'Sensitivity Matrix', icon: <BarChart3 className="w-3.5 h-3.5" /> },
+    { id: 'targets' as AnalysisTabId, label: 'Target Cushion', icon: <Target className="w-3.5 h-3.5" /> },
+    { id: 'scale' as AnalysisTabId, label: 'Scale Simulator', icon: <TrendingUp className="w-3.5 h-3.5" /> },
+    { id: 'models' as AnalysisTabId, label: 'Fee Schedules', icon: <Layers className="w-3.5 h-3.5" /> },
   ];
 
   return (
-    <div className="w-full rounded-[20px] bg-[var(--surface)] border border-[var(--line-strong)] shadow-card overflow-hidden text-left">
-      {/* Sticky Tab Navigation Header */}
-      <div className="sticky top-0 z-20 bg-[var(--surface)] border-b border-[var(--line)] px-4 sm:px-6 pt-3 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
-        <div className="flex items-center gap-1 sm:gap-2">
-          {tabs.map((tab) => {
-            const isActive = activeTab === tab.key;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => handleTabChange(tab.key)}
-                className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 border-b-2 font-mono text-xs sm:text-[13px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                  isActive
-                    ? 'border-[#111113] text-[var(--ink)] font-bold'
-                    : 'border-transparent text-[var(--ink-2)] hover:text-[var(--ink)] hover:border-[var(--line-strong)]'
-                }`}
-              >
-                <span className={isActive ? 'text-[var(--ink)]' : 'text-[var(--ink-3)]'}>{tab.icon}</span>
-                <span>{tab.label}</span>
-                {tab.badge && (
-                  <span className="hidden sm:inline text-[9px] font-mono px-1.5 py-0.2 rounded-full bg-[var(--surface-2)] text-[var(--ink-3)]">
-                    {tab.badge}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
+    <div className="w-full rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card p-4 sm:p-6 text-left">
+      {/* Tab Switcher matching Home Page Segmented Control */}
+      <div className="flex items-center gap-1.5 p-1 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] mb-5 overflow-x-auto no-scrollbar">
+        {tabs.map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => handleTabChange(tab.id)}
+              className={`flex-1 min-w-[130px] sm:min-w-0 py-2 px-3 rounded-[12px] font-mono text-xs font-bold transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 shrink-0 ${
+                isActive
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+              }`}
+            >
+              <span className={isActive ? 'text-[#FFC21A]' : 'text-[var(--ink-3)]'}>
+                {tab.icon}
+              </span>
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Tab Panel Body with Max Height and Smooth Crossfade */}
-      <div className="p-4 sm:p-6 max-h-[520px] overflow-y-auto scroll-smooth">
+      {/* Tab Content Panes (Max height with internal scroll) */}
+      <div className="max-h-[540px] overflow-y-auto pr-1">
         {activeTab === 'ledger' && (
           <LedgerTab inputs={inputs} derived={derived} currencySymbol={currencySymbol} />
         )}
@@ -111,23 +102,13 @@ export const AnalysisTabs: React.FC<AnalysisTabsProps> = ({
           <ScenariosTab derived={derived} currencySymbol={currencySymbol} />
         )}
         {activeTab === 'targets' && (
-          <TargetsTab
-            inputs={inputs}
-            derived={derived}
-            onUpdateTargetMargin={onUpdateTargetMargin}
-            currencySymbol={currencySymbol}
-          />
+          <TargetsTab inputs={inputs} derived={derived} currencySymbol={currencySymbol} onUpdateTargetMargin={handleMarginChange} />
         )}
         {activeTab === 'scale' && (
-          <ScaleTab
-            inputs={inputs}
-            derived={derived}
-            onUpdateMonthlyBudget={onUpdateMonthlyBudget}
-            currencySymbol={currencySymbol}
-          />
+          <ScaleTab inputs={inputs} derived={derived} currencySymbol={currencySymbol} onUpdateMonthlyBudget={handleBudgetChange} />
         )}
         {activeTab === 'models' && (
-          <ModelsTab activeModelId={inputs.activeModelPresetId} onSelectModel={onSelectModel} />
+          <ModelsTab activeModelId={inputs.activeModelPresetId} onSelectModel={handleModelSelect} currencySymbol={currencySymbol} />
         )}
       </div>
     </div>

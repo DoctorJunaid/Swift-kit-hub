@@ -1,6 +1,16 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { RouteDefinition, ALL_ROUTES } from '../../config/routesData';
-import { ChevronDown, CheckCircle2, TrendingUp, HelpCircle, ArrowRight, ArrowUpRight, BookOpen, DollarSign, Calculator, Layers } from 'lucide-react';
+import {
+  ShieldCheck,
+  CheckCircle2,
+  TrendingUp,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Calculator,
+  Layers,
+} from 'lucide-react';
+import { AccordionRow } from '../mobile/MobilePrimitives';
 import { formatCurrency, formatPercent, formatMultiplier } from '../../utils/calculatorMath';
 
 interface BentoSeoSectionProps {
@@ -11,250 +21,298 @@ interface BentoSeoSectionProps {
 export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currencySymbol = '$' }) => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  const toggleFaq = (index: number) => {
-    setOpenFaqIndex(openFaqIndex === index ? null : index);
-  };
-
   const { workedExample, feeScheduleTable, tacticsList, faqs } = route || {};
 
   return (
-    <div className="mt-12 space-y-10">
-      {/* 1. Bento Card: Exact 2026 Fee Schedule & Architecture */}
+    <div className="mt-14 space-y-12 sm:space-y-16 text-left">
+      {/* =====================================================================
+          1. 2026 PLATFORM FEE LEDGER TABLE (Matches Home Page Platform Fee Table)
+      ===================================================================== */}
       {feeScheduleTable && feeScheduleTable.length > 0 && (
-        <div className="bg-surface rounded-2xl border border-border shadow-subtle p-6 sm:p-7">
-          <div className="flex items-center space-x-3 mb-5">
-            <div className="p-2 rounded-xl bg-brand-50 text-brand-700">
-              <BookOpen className="w-5 h-5" />
-            </div>
+        <section className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-[var(--line)]">
             <div>
-              <h2 className="text-base sm:text-lg font-semibold text-slate-900 tracking-tight">
-                Official 2026 Platform Fee Schedule & Take-Rate Breakdown
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#12B76A] mb-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>LAST AUDITED: OCT 2026 • PUBLISHED MERCHANT TERMS</span>
+              </div>
+              <h2 className="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-[var(--ink)] tracking-[-0.035em]">
+                2026 Platform Fee <span className="font-serif italic font-normal">Schedule.</span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 font-light">
-                Referenced from official platform documentation • 100% Client-Side Calculation
-              </p>
             </div>
+            <span className="font-mono text-xs text-[var(--ink-3)] hidden sm:inline">
+              100% Client-Side Reconciliation
+            </span>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse">
-              <thead>
-                <tr className="bg-slate-50/70 text-slate-500 border-b border-border text-[11px] font-medium uppercase tracking-wider">
-                  <th className="py-3 px-4 font-medium">Fee Assessment Type</th>
-                  <th className="py-3 px-4 font-medium">Published Standard Rate</th>
-                  <th className="py-3 px-4 font-medium">Trigger Condition & Scope</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border text-slate-700 text-xs sm:text-sm">
-                {feeScheduleTable.map((fee, idx) => (
-                  <tr key={idx} className="hover:bg-slate-50/50">
-                    <td className="py-3 px-4 font-normal text-slate-800">{fee.feeType}</td>
-                    <td className="py-3 px-4 font-medium text-brand-700 tabular-nums">
-                      <span className="bg-brand-50/70 border border-brand-200/60 px-2.5 py-1 rounded-md inline-block">
-                        {fee.rate2026}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 text-slate-500 font-light">{fee.condition}</td>
+          <div className="rounded-[24px] bg-[var(--surface)] border border-[var(--line)] overflow-hidden shadow-card">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-[var(--surface-2)] border-b border-[var(--line)] font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-2)]">
+                    <th className="py-3.5 px-4 sm:px-6">Fee Assessment Type</th>
+                    <th className="py-3.5 px-4 sm:px-6">Standard Rate</th>
+                    <th className="py-3.5 px-4 sm:px-6">Trigger Condition &amp; Scope</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-[var(--line)] text-xs sm:text-sm">
+                  {feeScheduleTable.map((fee, idx) => (
+                    <tr
+                      key={idx}
+                      className="group/fee hover:bg-[#FFC21A] transition-colors duration-150"
+                    >
+                      <td className="py-4 px-4 sm:px-6 font-display font-bold text-[var(--ink)] group-hover/fee:text-[#14120A]">
+                        {fee.feeType}
+                      </td>
+                      <td className="py-4 px-4 sm:px-6 font-mono text-xs font-bold text-[var(--ink)] group-hover/fee:text-[#14120A] tabular-nums">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#FFC21A]/15 text-[var(--ink)] group-hover/fee:bg-[#14120A] group-hover/fee:text-[#FFC21A] font-mono text-xs font-bold tabular-nums transition-colors">
+                          {fee.rate2026}
+                        </span>
+                      </td>
+                      <td className="py-4 px-4 sm:px-6 text-xs text-[var(--ink-2)] group-hover/fee:text-[#14120A]/85">
+                        {fee.condition}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
+        </section>
       )}
 
-      {/* 2. Bento Card: Step-by-Step Worked Mathematical Example */}
+      {/* =====================================================================
+          2. WORKED MATHEMATICAL WALKTHROUGH (Matches Home Page "Why Every Tool Runs Locally")
+      ===================================================================== */}
       {workedExample && (
-        <div className="bg-surface rounded-2xl border border-border shadow-subtle p-6 sm:p-7">
-          <div className="flex items-center space-x-3 mb-5">
-            <div className="p-2 rounded-xl bg-emerald-50 text-emerald-700">
-              <Calculator className="w-5 h-5" />
+        <section className="space-y-5">
+          <div className="pb-3 border-b border-[var(--line)]">
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)] mb-1.5">
+              <Calculator className="w-3.5 h-3.5 text-[#12B76A]" />
+              <span>DETERMINISTIC UNIT ECONOMICS AUDIT</span>
             </div>
-            <div>
-              <h2 className="text-base sm:text-lg font-semibold text-slate-900 tracking-tight">
-                Worked Mathematical Example: Dollar-for-Dollar Walkthrough
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 font-light">
-                Deterministic mathematical audit based on real-world order unit economics
-              </p>
-            </div>
-          </div>
-
-          {/* Quick Summary Pill Row */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mb-6 text-xs sm:text-sm">
-            <div className="p-3.5 bg-slate-50/80 rounded-xl border border-border">
-              <div className="text-xs text-slate-400 font-normal mb-1">Selling Price</div>
-              <div className="font-medium text-slate-900 text-base tabular-nums">{formatCurrency(workedExample.sellingPrice, currencySymbol)}</div>
-            </div>
-            <div className="p-3.5 bg-slate-50/80 rounded-xl border border-border">
-              <div className="text-xs text-slate-400 font-normal mb-1">Fees & Landed COGS</div>
-              <div className="font-medium text-slate-700 text-base tabular-nums">{formatCurrency(workedExample.cogs + workedExample.shipping + workedExample.platformFeeAmount, currencySymbol)}</div>
-            </div>
-            <div className="p-3.5 bg-slate-50/80 rounded-xl border border-border">
-              <div className="text-xs text-slate-400 font-normal mb-1">Break-Even ROAS</div>
-              <div className="font-medium text-brand-600 text-base tabular-nums">{formatMultiplier(workedExample.breakEvenRoas)}</div>
-            </div>
-            <div className="p-3.5 bg-emerald-50/80 rounded-xl border border-emerald-200">
-              <div className="text-xs text-emerald-700 font-normal mb-1">Net Profit</div>
-              <div className="font-medium text-emerald-800 text-base tabular-nums">{formatCurrency(workedExample.netProfit, currencySymbol)} ({formatPercent(workedExample.netMargin)})</div>
-            </div>
-          </div>
-
-          {/* Visual Step Callout Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {workedExample.narrativeSteps.map((step, idx) => (
-              <div key={idx} className="p-4 bg-slate-50/60 rounded-xl border border-border flex flex-col justify-between">
-                <div>
-                  <div className="text-xs font-semibold text-slate-800 uppercase tracking-wide mb-1.5">
-                    {step.step}
-                  </div>
-                  <div className="text-sm font-medium text-brand-700 bg-white px-2.5 py-1 rounded-lg border border-border mb-2.5 inline-block tabular-nums">
-                    {step.math}
-                  </div>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                  {step.explanation}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* 3. Bento Card: 5 Tactics to Improve Net Margin & Lower Break-Even ROAS */}
-      {tacticsList && tacticsList.length > 0 && (
-        <div className="bg-surface rounded-2xl border border-border shadow-subtle p-6 sm:p-7">
-          <div className="flex items-center space-x-3 mb-5">
-            <div className="p-2 rounded-xl bg-brand-50 text-brand-700">
-              <TrendingUp className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base sm:text-lg font-semibold text-slate-900 tracking-tight">
-                5 High-Impact Levers to Protect Margins & Lower Break-Even ROAS
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 font-light">
-                Actionable tactics used by 7-figure e-commerce brands to insulate against ad CPM inflation
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {tacticsList.map((tactic, idx) => (
-              <div key={idx} className="p-4 bg-slate-50/60 rounded-xl border border-border flex flex-col justify-between">
-                <div>
-                  <div className="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium mb-2.5 tabular-nums">
-                    {tactic.metricImpact}
-                  </div>
-                  <h3 className="font-semibold text-slate-900 text-sm tracking-tight mb-2">
-                    {tactic.title}
-                  </h3>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                  {tactic.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* 4. Bento Card: Collapsible FAQ Accordions (100% SEO Indexable) */}
-      <div className="bg-surface rounded-2xl border border-border shadow-subtle p-6 sm:p-7">
-        <div className="flex items-center space-x-3 mb-5">
-          <div className="p-2 rounded-xl bg-slate-100 text-slate-700">
-            <HelpCircle className="w-5 h-5" />
-          </div>
-          <div>
-            <h2 className="text-base sm:text-lg font-semibold text-slate-900 tracking-tight">
-              Frequently Asked Questions & Merchant Economics
+            <h2 className="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-[var(--ink)] tracking-[-0.035em]">
+              Worked Mathematical <span className="font-serif italic font-normal">Walkthrough.</span>
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 font-light">
-              Essential answers regarding 2026 fee policies, ROAS thresholds, and tax compliance
+            <p className="text-xs sm:text-sm text-[var(--ink-2)] mt-1 max-w-2xl">
+              Dollar-for-dollar audit modeling gross checkout, landed supplier COGS, shipping, and payment gateway deductions.
             </p>
           </div>
-        </div>
 
-        <div className="divide-y divide-border border-y border-border">
-          {faqs.map((faq, index) => {
-            const isOpen = openFaqIndex === index;
-            return (
-              <div key={index} className="py-4">
-                <button
-                  onClick={() => toggleFaq(index)}
-                  className="w-full flex items-center justify-between text-left py-1 text-sm sm:text-base font-medium text-slate-900 hover:text-brand-600 transition-colors"
-                  aria-expanded={isOpen}
+          {/* 4 Summary Stat Cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div className="p-4 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] shadow-2xs">
+              <div className="font-mono text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-wider mb-1">
+                Selling Price
+              </div>
+              <div className="font-mono font-extrabold text-lg sm:text-xl text-[var(--ink)] tabular-nums">
+                {formatCurrency(workedExample.sellingPrice, currencySymbol)}
+              </div>
+            </div>
+
+            <div className="p-4 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] shadow-2xs">
+              <div className="font-mono text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-wider mb-1">
+                Landed Sourcing
+              </div>
+              <div className="font-mono font-extrabold text-lg sm:text-xl text-[var(--ink)] tabular-nums">
+                {formatCurrency(workedExample.cogs + workedExample.shipping, currencySymbol)}
+              </div>
+            </div>
+
+            <div className="p-4 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] shadow-2xs">
+              <div className="font-mono text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-wider mb-1">
+                Break-Even Floor
+              </div>
+              <div className="font-mono font-extrabold text-lg sm:text-xl text-[var(--ink)] tabular-nums">
+                {formatMultiplier(workedExample.breakEvenRoas)}
+              </div>
+            </div>
+
+            <div className="p-4 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] shadow-2xs">
+              <div className="font-mono text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-wider mb-1">
+                Net Profit / Unit
+              </div>
+              <div className={`font-mono font-extrabold text-lg sm:text-xl tabular-nums ${workedExample.netProfit >= 0 ? 'text-[#12B76A]' : 'text-[#F04438]'}`}>
+                {formatCurrency(workedExample.netProfit, currencySymbol)}
+              </div>
+            </div>
+          </div>
+
+          {/* 3 Numbered Audit Steps */}
+          {workedExample.steps && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {workedExample.steps.map((step, idx) => (
+                <div
+                  key={idx}
+                  className="p-5 rounded-[18px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between text-left"
                 >
-                  <span className="pr-4">{faq.question}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-brand-600' : ''
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal pr-6 animate-fadeIn">
-                    {faq.answer}
+                  <div>
+                    <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[#111113] inline-block px-2.5 py-0.5 rounded mb-3">
+                      STEP 0{step.stepNumber}
+                    </div>
+                    <h3 className="font-display font-bold text-[16px] text-[var(--ink)] mb-1.5">
+                      {step.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed font-normal">
+                      {step.explanation}
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[var(--line)] font-mono text-xs font-bold text-[var(--ink)] tabular-nums">
+                    {step.mathFormula}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* =====================================================================
+          3. ROAS OPTIMIZATION TACTICS (Matches Home Page "Built for How You Work")
+      ===================================================================== */}
+      {tacticsList && tacticsList.length > 0 && (
+        <section className="space-y-4">
+          <div className="pb-3 border-b border-[var(--line)]">
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)] mb-1.5">
+              <TrendingUp className="w-3.5 h-3.5 text-[#3B6BFF]" />
+              <span>OPERATOR SCALING PLAYBOOK</span>
+            </div>
+            <h2 className="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-[var(--ink)] tracking-[-0.035em]">
+              ROAS Optimization &amp; Scaling <span className="font-serif italic font-normal">Tactics.</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {tacticsList.map((tactic, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-[18px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between text-left"
+              >
+                <div>
+                  <div className="font-mono text-[10px] font-bold text-[#FFC21A] bg-[#111113] inline-block px-2.5 py-0.5 rounded mb-3">
+                    TACTIC 0{idx + 1}
+                  </div>
+                  <h3 className="font-display font-bold text-[16px] text-[var(--ink)] mb-2">
+                    {tactic.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed">
+                    {tactic.description}
+                  </p>
+                </div>
+                {tactic.actionableTakeaway && (
+                  <div className="mt-4 pt-3 border-t border-[var(--line)] font-mono text-xs text-[var(--ink)] font-semibold">
+                    ➔ {tactic.actionableTakeaway}
                   </div>
                 )}
               </div>
-            );
-          })}
-        </div>
-      </div>
+            ))}
+          </div>
+        </section>
+      )}
 
-      {/* 5. Bento Card: Related Calculators & Specialized Suites Internal Linking */}
-      <div className="bg-surface rounded-2xl border border-border shadow-subtle p-6 sm:p-7">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-border">
-          <div className="flex items-center space-x-3">
-            <div className="p-2 rounded-xl bg-brand-50 text-brand-700">
-              <Layers className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base sm:text-lg font-semibold text-slate-900 tracking-tight">
-                Related Calculators &amp; Digital Suites
+      {/* =====================================================================
+          4. FREQUENTLY ASKED QUESTIONS (100% IDENTICAL TO HOMEPAGE FAQ SECTION)
+      ===================================================================== */}
+      {faqs && faqs.length > 0 && (
+        <section className="pt-10 sm:pt-14 border-t border-[var(--line)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {/* Left 5 Cols: Heading, Description, Guide Button */}
+            <div className="lg:col-span-5 text-left">
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)] mb-2">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#12B76A]" />
+                <span>DOCUMENTATION &amp; METHODOLOGY</span>
+              </div>
+              <h2 className="font-display font-bold text-[var(--ink)] tracking-[-0.035em] leading-[1.05] mb-4 text-2xl sm:text-3xl lg:text-4xl">
+                Frequently Asked <span className="font-serif italic font-normal">Questions.</span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 font-light">
-                Direct cross-links to contextually related financial and unit-economics instruments
+              <p className="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed mb-6">
+                Everything you need to know about our deterministic unit-economics formulas, 2026 marketplace fee audits, and client-side privacy guarantees.
               </p>
+              <a
+                href="/ecommerce-formulas-guide"
+                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--ink)] font-mono text-xs font-semibold text-[var(--ink)] transition-colors shadow-2xs"
+              >
+                <span>Read Complete E-Commerce Formulas Guide</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </div>
+
+            {/* Right 7 Cols: Fluid AccordionRow Items matching Home Page */}
+            <div className="lg:col-span-7 space-y-3 text-left">
+              {faqs.map((faq, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <AccordionRow
+                    key={faq.question}
+                    title={faq.question}
+                    isOpen={isOpen}
+                    onToggle={() => setOpenFaqIndex(isOpen ? null : idx)}
+                  >
+                    {faq.answer}
+                  </AccordionRow>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* =====================================================================
+          5. RELATED INSTRUMENTS (Matches Home Page "Most-Used Right Now" Cards)
+      ===================================================================== */}
+      <section className="pt-10 sm:pt-14 border-t border-[var(--line)]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 pb-3 border-b border-[var(--line)]">
+          <div>
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)] mb-1">
+              <Layers className="w-3.5 h-3.5 text-[#FFC21A]" />
+              <span>CONTEXTUAL UTILITY SUITES</span>
+            </div>
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-[var(--ink)] tracking-[-0.035em]">
+              Related Calculators &amp; Digital <span className="font-serif italic font-normal">Instruments.</span>
+            </h2>
           </div>
           <a
             href="/tools"
-            className="font-mono text-xs font-semibold text-brand-700 hover:text-brand-900 inline-flex items-center gap-1 self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[var(--ink)] hover:underline self-start sm:self-auto"
           >
             <span>All 72 Tools</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {ALL_ROUTES.filter((r) => r.slug && r.slug !== route.slug && r.category !== 'legal')
             .slice(0, 8)
-            .map((related) => (
+            .map((related, idx) => (
               <a
                 key={related.slug}
                 href={related.path}
-                className="group p-3.5 rounded-xl bg-slate-50/70 hover:bg-white border border-border hover:border-brand-300 transition-all shadow-2xs hover:shadow-xs flex flex-col justify-between"
+                className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-[18px] bg-[var(--surface)] hover:bg-[#FFC21A] text-[var(--ink)] hover:text-[#14120A] border border-[var(--line)] hover:border-[#E5CE52] shadow-2xs transition-colors duration-200 min-h-[140px]"
               >
                 <div>
-                  <div className="font-mono text-[10px] uppercase font-bold text-slate-500 mb-1">
-                    {related.category === 'core' ? 'AD PROFIT' : 'MARKETPLACE'}
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] group-hover:text-[#14120A]/70 transition-colors">
+                      INSTRUMENT 0{idx + 1}
+                    </span>
                   </div>
-                  <h3 className="font-semibold text-xs text-slate-900 group-hover:text-brand-700 transition-colors line-clamp-1">
+
+                  <h3 className="font-display font-bold text-[16px] text-[var(--ink)] group-hover:text-[#14120A] transition-colors mb-1 line-clamp-1">
                     {related.shortTitle || related.h1}
                   </h3>
-                  <p className="text-[11px] text-slate-500 line-clamp-2 mt-1 leading-snug">
+
+                  <p className="font-sans text-xs text-[var(--ink-2)] group-hover:text-[#14120A]/80 line-clamp-2 leading-relaxed transition-colors">
                     {related.metaDescription}
                   </p>
                 </div>
-                <div className="pt-2 mt-2 border-t border-slate-200/60 flex items-center justify-between font-mono text-[10px] text-brand-700 font-semibold">
+
+                <div className="mt-4 pt-3 border-t border-[var(--line)] group-hover:border-[#14120A]/15 flex items-center justify-between font-mono text-[11px] font-bold text-[var(--ink)] group-hover:text-[#14120A] transition-colors">
                   <span>Open Tool</span>
-                  <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </div>
               </a>
             ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 };

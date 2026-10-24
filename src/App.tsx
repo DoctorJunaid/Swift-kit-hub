@@ -400,6 +400,10 @@ export const App: React.FC = () => {
             onOpenCategorySheet={handleOpenCategorySheet}
           />
         </main>
+      ) : activeRoute.slug === 'roas-calculator' ? (
+        <main className="flex-1 w-full">
+          <RoasCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
       ) : (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">
           {matchedCategory ? (
@@ -413,8 +417,6 @@ export const App: React.FC = () => {
             <MetaAdsProfitCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'break-even-roas-calculator' ? (
             <BreakEvenCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
-          ) : activeRoute.slug === 'roas-calculator' ? (
-            <RoasCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'product-margin-calculator' ? (
             <ProductMarginCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'compare-platform-fees' ? (

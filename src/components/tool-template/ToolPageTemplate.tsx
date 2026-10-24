@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Breadcrumbs } from '../common/Breadcrumbs';
 import { RouteDefinition } from '../../config/routesData';
-import { RotateCcw, Share2, MoreHorizontal, Copy, Check } from 'lucide-react';
+import { RotateCcw, Share2, MoreHorizontal, Check, Lock, ShieldCheck } from 'lucide-react';
 import { CalculationMode } from '../../stores/roasStore';
 
 interface ToolPageTemplateProps {
@@ -40,33 +39,50 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   const [showMobileMenu, setShowMobileMenu] = useState<boolean>(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased text-left">
-      {/* Sticky Mobile HUD (68px, glass blur, z-index 40) */}
+    <div className="w-full min-h-screen bg-workbench-dots relative flex flex-col text-[var(--ink)] font-sans antialiased selection:bg-[#FFC21A]/30 text-left">
+      {/* Subtle Radial Paper Vignette matching Home Page */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 25%, transparent 45%, rgba(14,14,16,0.035) 100%)',
+        }}
+      />
+
+      {/* Sticky Mobile HUD (Obsidian Glass bar on <1024px) */}
       {stickyHud}
 
-      <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-5 flex-1 flex flex-col gap-4 sm:gap-5">
-        {/* Title Row (Compact: 56px desktop, 44px phone) */}
-        <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-[var(--line)]">
-          <div>
-            <nav className="font-mono text-[11px] sm:text-[12px] text-[var(--ink-3)] mb-0.5 truncate" aria-label="Breadcrumb">
-              <a href="/" className="hover:underline">Home</a> &gt; <a href="/category/marketing-advertising-calculators" className="hover:underline">Marketing &amp; Ads</a> &gt; <span className="text-[var(--ink)]">{route.shortTitle || 'ROAS Calculator'}</span>
-            </nav>
-            <h1 className="font-display font-extrabold text-[20px] sm:text-[24px] lg:text-[28px] text-[var(--ink)] tracking-[-0.03em] leading-tight">
-              {route.shortTitle || 'ROAS Calculator'}
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-6 pb-28 md:pb-12 flex-1 flex flex-col gap-4 sm:gap-6">
+        {/* Title Row (Compact & Aligned: Breadcrumb + H1 on left, Actions on right) */}
+        <section className="flex items-center justify-between gap-3 pb-2.5 sm:pb-3 border-b border-[var(--line)]">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 mb-0.5">
+              <nav className="font-mono text-[11px] sm:text-[12px] text-[var(--ink-3)] truncate" aria-label="Breadcrumb">
+                <a href="/" className="hover:underline">Home</a> &gt; <a href="/category/marketing-advertising-calculators" className="hover:underline">Marketing &amp; Ads</a> &gt; <span className="text-[var(--ink)] font-medium">{route.shortTitle || 'ROAS Calculator'}</span>
+              </nav>
+              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--surface-2)] border border-[var(--line)] font-mono text-[10px] font-bold text-[#12B76A]">
+                <Lock className="w-2.5 h-2.5" />
+                <span>0 KB CLOUD</span>
+              </span>
+            </div>
+
+            <h1 className="font-display font-extrabold text-[19px] sm:text-[28px] lg:text-[32px] text-[var(--ink)] tracking-[-0.035em] leading-[1.05] truncate">
+              {route.shortTitle || 'ROAS & Ad Profit'}{' '}
+              <span className="font-serif italic font-normal text-[var(--ink)]">Workbench.</span>
               <span className="sr-only">: Calculate Break-Even ROAS and Ad Profit</span>
             </h1>
           </div>
 
           {/* Title Row Actions */}
-          <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-            {/* Mode Toggle (Segmented control) */}
-            <div className="hidden sm:inline-flex p-0.5 rounded-full bg-[var(--surface-2)] border border-[var(--line)] font-mono text-xs font-semibold">
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Mode Toggle (Segmented Control matching Home) */}
+            <div className="hidden sm:inline-flex p-1 rounded-full bg-[var(--surface-2)] border border-[var(--line)] font-mono text-xs font-bold gap-1">
               <button
                 type="button"
                 onClick={() => onModeChange('unit-order')}
                 className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                   mode === 'unit-order'
-                    ? 'bg-[#111113] text-white shadow-2xs'
+                    ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                     : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                 }`}
               >
@@ -77,7 +93,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                 onClick={() => onModeChange('total-campaign')}
                 className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                   mode === 'total-campaign'
-                    ? 'bg-[#111113] text-white shadow-2xs'
+                    ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                     : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                 }`}
               >
@@ -90,7 +106,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <button
                 type="button"
                 onClick={onReset}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--surface)] text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)] hover:border-[var(--ink-2)] transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)] hover:border-[var(--ink-2)] transition-all cursor-pointer shadow-2xs font-semibold"
                 title="Reset to defaults"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -100,11 +116,11 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <button
                 type="button"
                 onClick={onShare}
-                className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--brand)] border border-[var(--line-strong)] font-semibold shadow-2xs transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#111113] hover:bg-[#FFC21A] text-[#FFC21A] hover:text-[#14120A] border border-[#111113] hover:border-[#E5CE52] font-bold shadow-xs transition-all cursor-pointer"
                 title="Copy shareable scenario link"
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5 text-[#12B76A]" /> : <Share2 className="w-3.5 h-3.5" />}
-                <span>{copiedLink ? 'Link Copied!' : 'Share Link'}</span>
+                <span>{copiedLink ? 'Link Copied!' : 'Share Scenario'}</span>
               </button>
             </div>
 
@@ -120,16 +136,16 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               </button>
 
               {showMobileMenu && (
-                <div className="absolute right-0 top-full mt-1 w-44 rounded-[14px] bg-[var(--surface)] border border-[var(--line-strong)] shadow-xl p-1.5 z-50 text-left text-xs font-mono">
+                <div className="absolute right-0 top-full mt-1.5 w-48 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] shadow-xl p-1.5 z-50 text-left text-xs font-mono animate-in fade-in zoom-in-95 duration-100">
                   <button
                     type="button"
                     onClick={() => {
                       onReset();
                       setShowMobileMenu(false);
                     }}
-                    className="w-full flex items-center gap-2 p-2 rounded-[8px] hover:bg-[var(--surface-2)] text-[var(--ink)]"
+                    className="w-full flex items-center gap-2 p-2 rounded-[10px] hover:bg-[var(--surface-2)] text-[var(--ink)]"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" />
+                    <RotateCcw className="w-3.5 h-3.5 text-[var(--ink-2)]" />
                     <span>Reset Defaults</span>
                   </button>
                   <button
@@ -138,7 +154,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                       onShare();
                       setShowMobileMenu(false);
                     }}
-                    className="w-full flex items-center gap-2 p-2 rounded-[8px] hover:bg-[var(--surface-2)] text-[var(--ink)]"
+                    className="w-full flex items-center gap-2 p-2 rounded-[10px] hover:bg-[var(--surface-2)] text-[var(--ink)] font-bold text-[#FFC21A]"
                   >
                     <Share2 className="w-3.5 h-3.5" />
                     <span>Share Scenario</span>
@@ -150,13 +166,13 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
         </section>
 
         {/* Mobile Full-Width Segmented Mode Switcher */}
-        <div className="sm:hidden w-full p-0.5 rounded-full bg-[var(--surface-2)] border border-[var(--line)] flex font-mono text-xs font-semibold">
+        <div className="sm:hidden w-full p-1 rounded-[14px] bg-[var(--surface-2)] border border-[var(--line)] flex font-mono text-xs font-bold gap-1">
           <button
             type="button"
             onClick={() => onModeChange('unit-order')}
-            className={`flex-1 py-2 rounded-full transition-all cursor-pointer text-center ${
+            className={`flex-1 py-2 rounded-[10px] transition-all cursor-pointer text-center ${
               mode === 'unit-order'
-                ? 'bg-[#111113] text-white shadow-2xs'
+                ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                 : 'text-[var(--ink-2)]'
             }`}
           >
@@ -165,9 +181,9 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           <button
             type="button"
             onClick={() => onModeChange('total-campaign')}
-            className={`flex-1 py-2 rounded-full transition-all cursor-pointer text-center ${
+            className={`flex-1 py-2 rounded-[10px] transition-all cursor-pointer text-center ${
               mode === 'total-campaign'
-                ? 'bg-[#111113] text-white shadow-2xs'
+                ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                 : 'text-[var(--ink-2)]'
             }`}
           >
@@ -175,7 +191,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           </button>
         </div>
 
-        {/* Unified Preset Controls Row (48px height) */}
+        {/* Unified Preset Controls Row */}
         {presetRow}
 
         {/* Primary Workbench Grid (First Viewport: Inputs 5/12 | Results 7/12) */}
@@ -191,27 +207,27 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
         </section>
 
         {/* Progressive Disclosure: Analysis Tabs Panel */}
-        <section aria-label="In-Depth Campaign Analysis" className="w-full mt-2">
+        <section aria-label="In-Depth Campaign Analysis" className="w-full">
           {analysisTabs}
         </section>
 
-        {/* Recommended Tools Rail (Slim, 88px cards) */}
+        {/* Recommended Tools Rail (Slim cards) */}
         {recommendedRail && (
-          <section aria-label="Recommended Media Stack" className="w-full mt-4">
+          <section aria-label="Recommended Media Stack" className="w-full">
             {recommendedRail}
           </section>
         )}
 
         {/* Collapsed Guide Accordion (Full SEO content in DOM) */}
         {guideSection && (
-          <section aria-label="Editorial & Formula Guide" className="w-full mt-4">
+          <section aria-label="Editorial & Formula Guide" className="w-full">
             {guideSection}
           </section>
         )}
 
         {/* Related Tools Rail */}
         {relatedSection && (
-          <section aria-label="Related Calculators" className="w-full mt-4">
+          <section aria-label="Related Calculators" className="w-full">
             {relatedSection}
           </section>
         )}
