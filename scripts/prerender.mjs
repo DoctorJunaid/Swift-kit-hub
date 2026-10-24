@@ -344,6 +344,36 @@ function generateToolsDirectoryStaticContent(route) {
           </div>
         </section>
 
+        <!-- Fast Launch Local Workbench Strip -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)]">FAST LAUNCH • LOCAL WORKBENCH</span>
+            <span class="font-mono text-[11px] text-[var(--ink-2)]">Hover to invert</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 sm:p-5 rounded-[20px] bg-[#111113] text-[#FFC21A] border border-[#111113] shadow-card flex flex-col justify-between min-h-[148px]">
+              <span class="font-mono text-[11px] font-bold uppercase text-[#FFC21A]/80">Marketing & Ads</span>
+              <a href="/break-even-roas-calculator" class="font-display font-bold text-[17px] text-[#FFC21A]">Break-Even ROAS Calculator</a>
+              <div class="flex items-center justify-between pt-2.5 border-t border-white/12 font-mono text-[11px]"><span>BE-ROAS = 1 ÷ Margin</span><span>Open →</span></div>
+            </div>
+            <div class="p-4 sm:p-5 rounded-[20px] bg-[#111113] text-[#FFC21A] border border-[#111113] shadow-card flex flex-col justify-between min-h-[148px]">
+              <span class="font-mono text-[11px] font-bold uppercase text-[#FFC21A]/80">Marketing & Ads</span>
+              <a href="/roas-calculator" class="font-display font-bold text-[17px] text-[#FFC21A]">ROAS & Ad Profit Calculator</a>
+              <div class="flex items-center justify-between pt-2.5 border-t border-white/12 font-mono text-[11px]"><span>Net = (Rev − Spend) ÷ Spend</span><span>Open →</span></div>
+            </div>
+            <div class="p-4 sm:p-5 rounded-[20px] bg-[#111113] text-[#FFC21A] border border-[#111113] shadow-card flex flex-col justify-between min-h-[148px]">
+              <span class="font-mono text-[11px] font-bold uppercase text-[#FFC21A]/80">E-Commerce & Shopify</span>
+              <a href="/tiktok-shop-fee-calculator-us" class="font-display font-bold text-[17px] text-[#FFC21A]">TikTok Shop US Fee Calculator</a>
+              <div class="flex items-center justify-between pt-2.5 border-t border-white/12 font-mono text-[11px]"><span>6.0% Referral + FBT</span><span>Open →</span></div>
+            </div>
+            <div class="p-4 sm:p-5 rounded-[20px] bg-[#111113] text-[#FFC21A] border border-[#111113] shadow-card flex flex-col justify-between min-h-[148px]">
+              <span class="font-mono text-[11px] font-bold uppercase text-[#FFC21A]/80">E-Commerce & Shopify</span>
+              <a href="/product-margin-calculator" class="font-display font-bold text-[17px] text-[#FFC21A]">Product Margin & Markup Calculator</a>
+              <div class="flex items-center justify-between pt-2.5 border-t border-white/12 font-mono text-[11px]"><span>Margin = (Price − COGS) ÷ Price</span><span>Open →</span></div>
+            </div>
+          </div>
+        </section>
+
         <!-- 10 Curated Tool Suites Catalog -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-[var(--ink)]">10 Specialized Digital Suites</h2>

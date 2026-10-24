@@ -1,6 +1,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { CATEGORIES } from '../../config/categories';
 import { Breadcrumbs } from '../common/Breadcrumbs';
+import { ToolVisualIcon } from '../common/ToolVisualIcon';
 import {
   ALL_REGISTRY_TOOLS,
   RegistryTool,
@@ -11,21 +13,29 @@ import {
   TOTAL_TOOLS_COUNT,
   LIVE_TOOLS_COUNT,
 } from '../../lib/tools-registry';
-import { MostUsedCard, CategoryPill } from '../home/WorkbenchCards';
+import {
+  SuiteCard,
+  MostUsedCard,
+  CategoryPill,
+  PinButton,
+  ArrowButton,
+} from '../home/WorkbenchCards';
 import { triggerHaptic } from '../mobile/MobilePrimitives';
 import {
   Search,
   ArrowRight,
+  ArrowUpRight,
   SlidersHorizontal,
   Layers,
   LayoutGrid,
   RotateCcw,
   ChevronDown,
   X,
-  ShieldCheck,
-  Zap,
   Lock,
+  ShieldCheck,
   Share2,
+  Bookmark,
+  Check,
 } from 'lucide-react';
 
 interface ToolsDirectoryPageProps {
@@ -45,11 +55,14 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'live' | 'coming-soon'>('all');
   const [sortBy, setSortBy] = useState<'featured' | 'name-asc' | 'name-desc' | 'category' | 'live-first'>('featured');
-  const [viewMode, setViewMode] = useState<'grouped' | 'grid'>('grouped');
+  // 3 View Modes: 'suites' (10 colorful Bento SuiteCards), 'grid' (all 72 colorful 3D tool cards), 'grouped' (category sections)
+  const [viewMode, setViewMode] = useState<'suites' | 'grid' | 'grouped'>('suites');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [pinnedIds, setPinnedIds] = useState<string[]>(() => getPinnedToolIds());
 
-  // Synchronize pinned tools across pages/header
+  const cleanSymbol = currencySymbol.trim() || '$';
+
+  // Synchronize pinned tools with global state and header
   useEffect(() => {
     const syncPins = () => setPinnedIds(getPinnedToolIds());
     window.addEventListener('swiftkithub-pins-updated', syncPins);
@@ -59,6 +72,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
   const handleTogglePin = (e: React.MouseEvent<HTMLButtonElement>, toolId: string) => {
     e.preventDefault();
     e.stopPropagation();
+    triggerHaptic(6);
     const updated = togglePinnedToolId(toolId);
     setPinnedIds(updated);
     window.dispatchEvent(new Event('swiftkithub-pins-updated'));
@@ -67,6 +81,20 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
   const totalCount = ALL_REGISTRY_TOOLS.length;
   const liveCount = ALL_REGISTRY_TOOLS.filter((t) => t.status === 'live').length;
   const comingSoonCount = totalCount - liveCount;
+
+  // Curated Quick-Access Workbench tools (pinned or top recommended)
+  const quickWorkbenchTools: RegistryTool[] = useMemo(() => {
+    if (pinnedIds.length >= 2) {
+      const pins = pinnedIds
+        .map((id) => ALL_REGISTRY_TOOLS.find((t) => t.id === id))
+        .filter((t): t is RegistryTool => Boolean(t))
+        .slice(0, 4);
+      if (pins.length > 0) return pins;
+    }
+    return ['break-even-roas', 'roas-calculator', 'tiktok-shop-us', 'product-margin']
+      .map((id) => ALL_REGISTRY_TOOLS.find((t) => t.id === id))
+      .filter((t): t is RegistryTool => Boolean(t));
+  }, [pinnedIds]);
 
   // Filter and sort all registry tools
   const filteredTools = useMemo(() => {
@@ -171,9 +199,9 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
   ];
 
   return (
-    <div className="w-full min-h-screen bg-[var(--bg)] text-[var(--ink)] font-sans antialiased pb-20">
+    <div className="w-full min-h-screen bg-[var(--bg)] text-[var(--ink)] font-sans antialiased pb-24 overflow-x-hidden">
       {/* ========================================================================= */}
-      {/* 1. EDITORIAL WORKBENCH HERO BANNER                                        */}
+      {/* 1. MASTER WORKBENCH HERO BANNER                                           */}
       {/* ========================================================================= */}
       <section className="w-full bg-workbench-dots border-b border-[var(--line)] relative py-12 lg:py-16 px-4 sm:px-6 lg:px-10 overflow-hidden">
         {/* Subtle Radial Paper Vignette */}
@@ -187,12 +215,22 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 
         <div className="relative z-20 max-w-5xl mx-auto text-center flex flex-col items-center">
           {/* Breadcrumbs Navigation */}
-          <div className="mb-4">
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="mb-4"
+          >
             <Breadcrumbs items={[{ label: 'All Tools Directory' }]} />
-          </div>
+          </motion.div>
 
-          {/* Master Display Headline */}
-          <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[54px] text-[var(--ink)] tracking-[-0.04em] leading-[1.0] [text-wrap:balance]">
+          {/* Master Display Headline with Animated Underline */}
+          <motion.h1
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[56px] text-[var(--ink)] tracking-[-0.04em] leading-[1.0] [text-wrap:balance]"
+          >
             Universal Tools{' '}
             <span className="relative inline-block font-serif-italic font-normal tracking-normal px-1">
               Directory.
@@ -202,7 +240,10 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                 className="absolute -bottom-1 left-0 w-full h-3 sm:h-4 pointer-events-none"
                 aria-hidden="true"
               >
-                <path
+                <motion.path
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.7, delay: 0.25, ease: 'easeOut' }}
                   d="M4 11.5C58 4.5 148 3.5 216 10.5"
                   stroke="#FFC21A"
                   strokeWidth="6"
@@ -210,12 +251,17 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                 />
               </svg>
             </span>
-          </h1>
+          </motion.h1>
 
           {/* Editorial Sub-copy */}
-          <p className="text-[var(--ink-2)] text-base sm:text-lg max-w-[62ch] mx-auto mt-4 font-normal leading-[1.55] [text-wrap:pretty]">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-[var(--ink-2)] text-base sm:text-lg max-w-[62ch] mx-auto mt-4 font-normal leading-[1.55] [text-wrap:pretty]"
+          >
             Search, filter, and launch across 10 specialized tool suites and {totalCount} utilities. 100% client-side execution, zero server telemetry, and instant mathematical precision.
-          </p>
+          </motion.p>
 
           {/* Mono Trust Strip */}
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-2)]">
@@ -227,7 +273,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 
           {/* Executive 4-Stat Scorecard */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8 w-full max-w-4xl text-left">
-            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
               <span className="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">
                 TOTAL UTILITIES
               </span>
@@ -239,7 +285,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               <p className="text-[11px] text-[var(--ink-2)] mt-1">Across 10 curated suites</p>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
               <span className="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">
                 LIVE CALCULATORS
               </span>
@@ -252,7 +298,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               <p className="text-[11px] text-[var(--ink-2)] mt-1">199/199 math tests pass</p>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
               <span className="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">
                 PRIVACY STANDARD
               </span>
@@ -264,7 +310,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               <p className="text-[11px] text-[var(--ink-2)] mt-1">0 KB cloud payload</p>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
               <span className="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">
                 PLATFORM PRESETS
               </span>
@@ -280,9 +326,70 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. INTERACTIVE COCKPIT CONTROLS (SEARCH, FILTERS, SORTS & TABS)           */}
+      {/* 2. QUICK-ACCESS WORKBENCH STRIP (MATCHING HOMEPAGE SECTION 2)             */}
       {/* ========================================================================= */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-30">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        <div className="flex items-center justify-between mb-3 px-1">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)]">
+              FAST LAUNCH • LOCAL WORKBENCH
+            </span>
+          </div>
+          <span className="font-mono text-[11px] text-[var(--ink-2)]">
+            Hover to invert
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {quickWorkbenchTools.map((tool) => {
+            const isPinned = pinnedIds.includes(tool.id);
+            return (
+              <div
+                key={tool.id}
+                className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-[20px] bg-[#111113] hover:bg-[#FFC21A] active:bg-[#FFC21A] text-[#FFC21A] hover:text-[#14120A] active:text-[#14120A] border border-[#111113] hover:border-[#E5CE52] shadow-card transition-all duration-200 min-h-[148px]"
+              >
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#FFC21A]/80 group-hover:text-[#14120A]/80 transition-colors truncate">
+                    {tool.categoryShortName}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={isPinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
+                    aria-pressed={isPinned}
+                    onClick={(e) => handleTogglePin(e, tool.id)}
+                    className="relative z-20 p-1 -mr-1 -mt-1 rounded-full text-[#FFC21A] group-hover:text-[#14120A] transition-colors cursor-pointer"
+                  >
+                    <Bookmark className={`w-4 h-4 ${isPinned ? 'fill-current' : ''}`} />
+                  </button>
+                </div>
+
+                <a
+                  href={tool.path}
+                  onClick={() => recordRecentTool(tool.id)}
+                  className="font-display font-bold text-[17px] text-[#FFC21A] group-hover:text-[#14120A] leading-snug mb-3 after:absolute after:inset-0 after:z-10 focus-visible:outline-none transition-colors line-clamp-2"
+                >
+                  {tool.name}
+                </a>
+
+                <div className="flex items-center justify-between pt-2.5 border-t border-white/12 group-hover:border-[#14120A]/15 transition-colors gap-2">
+                  <span className="font-mono text-[11px] font-medium text-[#FFC21A]/85 group-hover:text-[#14120A]/85 tabular-nums truncate transition-colors">
+                    {tool.formula}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#FFC21A] group-hover:text-[#14120A] shrink-0 transition-colors">
+                    <span>Open</span>
+                    <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 3. INTERACTIVE COCKPIT CONTROLS (SEARCH, FILTERS, SORTS & TABS)           */}
+      {/* ========================================================================= */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 relative z-30">
         <section className="bg-[var(--surface)] rounded-[24px] border border-[var(--line)] shadow-card p-4 sm:p-5 space-y-3.5 text-left">
           {/* Top Row: Search Input + Status Filter + Sort + View Mode */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -368,31 +475,46 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                 </select>
               </div>
 
-              {/* View Mode Switcher */}
-              <div className="inline-flex p-1 bg-[var(--surface-2)] rounded-full border border-[var(--line)] text-xs">
+              {/* View Mode Switcher: 3 Options (10 Bento Suites, 72 Colorful Tools, Grouped List) */}
+              <div className="inline-flex p-1 bg-[var(--surface-2)] rounded-full border border-[var(--line)] text-xs gap-1">
                 <button
                   type="button"
-                  onClick={() => setViewMode('grouped')}
-                  className={`p-1.5 rounded-full transition-all cursor-pointer ${
-                    viewMode === 'grouped'
-                      ? 'bg-[#111113] text-white shadow-xs'
-                      : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
+                  onClick={() => setViewMode('suites')}
+                  className={`px-3 py-1 rounded-full font-mono text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                    viewMode === 'suites'
+                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                   }`}
-                  title="Group by Suite Category"
+                  title="10 Curated Bento Suites View (Like Home)"
                 >
-                  <Layers className="w-4 h-4" />
+                  <Layers className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">10 Suites</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
-                  className={`p-1.5 rounded-full transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-full font-mono text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                     viewMode === 'grid'
-                      ? 'bg-[#111113] text-white shadow-xs'
-                      : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
+                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                   }`}
-                  title="Dense Flat Grid View"
+                  title="72 High-Quality 3D Tools Grid"
                 >
-                  <LayoutGrid className="w-4 h-4" />
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">72 Tools</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('grouped')}
+                  className={`px-3 py-1 rounded-full font-mono text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                    viewMode === 'grouped'
+                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                  }`}
+                  title="Grouped by Category Sections"
+                >
+                  <span className="hidden sm:inline">Grouped</span>
+                  <span className="sm:hidden">Grp</span>
                 </button>
               </div>
             </div>
@@ -475,7 +597,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
       </div>
 
       {/* ========================================================================= */}
-      {/* 3. MAIN TOOLS CATALOG RENDER (MATCHING HOME PAGE MOST-USED CARDS)         */}
+      {/* 4. MAIN CARDS PRESENTATION (SUITES BENTO / 3D CARDS GRID / GROUPED)       */}
       {/* ========================================================================= */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         {filteredTools.length === 0 ? (
@@ -495,8 +617,49 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               Clear All Filters
             </button>
           </div>
-        ) : viewMode === 'grouped' && selectedCategory === 'all' ? (
-          /* 3A. Grouped Suite Sections (Each category rendered with 4-Col Grid of MostUsedCard) */
+        ) : viewMode === 'suites' && selectedCategory === 'all' && !searchQuery && statusFilter === 'all' ? (
+          /* ===================================================================== */
+          /* 4A. VIEW 1: THE RICH, COLORFUL 10 BENTO SUITE CARDS (FROM HOMEPAGE)   */
+          /* ===================================================================== */
+          <div className="space-y-6">
+            <div className="flex items-center justify-between mb-2 px-1">
+              <div>
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">
+                  10 CURATED WORKBENCH SUITES
+                </span>
+                <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--ink)] tracking-tight">
+                  Specialized Digital Suites
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] transition-colors cursor-pointer"
+              >
+                <span>View all individual cards →</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
+              {CATEGORIES.map((cat) => {
+                const tools = ALL_REGISTRY_TOOLS.filter((t) => t.categoryId === cat.id);
+                return (
+                  <SuiteCard
+                    key={cat.id}
+                    category={cat}
+                    tools={tools}
+                    pinnedIds={pinnedIds}
+                    onTogglePin={handleTogglePin}
+                    currencySymbol={cleanSymbol}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        ) : viewMode === 'grouped' ? (
+          /* ===================================================================== */
+          /* 4B. VIEW 2: GROUPED CATEGORIES WITH COLORFUL 3D TACTILE TOOL CARDS    */
+          /* ===================================================================== */
           <div className="space-y-12">
             {groupedCategories.map((cat, catIdx) => {
               const pal = getCategoryPalette(cat.id);
@@ -525,10 +688,10 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                     </a>
                   </div>
 
-                  {/* 4-Column Responsive Grid of MostUsedCard */}
+                  {/* 4-Column Responsive Grid of Colorful 3D Tool Cards */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                     {cat.matchingTools.map((tool, idx) => (
-                      <MostUsedCard
+                      <ColorfulTactileToolCard
                         key={tool.id}
                         tool={tool}
                         rank={tool.rank || idx + 1}
@@ -542,10 +705,12 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
             })}
           </div>
         ) : (
-          /* 3B. Unified Flat Grid (Used when a Category is chosen or Grid View is active) */
+          /* ===================================================================== */
+          /* 4C. VIEW 3: FLAT GRID OF 72 HIGH-QUALITY COLORFUL 3D TOOL CARDS       */
+          /* ===================================================================== */
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {filteredTools.map((tool, idx) => (
-              <MostUsedCard
+              <ColorfulTactileToolCard
                 key={tool.id}
                 tool={tool}
                 rank={tool.rank || idx + 1}
@@ -558,9 +723,9 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
       </main>
 
       {/* ========================================================================= */}
-      {/* 4. COMPREHENSIVE BENTO SEO & PLATFORM ARCHITECTURE OVERVIEW               */}
+      {/* 5. COMPREHENSIVE BENTO SEO & PLATFORM ARCHITECTURE OVERVIEW               */}
       {/* ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 text-left">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 text-left">
         <div className="bg-[var(--surface)] text-[var(--ink)] rounded-[24px] border border-[var(--line)] shadow-card p-6 sm:p-8 lg:p-10 space-y-10">
           {/* Header */}
           <div className="max-w-3xl">
@@ -575,7 +740,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
             </p>
           </div>
 
-          {/* 10 Tool Suites Overview Grid */}
+          {/* 10 Tool Suites Overview Grid with Palette Gradients */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {CATEGORIES.map((cat, idx) => {
               const pal = getCategoryPalette(cat.id);
@@ -583,8 +748,12 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               return (
                 <div
                   key={cat.id}
-                  className="p-5 rounded-[18px] bg-[var(--surface-2)] border border-[var(--line)] hover:border-[#FFC21A]/50 transition-all flex flex-col justify-between"
+                  className="p-5 rounded-[20px] bg-[var(--surface-2)] border border-[var(--line)] hover:border-[#FFC21A]/50 transition-all flex flex-col justify-between group/hub relative overflow-hidden"
                 >
+                  <div
+                    className="absolute top-0 left-0 right-0 h-1"
+                    style={{ background: `linear-gradient(90deg, ${pal.from}, ${pal.to})` }}
+                  />
                   <div>
                     <div className="flex items-center justify-between mb-2.5">
                       <span className="font-mono text-[10px] font-bold text-[var(--ink-3)] uppercase">
@@ -594,7 +763,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                         {toolCount} Tools
                       </span>
                     </div>
-                    <h3 className="font-display font-bold text-sm text-[var(--ink)] mb-1">
+                    <h3 className="font-display font-bold text-sm text-[var(--ink)] mb-1 group-hover/hub:text-[#FFC21A] transition-colors">
                       {pal.shortName}
                     </h3>
                     <p className="text-xs text-[var(--ink-2)] leading-relaxed font-normal">
@@ -750,5 +919,127 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
         </div>
       </section>
     </div>
+  );
+};
+
+/* ============================================================================
+   COLORFUL, HIGH-QUALITY TACTILE 3D TOOL CARD (AWWWARDS-LEVEL INTERACTIVE CARD)
+============================================================================ */
+interface ColorfulTactileToolCardProps {
+  tool: RegistryTool;
+  rank: number;
+  pinned: boolean;
+  onTogglePin: (e: React.MouseEvent<HTMLButtonElement>, toolId: string) => void;
+}
+
+const ColorfulTactileToolCard: React.FC<ColorfulTactileToolCardProps> = ({
+  tool,
+  rank,
+  pinned,
+  onTogglePin,
+}) => {
+  const isLive = tool.status === 'live';
+  const theme = getCategoryPalette(tool.categoryId);
+  const rankFormatted = String(rank).padStart(2, '0');
+
+  return (
+    <article className="group/card relative rounded-[22px] bg-[var(--surface)] border border-[var(--line)] hover:border-[#FFC21A]/60 p-5 flex flex-col justify-between overflow-hidden shadow-card hover:shadow-[0_20px_35px_-10px_rgba(0,0,0,0.12)] transition-all duration-300 ease-[var(--ease-out)] hover:-translate-y-1.5 min-h-[310px]">
+      {/* Top Category Vibrant Gradient Highlight Stripe */}
+      <div
+        className="absolute top-0 left-0 right-0 h-1.5 opacity-80 group-hover/card:opacity-100 transition-opacity"
+        style={{
+          background: `linear-gradient(90deg, ${theme.from}, ${theme.to})`,
+        }}
+      />
+
+      {/* Card Header: Category Pill Left | Rank + Pin Right */}
+      <div>
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <span
+            className="px-2.5 py-1 rounded-[8px] font-mono text-[10px] font-bold uppercase tracking-[0.06em] truncate"
+            style={{
+              backgroundColor: `${theme.to}18`,
+              color: theme.to,
+              border: `1px solid ${theme.to}35`,
+            }}
+          >
+            {tool.categoryShortName}
+          </span>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {isLive ? (
+              <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#12B76A] bg-[#12B76A]/10 px-2 py-0.5 rounded-full border border-[#12B76A]/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#12B76A]" />
+                LIVE
+              </span>
+            ) : (
+              <span className="font-mono text-[10px] font-medium text-[var(--ink-3)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full border border-[var(--line)]">
+                SOON
+              </span>
+            )}
+
+            <PinButton
+              size={28}
+              active={pinned}
+              label={pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
+              onToggle={(e) => onTogglePin(e, tool.id)}
+              surface="light"
+            />
+          </div>
+        </div>
+
+        {/* Center: Tactile 3D Icon within Ambient Gradient Glow Container */}
+        <div className="my-3.5 flex items-center justify-between">
+          <div
+            className="w-16 h-16 rounded-[16px] flex items-center justify-center p-2 border border-[var(--line)] transition-all duration-300 group-hover/card:scale-105 group-hover/card:shadow-md"
+            style={{
+              background: `radial-gradient(circle at 50% 50%, ${theme.to}15, var(--surface-2) 85%)`,
+            }}
+          >
+            <ToolVisualIcon toolId={tool.id} className="w-11 h-11 drop-shadow-md" />
+          </div>
+
+          {/* Large Tabular Rank Display */}
+          <div className="text-right">
+            <span className="font-display font-extrabold text-3xl sm:text-4xl text-[var(--ink-3)] group-hover/card:text-[var(--ink)] tabular-nums transition-colors duration-200">
+              {rankFormatted}
+            </span>
+            <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-3)]">
+              {tool.shortTag}
+            </div>
+          </div>
+        </div>
+
+        {/* Title (Stretched Link covers entire card) */}
+        <h3 className="font-display font-bold text-[18px] sm:text-[19px] leading-[1.25] tracking-[-0.02em] text-[var(--ink)] group-hover/card:text-[#FFC21A] line-clamp-2 transition-colors duration-200">
+          <a
+            href={tool.path}
+            onClick={() => recordRecentTool(tool.id)}
+            className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none"
+          >
+            {tool.name}
+          </a>
+        </h3>
+
+        {/* Description */}
+        <p className="text-xs text-[var(--ink-2)] font-normal leading-relaxed mt-1.5 line-clamp-2">
+          {tool.description}
+        </p>
+      </div>
+
+      {/* Bottom Footer: Formula Chip + Arrow Button */}
+      <div className="mt-4 pt-3 border-t border-[var(--line)] flex items-center justify-between gap-2">
+        <code className="flex-1 min-w-0 truncate px-2.5 py-1 rounded-[8px] bg-[var(--surface-2)] font-mono text-[11px] font-medium text-[var(--ink-2)] border border-[var(--line)] tabular-nums">
+          {tool.formula}
+        </code>
+
+        <span
+          aria-hidden="true"
+          className="w-8 h-8 rounded-full bg-[var(--surface-2)] group-hover/card:bg-[#111113] group-hover/card:text-[#FFC21A] text-[var(--ink)] flex items-center justify-center transition-all duration-300 ease-[var(--ease-out)] group-hover/card:rotate-45 shrink-0"
+        >
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </span>
+      </div>
+    </article>
   );
 };
