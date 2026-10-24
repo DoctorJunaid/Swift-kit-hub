@@ -1,26 +1,37 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { RouteDefinition } from '../../config/routesData';
-import { Breadcrumbs } from '../common/Breadcrumbs';
-import { AdSlot } from '../common/AdSlot';
+import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
+import { NumberField } from '../tool-template/NumberField';
+import { KpiTile } from '../tool-template/KpiTile';
+import { InsightBanner } from '../tool-template/InsightBanner';
+import { GuideAccordion } from '../tool-template/GuideAccordion';
+import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
+import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { MetaAdsSeoSection } from '../calculator/MetaAdsSeoSection';
 import {
   calculateMetaAdsMetrics,
   formatCurrency,
   formatPercent,
   formatMultiplier,
-  MetaAdsInputs
+  MetaAdsInputs,
 } from '../../utils/calculatorMath';
 import {
   Copy,
   Check,
-  RotateCcw,
-  ArrowRight
+  Share2,
+  Download,
+  ChevronDown,
+  ChevronUp,
+  SlidersHorizontal,
+  Receipt,
+  ShieldCheck,
+  BarChart3,
+  TrendingUp,
 } from 'lucide-react';
 
 interface MetaAdsProfitCalculatorPageProps {
   route: RouteDefinition;
-  currencySymbol: string;
+  currencySymbol?: string;
 }
 
 type MetaCalculationMode = 'budget-metrics' | 'direct-orders';
@@ -49,7 +60,7 @@ const META_NICHE_PRESETS: NichePreset[] = [
     cogs: 18.00,
     shipping: 6.00,
     refundRate: 12.0,
-    attributionDiscount: 15.0
+    attributionDiscount: 15.0,
   },
   {
     id: 'beauty',
@@ -61,7 +72,7 @@ const META_NICHE_PRESETS: NichePreset[] = [
     cogs: 9.50,
     shipping: 4.80,
     refundRate: 2.5,
-    attributionDiscount: 20.0
+    attributionDiscount: 20.0,
   },
   {
     id: 'supplements',
@@ -73,7 +84,7 @@ const META_NICHE_PRESETS: NichePreset[] = [
     cogs: 14.50,
     shipping: 5.50,
     refundRate: 3.5,
-    attributionDiscount: 15.0
+    attributionDiscount: 15.0,
   },
   {
     id: 'home',
@@ -85,7 +96,7 @@ const META_NICHE_PRESETS: NichePreset[] = [
     cogs: 29.00,
     shipping: 9.50,
     refundRate: 4.0,
-    attributionDiscount: 12.0
+    attributionDiscount: 12.0,
   },
   {
     id: 'gadgets',
@@ -97,818 +108,847 @@ const META_NICHE_PRESETS: NichePreset[] = [
     cogs: 52.00,
     shipping: 7.50,
     refundRate: 5.5,
-    attributionDiscount: 15.0
-  }
+    attributionDiscount: 15.0,
+  },
 ];
 
 export const MetaAdsProfitCalculatorPage: React.FC<MetaAdsProfitCalculatorPageProps> = ({
   route,
-  currencySymbol
+  currencySymbol = '$',
 }) => {
   // Calculation mode
   const [mode, setMode] = useState<MetaCalculationMode>('budget-metrics');
   const [activePreset, setActivePreset] = useState<string>('fashion');
 
   // Funnel Inputs
-  const [rawAdSpend, setRawAdSpend] = useState<string>('1500.00');
-  const [rawCpm, setRawCpm] = useState<string>('22.50');
-  const [rawCtr, setRawCtr] = useState<string>('1.85');
-  const [rawCvr, setRawCvr] = useState<string>('2.20');
-  const [rawDirectOrders, setRawDirectOrders] = useState<string>('28');
+  const [adSpend, setAdSpend] = useState<number>(1500);
+  const [cpm, setCpm] = useState<number>(22.50);
+  const [ctr, setCtr] = useState<number>(1.85);
+  const [cvr, setCvr] = useState<number>(2.20);
+  const [directOrders, setDirectOrders] = useState<number>(28);
 
   // Product & Order Economics
-  const [rawAov, setRawAov] = useState<string>('68.00');
-  const [rawCogs, setRawCogs] = useState<string>('18.00');
-  const [rawShipping, setRawShipping] = useState<string>('6.00');
-  const [rawProcessingPercent, setRawProcessingPercent] = useState<string>('2.9');
-  const [rawProcessingFixed, setRawProcessingFixed] = useState<string>('0.30');
-  const [rawRefundRate, setRawRefundRate] = useState<string>('12.0');
+  const [aov, setAov] = useState<number>(68.00);
+  const [cogs, setCogs] = useState<number>(18.00);
+  const [shipping, setShipping] = useState<number>(6.00);
+  const [feePercent, setFeePercent] = useState<number>(2.9);
+  const [feeFixed, setFeeFixed] = useState<number>(0.30);
+  const [refundRate, setRefundRate] = useState<number>(12.0);
 
   // Advanced Overhead & Attribution
-  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
-  const [rawAttributionDiscount, setRawAttributionDiscount] = useState<string>('15.0');
-  const [rawAgencyFee, setRawAgencyFee] = useState<string>('0.00');
-  const [rawTargetMargin, setRawTargetMargin] = useState<string>('20.0');
+  const [showOverrides, setShowOverrides] = useState<boolean>(false);
+  const [attributionDiscount, setAttributionDiscount] = useState<number>(15.0);
+  const [agencyFee, setAgencyFee] = useState<number>(0);
+  const [targetMargin, setTargetMargin] = useState<number>(20.0);
 
   // UI state
-  const [copiedSummary, setCopiedSummary] = useState<boolean>(false);
+  const [copiedBrief, setCopiedBrief] = useState<boolean>(false);
+  const [copiedLink, setCopiedLink] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = useState<'ledger' | 'attribution' | 'scenarios' | 'scale'>('ledger');
+
+  // Mobile HUD scroll listener
+  const [isHudVisible, setIsHudVisible] = useState<boolean>(true);
+  const [isHudExpanded, setIsHudExpanded] = useState<boolean>(false);
+  const lastScrollY = useRef<number>(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY <= 40) {
+        setIsHudVisible(true);
+      } else if (currentScrollY > lastScrollY.current + 8) {
+        setIsHudVisible(false);
+        setIsHudExpanded(false);
+      } else if (currentScrollY < lastScrollY.current - 8) {
+        setIsHudVisible(true);
+      }
+      lastScrollY.current = currentScrollY;
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // Initialize from URL search parameters if available
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('spend')) setRawAdSpend(params.get('spend')!);
-      if (params.get('cpm')) setRawCpm(params.get('cpm')!);
-      if (params.get('ctr')) setRawCtr(params.get('ctr')!);
-      if (params.get('cvr')) setRawCvr(params.get('cvr')!);
-      if (params.get('aov')) setRawAov(params.get('aov')!);
-      if (params.get('cogs')) setRawCogs(params.get('cogs')!);
-      if (params.get('shipping')) setRawShipping(params.get('shipping')!);
-      if (params.get('refund')) setRawRefundRate(params.get('refund')!);
+      if (params.get('spend')) setAdSpend(Number(params.get('spend')) || 1500);
+      if (params.get('cpm')) setCpm(Number(params.get('cpm')) || 22.5);
+      if (params.get('ctr')) setCtr(Number(params.get('ctr')) || 1.85);
+      if (params.get('cvr')) setCvr(Number(params.get('cvr')) || 2.2);
+      if (params.get('aov')) setAov(Number(params.get('aov')) || 68);
+      if (params.get('cogs')) setCogs(Number(params.get('cogs')) || 18);
+      if (params.get('shipping')) setShipping(Number(params.get('shipping')) || 6);
+      if (params.get('refund')) setRefundRate(Number(params.get('refund')) || 12);
       if (params.get('discount')) {
-        setRawAttributionDiscount(params.get('discount')!);
-        setShowAdvanced(true);
+        setAttributionDiscount(Number(params.get('discount')) || 15);
+        setShowOverrides(true);
       }
       if (params.get('targetMargin')) {
-        setRawTargetMargin(params.get('targetMargin')!);
-        setShowAdvanced(true);
+        setTargetMargin(Number(params.get('targetMargin')) || 20);
+        setShowOverrides(true);
       }
     }
   }, []);
 
-  const updateUrlParam = (key: string, value: string) => {
-    if (typeof window !== 'undefined') {
-      const url = new URL(window.location.href);
-      if (value) {
-        url.searchParams.set(key, value);
-      } else {
-        url.searchParams.delete(key);
-      }
-      window.history.replaceState({}, '', url.toString());
-    }
-  };
-
   // Preset Selection Handler
   const handleApplyPreset = (preset: NichePreset) => {
     setActivePreset(preset.id);
-    setRawCpm(preset.cpm.toFixed(2));
-    setRawCtr(preset.ctr.toFixed(2));
-    setRawCvr(preset.cvr.toFixed(2));
-    setRawAov(preset.aov.toFixed(2));
-    setRawCogs(preset.cogs.toFixed(2));
-    setRawShipping(preset.shipping.toFixed(2));
-    setRawRefundRate(preset.refundRate.toFixed(1));
-    setRawAttributionDiscount(preset.attributionDiscount.toFixed(1));
+    setCpm(preset.cpm);
+    setCtr(preset.ctr);
+    setCvr(preset.cvr);
+    setAov(preset.aov);
+    setCogs(preset.cogs);
+    setShipping(preset.shipping);
+    setRefundRate(preset.refundRate);
+    setAttributionDiscount(preset.attributionDiscount);
+  };
+
+  const handleReset = () => {
+    const fashion = META_NICHE_PRESETS[0];
+    handleApplyPreset(fashion);
+    setAdSpend(1500);
+    setDirectOrders(28);
+    setFeePercent(2.9);
+    setFeeFixed(0.30);
+    setAgencyFee(0);
+    setTargetMargin(20);
+    setShowOverrides(false);
   };
 
   // Master Calculation Memo
   const metrics = useMemo(() => {
     const inputs: MetaAdsInputs = {
       mode,
-      adSpend: Number(rawAdSpend) || 0,
-      cpm: Number(rawCpm) || 20,
-      ctrPercent: Number(rawCtr) || 0,
-      cvrPercent: Number(rawCvr) || 0,
-      aov: Number(rawAov) || 0,
-      cogsPerUnit: Number(rawCogs) || 0,
-      shippingFulfillment: Number(rawShipping) || 0,
-      processingFeePercent: Number(rawProcessingPercent) || 0,
-      processingFeeFixed: Number(rawProcessingFixed) || 0,
-      refundRatePercent: Number(rawRefundRate) || 0,
-      agencyManagementFee: Number(rawAgencyFee) || 0,
-      targetNetMarginPercent: Number(rawTargetMargin) || 20,
-      attributionDiscountPercent: Number(rawAttributionDiscount) || 0,
-      directOrdersCount: Number(rawDirectOrders) || 0,
+      adSpend,
+      cpm,
+      ctrPercent: ctr,
+      cvrPercent: cvr,
+      aov,
+      cogsPerUnit: cogs,
+      shippingFulfillment: shipping,
+      processingFeePercent: feePercent,
+      processingFeeFixed: feeFixed,
+      refundRatePercent: refundRate,
+      agencyManagementFee: agencyFee,
+      targetNetMarginPercent: targetMargin,
+      attributionDiscountPercent: attributionDiscount,
+      directOrdersCount: directOrders,
     };
     return calculateMetaAdsMetrics(inputs);
   }, [
     mode,
-    rawAdSpend,
-    rawCpm,
-    rawCtr,
-    rawCvr,
-    rawDirectOrders,
-    rawAov,
-    rawCogs,
-    rawShipping,
-    rawProcessingPercent,
-    rawProcessingFixed,
-    rawRefundRate,
-    rawAgencyFee,
-    rawTargetMargin,
-    rawAttributionDiscount
+    adSpend,
+    cpm,
+    ctr,
+    cvr,
+    directOrders,
+    aov,
+    cogs,
+    shipping,
+    feePercent,
+    feeFixed,
+    refundRate,
+    agencyFee,
+    targetMargin,
+    attributionDiscount,
   ]);
 
-  // Traffic Light Guidance
-  const adTrafficLight = useMemo(() => {
-    if (metrics.breakEvenCpa <= 0) {
-      return {
-        badge: 'Negative Unit Margin',
-        recommendation: `Unit margin loses -${formatCurrency(Math.abs(metrics.unitContributionBeforeAds), currencySymbol)} before ads.`
-      };
-    }
-    if (metrics.realizedCpa > metrics.breakEvenCpa) {
-      return {
-        badge: 'Unprofitable Acquisition',
-        recommendation: `Realized CPA (${formatCurrency(metrics.realizedCpa, currencySymbol)}) exceeds Break-Even Kill Floor (${formatCurrency(metrics.breakEvenCpa, currencySymbol)}).`
-      };
-    }
-    if (metrics.targetMaxCpa === null || metrics.realizedCpa > metrics.targetMaxCpa) {
-      return {
-        badge: 'Margin Squeeze',
-        recommendation: `Profitable, but CPA exceeds ${rawTargetMargin}% target margin cap (${metrics.targetMaxCpa ? formatCurrency(metrics.targetMaxCpa, currencySymbol) : 'N/A'}).`
-      };
-    }
-    return {
-      badge: 'Target Profitable',
-      recommendation: `Realized CPA is within target cap (${formatCurrency(metrics.targetMaxCpa, currencySymbol)}) with ${formatCurrency(metrics.breakEvenCpa - metrics.realizedCpa, currencySymbol)} buffer.`
-    };
-  }, [metrics, currencySymbol, rawTargetMargin]);
+  const isProfit = metrics.netProfit > 0.05;
+  const isLoss = metrics.netProfit < -0.05;
+  const isBreakEven = !isProfit && !isLoss;
 
-  // Copy Summary to Clipboard
-  const handleCopySummary = async () => {
-    const text = `META ADS PROFIT & UNIT ECONOMICS REPORT
-Platform: Meta Ads (Facebook & Instagram)
-----------------------------------------
-- Ad Spend: ${formatCurrency(metrics.totalAdSpend, currencySymbol)}
-- Realized Revenue: ${formatCurrency(metrics.realizedGrossRevenue, currencySymbol)} (${metrics.realizedOrders} purchases)
-- In-Platform ROAS: ${formatMultiplier(metrics.inPlatformRoas)}
-- Realized ROAS: ${formatMultiplier(metrics.realizedRoas)}
-- True POAS (Profit On Ad Spend): ${formatMultiplier(metrics.poas)}
-- Net Cash Profit: ${formatCurrency(metrics.netProfit, currencySymbol)} (${formatPercent(metrics.netMarginPercent)} Net Margin)
+  let profitColor = 'text-[#F04438]';
+  let statusText = 'Loss';
 
-UNIT ECONOMICS GUARDRAILS
-----------------------------------------
-- Average Order Value (AOV): ${formatCurrency(Number(rawAov) || 0, currencySymbol)}
-- Unit Contribution (Pre-Ads): ${formatCurrency(metrics.unitContributionBeforeAds, currencySymbol)}
-- Realized CPA: ${formatCurrency(metrics.realizedCpa, currencySymbol)}
-- Kill Point CPA (Break-Even): ${formatCurrency(metrics.breakEvenCpa, currencySymbol)}
-- Required Break-Even ROAS: ${formatMultiplier(metrics.breakEvenRoas)}
-- Target Max CPA (${rawTargetMargin}% Net): ${metrics.targetMaxCpa ? formatCurrency(metrics.targetMaxCpa, currencySymbol) : 'N/A'}
-- Status: ${adTrafficLight.badge}
+  if (isProfit) {
+    profitColor = 'text-[#12B76A]';
+    statusText = 'Profitable Campaign';
+  } else if (isBreakEven) {
+    profitColor = 'text-[#FFC21A]';
+    statusText = 'Break-Even';
+  }
 
+  // Copy Executive Brief Handler
+  const handleCopyBrief = () => {
+    const text = `📊 META ADS PROFIT & ATTRIBUTION EXECUTIVE BRIEF (${route.targetKeyword || 'Meta Ads Profit Calculator'})
+• Meta Ad Spend: ${formatCurrency(metrics.totalAdSpend, currencySymbol)}
+• Realized Revenue: ${formatCurrency(metrics.realizedGrossRevenue, currencySymbol)} (${metrics.realizedOrders} purchases after ${attributionDiscount}% overlap discount)
+• In-Platform Reported ROAS: ${formatMultiplier(metrics.inPlatformRoas)} ➔ Realized True ROAS: ${formatMultiplier(metrics.realizedRoas)}
+• Realized Ad CPA: ${formatCurrency(metrics.realizedCpa, currencySymbol)} (In-Platform CPA: ${formatCurrency(metrics.cpa, currencySymbol)})
+• Unit Gross Margin (Pre-Ads): ${formatCurrency(metrics.unitContributionBeforeAds, currencySymbol)}
+• Break-Even ROAS Floor: ${formatMultiplier(metrics.breakEvenRoas)} (Kill-Point CPA: ${formatCurrency(metrics.breakEvenCpa, currencySymbol)})
+• Target ROAS (${targetMargin}% Net): ${metrics.targetRoas ? formatMultiplier(metrics.targetRoas) : 'N/A'} (Target Max CPA: ${metrics.targetMaxCpa ? formatCurrency(metrics.targetMaxCpa, currencySymbol) : 'N/A'})
+• Net Cash Profit: ${formatCurrency(metrics.netProfit, currencySymbol)} (${formatPercent(metrics.netMarginPercent)} Net Margin)
+• True POAS: ${formatMultiplier(metrics.poas)} (${metrics.poas !== null && metrics.poas >= 1.0 ? 'Cash Accretive' : 'Cash Dilutive'})
+• Stop-Loss Rule: IF 3-Day Realized ROAS < ${metrics.breakEvenRoas ? metrics.breakEvenRoas.toFixed(2) : '1.80'}x AND Spend > ${formatCurrency(metrics.breakEvenCpa, currencySymbol)} THEN PAUSE AD SET
 Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
 
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedSummary(true);
-      setTimeout(() => setCopiedSummary(false), 2500);
-    } catch {
-      // Fallback
+    navigator.clipboard.writeText(text);
+    setCopiedBrief(true);
+    setTimeout(() => setCopiedBrief(false), 2200);
+  };
+
+  // Copy Shareable URL
+  const handleCopyLink = () => {
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('spend', adSpend.toFixed(2));
+      url.searchParams.set('cpm', cpm.toFixed(2));
+      url.searchParams.set('ctr', ctr.toFixed(2));
+      url.searchParams.set('cvr', cvr.toFixed(2));
+      url.searchParams.set('aov', aov.toFixed(2));
+      url.searchParams.set('cogs', cogs.toFixed(2));
+      url.searchParams.set('shipping', shipping.toFixed(2));
+      url.searchParams.set('refund', refundRate.toFixed(1));
+      url.searchParams.set('discount', attributionDiscount.toFixed(1));
+      url.searchParams.set('targetMargin', targetMargin.toFixed(1));
+
+      window.history.replaceState({}, '', url.toString());
+      navigator.clipboard.writeText(url.toString());
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
     }
   };
 
-  const handleReset = () => {
-    const fashion = META_NICHE_PRESETS[0];
-    handleApplyPreset(fashion);
-    setRawAdSpend('1500.00');
-    setRawDirectOrders('28');
-    setRawProcessingPercent('2.9');
-    setRawProcessingFixed('0.30');
-    setRawAgencyFee('0.00');
-    setRawTargetMargin('20.0');
-    setShowAdvanced(false);
+  // Export CSV Audit Data
+  const handleDownloadCsv = () => {
+    const csvContent = [
+      ['Metric', 'Value'],
+      ['Meta Ad Spend', metrics.totalAdSpend.toFixed(2)],
+      ['Impressions', metrics.impressions.toString()],
+      ['Clicks', metrics.clicks.toString()],
+      ['Cost Per Click (CPC)', metrics.cpc.toFixed(2)],
+      ['Reported Purchases', metrics.orders.toString()],
+      ['In-Platform Reported CPA', metrics.cpa.toFixed(2)],
+      ['Attribution Overlap Discount %', attributionDiscount.toString()],
+      ['Realized Purchases', metrics.realizedOrders.toString()],
+      ['Realized CPA', metrics.realizedCpa.toFixed(2)],
+      ['Retail Selling Price (AOV)', aov.toFixed(2)],
+      ['Realized Gross Revenue', metrics.realizedGrossRevenue.toFixed(2)],
+      ['Landed Product COGS', (cogs * metrics.realizedOrders).toFixed(2)],
+      ['Shipping & Fulfillment Costs', (shipping * metrics.realizedOrders).toFixed(2)],
+      ['Payment Gateway Fees', metrics.totalProcessingFees.toFixed(2)],
+      ['Refund Reserve Drag', metrics.totalRefundLoss.toFixed(2)],
+      ['Pre-Ad Contribution Margin', metrics.unitContributionBeforeAds.toFixed(2)],
+      ['Break-Even ROAS Floor', metrics.breakEvenRoas !== null ? `${metrics.breakEvenRoas.toFixed(2)}x` : 'N/A'],
+      ['Kill-Point Max CPA', metrics.breakEvenCpa.toFixed(2)],
+      ['In-Platform ROAS', metrics.inPlatformRoas !== null ? `${metrics.inPlatformRoas.toFixed(2)}x` : 'N/A'],
+      ['Realized ROAS', metrics.realizedRoas !== null ? `${metrics.realizedRoas.toFixed(2)}x` : 'N/A'],
+      ['Net Cash Profit', metrics.netProfit.toFixed(2)],
+      ['Net Margin %', `${metrics.netMarginPercent.toFixed(2)}%`],
+      ['True POAS', metrics.poas !== null ? `${metrics.poas.toFixed(2)}x` : 'N/A'],
+    ]
+      .map((row) => row.join(','))
+      .join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', `meta_ads_profit_audit_${new Date().toISOString().split('T')[0]}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
-  return (
-    <div className="w-full max-w-7xl mx-auto space-y-8 font-sans bg-white text-slate-950">
-      {/* 1. Breadcrumbs */}
-      <Breadcrumbs
-        items={[
-          { label: 'Marketing & Advertising Calculators', path: '/category/marketing-advertising-calculators' },
-          { label: 'Meta Ads Profit Calculator' }
-        ]}
-      />
+  // Modeled ad derived state for InsightBanner
+  const derivedInsight = {
+    currentRoas: metrics.realizedRoas,
+    breakEvenRoas: metrics.breakEvenRoas,
+    targetRoas: metrics.targetRoas,
+    targetCpa: metrics.targetMaxCpa,
+    contributionMargin: metrics.breakEvenCpa,
+    profitStatus: isLoss ? 'loss' : (metrics.netMarginPercent < targetMargin ? 'tight' : 'healthy'),
+  };
 
-      {/* 2. Top Header & Presets Bar */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-1"
-      >
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-slate-900 font-sans">
-            Meta Ads Profit Calculator
-          </h1>
-          <p className="text-sm sm:text-base text-slate-600 font-normal mt-1.5 max-w-2xl leading-relaxed">
-            Simulate real net cash profit after COGS, fulfillment, payment fees, return drag, and Meta view-through attribution overlap.
-          </p>
+  // 1. Inputs Panel Card
+  const inputsPanel = (
+    <div className="w-full h-full p-4 sm:p-6 rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between text-left">
+      <div>
+        <div className="flex items-center justify-between pb-3 border-b border-[var(--line)] mb-4">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-2)]">
+            1 · META CAMPAIGN &amp; UNIT ECONOMICS
+          </span>
+          <span className="font-mono text-[10px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">
+            {mode === 'budget-metrics' ? 'CPM & CTR Funnel Mode' : 'Direct Orders Mode'}
+          </span>
         </div>
 
-        {/* Industry Presets Selector */}
-        <div className="flex items-center gap-2 self-start md:self-end shrink-0">
-          <div className="inline-flex p-1 bg-white border border-slate-200 rounded-2xl shadow-xs gap-1">
-            {META_NICHE_PRESETS.map((preset) => {
-              const isSelected = activePreset === preset.id;
-              return (
-                <button
-                  key={preset.id}
-                  onClick={() => handleApplyPreset(preset)}
-                  className={`px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
-                    isSelected
-                      ? 'bg-slate-900 text-white font-medium shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-normal'
-                  }`}
-                >
-                  {preset.name}
-                </button>
-              );
-            })}
+        {/* 2-Column Responsive Field Grid */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          <NumberField
+            id="meta-adSpend"
+            label="Meta Ad Spend"
+            value={adSpend}
+            onChange={(val) => setAdSpend(val)}
+            prefix={currencySymbol}
+            step={100}
+            min={0}
+            helpText="Total paid Meta ad budget spend"
+          />
+
+          {mode === 'budget-metrics' ? (
+            <NumberField
+              id="meta-cpm"
+              label="Meta CPM (Cost/1k Views)"
+              value={cpm}
+              onChange={(val) => setCpm(val)}
+              prefix={currencySymbol}
+              step={1}
+              min={0.1}
+              helpText="Average cost per 1,000 impressions"
+            />
+          ) : (
+            <NumberField
+              id="meta-directOrders"
+              label="Reported Purchases"
+              value={directOrders}
+              onChange={(val) => setDirectOrders(val)}
+              step={1}
+              min={1}
+              helpText="In-platform tracked conversion count"
+            />
+          )}
+
+          {mode === 'budget-metrics' && (
+            <>
+              <NumberField
+                id="meta-ctr"
+                label="Outbound CTR (%)"
+                value={ctr}
+                onChange={(val) => setCtr(val)}
+                suffix="%"
+                step={0.1}
+                min={0}
+                helpText="Click-through rate to landing page"
+              />
+              <NumberField
+                id="meta-cvr"
+                label="Store CVR (%)"
+                value={cvr}
+                onChange={(val) => setCvr(val)}
+                suffix="%"
+                step={0.1}
+                min={0}
+                helpText="Conversion rate of visitors to buyers"
+              />
+            </>
+          )}
+
+          <NumberField
+            id="meta-aov"
+            label="Average Order Value (AOV)"
+            value={aov}
+            onChange={(val) => setAov(val)}
+            prefix={currencySymbol}
+            step={1}
+            min={0}
+            helpText="Gross customer checkout price"
+          />
+          <NumberField
+            id="meta-cogs"
+            label="Product Sourcing (COGS)"
+            value={cogs}
+            onChange={(val) => setCogs(val)}
+            prefix={currencySymbol}
+            step={1}
+            min={0}
+            helpText="Unit manufacturing & landed freight"
+          />
+
+          <NumberField
+            id="meta-shipping"
+            label="Shipping & Packaging"
+            value={shipping}
+            onChange={(val) => setShipping(val)}
+            prefix={currencySymbol}
+            step={0.5}
+            min={0}
+            helpText="Courier freight & box materials"
+          />
+          <NumberField
+            id="meta-refund"
+            label="Customer Return Rate"
+            value={refundRate}
+            onChange={(val) => setRefundRate(val)}
+            suffix="%"
+            step={0.5}
+            min={0}
+            max={100}
+            helpText="Reserve allowance for customer returns"
+          />
+
+          <NumberField
+            id="meta-feePercent"
+            label="Processing Fee (%)"
+            value={feePercent}
+            onChange={(val) => setFeePercent(val)}
+            suffix="%"
+            step={0.1}
+            min={0}
+            max={100}
+            helpText="Gateway processing percentage"
+          />
+          <NumberField
+            id="meta-attributionDiscount"
+            label="Attribution Haircut (%)"
+            value={attributionDiscount}
+            onChange={(val) => setAttributionDiscount(val)}
+            suffix="%"
+            step={1}
+            min={0}
+            max={90}
+            helpText="View-through & phantom conversion haircut"
+          />
+        </div>
+
+        {/* Inline Overrides Accordion */}
+        <div className="mt-3.5 pt-3 border-t border-[var(--line)]">
+          <button
+            type="button"
+            onClick={() => setShowOverrides(!showOverrides)}
+            className="flex items-center justify-between w-full text-xs font-mono font-semibold text-[var(--ink-2)] hover:text-[var(--ink)] cursor-pointer"
+          >
+            <div className="flex items-center gap-1.5">
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>Agency retainer &amp; target margin cushion</span>
+            </div>
+            {showOverrides ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+          </button>
+
+          {showOverrides && (
+            <div className="grid grid-cols-2 gap-3 mt-3 pt-2 border-t border-[var(--line)] animate-in slide-in-from-top-1 duration-150">
+              <NumberField
+                id="meta-targetMargin"
+                label="Target Profit Margin (%)"
+                value={targetMargin}
+                onChange={(val) => setTargetMargin(val)}
+                suffix="%"
+                step={1}
+                min={0}
+                max={90}
+                helpText="Required net profit buffer above floor"
+              />
+              <NumberField
+                id="meta-agencyFee"
+                label="Agency Management Retainer"
+                value={agencyFee}
+                onChange={(val) => setAgencyFee(val)}
+                prefix={currencySymbol}
+                step={250}
+                min={0}
+                helpText="Monthly fixed agency or media fee"
+              />
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Preset Status Footer inside input card */}
+      <div className="mt-4 pt-3 border-t border-[var(--line)] flex items-center justify-between text-[11px] font-mono text-[var(--ink-3)]">
+        <span>Active Niche: <strong className="text-[var(--ink)]">{META_NICHE_PRESETS.find(p => p.id === activePreset)?.name || 'Custom'}</strong></span>
+        <button
+          type="button"
+          onClick={() => {
+            const p = META_NICHE_PRESETS.find(p => p.id === activePreset) || META_NICHE_PRESETS[0];
+            handleApplyPreset(p);
+          }}
+          className="text-xs font-semibold text-[var(--ink-2)] hover:text-[var(--ink)] underline cursor-pointer"
+        >
+          Reset to preset
+        </button>
+      </div>
+    </div>
+  );
+
+  // 2. Results Panel Card
+  const resultPanel = (
+    <div className="w-full h-full p-4 sm:p-6 rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between text-left">
+      <div>
+        {/* Result Hero Headline: Vibrant Green / Red / Yellow Net Profit */}
+        <div className="w-full pb-4 mb-4 border-b border-[var(--line)] text-left">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)]">
+              MODELED NET CASH PROFIT
+            </span>
+            <div className="flex items-center font-mono text-[11px] font-bold" role="status">
+              <span className={profitColor}>{statusText}</span>
+            </div>
+          </div>
+
+          <div className="flex items-baseline gap-3">
+            <div
+              className={`font-display font-black text-[42px] sm:text-[54px] lg:text-[62px] leading-[0.95] tracking-[-0.04em] tabular-nums transition-colors duration-250 ${profitColor}`}
+            >
+              {formatCurrency(metrics.netProfit, currencySymbol)}
+            </div>
+          </div>
+
+          <div className="mt-2.5 font-mono text-xs text-[var(--ink-2)] flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="font-bold text-[var(--ink)]">{formatPercent(metrics.netMarginPercent)} Net Margin</span>
+            <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
+            <span className="font-bold text-[var(--ink)]">{formatMultiplier(metrics.poas)} POAS</span>
+            <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
+            <span className={`font-semibold ${metrics.poas !== null && metrics.poas >= 1.0 ? 'text-[#12B76A]' : 'text-[#F04438]'}`}>
+              {metrics.poas !== null && metrics.poas >= 1.0 ? 'Cash Accretive' : 'Cash Dilutive'}
+            </span>
+          </div>
+        </div>
+
+        {/* 4 KPI Tiles Grid (1 row desktop, 2x2 phone/tablet) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-4">
+          <KpiTile
+            label="Break-Even ROAS"
+            value={formatMultiplier(metrics.breakEvenRoas)}
+            subnote="Survival floor"
+            formula="AOV ÷ Unit Contribution"
+            tooltipText="Minimum ad return needed to avoid losing cash on Meta ad spend."
+          />
+          <KpiTile
+            label="Realized ROAS"
+            value={formatMultiplier(metrics.realizedRoas)}
+            subnote={`Reported: ${formatMultiplier(metrics.inPlatformRoas)}`}
+            formula="Realized Revenue ÷ Spend"
+            tooltipText="True ROAS after deducting Meta's phantom view-through overlap."
+          />
+          <KpiTile
+            label="Realized CPA"
+            value={formatCurrency(metrics.realizedCpa, currencySymbol)}
+            subnote={`Floor: ${formatCurrency(metrics.breakEvenCpa, currencySymbol)}`}
+            formula="Spend ÷ Realized Orders"
+            tooltipText="Actual customer acquisition cost after subtracting attributed overlap."
+          />
+          <KpiTile
+            label="True POAS"
+            value={formatMultiplier(metrics.poas)}
+            subnote={metrics.poas !== null && metrics.poas >= 1.0 ? 'Cash Accretive' : 'Cash Dilutive'}
+            formula="Gross Margin ÷ Ad Spend"
+            tooltipText="Profit On Ad Spend: real gross margin deposited per dollar of Meta ad budget."
+          />
+        </div>
+
+        {/* Insight Banner */}
+        <div className="mb-4">
+          <InsightBanner derived={derivedInsight as any} currencySymbol={currencySymbol} onCopyBrief={handleCopyBrief} />
+        </div>
+
+        {/* Mini Breakdown Summary (4 rows) */}
+        <div className="p-3.5 sm:p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] space-y-2 font-mono text-xs">
+          <div className="flex items-center justify-between text-[var(--ink-2)]">
+            <span>Realized Revenue (after overlap):</span>
+            <span className="font-bold text-[var(--ink)]">
+              {formatCurrency(metrics.realizedGrossRevenue, currencySymbol)} ({metrics.realizedOrders} purchases)
+            </span>
+          </div>
+          <div className="flex items-center justify-between text-[var(--ink-2)]">
+            <span>Attribution overlap haircut:</span>
+            <span className="font-bold text-[var(--ink)]">
+              {attributionDiscount}% (Reported: {metrics.orders} orders)
+            </span>
+          </div>
+          <div className="flex items-center justify-between text-[var(--ink-2)]">
+            <span>Target Max CPA ({targetMargin}% margin):</span>
+            <span className="font-bold text-[var(--ink)]">
+              {metrics.targetMaxCpa ? formatCurrency(metrics.targetMaxCpa, currencySymbol) : '—'} (Target ROAS: {formatMultiplier(metrics.targetRoas)})
+            </span>
+          </div>
+          <div className="flex items-center justify-between text-[var(--ink-2)]">
+            <span>Break-even kill floor CPA:</span>
+            <span className="font-bold text-[var(--ink)]">
+              {formatCurrency(metrics.breakEvenCpa, currencySymbol)}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Primary Actions Row (Brand Yellow Primary matching Home) */}
+      <div className="mt-4 pt-3 border-t border-[var(--line)] flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={handleCopyBrief}
+          className="flex-1 min-h-[44px] px-5 rounded-full bg-[#FFC21A] hover:bg-white text-[#14120A] border border-[#E5CE52] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+        >
+          {copiedBrief ? <Check className="w-4 h-4 text-[#14120A]" /> : <Copy className="w-4 h-4 text-[#14120A]" />}
+          <span>{copiedBrief ? 'Executive Brief Copied!' : 'Copy Executive Brief'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleCopyLink}
+          className="min-h-[44px] px-4 rounded-full bg-[var(--surface-2)] hover:bg-[#111113] hover:text-white text-[var(--ink)] font-mono text-xs font-bold border border-[var(--line)] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          title="Share calculation link"
+        >
+          {copiedLink ? <Check className="w-3.5 h-3.5 text-[#12B76A]" /> : <Share2 className="w-3.5 h-3.5" />}
+          <span className="hidden sm:inline">{copiedLink ? 'Copied' : 'Share'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleDownloadCsv}
+          className="min-h-[44px] px-4 rounded-full bg-[var(--surface-2)] hover:bg-[#111113] hover:text-white text-[var(--ink)] font-mono text-xs font-bold border border-[var(--line)] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          title="Export CSV audit file"
+        >
+          <Download className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">CSV</span>
+        </button>
+      </div>
+    </div>
+  );
+
+  // Sticky Mobile HUD
+  const stickyHud = (
+    <div
+      className={`lg:hidden sticky top-[56px] z-40 w-full bg-[#111113]/95 text-white backdrop-blur-md border-b border-white/10 shadow-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isHudVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
+      }`}
+    >
+      <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex flex-col text-left shrink-0">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
+              NET PROFIT
+            </span>
+            <span className={`font-mono font-black text-[21px] leading-none tabular-nums tracking-tight ${profitColor}`}>
+              {formatCurrency(metrics.netProfit, currencySymbol)}
+            </span>
+          </div>
+
+          <span className={`hidden min-[360px]:inline-block font-mono text-[11px] font-bold uppercase tracking-wider ${profitColor}`}>
+            {statusText}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 text-right shrink-0">
+          <div className="flex flex-col font-mono text-[11px] leading-tight text-white/80">
+            <span>
+              Realized <strong className="text-white font-bold">{formatMultiplier(metrics.realizedRoas)}</strong>
+            </span>
+            <span className="text-[10px] text-white/60">
+              POAS <strong className="text-[#FFC21A] font-bold">{formatMultiplier(metrics.poas)}</strong>
+            </span>
           </div>
 
           <button
-            onClick={handleReset}
-            className="p-2.5 rounded-xl border border-slate-200 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all shadow-xs cursor-pointer"
-            title="Reset to defaults"
+            type="button"
+            onClick={() => setIsHudExpanded(!isHudExpanded)}
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#FFC21A] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            aria-label="Toggle mobile KPI sheet"
           >
-            <RotateCcw className="w-4 h-4" />
+            {isHudExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
         </div>
-      </motion.div>
+      </div>
 
-      {/* 3. MASTER COCKPIT: INPUTS (LEFT) & OUTPUTS (RIGHT) ON SAME SCREEN */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
-        className="bg-white rounded-3xl border border-slate-200/90 shadow-[0_12px_24px_-4px_rgba(15,23,42,0.06),0_4px_12px_rgba(0,0,0,0.02)] p-5 sm:p-6 lg:p-7"
-      >
-        
-        {/* Asymmetric 12-Column Grid: Left Inputs (7 cols), Right Output Cockpit (5 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          
-          {/* ========================================================================= */}
-          {/* LEFT COLUMN: INPUTS WORKSPACE (lg:col-span-7)                             */}
-          {/* ========================================================================= */}
-          <div className="lg:col-span-7 space-y-4">
-            
-            {/* Mode Selector Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
-              <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-                1. Campaign & Economics Inputs
-              </span>
-              <div className="inline-flex p-0.5 bg-slate-100 rounded-lg text-xs border border-slate-200">
-                <button
-                  onClick={() => setMode('budget-metrics')}
-                  className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
-                    mode === 'budget-metrics'
-                      ? 'bg-white text-slate-900 font-medium shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900 font-normal'
-                  }`}
-                >
-                  CPM & CTR Mode
-                </button>
-                <button
-                  onClick={() => setMode('direct-orders')}
-                  className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
-                    mode === 'direct-orders'
-                      ? 'bg-white text-slate-900 font-medium shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900 font-normal'
-                  }`}
-                >
-                  Direct Orders Mode
-                </button>
-              </div>
-            </div>
-
-            {/* Inputs Grid: 2 Columns for spacious readability */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3">
-              
-              {/* Ad Spend */}
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
-                  Meta Ad Spend
-                </label>
-                <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 font-normal text-sm">
-                    {currencySymbol}
-                  </span>
-                  <input
-                    type="number"
-                    step="any"
-                    value={rawAdSpend}
-                    onChange={(e) => {
-                      setRawAdSpend(e.target.value);
-                      updateUrlParam('spend', e.target.value);
-                    }}
-                    className="w-full h-10 pl-8 pr-3.5 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-900 tabular-nums focus:outline-none focus:border-[#EB760C] focus:ring-2 focus:ring-[#EB760C]/20 transition-all shadow-xs"
-                    placeholder="1500.00"
-                  />
-                </div>
-              </div>
-
-              {/* CPM or Orders */}
-              {mode === 'budget-metrics' ? (
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">
-                    Meta CPM (Cost Per 1k Views)
-                  </label>
-                  <div className="relative">
-                    <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 font-normal text-sm">
-                      {currencySymbol}
-                    </span>
-                    <input
-                      type="number"
-                      step="any"
-                      value={rawCpm}
-                      onChange={(e) => {
-                        setRawCpm(e.target.value);
-                        updateUrlParam('cpm', e.target.value);
-                      }}
-                      className="w-full h-10 pl-8 pr-3.5 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-900 tabular-nums focus:outline-none focus:border-[#EB760C] focus:ring-2 focus:ring-[#EB760C]/20 transition-all shadow-xs"
-                      placeholder="22.50"
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">
-                    Reported Purchases (Orders)
-                  </label>
-                  <input
-                    type="number"
-                    step="1"
-                    value={rawDirectOrders}
-                    onChange={(e) => setRawDirectOrders(e.target.value)}
-                    className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-900 tabular-nums focus:outline-none focus:border-[#EB760C] focus:ring-2 focus:ring-[#EB760C]/20 transition-all shadow-xs"
-                    placeholder="28"
-                  />
-                </div>
-              )}
-
-              {mode === 'budget-metrics' && (
-                <>
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1">
-                      Outbound CTR (%)
-                    </label>
-                    <div className="relative">
-                      <input
-                        type="number"
-                        step="0.01"
-                        value={rawCtr}
-                        onChange={(e) => {
-                          setRawCtr(e.target.value);
-                          updateUrlParam('ctr', e.target.value);
-                        }}
-                        className="w-full h-10 pr-8 pl-3.5 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-900 tabular-nums focus:outline-none focus:border-[#EB760C] focus:ring-2 focus:ring-[#EB760C]/20 transition-all shadow-xs"
-                        placeholder="1.85"
-                      />
-                      <span className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 font-normal text-xs">
-                        %
-                      </span>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600 mb-1">
-                      Store Conversion Rate CVR (%)
-                    </label>
-                    <div className="relative">
-                      <input
-                        type="number"
-                        step="0.01"
-                        value={rawCvr}
-                        onChange={(e) => {
-                          setRawCvr(e.target.value);
-                          updateUrlParam('cvr', e.target.value);
-                        }}
-                        className="w-full h-10 pr-8 pl-3.5 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-900 tabular-nums focus:outline-none focus:border-[#EB760C] focus:ring-2 focus:ring-[#EB760C]/20 transition-all shadow-xs"
-                        placeholder="2.20"
-                      />
-                      <span className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 font-normal text-xs">
-                        %
-                      </span>
-                    </div>
-                  </div>
-                </>
-              )}
-
-              {/* Product Unit Economics */}
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
-                  Average Order Value (AOV)
-                </label>
-                <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 font-normal text-sm">
-                    {currencySymbol}
-                  </span>
-                  <input
-                    type="number"
-                    step="any"
-                    value={rawAov}
-                    onChange={(e) => {
-                      setRawAov(e.target.value);
-                      updateUrlParam('aov', e.target.value);
-                    }}
-                    className="w-full h-10 pl-8 pr-3.5 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-900 tabular-nums focus:outline-none focus:border-[#EB760C] focus:ring-2 focus:ring-[#EB760C]/20 transition-all shadow-xs"
-                    placeholder="68.00"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
-                  Landed COGS / Unit
-                </label>
-                <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 font-normal text-sm">
-                    {currencySymbol}
-                  </span>
-                  <input
-                    type="number"
-                    step="any"
-                    value={rawCogs}
-                    onChange={(e) => {
-                      setRawCogs(e.target.value);
-                      updateUrlParam('cogs', e.target.value);
-                    }}
-                    className="w-full h-10 pl-8 pr-3.5 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-900 tabular-nums focus:outline-none focus:border-[#EB760C] focus:ring-2 focus:ring-[#EB760C]/20 transition-all shadow-xs"
-                    placeholder="18.00"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
-                  Pick, Pack & Shipping
-                </label>
-                <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 font-normal text-sm">
-                    {currencySymbol}
-                  </span>
-                  <input
-                    type="number"
-                    step="any"
-                    value={rawShipping}
-                    onChange={(e) => {
-                      setRawShipping(e.target.value);
-                      updateUrlParam('shipping', e.target.value);
-                    }}
-                    className="w-full h-10 pl-8 pr-3.5 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-900 tabular-nums focus:outline-none focus:border-[#EB760C] focus:ring-2 focus:ring-[#EB760C]/20 transition-all shadow-xs"
-                    placeholder="6.00"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
-                  Payment Gateway Processing
-                </label>
-                <div className="flex gap-2">
-                  <div className="relative flex-1">
-                    <input
-                      type="number"
-                      step="0.1"
-                      value={rawProcessingPercent}
-                      onChange={(e) => setRawProcessingPercent(e.target.value)}
-                      className="w-full h-10 pr-6 pl-3 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-900 tabular-nums focus:outline-none focus:border-[#EB760C] focus:ring-2 focus:ring-[#EB760C]/20 transition-all shadow-xs"
-                      placeholder="2.9"
-                    />
-                    <span className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400 font-normal text-xs">
-                      %
-                    </span>
-                  </div>
-                  <div className="relative flex-1">
-                    <span className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 font-normal text-xs">
-                      +
-                    </span>
-                    <input
-                      type="number"
-                      step="0.01"
-                      value={rawProcessingFixed}
-                      onChange={(e) => setRawProcessingFixed(e.target.value)}
-                      className="w-full h-10 pl-6 pr-2.5 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-900 tabular-nums focus:outline-none focus:border-[#EB760C] focus:ring-2 focus:ring-[#EB760C]/20 transition-all shadow-xs"
-                      placeholder="0.30"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
-                  Customer Return Rate (%)
-                </label>
-                <div className="relative">
-                  <input
-                    type="number"
-                    step="0.1"
-                    value={rawRefundRate}
-                    onChange={(e) => {
-                      setRawRefundRate(e.target.value);
-                      updateUrlParam('refund', e.target.value);
-                    }}
-                    className="w-full h-10 pr-8 pl-3.5 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-900 tabular-nums focus:outline-none focus:border-[#EB760C] focus:ring-2 focus:ring-[#EB760C]/20 transition-all shadow-xs"
-                    placeholder="12.0"
-                  />
-                  <span className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 font-normal text-xs">
-                    %
-                  </span>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
-                  Attribution Discount (%)
-                </label>
-                <div className="relative">
-                  <input
-                    type="number"
-                    step="1"
-                    value={rawAttributionDiscount}
-                    onChange={(e) => {
-                      setRawAttributionDiscount(e.target.value);
-                      updateUrlParam('discount', e.target.value);
-                    }}
-                    className="w-full h-10 pr-8 pl-3.5 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-900 tabular-nums focus:outline-none focus:border-[#EB760C] focus:ring-2 focus:ring-[#EB760C]/20 transition-all shadow-xs"
-                    placeholder="15.0"
-                  />
-                  <span className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 font-normal text-xs">
-                    %
-                  </span>
-                </div>
-              </div>
-
-            </div>
-
-            {/* Advanced Settings Toggle */}
-            <div className="pt-0.5">
-              <button
-                type="button"
-                onClick={() => setShowAdvanced(!showAdvanced)}
-                className="text-xs text-slate-600 hover:text-slate-900 font-normal transition-colors cursor-pointer"
-              >
-                {showAdvanced ? '− Hide agency fees & target margin rules' : '+ Target margin & agency retainer options'}
-              </button>
-
-              <AnimatePresence>
-                {showAdvanced && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2.5 pt-2.5 border-t border-slate-200 overflow-hidden"
-                  >
-                    <div>
-                      <label className="block text-xs font-medium text-slate-600 mb-1">
-                        Target Net Margin (%)
-                      </label>
-                      <input
-                        type="number"
-                        step="0.5"
-                        value={rawTargetMargin}
-                        onChange={(e) => {
-                          setRawTargetMargin(e.target.value);
-                          updateUrlParam('targetMargin', e.target.value);
-                        }}
-                        className="w-full h-9.5 px-3.5 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-900 tabular-nums shadow-xs"
-                        placeholder="20.0"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-slate-600 mb-1">
-                        Agency Retainer ({currencySymbol})
-                      </label>
-                      <input
-                        type="number"
-                        step="any"
-                        value={rawAgencyFee}
-                        onChange={(e) => setRawAgencyFee(e.target.value)}
-                        className="w-full h-9.5 px-3.5 rounded-xl border border-slate-200 bg-white text-sm font-normal text-slate-900 tabular-nums shadow-xs"
-                        placeholder="0.00"
-                      />
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
+      {isHudExpanded && (
+        <div className="p-3 bg-[#18181B] border-t border-white/10 grid grid-cols-2 gap-2 text-left animate-in slide-in-from-top-2 duration-150">
+          <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Break-Even ROAS</span>
+            <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatMultiplier(metrics.breakEvenRoas)}</span>
+            <span className="font-mono text-[10px] text-white/60">Survival floor</span>
           </div>
-
-          {/* ========================================================================= */}
-          {/* RIGHT COLUMN: LIVE OUTPUT COCKPIT (lg:col-span-5)                         */}
-          {/* ========================================================================= */}
-          <div className="lg:col-span-5 space-y-3.5">
-            
-            {/* Hero Result Card: Net Cash Profit */}
-            <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-                  Modeled Net Cash Profit
-                </span>
-                <span className="text-xs font-normal px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
-                  {adTrafficLight.badge}
-                </span>
-              </div>
-
-              {/* Large Hero Metric in Clean Poppins */}
-              <div className="text-4xl sm:text-5xl font-medium tracking-tight text-slate-900 tabular-nums">
-                {formatCurrency(metrics.netProfit, currencySymbol)}
-              </div>
-
-              <div className="text-sm font-normal text-slate-600 tabular-nums">
-                {formatPercent(metrics.netMarginPercent)} net margin · {formatMultiplier(metrics.poas)} POAS
-              </div>
-
-              {/* The Signature Warm Yellow/Amber Action Button */}
-              <button
-                onClick={handleCopySummary}
-                className="w-full mt-1 py-3 px-5 bg-[#EB760C] hover:bg-[#D66A0A] active:scale-[0.99] text-white font-medium rounded-xl text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 group cursor-pointer"
-              >
-                {copiedSummary ? (
-                  <>
-                    <Check className="w-4 h-4 text-white" />
-                    <span>Executive Brief Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Copy Executive Brief</span>
-                    <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
-                  </>
-                )}
-              </button>
-
-              <p className="text-xs text-slate-400 font-normal text-center pt-0.5">
-                Models {rawAttributionDiscount}% attribution overlap and {rawRefundRate}% return drag.
-              </p>
-            </div>
-
-            {/* 4 Core Financial KPI Tiles in 2x2 Grid */}
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white shadow-xs">
-                <div className="text-[11px] text-slate-500 font-medium uppercase tracking-wider truncate">Reported ROAS</div>
-                <div className="text-xl sm:text-2xl font-medium text-slate-900 tracking-tight tabular-nums mt-0.5">
-                  {formatMultiplier(metrics.inPlatformRoas)}
-                </div>
-                <div className="text-xs text-slate-400 font-normal mt-0.5 truncate tabular-nums">
-                  Realized: {formatMultiplier(metrics.realizedRoas)}
-                </div>
-              </div>
-
-              <div className="p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white shadow-xs">
-                <div className="text-[11px] text-slate-500 font-medium uppercase tracking-wider truncate">Break-Even ROAS</div>
-                <div className="text-xl sm:text-2xl font-medium text-slate-900 tracking-tight tabular-nums mt-0.5">
-                  {formatMultiplier(metrics.breakEvenRoas)}
-                </div>
-                <div className="text-xs text-slate-400 font-normal mt-0.5 truncate">Kill Threshold</div>
-              </div>
-
-              <div className="p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white shadow-xs">
-                <div className="text-[11px] text-slate-500 font-medium uppercase tracking-wider truncate">Actual CPA</div>
-                <div className="text-xl sm:text-2xl font-medium text-slate-900 tracking-tight tabular-nums mt-0.5">
-                  {formatCurrency(metrics.realizedCpa, currencySymbol)}
-                </div>
-                <div className="text-xs text-slate-400 font-normal mt-0.5 truncate tabular-nums">
-                  Floor: {formatCurrency(metrics.breakEvenCpa, currencySymbol)}
-                </div>
-              </div>
-
-              <div className="p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white shadow-xs">
-                <div className="text-[11px] text-slate-500 font-medium uppercase tracking-wider truncate">True POAS</div>
-                <div className="text-xl sm:text-2xl font-medium text-slate-900 tracking-tight tabular-nums mt-0.5">
-                  {formatMultiplier(metrics.poas)}
-                </div>
-                <div className="text-xs text-slate-400 font-normal mt-0.5 truncate">
-                  {metrics.poas >= 1.0 ? 'Cash Accretive' : 'Cash Dilutive'}
-                </div>
-              </div>
-            </div>
-
+          <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Realized ROAS</span>
+            <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatMultiplier(metrics.realizedRoas)}</span>
+            <span className="font-mono text-[10px] text-white/60">True ad return</span>
           </div>
-
+          <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Realized CPA</span>
+            <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatCurrency(metrics.realizedCpa, currencySymbol)}</span>
+            <span className="font-mono text-[10px] text-white/60">Kill: {formatCurrency(metrics.breakEvenCpa, currencySymbol)}</span>
+          </div>
+          <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">True POAS</span>
+            <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatMultiplier(metrics.poas)}</span>
+            <span className="font-mono text-[10px] text-white/60">Margin deposit</span>
+          </div>
         </div>
+      )}
+    </div>
+  );
 
-      </motion.div>
+  // Preset Row Component
+  const presetRow = (
+    <div className="flex flex-wrap items-center justify-between gap-3 text-left">
+      <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full">
+        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink-3)] shrink-0">
+          NICHE PRESET:
+        </span>
+        <div className="inline-flex items-center gap-1.5 p-1 rounded-full bg-[var(--surface-2)] border border-[var(--line)]">
+          {META_NICHE_PRESETS.map((p) => {
+            const isSelected = activePreset === p.id;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => handleApplyPreset(p)}
+                className={`px-3 py-1.5 rounded-full font-mono text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                  isSelected
+                    ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                    : 'text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-white/50'
+                }`}
+              >
+                {p.name} (${p.cpm} CPM)
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-      {/* 4. PER-ORDER CASHFLOW LEDGER (5 COLS) & SENSITIVITY MATRIX (7 COLS) SIDE-BY-SIDE */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-30px' }}
-        transition={{ duration: 0.45 }}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
-      >
-        
-        {/* Left Column: Per-Order Unit Economics Ledger (5 cols) */}
-        <div className="lg:col-span-5 border border-slate-200/90 rounded-2xl overflow-hidden bg-white shadow-xs flex flex-col justify-between">
-          <div>
-            <div className="bg-white px-5 py-3.5 border-b border-slate-200 flex justify-between items-center text-xs">
-              <span className="font-medium text-slate-900 uppercase tracking-wider text-xs">
-                Per-Order Cashflow Ledger
+      <div className="font-mono text-[11px] text-[var(--ink-3)] hidden sm:block">
+        Realized Discount: <strong className="text-[var(--ink)]">−{attributionDiscount}% Overlap</strong>
+      </div>
+    </div>
+  );
+
+  // Meta Analysis Tabs
+  const analysisTabs = (
+    <section className="w-full rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card overflow-hidden text-left">
+      {/* Tab Navigation */}
+      <div className="flex items-center gap-1 p-2 sm:p-3 border-b border-[var(--line)] overflow-x-auto bg-[var(--surface-2)]">
+        {[
+          { id: 'ledger', label: 'Unit Cashflow Ledger', icon: Receipt },
+          { id: 'attribution', label: 'Attribution Haircut', icon: ShieldCheck },
+          { id: 'scenarios', label: 'Spend Sensitivity Grid', icon: BarChart3 },
+          { id: 'scale', label: 'Monthly Scale Simulator', icon: TrendingUp },
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id as any)}
+              className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full font-mono text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                isActive
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  : 'text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-white/40'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="p-4 sm:p-6">
+        {/* Tab 1: Ledger */}
+        {activeTab === 'ledger' && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+              <span className="font-mono text-xs font-bold uppercase text-[var(--ink-3)]">
+                Per-Order Realized Cashflow Allocation ({metrics.realizedOrders} Realized Orders)
               </span>
-              <span className="text-slate-500 font-normal tabular-nums text-xs">
-                {metrics.realizedOrders} Realized Orders
-              </span>
+              <span className="font-mono text-xs text-[var(--ink-2)]">Attribution Discounted</span>
             </div>
 
-            <div className="divide-y divide-slate-100 text-sm p-4 sm:p-5">
-              <div className="flex justify-between py-2">
-                <span className="text-slate-600 font-normal">Average Order Value (AOV)</span>
-                <span className="font-medium text-slate-900 tabular-nums">+{formatCurrency(Number(rawAov) || 0, currencySymbol)}</span>
+            <div className="divide-y divide-[var(--line)] font-mono text-xs sm:text-sm">
+              <div className="flex justify-between py-2 text-[var(--ink-2)]">
+                <span>Average Order Value (AOV)</span>
+                <span className="font-bold text-[var(--ink)]">+{formatCurrency(aov, currencySymbol)}</span>
               </div>
-              <div className="flex justify-between py-2">
-                <span className="text-slate-600 font-normal">Landed Product COGS</span>
-                <span className="font-medium text-slate-900 tabular-nums">−{formatCurrency(Number(rawCogs) || 0, currencySymbol)}</span>
+              <div className="flex justify-between py-2 text-[var(--ink-2)]">
+                <span>Landed Product COGS</span>
+                <span className="font-bold text-[#F04438]">−{formatCurrency(cogs, currencySymbol)}</span>
               </div>
-              <div className="flex justify-between py-2">
-                <span className="text-slate-600 font-normal">Pick, Pack & Shipping</span>
-                <span className="font-medium text-slate-900 tabular-nums">−{formatCurrency(Number(rawShipping) || 0, currencySymbol)}</span>
+              <div className="flex justify-between py-2 text-[var(--ink-2)]">
+                <span>Pick, Pack &amp; Courier Freight</span>
+                <span className="font-bold text-[#F04438]">−{formatCurrency(shipping, currencySymbol)}</span>
               </div>
-              <div className="flex justify-between py-2">
-                <span className="text-slate-600 font-normal">Payment Gateway Fees</span>
-                <span className="font-medium text-slate-900 tabular-nums">−{formatCurrency((Number(rawAov) || 0) * (Number(rawProcessingPercent) / 100) + Number(rawProcessingFixed), currencySymbol)}</span>
+              <div className="flex justify-between py-2 text-[var(--ink-2)]">
+                <span>Payment Processing Fee ({feePercent}% + {currencySymbol}{feeFixed})</span>
+                <span className="font-bold text-[#F04438]">−{formatCurrency(aov * (feePercent / 100) + feeFixed, currencySymbol)}</span>
               </div>
-              <div className="flex justify-between py-2 font-medium bg-amber-50/80 border border-amber-200/70 px-2.5 rounded-lg my-1">
-                <span className="text-slate-900">Gross Margin Before Ads</span>
-                <span className="font-medium text-slate-900 tabular-nums">+{formatCurrency(metrics.unitContributionBeforeAds, currencySymbol)}</span>
+              <div className="flex justify-between py-2 text-[var(--ink-2)]">
+                <span>Customer Return Reserve ({refundRate}%)</span>
+                <span className="font-bold text-[#F04438]">−{formatCurrency((refundRate / 100) * (shipping + (aov * (feePercent / 100) + feeFixed) + (cogs * 0.25)), currencySymbol)}</span>
               </div>
-              <div className="flex justify-between py-2">
-                <span className="text-slate-600 font-normal">Realized CPA (Ad Spend / Order)</span>
-                <span className="font-medium text-slate-900 tabular-nums">−{formatCurrency(metrics.realizedCpa, currencySymbol)}</span>
+              <div className="flex justify-between py-2.5 font-bold bg-[var(--surface-2)] px-3 rounded-[12px] my-1">
+                <span className="text-[var(--ink)]">Gross Margin Before Ads (Kill Floor CPA)</span>
+                <span className="text-[var(--ink)]">+{formatCurrency(metrics.unitContributionBeforeAds, currencySymbol)}</span>
+              </div>
+              <div className="flex justify-between py-2 text-[var(--ink-2)]">
+                <span>Realized Meta CPA (Ad Spend / Realized Order)</span>
+                <span className="font-bold text-[#F04438]">−{formatCurrency(metrics.realizedCpa, currencySymbol)}</span>
               </div>
             </div>
-          </div>
 
-          <div className="p-4 sm:p-5 border-t border-slate-200 bg-white">
-            <div className="flex justify-between items-center font-medium text-base">
-              <span className="text-slate-900">Net Cash Profit / Order</span>
-              <span className={`tabular-nums font-semibold text-lg ${metrics.unitContributionBeforeAds - metrics.realizedCpa >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+            <div className="p-3.5 rounded-[14px] bg-[var(--surface-2)] border border-[var(--line)] flex items-center justify-between font-mono">
+              <span className="font-bold text-xs sm:text-sm text-[var(--ink)]">Net Cash Margin Per Order:</span>
+              <span className={`font-extrabold text-base sm:text-lg tabular-nums ${metrics.unitContributionBeforeAds - metrics.realizedCpa >= 0 ? 'text-[#12B76A]' : 'text-[#F04438]'}`}>
                 {formatCurrency(metrics.unitContributionBeforeAds - metrics.realizedCpa, currencySymbol)}
               </span>
             </div>
           </div>
-        </div>
+        )}
 
-        {/* Right Column: Profitability Sensitivity Matrix (7 cols) */}
-        <div className="lg:col-span-7 border border-slate-200/90 rounded-2xl overflow-hidden bg-white shadow-xs p-5 flex flex-col justify-between space-y-4">
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-xs sm:text-sm font-medium text-slate-900 uppercase tracking-wider">
-                Ad Spend vs. ROAS Profitability Grid
-              </h3>
-              <span className="text-xs text-slate-400 font-normal">
-                5 Scale Tiers
+        {/* Tab 2: Attribution */}
+        {activeTab === 'attribution' && (
+          <div className="space-y-4 font-mono text-xs sm:text-sm">
+            <div className="p-4 rounded-[16px] bg-[#111113] text-white space-y-2">
+              <span className="font-mono text-[10px] uppercase font-bold text-[#FFC21A] block">
+                META VIEW-THROUGH ATTRIBUTION ANALYSIS
               </span>
+              <p className="font-sans text-xs sm:text-sm text-white/80 leading-relaxed">
+                Meta reports <strong>{metrics.orders} purchases</strong> in Ads Manager, claiming <strong>{formatMultiplier(metrics.inPlatformRoas)} ROAS</strong>.
+                Applying a realistic <strong>{attributionDiscount}% view-through / organic overlap haircut</strong> leaves <strong>{metrics.realizedOrders} true incremental orders</strong> and an actual <strong>{formatMultiplier(metrics.realizedRoas)} Realized ROAS</strong>.
+              </p>
             </div>
 
-            <div className="overflow-x-auto border border-slate-200 rounded-xl">
-              <table className="w-full text-xs sm:text-sm text-left">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="p-4 rounded-[14px] bg-[var(--surface-2)] border border-[var(--line)] space-y-1">
+                <span className="text-[11px] text-[var(--ink-3)] uppercase font-bold block">In-Platform Reported</span>
+                <div className="text-xl font-bold text-[var(--ink)]">{formatMultiplier(metrics.inPlatformRoas)} ROAS</div>
+                <div className="text-xs text-[var(--ink-2)]">CPA: {formatCurrency(metrics.cpa, currencySymbol)} · {metrics.orders} orders</div>
+              </div>
+
+              <div className="p-4 rounded-[14px] bg-[var(--surface-2)] border border-[var(--line)] space-y-1">
+                <span className="text-[11px] text-[var(--ink-3)] uppercase font-bold block">Realized Incremental</span>
+                <div className="text-xl font-bold text-[#12B76A]">{formatMultiplier(metrics.realizedRoas)} ROAS</div>
+                <div className="text-xs text-[var(--ink-2)]">CPA: {formatCurrency(metrics.realizedCpa, currencySymbol)} · {metrics.realizedOrders} orders</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Tab 3: Scenarios Grid */}
+        {activeTab === 'scenarios' && (
+          <div className="space-y-3 font-mono">
+            <div className="overflow-x-auto border border-[var(--line)] rounded-[16px]">
+              <table className="w-full text-xs text-left">
                 <thead>
-                  <tr className="bg-white border-b border-slate-200 text-slate-500 font-medium text-xs">
-                    <th className="py-2.5 px-3">Spend Tier</th>
-                    <th className="py-2.5 px-3 text-right">1.5x ROAS</th>
-                    <th className="py-2.5 px-3 text-right">2.0x ROAS</th>
-                    <th className="py-2.5 px-3 text-right">2.5x ROAS</th>
-                    <th className="py-2.5 px-3 text-right">3.0x ROAS</th>
-                    <th className="py-2.5 px-3 text-right">4.0x ROAS</th>
+                  <tr className="bg-[var(--surface-2)] border-b border-[var(--line)] text-[var(--ink-2)] font-bold">
+                    <th className="py-2.5 px-3">Ad Spend Tier</th>
+                    <th className="py-2.5 px-3 text-right">1.50x ROAS</th>
+                    <th className="py-2.5 px-3 text-right">2.00x ROAS</th>
+                    <th className="py-2.5 px-3 text-right">2.50x ROAS</th>
+                    <th className="py-2.5 px-3 text-right">3.00x ROAS</th>
+                    <th className="py-2.5 px-3 text-right">4.00x ROAS</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[var(--line)]">
                   {[0.5, 0.75, 1.0, 1.25, 1.5, 2.0].map((multiplier) => {
-                    const spend = (Number(rawAdSpend) || 1000) * multiplier;
+                    const spend = adSpend * multiplier;
                     const unitContribution = metrics.unitContributionBeforeAds;
-                    const aov = Number(rawAov) || 68;
-
-                    const roasCols = [1.5, 2.0, 2.5, 3.0, 4.0].map((targetRoas) => {
-                      const estRevenue = spend * targetRoas;
-                      const estOrders = aov > 0 ? (estRevenue / aov) : 0;
-                      const estPreAdProfit = estOrders * unitContribution;
-                      const estNet = estPreAdProfit - spend;
-                      return estNet;
-                    });
-
                     const isCurrent = multiplier === 1.0;
 
+                    const roasCols = [1.5, 2.0, 2.5, 3.0, 4.0].map((tRoas) => {
+                      const estRevenue = spend * tRoas;
+                      const estOrders = aov > 0 ? (estRevenue / aov) : 0;
+                      const estPreAdProfit = estOrders * unitContribution;
+                      return estPreAdProfit - spend;
+                    });
+
                     return (
-                      <tr key={multiplier} className={isCurrent ? 'bg-amber-50/80 font-medium border-y border-amber-200/80' : 'hover:bg-slate-50'}>
-                        <td className="py-2.5 px-3 font-medium text-slate-900 whitespace-nowrap tabular-nums">
-                          {formatCurrency(spend, currencySymbol)} {isCurrent && <span className="text-xs text-[#EB760C] font-normal ml-1">(Current)</span>}
+                      <tr key={multiplier} className={isCurrent ? 'bg-[#FFC21A]/10 font-bold' : 'hover:bg-white/40'}>
+                        <td className="py-2.5 px-3 font-bold text-[var(--ink)] whitespace-nowrap">
+                          {formatCurrency(spend, currencySymbol)} {isCurrent && <span className="text-[#14120A] bg-[#FFC21A] text-[10px] px-1.5 py-0.5 rounded ml-1 font-mono">Current</span>}
                         </td>
                         {roasCols.map((val, idx) => (
                           <td
                             key={idx}
-                            className={`py-2.5 px-3 text-right tabular-nums whitespace-nowrap font-normal ${val >= 0 ? 'text-slate-800' : 'text-rose-600'}`}
+                            className={`py-2.5 px-3 text-right tabular-nums whitespace-nowrap font-bold ${val >= 0 ? 'text-[#12B76A]' : 'text-[#F04438]'}`}
                           >
                             {formatCurrency(val, currencySymbol)}
                           </td>
@@ -920,87 +960,98 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
               </table>
             </div>
           </div>
+        )}
 
-          {/* Card Footer: Share with Others */}
-          <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 font-normal">
-            <span>
-              Models {rawAttributionDiscount}% attribution discount and {rawRefundRate}% refund allowance.
-            </span>
-            <button
-              onClick={handleCopySummary}
-              className="inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 shadow-xs transition-all cursor-pointer"
-            >
-              <Copy className="w-3.5 h-3.5 mr-1 text-slate-500" />
-              Share Summary
-            </button>
+        {/* Tab 4: Scale Simulator */}
+        {activeTab === 'scale' && (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono">
+            {[1, 2, 4].map((scaleFactor) => {
+              const scaledSpend = adSpend * scaleFactor;
+              const scaledOrders = Math.round(metrics.realizedOrders * scaleFactor);
+              const scaledRevenue = scaledOrders * aov;
+              const scaledGrossProfit = scaledOrders * metrics.unitContributionBeforeAds;
+              const scaledNet = scaledGrossProfit - scaledSpend - (agencyFee * scaleFactor);
+
+              return (
+                <div key={scaleFactor} className="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] space-y-2 text-left">
+                  <span className="font-mono text-[10px] font-bold text-[#FFC21A] uppercase tracking-wider block">
+                    {scaleFactor === 1 ? 'Current Spend' : `${scaleFactor}x Monthly Scale`}
+                  </span>
+                  <div className="text-xl font-bold text-[var(--ink)]">{formatCurrency(scaledSpend, currencySymbol)} Ad Spend</div>
+                  <div className="text-xs text-[var(--ink-2)] space-y-1 pt-1 border-t border-[var(--line)]">
+                    <div className="flex justify-between">
+                      <span>Orders:</span>
+                      <strong className="text-[var(--ink)]">{scaledOrders}</strong>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Revenue:</span>
+                      <strong className="text-[var(--ink)]">{formatCurrency(scaledRevenue, currencySymbol)}</strong>
+                    </div>
+                    <div className="flex justify-between font-bold pt-1 border-t border-[var(--line)]">
+                      <span>Net Cash:</span>
+                      <strong className={scaledNet >= 0 ? 'text-[#12B76A]' : 'text-[#F04438]'}>
+                        {formatCurrency(scaledNet, currencySymbol)}
+                      </strong>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        </div>
+        )}
+      </div>
+    </section>
+  );
 
-      </motion.div>
-
-      {/* 4. Mid-Content Ad Slot */}
-      <AdSlot position="mid-results" />
-
-      {/* 5. DEEP-DIVE SEO, BENCHMARKS, FORMULAS & FAQS (ONE SEAMLESS EDITORIAL FLOW) */}
-      <MetaAdsSeoSection
-        adSpend={Number(rawAdSpend) || 1500}
-        cpm={Number(rawCpm) || 22.5}
-        ctr={Number(rawCtr) || 1.85}
-        cvr={Number(rawCvr) || 2.2}
-        aov={Number(rawAov) || 68}
-        cogs={Number(rawCogs) || 18}
-        shipping={Number(rawShipping) || 6}
-        processingPercent={Number(rawProcessingPercent) || 2.9}
-        processingFixed={Number(rawProcessingFixed) || 0.3}
-        refundRate={Number(rawRefundRate) || 12}
-        attributionDiscount={Number(rawAttributionDiscount) || 15}
-        realizedOrders={metrics.realizedOrders}
-        realizedRevenue={metrics.realizedGrossRevenue}
-        netProfit={metrics.netProfit}
-        netMarginPercent={metrics.netMarginPercent}
-        inPlatformRoas={metrics.inPlatformRoas}
-        realizedRoas={metrics.realizedRoas}
-        poas={metrics.poas}
-        breakEvenCpa={metrics.breakEvenCpa}
-        breakEvenRoas={metrics.breakEvenRoas}
-        targetMaxCpa={metrics.targetMaxCpa}
-        targetRoas={metrics.targetRoas}
-        currencySymbol={currencySymbol}
-      />
-
-      {/* 6. Schema.org JSON-LD Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "SoftwareApplication",
-              "name": "Meta Ads Profit Calculator",
-              "operatingSystem": "All",
-              "applicationCategory": "BusinessApplication",
-              "description": "Calculate Facebook and Instagram advertising profit, break-even ROAS, POAS, and Kill Point CPA after landed COGS and attribution overlap.",
-              "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD"
-              }
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": route.faqs.map(f => ({
-                "@type": "Question",
-                "name": f.question,
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": f.answer
-                }
-              }))
-            }
-          ])
-        }}
-      />
-    </div>
+  return (
+    <ToolPageTemplate
+      route={route}
+      mode={mode === 'budget-metrics' ? 'unit-order' : 'total-campaign'}
+      onModeChange={(m) => setMode(m === 'unit-order' ? 'budget-metrics' : 'direct-orders')}
+      onReset={handleReset}
+      onShare={handleCopyLink}
+      copiedLink={copiedLink}
+      stickyHud={stickyHud}
+      presetRow={presetRow}
+      inputsPanel={inputsPanel}
+      resultPanel={resultPanel}
+      analysisTabs={analysisTabs}
+      recommendedRail={<RecommendedToolsRail />}
+      guideSection={
+        <GuideAccordion title="Meta Ads Profitability in 2026: Attribution, ROAS & POAS Guide">
+          <MetaAdsSeoSection
+            adSpend={adSpend}
+            cpm={cpm}
+            ctr={ctr}
+            cvr={cvr}
+            aov={aov}
+            cogs={cogs}
+            shipping={shipping}
+            processingPercent={feePercent}
+            processingFixed={feeFixed}
+            refundRate={refundRate}
+            attributionDiscount={attributionDiscount}
+            realizedOrders={metrics.realizedOrders}
+            realizedRevenue={metrics.realizedGrossRevenue}
+            netProfit={metrics.netProfit}
+            netMarginPercent={metrics.netMarginPercent}
+            inPlatformRoas={metrics.inPlatformRoas}
+            realizedRoas={metrics.realizedRoas}
+            poas={metrics.poas}
+            breakEvenCpa={metrics.breakEvenCpa}
+            breakEvenRoas={metrics.breakEvenRoas}
+            targetMaxCpa={metrics.targetMaxCpa}
+            targetRoas={metrics.targetRoas}
+            currencySymbol={currencySymbol}
+          />
+        </GuideAccordion>
+      }
+      relatedSection={
+        <BentoSeoSection
+          route={route}
+          currencySymbol={currencySymbol}
+        />
+      }
+    />
   );
 };
