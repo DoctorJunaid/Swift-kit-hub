@@ -24,8 +24,7 @@ import {
   Target,
   ShieldCheck,
   Layers,
-  ChevronDown,
-  Sparkles
+  ChevronDown
 } from 'lucide-react';
 
 interface RoasCalculatorPageProps {

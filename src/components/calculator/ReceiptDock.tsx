@@ -1,7 +1,7 @@
 import React from 'react';
 import { CalculatorInputs, CalculatorOutputs } from '../../types/calculator';
 import { formatCurrency, formatPercent } from '../../utils/calculatorMath';
-import { Link2, Sparkles, CheckCircle2, TrendingUp, ShieldCheck } from 'lucide-react';
+import { Link2, CheckCircle2, TrendingUp, ShieldCheck } from 'lucide-react';
 
 interface ReceiptDockProps {
   inputs: CalculatorInputs;

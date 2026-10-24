@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Breadcrumbs } from '../common/Breadcrumbs';
 import { CategoryDefinition, ToolItem, CATEGORIES } from '../../config/categories';
-import { ArrowRight, Search, Sparkles } from 'lucide-react';
+import { ArrowRight, Search, Layers } from 'lucide-react';
 
 interface CategoryHubPageProps {
   category: CategoryDefinition;
@@ -757,7 +757,7 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-6">
           <div className="flex items-center space-x-2">
             <span className="text-xs font-bold text-slate-800 bg-white border border-slate-200 px-3.5 py-1.5 rounded-full shadow-2xs flex items-center space-x-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-slate-700" />
+              <Layers className="w-3.5 h-3.5 text-slate-700" />
               <span>All {category.tools.length} Specialized Engines</span>
             </span>
           </div>

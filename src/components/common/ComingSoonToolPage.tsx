@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Breadcrumbs } from './Breadcrumbs';
 import { CATEGORIES, ToolItem } from '../../config/categories';
-import { ArrowLeft, Clock, Bell, Check, Sparkles, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Clock, Bell, Check, ExternalLink } from 'lucide-react';
 
 interface ComingSoonToolPageProps {
   tool: ToolItem;

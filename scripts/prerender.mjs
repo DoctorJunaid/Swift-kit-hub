@@ -10,18 +10,469 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.resolve(rootDir, 'dist');
 
-const CATEGORIES_DATA = [
-  { slug: 'marketing-advertising-calculators', name: 'Marketing & Advertising Calculators', desc: 'Precision break-even ROAS, ad spend forecasting, and performance metrics for media buyers.' },
-  { slug: 'ecommerce-shopify-calculators', name: 'E-Commerce & Platform Fee Calculators', desc: 'Accurate profit calculators and net take-home accounting for Shopify, TikTok Shop, Etsy, Amazon, and Stripe.' },
-  { slug: 'pdf-document-tools', name: 'PDF & Document Tools', desc: 'Client-side PDF editing, signing, merging, compression, and conversion utilities.' },
-  { slug: 'seo-website-tools', name: 'SEO & Website Utilities', desc: 'SERP previews, meta tag analyzers, robots.txt validators, and website audit tools.' },
-  { slug: 'image-media-tools', name: 'Image & Media Tools', desc: 'High-speed client-side image compression, resizing, format conversion, and cropping.' },
-  { slug: 'developer-utilities', name: 'Developer & Code Utilities', desc: 'Essential utilities for web developers: JSON formatting, Base64, timestamp conversion, and UUID generation.' },
-  { slug: 'social-media-utilities', name: 'Social Media & Creator Tools', desc: 'Engagement calculators, video aspect ratio helpers, and creator rate analysis tools.' },
-  { slug: 'everyday-calculators', name: 'Everyday Life & Finance Calculators', desc: 'Essential everyday utility calculators for percentages, discounts, unit conversions, and compound interest.' },
-  { slug: 'text-writing-utilities', name: 'Text & Writing Utilities', desc: 'Text diffing, word counting, slug generation, and case conversion utilities.' },
-  { slug: 'generators-converters', name: 'Generators & Converters', desc: 'Instant generators for QR codes, passwords, CSS gradients, color palettes, and shadows.' }
-];
+// Dynamically extract categories and all 72 tools from src/config/categories.ts
+const catSource = fs.readFileSync(path.resolve(rootDir, 'src/config/categories.ts'), 'utf-8');
+const cleanCat = catSource
+  .replace(/export interface[\s\S]*?\n\}/g, '')
+  .replace(/export const/g, 'const')
+  .replace(/: CategoryDefinition\[\]/g, '')
+  .replace(/: ToolItem\[\]/g, '')
+  .replace(/: string/g, '')
+  .replace(/as const/g, '');
+const parseFn = new Function(cleanCat + '; return { CATEGORIES, ALL_TOOLS };');
+const { CATEGORIES: CATEGORIES_FULL, ALL_TOOLS: ALL_72_TOOLS } = parseFn();
+
+const CATEGORIES_DATA = CATEGORIES_FULL.map((c) => ({
+  id: c.id,
+  slug: c.slug,
+  name: c.name,
+  desc: c.description,
+  path: c.path,
+  tools: c.tools,
+}));
+
+function getCategoryFaqs(cat) {
+  const slug = cat.slug;
+  if (slug === 'marketing-advertising-calculators') {
+    return [
+      {
+        question: 'What is the difference between Break-Even ROAS and Target ROAS?',
+        answer: 'Break-Even ROAS represents the absolute minimum return on ad spend needed to cover product COGS, payment gateway fees, and marketplace commissions with zero net profit. Target ROAS builds in your required net profit margin (e.g., 20% or 30%) to ensure business profitability while scaling paid media campaigns.',
+      },
+      {
+        question: 'How does SwiftKitHub compute advertising metrics without sending data to servers?',
+        answer: 'All formulas—including Break-Even ROAS, blended MER, and CPA floors—are executed directly in your browser\'s JavaScript runtime. Your supplier costs, retail pricing, and advertising budgets remain completely confidential and never leave your local device.',
+      },
+      {
+        question: 'Can I model multi-channel ad spend across Meta, TikTok, and Google Ads?',
+        answer: 'Yes. Our Marketing Suite provides dedicated calculators for Meta Ads, TikTok Shop ad scaling, and blended CPM/CPC/CTR funnels, allowing media buyers to cross-compare performance thresholds across diverse ad channels.',
+      },
+      {
+        question: 'How are CPM, CPC, and CTR mathematically linked in the funnel calculator?',
+        answer: 'The funnel calculator connects cost per mille (CPM), click-through rate (CTR), and cost per click (CPC) using the exact formula: CPC = CPM ÷ (1,000 × CTR%). Any change to creative click-through rates instantly recalculates your required traffic volume and estimated conversion costs in real time.',
+      },
+    ];
+  }
+  if (slug === 'ecommerce-shopify-calculators') {
+    return [
+      {
+        question: 'How are the 2026 marketplace fee rates kept up to date?',
+        answer: 'Our calculators are pre-loaded with verified 2026 fee schedules for TikTok Shop (US 6%–8% referral tiers & UK 5%–9% VAT schedules), Shopify Payments (2.9% + $0.30 domestic), Etsy (6.5% transaction + 3% + $0.25 payment processing + $0.20 listing), and Stripe. All rates can be customized for negotiated enterprise tiers.',
+      },
+      {
+        question: 'Does the TikTok Shop fee calculator account for both US referral rates and UK VAT?',
+        answer: 'Yes. We offer dedicated regional calculators for both TikTok Shop US and TikTok Shop UK. The UK model specifically reconciles 20% standard VAT requirements and category-specific commission schedules to ensure net payout accuracy.',
+      },
+      {
+        question: 'What is the difference between product margin and product markup?',
+        answer: 'Gross margin is the percentage of selling price that represents profit (Profit ÷ Revenue), whereas markup is the percentage added to unit cost to reach the selling price (Profit ÷ COGS). A 50% markup on a $20 product produces a $30 price, resulting in a 33.3% gross margin.',
+      },
+      {
+        question: 'Why do transaction fixed fees ($0.30–$0.49) disproportionately impact low-AOV orders?',
+        answer: 'Fixed fees represent a much higher percentage of lower checkout totals. On a $10 order, a $0.30 fixed fee equals 3.0% of revenue, whereas on a $100 order, that same fee represents just 0.3%. Bundling complementary items to raise average order value significantly protects net take-home margins.',
+      },
+    ];
+  }
+  if (slug === 'pdf-document-tools') {
+    return [
+      {
+        question: 'Are my uploaded PDF documents sent to any remote server or stored in the cloud?',
+        answer: 'No. All PDF tools on SwiftKitHub operate with an air-gapped architecture. Your documents are processed entirely in your browser\'s local memory using WebAssembly. No files, signatures, or metadata are ever transmitted or stored remotely.',
+      },
+      {
+        question: 'Which PDF operations are supported client-side in the browser?',
+        answer: 'The PDF Suite supports merging multiple PDFs, splitting documents into individual pages, digital document signing, client-side compression to reduce file sizes, and high-fidelity format conversion.',
+      },
+      {
+        question: 'Is there a file size limit for client-side PDF merging and compression?',
+        answer: 'Because processing occurs locally within your browser\'s allocated memory heap, performance depends on your device hardware. Most standard PDF documents up to several hundred megabytes process smoothly without memory constraints.',
+      },
+      {
+        question: 'Can I sign and redact confidential PDF documents securely without an account?',
+        answer: 'Yes. You can immediately upload, redact, and place cryptographic or visual signatures on documents with zero account creation, logins, or paywalls, ensuring complete privacy for legal agreements and financial invoices.',
+      },
+    ];
+  }
+  if (slug === 'seo-website-tools') {
+    return [
+      {
+        question: 'How does the Google SERP Simulator render desktop and mobile search snippets?',
+        answer: 'The simulator measures exact pixel widths rather than simple character counts (typically 600px for title tags and 960px for meta descriptions on desktop) to accurately preview truncation points as rendered in modern Google search results.',
+      },
+      {
+        question: 'What checks does the OpenGraph and Twitter Card validator perform?',
+        answer: 'It inspects required meta tags (og:title, og:description, og:image, og:url, twitter:card), validates aspect ratios for standard 1200×630px social preview cards, and checks image load accessibility.',
+      },
+      {
+        question: 'Can I test and validate robots.txt files for crawling errors?',
+        answer: 'Yes. The robots.txt validator parses user-agent blocks, allow and disallow directives, crawl-delay declarations, and sitemap links to verify that search engine crawlers can index intended public routes.',
+      },
+      {
+        question: 'How does the client-side meta tag analyzer evaluate keyword density and character limits?',
+        answer: 'It parses your HTML source or entered snippet in local browser memory to analyze title tag length, meta description conciseness, heading hierarchy (H1–H6), and keyword repetition without sending your draft content to third-party APIs.',
+      },
+    ];
+  }
+  if (slug === 'image-media-tools') {
+    return [
+      {
+        question: 'How does in-browser image compression achieve high file size reduction without quality loss?',
+        answer: 'Using WebAssembly-compiled codecs (such as MozJPEG and WebP encoders), image compression runs native algorithms directly inside your browser thread, stripping unnecessary EXIF metadata and optimizing color quantization while preserving visual fidelity.',
+      },
+      {
+        question: 'Which image formats can be converted client-side?',
+        answer: 'You can convert seamlessly between WebP, PNG, JPG, and SVG formats in your browser without uploading proprietary graphic assets or product photos to external servers.',
+      },
+      {
+        question: 'Are image files processed privately without server uploads?',
+        answer: 'Yes, 100%. All image resizing, compression, and format conversions take place strictly within HTML5 Canvas and WebAssembly memory buffers on your device. Zero bytes leave your browser.',
+      },
+      {
+        question: 'Can I batch resize multiple product images to e-commerce dimensions at once?',
+        answer: 'Yes. The batch image resizer allows you to drop multiple files and apply standard marketplace dimensions (e.g., 1080×1080px for Shopify/Instagram or 1200×628px for ad creatives) simultaneously.',
+      },
+    ];
+  }
+  if (slug === 'developer-utilities') {
+    return [
+      {
+        question: 'What utilities are included in the Developer Suite on SwiftKitHub?',
+        answer: 'The suite features essential development tools including a JSON formatter and validator, Base64 encoder/decoder, Unix timestamp converter, URL slug generator, and cryptographically secure UUID v4 generator.',
+      },
+      {
+        question: 'Is JSON formatting and validation executed strictly within my local browser sandbox?',
+        answer: 'Yes. Your JSON payloads, configuration files, and authentication tokens are parsed exclusively in memory using native JSON.parse and syntax formatters. Sensitive API responses are never logged or cached.',
+      },
+      {
+        question: 'What standard is used for client-side UUID v4 generation?',
+        answer: 'UUIDs are generated using the browser\'s crypto.randomUUID() API, adhering to RFC 4122 version 4 standards with 122 bits of cryptographic entropy.',
+      },
+      {
+        question: 'How does the Unix timestamp converter handle milliseconds and time zones?',
+        answer: 'It automatically detects whether an entered timestamp is in seconds (10-digit) or milliseconds (13-digit), outputting UTC, local system time, and ISO 8601 formatting with relative time calculations.',
+      },
+    ];
+  }
+  if (slug === 'social-media-utilities') {
+    return [
+      {
+        question: 'How is social media engagement rate calculated across Instagram, TikTok, and YouTube?',
+        answer: 'Engagement rate is computed by dividing total interactions (likes + comments + shares + saves) by total followers or views, multiplied by 100. Calculating engagement by reach or views often provides a more realistic performance signal than follower-based metrics.',
+      },
+      {
+        question: 'Which aspect ratios are recommended for vertical video formats?',
+        answer: 'For TikTok, Instagram Reels, and YouTube Shorts, the standard aspect ratio is 9:16 (1080×1920px). Our aspect ratio tool helps creators crop and align safe zones to prevent UI overlays from obscuring text captions.',
+      },
+      {
+        question: 'How does the creator rate and sponsored post calculator estimate fair pricing?',
+        answer: 'It blends baseline CPM benchmarks ($15–$35 per 1,000 views) with creator niche premiums, engagement multipliers, and production overhead to provide data-backed sponsorship fee proposals.',
+      },
+      {
+        question: 'Can creators calculate take-home earnings from TikTok Shop affiliate commissions?',
+        answer: 'Yes. The TikTok Affiliate Profit Calculator computes net affiliate commissions after deducting platform withholding, creator marketplace fees, and applicable tax allowances.',
+      },
+    ];
+  }
+  if (slug === 'everyday-calculators') {
+    return [
+      {
+        question: 'Which everyday financial and utility calculators are available on SwiftKitHub?',
+        answer: 'The suite includes percentage change and difference calculators, retail discount and tax estimators, compound interest projection tools, tip calculators, and standard unit converters.',
+      },
+      {
+        question: 'How is percentage increase, decrease, and difference calculated?',
+        answer: 'Percentage change uses the formula ((New Value − Old Value) ÷ Old Value) × 100, while percentage difference compares two positive values relative to their average: (|V1 − V2| ÷ ((V1 + V2) ÷ 2)) × 100.',
+      },
+      {
+        question: 'How does the compound interest calculator project annual and monthly growth?',
+        answer: 'It applies the standard compound interest formula A = P(1 + r/n)^(nt), modeling principal balance, regular periodic contributions, compounding frequencies (annual, monthly, daily), and total accrued interest over time.',
+      },
+      {
+        question: 'Can I use these everyday calculators offline or on mobile devices?',
+        answer: 'Yes. Because all computational code runs client-side in standard JavaScript without server dependencies, pages remain fully functional on mobile devices and responsive touchscreens.',
+      },
+    ];
+  }
+  if (slug === 'text-writing-utilities') {
+    return [
+      {
+        question: 'How does the client-side text diff tool highlight differences between two documents?',
+        answer: 'It implements a Myers-based difference algorithm in browser memory, line-by-line and word-by-word, color-coding added lines in green and deleted passages in red with inline character-level highlights.',
+      },
+      {
+        question: 'Does the word and character counter distinguish between spaces, words, and reading time?',
+        answer: 'Yes. It reports total words, characters with spaces, characters without spaces, paragraph counts, and estimated reading time based on a standard 225 words-per-minute benchmark.',
+      },
+      {
+        question: 'What formatting options are provided in the URL slug generator?',
+        answer: 'It converts arbitrary headlines and text into clean, URL-safe slugs by stripping special characters, replacing spaces with hyphens or underscores, and converting text to lowercase.',
+      },
+      {
+        question: 'Is sensitive or proprietary writing content saved or transmitted anywhere?',
+        answer: 'No. Your draft articles, contractual clauses, and proprietary copy remain strictly within your browser\'s local state and are never transmitted to external cloud servers.',
+      },
+    ];
+  }
+  // Default: generators-converters
+  return [
+    {
+      question: 'How do client-side QR code generators work without tracking or expiry?',
+      answer: 'QR codes are rendered directly onto an HTML5 canvas element using mathematical matrix encodings in JavaScript. Because there are no intermediate redirect servers or tracking links, the generated QR codes never expire and cannot be disabled.',
+    },
+    {
+      question: 'Are passwords generated using cryptographically secure random number generators?',
+      answer: 'Yes. Random passwords and passphrases are generated using window.crypto.getRandomValues(), providing cryptographically strong entropy with customizable length, symbols, digits, and character sets.',
+    },
+    {
+      question: 'Can I export CSS gradient and box-shadow code directly into my stylesheets?',
+      answer: 'Yes. The visual gradient and shadow generators provide instant one-click copyable CSS properties (including vendor prefixes and Tailwind CSS helper classes) ready for production frontends.',
+    },
+    {
+      question: 'How does the color converter translate between HEX, RGB, HSL, and CMYK?',
+      answer: 'It converts color space models using exact arithmetic transformations in 64-bit precision, displaying live color swatch previews, WCAG contrast ratios, and copyable CSS color strings.',
+    },
+  ];
+}
+
+function generateCategoryStaticContent(cat, categoryTools) {
+  const faqs = getCategoryFaqs(cat);
+  const liveCount = categoryTools.filter((t) => t.status === 'live').length;
+
+  return `
+    <div class="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased">
+      ${getPrerenderHeader(cat.path)}
+
+      <main class="w-full flex-1">
+        <!-- Suite Hero Banner -->
+        <section class="w-full bg-workbench-dots border-b border-[var(--line)] relative py-12 lg:py-16 px-4 sm:px-6 lg:px-10 overflow-hidden">
+          <div class="relative z-20 max-w-5xl mx-auto text-center flex flex-col items-center">
+            <nav class="font-mono text-xs text-[var(--ink-3)] mb-4" aria-label="Breadcrumb">
+              <a href="/" class="hover:underline">Home</a> &gt; <a href="/tools" class="hover:underline">Categories</a> &gt; <span>${cat.name}</span>
+            </nav>
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FFC21A] bg-[#111113] px-3 py-1 rounded-full border border-white/10 mb-3">
+              ZERO-TELEMETRY WORKBENCH SUITE
+            </div>
+            <h1 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[50px] text-[var(--ink)] tracking-[-0.035em] leading-[1.05] [text-wrap:balance]">
+              ${cat.name}
+            </h1>
+            <p class="text-[var(--ink-2)] text-base sm:text-lg max-w-[64ch] mx-auto mt-4 font-normal leading-[1.55]">
+              ${cat.desc} Built for founders, media buyers, and operators who require rapid, client-side computation with zero telemetry and zero cloud storage.
+            </p>
+
+            <!-- 4-Stat Scorecard -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8 w-full max-w-4xl text-left">
+              <div class="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                <span class="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">Suite Utilities</span>
+                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">${categoryTools.length} Tools</div>
+                <p class="text-[11px] text-[var(--ink-2)] mt-1">Specialized in-browser utilities</p>
+              </div>
+              <div class="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                <span class="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">Live Status</span>
+                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">${liveCount} Live</div>
+                <p class="text-[11px] text-[var(--ink-2)] mt-1">Verified deterministic math</p>
+              </div>
+              <div class="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                <span class="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">Privacy Standard</span>
+                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">100% Local</div>
+                <p class="text-[11px] text-[var(--ink-2)] mt-1">0 KB server data transfer</p>
+              </div>
+              <div class="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                <span class="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">Free Access</span>
+                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">$0 USD</div>
+                <p class="text-[11px] text-[var(--ink-2)] mt-1">No signup, paywall, or ads</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tools Grid Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-[var(--line)]">
+            <div>
+              <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">SUITE TOOLKIT</span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-[var(--ink)] tracking-tight">Available Tools &amp; Engines</h2>
+            </div>
+            <span class="font-mono text-xs text-[var(--ink-2)]">${categoryTools.length} In-Browser Tools</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${categoryTools.map((tool, idx) => `
+              <div class="p-6 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:shadow-lg transition-all duration-200">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="font-mono text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-wider">Tool #${String(idx + 1).padStart(2, '0')}</span>
+                    <span class="px-2.5 py-0.5 rounded-full ${tool.status === 'live' ? 'bg-[#12B76A]/10 text-[#12B76A] border border-[#12B76A]/20' : 'bg-[var(--surface-2)] text-[var(--ink-3)]'} text-[10px] font-mono font-bold">
+                      ${tool.status === 'live' ? 'Live Tool' : (tool.estimatedTime || 'Phase Rollout')}
+                    </span>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-[var(--ink)] tracking-tight mb-2">
+                    <a href="${tool.path}" class="hover:text-[#FFC21A] transition-colors">${tool.name}</a>
+                  </h3>
+                  <p class="text-xs text-[var(--ink-2)] leading-relaxed font-normal mb-4">${tool.description}</p>
+                </div>
+                <div class="pt-4 border-t border-[var(--line)] flex items-center justify-between">
+                  <span class="font-mono text-[10px] text-[var(--ink-3)] truncate max-w-[160px]">${tool.keywords?.[0] || 'Client-Side'}</span>
+                  <a href="${tool.path}" class="font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] inline-flex items-center gap-1 transition-colors">
+                    <span>${tool.status === 'live' ? 'Launch Tool' : 'View Tool'}</span>
+                    <span>→</span>
+                  </a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Deep Educational & Architectural Section (> 500 words) -->
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-8 mt-12 pt-12 border-t border-[var(--line)] text-left">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#12B76A]">
+                ENGINEERING SPECIFICATION • DETERMINISTIC COMPUTATION
+              </div>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-[var(--ink)] tracking-tight leading-[1.05]">
+                Why Operators Rely on the <span class="font-serif-italic font-normal">${cat.name}</span> Suite.
+              </h2>
+              <div class="space-y-4 text-sm text-[var(--ink-2)] leading-relaxed">
+                <p>
+                  Modern digital businesses operate in high-velocity environments where margin erosion occurs in fractions of a percent. Whether managing paid media budgets across Meta and TikTok Ads, auditing multi-currency payment gateway splits across Stripe and PayPal, or preparing digital assets and confidential invoices, operators require computational precision without compromising corporate privacy.
+                </p>
+                <p>
+                  The ${cat.name} suite on SwiftKitHub solves this challenge through an air-gapped, zero-telemetry architecture. Unlike conventional web applications that transmit sensitive transaction values, product COGS, and proprietary media files to remote cloud servers for processing, SwiftKitHub evaluates 100% of arithmetic formulas, image transformations, and document streams directly inside the client's local browser sandbox.
+                </p>
+                <p>
+                  Every calculator in this suite executes using 64-bit IEEE 754 floating-point arithmetic in JavaScript, guaranteeing sub-16ms recalculations on every keystroke. This client-centric computing model eliminates network latency, shields merchants from server outages during peak traffic events like Black Friday / Cyber Monday, and ensures that confidential business economics never leak to third-party databases.
+                </p>
+                <p>
+                  Additionally, all tools support stateless URL permalinks. By serializing active input states directly into the browser URL fragment and query parameters, media buyers and founders can instantly export, bookmark, and share complex financial scenarios with colleagues and agency partners without creating accounts or storing sensitive data in external databases.
+                </p>
+              </div>
+
+              <!-- 3 Pillar Highlights -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                <div class="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)]">
+                  <div class="font-mono text-xs font-bold text-[var(--ink)]">0 KB Cloud Logs</div>
+                  <div class="text-[11px] text-[var(--ink-2)]">Air-gapped privacy</div>
+                </div>
+                <div class="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)]">
+                  <div class="font-mono text-xs font-bold text-[var(--ink)]">Sub-16ms Runtime</div>
+                  <div class="text-[11px] text-[var(--ink-2)]">Zero server latency</div>
+                </div>
+                <div class="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)]">
+                  <div class="font-mono text-xs font-bold text-[var(--ink)]">Stateless Permalinks</div>
+                  <div class="text-[11px] text-[var(--ink-2)]">1-Click scenario share</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Terminal Inspector Card -->
+            <div class="lg:col-span-5">
+              <div class="rounded-[24px] bg-[#111113] text-white p-6 sm:p-7 border border-white/10 shadow-2xl">
+                <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+                  <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#FFC21A]">
+                    SUITE TELEMETRY AUDIT
+                  </div>
+                  <span class="font-mono text-[10px] text-[#12B76A] font-bold bg-[#12B76A]/15 px-2.5 py-0.5 rounded-full border border-[#12B76A]/30">
+                    VERIFIED LOCAL
+                  </span>
+                </div>
+
+                <div class="space-y-3 font-mono text-xs">
+                  <div class="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                    <span class="text-white/70">Suite Category</span>
+                    <span class="text-[#FFC21A] font-bold text-right truncate max-w-[200px]">${cat.name}</span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                    <span class="text-white/70">Execution Sandbox</span>
+                    <span class="text-white font-bold text-right">Client V8 / WebAssembly</span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                    <span class="text-white/70">Server Ingestion</span>
+                    <span class="text-[#12B76A] font-bold text-right">0 KB Transmitted</span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                    <span class="text-white/70">Precision Standard</span>
+                    <span class="text-white font-bold text-right">64-bit IEEE 754 Math</span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
+                    <span class="text-[#FFC21A] font-bold text-right">Free &amp; Unrestricted</span>
+                    <span class="text-white/70">Access Model</span>
+                  </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
+                  <span>Reactivity: &lt; 16ms</span>
+                  <span class="text-[#FFC21A] font-semibold">SwiftKitHub Workbench</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Category FAQs Section -->
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-8 mt-20 pt-12 border-t border-[var(--line)]">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)] mb-2">
+                SUITE DOCUMENTATION &amp; AUDIT
+              </div>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-[var(--ink)] tracking-tight mb-4">
+                Frequently Asked <span class="font-serif-italic font-normal">Questions.</span>
+              </h2>
+              <p class="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed mb-6">
+                Technical documentation, formula methodologies, and privacy standards for the ${cat.name} suite.
+              </p>
+              <a href="/ecommerce-formulas-guide" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--surface)] border border-[var(--line)] font-mono text-xs font-semibold text-[var(--ink)]">
+                Read Complete E-Commerce Formulas Guide &rarr;
+              </a>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3">
+              ${faqs.map((faq) => `
+                <div class="p-5 rounded-[18px] bg-[var(--surface)] border border-[var(--line)] shadow-2xs">
+                  <h3 class="font-display font-bold text-[var(--ink)] text-sm mb-2">${faq.question}</h3>
+                  <p class="text-xs text-[var(--ink-2)] leading-relaxed font-normal">${faq.answer}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- Cross-Suite Navigation -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-[var(--line)] mt-16">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-6 border-b border-[var(--line)]">
+            <div>
+              <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">UNIVERSAL DIRECTORY</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-[var(--ink)] tracking-tight">Explore Other Digital Suites</h3>
+            </div>
+            <a href="/tools" class="font-mono text-xs font-semibold text-[var(--ink)] hover:underline">View All 72 Tools &rarr;</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${CATEGORIES_DATA.filter((c) => c.slug !== cat.slug).slice(0, 6).map((other) => `
+              <a href="/category/${other.slug}" class="p-4 rounded-[18px] bg-[var(--surface)] border border-[var(--line)] hover:border-[#FFC21A] transition-colors group">
+                <span class="font-mono text-[10px] text-[var(--ink-3)] uppercase tracking-wider block mb-1">${other.tools.length} Tools</span>
+                <h4 class="font-display font-bold text-sm text-[var(--ink)] group-hover:text-[#FFC21A] transition-colors">${other.name}</h4>
+                <p class="text-[11px] text-[var(--ink-2)] line-clamp-2 mt-1">${other.desc}</p>
+              </a>
+            `).join('')}
+          </div>
+        </section>
+      </main>
+
+      <footer class="bg-[var(--surface)] border-t border-[var(--line)] p-8 text-xs text-[var(--ink-2)] text-center font-normal">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p>© 2026 SwiftKitHub. 100% Client-Side Privacy Guaranteed.</p>
+          <div class="flex items-center space-x-4">
+            <a href="/tools" class="hover:text-[var(--ink)]">All Tools</a>
+            <a href="/compare-platform-fees" class="hover:text-[var(--ink)]">Platform Fees</a>
+            <a href="/privacy-policy" class="hover:text-[var(--ink)]">Privacy Policy</a>
+            <a href="/terms-of-service" class="hover:text-[var(--ink)]">Terms of Service</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  `;
+}
 
 function getPrerenderHeader(activePath = '/') {
   const isHome = activePath === '/';
@@ -863,6 +1314,10 @@ async function runPrerender() {
     };
 
     // Software Application Schema (with brand variations, regional coverage & direct canonical URL)
+    const parentCat = CATEGORIES_FULL.find((c) =>
+      c.tools.some((t) => t.path === route.path || t.slug === route.slug)
+    );
+
     const softwareSchema = {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
@@ -878,10 +1333,24 @@ async function runPrerender() {
             "Swift Kit Tools",
             "Swift Hub Calculators"
           ]
-        : [route.targetKeyword, `${route.targetKeyword} — SwiftKitHub`, `${route.targetKeyword} — Swift Kit Hub`].filter(Boolean),
+        : [
+            route.targetKeyword,
+            `${route.targetKeyword} — SwiftKitHub`,
+            `${route.targetKeyword} — Swift Kit Hub`,
+            `${route.shortTitle || route.h1} Calculator`,
+            `${route.h1} Online Free`
+          ].filter(Boolean),
       "url": routeUrl,
       "operatingSystem": "All",
       "applicationCategory": "BusinessApplication",
+      "browserRequirements": "Requires JavaScript. 100% client-side execution.",
+      "featureList": [
+        "100% client-side execution",
+        "Zero server data logging",
+        "2026 official fee schedules",
+        "Stateless shareable URL permalinks",
+        "Multi-currency support (USD, GBP, EUR, CAD, AUD)"
+      ],
       "areaServed": ["US", "GB", "EU", "CA", "AU", "Global"],
       "offers": {
         "@type": "Offer",
@@ -930,7 +1399,38 @@ async function runPrerender() {
             "query-input": "required name=search_term_string"
           }
         },
-        ...(isHome
+        ...(slug === 'tools'
+          ? [
+              {
+                "@type": "CollectionPage",
+                "@id": "https://roasprofitcalculator.com/tools#collection",
+                "url": "https://roasprofitcalculator.com/tools",
+                "name": "Universal Tools Directory — 72 In-Browser Calculators & Utilities",
+                "description": "Comprehensive directory of 72 privacy-first online tools and deterministic calculators across 10 specialized suites. Zero server storage, runs 100% locally in your browser on SwiftKitHub.",
+                "isPartOf": { "@id": "https://roasprofitcalculator.com/#website" }
+              },
+              {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  { "@type": "ListItem", "position": 1, "name": "SwiftKitHub", "item": "https://roasprofitcalculator.com/" },
+                  { "@type": "ListItem", "position": 2, "name": "All Tools Directory", "item": "https://roasprofitcalculator.com/tools" }
+                ]
+              },
+              {
+                "@type": "ItemList",
+                "name": "SwiftKitHub All 72 Online Tools & Utilities Catalog",
+                "description": "Exhaustive directory of all 72 client-side tools across 10 digital suites on SwiftKitHub (Swift Kit Hub).",
+                "numberOfItems": ALL_72_TOOLS.length,
+                "itemListElement": ALL_72_TOOLS.map((t, idx) => ({
+                  "@type": "ListItem",
+                  "position": idx + 1,
+                  "name": t.name,
+                  "description": t.description,
+                  "url": `https://roasprofitcalculator.com${t.path}`
+                }))
+              }
+            ]
+          : isHome
           ? [
               {
                 "@type": "ItemList",
@@ -949,7 +1449,8 @@ async function runPrerender() {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                   { "@type": "ListItem", "position": 1, "name": "SwiftKitHub", "item": "https://roasprofitcalculator.com/" },
-                  { "@type": "ListItem", "position": 2, "name": route.targetKeyword || route.h1, "item": routeUrl }
+                  ...(parentCat ? [{ "@type": "ListItem", "position": 2, "name": parentCat.name, "item": `https://roasprofitcalculator.com/category/${parentCat.slug}` }] : []),
+                  { "@type": "ListItem", "position": parentCat ? 3 : 2, "name": route.targetKeyword || route.h1, "item": routeUrl }
                 ]
               }
             ])
@@ -1052,22 +1553,142 @@ async function runPrerender() {
     }
   }
 
-  // Pre-render all 10 Category Hub Pages
-  for (const cat of CATEGORIES_DATA) {
+  // Pre-render all 10 Category Hub Pages with full indexable static HTML and rich JSON-LD schemas
+  for (const cat of CATEGORIES_FULL) {
     const catUrl = `https://roasprofitcalculator.com/category/${cat.slug}`;
     sitemapUrls.push(catUrl);
 
+    const catTools = cat.tools;
+    const staticContent = generateCategoryStaticContent(cat, catTools);
+    const catFaqs = getCategoryFaqs(cat);
+
+    // JSON-LD Schemas for Category Hub Page
+    const catCollectionSchema = {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${catUrl}#collection`,
+      "name": `${cat.name} — Free 2026 Online Tools`,
+      "description": cat.description,
+      "url": catUrl,
+      "isPartOf": { "@id": "https://roasprofitcalculator.com/#website" }
+    };
+
+    const catBreadcrumbsSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SwiftKitHub", "item": "https://roasprofitcalculator.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Categories", "item": "https://roasprofitcalculator.com/tools" },
+        { "@type": "ListItem", "position": 3, "name": cat.name, "item": catUrl }
+      ]
+    };
+
+    const catItemListSchema = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": `${cat.name} Online Tools`,
+      "description": `Complete directory of all ${catTools.length} utilities in the ${cat.name} suite on SwiftKitHub.`,
+      "numberOfItems": catTools.length,
+      "itemListElement": catTools.map((t, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "name": t.name,
+        "description": t.description,
+        "url": `https://roasprofitcalculator.com${t.path}`
+      }))
+    };
+
+    const catFaqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": catFaqs.map((f) => ({
+        "@type": "Question",
+        "name": f.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": f.answer
+        }
+      }))
+    };
+
+    const catOrgAndSiteSchema = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://roasprofitcalculator.com/#organization",
+          "name": "SwiftKitHub",
+          "alternateName": [
+            "Swift Kit Hub",
+            "SwiftKit Hub",
+            "Swift KitHub",
+            "SwiftKit",
+            "Swift Kit Tools",
+            "SwiftKit Calculators",
+            "Swift Hub Calculators",
+            "SwifKitHub",
+            "SwiftKithub"
+          ],
+          "url": "https://roasprofitcalculator.com/",
+          "areaServed": ["United States", "United Kingdom", "European Union", "Canada", "Australia", "Global"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://roasprofitcalculator.com/#website",
+          "url": "https://roasprofitcalculator.com/",
+          "name": "SwiftKitHub — Free Online Tools, ROAS & Profit Calculators",
+          "alternateName": ["Swift Kit Hub", "SwiftKit Hub", "Swift KitHub", "SwiftKit"],
+          "publisher": { "@id": "https://roasprofitcalculator.com/#organization" }
+        }
+      ]
+    };
+
     let catHtml = baseHtml;
-    catHtml = catHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${cat.name} — Free 2026 Online Tools</title>`);
-    catHtml = catHtml.replace(/<meta name="description" content="[\s\S]*?" \/>/i, `<meta name="description" content="${cat.desc}" />`);
+    catHtml = catHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${cat.name} — Free 2026 Online Tools | SwiftKitHub</title>`);
+    catHtml = catHtml.replace(/<meta name="description" content="[\s\S]*?" \/>/i, `<meta name="description" content="${cat.description} Explore ${catTools.length} in-browser utilities on SwiftKitHub with zero data logging." />`);
     catHtml = catHtml.replace(/<link rel="canonical" href="[\s\S]*?" \/>/i, `<link rel="canonical" href="${catUrl}" />`);
+
+    // Clean existing JSON-LD scripts
+    catHtml = catHtml.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, '');
+
+    // Inject JSON-LD schemas
+    const jsonLdBlock = `
+    <script type="application/ld+json">
+    ${JSON.stringify(catCollectionSchema, null, 2)}
+    </script>
+    <script type="application/ld+json">
+    ${JSON.stringify(catBreadcrumbsSchema, null, 2)}
+    </script>
+    <script type="application/ld+json">
+    ${JSON.stringify(catItemListSchema, null, 2)}
+    </script>
+    <script type="application/ld+json">
+    ${JSON.stringify(catFaqSchema, null, 2)}
+    </script>
+    <script type="application/ld+json">
+    ${JSON.stringify(catOrgAndSiteSchema, null, 2)}
+    </script>
+    `;
+    catHtml = catHtml.replace('</head>', `${jsonLdBlock}\n</head>`);
+
+    // Inject static content into #root
+    if (catHtml.includes('<div id="root"></div>')) {
+      catHtml = catHtml.replace('<div id="root"></div>', `<div id="root">${staticContent}</div>`);
+    } else if (catHtml.includes('<div id="root">')) {
+      const rootOpen = '<div id="root">';
+      const rootIdx = catHtml.indexOf(rootOpen);
+      const bodyCloseIdx = catHtml.indexOf('</body>', rootIdx);
+      if (rootIdx !== -1 && bodyCloseIdx !== -1) {
+        catHtml = catHtml.substring(0, rootIdx) + `<div id="root">${staticContent}</div>\n  ` + catHtml.substring(bodyCloseIdx);
+      }
+    }
 
     const catSubdir = path.resolve(distDir, 'category', cat.slug);
     if (!fs.existsSync(catSubdir)) {
       fs.mkdirSync(catSubdir, { recursive: true });
     }
     fs.writeFileSync(path.resolve(catSubdir, 'index.html'), catHtml, 'utf-8');
-    console.log(`✓ Rendered /category/${cat.slug}`);
+    console.log(`✓ Rendered /category/${cat.slug} (Complete HTML, ${catTools.length} tools, JSON-LD Schemas)`);
   }
 
   // Pre-render /popular and /new routes

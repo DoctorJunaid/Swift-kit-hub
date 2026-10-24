@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { RouteDefinition } from '../../config/routesData';
-import { ChevronDown, CheckCircle2, TrendingUp, HelpCircle, ArrowRight, BookOpen, DollarSign, Calculator } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import { RouteDefinition, ALL_ROUTES } from '../../config/routesData';
+import { ChevronDown, CheckCircle2, TrendingUp, HelpCircle, ArrowRight, ArrowUpRight, BookOpen, DollarSign, Calculator, Layers } from 'lucide-react';
 import { formatCurrency, formatPercent, formatMultiplier } from '../../utils/calculatorMath';
 
 interface BentoSeoSectionProps {
@@ -199,6 +199,60 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
               </div>
             );
           })}
+        </div>
+      </div>
+
+      {/* 5. Bento Card: Related Calculators & Specialized Suites Internal Linking */}
+      <div className="bg-surface rounded-2xl border border-border shadow-subtle p-6 sm:p-7">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-border">
+          <div className="flex items-center space-x-3">
+            <div className="p-2 rounded-xl bg-brand-50 text-brand-700">
+              <Layers className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-lg font-semibold text-slate-900 tracking-tight">
+                Related Calculators &amp; Digital Suites
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 font-light">
+                Direct cross-links to contextually related financial and unit-economics instruments
+              </p>
+            </div>
+          </div>
+          <a
+            href="/tools"
+            className="font-mono text-xs font-semibold text-brand-700 hover:text-brand-900 inline-flex items-center gap-1 self-start sm:self-auto"
+          >
+            <span>All 72 Tools</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {ALL_ROUTES.filter((r) => r.slug && r.slug !== route.slug && r.category !== 'legal')
+            .slice(0, 8)
+            .map((related) => (
+              <a
+                key={related.slug}
+                href={related.path}
+                className="group p-3.5 rounded-xl bg-slate-50/70 hover:bg-white border border-border hover:border-brand-300 transition-all shadow-2xs hover:shadow-xs flex flex-col justify-between"
+              >
+                <div>
+                  <div className="font-mono text-[10px] uppercase font-bold text-slate-500 mb-1">
+                    {related.category === 'core' ? 'AD PROFIT' : 'MARKETPLACE'}
+                  </div>
+                  <h3 className="font-semibold text-xs text-slate-900 group-hover:text-brand-700 transition-colors line-clamp-1">
+                    {related.shortTitle || related.h1}
+                  </h3>
+                  <p className="text-[11px] text-slate-500 line-clamp-2 mt-1 leading-snug">
+                    {related.metaDescription}
+                  </p>
+                </div>
+                <div className="pt-2 mt-2 border-t border-slate-200/60 flex items-center justify-between font-mono text-[10px] text-brand-700 font-semibold">
+                  <span>Open Tool</span>
+                  <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </div>
+              </a>
+            ))}
         </div>
       </div>
     </div>

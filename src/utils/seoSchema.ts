@@ -217,6 +217,74 @@ export function syncDocumentHeadForPath(currentPath: string) {
         })),
       }
     );
+  } else if (cleanPath === '/tools') {
+    schemas.push(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Universal Tools Directory — 72 In-Browser Calculators & Utilities',
+        description:
+          'Comprehensive directory of 72 privacy-first online tools and deterministic calculators across 10 specialized suites. Zero server storage, runs 100% locally in your browser on SwiftKitHub.',
+        url: canonicalUrl,
+        isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'SwiftKitHub', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'All Tools Directory', item: canonicalUrl },
+        ],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'SwiftKitHub All 72 Online Tools & Utilities Catalog',
+        description:
+          'Exhaustive directory of all 72 client-side tools across 10 digital suites on SwiftKitHub (Swift Kit Hub).',
+        numberOfItems: ALL_REGISTRY_TOOLS.length,
+        itemListElement: ALL_REGISTRY_TOOLS.map((t, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: t.name,
+          description: t.shortDescription || t.description,
+          url: `${SITE_ORIGIN}${t.path}`,
+        })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': ['WebApplication', 'SoftwareApplication'],
+        name: matchedRoute?.h1 || 'Universal Tools Directory',
+        url: canonicalUrl,
+        description,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'All',
+        browserRequirements: 'Requires JavaScript. 100% client-side execution.',
+        isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        provider: { '@id': `${SITE_ORIGIN}/#organization` },
+        areaServed: SERVED_REGIONS,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      }
+    );
+
+    if (matchedRoute?.faqs && matchedRoute.faqs.length > 0) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: matchedRoute.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.answer,
+          },
+        })),
+      });
+    }
   } else {
     const appName = matchedRoute?.h1 || matchedTool?.name || title;
     schemas.push(

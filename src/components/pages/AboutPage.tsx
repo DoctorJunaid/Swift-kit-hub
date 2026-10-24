@@ -1,7 +1,7 @@
 import React from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
-import { ShieldCheck, Cpu, RefreshCw, Lock, Sparkles } from 'lucide-react';
+import { ShieldCheck, Cpu, RefreshCw, Lock } from 'lucide-react';
 
 interface AboutProps {
   route: RouteDefinition;
