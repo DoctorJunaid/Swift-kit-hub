@@ -547,6 +547,10 @@ export const App: React.FC = () => {
         <main className="flex-1 w-full">
           <DiscountSalePriceCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
+      ) : isUniversalCalcPage ? (
+        <main className="flex-1 w-full">
+          <UniversalCalculator route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
       ) : (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">
           {matchedCategory ? (
@@ -568,65 +572,7 @@ export const App: React.FC = () => {
             <TermsPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'contact' ? (
             <ContactPage route={activeRoute} currencySymbol={activeSymbol} />
-          ) : (
-            <div className="max-w-6xl mx-auto">
-              <Breadcrumbs
-                items={[
-                  { label: parentCategory.name, path: parentCategory.path },
-                  { label: activeRoute.targetKeyword || activeRoute.h1 },
-                ]}
-              />
-
-              {(() => {
-                const colonIdx = activeRoute.h1.indexOf(':');
-                const hasColon = colonIdx !== -1;
-                const titleMain = hasColon
-                  ? activeRoute.h1.slice(0, colonIdx).trim()
-                  : activeRoute.h1;
-                const titleSub = hasColon ? activeRoute.h1.slice(colonIdx + 1).trim() : null;
-
-                return (
-                  <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-slate-200">
-                    <div className="flex-1 min-w-0">
-                      <h1 className="text-2xl sm:text-3xl md:text-4xl font-medium text-slate-900 tracking-tight leading-tight font-sans">
-                        <span>{titleMain}</span>
-                        {titleSub && (
-                          <>
-                            <span className="text-slate-300 font-light mx-2.5 hidden sm:inline">
-                              —
-                            </span>
-                            <span className="text-slate-500 font-normal text-lg sm:text-2xl block sm:inline mt-1 sm:mt-0">
-                              {titleSub}
-                            </span>
-                          </>
-                        )}
-                      </h1>
-                      <p className="text-sm sm:text-base md:text-lg text-slate-500 font-light mt-2.5 max-w-3xl leading-relaxed font-sans">
-                        {activeRoute.subtitle}
-                      </p>
-                    </div>
-
-                    <div className="shrink-0 self-start md:mt-1">
-                      <a
-                        href={parentCategory.path}
-                        className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:border-slate-300 rounded-lg px-3.5 py-2 transition-all shadow-xs"
-                      >
-                        All {parentCategory.name.split(' ')[0]} Tools →
-                      </a>
-                    </div>
-                  </div>
-                );
-              })()}
-
-              <UniversalCalculator route={activeRoute} currencySymbol={activeSymbol} />
-              <AdSlot position="mid-results" />
-
-              {activeRoute.slug !== 'break-even-roas-calculator' &&
-                activeRoute.slug !== 'roas-calculator' && (
-                  <BentoSeoSection route={activeRoute} currencySymbol={activeSymbol} />
-                )}
-            </div>
-          )}
+          ) : null}
         </main>
       )}
 
