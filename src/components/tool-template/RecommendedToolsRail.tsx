@@ -59,7 +59,7 @@ export const RecommendedToolsRail: React.FC = () => {
                 <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)]">
                   {tool.category}
                 </span>
-                <span className="font-mono text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#111113] text-[#10B981] dark:bg-white dark:text-black">
+                <span className="font-mono text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#111113] text-[#FFC21A] dark:bg-white dark:text-black">
                   {tool.badge}
                 </span>
               </div>
@@ -73,7 +73,7 @@ export const RecommendedToolsRail: React.FC = () => {
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[var(--line)] flex items-center justify-between font-mono text-[11px] font-bold text-[var(--ink)] group-hover:text-[#10B981] transition-colors">
+            <div className="mt-4 pt-3 border-t border-[var(--line)] flex items-center justify-between font-mono text-[11px] font-bold text-[var(--ink)] group-hover:text-[#FFC21A] transition-colors">
               <span>Open Tool</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
             </div>

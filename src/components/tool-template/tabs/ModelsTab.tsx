@@ -54,7 +54,7 @@ export const ModelsTab: React.FC<ModelsTabProps> = ({ activeModelId, onSelectMod
             >
               <div className="flex items-start sm:items-center justify-between gap-3 pb-2.5 mb-2.5 border-b border-[var(--line)]">
                 <div className="flex items-center gap-2.5">
-                  <div className={`w-8 h-8 rounded-[10px] flex items-center justify-center ${isActive ? 'bg-[#111113] text-[#10B981]' : 'bg-[var(--surface-2)] text-[var(--ink)]'}`}>
+                  <div className={`w-8 h-8 rounded-[10px] flex items-center justify-center ${isActive ? 'bg-[#111113] text-[#FFC21A]' : 'bg-[var(--surface-2)] text-[var(--ink)]'}`}>
                     {getModelIcon(preset.id)}
                   </div>
                   <div>

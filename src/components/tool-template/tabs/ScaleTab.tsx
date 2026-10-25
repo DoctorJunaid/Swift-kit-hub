@@ -47,7 +47,7 @@ export const ScaleTab: React.FC<ScaleTabProps> = ({
           <h3 className="font-display font-bold text-base text-[var(--ink)]">Monthly Ad Spend &amp; Scale Simulator</h3>
           <p className="text-xs text-[var(--ink-2)]">Model total orders, gross sales, and take-home cash at target monthly spend.</p>
         </div>
-        <div className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#111113] text-[#10B981]">
+        <div className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#111113] text-[#FFC21A]">
           {formatCurrencySafe(monthlyAdSpendBudget, currencySymbol)} / mo
         </div>
       </div>
@@ -85,7 +85,7 @@ export const ScaleTab: React.FC<ScaleTabProps> = ({
             step="250"
             value={monthlyAdSpendBudget}
             onChange={(e) => onUpdateMonthlyBudget(parseFloat(e.target.value) || 500)}
-            className="w-full h-2 rounded-lg bg-[var(--line-strong)] accent-[#10B981] cursor-pointer"
+            className="w-full h-2 rounded-lg bg-[var(--line-strong)] accent-[#FFC21A] cursor-pointer"
             aria-valuetext={`${monthlyAdSpendBudget} dollars monthly budget`}
           />
           <span className="font-mono text-sm font-bold text-[var(--ink)] w-24 text-right tabular-nums">

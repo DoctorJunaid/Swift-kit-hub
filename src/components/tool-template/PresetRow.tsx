@@ -68,15 +68,15 @@ export const PresetRow: React.FC<PresetRowProps> = ({
                 }}
                 className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs font-bold'
+                    ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
                     : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
                 }`}
               >
-                <span className={isActive ? 'text-[#10B981]' : 'text-[var(--ink)]'}>
+                <span className={isActive ? 'text-[#FFC21A]' : 'text-[var(--ink)]'}>
                   {getModelIcon(preset.modelId)}
                 </span>
                 <span>{preset.name}</span>
-                <span className={`text-[10px] font-mono ${isActive ? 'text-[#10B981]/80' : 'text-[var(--ink-3)]'}`}>
+                <span className={`text-[10px] font-mono ${isActive ? 'text-[#FFC21A]/80' : 'text-[var(--ink-3)]'}`}>
                   ({aovTag})
                 </span>
               </button>
@@ -93,7 +93,7 @@ export const PresetRow: React.FC<PresetRowProps> = ({
                   title={`View ${model.name} platform fee schedule & details`}
                   aria-label={`View ${model.name} details`}
                 >
-                  <Info className="w-2.5 h-2.5 text-[#10B981]" />
+                  <Info className="w-2.5 h-2.5 text-[#FFC21A]" />
                 </button>
               )}
             </div>
@@ -104,7 +104,7 @@ export const PresetRow: React.FC<PresetRowProps> = ({
       {/* Desktop Only: Clean Static Fee Schedule Badge (Hidden on mobile so pills get 100% width) */}
       <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold shrink-0">
         <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">PLATFORM FEE:</span>
-        <span className="font-bold text-[#10B981] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
           {activeModel.feePercent}% + ${activeModel.feeFixed.toFixed(2)}
         </span>
       </div>
@@ -119,7 +119,7 @@ export const PresetRow: React.FC<PresetRowProps> = ({
           <div className="w-full max-w-md rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-2xl p-5 text-left animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--line)] mb-3">
               <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-full bg-[#111113] text-[#10B981]">
+                <span className="p-1.5 rounded-full bg-[#111113] text-[#FFC21A]">
                   {getModelIcon(selectedInfoPreset.id)}
                 </span>
                 <h3 className="font-display font-bold text-base text-[var(--ink)]">
@@ -167,7 +167,7 @@ export const PresetRow: React.FC<PresetRowProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedInfoPreset(null)}
-                className="px-3.5 py-1.5 rounded-full bg-[#111113] text-[#10B981] font-bold cursor-pointer hover:bg-black transition-colors"
+                className="px-3.5 py-1.5 rounded-full bg-[#111113] text-[#FFC21A] font-bold cursor-pointer hover:bg-black transition-colors"
               >
                 Done
               </button>

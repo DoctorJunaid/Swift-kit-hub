@@ -97,13 +97,13 @@ export const LedgerTab: React.FC<LedgerTabProps> = ({ inputs, derived, currencyS
             return (
               <div
                 key={idx}
-                className="py-3 px-3 my-1 rounded-[12px] bg-[#111113] text-[#10B981] flex items-center justify-between gap-3"
+                className="py-3 px-3 my-1 rounded-[12px] bg-[#111113] text-[#FFC21A] flex items-center justify-between gap-3"
               >
                 <div>
                   <div className="font-bold text-xs sm:text-sm text-white">{row.label}</div>
                   <div className="text-[10px] text-white/60 font-sans">{row.note}</div>
                 </div>
-                <div className="font-mono font-extrabold text-sm sm:text-base tabular-nums text-[#10B981] shrink-0">
+                <div className="font-mono font-extrabold text-sm sm:text-base tabular-nums text-[#FFC21A] shrink-0">
                   {formatCurrencySafe(row.amount, currencySymbol)}
                 </div>
               </div>

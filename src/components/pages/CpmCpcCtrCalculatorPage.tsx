@@ -310,7 +310,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
   // Color theme helpers strictly matching ROAS Workbench
   const isLoss = metrics.profitStatus === 'loss';
   const isTight = metrics.profitStatus === 'tight';
-  const profitColor = isLoss ? 'text-[#F04438]' : (isTight ? 'text-[#10B981]' : 'text-[#12B76A]');
+  const profitColor = isLoss ? 'text-[#F04438]' : (isTight ? 'text-[#FFC21A]' : 'text-[#12B76A]');
   const profitStatusLabel = isLoss
     ? 'Loss (Sub-Break-Even)'
     : (isTight ? 'Narrow Margin Cushion' : 'Profitable Acquisition');
@@ -330,7 +330,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
               onClick={() => handleSwitchMode('forward-rates')}
               className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                 mode === 'forward-rates'
-                  ? 'bg-[#111113] text-[#10B981] shadow-xs'
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                   : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
               }`}
             >
@@ -341,7 +341,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
               onClick={() => handleSwitchMode('diagnostic-counts')}
               className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                 mode === 'diagnostic-counts'
-                  ? 'bg-[#111113] text-[#10B981] shadow-xs'
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                   : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
               }`}
             >
@@ -621,7 +621,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
         <button
           type="button"
           onClick={handleCopyPlan}
-          className="flex-1 min-h-[44px] px-5 rounded-full bg-[#10B981] hover:bg-white text-[#14120A] border border-[#10B981] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="flex-1 min-h-[44px] px-5 rounded-full bg-[#FFC21A] hover:bg-white text-[#14120A] border border-[#E5CE52] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           {copiedBrief ? <Check className="w-4 h-4 text-emerald-800" /> : <Copy className="w-4 h-4" />}
           <span>{copiedBrief ? 'Copied to Clipboard' : 'Copy Funnel Plan'}</span>
@@ -666,12 +666,12 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
               onClick={() => handleSelectPreset(preset)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isActive
-                  ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs font-bold'
+                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
                   : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
               }`}
             >
               <span>{preset.name}</span>
-              <span className={`text-[10px] font-mono ${isActive ? 'text-[#10B981]/80' : 'text-[var(--ink-3)]'}`}>
+              <span className={`text-[10px] font-mono ${isActive ? 'text-[#FFC21A]/80' : 'text-[var(--ink-3)]'}`}>
                 (${preset.cpm} CPM)
               </span>
             </button>
@@ -681,7 +681,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
 
       <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold">
         <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">ACTIVE:</span>
-        <span className="font-bold text-[#10B981] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
           {CHANNEL_PRESETS.find((p) => p.id === activePreset)?.name || 'Custom'}
         </span>
       </div>
@@ -709,7 +709,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-[12px] font-mono text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-[#111113] text-[#10B981] shadow-xs'
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                   : 'text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface)]'
               }`}
             >
@@ -765,7 +765,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
                   <td className="py-2.5 px-3 font-semibold">3. Customer Purchases</td>
                   <td className="py-2.5 px-3">{metrics.orders.toLocaleString()} orders</td>
                   <td className="py-2.5 px-3 text-[var(--ink)] font-bold">{formatPercent(metrics.cvrPercent)} Store CVR</td>
-                  <td className="py-2.5 px-3 font-bold" style={{ color: isLoss ? '#F04438' : (isTight ? '#10B981' : '#12B76A') }}>
+                  <td className="py-2.5 px-3 font-bold" style={{ color: isLoss ? '#F04438' : (isTight ? '#FFC21A' : '#12B76A') }}>
                     {formatCurrency(metrics.cpa, currencySymbol)} CPA
                   </td>
                   <td className="py-2.5 px-3 text-[var(--ink-2)]">
@@ -820,7 +820,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
                   return (
                     <tr key={p.id} className={isCurrent ? 'bg-[var(--surface-2)] font-bold' : ''}>
                       <td className="py-2.5 px-3 flex items-center gap-1.5">
-                        {p.name} {isCurrent && <span className="text-[10px] text-[#10B981] bg-[#111113] px-1.5 py-0.5 rounded-full font-bold">ACTIVE</span>}
+                        {p.name} {isCurrent && <span className="text-[10px] text-[#FFC21A] bg-[#111113] px-1.5 py-0.5 rounded-full font-bold">ACTIVE</span>}
                       </td>
                       <td className="py-2.5 px-3">${p.cpm.toFixed(2)}</td>
                       <td className="py-2.5 px-3">{p.ctr.toFixed(2)}%</td>
@@ -954,7 +954,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
               REALIZED CPA
             </span>
             <div className="flex items-baseline gap-2">
@@ -988,7 +988,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
           <button
             type="button"
             onClick={() => setIsHudExpanded(!isHudExpanded)}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#10B981] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#FFC21A] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             aria-label="Toggle mobile KPI sheet"
           >
             {isHudExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -999,28 +999,28 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
       {isHudExpanded && (
         <div className="p-3 bg-[#18181B] border-t border-white/10 grid grid-cols-2 gap-2 text-left animate-in slide-in-from-top-2 duration-150">
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Effective CPC</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Effective CPC</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">
               {formatCurrency(metrics.cpc, currencySymbol)}
             </span>
             <span className="font-mono text-[10px] text-white/60">{metrics.clicks.toLocaleString()} clicks</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Outbound CTR</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Outbound CTR</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">
               {formatPercent(metrics.ctrPercent)}
             </span>
             <span className="font-mono text-[10px] text-white/60">{metrics.impressions.toLocaleString()} views</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Effective CPM</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Effective CPM</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">
               {formatCurrency(metrics.cpm, currencySymbol)}
             </span>
             <span className="font-mono text-[10px] text-white/60">Per 1k views</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Store CVR</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Store CVR</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">
               {formatPercent(metrics.cvrPercent)}
             </span>
@@ -1075,7 +1075,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
               <h3 className="text-base font-bold text-[var(--ink)] mb-2">3. Diagnosing Media Buying Bottlenecks</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
                 <div className="p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
-                  <h4 className="font-bold text-[#10B981] text-xs mb-1">Scenario A: High CTR + Low CVR</h4>
+                  <h4 className="font-bold text-[#FFC21A] text-xs mb-1">Scenario A: High CTR + Low CVR</h4>
                   <p className="text-xs text-[var(--ink-2)]">
                     Your ad creative and hooks are compelling, but shoppers bounce on your landing page. Audit mobile load times, pricing transparency, and checkout friction.
                   </p>

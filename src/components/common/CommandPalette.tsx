@@ -327,7 +327,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   <a
                     href="/contact"
                     onClick={onClose}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#10B981] text-[#14120A] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#059669] transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFC21A] text-[#14120A] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#FFB300] transition-colors"
                   >
                     <span>Request This Tool</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -354,7 +354,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                             onClick={item.onSelect}
                             className={`group min-h-[56px] flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-[14px] cursor-pointer transition-colors duration-150 ${
                               isActive
-                                ? 'bg-[#10B981] text-[#14120A]'
+                                ? 'bg-[#FFC21A] text-[#14120A]'
                                 : 'text-[#0E0E10] hover:bg-[#F7F6F2]'
                             }`}
                           >
@@ -392,7 +392,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                                     isPinned
                                       ? isActive
                                         ? 'text-[#14120A] bg-[#14120A]/15'
-                                        : 'text-[#14120A] bg-[#10B981]/35'
+                                        : 'text-[#14120A] bg-[#FFC21A]/35'
                                       : isActive
                                       ? 'text-[#14120A]/70 hover:text-[#14120A]'
                                       : 'text-[#8C8A83] opacity-0 group-hover:opacity-100 hover:text-[#0E0E10]'

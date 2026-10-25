@@ -55,7 +55,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   };
 
   return (
-    <div className="w-full min-h-screen bg-workbench-dots relative flex flex-col text-[var(--ink)] font-sans antialiased selection:bg-emerald-500/30 text-left">
+    <div className="w-full min-h-screen bg-workbench-dots relative flex flex-col text-[var(--ink)] font-sans antialiased selection:bg-[#FFC21A]/30 text-left">
       {/* Subtle Radial Paper Vignette matching Home Page */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -95,7 +95,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                   onClick={() => onModeChange('unit-order')}
                   className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                     mode === 'unit-order'
-                      ? 'bg-[#111113] text-emerald-400 shadow-xs'
+                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                       : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                   }`}
                 >
@@ -106,7 +106,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                   onClick={() => onModeChange('total-campaign')}
                   className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                     mode === 'total-campaign'
-                      ? 'bg-[#111113] text-emerald-400 shadow-xs'
+                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                       : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                   }`}
                 >
@@ -130,7 +130,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <button
                 type="button"
                 onClick={onShare}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#111113] hover:bg-emerald-500 text-emerald-400 hover:text-white border border-[#111113] hover:border-emerald-500 font-bold shadow-xs transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#111113] hover:bg-[#FFC21A] text-[#FFC21A] hover:text-[#14120A] border border-[#111113] hover:border-[#E5CE52] font-bold shadow-xs transition-all cursor-pointer"
                 title="Copy shareable scenario link"
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5 text-[#12B76A]" /> : <Share2 className="w-3.5 h-3.5" />}
@@ -168,7 +168,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                       onShare();
                       setShowMobileMenu(false);
                     }}
-                    className="w-full flex items-center gap-2 p-2 rounded-[10px] hover:bg-[var(--surface-2)] text-emerald-400 font-bold"
+                    className="w-full flex items-center gap-2 p-2 rounded-[10px] hover:bg-[var(--surface-2)] text-[var(--ink)] font-bold text-[#FFC21A]"
                   >
                     <Share2 className="w-3.5 h-3.5" />
                     <span>Share Scenario</span>
@@ -187,7 +187,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               onClick={() => onModeChange('unit-order')}
               className={`flex-1 py-2 rounded-[10px] transition-all cursor-pointer text-center ${
                 mode === 'unit-order'
-                  ? 'bg-[#111113] text-emerald-400 shadow-xs'
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                   : 'text-[var(--ink-2)]'
               }`}
             >
@@ -198,7 +198,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               onClick={() => onModeChange('total-campaign')}
               className={`flex-1 py-2 rounded-[10px] transition-all cursor-pointer text-center ${
                 mode === 'total-campaign'
-                  ? 'bg-[#111113] text-emerald-400 shadow-xs'
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                   : 'text-[var(--ink-2)]'
               }`}
             >

@@ -165,7 +165,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
 
   const isLoss = netProfit < -0.05;
   const isBreakEven = Math.abs(netProfit) <= 0.05;
-  const profitColor = isLoss ? 'text-[#F04438]' : isBreakEven ? 'text-[#10B981]' : 'text-[#12B76A]';
+  const profitColor = isLoss ? 'text-[#F04438]' : isBreakEven ? 'text-[#FFC21A]' : 'text-[#12B76A]';
   const statusText = isLoss ? 'Loss' : isBreakEven ? 'Break-Even' : 'Profitable';
 
   const formatCurrency = (val: number) => {
@@ -242,7 +242,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
               REALIZED CPA
             </span>
             <div className="flex items-baseline gap-2">
@@ -271,7 +271,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
           <button
             type="button"
             onClick={() => setIsHudExpanded(!isHudExpanded)}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#10B981] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#FFC21A] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             aria-label="Toggle mobile KPI sheet"
           >
             {isHudExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -282,22 +282,22 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
       {isHudExpanded && (
         <div className="p-3 bg-[#18181B] border-t border-white/10 grid grid-cols-2 gap-2 text-left animate-in slide-in-from-top-2 duration-150">
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Max CPL Floor</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Max CPL Floor</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatCurrency(breakEvenCpl)}</span>
             <span className="font-mono text-[10px] text-white/60">Zero-profit ceiling</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Target CPL ({targetMargin}%)</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Target CPL ({targetMargin}%)</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatCurrency(targetAllowableCpl)}</span>
             <span className="font-mono text-[10px] text-white/60">Target allowable bid</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Closed Deals</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Closed Deals</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{closedCustomers.toFixed(1)}</span>
             <span className="font-mono text-[10px] text-white/60">{closeRate.toFixed(1)}% sales close</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Pipeline ROAS</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Pipeline ROAS</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{roas.toFixed(2)}x</span>
             <span className="font-mono text-[10px] text-white/60">Floor: {breakEvenRoas?.toFixed(2) || 'N/A'}x</span>
           </div>
@@ -322,7 +322,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
               onClick={() => handleApplyPreset(p)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isSelected
-                  ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs font-bold'
+                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
                   : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
               }`}
             >
@@ -334,7 +334,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
 
       <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold shrink-0">
         <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">SECTOR:</span>
-        <span className="font-bold text-[#10B981] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
           {LEAD_PRESETS.find((p) => p.id === activePreset)?.industry || 'B2B Services'}
         </span>
       </div>
@@ -523,7 +523,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
         <button
           type="button"
           onClick={handleCopyBrief}
-          className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-full bg-[#111113] hover:bg-[#10B981] text-[#10B981] hover:text-[#14120A] border border-[#111113] hover:border-[#10B981] font-mono text-xs font-bold transition-all cursor-pointer shadow-xs"
+          className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-full bg-[#111113] hover:bg-[#FFC21A] text-[#FFC21A] hover:text-[#14120A] border border-[#111113] hover:border-[#E5CE52] font-mono text-xs font-bold transition-all cursor-pointer shadow-xs"
         >
           {copiedBrief ? <Check className="w-3.5 h-3.5 text-[#12B76A]" /> : <Copy className="w-3.5 h-3.5" />}
           <span>{copiedBrief ? 'Audit Copied!' : 'Copy Lead Audit'}</span>
@@ -561,7 +561,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full font-mono text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-[#111113] text-[#10B981] shadow-xs'
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                   : 'text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface)]'
               }`}
             >
@@ -621,7 +621,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
                     const simRev = clients * dealValue;
                     const simNet = simRev - (clients * cogsPerCustomer) - adSpend;
                     return (
-                      <tr key={rate} className={rate === closeRate ? 'bg-[#10B981]/10 font-bold' : ''}>
+                      <tr key={rate} className={rate === closeRate ? 'bg-[#FFC21A]/10 font-bold' : ''}>
                         <td className="py-2.5 px-3">{rate.toFixed(1)}%</td>
                         <td className="py-2.5 px-3">{clients.toFixed(1)}</td>
                         <td className="py-2.5 px-3">{formatCurrency(simCpa)}</td>
@@ -654,7 +654,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
                   <div className="font-bold text-[var(--ink)] text-xs mb-1">{bench.industry}</div>
                   <div className="flex justify-between text-xs text-[var(--ink-2)]">
                     <span>Average CPL: <strong className="text-[var(--ink)]">{bench.cpl}</strong></span>
-                    <span>Average CPA: <strong className="text-[#10B981]">{bench.cpa}</strong></span>
+                    <span>Average CPA: <strong className="text-[#FFC21A]">{bench.cpa}</strong></span>
                   </div>
                   <div className="text-[10px] text-[var(--ink-3)] mt-1">{bench.note}</div>
                 </div>
@@ -673,7 +673,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
               const scaledNet = scaledRev - (scaledClients * cogsPerCustomer) - scaledSpend;
               return (
                 <div key={multiplier} className="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] space-y-2 text-left">
-                  <span className="font-mono text-[10px] font-bold text-[#10B981] uppercase tracking-wider block">
+                  <span className="font-mono text-[10px] font-bold text-[#FFC21A] uppercase tracking-wider block">
                     {multiplier === 1 ? 'Current Spend' : `${multiplier}x Pipeline Scale`}
                   </span>
                   <div className="text-xl font-bold text-[var(--ink)]">{formatCurrency(scaledSpend)}</div>

@@ -58,11 +58,11 @@ export const PinButton: React.FC<PinButtonProps> = ({
         }}
         className={`relative z-20 ${dimClass} rounded-full flex items-center justify-center transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B6BFF] shrink-0 cursor-pointer ${
           active
-            ? 'bg-[#10B981]/20 border border-[#10B981]/60 text-[#10B981]'
+            ? 'bg-[#FFC21A]/20 border border-[#FFC21A]/60 text-[#FFC21A]'
             : 'bg-white/10 hover:bg-white/20 border border-white/15 text-white/75 hover:text-white'
         }`}
       >
-        <Bookmark className={`${iconClass} ${active ? 'fill-[#10B981] text-[#10B981]' : ''}`} />
+        <Bookmark className={`${iconClass} ${active ? 'fill-[#FFC21A] text-[#FFC21A]' : ''}`} />
       </button>
     );
   }
@@ -84,7 +84,7 @@ export const PinButton: React.FC<PinButtonProps> = ({
           : 'bg-transparent hover:bg-[var(--chip-bg)] group-hover/most:border-[#14120A]/20 group-hover/most:text-[#14120A] border border-[var(--card-border)] text-[var(--ink-3)] hover:text-[var(--ink)]'
       }`}
     >
-      <Bookmark className={`${iconClass} ${active ? 'fill-[#10B981] text-[#10B981]' : ''}`} />
+      <Bookmark className={`${iconClass} ${active ? 'fill-[#FFC21A] text-[#FFC21A]' : ''}`} />
     </button>
   );
 };
@@ -102,7 +102,7 @@ export const ArrowButton: React.FC<ArrowButtonProps> = ({
     return (
       <span
         aria-hidden="true"
-        className="w-10 h-10 rounded-full bg-white/16 group-hover/suite:bg-[#10B981] text-white group-hover/suite:text-[#14120A] border border-white/15 flex items-center justify-center transition-all duration-300 ease-[var(--ease-out)] group-hover/suite:rotate-45 shrink-0"
+        className="w-10 h-10 rounded-full bg-white/16 group-hover/suite:bg-[#FFC21A] text-white group-hover/suite:text-[#14120A] border border-white/15 flex items-center justify-center transition-all duration-300 ease-[var(--ease-out)] group-hover/suite:rotate-45 shrink-0"
       >
         <ArrowUpRight className="w-4 h-4" />
       </span>
@@ -255,7 +255,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             type="button"
             onClick={() => scrollByAmount(-260)}
             aria-label="Scroll categories left"
-            className="hidden lg:inline-flex w-9 h-9 rounded-full bg-[var(--card-bg)] border border-[var(--card-border)] hover:bg-[#10B981] hover:border-[#10B981] hover:text-[#14120A] items-center justify-center text-[var(--ink-2)] shrink-0 transition-colors cursor-pointer"
+            className="hidden lg:inline-flex w-9 h-9 rounded-full bg-[var(--card-bg)] border border-[var(--card-border)] hover:bg-[#FFC21A] hover:border-[#E5CE52] hover:text-[#14120A] items-center justify-center text-[var(--ink-2)] shrink-0 transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -293,7 +293,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             type="button"
             onClick={() => scrollByAmount(260)}
             aria-label="Scroll categories right"
-            className="hidden lg:inline-flex w-9 h-9 rounded-full bg-[var(--card-bg)] border border-[var(--card-border)] hover:bg-[#10B981] hover:border-[#10B981] hover:text-[#14120A] items-center justify-center text-[var(--ink-2)] shrink-0 transition-colors cursor-pointer"
+            className="hidden lg:inline-flex w-9 h-9 rounded-full bg-[var(--card-bg)] border border-[var(--card-border)] hover:bg-[#FFC21A] hover:border-[#E5CE52] hover:text-[#14120A] items-center justify-center text-[var(--ink-2)] shrink-0 transition-colors cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -307,7 +307,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 onOpenCategorySheet();
               }}
               aria-label="Browse all 10 suites in sheet"
-              className="lg:hidden min-w-[44px] min-h-[44px] px-3 rounded-full bg-[#111113] text-[#10B981] inline-flex items-center justify-center gap-1.5 font-mono text-[11px] font-semibold shrink-0 cursor-pointer"
+              className="lg:hidden min-w-[44px] min-h-[44px] px-3 rounded-full bg-[#111113] text-[#FFC21A] inline-flex items-center justify-center gap-1.5 font-mono text-[11px] font-semibold shrink-0 cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Suites</span>
@@ -341,7 +341,7 @@ export const MostUsedCard: React.FC<MostUsedCardProps> = ({
 
   return (
     <article
-      className="group/most relative min-h-[184px] p-5 rounded-[var(--r-card)] bg-[var(--card-bg)] hover:bg-[#10B981] border border-[var(--card-border)] hover:border-[#10B981] shadow-[var(--shadow-rest)] hover:shadow-[var(--shadow-hover)] transition-colors duration-200 flex flex-col justify-between overflow-hidden"
+      className="group/most relative min-h-[184px] p-5 rounded-[var(--r-card)] bg-[var(--card-bg)] hover:bg-[#FFC21A] border border-[var(--card-border)] hover:border-[#E5CE52] shadow-[var(--shadow-rest)] hover:shadow-[var(--shadow-hover)] transition-colors duration-200 flex flex-col justify-between overflow-hidden"
     >
       {/* Row 1: Rank Number Left | Grey/Black Badge + Pin Right */}
       <div className="flex items-center justify-between gap-2">
@@ -492,7 +492,7 @@ const SuiteClayArtwork: React.FC<{
         <rect x="42" y="36" width="16" height="48" rx="4" fill="rgba(255,255,255,0.75)" />
         <rect x="64" y="18" width="16" height="66" rx="4" fill="#FFFFFF" />
         <path d="M22 46 Q52 24 84 12" stroke="#12B76A" strokeWidth="4" strokeLinecap="round" />
-        <circle cx="92" cy="34" r="15" fill={accentColor} stroke="#A7F3D0" strokeWidth="1.5" />
+        <circle cx="92" cy="34" r="15" fill={accentColor} stroke="#FEF08A" strokeWidth="1.5" />
         <text
           x="92"
           y="39"
@@ -516,8 +516,8 @@ const SuiteClayArtwork: React.FC<{
         <path d="M56 14 L92 32 L56 50 L20 32 Z" fill="#FFFFFF" />
         <path d="M20 32 L56 50 L56 82 L20 64 Z" fill="#FFE4E6" />
         <path d="M92 32 L56 50 L56 82 L92 64 Z" fill="#FECDD3" />
-        <path d="M38 23 L74 41 L74 73" stroke="#10B981" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="92" cy="62" r="14" fill="#10B981" stroke="#A7F3D0" strokeWidth="1.5" />
+        <path d="M38 23 L74 41 L74 73" stroke="#FFC21A" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="92" cy="62" r="14" fill="#FFC21A" stroke="#FEF08A" strokeWidth="1.5" />
         <text
           x="92"
           y="67"
@@ -558,7 +558,7 @@ const SuiteClayArtwork: React.FC<{
         <ellipse cx="60" cy="90" rx="42" ry="7" fill="rgba(0,0,0,0.32)" />
         <circle cx="54" cy="46" r="26" fill="rgba(255,255,255,0.16)" stroke="#BAE6FD" strokeWidth="2" />
         <circle cx="54" cy="46" r="14" fill="rgba(255,255,255,0.28)" stroke="#FFFFFF" strokeWidth="2" />
-        <circle cx="54" cy="46" r="5" fill="#10B981" />
+        <circle cx="54" cy="46" r="5" fill="#FFC21A" />
         <circle cx="84" cy="28" r="11" fill="#111113" stroke="#12B76A" strokeWidth="2" />
         <circle cx="84" cy="28" r="4" fill="#12B76A" />
       </svg>
@@ -590,7 +590,7 @@ const SuiteClayArtwork: React.FC<{
         <rect x="24" y="24" width="64" height="48" rx="12" fill="rgba(255,255,255,0.92)" />
         <circle cx="56" cy="48" r="15" fill="#3B0764" stroke="#E9D5FF" strokeWidth="2.5" />
         <circle cx="56" cy="48" r="6" fill="#38BDF8" />
-        <circle cx="76" cy="34" r="3.5" fill="#10B981" />
+        <circle cx="76" cy="34" r="3.5" fill="#FFC21A" />
       </svg>
     );
   }
@@ -602,7 +602,7 @@ const SuiteClayArtwork: React.FC<{
         <ellipse cx="60" cy="90" rx="44" ry="7" fill="rgba(0,0,0,0.45)" />
         <rect x="20" y="18" width="76" height="56" rx="10" fill="#020617" stroke="#5EEAD4" strokeWidth="1.5" />
         <circle cx="32" cy="28" r="2.5" fill="#EF4444" />
-        <circle cx="40" cy="28" r="2.5" fill="#10B981" />
+        <circle cx="40" cy="28" r="2.5" fill="#FFC21A" />
         <circle cx="48" cy="28" r="2.5" fill="#12B76A" />
         <text x="58" y="56" textAnchor="middle" fill="#5EEAD4" fontSize="18" fontWeight="800" fontFamily="JetBrains Mono, monospace">
           &lt;/&gt;
@@ -620,7 +620,7 @@ const SuiteClayArtwork: React.FC<{
         <rect x="38" y="22" width="40" height="14" rx="4" fill="#042F2E" />
         <circle cx="44" cy="48" r="4.5" fill="#0D9488" />
         <circle cx="58" cy="48" r="4.5" fill="#0D9488" />
-        <circle cx="72" cy="48" r="4.5" fill="#10B981" />
+        <circle cx="72" cy="48" r="4.5" fill="#FFC21A" />
         <circle cx="44" cy="62" r="4.5" fill="#0D9488" />
         <circle cx="58" cy="62" r="4.5" fill="#0D9488" />
         <circle cx="72" cy="62" r="4.5" fill="#111113" />
@@ -633,7 +633,7 @@ const SuiteClayArtwork: React.FC<{
     return (
       <svg viewBox="0 0 120 100" fill="none" className={`${sizeClass} shrink-0 overflow-visible drop-shadow-xl`}>
         <ellipse cx="60" cy="90" rx="42" ry="7" fill="rgba(0,0,0,0.32)" />
-        <rect x="28" y="16" width="60" height="60" rx="14" fill="rgba(255,255,255,0.16)" stroke="#A7F3D0" strokeWidth="1.5" />
+        <rect x="28" y="16" width="60" height="60" rx="14" fill="rgba(255,255,255,0.16)" stroke="#FEF08A" strokeWidth="1.5" />
         <text x="58" y="60" textAnchor="middle" fill="#FFFFFF" fontSize="38" fontWeight="700" fontFamily="Instrument Serif, serif" fontStyle="italic">
           Aa
         </text>
@@ -645,7 +645,7 @@ const SuiteClayArtwork: React.FC<{
   return (
     <svg viewBox="0 0 120 100" fill="none" className={`${sizeClass} shrink-0 overflow-visible drop-shadow-xl`}>
       <ellipse cx="60" cy="90" rx="42" ry="7" fill="rgba(0,0,0,0.32)" />
-      <path d="M60 14 L94 31 L60 48 L26 31 Z" fill="#A7F3D0" />
+      <path d="M60 14 L94 31 L60 48 L26 31 Z" fill="#FEF08A" />
       <path d="M26 31 L60 48 L60 80 L26 63 Z" fill="#FFFFFF" fillOpacity="0.9" />
       <path d="M94 31 L60 48 L60 80 L94 63 Z" fill="#D9F99D" fillOpacity="0.75" />
     </svg>
@@ -771,7 +771,7 @@ export const SuiteCard: React.FC<SuiteCardProps> = ({
       <div className="relative z-20 flex items-center justify-between gap-3 pt-1 mt-auto shrink-0">
         <a
           href={category.path}
-          className="min-h-[44px] px-5 rounded-[var(--r-pill)] bg-white hover:bg-[#10B981] text-[#0E0E10] inline-flex items-center gap-2 font-sans text-[14px] font-semibold leading-none transition-colors duration-200 shadow-xs"
+          className="min-h-[44px] px-5 rounded-[var(--r-pill)] bg-white hover:bg-[#FFC21A] text-[#0E0E10] inline-flex items-center gap-2 font-sans text-[14px] font-semibold leading-none transition-colors duration-200 shadow-xs"
         >
           <span>Explore All {totalInSuite} Tools</span>
           <ArrowRight className="w-3.5 h-3.5" />

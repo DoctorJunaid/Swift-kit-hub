@@ -407,7 +407,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path || '/roas-calcula
         <button
           type="button"
           onClick={handleCopyBrief}
-          className="flex-1 min-h-[44px] px-5 rounded-full bg-[#10B981] hover:bg-white text-[#14120A] border border-[#10B981] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="flex-1 min-h-[44px] px-5 rounded-full bg-[#FFC21A] hover:bg-white text-[#14120A] border border-[#E5CE52] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           {copiedBrief ? <Check className="w-4 h-4 text-[#14120A]" /> : <Copy className="w-4 h-4 text-[#14120A]" />}
           <span>{copiedBrief ? 'Executive Brief Copied!' : 'Copy Executive Brief'}</span>

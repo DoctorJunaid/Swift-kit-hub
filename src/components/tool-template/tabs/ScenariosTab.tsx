@@ -89,13 +89,13 @@ export const ScenariosTab: React.FC<ScenariosTabProps> = ({ derived, currencySym
                 <tr
                   key={idx}
                   className={`transition-colors ${
-                    s.isCurrent ? 'bg-[#10B981]/10 font-bold' : 'hover:bg-[var(--surface-2)]/50'
+                    s.isCurrent ? 'bg-[#FFC21A]/10 font-bold' : 'hover:bg-[var(--surface-2)]/50'
                   }`}
                 >
                   <td className="py-3 px-3 font-medium text-[var(--ink)] flex items-center gap-1.5">
                     <span>{s.name}</span>
                     {s.isCurrent && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#111113] text-[#10B981] font-mono font-bold">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#111113] text-[#FFC21A] font-mono font-bold">
                         CURRENT
                       </span>
                     )}
@@ -129,7 +129,7 @@ export const ScenariosTab: React.FC<ScenariosTabProps> = ({ derived, currencySym
               key={idx}
               className={`p-3.5 rounded-[16px] border transition-all text-left ${
                 s.isCurrent
-                  ? 'border-[#10B981] bg-[#10B981]/5 shadow-xs'
+                  ? 'border-[#FFC21A] bg-[#FFC21A]/5 shadow-xs'
                   : 'border-[var(--line)] bg-[var(--surface)]'
               }`}
             >
@@ -137,7 +137,7 @@ export const ScenariosTab: React.FC<ScenariosTabProps> = ({ derived, currencySym
                 <div className="flex items-center gap-1.5">
                   <span className="font-bold text-xs text-[var(--ink)]">{s.name}</span>
                   {s.isCurrent && (
-                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#111113] text-[#10B981] font-mono font-bold">
+                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#111113] text-[#FFC21A] font-mono font-bold">
                       CURRENT
                     </span>
                   )}

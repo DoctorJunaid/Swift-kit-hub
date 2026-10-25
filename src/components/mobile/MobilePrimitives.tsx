@@ -134,7 +134,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close sheet"
-                className="w-11 h-11 rounded-full bg-[var(--chip-bg)] hover:bg-[#10B981] text-[var(--ink)] hover:text-[#14120A] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full bg-[var(--chip-bg)] hover:bg-[#FFC21A] text-[var(--ink)] hover:text-[#14120A] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -209,7 +209,7 @@ export const CategoryBottomSheet: React.FC<CategoryBottomSheetProps> = ({
             <a
               href={activeCategory.path}
               onClick={onClose}
-              className="flex-1 h-12 px-5 rounded-full bg-[#10B981] text-[#14120A] font-display font-bold text-[15px] inline-flex items-center justify-center gap-2 shadow-xs"
+              className="flex-1 h-12 px-5 rounded-full bg-[#FFC21A] text-[#14120A] font-display font-bold text-[15px] inline-flex items-center justify-center gap-2 shadow-xs"
             >
               <span>Open Suite Page</span>
               <ArrowRight className="w-4 h-4" />
@@ -219,7 +219,7 @@ export const CategoryBottomSheet: React.FC<CategoryBottomSheetProps> = ({
           <a
             href="/tools"
             onClick={onClose}
-            className="w-full h-12 px-5 rounded-full bg-[#111113] text-[#10B981] font-display font-bold text-[15px] inline-flex items-center justify-center gap-2"
+            className="w-full h-12 px-5 rounded-full bg-[#111113] text-[#FFC21A] font-display font-bold text-[15px] inline-flex items-center justify-center gap-2"
           >
             <span>Open Full 72-Tool Directory</span>
             <ArrowRight className="w-4 h-4" />
@@ -235,7 +235,7 @@ export const CategoryBottomSheet: React.FC<CategoryBottomSheetProps> = ({
             return (
               <div
                 key={tool.id}
-                className="relative min-h-[56px] px-3.5 py-2.5 rounded-[14px] bg-[var(--bg)] hover:bg-[#10B981] border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors group"
+                className="relative min-h-[56px] px-3.5 py-2.5 rounded-[14px] bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors group"
               >
                 {isLive ? (
                   <a
@@ -376,7 +376,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
           href="/"
           aria-current={isHome ? 'page' : undefined}
           className={`touch-press relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-colors ${
-            isHome ? 'text-[#10B981]' : 'text-[#F3F2EE]/70 hover:text-white'
+            isHome ? 'text-[#FFC21A]' : 'text-[#F3F2EE]/70 hover:text-white'
           }`}
         >
           <Home className="w-5 h-5" />
@@ -391,7 +391,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
             onOpenCategories();
           }}
           className={`touch-press relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-colors cursor-pointer ${
-            isTools ? 'text-[#10B981]' : 'text-[#F3F2EE]/70 hover:text-white'
+            isTools ? 'text-[#FFC21A]' : 'text-[#F3F2EE]/70 hover:text-white'
           }`}
         >
           <LayoutGrid className="w-5 h-5" />
@@ -407,7 +407,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
               onOpenSearch();
             }}
             aria-label="Search all 72 tools"
-            className="touch-press -mt-3 w-12 h-12 rounded-full bg-[#10B981] text-[#14120A] shadow-[0_6px_20px_rgba(255,194,26,0.38)] flex flex-col items-center justify-center cursor-pointer border-2 border-[#111113]"
+            className="touch-press -mt-3 w-12 h-12 rounded-full bg-[#FFC21A] text-[#14120A] shadow-[0_6px_20px_rgba(255,194,26,0.38)] flex flex-col items-center justify-center cursor-pointer border-2 border-[#111113]"
           >
             <Search className="w-5 h-5 stroke-[2.5]" />
           </button>
@@ -425,7 +425,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
           <div className="relative">
             <Bookmark className="w-5 h-5" />
             {pinnedCount > 0 && (
-              <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#10B981] text-[#14120A] font-mono text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#FFC21A] text-[#14120A] font-mono text-[10px] font-bold flex items-center justify-center">
                 {pinnedCount}
               </span>
             )}
@@ -438,7 +438,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
           href="/compare-platform-fees"
           aria-current={isFees ? 'page' : undefined}
           className={`touch-press relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-colors ${
-            isFees ? 'text-[#10B981]' : 'text-[#F3F2EE]/70 hover:text-white'
+            isFees ? 'text-[#FFC21A]' : 'text-[#F3F2EE]/70 hover:text-white'
           }`}
         >
           <Receipt className="w-5 h-5" />
@@ -498,7 +498,7 @@ export function SegmentedControl<T extends string>({
             }}
             className={`min-h-[40px] px-2.5 sm:px-3.5 py-1.5 rounded-[9px] font-mono text-[11px] sm:text-xs font-semibold leading-none flex items-center justify-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
               active
-                ? 'bg-[#111113] text-[#10B981] shadow-xs'
+                ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                 : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
             }`}
           >
@@ -506,7 +506,7 @@ export function SegmentedControl<T extends string>({
             {typeof opt.count === 'number' && (
               <span
                 className={`tabular-nums text-[11px] ${
-                  active ? 'text-[#10B981]' : 'text-[var(--ink-3)]'
+                  active ? 'text-[#FFC21A]' : 'text-[var(--ink-3)]'
                 }`}
               >
                 ({opt.count})
@@ -579,7 +579,7 @@ export const SnapRail: React.FC<SnapRailProps> = ({
               tabIndex={-1}
               onClick={() => scrollToIndex(i)}
               className={`h-1.5 rounded-full transition-all duration-200 ${
-                i === activeIdx ? 'w-5 bg-[#111113] dark:bg-[#10B981]' : 'w-1.5 bg-[var(--ink-3)]/35'
+                i === activeIdx ? 'w-5 bg-[#111113] dark:bg-[#FFC21A]' : 'w-1.5 bg-[var(--ink-3)]/35'
               }`}
             />
           ))}
@@ -655,7 +655,7 @@ export const CompactListRow: React.FC<CompactListRowProps> = ({
   const isLive = tool.status === 'live';
 
   return (
-    <div className="touch-press group relative min-h-[74px] px-4 py-3 rounded-[16px] bg-[var(--card-bg)] hover:bg-[#10B981] active:bg-[#10B981] border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors">
+    <div className="touch-press group relative min-h-[74px] px-4 py-3 rounded-[16px] bg-[var(--card-bg)] hover:bg-[#FFC21A] active:bg-[#FFC21A] border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors">
       <div className="flex items-center gap-3.5 min-w-0 flex-1">
         <span className="font-display font-bold text-[28px] leading-none tracking-[-0.04em] tabular-nums text-[var(--ink)] group-hover:text-[#14120A] shrink-0 w-9">
           {rankFormatted}
@@ -735,8 +735,8 @@ export const AccordionRow: React.FC<AccordionRowProps> = ({
         }}
         className={`w-full min-h-[56px] px-4 sm:px-5 py-3.5 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
           isOpen
-            ? 'bg-[#10B981] text-[#14120A]'
-            : 'hover:bg-[#10B981]/25 text-[var(--ink)]'
+            ? 'bg-[#FFC21A] text-[#14120A]'
+            : 'hover:bg-[#FFC21A]/25 text-[var(--ink)]'
         }`}
       >
         <div className="font-display font-bold text-[15px] sm:text-base leading-snug min-w-0 flex-1">
@@ -806,12 +806,12 @@ export const StickyResultBar: React.FC<StickyResultBarProps> = ({
               <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#8C8A83]">
                 {primaryLabel}
               </span>
-              <span className="font-mono text-[11px] font-semibold text-[#10B981] truncate">
+              <span className="font-mono text-[11px] font-semibold text-[#FFC21A] truncate">
                 {statusLabel}
               </span>
             </div>
             <div className="flex items-baseline gap-3 mt-0.5">
-              <span className="font-mono text-2xl font-extrabold text-[#10B981] tabular-nums leading-none">
+              <span className="font-mono text-2xl font-extrabold text-[#FFC21A] tabular-nums leading-none">
                 {primaryValue}
               </span>
               {secondaryLabel && secondaryValue && (
@@ -828,7 +828,7 @@ export const StickyResultBar: React.FC<StickyResultBarProps> = ({
               triggerHaptic(8);
               setSheetOpen(true);
             }}
-            className="touch-press min-h-[44px] px-4 rounded-full bg-[#10B981] text-[#14120A] font-display font-bold text-sm inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="touch-press min-h-[44px] px-4 rounded-full bg-[#FFC21A] text-[#14120A] font-display font-bold text-sm inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <span>Details</span>
             <ChevronUp className="w-4 h-4 stroke-[2.5]" />
@@ -862,7 +862,7 @@ export const StickyResultBar: React.FC<StickyResultBarProps> = ({
                   triggerHaptic(8);
                   onShareLink();
                 }}
-                className="min-h-[44px] px-3 rounded-full bg-[#111113] text-[#10B981] font-mono text-xs font-semibold cursor-pointer"
+                className="min-h-[44px] px-3 rounded-full bg-[#111113] text-[#FFC21A] font-mono text-xs font-semibold cursor-pointer"
               >
                 Share URL
               </button>
@@ -889,7 +889,7 @@ export const StickyResultBar: React.FC<StickyResultBarProps> = ({
               key={row.label}
               className={`min-h-[44px] px-4 py-2.5 rounded-[12px] flex items-center justify-between gap-3 font-mono text-sm tabular-nums ${
                 row.highlight
-                  ? 'bg-[#111113] text-[#10B981] font-bold'
+                  ? 'bg-[#111113] text-[#FFC21A] font-bold'
                   : 'bg-[var(--bg)] text-[var(--ink)] border border-[var(--card-border)]'
               }`}
             >

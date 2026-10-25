@@ -107,13 +107,13 @@ export const SerpPreviewPage: React.FC<SerpPreviewPageProps> = ({
 
   const getProgressColor = (status: 'error' | 'warning' | 'good') => {
     if (status === 'error') return 'bg-[#F04438]';
-    if (status === 'warning') return 'bg-[#10B981]';
+    if (status === 'warning') return 'bg-[#FFC21A]';
     return 'bg-blue-500';
   };
 
   const getTextColor = (status: 'error' | 'warning' | 'good') => {
     if (status === 'error') return 'text-[#F04438]';
-    if (status === 'warning') return 'text-[#10B981]';
+    if (status === 'warning') return 'text-[#FFC21A]';
     return 'text-blue-500';
   };
 
@@ -343,7 +343,7 @@ export const SerpPreviewPage: React.FC<SerpPreviewPageProps> = ({
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
               SERP STATUS
             </span>
             <span className="font-mono text-xs font-bold text-white tracking-tight">

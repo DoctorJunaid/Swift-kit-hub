@@ -80,11 +80,11 @@ export const AnalysisTabs: React.FC<AnalysisTabsProps> = ({
               onClick={() => handleTabChange(tab.id)}
               className={`flex-1 min-w-[130px] sm:min-w-0 py-2 px-3 rounded-[12px] font-mono text-xs font-bold transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 shrink-0 ${
                 isActive
-                  ? 'bg-[#111113] text-[#10B981] shadow-xs'
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                   : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
               }`}
             >
-              <span className={isActive ? 'text-[#10B981]' : 'text-[var(--ink-3)]'}>
+              <span className={isActive ? 'text-[#FFC21A]' : 'text-[var(--ink-3)]'}>
                 {tab.icon}
               </span>
               <span>{tab.label}</span>

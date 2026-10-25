@@ -117,7 +117,7 @@ export const CompoundInterestCalculatorPage: React.FC<CompoundInterestCalculator
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
               ENDING PORTFOLIO
             </span>
             <div className="flex items-baseline gap-2">
@@ -182,7 +182,7 @@ export const CompoundInterestCalculatorPage: React.FC<CompoundInterestCalculator
               onClick={() => handleApplyPreset(p)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isSelected
-                  ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs font-bold'
+                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
                   : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
               }`}
             >
@@ -194,7 +194,7 @@ export const CompoundInterestCalculatorPage: React.FC<CompoundInterestCalculator
 
       <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold shrink-0">
         <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">ASSET CLASS:</span>
-        <span className="font-bold text-[#10B981] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
           {WEALTH_PRESETS.find((p) => p.id === activePreset)?.tag || 'Investments'}
         </span>
       </div>
@@ -268,7 +268,7 @@ export const CompoundInterestCalculatorPage: React.FC<CompoundInterestCalculator
             <select
               value={depositFrequency}
               onChange={(e) => setDepositFrequency(e.target.value as any)}
-              className="w-full h-10 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-xs text-[var(--ink)] focus:outline-none focus:border-[#10B981]"
+              className="w-full h-10 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-xs text-[var(--ink)] focus:outline-none focus:border-[#FFC21A]"
             >
               <option value="monthly">Monthly Contributions</option>
               <option value="annually">Annual Contributions</option>
@@ -282,7 +282,7 @@ export const CompoundInterestCalculatorPage: React.FC<CompoundInterestCalculator
             <select
               value={compoundingFrequency}
               onChange={(e) => setCompoundingFrequency(e.target.value as any)}
-              className="w-full h-10 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-xs text-[var(--ink)] focus:outline-none focus:border-[#10B981]"
+              className="w-full h-10 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-xs text-[var(--ink)] focus:outline-none focus:border-[#FFC21A]"
             >
               <option value="daily">Daily (365x / year)</option>
               <option value="monthly">Monthly (12x / year)</option>
@@ -386,7 +386,7 @@ export const CompoundInterestCalculatorPage: React.FC<CompoundInterestCalculator
         <button
           type="button"
           onClick={handleCopyLink}
-          className="flex-1 min-h-[44px] flex items-center justify-center gap-2 text-xs font-mono font-bold bg-[#111113] text-[#10B981] hover:bg-[#222226] rounded-xl transition-all cursor-pointer shadow-xs"
+          className="flex-1 min-h-[44px] flex items-center justify-center gap-2 text-xs font-mono font-bold bg-[#111113] text-[#FFC21A] hover:bg-[#222226] rounded-xl transition-all cursor-pointer shadow-xs"
         >
           {copiedLink ? <Check size={14} /> : <Copy size={14} />}
           <span>{copiedLink ? 'Link Copied!' : 'Copy Wealth Projection'}</span>
@@ -404,7 +404,7 @@ export const CompoundInterestCalculatorPage: React.FC<CompoundInterestCalculator
           onClick={() => setActiveTab('schedule')}
           className={`py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
             activeTab === 'schedule'
-              ? 'bg-[#111113] text-[#10B981]'
+              ? 'bg-[#111113] text-[#FFC21A]'
               : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
           }`}
         >
@@ -415,7 +415,7 @@ export const CompoundInterestCalculatorPage: React.FC<CompoundInterestCalculator
           onClick={() => setActiveTab('rule-72')}
           className={`py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
             activeTab === 'rule-72'
-              ? 'bg-[#111113] text-[#10B981]'
+              ? 'bg-[#111113] text-[#FFC21A]'
               : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
           }`}
         >

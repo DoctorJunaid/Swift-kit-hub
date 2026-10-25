@@ -173,7 +173,7 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
 
   const isLoss = netOperatingProfit < -0.05;
   const isBreakEven = Math.abs(netOperatingProfit) <= 0.05;
-  const profitColor = isLoss ? 'text-[#F04438]' : isBreakEven ? 'text-[#10B981]' : 'text-[#12B76A]';
+  const profitColor = isLoss ? 'text-[#F04438]' : isBreakEven ? 'text-[#FFC21A]' : 'text-[#12B76A]';
   const statusText = isLoss ? 'Loss' : isBreakEven ? 'Break-Even' : 'Profitable';
 
   const formatCurrency = (val: number) => {
@@ -252,7 +252,7 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
               PROJECTED REVENUE
             </span>
             <div className="flex items-baseline gap-2">
@@ -281,7 +281,7 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
           <button
             type="button"
             onClick={() => setIsHudExpanded(!isHudExpanded)}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#10B981] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#FFC21A] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             aria-label="Toggle mobile KPI sheet"
           >
             {isHudExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -292,22 +292,22 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
       {isHudExpanded && (
         <div className="p-3 bg-[#18181B] border-t border-white/10 grid grid-cols-2 gap-2 text-left animate-in slide-in-from-top-2 duration-150">
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Forecasted Orders</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Forecasted Orders</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{orders.toLocaleString()}</span>
             <span className="font-mono text-[10px] text-white/60">CPA: {formatCurrency(cpa)}</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">True POAS</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">True POAS</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{poas.toFixed(2)}x</span>
             <span className="font-mono text-[10px] text-white/60">Gross Margin ÷ Spend</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Daily Budget</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Daily Budget</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatCurrency(monthlyBudget / 30.4)}</span>
             <span className="font-mono text-[10px] text-white/60">30-day pacing</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">BE ROAS Floor</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">BE ROAS Floor</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{breakEvenRoas?.toFixed(2) || 'N/A'}x</span>
             <span className="font-mono text-[10px] text-white/60">Survival threshold</span>
           </div>
@@ -332,7 +332,7 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
               onClick={() => handleApplyPreset(p)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isSelected
-                  ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs font-bold'
+                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
                   : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
               }`}
             >
@@ -344,7 +344,7 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
 
       <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold shrink-0">
         <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">STRATEGY:</span>
-        <span className="font-bold text-[#10B981] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
           {BUDGET_PRESETS.find((p) => p.id === activePreset)?.channel || 'DTC Media'}
         </span>
       </div>
@@ -551,7 +551,7 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
         <button
           type="button"
           onClick={handleCopyBrief}
-          className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-full bg-[#111113] hover:bg-[#10B981] text-[#10B981] hover:text-[#14120A] border border-[#111113] hover:border-[#10B981] font-mono text-xs font-bold transition-all cursor-pointer shadow-xs"
+          className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-full bg-[#111113] hover:bg-[#FFC21A] text-[#FFC21A] hover:text-[#14120A] border border-[#111113] hover:border-[#E5CE52] font-mono text-xs font-bold transition-all cursor-pointer shadow-xs"
         >
           {copiedBrief ? <Check className="w-3.5 h-3.5 text-[#12B76A]" /> : <Copy className="w-3.5 h-3.5" />}
           <span>{copiedBrief ? 'Forecast Copied!' : 'Copy Media Forecast'}</span>
@@ -589,7 +589,7 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full font-mono text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-[#111113] text-[#10B981] shadow-xs'
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                   : 'text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface)]'
               }`}
             >
@@ -679,7 +679,7 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
                     const simRev = simOrders * aov;
                     const simNet = (simRev * (grossMarginPercent / 100)) - b - fixedAgencyFee;
                     return (
-                      <tr key={b} className={b === monthlyBudget ? 'bg-[#10B981]/10 font-bold' : ''}>
+                      <tr key={b} className={b === monthlyBudget ? 'bg-[#FFC21A]/10 font-bold' : ''}>
                         <td className="py-2.5 px-3">{formatCurrency(b)}</td>
                         <td className="py-2.5 px-3">{formatCurrency(b / 30.4)}</td>
                         <td className="py-2.5 px-3">{simOrders.toLocaleString()}</td>
@@ -703,17 +703,17 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3.5 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)]">
-                <span className="text-[10px] text-[#10B981] uppercase font-bold block mb-1">Meta Ads (60%)</span>
+                <span className="text-[10px] text-[#FFC21A] uppercase font-bold block mb-1">Meta Ads (60%)</span>
                 <div className="text-lg font-bold text-[var(--ink)]">{formatCurrency(monthlyBudget * 0.60)}</div>
                 <div className="text-xs text-[var(--ink-2)] mt-1">Prospecting &amp; dynamic retargeting</div>
               </div>
               <div className="p-3.5 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)]">
-                <span className="text-[10px] text-[#10B981] uppercase font-bold block mb-1">Google PMax &amp; Search (25%)</span>
+                <span className="text-[10px] text-[#FFC21A] uppercase font-bold block mb-1">Google PMax &amp; Search (25%)</span>
                 <div className="text-lg font-bold text-[var(--ink)]">{formatCurrency(monthlyBudget * 0.25)}</div>
                 <div className="text-xs text-[var(--ink-2)] mt-1">High-intent brand &amp; product searches</div>
               </div>
               <div className="p-3.5 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)]">
-                <span className="text-[10px] text-[#10B981] uppercase font-bold block mb-1">TikTok / Creative Testing (15%)</span>
+                <span className="text-[10px] text-[#FFC21A] uppercase font-bold block mb-1">TikTok / Creative Testing (15%)</span>
                 <div className="text-lg font-bold text-[var(--ink)]">{formatCurrency(monthlyBudget * 0.15)}</div>
                 <div className="text-xs text-[var(--ink-2)] mt-1">Top-funnel UGC &amp; concept sandbox</div>
               </div>

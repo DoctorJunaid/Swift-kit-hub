@@ -163,10 +163,10 @@ export const Header: React.FC<HeaderProps> = ({
             href="/"
             className="flex items-center gap-2.5 text-[#F3F2EE] hover:opacity-95 transition-opacity shrink-0 group min-h-[44px]"
           >
-            <div className="w-9 h-9 rounded-[12px] bg-[#1B1B1F] border border-white/15 flex items-center justify-center shadow-inner group-hover:border-[#10B981]/60 transition-colors">
+            <div className="w-9 h-9 rounded-[12px] bg-[#1B1B1F] border border-white/15 flex items-center justify-center shadow-inner group-hover:border-[#FFC21A]/60 transition-colors">
               <svg viewBox="0 0 32 32" className="w-5 h-5" fill="none" aria-hidden="true">
                 <path d="M9 8h14v3.2l-7.5 4.8 7.5 4.8V24H9v-3.2l7.5-4.8L9 11.2V8z" fill="#FFFFFF" />
-                <circle cx="23" cy="16" r="2.2" fill="#10B981" />
+                <circle cx="23" cy="16" r="2.2" fill="#FFC21A" />
               </svg>
             </div>
             <div className="hidden min-[360px]:flex flex-col">
@@ -209,12 +209,12 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 <span>Categories</span>
-                <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-white/10 text-[#10B981]">
+                <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-white/10 text-[#FFC21A]">
                   10
                 </span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    isMegaOpen ? 'rotate-180 text-[#10B981]' : 'text-[#8C8A83]'
+                    isMegaOpen ? 'rotate-180 text-[#FFC21A]' : 'text-[#8C8A83]'
                   }`}
                 />
               </button>
@@ -232,7 +232,7 @@ export const Header: React.FC<HeaderProps> = ({
                       <a
                         href="/tools"
                         onClick={() => setIsMegaOpen(false)}
-                        className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#10B981] hover:underline"
+                        className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FFC21A] hover:underline"
                       >
                         <span>Open Full Directory</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -254,7 +254,7 @@ export const Header: React.FC<HeaderProps> = ({
                                 onClick={() => setIsMegaOpen(false)}
                                 className="flex items-center justify-between gap-1.5 mb-2 group/cat"
                               >
-                                <span className="flex items-center gap-1.5 font-display font-bold text-xs text-white group-hover/cat:text-[#10B981] transition-colors truncate">
+                                <span className="flex items-center gap-1.5 font-display font-bold text-xs text-white group-hover/cat:text-[#FFC21A] transition-colors truncate">
                                   <span className="truncate">{pal.shortName}</span>
                                 </span>
                                 <span className="font-mono text-[10px] text-[#8C8A83] shrink-0">
@@ -325,7 +325,7 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label="Search tools (Command + K)"
           >
             <span className="flex items-center gap-2 truncate">
-              <Search className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#10B981] shrink-0" />
+              <Search className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#FFC21A] shrink-0" />
               <span className="hidden sm:inline truncate text-[#8C8A83]">Search 72 tools…</span>
             </span>
             <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-white/[0.07] border border-white/10 font-mono text-[10px] text-[#F3F2EE]/80 shrink-0">
@@ -342,11 +342,11 @@ export const Header: React.FC<HeaderProps> = ({
               aria-label="Pinned tools menu"
               className={`inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:h-10 px-3 rounded-full border text-xs transition-all cursor-pointer ${
                 isPinsOpen
-                  ? 'bg-[#1B1B1F] border-[#10B981]/50 text-[#10B981]'
+                  ? 'bg-[#1B1B1F] border-[#FFC21A]/50 text-[#FFC21A]'
                   : 'bg-[#1B1B1F] border-white/10 text-[#F3F2EE]/80 hover:text-white hover:border-white/20'
               }`}
             >
-              <Bookmark className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#10B981] fill-[#10B981]" />
+              <Bookmark className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#FFC21A] fill-[#FFC21A]" />
               <span className="font-mono text-[11px]">{pinnedTools.length}</span>
             </button>
 
@@ -356,7 +356,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8C8A83]">
                     PINNED INSTRUMENTS
                   </span>
-                  <span className="font-mono text-[10px] text-[#10B981]">{pinnedTools.length} saved</span>
+                  <span className="font-mono text-[10px] text-[#FFC21A]">{pinnedTools.length} saved</span>
                 </div>
                 <div className="space-y-1 max-h-64 overflow-y-auto">
                   {pinnedTools.map((t) => {
@@ -403,7 +403,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onToggleTheme}
               title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
               aria-label="Toggle color theme"
-              className="hidden md:inline-flex min-w-[40px] min-h-[40px] items-center justify-center rounded-full bg-[#1B1B1F] border border-white/10 text-[#F3F2EE]/80 hover:text-[#10B981] hover:border-white/20 transition-colors cursor-pointer"
+              className="hidden md:inline-flex min-w-[40px] min-h-[40px] items-center justify-center rounded-full bg-[#1B1B1F] border border-white/10 text-[#F3F2EE]/80 hover:text-[#FFC21A] hover:border-white/20 transition-colors cursor-pointer"
             >
               {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
@@ -418,7 +418,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="inline-flex items-center gap-1.5 min-h-[44px] sm:h-10 px-3 rounded-full bg-[#1B1B1F] border border-white/10 hover:border-white/25 text-xs font-mono text-[#F3F2EE] transition-all cursor-pointer"
             >
               <FlagIcon code={activeCurr.code} />
-              <span className="font-semibold text-[#10B981]">{activeCurr.symbol.trim()}</span>
+              <span className="font-semibold text-[#FFC21A]">{activeCurr.symbol.trim()}</span>
               <span className="hidden sm:inline text-[11px]">{activeCurr.code}</span>
               <ChevronDown className="w-3 h-3 text-[#8C8A83]" />
             </button>
@@ -440,7 +440,7 @@ export const Header: React.FC<HeaderProps> = ({
                       }}
                       className={`w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-[12px] text-xs font-mono transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-[#10B981]/15 text-[#10B981] font-semibold'
+                          ? 'bg-[#FFC21A]/15 text-[#FFC21A] font-semibold'
                           : 'text-[#F3F2EE]/80 hover:bg-white/[0.06] hover:text-white'
                       }`}
                     >
@@ -449,7 +449,7 @@ export const Header: React.FC<HeaderProps> = ({
                         <span>{c.code}</span>
                         <span className="text-[#8C8A83]">({c.symbol.trim()})</span>
                       </span>
-                      {isSelected && <Check className="w-3.5 h-3.5 text-[#10B981]" />}
+                      {isSelected && <Check className="w-3.5 h-3.5 text-[#FFC21A]" />}
                     </button>
                   );
                 })}
@@ -488,7 +488,7 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => setIsMobileOpen(false)}
                     className={`min-h-[44px] flex items-center px-4 py-2.5 rounded-[14px] font-display text-[15px] font-semibold ${
                       currentPath === link.path
-                        ? 'bg-[#10B981] text-[#14120A]'
+                        ? 'bg-[#FFC21A] text-[#14120A]'
                         : 'text-white hover:bg-white/[0.06]'
                     }`}
                   >
@@ -509,7 +509,7 @@ export const Header: React.FC<HeaderProps> = ({
                         key={cat.id}
                         href={cat.path}
                         onClick={() => setIsMobileOpen(false)}
-                        className="min-h-[44px] flex items-center justify-between px-3.5 py-2 rounded-[12px] bg-[#1B1B1F] hover:bg-[#10B981] text-sm text-white hover:text-[#14120A] transition-colors"
+                        className="min-h-[44px] flex items-center justify-between px-3.5 py-2 rounded-[12px] bg-[#1B1B1F] hover:bg-[#FFC21A] text-sm text-white hover:text-[#14120A] transition-colors"
                       >
                         <span className="font-medium truncate">{pal.shortName}</span>
                         <span className="font-mono text-[11px] opacity-75">{cat.tools.length}</span>

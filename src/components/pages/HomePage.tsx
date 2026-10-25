@@ -203,12 +203,12 @@ export const HomePage: React.FC<HomePageProps> = ({
     return (
       <div
         key={tool.id}
-        className={`group relative flex flex-col justify-between p-4 sm:p-5 rounded-[var(--r-inner)] bg-[#111113] hover:bg-[#10B981] active:bg-[#10B981] text-[#10B981] hover:text-[#14120A] active:text-[#14120A] border border-[#111113] hover:border-[#10B981] shadow-[var(--shadow-rest)] transition-colors duration-200 ${
+        className={`group relative flex flex-col justify-between p-4 sm:p-5 rounded-[var(--r-inner)] bg-[#111113] hover:bg-[#FFC21A] active:bg-[#FFC21A] text-[#FFC21A] hover:text-[#14120A] active:text-[#14120A] border border-[#111113] hover:border-[#E5CE52] shadow-[var(--shadow-rest)] transition-colors duration-200 ${
           isMobileRail ? 'snap-start shrink-0 w-[78vw] max-w-[280px] min-h-[140px]' : 'min-h-[140px]'
         }`}
       >
         <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#10B981]/75 group-hover:text-[#14120A]/75 transition-colors truncate">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#FFC21A]/75 group-hover:text-[#14120A]/75 transition-colors truncate">
             {tool.categoryShortName}
           </span>
           <button
@@ -218,14 +218,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             onClick={(e) => handleTogglePin(e, tool.id)}
             className={`relative z-20 w-11 h-11 -mr-2 -mt-2 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer ${
               isPinned
-                ? 'text-[#10B981] group-hover:text-[#14120A]'
-                : 'text-[#10B981]/70 group-hover:text-[#14120A]'
+                ? 'text-[#FFC21A] group-hover:text-[#14120A]'
+                : 'text-[#FFC21A]/70 group-hover:text-[#14120A]'
             }`}
           >
             <span
               className={`w-7 h-7 rounded-full flex items-center justify-center border transition-colors ${
                 isPinned
-                  ? 'bg-[#10B981]/15 group-hover:bg-[#14120A]/15 border-[#10B981]/40 group-hover:border-[#14120A]/30'
+                  ? 'bg-[#FFC21A]/15 group-hover:bg-[#14120A]/15 border-[#FFC21A]/40 group-hover:border-[#14120A]/30'
                   : 'bg-transparent border-white/15 group-hover:border-[#14120A]/20'
               }`}
             >
@@ -237,16 +237,16 @@ export const HomePage: React.FC<HomePageProps> = ({
         <a
           href={tool.path}
           onClick={() => recordRecentTool(tool.id)}
-          className="font-display font-bold text-[17px] sm:text-base text-[#10B981] group-hover:text-[#14120A] leading-snug mb-3 after:absolute after:inset-0 after:z-10 focus-visible:outline-none transition-colors line-clamp-2"
+          className="font-display font-bold text-[17px] sm:text-base text-[#FFC21A] group-hover:text-[#14120A] leading-snug mb-3 after:absolute after:inset-0 after:z-10 focus-visible:outline-none transition-colors line-clamp-2"
         >
           {tool.name}
         </a>
 
         <div className="flex items-center justify-between pt-2.5 border-t border-white/12 group-hover:border-[#14120A]/15 transition-colors gap-2">
-          <span className="font-mono text-[11px] font-medium text-[#10B981]/80 group-hover:text-[#14120A]/80 tabular-nums truncate transition-colors">
+          <span className="font-mono text-[11px] font-medium text-[#FFC21A]/80 group-hover:text-[#14120A]/80 tabular-nums truncate transition-colors">
             {tool.formula}
           </span>
-          <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#10B981] group-hover:text-[#14120A] shrink-0 transition-colors">
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#FFC21A] group-hover:text-[#14120A] shrink-0 transition-colors">
             <span>Open</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
           </span>
@@ -256,7 +256,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] font-sans selection:bg-[#10B981]/30">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] font-sans selection:bg-[#FFC21A]/30">
       {/* =====================================================================
           0. HERO SECTION ("THE WORKBENCH" + LIVE QUICK-CALC + SNAP RAIL)
       ===================================================================== */}
@@ -340,8 +340,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => setLiveOnlyFilter(!liveOnlyFilter)}
               className={`inline-flex items-center justify-center gap-2 min-h-[44px] h-11 px-4 rounded-[var(--r-pill)] font-mono text-xs font-semibold border transition-colors cursor-pointer ${
                 liveOnlyFilter
-                  ? 'bg-[#111113] text-[#10B981] border-[#111113] shadow-xs'
-                  : 'bg-[var(--card-bg)] text-[var(--ink)] border-[var(--card-border)] hover:bg-[#10B981] hover:border-[#10B981] hover:text-[#14120A]'
+                  ? 'bg-[#111113] text-[#FFC21A] border-[#111113] shadow-xs'
+                  : 'bg-[var(--card-bg)] text-[var(--ink)] border-[var(--card-border)] hover:bg-[#FFC21A] hover:border-[#E5CE52] hover:text-[#14120A]'
               }`}
             >
               <span className="tabular-nums">{LIVE_TOOLS_COUNT} Live Calculators</span>
@@ -398,7 +398,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() => setMobileSuiteViewMode('grid')}
                   className={`inline-flex items-center gap-1 min-h-[34px] px-3 rounded-full font-mono text-[11px] font-semibold transition-colors cursor-pointer ${
                     mobileSuiteViewMode === 'grid'
-                      ? 'bg-[#111113] text-[#10B981]'
+                      ? 'bg-[#111113] text-[#FFC21A]'
                       : 'text-[var(--ink-2)]'
                   }`}
                 >
@@ -410,7 +410,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() => setMobileSuiteViewMode('accordion')}
                   className={`inline-flex items-center gap-1 min-h-[34px] px-3 rounded-full font-mono text-[11px] font-semibold transition-colors cursor-pointer ${
                     mobileSuiteViewMode === 'accordion'
-                      ? 'bg-[#111113] text-[#10B981]'
+                      ? 'bg-[#111113] text-[#FFC21A]'
                       : 'text-[var(--ink-2)]'
                   }`}
                 >
@@ -508,7 +508,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                               key={tool.id}
                               href={tool.path}
                               onClick={() => recordRecentTool(tool.id)}
-                              className="min-h-[44px] px-3 py-2 rounded-xl bg-[var(--bg)] hover:bg-[#10B981] text-[var(--ink)] hover:text-[#14120A] flex items-center justify-between gap-2 transition-colors"
+                              className="min-h-[44px] px-3 py-2 rounded-xl bg-[var(--bg)] hover:bg-[#FFC21A] text-[var(--ink)] hover:text-[#14120A] flex items-center justify-between gap-2 transition-colors"
                             >
                               <span className="font-sans font-medium text-sm truncate">
                                 {tool.name}
@@ -574,7 +574,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {selectedCategory !== 'all' && (
                   <a
                     href={`/category/${selectedCategory}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--chip-bg)] hover:bg-[#10B981] text-[var(--ink)] hover:text-[#14120A] font-mono text-[11px] font-semibold transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--chip-bg)] hover:bg-[#FFC21A] text-[var(--ink)] hover:text-[#14120A] font-mono text-[11px] font-semibold transition-colors"
                   >
                     <span>Open Suite Page</span>
                     <ArrowRight className="w-3 h-3" />
@@ -587,7 +587,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   setSelectedCategory('all');
                   setLiveOnlyFilter(false);
                 }}
-                className="min-h-[40px] px-4 rounded-full bg-[var(--card-bg)] hover:bg-[#10B981] text-[var(--ink)] hover:text-[#14120A] border border-[var(--card-border)] font-mono text-xs font-semibold transition-colors cursor-pointer"
+                className="min-h-[40px] px-4 rounded-full bg-[var(--card-bg)] hover:bg-[#FFC21A] text-[var(--ink)] hover:text-[#14120A] border border-[var(--card-border)] font-mono text-xs font-semibold transition-colors cursor-pointer"
               >
                 Reset to All Suites
               </button>
@@ -618,7 +618,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)] mb-2">
-              <Zap className="w-3.5 h-3.5 text-[#10B981] fill-[#10B981]" />
+              <Zap className="w-3.5 h-3.5 text-[#FFC21A] fill-[#FFC21A]" />
               <span>HIGH-FREQUENCY INSTRUMENTS • RANKED 01–08</span>
             </div>
             <h2
@@ -655,7 +655,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => setShowAllMobileMostUsed(!showAllMobileMostUsed)}
-              className="w-full min-h-[48px] mt-2 rounded-full bg-[var(--surface)] hover:bg-[#10B981] text-[var(--ink)] hover:text-[#14120A] border border-[var(--card-border)] font-mono text-xs font-semibold uppercase tracking-[0.06em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full min-h-[48px] mt-2 rounded-full bg-[var(--surface)] hover:bg-[#FFC21A] text-[var(--ink)] hover:text-[#14120A] border border-[var(--card-border)] font-mono text-xs font-semibold uppercase tracking-[0.06em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <span>
                 {showAllMobileMostUsed
@@ -709,7 +709,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() => setActiveUseCaseId(bundle.id)}
                   className={`min-h-[40px] px-4 py-2 rounded-xl font-sans text-xs font-bold transition-all shrink-0 cursor-pointer ${
                     isSelected
-                      ? 'bg-[var(--chrome)] text-[#10B981] shadow-sm'
+                      ? 'bg-[var(--chrome)] text-[#FFC21A] shadow-sm'
                       : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                   }`}
                 >
@@ -757,7 +757,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         key={tool.id}
                         href={tool.path}
                         onClick={() => recordRecentTool(tool.id)}
-                        className="snap-start shrink-0 w-[78vw] max-w-[280px] p-4 rounded-2xl bg-[var(--bg)] hover:bg-[#10B981] border border-[var(--line)] transition-all flex flex-col justify-between group"
+                        className="snap-start shrink-0 w-[78vw] max-w-[280px] p-4 rounded-2xl bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--line)] transition-all flex flex-col justify-between group"
                       >
                         <div>
                           <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-3)] group-hover:text-[#14120A]/70 mb-2">
@@ -812,7 +812,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       key={tool.id}
                       href={tool.path}
                       onClick={() => recordRecentTool(tool.id)}
-                      className="group p-4 rounded-2xl bg-[var(--bg)] hover:bg-[#10B981] border border-[var(--line)] transition-all flex flex-col justify-between"
+                      className="group p-4 rounded-2xl bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--line)] transition-all flex flex-col justify-between"
                     >
                       <div>
                         <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-3)] group-hover:text-[#14120A]/70 mb-2">
@@ -893,7 +893,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-[var(--chrome)] text-white font-mono text-xs font-semibold hover:bg-[var(--chrome-2)] transition-colors self-start lg:self-auto"
           >
             <span>Interactive Side-by-Side Matrix</span>
-            <ArrowUpRight className="w-4 h-4 text-[#10B981]" />
+            <ArrowUpRight className="w-4 h-4 text-[#FFC21A]" />
           </a>
         </div>
 
@@ -918,7 +918,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
                 }
                 rightBadge={
-                  <span className="px-2.5 py-1 rounded-md bg-[#111113] text-[#10B981] font-mono text-[11px] font-bold tabular-nums">
+                  <span className="px-2.5 py-1 rounded-md bg-[#111113] text-[#FFC21A] font-mono text-[11px] font-bold tabular-nums">
                     {cleanSymbol}
                     {row.effectiveOn50.toFixed(2)} ({pctOf50}%)
                   </span>
@@ -946,7 +946,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <div className="pt-2">
                     <a
                       href={row.calculatorPath}
-                      className="w-full min-h-[44px] px-4 rounded-xl bg-[#111113] text-[#10B981] font-mono text-xs font-bold inline-flex items-center justify-center gap-2"
+                      className="w-full min-h-[44px] px-4 rounded-xl bg-[#111113] text-[#FFC21A] font-mono text-xs font-bold inline-flex items-center justify-center gap-2"
                     >
                       <span>Model {row.platform} Profit</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -964,7 +964,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-[var(--surface-2)] border-b border-[var(--line)] font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-2)]">
-                  <th className="py-3.5 px-4 sm:px-6 hover:bg-[#10B981] hover:text-[#14120A] transition-colors">
+                  <th className="py-3.5 px-4 sm:px-6 hover:bg-[#FFC21A] hover:text-[#14120A] transition-colors">
                     <button
                       type="button"
                       onClick={() => handleFeeSort('platform')}
@@ -974,13 +974,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
-                  <th className="py-3.5 px-4 hover:bg-[#10B981] hover:text-[#14120A] transition-colors">
+                  <th className="py-3.5 px-4 hover:bg-[#FFC21A] hover:text-[#14120A] transition-colors">
                     Referral / Marketplace Fee
                   </th>
-                  <th className="py-3.5 px-4 hover:bg-[#10B981] hover:text-[#14120A] transition-colors">
+                  <th className="py-3.5 px-4 hover:bg-[#FFC21A] hover:text-[#14120A] transition-colors">
                     Processing / Fixed Fee
                   </th>
-                  <th className="py-3.5 px-4 hover:bg-[#10B981] hover:text-[#14120A] transition-colors">
+                  <th className="py-3.5 px-4 hover:bg-[#FFC21A] hover:text-[#14120A] transition-colors">
                     <button
                       type="button"
                       onClick={() => handleFeeSort('effective')}
@@ -990,10 +990,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
-                  <th className="py-3.5 px-4 hidden lg:table-cell hover:bg-[#10B981] hover:text-[#14120A] transition-colors">
+                  <th className="py-3.5 px-4 hidden lg:table-cell hover:bg-[#FFC21A] hover:text-[#14120A] transition-colors">
                     2026 Audit Notes
                   </th>
-                  <th className="py-3.5 px-4 sm:px-6 text-right hover:bg-[#10B981] hover:text-[#14120A] transition-colors">
+                  <th className="py-3.5 px-4 sm:px-6 text-right hover:bg-[#FFC21A] hover:text-[#14120A] transition-colors">
                     Calculator
                   </th>
                 </tr>
@@ -1004,7 +1004,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   return (
                     <tr
                       key={row.id}
-                      className="group/fee hover:bg-[#10B981] transition-colors duration-150"
+                      className="group/fee hover:bg-[#FFC21A] transition-colors duration-150"
                     >
                       <td className="py-4 px-4 sm:px-6 font-display font-bold text-[var(--ink)] group-hover/fee:text-[#14120A]">
                         <div>{row.platform}</div>
@@ -1020,7 +1020,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         {row.fixedFeeUsd > 0 ? ` + ${cleanSymbol}${row.fixedFeeUsd.toFixed(2)}` : ''}
                       </td>
                       <td className="py-4 px-4">
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#10B981]/15 text-[var(--ink)] group-hover/fee:bg-[#14120A] group-hover/fee:text-[#10B981] font-mono text-xs font-bold tabular-nums transition-colors">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#FFC21A]/15 text-[var(--ink)] group-hover/fee:bg-[#14120A] group-hover/fee:text-[#FFC21A] font-mono text-xs font-bold tabular-nums transition-colors">
                           {cleanSymbol}
                           {row.effectiveOn50.toFixed(2)} ({pctOf50}%)
                         </span>
@@ -1071,7 +1071,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="md:hidden pt-1">
               <SnapRail ariaLabel="3-step local execution workflow" itemCount={3}>
                 <div className="snap-start shrink-0 w-[80vw] max-w-[290px] p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
-                  <div className="font-mono text-xs font-bold text-[#10B981] bg-[var(--chrome)] inline-block px-2.5 py-0.5 rounded mb-3">
+                  <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2.5 py-0.5 rounded mb-3">
                     01 OPEN
                   </div>
                   <h3 className="font-display font-bold text-[17px] text-[var(--ink)] mb-1">
@@ -1083,7 +1083,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
 
                 <div className="snap-start shrink-0 w-[80vw] max-w-[290px] p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
-                  <div className="font-mono text-xs font-bold text-[#10B981] bg-[var(--chrome)] inline-block px-2.5 py-0.5 rounded mb-3">
+                  <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2.5 py-0.5 rounded mb-3">
                     02 INPUT
                   </div>
                   <h3 className="font-display font-bold text-[17px] text-[var(--ink)] mb-1">
@@ -1095,7 +1095,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
 
                 <div className="snap-start shrink-0 w-[80vw] max-w-[290px] p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
-                  <div className="font-mono text-xs font-bold text-[#10B981] bg-[var(--chrome)] inline-block px-2.5 py-0.5 rounded mb-3">
+                  <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2.5 py-0.5 rounded mb-3">
                     03 AUDIT
                   </div>
                   <h3 className="font-display font-bold text-[17px] text-[var(--ink)] mb-1">
@@ -1111,7 +1111,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             {/* TABLET & DESKTOP (>=768px): 3-Col Grid */}
             <div className="hidden md:grid md:grid-cols-3 gap-4 pt-2">
               <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
-                <div className="font-mono text-xs font-bold text-[#10B981] bg-[var(--chrome)] inline-block px-2 py-0.5 rounded mb-3">
+                <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2 py-0.5 rounded mb-3">
                   01 OPEN
                 </div>
                 <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
@@ -1123,7 +1123,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
-                <div className="font-mono text-xs font-bold text-[#10B981] bg-[var(--chrome)] inline-block px-2 py-0.5 rounded mb-3">
+                <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2 py-0.5 rounded mb-3">
                   02 INPUT
                 </div>
                 <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
@@ -1135,7 +1135,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
-                <div className="font-mono text-xs font-bold text-[#10B981] bg-[var(--chrome)] inline-block px-2 py-0.5 rounded mb-3">
+                <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2 py-0.5 rounded mb-3">
                   03 AUDIT
                 </div>
                 <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
@@ -1153,7 +1153,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="rounded-[24px] bg-[var(--chrome)] text-white p-5 sm:p-7 border border-white/10 shadow-2xl">
               <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-[#10B981]" />
+                  <Terminal className="w-4 h-4 text-[#FFC21A]" />
                   <span className="font-mono text-xs font-bold uppercase tracking-wider">
                     BROWSER SANDBOX INSPECTOR
                   </span>
@@ -1163,7 +1163,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="space-y-3 font-mono text-xs">
                 <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
                   <span className="text-white/70">Execution Engine</span>
-                  <span className="text-[#10B981] font-bold text-right">V8 / WebAssembly Local</span>
+                  <span className="text-[#FFC21A] font-bold text-right">V8 / WebAssembly Local</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
                   <span className="text-white/70">External API Calls</span>
@@ -1237,7 +1237,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="mt-12 pt-10 border-t border-[var(--line)] space-y-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Column 1: Brand & Deterministic Methodology */}
-            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#10B981]/50 transition-colors">
+            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">
@@ -1255,14 +1255,14 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <div className="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
                 <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#10B981] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">01</div>
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">01</div>
                   <div>
                     <span className="font-bold text-[var(--ink)] block">Exact Cent Reconciled</span>
                     <span className="text-[11px] text-[var(--ink-2)] font-sans">Gateway fixed fees, referral tiers, affiliate rev-shares &amp; return drag</span>
                   </div>
                 </div>
                 <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#10B981] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">02</div>
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">02</div>
                   <div>
                     <span className="font-bold text-[var(--ink)] block">Zero Fluff Formulas</span>
                     <span className="text-[11px] text-[var(--ink-2)] font-sans">No naive <code className="px-1 py-0.2 bg-[var(--surface)] rounded border border-[var(--line)]">1 ÷ Margin</code> shortcuts; real landed economics</span>
@@ -1272,7 +1272,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </article>
 
             {/* Column 2: Regional & Multi-Jurisdiction Fee Coverage */}
-            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#10B981]/50 transition-colors">
+            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">
@@ -1290,14 +1290,14 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <div className="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
                 <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#10B981] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">US</div>
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">US</div>
                   <div>
                     <span className="font-bold text-[var(--ink)] block">US Marketplace Schedules</span>
                     <span className="text-[11px] text-[var(--ink-2)] font-sans">TikTok Shop US 6.0% referral tier, Shopify Payments 2.9% + $0.30</span>
                   </div>
                 </div>
                 <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#10B981] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">EU</div>
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">EU</div>
                   <div>
                     <span className="font-bold text-[var(--ink)] block">UK &amp; EU VAT Isolation</span>
                     <span className="text-[11px] text-[var(--ink-2)] font-sans">TikTok Shop UK 5–9%, 20% VAT net margin, Etsy regulatory fees</span>
@@ -1307,13 +1307,13 @@ export const HomePage: React.FC<HomePageProps> = ({
             </article>
 
             {/* Column 3: Direct Formula & Verification Guarantee */}
-            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#10B981]/50 transition-colors">
+            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">
                     199 UNIT TESTS PASS
                   </span>
-                  <span className="font-mono text-[10px] text-[#10B981] font-bold">&lt; 16MS</span>
+                  <span className="font-mono text-[10px] text-[#FFC21A] font-bold">&lt; 16MS</span>
                 </div>
                 <h3 className="font-display font-bold text-xl text-[var(--ink)] tracking-tight mb-2">
                   Built for Direct Tool Discovery &amp; Instant Permalinks
@@ -1325,14 +1325,14 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <div className="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
                 <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#10B981] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">01</div>
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">01</div>
                   <div>
                     <span className="font-bold text-[var(--ink)] block">Sub-16ms Execution</span>
                     <span className="text-[11px] text-[var(--ink-2)] font-sans">100% in-browser 64-bit IEEE 754 precision math</span>
                   </div>
                 </div>
                 <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#10B981] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">02</div>
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">02</div>
                   <div>
                     <span className="font-bold text-[var(--ink)] block">1-Click Shareable Links</span>
                     <span className="text-[11px] text-[var(--ink-2)] font-sans">Stateless URL parameters preserve entire scenario state</span>
@@ -1361,7 +1361,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
               <a
                 href="/tools"
-                className="font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#10B981] inline-flex items-center gap-1.5 transition-colors self-start sm:self-auto px-3.5 py-2 rounded-full bg-[var(--surface-2)] border border-[var(--line)] hover:border-[var(--ink)]"
+                className="font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] inline-flex items-center gap-1.5 transition-colors self-start sm:self-auto px-3.5 py-2 rounded-full bg-[var(--surface-2)] border border-[var(--line)] hover:border-[var(--ink)]"
               >
                 <span>Full 72-Tool Sitemap</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -1497,7 +1497,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           8. FINAL FULL-BLEED SWIFTYELLOW CTA BLOCK ("DO IT FASTER.")
       ===================================================================== */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-4 sm:pt-6 pb-12 sm:pb-16">
-        <div className="relative rounded-[28px] sm:rounded-[32px] bg-[#10B981] text-[#14120A] p-6 sm:p-12 lg:p-16 overflow-hidden shadow-xl">
+        <div className="relative rounded-[28px] sm:rounded-[32px] bg-[#FFC21A] text-[#14120A] p-6 sm:p-12 lg:p-16 overflow-hidden shadow-xl">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
             <div className="max-w-2xl">
               <h2
@@ -1517,7 +1517,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className="btn-swift-dark inline-flex items-center justify-center gap-2.5 min-h-[52px] sm:h-14 px-7 sm:px-8 rounded-full font-display font-bold text-[15px] sm:text-base cursor-pointer group"
               >
                 <span>Explore All 72 Tools</span>
-                <ArrowRight className="w-4 h-4 text-[#10B981] group-hover:text-[#14120A] group-hover:translate-x-0.5 transition-all" />
+                <ArrowRight className="w-4 h-4 text-[#FFC21A] group-hover:text-[#14120A] group-hover:translate-x-0.5 transition-all" />
               </a>
               <button
                 type="button"

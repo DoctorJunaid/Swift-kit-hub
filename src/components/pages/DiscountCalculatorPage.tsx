@@ -163,7 +163,7 @@ export const DiscountCalculatorPage: React.FC<DiscountCalculatorPageProps> = ({
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
               FINAL OUT-OF-POCKET
             </span>
             <div className="flex items-baseline gap-2">
@@ -205,7 +205,7 @@ export const DiscountCalculatorPage: React.FC<DiscountCalculatorPageProps> = ({
           </div>
           <div>
             <span className="text-white/50 block text-[9px] uppercase tracking-wider">Estimated Tax</span>
-            <span className="text-[#10B981] font-bold">{formatMoney(metrics.taxAmount)}</span>
+            <span className="text-[#FFC21A] font-bold">{formatMoney(metrics.taxAmount)}</span>
           </div>
         </div>
       )}
@@ -228,7 +228,7 @@ export const DiscountCalculatorPage: React.FC<DiscountCalculatorPageProps> = ({
               onClick={() => handleApplyPreset(p)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isSelected
-                  ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs font-bold'
+                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
                   : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
               }`}
             >
@@ -240,7 +240,7 @@ export const DiscountCalculatorPage: React.FC<DiscountCalculatorPageProps> = ({
 
       <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold shrink-0">
         <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">PROMO:</span>
-        <span className="font-bold text-[#10B981] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
           {DISCOUNT_PRESETS.find((p) => p.id === activePreset)?.tag || 'Retail Sale'}
         </span>
       </div>
@@ -267,7 +267,7 @@ export const DiscountCalculatorPage: React.FC<DiscountCalculatorPageProps> = ({
             onClick={() => setMode('forward-discount')}
             className={`py-2 px-2.5 text-xs font-mono font-bold rounded-lg transition-all text-center cursor-pointer ${
               mode === 'forward-discount'
-                ? 'bg-[#111113] text-[#10B981] shadow-xs'
+                ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                 : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
             }`}
           >
@@ -278,7 +278,7 @@ export const DiscountCalculatorPage: React.FC<DiscountCalculatorPageProps> = ({
             onClick={() => setMode('reverse-discount')}
             className={`py-2 px-2.5 text-xs font-mono font-bold rounded-lg transition-all text-center cursor-pointer ${
               mode === 'reverse-discount'
-                ? 'bg-[#111113] text-[#10B981] shadow-xs'
+                ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                 : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
             }`}
           >
@@ -405,7 +405,7 @@ export const DiscountCalculatorPage: React.FC<DiscountCalculatorPageProps> = ({
             <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
             <span className="font-bold text-[var(--ink)]">Pre-Tax: {formatMoney(metrics.discountedSubtotal)}</span>
             <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
-            <span className="font-semibold text-[#10B981]">Sales Tax: +{formatMoney(metrics.taxAmount)}</span>
+            <span className="font-semibold text-[#FFC21A]">Sales Tax: +{formatMoney(metrics.taxAmount)}</span>
           </div>
         </div>
 
@@ -476,7 +476,7 @@ export const DiscountCalculatorPage: React.FC<DiscountCalculatorPageProps> = ({
         <button
           type="button"
           onClick={handleCopyLink}
-          className="flex-1 min-h-[44px] flex items-center justify-center gap-2 text-xs font-mono font-bold bg-[#111113] text-[#10B981] hover:bg-[#222226] rounded-xl transition-all cursor-pointer shadow-xs"
+          className="flex-1 min-h-[44px] flex items-center justify-center gap-2 text-xs font-mono font-bold bg-[#111113] text-[#FFC21A] hover:bg-[#222226] rounded-xl transition-all cursor-pointer shadow-xs"
         >
           {copiedLink ? <Check size={14} /> : <Copy size={14} />}
           <span>{copiedLink ? 'Link Copied!' : 'Copy Discount Breakdown'}</span>
@@ -494,7 +494,7 @@ export const DiscountCalculatorPage: React.FC<DiscountCalculatorPageProps> = ({
           onClick={() => setActiveTab('savings-breakdown')}
           className={`py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
             activeTab === 'savings-breakdown'
-              ? 'bg-[#111113] text-[#10B981]'
+              ? 'bg-[#111113] text-[#FFC21A]'
               : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
           }`}
         >
@@ -505,7 +505,7 @@ export const DiscountCalculatorPage: React.FC<DiscountCalculatorPageProps> = ({
           onClick={() => setActiveTab('stacking-rules')}
           className={`py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
             activeTab === 'stacking-rules'
-              ? 'bg-[#111113] text-[#10B981]'
+              ? 'bg-[#111113] text-[#FFC21A]'
               : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
           }`}
         >

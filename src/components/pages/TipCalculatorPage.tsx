@@ -112,7 +112,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
               {numberOfPeople > 1 ? 'EACH DINER PAYS' : 'TOTAL WITH TIP'}
             </span>
             <div className="flex items-baseline gap-2">
@@ -154,7 +154,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
           </div>
           <div>
             <span className="text-white/50 block text-[9px] uppercase tracking-wider">Tip per Person</span>
-            <span className="text-[#10B981] font-bold">{formatMoney(metrics.perPersonTip)}</span>
+            <span className="text-[#FFC21A] font-bold">{formatMoney(metrics.perPersonTip)}</span>
           </div>
         </div>
       )}
@@ -177,7 +177,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
               onClick={() => handleApplyPreset(p)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isSelected
-                  ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs font-bold'
+                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
                   : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
               }`}
             >
@@ -189,7 +189,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
 
       <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold shrink-0">
         <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">OCCASION:</span>
-        <span className="font-bold text-[#10B981] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
           {DINING_PRESETS.find((p) => p.id === activePreset)?.tag || 'Dining'}
         </span>
       </div>
@@ -266,7 +266,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
                 onClick={() => setTippingBasis('pre-tax')}
                 className={`py-1.5 text-xs font-mono font-bold rounded-lg transition-all text-center cursor-pointer ${
                   tippingBasis === 'pre-tax'
-                    ? 'bg-[#111113] text-[#10B981] shadow-xs'
+                    ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                     : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                 }`}
               >
@@ -277,7 +277,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
                 onClick={() => setTippingBasis('post-tax')}
                 className={`py-1.5 text-xs font-mono font-bold rounded-lg transition-all text-center cursor-pointer ${
                   tippingBasis === 'post-tax'
-                    ? 'bg-[#111113] text-[#10B981] shadow-xs'
+                    ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
                     : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                 }`}
               >
@@ -293,7 +293,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
             <select
               value={roundOption}
               onChange={(e) => setRoundOption(e.target.value as any)}
-              className="w-full h-10 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-xs text-[var(--ink)] focus:outline-none focus:border-[#10B981]"
+              className="w-full h-10 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-xs text-[var(--ink)] focus:outline-none focus:border-[#FFC21A]"
             >
               <option value="none">Exact Cents (No Rounding)</option>
               <option value="round-up-total">Round Up Table Total to $1</option>
@@ -335,7 +335,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
           <div className="mt-2.5 font-mono text-xs text-[var(--ink-2)] flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="font-bold text-[var(--ink)]">Table Total: {formatMoney(metrics.grandTotal)}</span>
             <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
-            <span className="font-bold text-[#10B981]">Total Tip: {formatMoney(metrics.tipAmount)}</span>
+            <span className="font-bold text-[#FFC21A]">Total Tip: {formatMoney(metrics.tipAmount)}</span>
             {numberOfPeople > 1 && (
               <>
                 <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
@@ -394,7 +394,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
           {metrics.roundingAdjustment !== 0 && (
             <div className="flex justify-between items-center text-[var(--ink-2)]">
               <span>Cash Round-Up Buffer:</span>
-              <span className="font-bold text-[#10B981]">+{formatMoney(metrics.roundingAdjustment)}</span>
+              <span className="font-bold text-[#FFC21A]">+{formatMoney(metrics.roundingAdjustment)}</span>
             </div>
           )}
           <div className="flex justify-between items-center pt-2 border-t border-[var(--line)] text-[var(--ink)]">
@@ -408,7 +408,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
         <button
           type="button"
           onClick={handleCopyLink}
-          className="flex-1 min-h-[44px] flex items-center justify-center gap-2 text-xs font-mono font-bold bg-[#111113] text-[#10B981] hover:bg-[#222226] rounded-xl transition-all cursor-pointer shadow-xs"
+          className="flex-1 min-h-[44px] flex items-center justify-center gap-2 text-xs font-mono font-bold bg-[#111113] text-[#FFC21A] hover:bg-[#222226] rounded-xl transition-all cursor-pointer shadow-xs"
         >
           {copiedLink ? <Check size={14} /> : <Copy size={14} />}
           <span>{copiedLink ? 'Link Copied!' : 'Copy Bill Split'}</span>
@@ -426,7 +426,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
           onClick={() => setActiveTab('matrix')}
           className={`py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
             activeTab === 'matrix'
-              ? 'bg-[#111113] text-[#10B981]'
+              ? 'bg-[#111113] text-[#FFC21A]'
               : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
           }`}
         >
@@ -437,7 +437,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
           onClick={() => setActiveTab('etiquette')}
           className={`py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
             activeTab === 'etiquette'
-              ? 'bg-[#111113] text-[#10B981]'
+              ? 'bg-[#111113] text-[#FFC21A]'
               : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
           }`}
         >
@@ -471,7 +471,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
                     <td className="py-2 px-3 font-bold">{pct}%</td>
                     <td className="py-2 px-3 text-[#12B76A]">{formatMoney(m.tipAmount)}</td>
                     <td className="py-2 px-3">{formatMoney(m.grandTotal)}</td>
-                    <td className="py-2 px-3 font-bold text-[#10B981]">{formatMoney(m.perPersonTotal)}</td>
+                    <td className="py-2 px-3 font-bold text-[#FFC21A]">{formatMoney(m.perPersonTotal)}</td>
                   </tr>
                 );
               })}
