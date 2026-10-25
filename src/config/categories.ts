@@ -325,7 +325,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'pdf-to-images',
         path: '/pdf-to-images',
         description: 'Extract pages from PDF documents as high-resolution PNG or JPG images.',
-        status: 'coming-soon',
+        status: 'live',
         estimatedTime: 'Phase 3'
       }
     ]

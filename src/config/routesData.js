@@ -1341,8 +1341,23 @@ export const ALL_ROUTES = [
       { question: "What is a good 2-second hook rate on TikTok ads?", answer: "Average TikTok ads achieve a 20% to 25% 2-second hook rate. Winning viral creatives surpass 35% to 45%. If fewer than 25% of viewers watch past second #2, pause the creative and test a new visual hook or bold opening text overlay." },
       { question: "Why does TikTok Ads Manager show a much higher ROAS than Shopify analytics?", answer: "TikTok's default attribution window includes 7-day click and 1-day view. Users who merely see a video for 1 second and later buy via Google or direct are claimed by TikTok. Applying a 15% to 25% attribution haircut aligns TikTok reporting with your true bank account deposits." },
       { question: "What is a typical TikTok ad CPM in 2026?", answer: "TikTok CPMs for standard US e-commerce targeting range between $12.00 and $22.00. High-competition fourth-quarter (Q4) peak weeks can spike to $28.00+, while broad open targeting in low-competition months can drop under $10.00." },
-      { question: "How do I calculate TikTok Break-Even ROAS?", answer: "Break-Even ROAS = Retail Price ÷ (Retail Price − Landed COGS − Shipping & Packaging − Payment Processing Fees − Return Drag). If your product sells for $60 and total expenses equal $35, your pre-ad margin is $25, requiring a 2.40x Break-Even ROAS floor ($60 ÷ $25)." },
-      { question: "How many creatives should I test per week on TikTok?", answer: "TikTok creative fatigue occurs 3x faster than Meta. Sustainable brands test 5 to 15 new video creatives per week across varied hooks, creator demographics, and UGC demonstration styles." }
+      { question: "How do I calculate TikTok Break-Even ROAS?", answer: "Break-Even ROAS = Retail Price ÷ (Retail Price − Landed COGS − Shipping & Packaging − Payment Processing Fees − Return Drag). If your product sells for $60 and total expenses equal $35, your pre-ad margin is $25, requiring a 2.40x Break-Even ROAS floor ($60 ÷ $25)." }
+    ]
+  },
+  {
+    slug: "pdf-to-images",
+    path: "/pdf-to-images",
+    title: "PDF to Images Converter - Extract PNG & JPG",
+    metaDescription: "Convert PDF pages to high-quality PNG or JPG images instantly in your browser. 100% private, no file uploads to servers. Fast client-side extraction.",
+    h1: "PDF to Images Converter",
+    subtitle: "Extract pages from PDF documents as high-resolution PNG or JPG images directly in your browser. Fully private, no server uploads.",
+    targetKeyword: "PDF to Images Converter",
+    badge: "100% Private Browser Execution",
+    category: "core",
+    faqs: [
+      { question: "Is this tool completely private?", answer: "Yes, this tool processes PDFs entirely within your web browser. Your files are never uploaded to any server, ensuring 100% data privacy." },
+      { question: "What image formats can I export?", answer: "You can download extracted pages as either PNG or JPG images. You can also select the resolution scale (1x, 2x, 3x) for higher quality outputs." },
+      { question: "Can I download all pages at once?", answer: "Yes, you can choose to download individual pages, or bundle all extracted images into a single ZIP file for convenience." }
     ]
   }
 ];
