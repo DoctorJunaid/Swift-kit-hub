@@ -27,6 +27,7 @@ interface ProductMarginSeoSectionProps {
   currencySymbol?: string;
   totalVariableCost?: number;
   monthlyOverhead?: number;
+  showFaqs?: boolean;
 }
 
 export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = ({
@@ -43,6 +44,7 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
   currencySymbol = '$',
   totalVariableCost = 27.77,
   monthlyOverhead = 3500.00,
+  showFaqs = false,
 }) => {
   // Tab for Visual Metric Diffs
   const [activeDiffTab, setActiveDiffTab] = useState<'margin-markup' | 'gross-net' | 'keystone-value' | 'contribution-operating'>('margin-markup');
@@ -289,41 +291,41 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
           {/* Quick Metrics Glance Bar */}
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-white/10">
             <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">
-              <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Gross Margin %</div>
+              <div className="text-[11px] font-medium text-[var(--ink-3)] uppercase tracking-wider">Gross Margin %</div>
               <div className="text-lg sm:text-xl font-bold text-white mt-0.5 tabular-nums">
                 {formatPercent(grossMarginPercent)}
               </div>
-              <div className="text-[10px] text-slate-400 mt-1">
+              <div className="text-[10px] text-[var(--ink-3)] mt-1">
                 Profit as % of Selling Price
               </div>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">
-              <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Applied Markup %</div>
+              <div className="text-[11px] font-medium text-[var(--ink-3)] uppercase tracking-wider">Applied Markup %</div>
               <div className="text-lg sm:text-xl font-bold text-white mt-0.5 tabular-nums">
                 {formatPercent(markupPercent)}
               </div>
-              <div className="text-[10px] text-slate-400 mt-1">
+              <div className="text-[10px] text-[var(--ink-3)] mt-1">
                 Added on top of cost basis
               </div>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">
-              <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Net Unit Profit</div>
+              <div className="text-[11px] font-medium text-[var(--ink-3)] uppercase tracking-wider">Net Unit Profit</div>
               <div className="text-lg sm:text-xl font-bold text-white mt-0.5 tabular-nums">
                 {formatCurrency(netProfit, currencySymbol)}
               </div>
-              <div className="text-[10px] text-slate-400 mt-1">
+              <div className="text-[10px] text-[var(--ink-3)] mt-1">
                 {netMarginPercent ? `${formatPercent(netMarginPercent)} net margin` : 'Take-home per unit'}
               </div>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">
-              <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Break-Even Volume</div>
+              <div className="text-[11px] font-medium text-[var(--ink-3)] uppercase tracking-wider">Break-Even Volume</div>
               <div className="text-lg sm:text-xl font-bold text-white mt-0.5 tabular-nums">
                 {breakEvenUnits !== null ? `${breakEvenUnits} units/mo` : 'Unattainable'}
               </div>
-              <div className="text-[10px] text-slate-400 mt-1">
+              <div className="text-[10px] text-[var(--ink-3)] mt-1">
                 To amortize {formatCurrency(monthlyOverhead, currencySymbol)} overhead
               </div>
             </div>
@@ -338,14 +340,14 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
       */}
       <div className="mt-12">
         <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 uppercase tracking-wider mb-2">
-            <Scale className="w-3.5 h-3.5 text-slate-600" />
+          <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-2)] border border-[var(--line)] text-xs font-medium text-[var(--ink)] uppercase tracking-wider mb-2">
+            <Scale className="w-3.5 h-3.5 text-[var(--ink-2)]" />
             <span>Pricing Comparisons</span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight">
             Key Retail & E-Commerce Metric Diffs
           </h3>
-          <p className="text-sm text-slate-600 mt-2 font-normal">
+          <p className="text-sm text-[var(--ink-2)] mt-2 font-normal">
             Click through the core financial distinctions that separate amateur shop owners from profitable multi-channel brands.
           </p>
         </div>
@@ -362,7 +364,7 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
             }`}
           >
             <span>Margin % vs Markup %</span>
-            <span className={`text-[10px] font-normal ${activeDiffTab === 'margin-markup' ? 'text-slate-600' : 'text-slate-400'}`}>Price vs Cost Base</span>
+            <span className={`text-[10px] font-normal ${activeDiffTab === 'margin-markup' ? 'text-[var(--ink-2)]' : 'text-[var(--ink-3)]'}`}>Price vs Cost Base</span>
           </button>
 
           <button
@@ -375,7 +377,7 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
             }`}
           >
             <span>Gross vs Net Margin</span>
-            <span className={`text-[10px] font-normal ${activeDiffTab === 'gross-net' ? 'text-slate-600' : 'text-slate-400'}`}>Factory vs Doorstep</span>
+            <span className={`text-[10px] font-normal ${activeDiffTab === 'gross-net' ? 'text-[var(--ink-2)]' : 'text-[var(--ink-3)]'}`}>Factory vs Doorstep</span>
           </button>
 
           <button
@@ -388,7 +390,7 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
             }`}
           >
             <span>Keystone vs Value</span>
-            <span className={`text-[10px] font-normal ${activeDiffTab === 'keystone-value' ? 'text-slate-600' : 'text-slate-400'}`}>2x Cost vs Worth</span>
+            <span className={`text-[10px] font-normal ${activeDiffTab === 'keystone-value' ? 'text-[var(--ink-2)]' : 'text-[var(--ink-3)]'}`}>2x Cost vs Worth</span>
           </button>
 
           <button
@@ -401,22 +403,22 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
             }`}
           >
             <span>Contribution vs Operating</span>
-            <span className={`text-[10px] font-normal ${activeDiffTab === 'contribution-operating' ? 'text-slate-600' : 'text-slate-400'}`}>Per Unit vs Overhead</span>
+            <span className={`text-[10px] font-normal ${activeDiffTab === 'contribution-operating' ? 'text-[var(--ink-2)]' : 'text-[var(--ink-3)]'}`}>Per Unit vs Overhead</span>
           </button>
         </div>
 
         {/* Tab Detail Card */}
-        <div className="mt-4 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2">
+        <div className="mt-4 bg-[var(--surface)] rounded-2xl border border-[var(--line)] p-6 sm:p-8 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[var(--line)] gap-2">
             <div>
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <span className="text-xs font-semibold text-[var(--ink-2)] uppercase tracking-wider">
                 {activeDiff.badge}
               </span>
-              <h4 className="text-xl font-bold text-slate-900 mt-0.5">
+              <h4 className="text-xl font-bold text-[var(--ink)] mt-0.5">
                 {activeDiff.title}
               </h4>
             </div>
-            <p className="text-xs text-slate-500 max-w-md sm:text-right">
+            <p className="text-xs text-[var(--ink-2)] max-w-md sm:text-right">
               {activeDiff.summary}
             </p>
           </div>
@@ -425,43 +427,43 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
             
             {/* Left Pillar */}
-            <div className="bg-slate-50 rounded-xl p-5 border border-slate-200/80 flex flex-col justify-between">
+            <div className="bg-slate-50 rounded-xl p-5 border border-[var(--line)]/80 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
                     {activeDiff.left.label}
                   </span>
                 </div>
-                <div className="bg-white px-3 py-2 rounded-lg border border-slate-200 font-mono text-xs text-slate-800 font-semibold mb-3">
+                <div className="bg-white px-3 py-2 rounded-lg border border-[var(--line)] font-mono text-xs text-[var(--ink)] font-semibold mb-3">
                   {activeDiff.left.formula}
                 </div>
-                <div className="space-y-2.5 text-xs text-slate-600 leading-relaxed">
+                <div className="space-y-2.5 text-xs text-[var(--ink-2)] leading-relaxed">
                   <p><strong>Primary Function:</strong> {activeDiff.left.pros}</p>
                   <p className="text-rose-700"><strong>The Trap:</strong> {activeDiff.left.danger}</p>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-slate-200/80 text-xs font-medium text-slate-800 bg-white/70 p-2.5 rounded-md">
+              <div className="mt-4 pt-3 border-t border-[var(--line)]/80 text-xs font-medium text-[var(--ink)] bg-white/70 p-2.5 rounded-md">
                 <strong>Example:</strong> {activeDiff.left.example}
               </div>
             </div>
 
             {/* Right Pillar */}
-            <div className="bg-slate-50 rounded-xl p-5 border border-slate-200/80 flex flex-col justify-between">
+            <div className="bg-slate-50 rounded-xl p-5 border border-[var(--line)]/80 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
                     {activeDiff.right.label}
                   </span>
                 </div>
-                <div className="bg-white px-3 py-2 rounded-lg border border-slate-200 font-mono text-xs text-slate-800 font-semibold mb-3">
+                <div className="bg-white px-3 py-2 rounded-lg border border-[var(--line)] font-mono text-xs text-[var(--ink)] font-semibold mb-3">
                   {activeDiff.right.formula}
                 </div>
-                <div className="space-y-2.5 text-xs text-slate-600 leading-relaxed">
+                <div className="space-y-2.5 text-xs text-[var(--ink-2)] leading-relaxed">
                   <p><strong>Primary Function:</strong> {activeDiff.right.pros}</p>
                   <p className="text-amber-700"><strong>The Risk:</strong> {activeDiff.right.danger}</p>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-slate-200/80 text-xs font-medium text-slate-800 bg-white/70 p-2.5 rounded-md">
+              <div className="mt-4 pt-3 border-t border-[var(--line)]/80 text-xs font-medium text-[var(--ink)] bg-white/70 p-2.5 rounded-md">
                 <strong>Example:</strong> {activeDiff.right.example}
               </div>
             </div>
@@ -469,7 +471,7 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
           </div>
 
           {/* Verdict Footer Banner */}
-          <div className="mt-6 p-4 bg-slate-900 text-white rounded-xl text-xs sm:text-sm font-medium leading-relaxed">
+          <div className="mt-6 p-4 bg-[#111113] text-white rounded-xl text-xs sm:text-sm font-medium leading-relaxed">
             {activeDiff.verdict}
           </div>
         </div>
@@ -482,14 +484,14 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
       */}
       <div className="mt-14">
         <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 uppercase tracking-wider mb-2">
-            <BarChart3 className="w-3.5 h-3.5 text-slate-600" />
+          <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-2)] border border-[var(--line)] text-xs font-medium text-[var(--ink)] uppercase tracking-wider mb-2">
+            <BarChart3 className="w-3.5 h-3.5 text-[var(--ink-2)]" />
             <span>Vertical Benchmarks</span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight">
             Real-World Margin & Markup Benchmarks by Category
           </h3>
-          <p className="text-sm text-slate-600 mt-2 font-normal">
+          <p className="text-sm text-[var(--ink-2)] mt-2 font-normal">
             Target margins vary dramatically across retail verticals due to return rates, inventory turn velocity, and shipping weight profiles.
           </p>
         </div>
@@ -505,8 +507,8 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
                 onClick={() => setActiveBenchmark(catKey)}
                 className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                   activeBenchmark === catKey
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50'
+                    ? 'bg-[#111113] text-white shadow-xs'
+                    : 'bg-white text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)] hover:bg-slate-50'
                 }`}
               >
                 {cat.name}
@@ -516,54 +518,54 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
         </div>
 
         {/* Active Category Intelligence Dossier */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2 mb-6">
+        <div className="bg-[var(--surface)] rounded-2xl border border-[var(--line)] p-6 sm:p-8 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[var(--line)] gap-2 mb-6">
             <div>
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+              <span className="text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                 {activeBench.kicker}
               </span>
-              <h4 className="text-xl font-bold text-slate-900 mt-0.5">
+              <h4 className="text-xl font-bold text-[var(--ink)] mt-0.5">
                 {activeBench.name} Unit Economics
               </h4>
             </div>
-            <div className="text-xs font-medium text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+            <div className="text-xs font-medium text-[var(--ink-2)] bg-slate-50 px-3 py-1.5 rounded-lg border border-[var(--line)]">
               Return Rate Drag: <strong>{activeBench.returnsAllowance}</strong>
             </div>
           </div>
 
           {/* 3 Metric Scorecard for Vertical */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
-              <div className="text-[11px] font-semibold text-slate-500 uppercase">Gross Margin Standard</div>
-              <div className="text-xl font-bold text-slate-900 mt-1">{activeBench.grossMargin}</div>
-              <div className="text-[10px] text-slate-400 mt-0.5">Healthy factory-to-retail spread</div>
+            <div className="p-4 bg-[var(--surface-2)] rounded-xl border border-[var(--line)]">
+              <div className="text-[11px] font-semibold text-[var(--ink-2)] uppercase">Gross Margin Standard</div>
+              <div className="text-xl font-bold text-[var(--ink)] mt-1">{activeBench.grossMargin}</div>
+              <div className="text-[10px] text-[var(--ink-3)] mt-0.5">Healthy factory-to-retail spread</div>
             </div>
 
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
-              <div className="text-[11px] font-semibold text-slate-500 uppercase">Target Markup Multiplier</div>
-              <div className="text-xl font-bold text-slate-900 mt-1">{activeBench.targetMarkup}</div>
-              <div className="text-[10px] text-slate-400 mt-0.5">Required multiple on landed COGS</div>
+            <div className="p-4 bg-[var(--surface-2)] rounded-xl border border-[var(--line)]">
+              <div className="text-[11px] font-semibold text-[var(--ink-2)] uppercase">Target Markup Multiplier</div>
+              <div className="text-xl font-bold text-[var(--ink)] mt-1">{activeBench.targetMarkup}</div>
+              <div className="text-[10px] text-[var(--ink-3)] mt-0.5">Required multiple on landed COGS</div>
             </div>
 
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
-              <div className="text-[11px] font-semibold text-slate-500 uppercase">Target Net Margin</div>
-              <div className="text-xl font-bold text-slate-900 mt-1">{activeBench.netMarginTarget}</div>
-              <div className="text-[10px] text-slate-400 mt-0.5">Take-home after ads & overhead</div>
+            <div className="p-4 bg-[var(--surface-2)] rounded-xl border border-[var(--line)]">
+              <div className="text-[11px] font-semibold text-[var(--ink-2)] uppercase">Target Net Margin</div>
+              <div className="text-xl font-bold text-[var(--ink)] mt-1">{activeBench.netMarginTarget}</div>
+              <div className="text-[10px] text-[var(--ink-3)] mt-0.5">Take-home after ads & overhead</div>
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+          <p className="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed mb-6">
             {activeBench.description}
           </p>
 
           {/* Operational Tactics */}
-          <div className="space-y-2.5 pt-4 border-t border-slate-100">
-            <div className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">
+          <div className="space-y-2.5 pt-4 border-t border-[var(--line)]">
+            <div className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider mb-2">
               Margin Optimization Tactics for {activeBench.name}:
             </div>
             {activeBench.tactics.map((tactic, idx) => (
-              <div key={idx} className="flex items-start text-xs text-slate-700 bg-slate-50/70 p-3 rounded-lg border border-slate-200/60">
-                <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-[10px] shrink-0 mr-2.5">
+              <div key={idx} className="flex items-start text-xs text-[var(--ink)] bg-[var(--surface-2)] p-3 rounded-lg border border-[var(--line)]">
+                <span className="w-5 h-5 rounded-full bg-[#111113] text-white flex items-center justify-center font-bold text-[10px] shrink-0 mr-2.5">
                   {idx + 1}
                 </span>
                 <span className="leading-snug">{tactic}</span>
@@ -578,15 +580,15 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
         4. CONCRETE WORKED CASE STUDY: $35 WHOLESALE COGS SHOWDOWN
         ========================================================================
       */}
-      <div className="mt-14 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+      <div className="mt-14 bg-[var(--surface)] rounded-2xl border border-[var(--line)] p-6 sm:p-8 shadow-xs">
         <div className="max-w-3xl mb-6">
-          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+          <span className="text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
             Case Study Showdown
           </span>
-          <h3 className="text-2xl font-bold text-slate-900 mt-1">
+          <h3 className="text-2xl font-bold text-[var(--ink)] mt-1">
             Real Numbers: $35 Wholesale Cost Sold at 50% Markup vs. 60% Margin
           </h3>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--ink-2)] mt-1.5 leading-relaxed">
             Here is the exact mathematical proof demonstrating how applying markup instead of margin drains $30,980 in cash across 1,000 orders.
           </p>
         </div>
@@ -605,30 +607,30 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
                 </span>
               </div>
 
-              <div className="space-y-2 text-xs text-slate-700">
+              <div className="space-y-2 text-xs text-[var(--ink)]">
                 <div className="flex justify-between py-1 border-b border-rose-50">
-                  <span className="text-slate-500">Landed Product Cost (COGS):</span>
+                  <span className="text-[var(--ink-2)]">Landed Product Cost (COGS):</span>
                   <span className="font-mono font-semibold">$35.00</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-rose-50">
-                  <span className="text-slate-500">Retail Price (50% markup on cost):</span>
-                  <span className="font-mono font-bold text-slate-900">$52.50</span>
+                  <span className="text-[var(--ink-2)]">Retail Price (50% markup on cost):</span>
+                  <span className="font-mono font-bold text-[var(--ink)]">$52.50</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-rose-50">
-                  <span className="text-slate-500">Gross Profit (Price - COGS):</span>
-                  <span className="font-mono font-semibold text-slate-900">$17.50 (33.3% Margin)</span>
+                  <span className="text-[var(--ink-2)]">Gross Profit (Price - COGS):</span>
+                  <span className="font-mono font-semibold text-[var(--ink)]">$17.50 (33.3% Margin)</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-rose-50">
-                  <span className="text-slate-500">Customer Shipping & Packaging:</span>
-                  <span className="font-mono text-slate-600">-$7.00 ($5.50 + $1.50)</span>
+                  <span className="text-[var(--ink-2)]">Customer Shipping & Packaging:</span>
+                  <span className="font-mono text-[var(--ink-2)]">-$7.00 ($5.50 + $1.50)</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-rose-50">
-                  <span className="text-slate-500">Merchant Gateway (2.9% + $0.30):</span>
-                  <span className="font-mono text-slate-600">-$1.82</span>
+                  <span className="text-[var(--ink-2)]">Merchant Gateway (2.9% + $0.30):</span>
+                  <span className="font-mono text-[var(--ink-2)]">-$1.82</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-rose-50">
-                  <span className="text-slate-500">Digital Ad Acquisition (Target CPA):</span>
-                  <span className="font-mono text-slate-600">-$15.00</span>
+                  <span className="text-[var(--ink-2)]">Digital Ad Acquisition (Target CPA):</span>
+                  <span className="font-mono text-[var(--ink-2)]">-$15.00</span>
                 </div>
               </div>
             </div>
@@ -656,30 +658,30 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
                 </span>
               </div>
 
-              <div className="space-y-2 text-xs text-slate-700">
+              <div className="space-y-2 text-xs text-[var(--ink)]">
                 <div className="flex justify-between py-1 border-b border-emerald-50">
-                  <span className="text-slate-500">Landed Product Cost (COGS):</span>
+                  <span className="text-[var(--ink-2)]">Landed Product Cost (COGS):</span>
                   <span className="font-mono font-semibold">$35.00</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-emerald-50">
-                  <span className="text-slate-500">Retail Price ($35 ÷ (1 - 0.60)):</span>
-                  <span className="font-mono font-bold text-slate-900">$87.50</span>
+                  <span className="text-[var(--ink-2)]">Retail Price ($35 ÷ (1 - 0.60)):</span>
+                  <span className="font-mono font-bold text-[var(--ink)]">$87.50</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-emerald-50">
-                  <span className="text-slate-500">Gross Profit (Price - COGS):</span>
-                  <span className="font-mono font-semibold text-slate-900">$52.50 (60.0% Margin)</span>
+                  <span className="text-[var(--ink-2)]">Gross Profit (Price - COGS):</span>
+                  <span className="font-mono font-semibold text-[var(--ink)]">$52.50 (60.0% Margin)</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-emerald-50">
-                  <span className="text-slate-500">Customer Shipping & Packaging:</span>
-                  <span className="font-mono text-slate-600">-$7.00 ($5.50 + $1.50)</span>
+                  <span className="text-[var(--ink-2)]">Customer Shipping & Packaging:</span>
+                  <span className="font-mono text-[var(--ink-2)]">-$7.00 ($5.50 + $1.50)</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-emerald-50">
-                  <span className="text-slate-500">Merchant Gateway (2.9% + $0.30):</span>
-                  <span className="font-mono text-slate-600">-$2.84</span>
+                  <span className="text-[var(--ink-2)]">Merchant Gateway (2.9% + $0.30):</span>
+                  <span className="font-mono text-[var(--ink-2)]">-$2.84</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-emerald-50">
-                  <span className="text-slate-500">Digital Ad Acquisition (Target CPA):</span>
-                  <span className="font-mono text-slate-600">-$18.00 (Higher bid headroom)</span>
+                  <span className="text-[var(--ink-2)]">Digital Ad Acquisition (Target CPA):</span>
+                  <span className="font-mono text-[var(--ink-2)]">-$18.00 (Higher bid headroom)</span>
                 </div>
               </div>
             </div>
@@ -703,50 +705,52 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
         5. AUTHENTIC SEARCH-INTENT FAQS (ACCORDION WITH MONOCHROME CHEVRON)
         ========================================================================
       */}
-      <div className="mt-14 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 uppercase tracking-wider mb-2">
-            <HelpCircle className="w-3.5 h-3.5 text-slate-600" />
-            <span>Pricing FAQs</span>
+      {showFaqs && (
+        <div className="mt-14 bg-[var(--surface)] rounded-2xl border border-[var(--line)] p-6 sm:p-8 shadow-xs">
+          <div className="text-center max-w-3xl mx-auto mb-8">
+            <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-2)] border border-[var(--line)] text-xs font-medium text-[var(--ink)] uppercase tracking-wider mb-2">
+              <HelpCircle className="w-3.5 h-3.5 text-[var(--ink-2)]" />
+              <span>Pricing FAQs</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight">
+              Frequently Asked Questions: Product Margins &amp; Pricing
+            </h3>
+            <p className="text-sm text-[var(--ink-2)] mt-2 font-normal">
+              Authoritative answers to common questions about calculating markups, protecting margins, and pricing products profitably.
+            </p>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Frequently Asked Questions: Product Margins & Pricing
-          </h3>
-          <p className="text-sm text-slate-600 mt-2 font-normal">
-            Authoritative answers to common questions about calculating markups, protecting margins, and pricing products profitably.
-          </p>
-        </div>
 
-        <div className="space-y-3">
-          {faqs.map((faq, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div
-                key={idx}
-                className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50/40 transition-colors"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between text-xs sm:text-sm font-bold text-slate-900 hover:bg-slate-100/60 transition-colors"
+          <div className="space-y-3">
+            {faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={idx}
+                  className="border border-[var(--line)] rounded-xl overflow-hidden bg-[var(--surface-2)] transition-colors"
                 >
-                  <span className="pr-4">{faq.q}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-slate-900' : ''
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-white">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(idx)}
+                    className="w-full p-4 sm:p-5 text-left flex items-center justify-between text-xs sm:text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-2)]/60 transition-colors"
+                  >
+                    <span className="pr-4">{faq.q}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[var(--ink-2)] shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[var(--ink)]' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed border-t border-[var(--line)] bg-white">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
     </section>
   );

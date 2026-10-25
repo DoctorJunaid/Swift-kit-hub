@@ -28,7 +28,8 @@ export interface RouteDefinition {
   subtitle: string;
   targetKeyword: string;
   badge: string;
-  category: 'core' | 'platform' | 'guide' | 'legal';
+  category: 'core' | 'platform' | 'guide' | 'legal' | 'commerce';
+  shortTitle?: string;
   platformKey?: string;
   defaultInputs?: {
     price?: number;
