@@ -4,7 +4,7 @@ export interface ToolItem {
   slug: string;
   path: string;
   description: string;
-  status: 'live' | 'coming-soon';
+  status: 'coming-soon' | 'coming-soon';
   badge?: string;
   estimatedTime?: string; // e.g. "Q4 2026" or "Coming Soon"
   keywords?: string[];
@@ -37,7 +37,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'roas-calculator',
         path: '/roas-calculator',
         description: 'Calculate target return on ad spend and revenue generated from advertising budgets.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool',
         keywords: ['roas', 'ad spend', 'cpa', 'return on ad spend', 'advertising profit', 'target roas', 'media buying']
       },
@@ -47,7 +47,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'break-even-roas-calculator',
         path: '/break-even-roas-calculator',
         description: 'Find the exact minimum ROAS floor needed to not lose money after COGS and fees.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool',
         keywords: ['break even', 'roas floor', 'kill point', 'zero profit', 'cogs', 'poas', 'margin defense', 'breakeven']
       },
@@ -57,7 +57,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'cpm-cpc-ctr-calculator',
         path: '/cpm-cpc-ctr-calculator',
         description: 'Interlock impressions, clicks, click-through rates, and acquisition costs.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool',
         keywords: ['cpm', 'cpc', 'ctr', 'click through rate', 'impressions', 'clicks', 'ad metrics', 'cost per click']
       },
@@ -67,7 +67,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'product-margin-calculator',
         path: '/product-margin-calculator',
         description: 'Calculate gross margin, markup percentage, target retail pricing, and volume break-even.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool',
         keywords: [
           'product margin',
@@ -88,7 +88,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'cpa-cost-per-lead-calculator',
         path: '/cpa-cost-per-lead-calculator',
         description: 'Calculate target cost per acquisition, CPL, sales closing rate, and max allowable lead cost.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool',
         keywords: ['cpa', 'cpl', 'cost per lead', 'lead generation', 'customer acquisition', 'b2b leads', 'sales closing rate']
       },
@@ -98,7 +98,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'ad-budget-conversion-forecast',
         path: '/ad-budget-conversion-forecast',
         description: 'Model paid media traffic, funnel conversion rates, blended ROAS, and projected revenue.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool',
         keywords: ['ad budget', 'media plan', 'conversion forecast', 'traffic model', 'ad spend projection', 'revenue forecast']
       },
@@ -108,7 +108,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'tiktok-ads-performance-calculator',
         path: '/tiktok-ads-performance-calculator',
         description: 'Simulate TikTok In-Feed and Spark ad unit economics, hook rates, and attribution overlap.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool',
         keywords: ['tiktok ads', 'spark ads', 'hook rate', 'tiktok cpm', 'tiktok roas', 'in-feed ads', 'video views']
       },
@@ -118,7 +118,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'meta-ads-profit-calculator',
         path: '/meta-ads-profit-calculator',
         description: 'Simulate Facebook & Instagram net profit, ROAS vs POAS, and Kill Point CPA.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool'
       }
     ]
@@ -138,7 +138,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'product-margin-calculator',
         path: '/product-margin-calculator',
         description: 'Calculate gross margin, markup percentage, target retail pricing, and volume break-even.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool',
         keywords: [
           'product margin',
@@ -159,7 +159,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'shopify-fee-calculator',
         path: '/shopify-fee-calculator',
         description: 'Simulate Basic, Grow, and Advanced Shopify Payments fee structures.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool'
       },
       {
@@ -168,7 +168,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'tiktok-shop-fee-calculator-us',
         path: '/tiktok-shop-fee-calculator-us',
         description: 'Official 8% standard referral rate and 5% jewelry tier calculation.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool'
       },
       {
@@ -177,7 +177,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'tiktok-shop-fee-calculator-uk',
         path: '/tiktok-shop-fee-calculator-uk',
         description: 'UK marketplace referral fees (9%) with VAT adjustment toggles.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool'
       },
       {
@@ -186,7 +186,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'etsy-fee-calculator',
         path: '/etsy-fee-calculator',
         description: 'Comprehensive breakdown of listing, transaction, and processing fees.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool'
       },
       {
@@ -195,7 +195,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'stripe-fee-calculator',
         path: '/stripe-fee-calculator',
         description: 'Standard 2.9% + $0.30 fee calculations with reverse invoice gross-up.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool'
       },
       {
@@ -204,7 +204,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'lemon-squeezy-vs-gumroad-calculator',
         path: '/lemon-squeezy-vs-gumroad-calculator',
         description: 'Side-by-side Merchant of Record fee comparison and profit delta.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool'
       },
       {
@@ -213,7 +213,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'paypal-fee-calculator',
         path: '/paypal-fee-calculator',
         description: 'Calculate standard commercial rates (3.49% + $0.49) and international fees.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool'
       },
       {
@@ -222,7 +222,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'dropshipping-profit-calculator',
         path: '/dropshipping-profit-calculator',
         description: 'Model supplier landed costs, customer shipping, and ad CPA margins.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool'
       },
       {
@@ -231,7 +231,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'tiktok-affiliate-profit-calculator',
         path: '/tiktok-affiliate-profit-calculator',
         description: 'Calculate creator earnings, sample sourcing costs, and affiliate net profit.',
-        status: 'live',
+        status: 'coming-soon',
         badge: 'Live Tool'
       },
       {
@@ -307,7 +307,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'rotate-reorder-pdf',
         path: '/rotate-reorder-pdf',
         description: 'Organize document page order and orientation with drag-and-drop preview.',
-        status: 'coming-soon',
+        status: 'live',
         estimatedTime: 'Phase 3'
       },
       {

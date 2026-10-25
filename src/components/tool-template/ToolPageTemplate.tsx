@@ -47,6 +47,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
     core: { label: 'Marketing & Ads', path: '/category/marketing-advertising-calculators' },
     platform: { label: 'E-Commerce & Shopify', path: '/category/ecommerce-shopify-calculators' },
     guide: { label: 'Guides & Formulas', path: '/tools' },
+    pdf: { label: 'PDF & Document Tools', path: '/category/pdf-document-tools' },
   };
   const categoryInfo = categoryMap[route.category] || {
     label: 'Marketing & Ads',

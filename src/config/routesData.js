@@ -1344,5 +1344,17 @@ export const ALL_ROUTES = [
       { question: "How do I calculate TikTok Break-Even ROAS?", answer: "Break-Even ROAS = Retail Price ÷ (Retail Price − Landed COGS − Shipping & Packaging − Payment Processing Fees − Return Drag). If your product sells for $60 and total expenses equal $35, your pre-ad margin is $25, requiring a 2.40x Break-Even ROAS floor ($60 ÷ $25)." },
       { question: "How many creatives should I test per week on TikTok?", answer: "TikTok creative fatigue occurs 3x faster than Meta. Sustainable brands test 5 to 15 new video creatives per week across varied hooks, creator demographics, and UGC demonstration styles." }
     ]
+  },
+  {
+    slug: "rotate-reorder-pdf",
+    path: "/rotate-reorder-pdf",
+    title: "Delete, Rotate & Reorder PDF Pages Online Free",
+    metaDescription: "Free client-side tool to organize document page order and orientation with drag-and-drop preview. 100% private, no server upload required.",
+    h1: "Delete, Rotate & Reorder Pages",
+    subtitle: "Organize document page order and orientation with drag-and-drop preview.",
+    targetKeyword: "reorder pdf pages",
+    badge: "PDF Tool",
+    category: "pdf",
+    faqs: []
   }
 ];
