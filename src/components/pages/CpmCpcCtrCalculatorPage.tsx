@@ -666,8 +666,8 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
               onClick={() => handleSelectPreset(preset)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isActive
-                  ? 'bg-[#111113] text-[#FFC21A] border border-[#111113] shadow-xs'
-                  : 'bg-[var(--surface)] text-[var(--ink-2)] border border-[var(--line)] hover:border-[var(--ink)] hover:text-[var(--ink)]'
+                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
+                  : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
               }`}
             >
               <span>{preset.name}</span>
@@ -957,18 +957,19 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
             <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
               REALIZED CPA
             </span>
-            <span
-              className={`font-mono font-black text-[21px] leading-none tabular-nums tracking-tight ${profitColor}`}
-            >
-              {formatCurrency(metrics.cpa, currencySymbol)}
-            </span>
+            <div className="flex items-baseline gap-2">
+              <span
+                className={`font-mono font-black text-[21px] leading-none tabular-nums tracking-tight ${profitColor}`}
+              >
+                {formatCurrency(metrics.cpa, currencySymbol)}
+              </span>
+              <span
+                className={`font-mono text-[11px] font-bold uppercase tracking-wider ${profitColor}`}
+              >
+                {profitStatusLabel}
+              </span>
+            </div>
           </div>
-
-          <span
-            className={`hidden min-[360px]:inline-block font-mono text-[11px] font-bold uppercase tracking-wider ${profitColor}`}
-          >
-            {profitStatusLabel}
-          </span>
         </div>
 
         <div className="flex items-center gap-2 text-right shrink-0">
@@ -1034,6 +1035,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
     <ToolPageTemplate
       route={route}
       mode={mode === 'forward-rates' ? 'unit-order' : 'total-campaign'}
+      modeLabels={{ unit: 'Rates Mode', campaign: 'Counts Mode' }}
       onModeChange={(m) => handleSwitchMode(m === 'unit-order' ? 'forward-rates' : 'diagnostic-counts')}
       onReset={handleReset}
       onShare={handleShareLink}

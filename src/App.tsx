@@ -418,6 +418,10 @@ export const App: React.FC = () => {
         <main className="flex-1 w-full">
           <MetaAdsProfitCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
+      ) : activeRoute.slug === 'product-margin-calculator' ? (
+        <main className="flex-1 w-full">
+          <ProductMarginCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
       ) : (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">
           {matchedCategory ? (
@@ -427,8 +431,6 @@ export const App: React.FC = () => {
               tool={comingSoonMatch.tool}
               categorySlug={comingSoonMatch.categorySlug}
             />
-          ) : activeRoute.slug === 'product-margin-calculator' ? (
-            <ProductMarginCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'compare-platform-fees' ? (
             <ComparePlatformFeesPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : activeRoute.slug === 'ecommerce-formulas-guide' ? (

@@ -911,8 +911,8 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
               onClick={() => handleSelectPreset(preset)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isActive
-                  ? 'bg-[#111113] text-[#FFC21A] border border-[#111113] shadow-xs'
-                  : 'bg-[var(--surface)] text-[var(--ink-2)] border border-[var(--line)] hover:border-[var(--ink)] hover:text-[var(--ink)]'
+                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
+                  : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
               }`}
             >
               <span>{preset.name}</span>
@@ -1238,14 +1238,15 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
             <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
               NET / UNIT
             </span>
-            <span className={`font-mono font-black text-[21px] leading-none tabular-nums tracking-tight ${profitColor}`}>
-              {formatCurrency(metrics.netProfit, currencySymbol)}
-            </span>
+            <div className="flex items-baseline gap-2">
+              <span className={`font-mono font-black text-[21px] leading-none tabular-nums tracking-tight ${profitColor}`}>
+                {formatCurrency(metrics.netProfit, currencySymbol)}
+              </span>
+              <span className={`font-mono text-[11px] font-bold uppercase tracking-wider ${profitColor}`}>
+                {isLoss ? 'Loss' : isBreakEven ? 'Break-Even' : 'Profit'}
+              </span>
+            </div>
           </div>
-
-          <span className={`hidden min-[360px]:inline-block font-mono text-[11px] font-bold uppercase tracking-wider ${profitColor}`}>
-            {profitStatusLabel}
-          </span>
         </div>
 
         {/* Right: Price & Net Margin mini stats + Expand Button */}
@@ -1302,6 +1303,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
     <ToolPageTemplate
       route={route}
       mode="unit-order"
+      showModeToggle={false}
       onModeChange={(m) => {}}
       onReset={handleReset}
       onShare={handleShareLink}

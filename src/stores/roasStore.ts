@@ -25,6 +25,7 @@ export interface SampleDataPreset {
   cpa: number;
   cogs: number;
   ship: number;
+  modelId?: string;
 }
 
 export interface RoasInputs {

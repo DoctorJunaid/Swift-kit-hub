@@ -341,14 +341,14 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
             {/* Actions: Status Filter Pills + Sort Select + View Toggle */}
             <div className="flex flex-wrap items-center gap-2">
               {/* Status Segmented Tabs */}
-              <div className="inline-flex p-1 bg-[var(--surface-2)] rounded-full border border-[var(--line)] gap-1 text-xs">
+              <div className="inline-flex p-1 bg-[var(--surface-2)] rounded-full border border-[#C8C8D0] dark:border-white/25 gap-1 text-xs">
                 <button
                   type="button"
                   onClick={() => setStatusFilter('all')}
-                  className={`px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer ${
                     statusFilter === 'all'
-                      ? 'bg-[#111113] text-white shadow-xs'
-                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      : 'text-[var(--ink)] hover:text-[var(--ink)] hover:bg-[var(--surface)]'
                   }`}
                 >
                   All ({totalCount})
@@ -356,10 +356,10 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setStatusFilter('live')}
-                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer ${
                     statusFilter === 'live'
-                      ? 'bg-[#111113] text-white shadow-xs'
-                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      : 'text-[var(--ink)] hover:text-[var(--ink)] hover:bg-[var(--surface)]'
                   }`}
                 >
                   <span>Live ({liveCount})</span>
@@ -367,10 +367,10 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setStatusFilter('coming-soon')}
-                  className={`px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer ${
                     statusFilter === 'coming-soon'
-                      ? 'bg-[#111113] text-white shadow-xs'
-                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      : 'text-[var(--ink)] hover:text-[var(--ink)] hover:bg-[var(--surface)]'
                   }`}
                 >
                   Preview ({comingSoonCount})
@@ -378,16 +378,16 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               </div>
 
               {/* Sort Dropdown */}
-              <div className="inline-flex items-center gap-1.5 bg-[var(--surface-2)] px-3 py-1.5 rounded-full border border-[var(--line)] text-xs">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--ink-3)]" />
-                <label htmlFor="directory-sort" className="font-mono text-[10px] uppercase text-[var(--ink-3)] font-semibold">
+              <div className="inline-flex items-center gap-1.5 bg-[var(--surface-2)] px-3 py-1.5 rounded-full border border-[#C8C8D0] dark:border-white/25 text-xs">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#FFC21A]" />
+                <label htmlFor="directory-sort" className="font-mono text-[10px] uppercase text-[var(--ink-3)] font-bold">
                   Sort:
                 </label>
                 <select
                   id="directory-sort"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
-                  className="bg-transparent font-medium text-xs text-[var(--ink)] focus:outline-none cursor-pointer"
+                  className="bg-transparent font-bold text-xs text-[var(--ink)] focus:outline-none cursor-pointer"
                 >
                   <option value="featured">Featured First</option>
                   <option value="live-first">Live Status First</option>
@@ -398,40 +398,40 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               </div>
 
               {/* View Mode Switcher: 3 Options (10 Bento Suites, 72 Multicolor Cards, Grouped List) */}
-              <div className="inline-flex p-1 bg-[var(--surface-2)] rounded-full border border-[var(--line)] text-xs gap-1">
+              <div className="inline-flex p-1 bg-[var(--surface-2)] rounded-full border border-[#C8C8D0] dark:border-white/25 text-xs gap-1">
                 <button
                   type="button"
                   onClick={() => setViewMode('suites')}
-                  className={`px-3 py-1 rounded-full font-mono text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-3 py-1 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     viewMode === 'suites'
                       ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
-                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                      : 'text-[var(--ink)] hover:bg-[var(--surface)]'
                   }`}
-                  title="10 Curated Bento Suites View (Like Home)"
+                  title="Curated Bento Suites View"
                 >
                   <Layers className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">10 Suites</span>
+                  <span className="hidden sm:inline">Suites</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
-                  className={`px-3 py-1 rounded-full font-mono text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-3 py-1 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     viewMode === 'grid'
                       ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
-                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                      : 'text-[var(--ink)] hover:bg-[var(--surface)]'
                   }`}
-                  title="72 High-End Multicolor Cards Grid"
+                  title="Individual Multicolor Cards Grid"
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">72 Cards</span>
+                  <span className="hidden sm:inline">Cards</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setViewMode('grouped')}
-                  className={`px-3 py-1 rounded-full font-mono text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-3 py-1 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     viewMode === 'grouped'
                       ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
-                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                      : 'text-[var(--ink)] hover:bg-[var(--surface)]'
                   }`}
                   title="Grouped by Category Sections"
                 >
@@ -450,14 +450,14 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                 triggerHaptic(5);
                 setSelectedCategory('all');
               }}
-              className={`shrink-0 min-h-[38px] h-[38px] px-3.5 rounded-full inline-flex items-center gap-2 text-xs font-semibold leading-none transition-all cursor-pointer ${
+              className={`shrink-0 min-h-[38px] h-[38px] px-3.5 rounded-full inline-flex items-center gap-2 text-xs font-bold leading-none transition-all cursor-pointer ${
                 selectedCategory === 'all'
-                  ? 'bg-[var(--ink)] text-[var(--bg)] border border-[var(--ink)] shadow-xs'
-                  : 'bg-[var(--surface-2)] text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)]'
+                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs'
+                  : 'bg-[var(--surface)] text-[var(--ink)] hover:text-[#111113] hover:border-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 shadow-2xs'
               }`}
             >
               <span>All Suites</span>
-              <span className={`font-mono text-[10px] px-1.5 py-0.2 rounded-full ${selectedCategory === 'all' ? 'bg-white/20 text-white' : 'bg-[var(--surface)] text-[var(--ink-3)]'}`}>
+              <span className={`font-mono text-[10px] px-2 py-0.5 rounded-full font-bold ${selectedCategory === 'all' ? 'bg-[#FFC21A]/20 text-[#FFC21A]' : 'bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--line)]'}`}>
                 {totalCount}
               </span>
             </button>
@@ -474,14 +474,18 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                     triggerHaptic(5);
                     setSelectedCategory(isSelected ? 'all' : cat.id);
                   }}
-                  className={`shrink-0 min-h-[38px] h-[38px] px-3.5 rounded-full inline-flex items-center gap-2 text-xs font-semibold leading-none transition-all cursor-pointer ${
+                  className={`shrink-0 min-h-[38px] h-[38px] px-3.5 rounded-full inline-flex items-center gap-2 text-xs font-bold leading-none transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[var(--ink)] text-[var(--bg)] border border-[var(--ink)] shadow-xs'
-                      : 'bg-[var(--surface-2)] text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)]'
+                      ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs'
+                      : 'bg-[var(--surface)] text-[var(--ink)] hover:text-[#111113] hover:border-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 shadow-2xs'
                   }`}
                 >
+                  <span
+                    className="w-2 h-2 rounded-full shrink-0"
+                    style={{ background: `linear-gradient(135deg, ${palette.from}, ${palette.to})` }}
+                  />
                   <span>{palette.shortName}</span>
-                  <span className={`font-mono text-[10px] px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/20 text-white' : 'bg-[var(--surface)] text-[var(--ink-3)]'}`}>
+                  <span className={`font-mono text-[10px] px-2 py-0.5 rounded-full font-bold ${isSelected ? 'bg-[#FFC21A]/20 text-[#FFC21A]' : 'bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--line)]'}`}>
                     {toolCount}
                   </span>
                 </button>
@@ -539,18 +543,18 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               Clear All Filters
             </button>
           </div>
-        ) : viewMode === 'suites' && selectedCategory === 'all' && !searchQuery && statusFilter === 'all' ? (
+        ) : viewMode === 'suites' ? (
           /* ===================================================================== */
-          /* 3A. VIEW 1: THE 10 RICH BENTO SUITE CARDS (COLORFUL GRADIENTS + 3D)   */
+          /* 3A. VIEW 1: THE RICH BENTO SUITE CARDS (COLORFUL GRADIENTS + 3D)      */
           /* ===================================================================== */
           <div className="space-y-6">
             <div className="flex items-center justify-between mb-2 px-1">
               <div>
                 <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">
-                  10 CURATED WORKBENCH SUITES
+                  {selectedCategory === 'all' ? 'CURATED WORKBENCH SUITES' : `${(CATEGORIES.find(c => c.id === selectedCategory)?.name || '').toUpperCase()} SUITE`}
                 </span>
                 <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--ink)] tracking-tight">
-                  Specialized Digital Suites
+                  {selectedCategory === 'all' ? 'Specialized Digital Suites' : CATEGORIES.find(c => c.id === selectedCategory)?.name}
                 </h2>
               </div>
               <button
@@ -558,24 +562,46 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                 onClick={() => setViewMode('grid')}
                 className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] transition-colors cursor-pointer"
               >
-                <span>Switch to 72 individual multicolor cards →</span>
+                <span>Switch to 72 individual cards view →</span>
               </button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
-              {CATEGORIES.map((cat) => {
-                const tools = ALL_REGISTRY_TOOLS.filter((t) => t.categoryId === cat.id);
-                return (
-                  <SuiteCard
-                    key={cat.id}
-                    category={cat}
-                    tools={tools}
-                    pinnedIds={pinnedIds}
-                    onTogglePin={handleTogglePin}
-                    currencySymbol={cleanSymbol}
-                  />
-                );
-              })}
+              {(selectedCategory === 'all' ? CATEGORIES : CATEGORIES.filter(c => c.id === selectedCategory))
+                .filter(cat => {
+                  if (statusFilter !== 'all') {
+                    return cat.tools.some(t => t.status === statusFilter);
+                  }
+                  return true;
+                })
+                .filter(cat => {
+                  if (!searchQuery.trim()) return true;
+                  const q = searchQuery.toLowerCase().trim();
+                  return cat.name.toLowerCase().includes(q) || cat.tools.some(t =>
+                    t.name.toLowerCase().includes(q) || t.description.toLowerCase().includes(q)
+                  );
+                })
+                .map((cat) => {
+                  const tools = ALL_REGISTRY_TOOLS.filter((t) => {
+                    if (t.categoryId !== cat.id) return false;
+                    if (statusFilter !== 'all' && t.status !== statusFilter) return false;
+                    if (searchQuery.trim()) {
+                      const q = searchQuery.toLowerCase().trim();
+                      return t.name.toLowerCase().includes(q) || t.description.toLowerCase().includes(q);
+                    }
+                    return true;
+                  });
+                  return (
+                    <SuiteCard
+                      key={cat.id}
+                      category={cat}
+                      tools={tools}
+                      pinnedIds={pinnedIds}
+                      onTogglePin={handleTogglePin}
+                      currencySymbol={cleanSymbol}
+                    />
+                  );
+                })}
             </div>
           </div>
         ) : viewMode === 'grouped' ? (

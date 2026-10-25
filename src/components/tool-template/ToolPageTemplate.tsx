@@ -18,6 +18,8 @@ interface ToolPageTemplateProps {
   guideSection?: React.ReactNode;
   relatedSection?: React.ReactNode;
   copiedLink?: boolean;
+  showModeToggle?: boolean;
+  modeLabels?: { unit: string; campaign: string };
 }
 
 export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
@@ -35,6 +37,8 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   guideSection,
   relatedSection,
   copiedLink = false,
+  showModeToggle = true,
+  modeLabels = { unit: 'Per Order', campaign: 'Campaign Totals' },
 }) => {
   const [showMobileMenu, setShowMobileMenu] = useState<boolean>(false);
 
@@ -83,30 +87,32 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           {/* Title Row Actions */}
           <div className="flex items-center gap-2 shrink-0">
             {/* Mode Toggle (Segmented Control matching Home) */}
-            <div className="hidden sm:inline-flex p-1 rounded-full bg-[var(--surface-2)] border border-[var(--line)] font-mono text-xs font-bold gap-1">
-              <button
-                type="button"
-                onClick={() => onModeChange('unit-order')}
-                className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
-                  mode === 'unit-order'
-                    ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
-                    : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
-                }`}
-              >
-                Per Order
-              </button>
-              <button
-                type="button"
-                onClick={() => onModeChange('total-campaign')}
-                className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
-                  mode === 'total-campaign'
-                    ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
-                    : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
-                }`}
-              >
-                Campaign Totals
-              </button>
-            </div>
+            {showModeToggle && (
+              <div className="hidden sm:inline-flex p-1 rounded-full bg-[var(--surface-2)] border border-[var(--line)] font-mono text-xs font-bold gap-1">
+                <button
+                  type="button"
+                  onClick={() => onModeChange('unit-order')}
+                  className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                    mode === 'unit-order'
+                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  {modeLabels.unit}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onModeChange('total-campaign')}
+                  className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                    mode === 'total-campaign'
+                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  {modeLabels.campaign}
+                </button>
+              </div>
+            )}
 
             {/* Desktop Reset & Share */}
             <div className="hidden sm:flex items-center gap-1.5 font-mono text-xs">
@@ -173,30 +179,32 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
         </section>
 
         {/* Mobile Full-Width Segmented Mode Switcher */}
-        <div className="sm:hidden w-full p-1 rounded-[14px] bg-[var(--surface-2)] border border-[var(--line)] flex font-mono text-xs font-bold gap-1">
-          <button
-            type="button"
-            onClick={() => onModeChange('unit-order')}
-            className={`flex-1 py-2 rounded-[10px] transition-all cursor-pointer text-center ${
-              mode === 'unit-order'
-                ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
-                : 'text-[var(--ink-2)]'
-            }`}
-          >
-            Per Order
-          </button>
-          <button
-            type="button"
-            onClick={() => onModeChange('total-campaign')}
-            className={`flex-1 py-2 rounded-[10px] transition-all cursor-pointer text-center ${
-              mode === 'total-campaign'
-                ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
-                : 'text-[var(--ink-2)]'
-            }`}
-          >
-            Campaign Totals
-          </button>
-        </div>
+        {showModeToggle && (
+          <div className="sm:hidden w-full p-1 rounded-[14px] bg-[var(--surface-2)] border border-[var(--line)] flex font-mono text-xs font-bold gap-1">
+            <button
+              type="button"
+              onClick={() => onModeChange('unit-order')}
+              className={`flex-1 py-2 rounded-[10px] transition-all cursor-pointer text-center ${
+                mode === 'unit-order'
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  : 'text-[var(--ink-2)]'
+              }`}
+            >
+              {modeLabels.unit}
+            </button>
+            <button
+              type="button"
+              onClick={() => onModeChange('total-campaign')}
+              className={`flex-1 py-2 rounded-[10px] transition-all cursor-pointer text-center ${
+                mode === 'total-campaign'
+                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  : 'text-[var(--ink-2)]'
+              }`}
+            >
+              {modeLabels.campaign}
+            </button>
+          </div>
+        )}
 
         {/* Unified Preset Controls Row */}
         {presetRow}

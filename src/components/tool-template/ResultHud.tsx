@@ -55,14 +55,15 @@ export const ResultHud: React.FC<ResultHudProps> = ({ derived, currencySymbol = 
             <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
               NET / ORDER
             </span>
-            <span className={`font-mono font-black text-[21px] leading-none tabular-nums tracking-tight ${profitColor}`}>
-              {formattedProfit}
-            </span>
+            <div className="flex items-baseline gap-2">
+              <span className={`font-mono font-black text-[21px] leading-none tabular-nums tracking-tight ${profitColor}`}>
+                {formattedProfit}
+              </span>
+              <span className={`font-mono text-[11px] font-bold uppercase tracking-wider ${profitColor}`}>
+                {statusText}
+              </span>
+            </div>
           </div>
-
-          <span className={`hidden min-[360px]:inline-block font-mono text-[11px] font-bold uppercase tracking-wider ${profitColor}`}>
-            {statusText}
-          </span>
         </div>
 
         {/* Right: BE ROAS & POAS mini stats + Expand Button */}

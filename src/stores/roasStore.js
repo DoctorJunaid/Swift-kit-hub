@@ -72,12 +72,53 @@ export const BUSINESS_MODEL_PRESETS = [
 export const SAMPLE_DATA_PRESETS = [
   {
     id: 'dtc-high',
-    name: 'High-Margin DTC',
+    name: 'Shopify DTC',
     shortTag: '$65 AOV · $24 CPA',
     aov: 65.00,
     cpa: 24.00,
     cogs: 13.00,
     ship: 5.00,
+    modelId: 'shopify-dtc',
+  },
+  {
+    id: 'tiktok-viral',
+    name: 'TikTok Shop',
+    shortTag: '$32 AOV · $12 CPA',
+    aov: 32.00,
+    cpa: 12.00,
+    cogs: 8.00,
+    ship: 3.50,
+    modelId: 'tiktok-shop-us',
+  },
+  {
+    id: 'amazon-fba',
+    name: 'Amazon FBA',
+    shortTag: '$58 AOV · $18 CPA',
+    aov: 58.00,
+    cpa: 18.00,
+    cogs: 14.50,
+    ship: 4.50,
+    modelId: 'amazon-fba',
+  },
+  {
+    id: 'saas-digital',
+    name: 'Digital SaaS',
+    shortTag: '$49 AOV · $15 CPA',
+    aov: 49.00,
+    cpa: 15.00,
+    cogs: 2.00,
+    ship: 0.00,
+    modelId: 'saas-digital',
+  },
+  {
+    id: 'dropship-direct',
+    name: 'Dropshipping',
+    shortTag: '$29 AOV · $14 CPA',
+    aov: 29.00,
+    cpa: 14.00,
+    cogs: 9.00,
+    ship: 3.50,
+    modelId: 'dropshipping',
   },
   {
     id: 'beauty',
@@ -87,6 +128,7 @@ export const SAMPLE_DATA_PRESETS = [
     cpa: 22.00,
     cogs: 9.50,
     ship: 4.80,
+    modelId: 'shopify-dtc',
   },
   {
     id: 'fashion',
@@ -96,24 +138,27 @@ export const SAMPLE_DATA_PRESETS = [
     cpa: 30.00,
     cogs: 21.00,
     ship: 6.50,
+    modelId: 'shopify-dtc',
   },
   {
     id: 'supplements',
-    name: 'Health & Wellness',
+    name: 'Health Supplements',
     shortTag: '$84 AOV · $36 CPA',
     aov: 84.00,
     cpa: 36.00,
     cogs: 16.00,
     ship: 6.00,
+    modelId: 'shopify-dtc',
   },
   {
     id: 'electronics',
-    name: 'Electronics & Tech',
+    name: 'Consumer Tech',
     shortTag: '$129 AOV · $45 CPA',
     aov: 129.00,
     cpa: 45.00,
     cogs: 52.00,
     ship: 7.50,
+    modelId: 'amazon-fba',
   },
 ];
 
@@ -339,12 +384,25 @@ class RoasStore {
     const preset = BUSINESS_MODEL_PRESETS.find((p) => p.id === id);
     if (!preset) return;
 
-    this.setMultipleInputs({
+    // Automatically synchronize the matching sample scenario to prevent pill/dropdown conflicts
+    const matchingSample = SAMPLE_DATA_PRESETS.find((s) => s.modelId === preset.id);
+
+    const update = {
       activeModelPresetId: preset.id,
       feePercent: preset.feePercent,
       feeFixed: preset.feeFixed,
       refundPercent: preset.refundPercent,
-    });
+    };
+
+    if (matchingSample) {
+      update.activeSampleDataId = matchingSample.id;
+      update.aov = matchingSample.aov;
+      update.cpa = matchingSample.cpa;
+      update.cogs = matchingSample.cogs;
+      update.ship = matchingSample.ship;
+    }
+
+    this.setMultipleInputs(update);
   }
 
   applySampleData(sampleId) {
@@ -352,13 +410,26 @@ class RoasStore {
     const sample = SAMPLE_DATA_PRESETS.find((s) => s.id === id);
     if (!sample) return;
 
-    this.setMultipleInputs({
+    const update = {
       activeSampleDataId: sample.id,
       aov: sample.aov,
       cpa: sample.cpa,
       cogs: sample.cogs,
       ship: sample.ship,
-    });
+    };
+
+    // If sample has a mapped business model, synchronize the fee model pill immediately
+    if (sample.modelId) {
+      const model = BUSINESS_MODEL_PRESETS.find((p) => p.id === sample.modelId);
+      if (model) {
+        update.activeModelPresetId = model.id;
+        update.feePercent = model.feePercent;
+        update.feeFixed = model.feeFixed;
+        update.refundPercent = model.refundPercent;
+      }
+    }
+
+    this.setMultipleInputs(update);
   }
 
   resetToDefaults() {

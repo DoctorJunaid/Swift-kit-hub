@@ -1,11 +1,10 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   BUSINESS_MODEL_PRESETS,
   SAMPLE_DATA_PRESETS,
   BusinessModelPreset,
-  SampleDataPreset,
 } from '../../stores/roasStore';
-import { ShoppingBag, Video, Package, Zap, Truck, Info, ChevronDown, Check } from 'lucide-react';
+import { ShoppingBag, Video, Package, Zap, Truck, Info, Check } from 'lucide-react';
 
 interface PresetRowProps {
   activeModelId: string;
@@ -20,24 +19,9 @@ export const PresetRow: React.FC<PresetRowProps> = ({
   onSelectModel,
   onSelectSample,
 }) => {
-  const [showSampleDropdown, setShowSampleDropdown] = useState<boolean>(false);
   const [selectedInfoPreset, setSelectedInfoPreset] = useState<BusinessModelPreset | null>(null);
-  const sampleDropdownRef = useRef<HTMLDivElement>(null);
 
-  // Close sample dropdown on outside click
-  useEffect(() => {
-    const handleOutsideClick = (e: MouseEvent) => {
-      if (sampleDropdownRef.current && !sampleDropdownRef.current.contains(e.target as Node)) {
-        setShowSampleDropdown(false);
-      }
-    };
-    if (showSampleDropdown) {
-      document.addEventListener('mousedown', handleOutsideClick);
-    }
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
-  }, [showSampleDropdown]);
-
-  const getModelIcon = (id: string) => {
+  const getModelIcon = (id?: string) => {
     switch (id) {
       case 'shopify-dtc':
         return <ShoppingBag className="w-3.5 h-3.5" />;
@@ -54,18 +38,22 @@ export const PresetRow: React.FC<PresetRowProps> = ({
     }
   };
 
-  const activeSample = SAMPLE_DATA_PRESETS.find((s) => s.id === activeSampleId) || SAMPLE_DATA_PRESETS[0];
+  const activePreset = SAMPLE_DATA_PRESETS.find((s) => s.id === activeSampleId) || SAMPLE_DATA_PRESETS[0];
+  const activeModel = BUSINESS_MODEL_PRESETS.find((m) => m.id === (activePreset.modelId || activeModelId)) || BUSINESS_MODEL_PRESETS[0];
 
   return (
     <div className="w-full flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--line)]">
-      {/* Left: Horizontal Fees Preset Chips matching Home Page */}
+      {/* Horizontal Unified Preset Pills - Full width on mobile, no conflicting dropdown */}
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-0.5 flex-1 min-w-0">
         <span className="text-[11px] font-mono font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] shrink-0 hidden md:inline mr-1">
-          FEE MODEL:
+          INDUSTRY PRESET:
         </span>
 
-        {BUSINESS_MODEL_PRESETS.map((preset) => {
-          const isActive = preset.id === activeModelId;
+        {SAMPLE_DATA_PRESETS.map((preset) => {
+          const isActive = preset.id === activeSampleId;
+          const model = BUSINESS_MODEL_PRESETS.find((m) => m.id === preset.modelId) || BUSINESS_MODEL_PRESETS[0];
+          const aovTag = preset.shortTag?.split(' · ')[0] || `$${preset.aov} AOV`;
+
           return (
             <div key={preset.id} className="relative inline-flex items-center shrink-0 z-10">
               <button
@@ -73,18 +61,24 @@ export const PresetRow: React.FC<PresetRowProps> = ({
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  onSelectModel(preset.id);
+                  onSelectSample(preset.id);
+                  if (preset.modelId) {
+                    onSelectModel(preset.modelId);
+                  }
                 }}
                 className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#111113] text-[#FFC21A] border border-[#111113] shadow-xs'
-                    : 'bg-[var(--surface)] text-[var(--ink-2)] border border-[var(--line)] hover:border-[var(--ink)] hover:text-[var(--ink)]'
+                    ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
+                    : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
                 }`}
               >
-                <span className={isActive ? 'text-[#FFC21A]' : 'text-[var(--ink-3)]'}>
-                  {getModelIcon(preset.id)}
+                <span className={isActive ? 'text-[#FFC21A]' : 'text-[var(--ink)]'}>
+                  {getModelIcon(preset.modelId)}
                 </span>
-                <span>{preset.shortName}</span>
+                <span>{preset.name}</span>
+                <span className={`text-[10px] font-mono ${isActive ? 'text-[#FFC21A]/80' : 'text-[var(--ink-3)]'}`}>
+                  ({aovTag})
+                </span>
               </button>
 
               {isActive && (
@@ -93,13 +87,13 @@ export const PresetRow: React.FC<PresetRowProps> = ({
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    setSelectedInfoPreset(preset);
+                    setSelectedInfoPreset(model);
                   }}
                   className="w-5 h-5 -ml-2 mr-1 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors cursor-pointer"
-                  title="View fee audit & schedule details"
-                  aria-label={`View ${preset.name} details`}
+                  title={`View ${model.name} platform fee schedule & details`}
+                  aria-label={`View ${model.name} details`}
                 >
-                  <Info className="w-2.5 h-2.5" />
+                  <Info className="w-2.5 h-2.5 text-[#FFC21A]" />
                 </button>
               )}
             </div>
@@ -107,48 +101,12 @@ export const PresetRow: React.FC<PresetRowProps> = ({
         })}
       </div>
 
-      {/* Right: Sample Data Dropdown */}
-      <div className="relative self-end sm:self-auto shrink-0" ref={sampleDropdownRef}>
-        <button
-          type="button"
-          onClick={() => setShowSampleDropdown(!showSampleDropdown)}
-          className="inline-flex items-center gap-2 h-9 px-3.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold hover:border-[#FFC21A] transition-all cursor-pointer shadow-2xs"
-          aria-expanded={showSampleDropdown}
-          aria-haspopup="listbox"
-        >
-          <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">SAMPLE:</span>
-          <span className="font-bold truncate max-w-[130px] sm:max-w-[150px]">{activeSample.name}</span>
-          <ChevronDown className="w-3.5 h-3.5 text-[var(--ink-3)]" />
-        </button>
-
-        {showSampleDropdown && (
-          <div className="absolute right-0 top-full mt-1.5 w-64 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] shadow-xl p-1.5 z-50 text-left animate-in fade-in zoom-in-95 duration-100">
-            <div className="px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-3)] border-b border-[var(--line)] mb-1">
-              Sample Industry Scenarios
-            </div>
-            {SAMPLE_DATA_PRESETS.map((sample) => (
-              <button
-                key={sample.id}
-                type="button"
-                onClick={() => {
-                  onSelectSample(sample.id);
-                  setShowSampleDropdown(false);
-                }}
-                className={`w-full flex items-center justify-between p-2 rounded-[10px] text-xs transition-colors cursor-pointer ${
-                  sample.id === activeSampleId
-                    ? 'bg-[#111113] text-[#FFC21A] font-bold'
-                    : 'text-[var(--ink-2)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]'
-                }`}
-              >
-                <div>
-                  <div className="font-semibold">{sample.name}</div>
-                  <div className={`text-[10px] font-mono ${sample.id === activeSampleId ? 'text-[#FFC21A]/70' : 'text-[var(--ink-3)]'}`}>{sample.shortTag}</div>
-                </div>
-                {sample.id === activeSampleId && <Check className="w-3.5 h-3.5 text-[#FFC21A]" />}
-              </button>
-            ))}
-          </div>
-        )}
+      {/* Desktop Only: Clean Static Fee Schedule Badge (Hidden on mobile so pills get 100% width) */}
+      <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold shrink-0">
+        <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">PLATFORM FEE:</span>
+        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+          {activeModel.feePercent}% + ${activeModel.feeFixed.toFixed(2)}
+        </span>
       </div>
 
       {/* Fee Model Info Modal Popover */}
@@ -171,14 +129,14 @@ export const PresetRow: React.FC<PresetRowProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedInfoPreset(null)}
-                className="w-7 h-7 rounded-full bg-[var(--surface-2)] text-[var(--ink-2)] hover:text-[var(--ink)] flex items-center justify-center cursor-pointer"
+                className="w-7 h-7 rounded-full bg-[var(--surface-2)] text-[var(--ink-2)] hover:text-[var(--ink)] flex items-center justify-center cursor-pointer font-bold"
               >
                 ✕
               </button>
             </div>
 
             <p className="text-xs text-[var(--ink-2)] mb-3 leading-relaxed">
-              {selectedInfoPreset.description}
+              {selectedInfoPreset.scope}
             </p>
 
             <div className="p-3 rounded-[12px] bg-[var(--surface-2)] border border-[var(--line)] space-y-1.5 font-mono text-xs mb-4">
@@ -187,17 +145,21 @@ export const PresetRow: React.FC<PresetRowProps> = ({
                 <span className="font-bold text-[var(--ink)]">{selectedInfoPreset.feePercent}% + ${selectedInfoPreset.feeFixed.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[var(--ink-3)]">Marketplace Referral:</span>
-                <span className="font-bold text-[var(--ink)]">{selectedInfoPreset.referralPercent}%</span>
-              </div>
-              <div className="flex justify-between">
                 <span className="text-[var(--ink-3)]">Refund Reserve:</span>
                 <span className="font-bold text-[var(--ink)]">{selectedInfoPreset.refundPercent}%</span>
               </div>
-              <div className="flex justify-between pt-1 border-t border-[var(--line)] text-[11px]">
-                <span className="text-[var(--ink-3)]">Fee Scope:</span>
-                <span className="text-[var(--ink-2)]">{selectedInfoPreset.feeScope}</span>
-              </div>
+              {selectedInfoPreset.includedFees && (
+                <div className="pt-1.5 border-t border-[var(--line)] text-[11px]">
+                  <span className="text-[var(--ink-3)] block font-bold mb-0.5">Included Fees:</span>
+                  <span className="text-[var(--ink-2)] block">{selectedInfoPreset.includedFees}</span>
+                </div>
+              )}
+              {selectedInfoPreset.excludedFees && (
+                <div className="pt-1 border-t border-[var(--line)] text-[11px]">
+                  <span className="text-[var(--ink-3)] block font-bold mb-0.5">Excluded Overhead:</span>
+                  <span className="text-[var(--ink-2)] block">{selectedInfoPreset.excludedFees}</span>
+                </div>
+              )}
             </div>
 
             <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-3)]">
@@ -205,7 +167,7 @@ export const PresetRow: React.FC<PresetRowProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedInfoPreset(null)}
-                className="px-3 py-1.5 rounded-full bg-[#111113] text-white font-semibold cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-[#111113] text-[#FFC21A] font-bold cursor-pointer hover:bg-black transition-colors"
               >
                 Done
               </button>

@@ -699,14 +699,15 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
             <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
               NET PROFIT
             </span>
-            <span className={`font-mono font-black text-[21px] leading-none tabular-nums tracking-tight ${profitColor}`}>
-              {formatCurrency(metrics.netProfit, currencySymbol)}
-            </span>
+            <div className="flex items-baseline gap-2">
+              <span className={`font-mono font-black text-[21px] leading-none tabular-nums tracking-tight ${profitColor}`}>
+                {formatCurrency(metrics.netProfit, currencySymbol)}
+              </span>
+              <span className={`font-mono text-[11px] font-bold uppercase tracking-wider ${profitColor}`}>
+                {statusText}
+              </span>
+            </div>
           </div>
-
-          <span className={`hidden min-[360px]:inline-block font-mono text-[11px] font-bold uppercase tracking-wider ${profitColor}`}>
-            {statusText}
-          </span>
         </div>
 
         <div className="flex items-center gap-2 text-right shrink-0">
@@ -759,34 +760,38 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
 
   // Preset Row Component
   const presetRow = (
-    <div className="flex flex-wrap items-center justify-between gap-3 text-left">
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full">
-        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink-3)] shrink-0">
+    <div className="w-full flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--line)]">
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-0.5 flex-1 min-w-0">
+        <span className="text-[11px] font-mono font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] shrink-0 hidden md:inline mr-1">
           NICHE PRESET:
         </span>
-        <div className="inline-flex items-center gap-1.5 p-1 rounded-full bg-[var(--surface-2)] border border-[var(--line)]">
-          {META_NICHE_PRESETS.map((p) => {
-            const isSelected = activePreset === p.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => handleApplyPreset(p)}
-                className={`px-3 py-1.5 rounded-full font-mono text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                  isSelected
-                    ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
-                    : 'text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-white/50'
-                }`}
-              >
-                {p.name} (${p.cpm} CPM)
-              </button>
-            );
-          })}
-        </div>
+        {META_NICHE_PRESETS.map((p) => {
+          const isSelected = activePreset === p.id;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => handleApplyPreset(p)}
+              className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
+                isSelected
+                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
+                  : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
+              }`}
+            >
+              <span>{p.name}</span>
+              <span className={`text-[10px] font-mono ${isSelected ? 'text-[#FFC21A]/80' : 'text-[var(--ink-3)]'}`}>
+                (${p.cpm} CPM)
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      <div className="font-mono text-[11px] text-[var(--ink-3)] hidden sm:block">
-        Realized Discount: <strong className="text-[var(--ink)]">−{attributionDiscount}% Overlap</strong>
+      <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold shrink-0">
+        <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">ATTRIBUTION:</span>
+        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+          −{attributionDiscount}% Haircut
+        </span>
       </div>
     </div>
   );
@@ -997,6 +1002,7 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
     <ToolPageTemplate
       route={route}
       mode={mode === 'budget-metrics' ? 'unit-order' : 'total-campaign'}
+      modeLabels={{ unit: 'Spend & CPM', campaign: 'Direct Orders' }}
       onModeChange={(m) => setMode(m === 'unit-order' ? 'budget-metrics' : 'direct-orders')}
       onReset={handleReset}
       onShare={handleCopyLink}
