@@ -95,33 +95,584 @@ const getToolTheme = (index: number) => {
   return TOOL_PALETTES[index % TOOL_PALETTES.length];
 };
 
-const getToolKicker = (tool: ToolItem, index: number) => {
+const getToolKicker = (tool: ToolItem, index: number, categoryId?: string) => {
   const id = tool.id.toLowerCase();
-  if (id.includes('compress')) return 'LOSSLESS COMPRESS';
-  if (id.includes('resiz') && !id.includes('social')) return 'BATCH DIMENSIONS';
-  if (id.includes('webp')) return 'NEXT-GEN WEBP';
-  if (id.includes('png') || id.includes('convert')) return 'FORMAT CONVERTER';
-  if (id.includes('crop')) return 'PRECISION CROP';
-  if (id.includes('social')) return 'OMNICHANNEL SIZES';
-  if (id.includes('roas')) return 'ROAS MULTIPLIER';
-  if (id.includes('margin') || id.includes('break-even')) return 'MARGIN DEFENSE';
-  if (id.includes('cpm') || id.includes('cpc') || id.includes('ctr')) return 'ACQUISITION METRICS';
-  if (id.includes('tiktok')) return 'TIKTOK ENGINE';
-  if (id.includes('etsy')) return 'ETSY COMMERCE';
-  if (id.includes('shopify')) return 'SHOPIFY STORE';
-  if (id.includes('stripe')) return 'PAYMENT NETTING';
-  if (id.includes('pdf')) return 'PDF PROCESSOR';
-  if (id.includes('json') || id.includes('code')) return 'DEV COMPILER';
+  const cat = (categoryId || '').toLowerCase();
+
+  // 1. PDF & Document Suite
+  if (id === 'merge-split-pdf') return 'MULTI-FILE MERGE';
+  if (id === 'compress-pdf') return 'PDF SHRINK ENGINE';
+  if (id === 'rotate-reorder-pdf') return 'PAGE REORDER & ROTATE';
+  if (id === 'edit-pdf-online') return 'BROWSER PDF EDITOR';
+  if (id === 'sign-pdf') return 'E-SIGNATURE CANVAS';
+  if (id === 'image-to-pdf') return 'IMAGES TO PDF COMPILER';
+  if (id === 'pdf-to-images') return 'PDF PAGE EXTRACTION';
+
+  // 2. SEO & Web Suite
+  if (id === 'serp-preview') return 'GOOGLE SERP SIMULATOR';
+  if (id === 'open-graph-preview') return 'SOCIAL CARD INSPECTOR';
+  if (id === 'meta-tag-checker') return 'META & SEO AUDITOR';
+  if (id === 'robots-txt-validator') return 'CRAWLER COMPLIANCE';
+  if (id === 'sitemap-xml-validator') return 'SITEMAP VALIDATOR';
+  if (id === 'utm-link-builder') return 'CAMPAIGN TRACKING';
+  if (id === 'website-status-checker') return 'HTTP CODE DIAGNOSTICS';
+
+  // 3. Developer Utilities
+  if (id === 'json-formatter') return 'JSON SYNTAX VALIDATOR';
+  if (id === 'base64-converter') return 'BASE64 DATA ENCODER';
+  if (id === 'url-encoder') return 'URI ENCODING ENGINE';
+  if (id === 'unix-timestamp') return 'EPOCH CONVERTER';
+  if (id === 'uuid-generator') return 'RFC4122 V4 GENERATOR';
+  if (id === 'regex-tester') return 'REGEX EXPRESSION TEST';
+  if (id === 'jwt-decoder') return 'JWT PAYLOAD DECODER';
+
+  // 4. Image & Media Tools
+  if (id === 'image-compressor') return 'LOSSLESS COMPRESS';
+  if (id === 'image-resizer') return 'BATCH DIMENSIONS';
+  if (id === 'jpg-to-webp') return 'NEXT-GEN WEBP';
+  if (id === 'png-to-jpg') return 'ALPHA CONVERTER';
+  if (id === 'image-cropper') return 'PRECISION CROP';
+  if (id === 'social-media-resizer') return 'OMNICHANNEL SIZES';
+
+  // 5. Text & Writing Suite
+  if (id === 'word-counter') return 'READING SPEED & METRICS';
+  if (id === 'case-converter') return 'TYPOGRAPHIC CASE SHIFT';
+  if (id === 'duplicate-line-remover') return 'DEDUPLICATION CLEANER';
+  if (id === 'text-diff-checker') return 'SIDE-BY-SIDE DIFF';
+  if (id === 'url-slug-generator') return 'SEO URL NORMALIZER';
+  if (id === 'whitespace-cleaner') return 'WHITESPACE SANITIZER';
+
+  // 6. Generic Generators & Converters
+  if (id === 'qr-code-generator') return 'VECTOR QR MAKER';
+  if (id === 'password-generator') return 'ENTROPY VAULT KEY';
+  if (id === 'color-code-converter') return 'HEX / RGB / HSL MATRIX';
+  if (id === 'css-gradient-generator') return 'CSS GRADIENT BUILDER';
+  if (id === 'lorem-ipsum-generator') return 'TYPOGRAPHY FILLER';
+  if (id === 'random-number-generator') return 'SECURE RNG ENGINE';
+  if (id === 'css-box-shadow') return 'LAYERED ELEVATION';
+
+  // 7. Social Media
+  if (id === 'engagement-rate') return 'BLENDED ENGAGEMENT';
+  if (id === 'tiktok-engagement') return 'TIKTOK ALGORITHM RATE';
+  if (id === 'youtube-engagement') return 'YOUTUBE AUDIENCE METRIC';
+  if (id === 'caption-counter') return 'CHARACTER LIMIT CHECK';
+  if (id === 'video-aspect-ratio') return 'CANVAS RATIO CALCULATOR';
+
+  // 8. Everyday Calculators
+  if (id === 'percentage-calculator') return 'PERCENTAGE SOLVER';
+  if (id === 'discount-calculator') return 'DISCOUNT & SALES TAX';
+  if (id === 'age-calculator') return 'EXACT CHRONO AGE';
+  if (id === 'date-difference') return 'CALENDAR DURATION';
+  if (id === 'unit-converter') return 'METRIC / IMPERIAL';
+  if (id === 'tip-calculator') return 'BILL SPLIT & GRATUITY';
+  if (id === 'compound-interest') return 'WEALTH PROJECTION';
+
+  // 9. Marketing & Advertising Suite
+  if (id === 'roas-calculator') return 'ROAS MULTIPLIER';
+  if (id === 'break-even-roas') return 'MARGIN DEFENSE';
+  if (id === 'cpm-cpc-ctr') return 'ACQUISITION METRICS';
+  if (id === 'product-margin-mkt') return 'GROSS PROFIT MATRIX';
+  if (id === 'cpa-cost-per-lead') return 'ACQUISITION COST';
+  if (id === 'ad-budget-forecast') return 'BLENDED TRAFFIC MODEL';
+  if (id === 'tiktok-ads-performance') return 'TIKTOK ADS ENGINE';
+  if (id === 'meta-ads-profit') return 'META AD PROFIT';
+
+  // 10. E-commerce & Shopify Suite
+  if (id === 'product-margin') return 'MARGIN & MARKUP';
+  if (id === 'shopify-fee') return 'SHOPIFY STORE';
+  if (id === 'tiktok-shop-us') return 'TIKTOK US COMMERCE';
+  if (id === 'tiktok-shop-uk') return 'TIKTOK UK COMMERCE';
+  if (id === 'etsy-fee') return 'ETSY COMMERCE';
+  if (id === 'stripe-fee') return 'PAYMENT NETTING';
+  if (id === 'lemon-vs-gumroad') return 'COMMERCE CHECKOUT';
+  if (id === 'paypal-fee') return 'MERCHANT NETTING';
+  if (id === 'dropshipping-profit') return 'DROPSHIP MARGIN';
+  if (id === 'tiktok-affiliate') return 'AFFILIATE PAYOUT';
+  if (id === 'shipping-cost-fee') return 'CARRIER FULFILLMENT';
+  if (id === 'discount-sale-price') return 'MARKDOWN PROMOTIONS';
+
+  // Heuristic fallbacks
+  if (cat.includes('pdf')) return 'PDF PROCESSOR';
+  if (cat.includes('seo')) return 'SEO AUDITOR';
+  if (cat.includes('dev')) return 'DEV UTILITY';
+  if (cat.includes('text')) return 'TEXT PROCESSOR';
+  if (cat.includes('image')) return 'IMAGE ENGINE';
+
   return TOOL_PALETTES[index % TOOL_PALETTES.length].kicker;
+};
+
+// =========================================================================
+// CONTEXTUAL CTA LABELS FOR ALL SUITES & TOOLS (AVOIDS GENERIC "CALCULATOR")
+// =========================================================================
+export const getToolCtaLabel = (tool: ToolItem, categoryId?: string): string => {
+  const id = tool.id.toLowerCase();
+  const name = tool.name.toLowerCase();
+
+  const ID_MAP: Record<string, string> = {
+    // PDF & Document Tools
+    'edit-pdf-online': 'Edit PDF Online',
+    'sign-pdf': 'Sign PDF Online',
+    'merge-split-pdf': 'Merge & Split PDFs',
+    'compress-pdf': 'Compress PDF File',
+    'rotate-reorder-pdf': 'Organize & Rotate Pages',
+    'image-to-pdf': 'Convert Images to PDF',
+    'pdf-to-images': 'Extract PDF to Images',
+
+    // SEO & Website Tools
+    'serp-preview': 'Preview SERP Snippet',
+    'open-graph-preview': 'Preview Social Cards',
+    'meta-tag-checker': 'Generate & Check Tags',
+    'robots-txt-validator': 'Validate Robots.txt',
+    'sitemap-xml-validator': 'Validate Sitemap XML',
+    'utm-link-builder': 'Build Campaign Links',
+    'website-status-checker': 'Check HTTP Status',
+
+    // Image & Media Tools
+    'image-compressor': 'Compress Images',
+    'image-resizer': 'Resize Images',
+    'jpg-to-webp': 'Convert to WebP',
+    'png-to-jpg': 'Convert to JPG',
+    'image-cropper': 'Crop Images',
+    'social-media-resizer': 'Resize for Socials',
+
+    // Developer Utilities
+    'json-formatter': 'Format & Validate JSON',
+    'base64-converter': 'Encode / Decode Base64',
+    'url-encoder': 'Encode / Decode URL',
+    'unix-timestamp': 'Convert Unix Timestamp',
+    'uuid-generator': 'Generate UUIDs',
+    'regex-tester': 'Test Regex Pattern',
+    'jwt-decoder': 'Decode JWT Token',
+
+    // Social Media Utilities
+    'engagement-rate': 'Calculate Engagement Rate',
+    'tiktok-engagement': 'Calculate TikTok Engagement',
+    'youtube-engagement': 'Calculate YouTube Engagement',
+    'caption-counter': 'Count Caption Characters',
+    'video-aspect-ratio': 'Calculate Aspect Ratio',
+
+    // Everyday Calculators
+    'percentage-calculator': 'Calculate Percentage',
+    'discount-calculator': 'Calculate Discount & Tax',
+    'age-calculator': 'Calculate Exact Age',
+    'date-difference': 'Calculate Date Difference',
+    'unit-converter': 'Convert Measurement Units',
+    'tip-calculator': 'Calculate Tip & Bill Split',
+    'compound-interest': 'Calculate Compound Interest',
+
+    // Text & Writing Utilities
+    'word-counter': 'Count Words & Reading Time',
+    'case-converter': 'Convert Text Case',
+    'duplicate-line-remover': 'Remove Duplicate Lines',
+    'text-diff-checker': 'Compare Text Differences',
+    'url-slug-generator': 'Generate URL Slug',
+    'whitespace-cleaner': 'Clean Whitespace & Breaks',
+
+    // Generic Generators & Converters
+    'qr-code-generator': 'Generate QR Code',
+    'password-generator': 'Generate Strong Password',
+    'color-code-converter': 'Convert Color Codes',
+    'css-gradient-generator': 'Generate CSS Gradient',
+    'lorem-ipsum-generator': 'Generate Placeholder Text',
+    'random-number-generator': 'Generate Random Numbers',
+    'css-box-shadow': 'Generate CSS Box-Shadow',
+
+    // Marketing & Advertising Calculators
+    'roas-calculator': 'Launch ROAS Calculator',
+    'break-even-roas': 'Calculate Break-Even ROAS',
+    'cpm-cpc-ctr': 'Calculate CPM, CPC & CTR',
+    'product-margin-mkt': 'Calculate Profit Margin',
+    'cpa-cost-per-lead': 'Calculate CPA & CPL',
+    'ad-budget-forecast': 'Model Ad Conversions',
+    'tiktok-ads-performance': 'Analyze TikTok Ads',
+    'meta-ads-profit': 'Calculate Meta Ad Profit',
+
+    // E-commerce & Shopify Calculators
+    'product-margin': 'Calculate Gross Margin',
+    'shopify-fee': 'Calculate Shopify Profit',
+    'tiktok-shop-us': 'Calculate TikTok US Fees',
+    'tiktok-shop-uk': 'Calculate TikTok UK Fees',
+    'etsy-fee': 'Calculate Etsy Seller Profit',
+    'stripe-fee': 'Calculate Stripe Fees',
+    'lemon-vs-gumroad': 'Compare Platform Fees',
+    'paypal-fee': 'Calculate PayPal Fees',
+    'dropshipping-profit': 'Calculate Dropship Margin',
+    'tiktok-affiliate': 'Calculate Creator Payout',
+    'shipping-cost-fee': 'Calculate Shipping Cost',
+    'discount-sale-price': 'Calculate Sale Price',
+  };
+
+  if (ID_MAP[id]) {
+    return ID_MAP[id];
+  }
+
+  // Fallbacks based on category or name heuristics
+  if (categoryId === 'pdf-document' || id.includes('pdf')) {
+    if (name.includes('edit')) return 'Edit PDF Online';
+    if (name.includes('sign')) return 'Sign PDF Online';
+    if (name.includes('merge') || name.includes('split')) return 'Merge & Split PDFs';
+    if (name.includes('compress')) return 'Compress PDF File';
+    if (name.includes('rotate') || name.includes('reorder')) return 'Organize & Rotate Pages';
+    return 'Open PDF Tool';
+  }
+
+  if (categoryId === 'image-media' || name.includes('image')) {
+    if (name.includes('compress')) return 'Compress Images';
+    if (name.includes('resiz')) return 'Resize Images';
+    if (name.includes('crop')) return 'Crop Images';
+    return 'Launch Image Tool';
+  }
+
+  if (categoryId === 'seo-website') {
+    if (name.includes('preview')) return 'Preview SEO Card';
+    if (name.includes('validator') || name.includes('checker')) return 'Validate Web Tags';
+    return 'Launch SEO Tool';
+  }
+
+  if (categoryId === 'developer-utilities') {
+    if (name.includes('format')) return 'Format & Clean Code';
+    if (name.includes('encode') || name.includes('decode')) return 'Encode / Decode Data';
+    return 'Launch Developer Tool';
+  }
+
+  if (categoryId === 'text-writing') {
+    if (name.includes('count')) return 'Count Words & Text';
+    if (name.includes('diff')) return 'Compare Text';
+    return 'Launch Text Utility';
+  }
+
+  if (categoryId === 'generators-converters') {
+    if (name.includes('generate')) return `Generate ${tool.name.replace(/Generator/i, '').trim() || 'Output'}`;
+    if (name.includes('convert')) return `Convert ${tool.name.replace(/Converter/i, '').trim() || 'Data'}`;
+    return 'Launch Generator';
+  }
+
+  if (name.includes('calculator')) return `Launch ${tool.name}`;
+
+  return `Open ${tool.name}`;
 };
 
 // =========================================================================
 // TACTILE 3D ILLUSTRATION COMPONENT FOR HIGH CTR & VISUAL DELIGHT
 // =========================================================================
-export const ToolArtwork: React.FC<{ toolId: string; categoryId: string }> = ({ toolId }) => {
+export const ToolArtwork: React.FC<{ toolId: string; categoryId: string }> = ({ toolId, categoryId }) => {
   const id = toolId.toLowerCase();
 
-  // 1. Image Compressor Online: 3D Hydraulic / Vise Press Squeezing Image with -85% KB Badge
+  // 1. PDF Suite Specialized 3D Visuals
+  if (id === 'merge-split-pdf') {
+    return (
+      <svg viewBox="0 0 240 140" fill="none" className="w-full h-32 sm:h-36 drop-shadow-xl overflow-visible">
+        <defs>
+          <radialGradient id={`pdfMgSh-${id}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={`pdfPage1-${id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="100%" stopColor="#f1f5f9" />
+          </linearGradient>
+          <linearGradient id={`pdfPage2-${id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="100%" stopColor="#e2e8f0" />
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="120" cy="126" rx="72" ry="12" fill={`url(#pdfMgSh-${id})`} className="transition-all duration-300 group-hover:opacity-40" />
+
+        {/* Left PDF Page */}
+        <g transform="translate(48, 30)">
+          <g className="transition-transform duration-300 ease-out group-hover:translate-x-2">
+            <path d="M0 16 L44 0 L74 18 L30 34 Z" fill={`url(#pdfPage1-${id})`} stroke="#cbd5e1" strokeWidth="1" />
+            <path d="M0 16 L30 34 L30 74 L0 56 Z" fill="#e2e8f0" />
+            <path d="M74 18 L30 34 L30 74 L74 58 Z" fill="#cbd5e1" />
+            <rect x="10" y="24" width="18" height="6" rx="2" fill="#ef4444" transform="skewY(18)" />
+            <line x1="10" y1="36" x2="26" y2="44" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
+            <line x1="10" y1="44" x2="24" y2="51" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
+          </g>
+        </g>
+
+        {/* Right PDF Page */}
+        <g transform="translate(118, 30)">
+          <g className="transition-transform duration-300 ease-out group-hover:-translate-x-2">
+            <path d="M0 16 L44 0 L74 18 L30 34 Z" fill={`url(#pdfPage2-${id})`} stroke="#cbd5e1" strokeWidth="1" />
+            <path d="M0 16 L30 34 L30 74 L0 56 Z" fill="#cbd5e1" />
+            <path d="M74 18 L30 34 L30 74 L74 58 Z" fill="#94a3b8" />
+            <rect x="10" y="24" width="18" height="6" rx="2" fill="#ef4444" transform="skewY(18)" />
+            <line x1="10" y1="36" x2="26" y2="44" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
+            <line x1="10" y1="44" x2="24" y2="51" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
+          </g>
+        </g>
+
+        {/* Center Merge Node with Brand Yellow Accent */}
+        <g transform="translate(106, 48)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-125">
+            <circle cx="14" cy="14" r="14" fill="#FFC21A" stroke="#ffffff" strokeWidth="2" />
+            <path d="M9 14 L19 14 M14 9 L14 19" stroke="#111113" strokeWidth="2.5" strokeLinecap="round" />
+          </g>
+        </g>
+
+        {/* Floating MERGED Tag */}
+        <g transform="translate(148, 18)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-translate-y-1">
+            <rect x="0" y="0" width="62" height="22" rx="11" fill="#111113" stroke="#FFC21A" strokeWidth="1.2" />
+            <text x="31" y="15" textAnchor="middle" fill="#FFC21A" fontSize="9" fontWeight="900">MERGE 1:1</text>
+          </g>
+        </g>
+      </svg>
+    );
+  }
+
+  if (id === 'rotate-reorder-pdf') {
+    return (
+      <svg viewBox="0 0 240 140" fill="none" className="w-full h-32 sm:h-36 drop-shadow-xl overflow-visible">
+        <defs>
+          <radialGradient id={`pdfRotSh-${id}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="120" cy="126" rx="72" ry="12" fill={`url(#pdfRotSh-${id})`} className="transition-all duration-300 group-hover:opacity-40" />
+
+        {/* Behind Page (Page 2) */}
+        <g transform="translate(100, 24)">
+          <path d="M0 16 L50 0 L82 18 L32 34 Z" fill="#cbd5e1" stroke="#94a3b8" strokeWidth="1" />
+          <path d="M0 16 L32 34 L32 76 L0 58 Z" fill="#94a3b8" />
+          <path d="M82 18 L32 34 L32 76 L82 60 Z" fill="#64748b" />
+          <circle cx="20" cy="38" r="6" fill="#475569" />
+          <text x="20" y="41" textAnchor="middle" fill="#ffffff" fontSize="7" fontWeight="bold">2</text>
+        </g>
+
+        {/* Foreground Page (Page 1) with Rotate Interaction */}
+        <g transform="translate(56, 32)">
+          <g className="transition-transform duration-500 ease-out group-hover:rotate-6 group-hover:-translate-y-1" style={{ transformOrigin: '40px 45px' }}>
+            <path d="M0 16 L50 0 L82 18 L32 34 Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+            <path d="M0 16 L32 34 L32 76 L0 58 Z" fill="#f1f5f9" />
+            <path d="M82 18 L32 34 L32 76 L82 60 Z" fill="#e2e8f0" />
+            <rect x="8" y="24" width="22" height="7" rx="2" fill="#ef4444" transform="skewY(18)" />
+            <circle cx="20" cy="40" r="7" fill="#ef4444" />
+            <text x="20" y="43" textAnchor="middle" fill="#ffffff" fontSize="8" fontWeight="bold">1</text>
+            <line x1="12" y1="52" x2="28" y2="60" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
+            <line x1="12" y1="60" x2="24" y2="66" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
+          </g>
+        </g>
+
+        {/* Glowing 90° CW Rotation Arrow Chip */}
+        <g transform="translate(142, 54)">
+          <g className="transition-transform duration-500 ease-out group-hover:rotate-90" style={{ transformOrigin: '18px 18px' }}>
+            <circle cx="18" cy="18" r="18" fill="#FFC21A" stroke="#111113" strokeWidth="2" />
+            <path d="M12 18 A6 6 0 1 1 20 23 M20 23 L20 18 M20 23 L25 21" stroke="#111113" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          </g>
+        </g>
+
+        {/* ±90° Eyebrow Chip */}
+        <g transform="translate(150, 20)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-translate-y-1">
+            <rect x="0" y="0" width="58" height="22" rx="11" fill="#111113" stroke="#FFC21A" strokeWidth="1.2" />
+            <text x="29" y="15" textAnchor="middle" fill="#FFC21A" fontSize="9" fontWeight="900">90° ROTATE</text>
+          </g>
+        </g>
+      </svg>
+    );
+  }
+
+  if (id === 'compress-pdf') {
+    return (
+      <svg viewBox="0 0 240 140" fill="none" className="w-full h-32 sm:h-36 drop-shadow-xl overflow-visible">
+        <defs>
+          <radialGradient id={`pdfCpSh-${id}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="120" cy="126" rx="72" ry="12" fill={`url(#pdfCpSh-${id})`} className="transition-all duration-300 group-hover:opacity-40" />
+
+        {/* Anvil Base */}
+        <g transform="translate(65, 86)">
+          <path d="M10 12 L55 0 L100 12 L55 24 Z" fill="#334155" />
+          <path d="M10 12 L55 24 L55 32 L10 20 Z" fill="#1e293b" />
+          <path d="M100 12 L55 24 L55 32 L100 20 Z" fill="#0f172a" />
+        </g>
+
+        {/* PDF Stack Being Compressed */}
+        <g transform="translate(70, 56)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-y-80" style={{ transformOrigin: '50px 30px' }}>
+            <path d="M10 12 L50 0 L90 12 L50 24 Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+            <path d="M10 12 L50 24 L50 36 L10 24 Z" fill="#ef4444" />
+            <path d="M90 12 L50 24 L50 36 L90 24 Z" fill="#b91c1c" />
+            <rect x="25" y="10" width="24" height="6" rx="2" fill="#ffffff" transform="skewY(12)" />
+            <text x="37" y="15" textAnchor="middle" fill="#ef4444" fontSize="6" fontWeight="900" transform="skewY(12)">PDF</text>
+          </g>
+        </g>
+
+        {/* Compression Piston Top */}
+        <g transform="translate(65, 20)">
+          <g className="transition-transform duration-300 ease-out group-hover:translate-y-2">
+            <rect x="50" y="0" width="10" height="22" rx="2" fill="#94a3b8" />
+            <path d="M10 22 L55 10 L100 22 L55 34 Z" fill="#cbd5e1" stroke="#94a3b8" strokeWidth="1" />
+            <path d="M10 22 L55 34 L55 40 L10 28 Z" fill="#64748b" />
+            <path d="M100 22 L55 34 L55 40 L100 28 Z" fill="#475569" />
+          </g>
+        </g>
+
+        {/* Floating Neon -70% PDF Badge */}
+        <g transform="translate(150, 36)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-translate-y-1">
+            <rect x="0" y="0" width="62" height="24" rx="12" fill="#111113" stroke="#FFC21A" strokeWidth="1.5" />
+            <text x="31" y="16" textAnchor="middle" fill="#FFC21A" fontSize="10" fontWeight="900">-70% PDF</text>
+          </g>
+        </g>
+      </svg>
+    );
+  }
+
+  if (id.includes('pdf')) {
+    return (
+      <svg viewBox="0 0 240 140" fill="none" className="w-full h-32 sm:h-36 drop-shadow-xl overflow-visible">
+        <defs>
+          <radialGradient id={`pdfGenSh-${id}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="120" cy="126" rx="72" ry="12" fill={`url(#pdfGenSh-${id})`} className="transition-all duration-300 group-hover:opacity-40" />
+
+        <g transform="translate(75, 26)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-translate-y-1">
+            <path d="M0 16 L55 0 L90 18 L35 34 Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+            <path d="M0 16 L35 34 L35 80 L0 62 Z" fill="#f8fafc" />
+            <path d="M90 18 L35 34 L35 80 L90 64 Z" fill="#e2e8f0" />
+            <rect x="8" y="24" width="24" height="8" rx="2" fill="#ef4444" transform="skewY(18)" />
+            <text x="20" y="30" textAnchor="middle" fill="#ffffff" fontSize="6.5" fontWeight="900" transform="skewY(18)">PDF</text>
+            <line x1="10" y1="42" x2="30" y2="52" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" />
+            <line x1="10" y1="52" x2="28" y2="61" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" />
+            <line x1="10" y1="62" x2="24" y2="69" stroke="#cbd5e1" strokeWidth="2.5" strokeLinecap="round" />
+          </g>
+        </g>
+
+        <g transform="translate(150, 48)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-110">
+            <circle cx="16" cy="16" r="16" fill="#111113" stroke="#FFC21A" strokeWidth="1.5" />
+            <path d="M11 16 L15 20 L22 12" stroke="#FFC21A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        </g>
+      </svg>
+    );
+  }
+
+  // 2. SEO & Website Tools 3D Visuals
+  if (id.includes('serp') || id.includes('open-graph') || id.includes('meta-tag') || id.includes('sitemap') || id.includes('robots')) {
+    return (
+      <svg viewBox="0 0 240 140" fill="none" className="w-full h-32 sm:h-36 drop-shadow-xl overflow-visible">
+        <defs>
+          <radialGradient id={`seoSh-${id}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="120" cy="126" rx="72" ry="12" fill={`url(#seoSh-${id})`} className="transition-all duration-300 group-hover:opacity-40" />
+
+        <g transform="translate(68, 28)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-translate-y-1">
+            <path d="M0 16 L65 0 L105 18 L40 34 Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+            <path d="M0 16 L40 34 L40 76 L0 58 Z" fill="#f8fafc" />
+            <path d="M105 18 L40 34 L40 76 L105 60 Z" fill="#e2e8f0" />
+            <line x1="8" y1="28" x2="35" y2="40" stroke="#2563eb" strokeWidth="3" strokeLinecap="round" />
+            <line x1="8" y1="38" x2="28" y2="47" stroke="#16a34a" strokeWidth="2" strokeLinecap="round" />
+            <line x1="8" y1="48" x2="34" y2="60" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" />
+            <line x1="8" y1="56" x2="30" y2="66" stroke="#cbd5e1" strokeWidth="1.5" strokeLinecap="round" />
+          </g>
+        </g>
+
+        <g transform="translate(150, 32)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-translate-y-1">
+            <rect x="0" y="0" width="58" height="24" rx="12" fill="#111113" stroke="#FFC21A" strokeWidth="1.5" />
+            <text x="29" y="16" textAnchor="middle" fill="#FFC21A" fontSize="10" fontWeight="900">RANK #1</text>
+          </g>
+        </g>
+      </svg>
+    );
+  }
+
+  // 3. Developer Utilities 3D Visuals
+  if (id.includes('json') || id.includes('base64') || id.includes('jwt') || id.includes('regex') || id.includes('uuid') || id.includes('timestamp')) {
+    return (
+      <svg viewBox="0 0 240 140" fill="none" className="w-full h-32 sm:h-36 drop-shadow-xl overflow-visible">
+        <defs>
+          <radialGradient id={`codeSh-${id}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="120" cy="126" rx="72" ry="12" fill={`url(#codeSh-${id})`} className="transition-all duration-300 group-hover:opacity-40" />
+
+        <g transform="translate(70, 26)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-translate-y-1">
+            <path d="M0 16 L60 0 L100 18 L40 34 Z" fill="#1e293b" stroke="#334155" strokeWidth="1" />
+            <path d="M0 16 L40 34 L40 76 L0 58 Z" fill="#0f172a" />
+            <path d="M100 18 L40 34 L40 76 L100 60 Z" fill="#020617" />
+            <circle cx="12" cy="24" r="2" fill="#ef4444" />
+            <circle cx="18" cy="27" r="2" fill="#f59e0b" />
+            <circle cx="24" cy="30" r="2" fill="#10b981" />
+            <line x1="10" y1="38" x2="30" y2="47" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+            <line x1="14" y1="48" x2="35" y2="58" stroke="#a855f7" strokeWidth="2" strokeLinecap="round" />
+            <line x1="14" y1="58" x2="28" y2="64" stroke="#34d399" strokeWidth="2" strokeLinecap="round" />
+          </g>
+        </g>
+
+        <g transform="translate(150, 42)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-translate-y-1">
+            <rect x="0" y="0" width="58" height="24" rx="12" fill="#111113" stroke="#38bdf8" strokeWidth="1.5" />
+            <text x="29" y="16" textAnchor="middle" fill="#38bdf8" fontSize="10" fontWeight="900">{`{ CODE }`}</text>
+          </g>
+        </g>
+      </svg>
+    );
+  }
+
+  // 4. Generic Generators & Converters 3D Visuals
+  if (id.includes('qr') || id.includes('password') || id.includes('color') || id.includes('gradient')) {
+    return (
+      <svg viewBox="0 0 240 140" fill="none" className="w-full h-32 sm:h-36 drop-shadow-xl overflow-visible">
+        <defs>
+          <radialGradient id={`genSh-${id}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="120" cy="126" rx="72" ry="12" fill={`url(#genSh-${id})`} className="transition-all duration-300 group-hover:opacity-40" />
+
+        <g transform="translate(75, 26)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-translate-y-1">
+            <path d="M0 16 L55 0 L90 18 L35 34 Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+            <path d="M0 16 L35 34 L35 76 L0 58 Z" fill="#f8fafc" />
+            <path d="M90 18 L35 34 L35 76 L90 60 Z" fill="#e2e8f0" />
+            <rect x="10" y="24" width="8" height="8" fill="#111113" transform="skewY(18)" />
+            <rect x="22" y="29" width="8" height="8" fill="#111113" transform="skewY(18)" />
+            <rect x="10" y="38" width="8" height="8" fill="#111113" transform="skewY(18)" />
+          </g>
+        </g>
+
+        <g transform="translate(65, 52)">
+          <line x1="0" y1="0" x2="80" y2="35" stroke="#FFC21A" strokeWidth="2.5" strokeLinecap="round" filter="drop-shadow(0 0 4px #FFC21A)" />
+        </g>
+
+        <g transform="translate(150, 36)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-translate-y-1">
+            <rect x="0" y="0" width="56" height="24" rx="12" fill="#111113" stroke="#FFC21A" strokeWidth="1.5" />
+            <text x="28" y="16" textAnchor="middle" fill="#FFC21A" fontSize="10" fontWeight="900">VECTOR</text>
+          </g>
+        </g>
+      </svg>
+    );
+  }
+
+  // 5. Image Compressor Online: 3D Hydraulic / Vise Press Squeezing Image with -85% KB Badge
   if (id.includes('compress')) {
     return (
       <svg viewBox="0 0 240 140" fill="none" className="w-full h-32 sm:h-36 drop-shadow-xl overflow-visible">
@@ -779,7 +1330,7 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-14">
         {filteredTools.map((tool, index) => {
           const theme = getToolTheme(index);
-          const kicker = getToolKicker(tool, index);
+          const kicker = getToolKicker(tool, index, category.id);
           const isLive = tool.status === 'live';
 
           const cardContent = (
@@ -795,8 +1346,8 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
                   </span>
                   <div className="flex items-center space-x-2">
                     {isLive ? (
-                      <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 text-[9px] font-bold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-[#FFC21A]/20 text-[#FFC21A] border border-[#FFC21A]/35 text-[9px] font-bold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#FFC21A] animate-pulse" />
                         <span>Live</span>
                       </span>
                     ) : (
@@ -830,7 +1381,7 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
                   <div
                     className="w-full py-3.5 px-6 rounded-full bg-white text-slate-900 group-hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-md group-hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 group-hover:shadow-white/20"
                   >
-                    <span>Launch Calculator</span>
+                    <span>{getToolCtaLabel(tool, category.id)}</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>
                 ) : (

@@ -698,7 +698,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                     Hit ⌘K or Pick a Suite
                   </h3>
                   <p className="text-xs text-[var(--ink-2)] leading-relaxed">
-                    Instant zero-latency launch across all 72 calculators with zero signup walls or forced accounts.
+                    Instant zero-latency launch across all 72 tools &amp; calculators with zero signup walls or forced accounts.
                   </p>
                 </div>
               </div>

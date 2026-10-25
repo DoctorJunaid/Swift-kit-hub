@@ -146,7 +146,7 @@ export const ComingSoonToolPage: React.FC<ComingSoonToolPageProps> = ({ tool, ca
               </div>
             ) : (
               <p className="text-xs text-slate-500">
-                Explore our active marketing and e-commerce calculators while this suite is finalizing.
+                Explore our live production tools and calculators while this suite is finalizing.
               </p>
             )}
           </div>
