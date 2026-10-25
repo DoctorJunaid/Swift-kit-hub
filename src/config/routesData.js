@@ -1344,5 +1344,25 @@ export const ALL_ROUTES = [
       { question: "How do I calculate TikTok Break-Even ROAS?", answer: "Break-Even ROAS = Retail Price ÷ (Retail Price − Landed COGS − Shipping & Packaging − Payment Processing Fees − Return Drag). If your product sells for $60 and total expenses equal $35, your pre-ad margin is $25, requiring a 2.40x Break-Even ROAS floor ($60 ÷ $25)." },
       { question: "How many creatives should I test per week on TikTok?", answer: "TikTok creative fatigue occurs 3x faster than Meta. Sustainable brands test 5 to 15 new video creatives per week across varied hooks, creator demographics, and UGC demonstration styles." }
     ]
+  },
+
+  // 23. Sitemap XML Validator
+  {
+    slug: "sitemap-xml-validator",
+    path: "/sitemap-xml-validator",
+    title: "Sitemap XML Validator & Builder — Free SEO Tool | SwiftKitHub",
+    metaDescription: "Free XML sitemap validator and builder. Parse, check, and generate valid sitemaps client-side. Check URL count limits, missing loc/lastmod, and schema errors.",
+    h1: "Sitemap XML Validator & Generator",
+    subtitle: "Free online XML sitemap tool. Validate schemas, analyze URL counts, find missing <loc>/<lastmod> fields, or generate a valid sitemap. 100% private.",
+    targetKeyword: "Sitemap XML Validator Online Free",
+    shortTitle: "Sitemap Validator",
+    badge: "Schema Validation & Generation • 100% Client-Side • No Ads • No Signup",
+    category: "core",
+    defaultInputs: {
+    },
+    faqs: [
+      { question: "What is an XML Sitemap?", answer: "An XML sitemap is a file that lists a website's important pages, making sure Google and other search engines can find and crawl them all." },
+      { question: "What are the common errors in a sitemap?", answer: "Common errors include invalid XML format, missing <loc> tags, missing <lastmod> timestamps, exceeding the 50,000 URL limit, or file size exceeding 50MB." }
+    ]
   }
 ];
