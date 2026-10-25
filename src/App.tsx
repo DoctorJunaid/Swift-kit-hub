@@ -41,6 +41,11 @@ import { OpenGraphPreviewPage } from './components/pages/OpenGraphPreviewPage';
 import { MetaTagGeneratorPage } from './components/pages/MetaTagGeneratorPage';
 import { SitemapXmlValidatorPage } from './components/pages/SitemapXmlValidatorPage';
 import { RobotsTxtValidatorPage } from './components/pages/RobotsTxtValidatorPage';
+import { MergeSplitPdfPage } from './components/pages/MergeSplitPdfPage';
+import { CompressPdfPage } from './components/pages/CompressPdfPage';
+import { RotateReorderPdfPage } from './components/pages/RotateReorderPdfPage';
+import { ImageToPdfConverterPage } from './components/pages/ImageToPdfConverterPage';
+import { PdfToImagesPage } from './components/pages/PdfToImagesPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -506,6 +511,26 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'robots-txt-validator' ? (
         <main className="flex-1 w-full">
           <RobotsTxtValidatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'merge-split-pdf' ? (
+        <main className="flex-1 w-full">
+          <MergeSplitPdfPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'compress-pdf' ? (
+        <main className="flex-1 w-full">
+          <CompressPdfPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'rotate-reorder-pdf' ? (
+        <main className="flex-1 w-full">
+          <RotateReorderPdfPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'image-to-pdf' ? (
+        <main className="flex-1 w-full">
+          <ImageToPdfConverterPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'pdf-to-images' ? (
+        <main className="flex-1 w-full">
+          <PdfToImagesPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">

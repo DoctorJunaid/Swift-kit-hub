@@ -287,9 +287,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'merge-split-pdf',
         path: '/merge-split-pdf',
         description: 'Combine multiple PDF files or extract pages into separate documents.',
-        status: 'coming-soon',
-        keywords: ['merge pdf', 'combine pdf', 'split pdf'],
-        estimatedTime: 'Phase 3'
+        status: 'live',
+        keywords: ['merge pdf', 'combine pdf', 'split pdf']
       },
       {
         id: 'compress-pdf',
@@ -297,9 +296,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'compress-pdf',
         path: '/compress-pdf',
         description: 'Reduce PDF file size without degrading visual document readability.',
-        status: 'coming-soon',
-        keywords: ['compress pdf', 'reduce pdf', 'shrink pdf', 'pdf size'],
-        estimatedTime: 'Phase 3'
+        status: 'live',
+        keywords: ['compress pdf', 'reduce pdf', 'shrink pdf', 'pdf size']
       },
       {
         id: 'rotate-reorder-pdf',
@@ -307,8 +305,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'rotate-reorder-pdf',
         path: '/rotate-reorder-pdf',
         description: 'Organize document page order and orientation with drag-and-drop preview.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 3'
+        status: 'live',
+        keywords: ['rotate pdf', 'reorder pdf', 'delete pdf pages']
       },
       {
         id: 'image-to-pdf',
@@ -316,8 +314,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'image-to-pdf',
         path: '/image-to-pdf',
         description: 'Convert JPG, PNG, and WebP images into clean multi-page PDF documents.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 3'
+        status: 'live',
+        keywords: ['image to pdf', 'jpg to pdf', 'png to pdf']
       },
       {
         id: 'pdf-to-images',
@@ -325,8 +323,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'pdf-to-images',
         path: '/pdf-to-images',
         description: 'Extract pages from PDF documents as high-resolution PNG or JPG images.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 3'
+        status: 'live',
+        keywords: ['pdf to images', 'pdf to png', 'pdf to jpg']
       }
     ]
   },

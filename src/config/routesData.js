@@ -2012,6 +2012,262 @@ export const ALL_ROUTES = [
       { question: "How does the longest match rule work in robots.txt?", answer: "When both an Allow and a Disallow directive match a given URL, the crawler honors whichever directive has the longest character pattern. For example, if 'Disallow: /products/' (19 chars) and 'Allow: /products/featured' (19 chars) conflict, Allow wins." },
       { question: "Can I test different bots like Googlebot vs GPTBot?", answer: "Yes. This tool allows you to select specific user-agent tokens (Googlebot, Bingbot, GPTBot, or wildcard *) and simulates the exact authorization outcome for any URL path." }
     ]
+  },
+
+  // 38. Merge and Split PDFs
+  {
+    slug: "merge-split-pdf",
+    path: "/merge-split-pdf",
+    title: "Merge and Split PDFs Online Free — 100% Private Tool (2026)",
+    metaDescription: "Merge multiple PDF documents or split pages into an organized ZIP archive instantly in your browser. 100% private client-side processing, zero server uploads.",
+    h1: "Merge & Split PDFs Online",
+    subtitle: "Combine multiple PDF documents into one or extract page ranges into separate files. 100% client-side privacy in your browser.",
+    targetKeyword: "Merge and split PDF online free",
+    shortTitle: "Merge & Split PDF",
+    badge: "PDF & Document Suite • 100% Client-Side Engine • Zero Uploads",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Local Memory Heap",
+      platformFeeAmount: 50,
+      adSpend: 0,
+      grossProfitBeforeAds: 50,
+      breakEvenRoas: 1.0,
+      netProfit: 50,
+      netMargin: 50.0,
+      narrativeSteps: [
+        { step: "Step 1: Document Stream Ingestion", math: "PDFDocument.load(ArrayBuffer)", explanation: "Loads and verifies internal cross-reference tables locally without network transmission." },
+        { step: "Step 2: Page Tree Enumeration & Copying", math: "pdfDoc.copyPages(source, pageIndices)", explanation: "Transfers vector text, embedded TrueType fonts, and images into the target document." },
+        { step: "Step 3: Object Stream Serialization", math: "pdfDoc.save({ useObjectStreams: true })", explanation: "Serializes the combined or split document into an optimized binary buffer." },
+        { step: "Step 4: Client-Side Blob Generation", math: "URL.createObjectURL(new Blob([bytes]))", explanation: "Triggers immediate direct download from your browser's private memory heap." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Document Upload Privacy", rate2026: "0 KB Uploaded", condition: "100% client-side WebAssembly execution; zero files leave your device" },
+      { feeType: "Merge Capacity Limit", rate2026: "Browser Memory Cap", condition: "Handles dozens of multi-megabyte PDFs limited only by device RAM" },
+      { feeType: "Supported PDF Standard", rate2026: "PDF 1.0 to PDF 2.0 (ISO 32000)", condition: "Full compatibility with Adobe Acrobat, Apple Preview, and web viewers" },
+      { feeType: "Split Output Packaging", rate2026: "Individual PDF or ZIP Archive", condition: "Single extracted page outputs PDF; multi-page extractions download as ZIP" }
+    ],
+    tacticsList: [
+      { title: "Arrange File Order Before Merging", metricImpact: "Eliminates Document Re-runs", description: "Use the Up and Down arrow buttons to verify that cover pages, invoices, and appendices appear in proper chronological order." },
+      { title: "Target Specific Split Ranges to Save Storage", metricImpact: "Reduces Archive Size by 80%", description: "Instead of extracting all 100 pages, use range notation like '1-5, 20-22' to extract only the contract terms you need." },
+      { title: "Unlock Password-Protected Files Prior to Merge", metricImpact: "Avoids Ingestion Errors", description: "Encrypted PDFs must have permissions unlocked before client-side operations can access their page dictionaries." }
+    ],
+    faqs: [
+      { question: "Are my uploaded PDF documents sent to any server?", answer: "No. SwiftKitHub uses an air-gapped architecture where all PDF parsing, page copying, and file generation happens entirely in your browser memory. No files are ever sent over the network." },
+      { question: "How many PDF documents can I merge at the same time?", answer: "You can merge as many PDF files as your device memory allows. For standard business and legal documents (1MB to 50MB each), merging dozens of files occurs in under 2 seconds." },
+      { question: "Can I extract specific page numbers instead of the whole file?", answer: "Yes. In Split mode, you can extract all pages into a ZIP archive or specify custom page ranges such as '1-3, 5, 8-10' to extract only the desired sections." },
+      { question: "Will merging reduce the quality of my PDF text and images?", answer: "No. Merging performs lossless stream copying. High-resolution photos, vector graphics, and embedded fonts remain identical to the original source files." },
+      { question: "Is this PDF merger free to use?", answer: "Yes, this tool is 100% free with no registration, subscription fees, daily limits, or watermarks added to your documents." }
+    ]
+  },
+
+  // 39. Compress PDF
+  {
+    slug: "compress-pdf",
+    path: "/compress-pdf",
+    title: "Compress PDF Online Free — Fast, Private Document Reducer (2026)",
+    metaDescription: "Compress PDF files instantly in your browser. 100% private client-side processing with zero server uploads, anti-bloat safeguards, and custom quality presets.",
+    h1: "Compress PDF Online",
+    subtitle: "Reduce PDF file sizes instantly with client-side object stream optimization. 100% private, zero uploads, no file limits.",
+    targetKeyword: "Compress PDF online free",
+    shortTitle: "Compress PDF",
+    badge: "PDF & Document Suite • In-Memory Stream Packer • 100% Private",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 1000,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Stream Packing Savings",
+      platformFeeAmount: 450,
+      adSpend: 0,
+      grossProfitBeforeAds: 550,
+      breakEvenRoas: 1.0,
+      netProfit: 550,
+      netMargin: 55.0,
+      narrativeSteps: [
+        { step: "Step 1: PDF Structure Indexing", math: "Cross-reference (XRef) table parsed locally", explanation: "Identifies font subsets, content streams, and non-essential document metadata." },
+        { step: "Step 2: Metadata Stripping (Extreme Preset)", math: "Producer, author, keywords, and history purged", explanation: "Removes unnecessary document overhead while preserving readable page contents." },
+        { step: "Step 3: Object Stream Consolidation", math: "Loose PDF objects packed into Flate-compressed streams", explanation: "Applies PDF 1.5 object stream compression to minimize overall byte footprint." },
+        { step: "Step 4: Anti-Bloat Safeguard Verification", math: "Compressed size evaluated against original input size", explanation: "If optimized size equals or exceeds input, original bytes are retained to prevent size growth." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Compression Processing Location", rate2026: "100% On-Device Browser", condition: "Documents never travel across the internet; zero cloud security exposure" },
+      { feeType: "Low Preset Configuration", rate2026: "Standard Flate Streams", condition: "Fastest processing speed; keeps full metadata and document history" },
+      { feeType: "Recommended Preset", rate2026: "Object Stream Packing (useObjectStreams)", condition: "Best balance of substantial size reduction and universal reader support" },
+      { feeType: "Extreme Preset", rate2026: "Metadata Stripped + Stream Packing", condition: "Produces the lowest possible byte footprint for email attachments and storage" }
+    ],
+    tacticsList: [
+      { title: "Select Recommended Mode for Business Invoices", metricImpact: "Universal Compatibility", description: "Packs object streams cleanly while retaining important author and timestamp metadata required for formal accounting audits." },
+      { title: "Use Extreme Mode for Email Attachment Caps", metricImpact: "Achieves Up to 60% Reduction", description: "Aggressively strips hidden editing history and redundant application tags so files slip under 25MB corporate email limits." },
+      { title: "Verify with Anti-Bloat Safeguards", metricImpact: "Zero Accidental Size Growth", description: "Pre-flattened or heavily optimized PDFs are automatically preserved in their original form if re-compression would add bytes." }
+    ],
+    faqs: [
+      { question: "How does in-browser PDF compression work?", answer: "The tool parses the internal cross-reference table of the PDF, strips unneeded metadata headers, and re-encodes loose PDF objects into consolidated, Flate-compressed object streams." },
+      { question: "Will compressing my PDF make the text blurry?", answer: "No. Vector text, embedded TrueType fonts, and vector lines remain perfectly sharp at all zoom levels because our compression optimizes document stream architecture rather than degrading vector paths." },
+      { question: "What is the difference between Low, Recommended, and Extreme presets?", answer: "Low retains all metadata and uses standard compression; Recommended packs objects into dense object streams; Extreme strips creation dates, author tags, and metadata to achieve the smallest possible file size." },
+      { question: "What happens if a PDF is already compressed?", answer: "Our anti-bloat safeguard compares the new size against the original. If the new file is not smaller, the original file is preserved so your document never grows in size." },
+      { question: "Is there a limit on file size?", answer: "Because compression occurs in your browser's local memory heap rather than a shared cloud server, files up to hundreds of megabytes can be processed without subscription paywalls." }
+    ]
+  },
+
+  // 40. Rotate, Reorder & Delete PDF Pages
+  {
+    slug: "rotate-reorder-pdf",
+    path: "/rotate-reorder-pdf",
+    title: "Rotate, Reorder & Delete PDF Pages Online Free (2026)",
+    metaDescription: "Organize PDF document pages with interactive drag-and-drop. Rotate pages 90 degrees, reorder sequences, and delete unwanted pages privately in your browser.",
+    h1: "Rotate, Reorder & Delete PDF Pages",
+    subtitle: "Organize document page order and orientation with drag-and-drop preview. 100% client-side privacy with zero cloud uploads.",
+    targetKeyword: "Rotate and reorder PDF pages free online",
+    shortTitle: "Rotate & Reorder PDF",
+    badge: "PDF & Document Suite • Visual Page Grid • 100% In-Browser",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 12,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Pages Processed",
+      platformFeeAmount: 12,
+      adSpend: 0,
+      grossProfitBeforeAds: 12,
+      breakEvenRoas: 1.0,
+      netProfit: 12,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Document Page Dictionary Parsing", math: "pdfDoc.getPages().map(p => p.getRotation())", explanation: "Reads the current rotation angles (0°, 90°, 180°, 270°) and page dimensions." },
+        { step: "Step 2: Interactive Layout Reordering", math: "HTML5 drag & drop and index swapping", explanation: "Updates page sequence array in real time with visual thumbnail indicators." },
+        { step: "Step 3: Rotation Angle Application", math: "page.setRotation(degrees(newAngle))", explanation: "Adjusts the ISO 32000 /Rotate entry without destructive re-rasterization." },
+        { step: "Step 4: Target Document Synthesis", math: "newDoc.copyPages(source, orderedIndices)", explanation: "Transfers only kept pages in the exact chosen sequence and orientation." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Rotation Angle Increments", rate2026: "90° Clockwise Steps", condition: "Standard ISO 32000 orientation increments (0°, 90°, 180°, 270°)" },
+      { feeType: "Document Processing Mode", rate2026: "100% Client-Side Local", condition: "No files or page thumbnails sent to any external server" },
+      { feeType: "Minimum Pages Rule", rate2026: "1 Page Minimum", condition: "A valid PDF document must retain at least one active page" },
+      { feeType: "Vector Fidelity Guarantee", rate2026: "100% Lossless", condition: "Rotation modifies the display matrix; text layers and vector paths never lose sharpness" }
+    ],
+    tacticsList: [
+      { title: "Fix Upside-Down Scans in Two Clicks", metricImpact: "Eliminates Manual Printing & Rescanning", description: "Click the rotate icon twice to flip upside-down receipts or scanned contracts 180 degrees instantly." },
+      { title: "Delete Duplicate or Blank Pages", metricImpact: "Reduces Final File Size", description: "Use the trash icon on blank scanner pages to keep final client deliverables professional and compact." },
+      { title: "Reverse Page Sequence for Reverse-Feed Scans", metricImpact: "One-Click Order Correction", description: "If your document scanner fed pages in reverse order, use the 'Reverse Order' button to restore proper page 1-to-N flow." }
+    ],
+    faqs: [
+      { question: "How do I rotate an individual page in my PDF?", answer: "After uploading your document, each page appears in an interactive visual grid. Click the circular rotate icon on any individual page card to rotate that page 90 degrees clockwise." },
+      { question: "Can I drag and drop pages to rearrange their order?", answer: "Yes. Simply click and drag any page card and drop it into your desired position in the grid, or use the Move Left and Move Right buttons." },
+      { question: "Will rotating a page blur the text or lower image quality?", answer: "No. PDF rotation updates the metadata rotation dictionary (/Rotate flag) in the document structure. The vector text, shapes, and images are never re-compressed or pixelated." },
+      { question: "Can I delete blank or unnecessary pages?", answer: "Yes. Click the trash can icon on any page card to delete it from the final export. You can delete any number of pages as long as at least one page remains." },
+      { question: "Are my files uploaded to your servers when I rotate them?", answer: "No. The entire process runs 100% inside your browser using client-side JavaScript. Your confidential files never leave your computer or phone." }
+    ]
+  },
+
+  // 41. Image to PDF Converter
+  {
+    slug: "image-to-pdf",
+    path: "/image-to-pdf",
+    title: "Image to PDF Converter — Convert JPG, PNG & WebP Free (2026)",
+    metaDescription: "Convert JPG, PNG, and WebP images into clean multi-page PDF documents securely in your browser. Choose A4, Letter, or Fit to Image with custom margins.",
+    h1: "Image to PDF Converter Online",
+    subtitle: "Convert JPG, PNG, and WebP images into clean multi-page PDF documents with custom margins and page formats. 100% private in-browser generation.",
+    targetKeyword: "Image to PDF converter free online",
+    shortTitle: "Image to PDF",
+    badge: "PDF & Document Suite • Lossless Image Embedder • 100% Client-Side",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 5,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Images Converted",
+      platformFeeAmount: 5,
+      adSpend: 0,
+      grossProfitBeforeAds: 5,
+      breakEvenRoas: 1.0,
+      netProfit: 5,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Batch Image Ingestion", math: "JPG, PNG, WebP parsed via HTML5 File API", explanation: "Validates dimensions and reads raw image buffers in browser memory." },
+        { step: "Step 2: WebP / SVG Canvas Transcoding", math: "Canvas toBlob() converts WebP to PNG bytes", explanation: "Ensures full compatibility with standard ISO PDF image dictionary containers." },
+        { step: "Step 3: Geometry & Aspect Ratio Scaling", math: "scale = min(pageWidth / imgWidth, pageHeight / imgHeight)", explanation: "Calculates precise bounding box to fit A4 or Letter sheets without image distortion." },
+        { step: "Step 4: Vector PDF Document Assembly", math: "pdfDoc.addPage([w, h]).drawImage(embeddedImg)", explanation: "Assembles clean multi-page PDF and triggers immediate client download." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Supported Input Formats", rate2026: "JPG, JPEG, PNG, WebP", condition: "Universal web graphic format support with automatic client-side transcoding" },
+      { feeType: "Available Page Sizes", rate2026: "A4, US Letter, Fit to Image", condition: "Standard global print formats or dynamic image bounding dimensions" },
+      { feeType: "Margin Presets", rate2026: "None (0mm), Small (10mm), Large (20mm)", condition: "Clean border padding for document readability and binding margins" },
+      { feeType: "Server Upload Policy", rate2026: "Zero Cloud Transmissions", condition: "100% air-gapped processing protects sensitive personal IDs and receipts" }
+    ],
+    tacticsList: [
+      { title: "Select 'Fit to Image' for Artwork and Screenshots", metricImpact: "Eliminates White Borders", description: "Setting Page Size to 'Fit to Image' sizes each PDF page to match the exact aspect ratio of each graphic without letterboxing." },
+      { title: "Use A4 with Small Margins for Document Submissions", metricImpact: "Meets Official Print Standards", description: "Government portals, visa applications, and university admissions offices require standardized A4 sheets with margin buffers." },
+      { title: "Reorder Before Exporting", metricImpact: "Saves Time Assembling Packets", description: "Use the Up/Down controls to arrange photo IDs, pay stubs, and utility bills in sequence before clicking Create PDF." }
+    ],
+    faqs: [
+      { question: "What image formats can I convert to PDF?", answer: "This converter supports standard web image formats including JPG, JPEG, PNG, and next-generation WebP formats." },
+      { question: "Can I combine multiple photos into a single PDF document?", answer: "Yes. You can select dozens of images at once. Each image becomes a page in your synthesized PDF document in the exact order you specify." },
+      { question: "Are my photos or scanned IDs uploaded to any cloud server?", answer: "No. All conversion arithmetic and PDF creation executes locally on your device using JavaScript. Your files are never uploaded or stored anywhere." },
+      { question: "How does the 'Fit to Image' option work?", answer: "Instead of forcing images into fixed A4 or Letter paper boundaries with white letterbox gaps, 'Fit to Image' resizes each PDF page to perfectly match the original dimensions of each image." },
+      { question: "Is there a limit on how many images I can convert?", answer: "There are no arbitrary software limits or paywalls. You can convert as many photos as your device's browser memory can comfortably hold." }
+    ]
+  },
+
+  // 42. PDF to Images Converter
+  {
+    slug: "pdf-to-images",
+    path: "/pdf-to-images",
+    title: "PDF to Images Converter — Extract PNG & JPG Pages Free (2026)",
+    metaDescription: "Extract pages from PDF documents as high-resolution PNG or JPG images directly in your browser. Download single pages or all as ZIP. 100% private.",
+    h1: "PDF to Images Converter Online",
+    subtitle: "Extract pages from PDF documents as crisp PNG or JPG images at 1x, 2x, or 3x retina resolution. Fully private, zero cloud uploads.",
+    targetKeyword: "PDF to images converter free online",
+    shortTitle: "PDF to Images",
+    badge: "PDF & Document Suite • Multi-DPI Canvas Renderer • 100% Private",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 10,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Pages Rasterized",
+      platformFeeAmount: 10,
+      adSpend: 0,
+      grossProfitBeforeAds: 10,
+      breakEvenRoas: 1.0,
+      netProfit: 10,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Document Loading in Browser Sandbox", math: "pdfjsLib.getDocument({ data: buffer })", explanation: "Decodes PDF page trees directly in client WebAssembly memory." },
+        { step: "Step 2: Viewport Geometry Scaling", math: "viewport = page.getViewport({ scale: 1 | 2 | 3 })", explanation: "Computes pixel dimensions for standard (72 DPI), retina (144 DPI), or print (216 DPI)." },
+        { step: "Step 3: Hardware-Accelerated Canvas Rasterization", math: "page.render({ canvasContext, viewport })", explanation: "Draws vector typography and embedded bitmaps to an offscreen HTML5 canvas." },
+        { step: "Step 4: Image Packaging & ZIP Archiving", math: "JSZip bundles extracted PNG/JPEG files", explanation: "Enables single-click download of all pages in an organized archive." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Extraction Output Formats", rate2026: "PNG (Lossless) & JPG (Web 95%)", condition: "Choose PNG for crisp text and line art; JPG for smaller photo file sizes" },
+      { feeType: "Resolution Multipliers", rate2026: "1x (72 DPI), 2x (144 DPI), 3x (216 DPI)", condition: "Select 2x or 3x for ultra-sharp high-density presentations and printouts" },
+      { feeType: "Download Capabilities", rate2026: "Single Page or Bulk ZIP", condition: "Download individual page graphics or bundle all pages into one ZIP archive" },
+      { feeType: "Privacy Guarantee", rate2026: "100% Local GPU/CPU Rasterization", condition: "Zero server uploads; proprietary reports remain completely confidential" }
+    ],
+    tacticsList: [
+      { title: "Select 2x or 3x Scale for Slide Decks", metricImpact: "Eliminates Pixelation on 4K Screens", description: "Standard 72 DPI can look blurry when projected. Use 2x (144 DPI) or 3x (216 DPI) for crystal-clear client presentations." },
+      { title: "Use PNG Format for Vector Contracts and Infographics", metricImpact: "Preserves 100% Text Legibility", description: "PNG uses lossless compression, preventing compression artifacts around sharp typographical edges and small fine print." },
+      { title: "Choose JPG for Photo-Heavy Catalogues", metricImpact: "Reduces ZIP Download Size by 60%", description: "If your PDF consists of photos or scanned brochures, JPG provides high visual fidelity with significantly smaller file sizes." }
+    ],
+    faqs: [
+      { question: "How does client-side PDF to Image conversion work?", answer: "The tool loads the Mozilla PDF.js rendering engine in your browser and draws each page onto an HTML5 canvas at your chosen resolution, exporting the pixels as PNG or JPG." },
+      { question: "Are my confidential PDF pages uploaded to your server?", answer: "No. The entire rasterization process takes place directly on your device using your computer's local processor. No documents or images ever leave your browser." },
+      { question: "What is the difference between 1x, 2x, and 3x resolution?", answer: "1x corresponds to standard 72 DPI screen resolution; 2x renders at 144 DPI for sharp retina displays; 3x renders at 216 DPI print-quality resolution suitable for presentations and OCR." },
+      { question: "Can I download all pages at once?", answer: "Yes. You can click 'Download All Pages as ZIP' to download an organized archive containing every page image, or download individual pages one at a time." },
+      { question: "Is this tool completely free?", answer: "Yes, this tool is 100% free with no page limits, no daily restrictions, and no watermarks added to your images." }
+    ]
   }
 ];
+
 
