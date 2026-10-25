@@ -19,7 +19,7 @@ export const KpiTile: React.FC<KpiTileProps> = ({
 
   return (
     <div
-      className="relative flex flex-col justify-between p-3.5 sm:p-4 min-h-[92px] rounded-[16px] bg-white border border-[var(--line)] hover:border-[#FFC21A] text-left group transition-all cursor-default select-none"
+      className="relative flex flex-col justify-between p-3.5 sm:p-4 min-h-[92px] rounded-[16px] bg-white border border-[var(--line)] hover:border-[#FFC21A] shadow-[0_1px_4px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)] text-left group transition-all cursor-default select-none"
       onMouseEnter={() => setShowTooltip(true)}
       onMouseLeave={() => setShowTooltip(false)}
       onClick={() => setShowTooltip(!showTooltip)}

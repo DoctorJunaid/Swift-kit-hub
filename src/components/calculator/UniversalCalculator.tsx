@@ -287,7 +287,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
   return (
     <div className="relative">
       {/* MASTER CALCULATOR CARD (Clean, Thin Poppins Typography & Generous Spaceship-Style Spacing) */}
-      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 max-w-6xl mx-auto">
+      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-[var(--shadow-card)] max-w-6xl mx-auto">
         
         {/* TOP INPUT BAR (Clean 4-Column Layout with Large Readable Inputs) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pb-6 border-b border-slate-100">
