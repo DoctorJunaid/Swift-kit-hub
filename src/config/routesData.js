@@ -1344,5 +1344,22 @@ export const ALL_ROUTES = [
       { question: "How do I calculate TikTok Break-Even ROAS?", answer: "Break-Even ROAS = Retail Price ÷ (Retail Price − Landed COGS − Shipping & Packaging − Payment Processing Fees − Return Drag). If your product sells for $60 and total expenses equal $35, your pre-ad margin is $25, requiring a 2.40x Break-Even ROAS floor ($60 ÷ $25)." },
       { question: "How many creatives should I test per week on TikTok?", answer: "TikTok creative fatigue occurs 3x faster than Meta. Sustainable brands test 5 to 15 new video creatives per week across varied hooks, creator demographics, and UGC demonstration styles." }
     ]
+  },
+  // Image to PDF Converter
+  {
+    slug: "image-to-pdf",
+    path: "/image-to-pdf",
+    title: "Image to PDF Converter - Convert JPG/PNG to PDF Free | SwiftKitHub",
+    metaDescription: "Convert JPG, PNG, and WebP images into clean multi-page PDF documents securely in your browser. 100% free, private, client-side generation.",
+    h1: "Image to PDF Converter: Instant Browser Generation",
+    subtitle: "Convert JPG, PNG, and WebP images into clean multi-page PDF documents. 100% free, private, client-side generation.",
+    targetKeyword: "Image to PDF Converter",
+    badge: "100% Client-Side Privacy",
+    category: "core",
+    faqs: [
+      { question: "Are my images sent to a server?", answer: "No. All PDF generation happens entirely in your web browser. Your images are never uploaded or stored on any server, ensuring 100% privacy." },
+      { question: "What image formats are supported?", answer: "We support standard web image formats including JPG, PNG, and WebP." },
+      { question: "Can I adjust the page size or margins?", answer: "Yes, you can choose between A4, Letter, and Fit to Image sizes. You can also select portrait or landscape orientation, and add margins to the pages." }
+    ]
   }
 ];

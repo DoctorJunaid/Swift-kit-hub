@@ -316,8 +316,6 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'image-to-pdf',
         path: '/image-to-pdf',
         description: 'Convert JPG, PNG, and WebP images into clean multi-page PDF documents.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 3'
       },
       {
         id: 'pdf-to-images',
