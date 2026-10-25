@@ -373,7 +373,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'robots-txt-validator',
         path: '/robots-txt-validator',
         description: 'Test crawler allow/disallow syntax and sitemap declaration lines.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 4'
       },
       {

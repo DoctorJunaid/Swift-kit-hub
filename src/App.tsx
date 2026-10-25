@@ -35,6 +35,7 @@ import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
 import { TermsPage } from './components/pages/TermsPage';
 import { ContactPage } from './components/pages/ContactPage';
 import { ToolsDirectoryPage } from './components/pages/ToolsDirectoryPage';
+import { RobotsTxtValidatorPage } from './components/pages/RobotsTxtValidatorPage';
 import {
   BottomTabBar,
   CategoryBottomSheet,
@@ -295,6 +296,7 @@ export const App: React.FC = () => {
       'ad-budget-conversion-forecast',
       'tiktok-ads-performance-calculator',
       'compare-platform-fees',
+      'robots-txt-validator',
       'ecommerce-formulas-guide',
       'about',
       'privacy-policy',
@@ -407,6 +409,10 @@ export const App: React.FC = () => {
             onOpenCommandPalette={handleOpenCommandPalette}
             onOpenCategorySheet={handleOpenCategorySheet}
           />
+        </main>
+      ) : activeRoute.slug === 'robots-txt-validator' ? (
+        <main className="flex-1 w-full">
+          <RobotsTxtValidatorPage route={activeRoute} />
         </main>
       ) : activeRoute.slug === 'roas-calculator' ? (
         <main className="flex-1 w-full">

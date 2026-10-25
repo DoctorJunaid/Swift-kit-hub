@@ -2,6 +2,20 @@
 // Universal 18-Route Programmatic SEO & Calculator Configuration
 
 export const ALL_ROUTES = [
+
+  {
+    slug: "robots-txt-validator",
+    path: "/robots-txt-validator",
+    title: "Robots.txt Validator & Generator — Free Online Tool | SwiftKitHub",
+    metaDescription: "Free Robots.txt validator and generator. Validate syntax, test URL paths against Googlebot and Bingbot, and build SEO-compliant robots.txt files. No signup.",
+    h1: "Robots.txt Validator & Generator",
+    subtitle: "Validate syntax errors, test specific URL paths against User-Agents, and build an SEO-compliant robots.txt file.",
+    targetKeyword: "Robots.txt Validator",
+    badge: "100% Client-Side • Syntax Check",
+    category: "seo",
+    defaultInputs: {}
+  },
+
   // 1. Master Hub
   {
     slug: "",

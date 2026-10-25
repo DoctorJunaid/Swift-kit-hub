@@ -724,7 +724,7 @@ function generateHomeStaticContent(route) {
         <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <h2 class="text-xl sm:text-2xl font-medium text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
           <div class="space-y-4">
-            ${route.faqs.map(faq => `
+            ${(route.faqs || []).map(faq => `
               <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
                 <h3 class="font-medium text-slate-900 text-sm mb-2">${faq.question}</h3>
                 <p class="text-xs text-slate-600 leading-relaxed font-normal">${faq.answer}</p>
@@ -976,7 +976,7 @@ function generateToolsDirectoryStaticContent(route) {
             </div>
 
             <div class="lg:col-span-7 space-y-3">
-              ${route.faqs.map(faq => `
+              ${(route.faqs || []).map(faq => `
                 <div class="p-5 rounded-[18px] bg-[var(--surface)] border border-[var(--line)] shadow-2xs">
                   <h3 class="font-display font-bold text-[var(--ink)] text-sm mb-2">${faq.question}</h3>
                   <p class="text-xs text-[var(--ink-2)] leading-relaxed font-normal">${faq.answer}</p>
@@ -1254,7 +1254,7 @@ function generateCalculatorStaticContent(route, allRoutes) {
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
             <h2 class="text-lg font-bold text-slate-900 mb-3">Frequently Asked Questions & Merchant Economics</h2>
             <div class="space-y-4">
-              ${route.faqs.map(faq => `
+              ${(route.faqs || []).map(faq => `
                 <div class="border-b border-border pb-3.5">
                   <h3 class="font-bold text-slate-900 text-sm mb-1.5">${faq.question}</h3>
                   <p class="text-xs text-slate-600 leading-relaxed">${faq.answer}</p>
@@ -1311,7 +1311,7 @@ async function runPrerender() {
     const faqSchema = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      "mainEntity": route.faqs.map(f => ({
+      "mainEntity": (route.faqs || []).map(f => ({
         "@type": "Question",
         "name": f.question,
         "acceptedAnswer": {
