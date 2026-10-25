@@ -17,6 +17,13 @@ import {
   calculateCpaMetrics,
   calculateAdBudgetForecastMetrics,
   calculateTikTokAdsMetrics,
+  calculatePercentageMetrics,
+  calculateDiscountMetrics,
+  calculateAgeMetrics,
+  calculateDateDifferenceMetrics,
+  calculateUnitConversion,
+  calculateTipMetrics,
+  calculateCompoundInterestMetrics,
 } from '../src/utils/calculatorMath.js';
 
 
@@ -697,6 +704,115 @@ assert(tiktokTest1.realizedRoas === 1.86, 'TikTok: 1.86x Realized ROAS ($2784 / 
 assert(tiktokTest1.breakEvenCpa === 37.02, 'TikTok: $37.02 Break-Even CPA ($58 - $20.98 variable costs)', 37.02, tiktokTest1.breakEvenCpa);
 assert(tiktokTest1.breakEvenRoas === 1.57, 'TikTok: 1.57x Break-Even ROAS ($58 / $37.02)', 1.57, tiktokTest1.breakEvenRoas);
 assert(tiktokTest1.netRealizedProfit === 276.86, 'TikTok: $276.86 Realized Cash Profit', 276.86, tiktokTest1.netRealizedProfit);
+
+// Test 28: Percentage Calculator Engine
+const pctOf = calculatePercentageMetrics({ mode: 'percentage-of', val1: 15, val2: 80 });
+assert(pctOf.primaryResult === 12.00, 'Percentage Mode 1: 15% of 80 == 12.00', 12.00, pctOf.primaryResult);
+
+const isWhatPct = calculatePercentageMetrics({ mode: 'is-what-percentage', val1: 25, val2: 200 });
+assert(isWhatPct.primaryResult === 12.50, 'Percentage Mode 2: 25 is 12.50% of 200', 12.50, isWhatPct.primaryResult);
+
+const pctInc = calculatePercentageMetrics({ mode: 'increase-decrease', val1: 50, val2: 75 });
+assert(pctInc.primaryResult === 50.00, 'Percentage Mode 3: From 50 to 75 is +50.00%', 50.00, pctInc.primaryResult);
+
+const pctDec = calculatePercentageMetrics({ mode: 'increase-decrease', val1: 80, val2: 60 });
+assert(pctDec.primaryResult === -25.00, 'Percentage Mode 3: From 80 to 60 is -25.00%', -25.00, pctDec.primaryResult);
+
+const pctDiff = calculatePercentageMetrics({ mode: 'percentage-difference', val1: 10, val2: 15 });
+assert(pctDiff.primaryResult === 40.00, 'Percentage Mode 4: Percentage Difference between 10 and 15 is 40.00%', 40.00, pctDiff.primaryResult);
+
+// Test 29: Discount & Sales Tax Calculator Engine
+const singleDisc = calculateDiscountMetrics({
+  originalPrice: 100,
+  discountPercent: 25,
+  taxRatePercent: 8,
+});
+assert(singleDisc.discountedSubtotal === 75.00, 'Discount: $100 with 25% off == $75.00', 75.00, singleDisc.discountedSubtotal);
+assert(singleDisc.taxAmount === 6.00, 'Discount: 8% tax on $75 == $6.00', 6.00, singleDisc.taxAmount);
+assert(singleDisc.finalTotal === 81.00, 'Discount: Final total == $81.00', 81.00, singleDisc.finalTotal);
+
+// Stacked Double Discount (30% + additional 20% on $200 with 8% tax)
+const stackedDisc = calculateDiscountMetrics({
+  originalPrice: 200,
+  discountPercent: 30,
+  additionalDiscountPercent: 20,
+  taxRatePercent: 8,
+});
+assert(stackedDisc.primarySavings === 60.00, 'Stacked: Primary cut == $60.00', 60.00, stackedDisc.primarySavings);
+assert(stackedDisc.secondarySavings === 28.00, 'Stacked: Secondary cut on $140 == $28.00 (20%)', 28.00, stackedDisc.secondarySavings);
+assert(stackedDisc.discountedSubtotal === 112.00, 'Stacked: Subtotal == $112.00 (not $100)', 112.00, stackedDisc.discountedSubtotal);
+assert(stackedDisc.effectiveDiscountPercent === 44.00, 'Stacked: Effective discount is 44.00% (not 50%)', 44.00, stackedDisc.effectiveDiscountPercent);
+assert(stackedDisc.finalTotal === 120.96, 'Stacked: Final cost with 8% tax == $120.96', 120.96, stackedDisc.finalTotal);
+
+// Reverse Discount Mode
+const revDisc = calculateDiscountMetrics({
+  mode: 'reverse-discount',
+  paidDiscountedPrice: 84.00,
+  discountPercent: 20,
+});
+assert(revDisc.originalPrice === 105.00, 'Reverse Discount: $84 after 20% off was originally $105.00', 105.00, revDisc.originalPrice);
+assert(revDisc.totalSavings === 21.00, 'Reverse Discount: Total savings == $21.00', 21.00, revDisc.totalSavings);
+
+// Test 30: Age & Birthday Calculator Engine
+const age1 = calculateAgeMetrics({
+  birthDateString: '2000-01-01',
+  targetDateString: '2026-01-01',
+});
+assert(age1.years === 26, 'Age: Born 2000-01-01 on 2026-01-01 is 26 years old', 26, age1.years);
+assert(age1.months === 0, 'Age: Exactly 0 months', 0, age1.months);
+assert(age1.days === 0, 'Age: Exactly 0 days', 0, age1.days);
+assert(age1.isLeapYearBorn === true, 'Age: 2000 is a leap year', true, age1.isLeapYearBorn);
+
+// Test 31: Date Difference Calculator Engine
+const dateDiff = calculateDateDifferenceMetrics({
+  startDateString: '2026-01-01',
+  endDateString: '2026-01-14',
+  includeEndDate: true,
+  customHolidays: 1,
+});
+assert(dateDiff.totalDays === 14, 'Date Diff: 14 total days inclusive', 14, dateDiff.totalDays);
+assert(dateDiff.weekendDays === 4, 'Date Diff: 4 weekend days in 2 full weeks', 4, dateDiff.weekendDays);
+assert(dateDiff.workingDays === 9, 'Date Diff: 9 effective working days (10 - 1 holiday)', 9, dateDiff.workingDays);
+
+// Test 32: Universal Unit Converter Engine
+const kmToMiles = calculateUnitConversion({ category: 'length', value: 10, fromUnit: 'km', toUnit: 'mile' });
+assert(kmToMiles.roundedResult === 6.2137, 'Unit: 10 km == ~6.2137 miles', 6.2137, kmToMiles.roundedResult);
+
+const tempCtoF = calculateUnitConversion({ category: 'temperature', value: 37, fromUnit: 'C', toUnit: 'F' });
+assert(tempCtoF.result === 98.60, 'Unit: 37°C == 98.6°F', 98.60, tempCtoF.result);
+
+const gbToMb = calculateUnitConversion({ category: 'digital', value: 2, fromUnit: 'GB', toUnit: 'MB' });
+assert(gbToMb.roundedResult === 2048, 'Unit: 2 GB == 2048 MB in binary standard', 2048, gbToMb.roundedResult);
+
+// Test 33: Tip & Bill Splitter Calculator Engine
+const tipSplit = calculateTipMetrics({
+  billSubtotal: 100.00,
+  taxRatePercent: 8.0,
+  tipPercent: 20.0,
+  numberOfPeople: 4,
+  tippingBasis: 'pre-tax',
+  roundOption: 'none',
+});
+assert(tipSplit.taxAmount === 8.00, 'Tip: Tax == $8.00', 8.00, tipSplit.taxAmount);
+assert(tipSplit.tipAmount === 20.00, 'Tip: 20% on pre-tax $100 == $20.00', 20.00, tipSplit.tipAmount);
+assert(tipSplit.grandTotal === 128.00, 'Tip: Grand total == $128.00', 128.00, tipSplit.grandTotal);
+assert(tipSplit.perPersonTotal === 32.00, 'Tip: Per person total == $32.00 ($128 / 4)', 32.00, tipSplit.perPersonTotal);
+
+// Test 34: Compound Interest Calculator Engine
+const compound1 = calculateCompoundInterestMetrics({
+  initialPrincipal: 1000,
+  regularDeposit: 100,
+  depositFrequency: 'monthly',
+  annualInterestRate: 10.0,
+  years: 5,
+  compoundingFrequency: 'monthly',
+  depositTiming: 'end',
+});
+assert(compound1.totalPrincipalInvested === 7000.00, 'Compound: $1000 + (60 * $100) == $7000 invested', 7000.00, compound1.totalPrincipalInvested);
+assert(compound1.futureValue > 9000, 'Compound: Future value grows past $9000', true, compound1.futureValue > 9000);
+assert(compound1.totalInterestEarned > 2000, 'Compound: Interest earned exceeds $2000', true, compound1.totalInterestEarned > 2000);
+assert(compound1.schedule.length === 5, 'Compound: Schedule has exactly 5 annual milestones', 5, compound1.schedule.length);
+
 
 
 

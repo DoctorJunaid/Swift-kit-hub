@@ -13,7 +13,7 @@ export const BUSINESS_MODEL_PRESETS = [
     lastAudited: 'October 2026',
     includedFees: 'Online credit card processing (2.9% + $0.30), checkout merchant chargeback reserve.',
     excludedFees: 'Shopify monthly SaaS subscription ($39/mo), custom third-party gateway fee (2.0% if not using Shopify Payments).',
-    sourceUrl: 'https://www.shopify.com/pricing',
+    sourceUrl: '/shopify-fee-calculator',
   },
   {
     id: 'tiktok-shop-us',
@@ -26,7 +26,7 @@ export const BUSINESS_MODEL_PRESETS = [
     lastAudited: 'October 2026',
     includedFees: 'Standard merchant referral fee (6.0% standard tier), in-app marketplace checkout.',
     excludedFees: 'FBT (Fulfilled by TikTok) storage & shipping weight handling tiers, creator affiliate rev-share (custom 10-20%).',
-    sourceUrl: 'https://seller-us.tiktok.com',
+    sourceUrl: '/tiktok-shop-fee-calculator-us',
   },
   {
     id: 'amazon-fba',
@@ -39,7 +39,7 @@ export const BUSINESS_MODEL_PRESETS = [
     lastAudited: 'October 2026',
     includedFees: 'Standard 15% category referral commission, customer payment processing.',
     excludedFees: 'FBA pick & pack per-unit weight fees, monthly professional seller subscription ($39.99/mo), aged inventory surcharges.',
-    sourceUrl: 'https://sell.amazon.com/pricing',
+    sourceUrl: '/compare-platform-fees',
   },
   {
     id: 'saas-digital',
@@ -52,7 +52,7 @@ export const BUSINESS_MODEL_PRESETS = [
     lastAudited: 'October 2026',
     includedFees: 'Stripe domestic card fee (2.9% + $0.30), automated payout reconciliation.',
     excludedFees: 'International cards (+1.5%), currency conversion spread (+1%), billing invoice automation (0.5%).',
-    sourceUrl: 'https://stripe.com/pricing',
+    sourceUrl: '/stripe-fee-calculator',
   },
   {
     id: 'dropshipping',
@@ -65,7 +65,7 @@ export const BUSINESS_MODEL_PRESETS = [
     lastAudited: 'October 2026',
     includedFees: 'Payment gateway fee, currency processing margin buffer.',
     excludedFees: 'Extended delivery customer return disputes, chargeback claim penalties ($15 per inquiry).',
-    sourceUrl: 'https://swiftkithub.com/compare-platform-fees',
+    sourceUrl: '/dropshipping-profit-calculator',
   },
 ];
 

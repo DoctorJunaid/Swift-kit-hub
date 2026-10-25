@@ -554,17 +554,9 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
 
             <div className="mt-4 pt-3 text-xs text-slate-400 text-center font-normal border-t border-slate-200/60 space-y-1.5">
               <div>Deterministic client-side calculation based on documented platform fee terms.</div>
-              {(platformConfig as any)?.sourceUrl && (platformConfig as any)?.officialSource && (
-                <div>
-                  <a
-                    href={(platformConfig as any).sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-800 underline transition-colors"
-                  >
-                    <span>Official Source: {(platformConfig as any).officialSource}</span>
-                    <ArrowUpRight className="w-3 h-3" />
-                  </a>
+              {(platformConfig as any)?.officialSource && (
+                <div className="text-xs text-slate-400 font-mono">
+                  Verified reference: {(platformConfig as any).officialSource}
                 </div>
               )}
             </div>

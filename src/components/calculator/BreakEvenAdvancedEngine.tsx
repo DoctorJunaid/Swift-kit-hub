@@ -106,8 +106,8 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
         affiliatePercent: 0,
         refundRatePercent: 3,
       },
-      officialSource: 'Shopify Official Pricing & Plan Terms',
-      sourceUrl: 'https://www.shopify.com/pricing',
+      officialSource: 'Shopify Fee Calculator & Schedule',
+      sourceUrl: '/shopify-fee-calculator',
       market: 'US Domestic (Online Checkout)',
       lastChecked: 'October 2026',
       included: 'Official fee: Shopify Payments Basic card rate (2.9% + $0.30). Operational reserve: 3% estimated return allowance (not a platform fee).',
@@ -126,8 +126,8 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
         affiliatePercent: 10,
         refundRatePercent: 4,
       },
-      officialSource: 'TikTok Shop US Seller Center Policy',
-      sourceUrl: 'https://seller-us.tiktok.com/',
+      officialSource: 'TikTok Shop US Fee Schedule',
+      sourceUrl: '/tiktok-shop-fee-calculator-us',
       market: 'United States',
       lastChecked: 'October 2026',
       included: 'Official fee: 8.0% standard referral commission (card processing bundled). Voluntary setting: 10.0% creator affiliate cut. Operational reserve: 4.0% estimated return buffer.',
@@ -146,8 +146,8 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
         affiliatePercent: 0,
         refundRatePercent: 5,
       },
-      officialSource: 'Amazon Seller Central Fee Schedule',
-      sourceUrl: 'https://sellercentral.amazon.com/help/hub/reference/external/200336920',
+      officialSource: 'Marketplace Platform Comparison Hub',
+      sourceUrl: '/compare-platform-fees',
       market: 'US Marketplace',
       lastChecked: 'October 2026',
       included: 'Official fee: 15.0% standard category referral commission. Operational reserve: 5% estimated return buffer (not an Amazon fee).',
@@ -168,8 +168,8 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
         affiliatePercent: 0,
         refundRatePercent: 2,
       },
-      officialSource: 'Stripe Standard Payments Pricing',
-      sourceUrl: 'https://stripe.com/pricing',
+      officialSource: 'Stripe Fee Calculator & Standard Rates',
+      sourceUrl: '/stripe-fee-calculator',
       market: 'US / Global Card Networks',
       lastChecked: 'October 2026',
       included: 'Assumed 3.5% payment processing fee + $0.30 fixed fee (modeling domestic cards plus standard billing or international margin), 2% dispute/refund buffer, $0 COGS and $0 shipping',
@@ -188,8 +188,8 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
         affiliatePercent: 0,
         refundRatePercent: 8,
       },
-      officialSource: 'Shopify Payments & Supplier Processing Terms',
-      sourceUrl: 'https://www.shopify.com/pricing',
+      officialSource: 'Dropshipping Profit Calculator',
+      sourceUrl: '/dropshipping-profit-calculator',
       market: 'US Consumer Delivery from Overseas Supplier',
       lastChecked: 'October 2026',
       included: '2.9% + $0.30 gateway processing, elevated 8.0% return/chargeback buffer to reflect typical international transit dispute risks',
@@ -632,19 +632,17 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
         )}
       </div>
 
-      {/* 4. MONETIZATION & HIGH-VALUE TOOL INTEGRATIONS */}
+      {/* 4. COMPANION CALCULATORS */}
       <div className="bg-[#1B1B1B] text-white rounded-2xl p-6 sm:p-7 border border-[#3D3D3D] shadow-sm">
         <div className="mb-4">
           <h3 className="text-sm sm:text-base font-semibold tracking-tight text-white">
-            Media Buyer Stack: Recommended Tools to Beat Break-Even ROAS
+            Companion Workbenches: Essential Profit &amp; Ad Calculators
           </h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <a
-            href="https://www.shopify.com"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/shopify-fee-calculator"
             className="group p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all flex flex-col justify-between"
           >
             <div>
@@ -652,48 +650,44 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
                 E-Commerce Platform
               </div>
               <div className="text-sm font-bold text-white group-hover:text-slate-200 transition-colors">
-                Shopify Platform →
+                Shopify Fee Calculator →
               </div>
               <p className="text-xs text-slate-400 font-light mt-1.5 leading-relaxed">
-                Direct-to-consumer store infrastructure with integrated checkout and merchant payment options.
+                Calculate Basic, Shopify, and Advanced tier plan commissions, gateway fees, and payout splits.
               </p>
             </div>
           </a>
 
           <a
-            href="https://www.triplewhale.com"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/meta-ads-profit-calculator"
             className="group p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all flex flex-col justify-between"
           >
             <div>
               <div className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">
-                Ad Attribution & MER
+                Ad Attribution &amp; CVR
               </div>
               <div className="text-sm font-bold text-white group-hover:text-slate-200 transition-colors">
-                Triple Whale Analytics →
+                Meta Ads Profit Simulator →
               </div>
               <p className="text-xs text-slate-400 font-light mt-1.5 leading-relaxed">
-                Multi-channel analytics platform for tracking blended marketing efficiency ratio (MER) and ad spend across channels.
+                Model Facebook and Instagram campaign net profit factoring in CPM, click-through, and attribution hair-cuts.
               </p>
             </div>
           </a>
 
           <a
-            href="https://foreplay.co"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/cpm-cpc-ctr-calculator"
             className="group p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all flex flex-col justify-between"
           >
             <div>
               <div className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">
-                Creative Research & Swipe Files
+                Media Buying Metrics
               </div>
               <div className="text-sm font-bold text-white group-hover:text-slate-200 transition-colors">
-                Foreplay Creative Workflow →
+                CPM, CPC &amp; CTR Calculator →
               </div>
               <p className="text-xs text-slate-400 font-light mt-1.5 leading-relaxed">
-                Organize, bookmark, and study social ad creatives and video hooks to research messaging trends and creative formats across platforms.
+                Audit media efficiency across impressions, clicks, orders, conversion rate, and customer acquisition cost.
               </p>
             </div>
           </a>

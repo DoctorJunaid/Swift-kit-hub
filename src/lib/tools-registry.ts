@@ -289,6 +289,41 @@ export const TOOL_CURATED_META: Record<
     shortTag: 'TikTok Auction',
     formula: 'ROAS = Realized Revenue ÷ TikTok Spend',
   },
+  'percentage-calculator': {
+    rank: 18,
+    shortTag: 'Percentages',
+    formula: 'P% = (Part ÷ Whole) × 100',
+  },
+  'discount-calculator': {
+    rank: 19,
+    shortTag: 'Stacked Sale',
+    formula: 'Price = Original × (1 − d₁) × (1 − d₂) + Tax',
+  },
+  'age-calculator': {
+    rank: 20,
+    shortTag: 'Exact Age',
+    formula: 'Years, Months, Days & Next Birthday',
+  },
+  'date-difference': {
+    rank: 21,
+    shortTag: 'Calendar Days',
+    formula: 'Total Days & Business Weekdays',
+  },
+  'unit-converter': {
+    rank: 22,
+    shortTag: 'Universal Units',
+    formula: 'Metric, Imperial, Digital & Temperature',
+  },
+  'tip-calculator': {
+    rank: 23,
+    shortTag: 'Split Check',
+    formula: 'Share = (Bill + Tax + Tip) ÷ People',
+  },
+  'compound-interest': {
+    rank: 24,
+    shortTag: 'Compound DCA',
+    formula: 'A = P(1 + r/n)ⁿᵗ + PMT × [((1+r/n)ⁿᵗ − 1) ÷ (r/n)]',
+  },
 };
 
 export interface RegistryTool extends ToolItem {

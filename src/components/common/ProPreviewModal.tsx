@@ -17,10 +17,10 @@ export const ProPreviewModal: React.FC<ProPreviewModalProps> = ({ isOpen, onClos
     trackEvent('pro_upsell_clicked', {
       tool_slug: toolSlug,
       offer_type: 'bulk_spreadsheet_modal',
-      price_shown: '$19'
+      price_shown: 'Free'
     });
-    // Open checkout URL (e.g. Lemon Squeezy / Gumroad link)
-    window.open('https://lemonsqueezy.com', '_blank');
+    // Internal inquiry
+    window.location.href = '/contact?subject=pro-spreadsheet-template';
   };
 
   return (

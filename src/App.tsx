@@ -29,6 +29,13 @@ import { RoasCalculatorPage } from './components/pages/RoasCalculatorPage';
 import { CpaCostPerLeadCalculatorPage } from './components/pages/CpaCostPerLeadCalculatorPage';
 import { AdBudgetConversionForecastPage } from './components/pages/AdBudgetConversionForecastPage';
 import { TikTokAdsPerformanceCalculatorPage } from './components/pages/TikTokAdsPerformanceCalculatorPage';
+import { PercentageCalculatorPage } from './components/pages/PercentageCalculatorPage';
+import { DiscountCalculatorPage } from './components/pages/DiscountCalculatorPage';
+import { AgeCalculatorPage } from './components/pages/AgeCalculatorPage';
+import { DateDifferenceCalculatorPage } from './components/pages/DateDifferenceCalculatorPage';
+import { UnitConverterPage } from './components/pages/UnitConverterPage';
+import { TipCalculatorPage } from './components/pages/TipCalculatorPage';
+import { CompoundInterestCalculatorPage } from './components/pages/CompoundInterestCalculatorPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -294,6 +301,13 @@ export const App: React.FC = () => {
       'cpa-cost-per-lead-calculator',
       'ad-budget-conversion-forecast',
       'tiktok-ads-performance-calculator',
+      'percentage-calculator',
+      'discount-calculator',
+      'age-calculator',
+      'date-difference-calculator',
+      'unit-converter',
+      'tip-calculator',
+      'compound-interest-calculator',
       'compare-platform-fees',
       'ecommerce-formulas-guide',
       'about',
@@ -439,6 +453,34 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'tiktok-ads-performance-calculator' ? (
         <main className="flex-1 w-full">
           <TikTokAdsPerformanceCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'percentage-calculator' ? (
+        <main className="flex-1 w-full">
+          <PercentageCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'discount-calculator' ? (
+        <main className="flex-1 w-full">
+          <DiscountCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'age-calculator' ? (
+        <main className="flex-1 w-full">
+          <AgeCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'date-difference-calculator' ? (
+        <main className="flex-1 w-full">
+          <DateDifferenceCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'unit-converter' ? (
+        <main className="flex-1 w-full">
+          <UnitConverterPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'tip-calculator' ? (
+        <main className="flex-1 w-full">
+          <TipCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'compound-interest-calculator' ? (
+        <main className="flex-1 w-full">
+          <CompoundInterestCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">

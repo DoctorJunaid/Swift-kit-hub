@@ -3,7 +3,7 @@ import {
   BUSINESS_MODEL_PRESETS,
   BusinessModelPreset,
 } from '../../../stores/roasStore';
-import { Check, ExternalLink, ShoppingBag, Video, Package, Zap, Truck } from 'lucide-react';
+import { Check, ArrowRight, ShoppingBag, Video, Package, Zap, Truck } from 'lucide-react';
 
 interface ModelsTabProps {
   activeModelId: string;
@@ -75,14 +75,12 @@ export const ModelsTab: React.FC<ModelsTabProps> = ({ activeModelId, onSelectMod
                 <div className="flex items-center gap-2 shrink-0">
                   <a
                     href={preset.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
                     className="p-1.5 rounded-full text-[var(--ink-3)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors"
-                    title="Open official documentation"
-                    aria-label={`Official documentation for ${preset.name}`}
+                    title={`Open ${preset.name} calculator`}
+                    aria-label={`Open calculator for ${preset.name}`}
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </a>
 
                   <button

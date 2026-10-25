@@ -613,8 +613,9 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'percentage-calculator',
         path: '/percentage-calculator',
         description: 'Calculate percentage increase, decrease, proportion, and difference.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 6'
+        status: 'live',
+        badge: 'Live Tool',
+        badgeColor: 'emerald',
       },
       {
         id: 'discount-calculator',
@@ -622,8 +623,9 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'discount-calculator',
         path: '/discount-calculator',
         description: 'Determine final discounted price and sales tax with one click.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 6'
+        status: 'live',
+        badge: 'Live Tool',
+        badgeColor: 'emerald',
       },
       {
         id: 'age-calculator',
@@ -631,8 +633,9 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'age-calculator',
         path: '/age-calculator',
         description: 'Calculate exact age in years, months, days, and time until next birthday.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 6'
+        status: 'live',
+        badge: 'Live Tool',
+        badgeColor: 'emerald',
       },
       {
         id: 'date-difference',
@@ -640,8 +643,9 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'date-difference-calculator',
         path: '/date-difference-calculator',
         description: 'Count total calendar days, weekdays, and weeks between two dates.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 6'
+        status: 'live',
+        badge: 'Live Tool',
+        badgeColor: 'emerald',
       },
       {
         id: 'unit-converter',
@@ -649,8 +653,9 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'unit-converter',
         path: '/unit-converter',
         description: 'Convert length, weight, temperature, volume, and data sizes.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 6'
+        status: 'live',
+        badge: 'Live Tool',
+        badgeColor: 'emerald',
       },
       {
         id: 'tip-calculator',
@@ -658,8 +663,9 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'tip-calculator',
         path: '/tip-calculator',
         description: 'Calculate tip percentages and split restaurant checks evenly per person.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 6'
+        status: 'live',
+        badge: 'Live Tool',
+        badgeColor: 'emerald',
       },
       {
         id: 'compound-interest',
@@ -667,8 +673,9 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'compound-interest-calculator',
         path: '/compound-interest-calculator',
         description: 'Model savings growth over time with annual compounding and monthly deposits.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 6'
+        status: 'live',
+        badge: 'Live Tool',
+        badgeColor: 'emerald',
       }
     ]
   },

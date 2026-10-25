@@ -1344,5 +1344,400 @@ export const ALL_ROUTES = [
       { question: "How do I calculate TikTok Break-Even ROAS?", answer: "Break-Even ROAS = Retail Price ÷ (Retail Price − Landed COGS − Shipping & Packaging − Payment Processing Fees − Return Drag). If your product sells for $60 and total expenses equal $35, your pre-ad margin is $25, requiring a 2.40x Break-Even ROAS floor ($60 ÷ $25)." },
       { question: "How many creatives should I test per week on TikTok?", answer: "TikTok creative fatigue occurs 3x faster than Meta. Sustainable brands test 5 to 15 new video creatives per week across varied hooks, creator demographics, and UGC demonstration styles." }
     ]
+  },
+  {
+    slug: "percentage-calculator",
+    path: "/percentage-calculator",
+    title: "Percentage Calculator — Free Online, No Ads, Fast Math Tool | SwiftKitHub",
+    metaDescription: "Free percentage calculator online. No ads, no signup. Calculate percentage of a number, what percent X is of Y, percentage increase, decrease, and percentage difference.",
+    h1: "Percentage Calculator: Fast Percentage Increase, Difference & Proportion Math",
+    subtitle: "Free, instant online percentage calculator. Solve what percent X is of Y, calculate percentage increase or decrease, find discount fractions, and compare values. 100% private.",
+    targetKeyword: "Percentage Calculator Online Free No Ads",
+    shortTitle: "Percentage Calculator",
+    badge: "100% Client-Side • Instant Math • Zero Ads • No Signup",
+    category: "everyday",
+    defaultInputs: {
+      mode: "percentage-of",
+      val1: 15,
+      val2: 80,
+    },
+    workedExample: {
+      sellingPrice: 80.00,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Calculated Percentage Share",
+      platformFeeAmount: 12.00,
+      adSpend: 0,
+      grossProfitBeforeAds: 68.00,
+      breakEvenRoas: 1.0,
+      netProfit: 12.00,
+      netMargin: 15.00,
+      narrativeSteps: [
+        { step: "Step 1: Formula Selection", math: "Result = (Percentage ÷ 100) × Whole Value", explanation: "Select the standard proportion formula to find what part of a whole is represented." },
+        { step: "Step 2: Decimal Conversion", math: "15% ÷ 100 = 0.15 Decimal Multiplier", explanation: "Convert percentage points into a decimal multiplier for standard arithmetic." },
+        { step: "Step 3: Multiplication", math: "0.15 × 80.00 = 12.00", explanation: "Multiply the decimal factor by the base number to obtain the exact portion." },
+        { step: "Step 4: Inverse Check", math: "(12.00 ÷ 80.00) × 100 = 15.00%", explanation: "Verify that 12 divided by 80 restores the exact original 15% ratio." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Percentage of Value (X% of Y)", rate2026: "(X ÷ 100) × Y", condition: "Finding sales tax amounts, tipping rates, and markup fractions" },
+      { feeType: "Proportion (X is what % of Y)", rate2026: "(X ÷ Y) × 100", condition: "Calculating test scores, market share, and conversion ratios" },
+      { feeType: "Percentage Change (From X to Y)", rate2026: "((Y − X) ÷ |X|) × 100", condition: "Measuring year-over-year revenue growth, stock volatility, and inflation" },
+      { feeType: "Percentage Difference (|X − Y|)", rate2026: "(|X − Y| ÷ Avg(X,Y)) × 100", condition: "Comparing two independent scientific observations or vendor quotes" }
+    ],
+    tacticsList: [
+      { title: "Use Decimal Multipliers for Mental Math", metricImpact: "Instant Estimation", description: "To quickly find 15% of a bill in your head, calculate 10% (move decimal left once) and add half of that amount." },
+      { title: "Understand Percentage Increase vs. Markup", metricImpact: "Eliminates Margin Loss", description: "A 50% markup on cost produces a 33.3% gross margin. Confusing the two causes catastrophic pricing errors." },
+      { title: "Watch for Base Asymmetry in Losses", metricImpact: "Risk Management", description: "A 50% drop in an asset or portfolio requires a 100% gain from the lower bottom just to return to break-even." }
+    ],
+    faqs: [
+      { question: "How do I calculate what percentage one number is of another?", answer: "Divide the part by the whole and multiply by 100. Formula: (Part ÷ Whole) × 100. For example, if you scored 42 out of 50 on an exam: (42 ÷ 50) × 100 = 84%." },
+      { question: "How is percentage increase calculated?", answer: "Subtract the original value from the new value, divide by the absolute original value, and multiply by 100. Formula: ((New − Old) ÷ Old) × 100. If your salary increased from $60,000 to $75,000: (($75,000 − $60,000) ÷ $60,000) × 100 = +25%." },
+      { question: "What is the difference between percentage change and percentage difference?", answer: "Percentage change has a directional starting point (old vs. new value) and can be positive or negative. Percentage difference compares two values without direction by dividing their absolute difference by their average." },
+      { question: "Why does a 20% discount followed by a 20% markup not return to the original price?", answer: "Because the base changes. If an item costs $100 and drops 20%, it becomes $80. A subsequent 20% increase on $80 adds only $16, resulting in $96 ($4 below the starting price)." },
+      { question: "Can a percentage increase exceed 100%?", answer: "Yes. Any value that more than doubles has a percentage increase greater than 100%. For example, growing from 10 users to 30 users is a 200% increase (tripled in size)." },
+      { question: "Are my numbers sent to any server when using this calculator?", answer: "No. SwiftKitHub runs 100% client-side in your web browser with zero telemetry, cookies, or cloud transmission." }
+    ]
+  },
+  {
+    slug: "discount-calculator",
+    path: "/discount-calculator",
+    title: "Discount & Sales Tax Calculator — Free Online, No Ads | SwiftKitHub",
+    metaDescription: "Free discount and sales tax calculator online. No ads, no signup. Calculate final sale prices, double stacked coupons, clearance discounts, and local sales tax instantly.",
+    h1: "Discount & Sales Tax Calculator: Double Stacked Coupon & Sale Price Math",
+    subtitle: "Free, ad-free retail discount calculator. Calculate percent off, dollar off, multi-tier stacked promo codes, sales tax, and reverse original pricing with zero signup.",
+    targetKeyword: "Discount Calculator Online Free No Ads",
+    shortTitle: "Discount Calculator",
+    badge: "Stacked Coupons & Sales Tax • 100% Client-Side • No Ads • No Signup",
+    category: "everyday",
+    defaultInputs: {
+      mode: "forward-discount",
+      originalPrice: 120.00,
+      discountPercent: 25.0,
+      additionalDiscountPercent: 10.0,
+      fixedCoupon: 0.00,
+      taxRatePercent: 8.25,
+      paidDiscountedPrice: 81.00,
+    },
+    workedExample: {
+      sellingPrice: 120.00,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Local Sales Tax (8.25%)",
+      platformFeeAmount: 6.68,
+      adSpend: 0,
+      grossProfitBeforeAds: 39.00,
+      breakEvenRoas: 1.0,
+      netProfit: 39.00,
+      netMargin: 32.50,
+      narrativeSteps: [
+        { step: "Step 1: Primary Storewide Discount", math: "$120.00 × 25% Off = $30.00 Savings ➔ $90.00 Reduced Price", explanation: "Apply the first promotional percent-off reduction to the original sticker price." },
+        { step: "Step 2: Stacked Coupon Code", math: "$90.00 × 10% Off = $9.00 Savings ➔ $81.00 Subtotal", explanation: "Apply the secondary coupon code to the already discounted price (multiplicative discount stacking)." },
+        { step: "Step 3: Effective Combined Savings", math: "($30.00 + $9.00) = $39.00 Total Savings (32.5% Effective Off)", explanation: "Notice 25% + 10% stacked equals 32.5% real savings, not an additive 35%." },
+        { step: "Step 4: Local Sales Tax", math: "$81.00 Subtotal × 8.25% Tax = $6.68 Tax ➔ $87.68 Out of Pocket", explanation: "Sales tax is assessed on the final net subtotal before checkout." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Single Percent Off", rate2026: "P × (1 − d%)", condition: "Standard retail markdowns (e.g., 20% or 50% off sales)" },
+      { feeType: "Stacked Double Discount", rate2026: "P × (1 − d₁) × (1 − d₂)", condition: "Storewide promotions combined with influencer promo codes" },
+      { feeType: "Fixed Dollar Coupon", rate2026: "Max(0, P − $Coupon)", condition: "Cart-level voucher discounts (e.g., $10 off orders over $50)" },
+      { feeType: "Post-Discount Sales Tax", rate2026: "Subtotal × (1 + Tax%)", condition: "State and municipal checkout sales tax (typically 4%–10.5% in US)" }
+    ],
+    tacticsList: [
+      { title: "Beware of Additive Discount Illusions", metricImpact: "Avoids Budget Shock", description: "A 40% store sale plus a 20% VIP coupon does NOT equal 60% off; it yields an effective 52% reduction." },
+      { title: "Calculate Reverse Price to Verify True Sale", metricImpact: "Spot Fake Markups", description: "Use our Reverse Discount mode to calculate what an item cost before a supposed 30% discount." },
+      { title: "Check Tax Exemption Rules", metricImpact: "Saves 4%–10%", description: "In many states, essential groceries, prescription medicine, and clothing under $110 are exempt from sales tax." }
+    ],
+    faqs: [
+      { question: "How do double or stacked discounts work?", answer: "Stacked discounts apply successively rather than additively. The second discount is taken off the price after the first discount has already been subtracted. For example, 30% off plus an extra 20% off results in an effective 44% total discount, not 50%." },
+      { question: "Is sales tax calculated before or after the discount?", answer: "In almost all US states and jurisdictions, sales tax is calculated on the discounted subtotal (the actual cash price paid), not the original manufacturer's suggested retail price (MSRP)." },
+      { question: "How do I calculate the original price if I only know the sale price?", answer: "Divide the discounted price by (1 minus the discount percentage as a decimal). Formula: Original Price = Sale Price ÷ (1 − (Discount% ÷ 100)). If you paid $60 after a 25% discount: $60 ÷ 0.75 = $80 original price." },
+      { question: "What is the difference between a percentage discount and a dollar discount?", answer: "A percentage discount scales with price (20% off a $500 item saves $100), whereas a flat dollar coupon saves the exact fixed amount ($20 off saves $20 regardless of whether the cart is $50 or $500)." },
+      { question: "How do buy-one-get-one-half-off (BOGO 50%) deals compare to flat discounts?", answer: "A BOGO 50% deal on two items of equal price is mathematically equivalent to a flat 25% discount across both items combined." },
+      { question: "Does this discount calculator store my shopping lists?", answer: "No. Everything runs strictly in your local browser memory. No data is saved to remote databases or tracked." }
+    ]
+  },
+  {
+    slug: "age-calculator",
+    path: "/age-calculator",
+    title: "Age & Birthday Calculator — Free Online Chronological Age Tool | SwiftKitHub",
+    metaDescription: "Free age calculator online. No ads, no signup. Calculate your exact chronological age in years, months, days, hours, and find the countdown to your next birthday.",
+    h1: "Age & Birthday Calculator: Exact Chronological Age & Birthday Countdown",
+    subtitle: "Free, ad-free chronological age calculator. Calculate precise years, months, days, total weeks, hours lived, day of the week born, and time until next milestone birthday.",
+    targetKeyword: "Age Calculator Online Free No Ads",
+    shortTitle: "Age Calculator",
+    badge: "Chronological & Leap Year Math • 100% Client-Side • No Ads • No Signup",
+    category: "everyday",
+    defaultInputs: {
+      mode: "chronological-age",
+      birthDateString: "1998-06-20",
+      targetDateString: "2026-10-25",
+    },
+    workedExample: {
+      sellingPrice: 28.00,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Next Birthday Milestones",
+      platformFeeAmount: 238,
+      adSpend: 0,
+      grossProfitBeforeAds: 28.00,
+      breakEvenRoas: 1.0,
+      netProfit: 28.00,
+      netMargin: 100.00,
+      narrativeSteps: [
+        { step: "Step 1: Year Difference", math: "2026 − 1998 = 28 Full Calendar Years", explanation: "Calculate the base year span between birth date and target calculation date." },
+        { step: "Step 2: Month & Day Alignment", math: "June 20 to October 25 = 4 Months and 5 Days", explanation: "Account for varying calendar month lengths (30, 31, and February leap years)." },
+        { step: "Step 3: Total Absolute Days", math: "10,354 Total Days Lived (1,479 Weeks + 1 Day)", explanation: "Calculate total physical rotations of the earth lived without calendar month distortions." },
+        { step: "Step 4: Next Birthday Countdown", math: "Next Birthday: June 20, 2027 ➔ 238 Days Remaining (Turning 29)", explanation: "Countdown to the next annual birthday celebration and day of week." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Chronological Age", rate2026: "Years, Months, Days", condition: "Standard legal, medical, and administrative age verification" },
+      { feeType: "Total Days & Weeks Lived", rate2026: "Days ÷ 7 = Weeks + Rem", condition: "Exact biological milestone and developmental tracking" },
+      { feeType: "Next Birthday Countdown", rate2026: "Target Date to Next Bday", condition: "Countdown timer with day-of-week prediction" },
+      { feeType: "Leap Year Compensation", rate2026: "Accounts for Feb 29", condition: "Ensures leap day babies (leaplings) calculate accurately on non-leap years" }
+    ],
+    tacticsList: [
+      { title: "Understand Legal Age Boundary Rules", metricImpact: "Legal Compliance", description: "In most common law systems, a person attains a given age on the first moment of the day preceding their birthday anniversary." },
+      { title: "Track Half-Birthdays for Milestones", metricImpact: "Celebration Planning", description: "A half-birthday occurs exactly 6 calendar months from your birth date, an excellent midway milestone." },
+      { title: "Review Total Hours for Perspective", metricImpact: "Productivity Inspiration", description: "Seeing you have lived over 250,000 hours offers a profound perspective on time management and life goals." }
+    ],
+    faqs: [
+      { question: "How does this age calculator handle leap years and February 29?", answer: "Our algorithm accounts for the Gregorian calendar leap rule: a year is a leap year if divisible by 4, except for century years not divisible by 400. For people born on February 29, the calculator tracks leap year anniversaries and counts March 1 as the legal birthday in non-leap years." },
+      { question: "Can I calculate my age at a past or future date?", answer: "Yes. By changing the target date field, you can calculate how old you were on a historical date (e.g., college graduation) or how old you will be at a future retirement milestone." },
+      { question: "Why do some calculators show different months and days for the same date of birth?", answer: "Variations occur based on whether the algorithm borrows 30, 31, or the exact preceding month's number of days when performing calendar subtraction. Our tool uses the exact astronomical days of the specific month being bridged." },
+      { question: "What day of the week was I born on?", answer: "The calculator uses Zeller's congruence calendar mathematics to instantly display the exact weekday (Monday through Sunday) of your birth date." },
+      { question: "What is chronological age vs. gestational age?", answer: "Chronological age is the time elapsed since birth. Gestational age is measured from the first day of the mother's last menstrual cycle, typically used by pediatricians for premature infants." },
+      { question: "Is my date of birth recorded or sent over the internet?", answer: "No. The calculation runs entirely inside your browser's local JavaScript engine. Your date of birth is never logged, stored, or sent to any server." }
+    ]
+  },
+  {
+    slug: "date-difference-calculator",
+    path: "/date-difference-calculator",
+    title: "Date Difference Calculator — Days Between Dates & Business Days | SwiftKitHub",
+    metaDescription: "Free date difference calculator online. No ads, no signup. Calculate exact calendar days, working business days (exclude weekends), weeks, and months between two dates.",
+    h1: "Date Difference Calculator: Calendar Days & Business Days Between Dates",
+    subtitle: "Free, ad-free date duration calculator. Calculate total calendar days, working business days excluding weekends, holidays, weeks, and time span percentages. 100% private.",
+    targetKeyword: "Date Difference Calculator Days Between Dates Free",
+    shortTitle: "Date Difference",
+    badge: "Working Days & Weekend Filter • 100% Client-Side • No Ads • No Signup",
+    category: "everyday",
+    defaultInputs: {
+      mode: "calendar-span",
+      startDateString: "2026-01-01",
+      endDateString: "2026-12-31",
+      includeEndDate: true,
+      customHolidays: 10,
+    },
+    workedExample: {
+      sellingPrice: 365.00,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Weekend & Holiday Deductions",
+      platformFeeAmount: 114,
+      adSpend: 0,
+      grossProfitBeforeAds: 251.00,
+      breakEvenRoas: 1.0,
+      netProfit: 251.00,
+      netMargin: 68.77,
+      narrativeSteps: [
+        { step: "Step 1: Calendar Span Computation", math: "Jan 1, 2026 to Dec 31, 2026 = 365 Full Days", explanation: "Count the total elapsed calendar days inclusive of both the start and end dates." },
+        { step: "Step 2: Weekend Days Identification", math: "52 Weeks × 2 Days = 104 Weekend Days (Saturdays & Sundays)", explanation: "Identify all weekend dates across the calendar span." },
+        { step: "Step 3: Public Holiday Adjustments", math: "104 Weekend Days + 10 Observed Statutory Holidays = 114 Non-Working Days", explanation: "Deduct regional government and corporate holidays from the available working pool." },
+        { step: "Step 4: Net Productive Working Days", math: "365 Calendar Days − 114 Off-Days = 251 Actual Working Days", explanation: "Final count of billable or productive business days for project planning and sprint delivery." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Total Calendar Days", rate2026: "Date B − Date A (+1 if inc)", condition: "Project deadlines, hotel stays, rental agreements, legal notice spans" },
+      { feeType: "Business / Working Days", rate2026: "Mon–Fri only", condition: "Service level agreements (SLAs), payroll schedules, shipping transit estimates" },
+      { feeType: "Weekend Days", rate2026: "Saturdays & Sundays", condition: "Resource allocation, overtime tracking, staffing requirements" },
+      { feeType: "Statutory Holidays", rate2026: "Custom user deduction", condition: "Federal holidays (New Year's, Memorial Day, Labor Day, Christmas, etc.)" }
+    ],
+    tacticsList: [
+      { title: "Always Confirm 'Include End Date' Setting", metricImpact: "Eliminates Off-by-One Errors", description: "A stay from Friday to Sunday is 2 nights in hotel billing, but 3 calendar days of vehicle rental." },
+      { title: "Use Working Days for Sprint Planning", metricImpact: "+15% Schedule Accuracy", description: "Never schedule software deliverables based on raw calendar days; account for weekends and bank holidays." },
+      { title: "Verify Leap Year February Counts", metricImpact: "Prevents Contract Disputes", description: "Leap years contain 366 days, adding an extra 24-hour cycle to 1-year contracts spanning February 29." }
+    ],
+    faqs: [
+      { question: "How do I calculate the number of days between two dates?", answer: "Convert both dates into Unix timestamps (milliseconds since January 1, 1970), subtract the earlier timestamp from the later timestamp, divide by 86,400,000 (milliseconds in a day), and round. Add 1 day if your contract includes the end date." },
+      { question: "What is the difference between calendar days and business days?", answer: "Calendar days count every consecutive day on the calendar including weekends and holidays. Business days (or working days) only count Monday through Friday, excluding Saturdays, Sundays, and optional statutory holidays." },
+      { question: "How many business days are in a typical year?", answer: "A standard calendar year contains 260 to 262 weekdays (Monday through Friday). After subtracting standard US federal holidays (typically 10 to 11 days), there are approximately 250 to 252 working business days per year." },
+      { question: "Does the date difference calculator support leap years?", answer: "Yes. Our engine uses standard astronomical date objects that automatically account for February 29 in leap years like 2024, 2028, and 2032." },
+      { question: "Why is an 'include end date' checkbox important?", answer: "In law, finance, and logistics, contracts differ on whether the ending date counts as an active day. Our tool lets you toggle this option with one click to match your exact legal terms." },
+      { question: "Is this date calculation performed securely on my device?", answer: "Yes. The entire computation runs client-side in your browser. No dates, notes, or schedules are ever uploaded." }
+    ]
+  },
+  {
+    slug: "unit-converter",
+    path: "/unit-converter",
+    title: "Universal Unit Converter — Free Online Metric & Imperial Conversion Tool | SwiftKitHub",
+    metaDescription: "Free universal unit converter online. No ads, no signup. Convert length, weight, mass, temperature, digital storage (binary/decimal), volume, and speed instantly.",
+    h1: "Universal Unit Converter: Metric, Imperial, Digital & Temperature Math",
+    subtitle: "Free, ad-free multi-category unit converter. Convert length, weight, volume, temperature (°C/°F/K), speed, and digital bytes (1024 binary standard) with zero signup.",
+    targetKeyword: "Universal Unit Converter Online Free No Ads",
+    shortTitle: "Unit Converter",
+    badge: "6 Conversion Categories • 100% Client-Side • No Ads • No Signup",
+    category: "everyday",
+    defaultInputs: {
+      category: "length",
+      value: 10,
+      fromUnit: "km",
+      toUnit: "mile",
+    },
+    workedExample: {
+      sellingPrice: 10.00,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Reciprocal Factor",
+      platformFeeAmount: 0.621371,
+      adSpend: 0,
+      grossProfitBeforeAds: 6.2137,
+      breakEvenRoas: 1.0,
+      netProfit: 6.2137,
+      netMargin: 62.14,
+      narrativeSteps: [
+        { step: "Step 1: Metric Base Conversion", math: "10 Kilometers × 1,000 = 10,000 Meters (SI Base Unit)", explanation: "Normalize the input value into the international standard base unit (meters)." },
+        { step: "Step 2: Imperial Conversion Constant", math: "1 International Mile = 1,609.344 Exact Meters", explanation: "Retrieve the certified international treaty conversion factor." },
+        { step: "Step 3: Target Unit Quotient", math: "10,000 Meters ÷ 1,609.344 Meters/Mile = 6.2137119 Miles", explanation: "Divide the normalized base value by the target unit equivalent." },
+        { step: "Step 4: Precision Rounding", math: "6.2137119 Miles ➔ 6.2137 Miles (4 Decimal Places)", explanation: "Format with engineer-grade precision and reciprocal conversion verification." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Length / Distance", rate2026: "mm, cm, m, km, inch, ft, yd, mi", condition: "Architectural, engineering, and international travel conversions" },
+      { feeType: "Weight / Mass", rate2026: "mg, g, kg, ton, oz, lb, stone", condition: "Cooking recipes, gym weights, shipping freight packages" },
+      { feeType: "Temperature", rate2026: "Celsius (°C), Fahrenheit (°F), Kelvin (K)", condition: "Weather forecasts, baking, scientific lab measurements" },
+      { feeType: "Digital Storage", rate2026: "Bytes, KB, MB, GB, TB, PB (1024 base)", condition: "Hard drive capacity, cloud storage limits, bandwidth transfer rates" }
+    ],
+    tacticsList: [
+      { title: "Binary (1024) vs. Decimal (1000) Storage", metricImpact: "Avoids Storage Confusion", description: "Operating systems measure in 1024 (KiB/GiB), while hard drive makers market in 1000 (GB), explaining missing gigabytes." },
+      { title: "Memorize Quick Temperature Anchors", metricImpact: "Instant Mental Forecast", description: "0°C = 32°F (Freezing), 20°C = 68°F (Room Temp), 37°C = 98.6°F (Body Temp), 100°C = 212°F (Boiling)." },
+      { title: "Use High-Precision Floating Point Rounding", metricImpact: "Zero Rounding Creep", description: "Our tool maintains exact fractional multipliers to prevent catastrophic rounding loss across multi-step unit conversions." }
+    ],
+    faqs: [
+      { question: "How do you convert Celsius to Fahrenheit?", answer: "Multiply the Celsius temperature by 9/5 (or 1.8) and add 32. Formula: °F = (°C × 1.8) + 32. For example, 25°C is: (25 × 1.8) + 32 = 77°F." },
+      { question: "How do you convert Fahrenheit to Celsius?", answer: "Subtract 32 from the Fahrenheit temperature and multiply by 5/9 (or divide by 1.8). Formula: °C = (°F − 32) ÷ 1.8. For example, 68°F is: (68 − 32) ÷ 1.8 = 20°C." },
+      { question: "Why is a 1 TB hard drive only 931 GB on Windows?", answer: "Hardware manufacturers define 1 Terabyte using the decimal system (10¹² = 1,000,000,000,000 bytes). Windows calculates capacity using binary gibibytes (1024³ = 1,073,741,824 bytes per GB). 1,000,000,000,000 ÷ 1,073,741,824 = ~931.32 GB." },
+      { question: "How many kilograms are in a pound?", answer: "One international avoirdupois pound is legally defined as exactly 0.45359237 kilograms. Conversely, 1 kilogram equals approximately 2.20462 pounds." },
+      { question: "How many miles are in 5 kilometers (5K race)?", answer: "A 5K running race equals approximately 3.10686 miles (5 × 0.621371)." },
+      { question: "Does this unit converter work offline?", answer: "Yes. Once loaded, all conversion factors and mathematical algorithms run completely locally in your browser memory without internet requests." }
+    ]
+  },
+  {
+    slug: "tip-calculator",
+    path: "/tip-calculator",
+    title: "Tip & Bill Splitter Calculator — Free Online Dining & Gratuity Tool | SwiftKitHub",
+    metaDescription: "Free tip and bill splitter calculator online. No ads, no signup. Calculate restaurant gratuity (pre-tax or post-tax), split checks evenly per person, and round up totals.",
+    h1: "Tip & Bill Splitter Calculator: Restaurant Gratuity & Group Bill Split Math",
+    subtitle: "Free, ad-free restaurant tip calculator. Calculate custom gratuity percentages, pre-tax vs post-tax tipping bases, group bill splits, and clean cash roundups with zero signup.",
+    targetKeyword: "Tip Calculator Split Bill Online Free No Ads",
+    shortTitle: "Tip & Bill Splitter",
+    badge: "Pre/Post Tax Basis & Roundups • 100% Client-Side • No Ads • No Signup",
+    category: "everyday",
+    defaultInputs: {
+      mode: "dining-split",
+      billSubtotal: 85.00,
+      taxRatePercent: 8.5,
+      tipPercent: 18.0,
+      numberOfPeople: 3,
+      tippingBasis: "pre-tax",
+      roundOption: "none",
+    },
+    workedExample: {
+      sellingPrice: 85.00,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Local Tax (8.5%) + Gratuity (18%)",
+      platformFeeAmount: 22.53,
+      adSpend: 0,
+      grossProfitBeforeAds: 107.53,
+      breakEvenRoas: 1.0,
+      netProfit: 107.53,
+      netMargin: 35.84,
+      narrativeSteps: [
+        { step: "Step 1: Bill Subtotal & Sales Tax", math: "$85.00 Food/Drink Subtotal + 8.5% Tax ($7.23) = $92.23", explanation: "Itemize the raw culinary subtotal and municipal meals tax." },
+        { step: "Step 2: Pre-Tax Gratuity Calculation", math: "$85.00 Subtotal × 18.0% Tip = $15.30 Tip Amount", explanation: "Standard etiquette calculates gratuity on food and drink before government tax is added." },
+        { step: "Step 3: Table Grand Total", math: "$85.00 Subtotal + $7.23 Tax + $15.30 Tip = $107.53 Grand Total", explanation: "Sum of meal subtotal, statutory tax, and waiter gratuity." },
+        { step: "Step 4: Even Per-Person Division", math: "$107.53 ÷ 3 Diners = $35.84 Per Person ($5.10 Tip/Person)", explanation: "Exact per-person share to eliminate awkward restaurant check splitting." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Standard Sit-Down Service", rate2026: "18% – 22%", condition: "Full-service table dining, dedicated waitstaff, drinks & meals" },
+      { feeType: "Buffet or Casual Counter", rate2026: "10% – 15%", condition: "Counter service, busser drink refills, take-away assistance" },
+      { feeType: "Bar / Cocktail Service", rate2026: "$1–$2 per drink or 20%", condition: "Bartender cocktail craft, beer draught, and lounge bar tabs" },
+      { feeType: "Food Delivery Drivers", rate2026: "$4–$7 flat or 15%–20%", condition: "Courier door delivery, bad weather or long distance compensation" }
+    ],
+    tacticsList: [
+      { title: "Tip on Pre-Tax Subtotal to Save 5%–10%", metricImpact: "Etiquette Standard", description: "Traditional restaurant etiquette applies gratuity to the food and beverage subtotal, not the government tax." },
+      { title: "Use 'Round Up to Nearest Dollar' for Clean Cash", metricImpact: "Zero Loose Coins", description: "Our tool lets you round each diner's share to the nearest dollar, absorbing the cents cleanly into the tip." },
+      { title: "Check for Automatic Large-Party Gratuity", metricImpact: "Avoids Double Tipping", description: "Parties of 6 or more often already include an 18% or 20% service charge on the printed receipt." }
+    ],
+    faqs: [
+      { question: "Should you tip on the pre-tax subtotal or the total including tax?", answer: "Etiquette experts (including the Emily Post Institute) recommend tipping on the pre-tax subtotal. Sales tax is a government assessment, not a service provided by your server. However, tipping on the post-tax total is a generous gesture appreciated by service workers." },
+      { question: "What is the standard tipping percentage in the United States in 2026?", answer: "15% is considered acceptable for basic service, 18% is the standard norm, and 20% to 22% is customary for attentive, high-quality dining service." },
+      { question: "How does the round-up per person feature work?", answer: "When selected, the calculator rounds each individual's share up to the nearest whole dollar (e.g., $32.40 becomes $33.00), automatically adjusting the server's final tip upwards to balance the payment perfectly." },
+      { question: "How do you split a bill when someone didn't drink alcohol?", answer: "The fairest approach is to subtract the total alcoholic beverage cost and its proportionate tax/tip, split that solely among the drinkers, and then split the remaining food subtotal evenly across all guests." },
+      { question: "Is a service charge the same as a tip?", answer: "Not always. In many jurisdictions, an automatic 'service charge' belongs to the restaurant entity and may be used to fund back-of-house operations or healthcare, whereas a 'gratuity' or 'tip' is legally protected and must be distributed to front-of-house service staff." },
+      { question: "Can I use this tip calculator without internet access?", answer: "Yes. Once the page is loaded on your mobile phone, it runs entirely offline in client-side JavaScript without needing cellular service or Wi-Fi." }
+    ]
+  },
+  {
+    slug: "compound-interest-calculator",
+    path: "/compound-interest-calculator",
+    title: "Compound Interest Calculator — Free Online Investment & DCA Growth Tool | SwiftKitHub",
+    metaDescription: "Free compound interest calculator online. No ads, no signup. Model long-term investment growth, monthly deposits, compounding frequency, and annual returns.",
+    h1: "Compound Interest Calculator: Long-Term Savings & Monthly Deposit Growth",
+    subtitle: "Free, ad-free investment compounding calculator. Model initial principal, recurring monthly deposits, annual returns, compounding frequencies (daily to annual), and total wealth.",
+    targetKeyword: "Compound Interest Calculator Monthly Deposit Free No Ads",
+    shortTitle: "Compound Interest",
+    badge: "Year-by-Year Schedule • 100% Client-Side • No Ads • No Signup",
+    category: "everyday",
+    defaultInputs: {
+      mode: "wealth-accumulation",
+      initialPrincipal: 5000.00,
+      regularDeposit: 500.00,
+      depositFrequency: "monthly",
+      annualInterestRate: 8.0,
+      years: 15,
+      compoundingFrequency: "monthly",
+      depositTiming: "end",
+    },
+    workedExample: {
+      sellingPrice: 95000.00,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Total Principal Deposited",
+      platformFeeAmount: 95000.00,
+      adSpend: 0,
+      grossProfitBeforeAds: 83041.52,
+      breakEvenRoas: 1.0,
+      netProfit: 83041.52,
+      netMargin: 46.64,
+      narrativeSteps: [
+        { step: "Step 1: Starting Principal & Monthly Contributions", math: "$5,000 Start + ($500/mo × 12 mo/yr × 15 yrs = $90,000) = $95,000 Total Out-of-Pocket", explanation: "Your total cumulative cash deposited into the portfolio over 15 years." },
+        { step: "Step 2: Monthly Compounding Rate", math: "8.0% Annual Rate ÷ 12 Months = 0.6667% Monthly Compounding Factor", explanation: "Divide annual expected return by the compounding frequency periods per year." },
+        { step: "Step 3: Future Balance Accumulation", math: "Final Future Portfolio Value = $178,041.52", explanation: "Total portfolio wealth accumulated combining principal base and geometric compounding interest." },
+        { step: "Step 4: Compounding Interest Harvest", math: "$178,041.52 − $95,000.00 Deposits = $83,041.52 Pure Compound Interest", explanation: "Notice that interest earned represents 46.64% of your total ending wealth." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "S&P 500 Historical Benchmark", rate2026: "~9.8% Nominal (7% Inflation-Adj.)", condition: "Long-term index fund investing over 20+ year horizons" },
+      { feeType: "High-Yield Savings Accounts (HYSA)", rate2026: "4.0% – 5.0% APY", condition: "Liquid cash emergency funds, FDIC insured bank accounts" },
+      { feeType: "Treasury Bills & Government Bonds", rate2026: "3.8% – 4.8% Yield", condition: "Risk-free capital preservation, fixed income allocation" },
+      { feeType: "Real Estate Investment Trusts (REITs)", rate2026: "6.5% – 9.0% Blended", condition: "Dividend yielding real estate equity portfolios" }
+    ],
+    tacticsList: [
+      { title: "Start as Early as Physically Possible", metricImpact: "The Power of Time", description: "Albert Einstein famously called compound interest the eighth wonder of the world. Time in the market exponentially beats timing the market." },
+      { title: "Automate Monthly Dollar-Cost Averaging (DCA)", metricImpact: "Removes Emotional Timing", description: "Setting automated recurring monthly deposits ensures you buy more asset shares when prices dip and fewer when prices peak." },
+      { title: "Minimize Portfolio Expense Ratios", metricImpact: "+0.5%–1.5% Lifetime Return", description: "Paying a 1.0% advisor or fund management fee can devour over 25% of your final accumulated wealth over a 30-year investing horizon." }
+    ],
+    faqs: [
+      { question: "What is the formula for compound interest with regular monthly deposits?", answer: "Future Value = [ P × (1 + r/n)^(n×t) ] + [ PMT × (((1 + r/n)^(n×t) − 1) ÷ (r/n)) ], where P is initial principal, r is annual interest rate (decimal), n is compounding frequency (12 for monthly), t is years, and PMT is the recurring deposit amount." },
+      { question: "What is the difference between APR and APY?", answer: "APR (Annual Percentage Rate) does not account for the compounding of interest within the year. APY (Annual Percentage Yield) reflects the true annual return earned by compounding interest across periodic cycles (daily, monthly, quarterly)." },
+      { question: "How often should interest compound for maximum growth?", answer: "More frequent compounding yields higher returns, though the difference between monthly and daily compounding is modest compared to the difference between annual and monthly compounding. Daily compounding produces the mathematical maximum practical return." },
+      { question: "What is the Rule of 72 in compound interest?", answer: "The Rule of 72 is a quick mental math shortcut to estimate how many years it takes for an investment to double: divide 72 by the annual interest rate. At an 8% return, your money doubles in approximately 9 years (72 ÷ 8 = 9)." },
+      { question: "Does this calculator account for inflation?", answer: "This tool calculates nominal returns. To model real purchasing power, subtract expected inflation (typically 2% to 3%) from your expected return rate (e.g., use 7% instead of 10%)." },
+      { question: "Is my financial information private on SwiftKitHub?", answer: "Yes. All projections and investment sums are computed 100% locally in your browser. No financial data is sent to external servers or logged in any database." }
+    ]
   }
 ];
+

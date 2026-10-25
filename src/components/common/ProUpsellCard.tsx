@@ -12,9 +12,9 @@ export const ProUpsellCard: React.FC<ProUpsellCardProps> = ({ toolSlug = 'genera
     trackEvent('pro_upsell_clicked', {
       tool_slug: toolSlug,
       offer_type: 'bulk_spreadsheet_card_button',
-      price_shown: '$19'
+      price_shown: 'Free'
     });
-    window.open('https://lemonsqueezy.com', '_blank');
+    window.location.href = '/contact?subject=pro-spreadsheet-template';
   };
 
   return (

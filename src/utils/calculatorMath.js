@@ -911,5 +911,536 @@ export function calculateTikTokAdsMetrics({
   };
 }
 
+/**
+ * -------------------------------------------------------------
+ * EVERYDAY CALCULATORS SUITE ENGINES (7 ENGINES)
+ * -------------------------------------------------------------
+ */
+
+/**
+ * 1. Percentage Calculator Engine
+ */
+export function calculatePercentageMetrics({
+  mode = 'percentage-of',
+  val1 = 0, // e.g., Percentage in 'percentage-of' or Part in 'is-what-percentage'
+  val2 = 0, // e.g., Whole number
+}) {
+  let primaryResult = 0;
+  let sentence = '';
+  let difference = 0;
+  let percentChange = 0;
+  let multiplier = 0;
+
+  if (mode === 'percentage-of') {
+    // What is val1% of val2?
+    primaryResult = (val1 / 100) * val2;
+    sentence = `${val1}% of ${val2} is ${round2(primaryResult)}`;
+    multiplier = val1 / 100;
+  } else if (mode === 'is-what-percentage') {
+    // val1 is what % of val2?
+    primaryResult = val2 !== 0 ? (val1 / val2) * 100 : 0;
+    sentence = `${val1} is ${round2(primaryResult)}% of ${val2}`;
+    multiplier = val2 !== 0 ? val1 / val2 : 0;
+  } else if (mode === 'increase-decrease') {
+    // From val1 to val2
+    difference = val2 - val1;
+    percentChange = val1 !== 0 ? ((val2 - val1) / Math.abs(val1)) * 100 : 0;
+    primaryResult = percentChange;
+    const direction = percentChange >= 0 ? 'increase' : 'decrease';
+    sentence = `From ${val1} to ${val2} is a ${Math.abs(round2(percentChange))}% ${direction}`;
+    multiplier = val1 !== 0 ? val2 / val1 : 0;
+  } else if (mode === 'percentage-difference') {
+    // Percentage difference between val1 and val2: |val1 - val2| / ((|val1| + |val2|) / 2) * 100
+    difference = Math.abs(val1 - val2);
+    const average = (Math.abs(val1) + Math.abs(val2)) / 2;
+    primaryResult = average !== 0 ? (difference / average) * 100 : 0;
+    sentence = `Difference between ${val1} and ${val2} is ${round2(primaryResult)}%`;
+  }
+
+  return {
+    primaryResult: round2(primaryResult),
+    rawResult: primaryResult,
+    sentence,
+    difference: round2(difference),
+    percentChange: round2(percentChange),
+    multiplier: Number(multiplier.toFixed(4)),
+  };
+}
+
+/**
+ * 2. Discount & Sales Tax Calculator Engine
+ */
+export function calculateDiscountMetrics({
+  mode = 'forward-discount',
+  originalPrice = 0,
+  discountPercent = 0,
+  additionalDiscountPercent = 0,
+  fixedCoupon = 0,
+  taxRatePercent = 0,
+  paidDiscountedPrice = 0,
+}) {
+  if (mode === 'reverse-discount') {
+    // Find original price before discount
+    const safeRate = Math.min(99.99, Math.max(0, discountPercent)) / 100;
+    const computedOriginal = safeRate < 1 ? paidDiscountedPrice / (1 - safeRate) : paidDiscountedPrice;
+    const totalSavings = computedOriginal - paidDiscountedPrice;
+    return {
+      originalPrice: round2(computedOriginal),
+      discountedSubtotal: round2(paidDiscountedPrice),
+      totalSavings: round2(totalSavings),
+      effectiveDiscountPercent: round2(discountPercent),
+      taxAmount: 0,
+      finalTotal: round2(paidDiscountedPrice),
+    };
+  }
+
+  const safeOriginal = Math.max(0, originalPrice);
+  const primaryCut = safeOriginal * (Math.max(0, discountPercent) / 100);
+  const priceAfterPrimary = Math.max(0, safeOriginal - primaryCut);
+
+  // Stacked successive discount applies to already reduced price
+  const secondaryCut = priceAfterPrimary * (Math.max(0, additionalDiscountPercent) / 100);
+  const priceAfterSecondary = Math.max(0, priceAfterPrimary - secondaryCut);
+
+  // Apply fixed coupon
+  const discountedSubtotal = Math.max(0, priceAfterSecondary - Math.max(0, fixedCoupon));
+  const totalSavings = Math.max(0, safeOriginal - discountedSubtotal);
+  const effectiveDiscountPercent = safeOriginal > 0 ? (totalSavings / safeOriginal) * 100 : 0;
+
+  // Sales tax is calculated on discounted subtotal
+  const taxAmount = discountedSubtotal * (Math.max(0, taxRatePercent) / 100);
+  const finalTotal = discountedSubtotal + taxAmount;
+
+  return {
+    originalPrice: round2(safeOriginal),
+    primarySavings: round2(primaryCut),
+    secondarySavings: round2(secondaryCut),
+    fixedCouponSavings: round2(fixedCoupon),
+    discountedSubtotal: round2(discountedSubtotal),
+    totalSavings: round2(totalSavings),
+    effectiveDiscountPercent: round2(effectiveDiscountPercent),
+    taxAmount: round2(taxAmount),
+    finalTotal: round2(finalTotal),
+  };
+}
+
+/**
+ * 3. Age & Birthday Calculator Engine
+ */
+export function calculateAgeMetrics({
+  birthDateString = '1995-05-15',
+  targetDateString = new Date().toISOString().split('T')[0],
+}) {
+  const [bYear, bMonth, bDay] = birthDateString.split('-').map(Number);
+  const [tYear, tMonth, tDay] = targetDateString.split('-').map(Number);
+
+  const birthDate = new Date(bYear, bMonth - 1, bDay);
+  const targetDate = new Date(tYear, tMonth - 1, tDay);
+
+  if (isNaN(birthDate.getTime()) || isNaN(targetDate.getTime()) || birthDate > targetDate) {
+    return {
+      years: 0,
+      months: 0,
+      days: 0,
+      totalMonths: 0,
+      totalDays: 0,
+      totalWeeks: 0,
+      totalHours: 0,
+      daysUntilNextBirthday: 0,
+      nextBirthdayAge: 0,
+      dayOfWeekBorn: '',
+      dayOfWeekNextBirthday: '',
+      isLeapYearBorn: false,
+    };
+  }
+
+  // Exact calendar difference
+  let years = tYear - bYear;
+  let months = tMonth - bMonth;
+  let days = tDay - bDay;
+
+  if (days < 0) {
+    months--;
+    // Get days in preceding month of target date
+    const prevMonthDays = new Date(tYear, tMonth - 1, 0).getDate();
+    days += prevMonthDays;
+  }
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  // Total absolute counts
+  const diffMs = targetDate.getTime() - birthDate.getTime();
+  const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+  const totalWeeks = Math.floor(totalDays / 7);
+  const remainingDaysAfterWeeks = totalDays % 7;
+  const totalHours = totalDays * 24;
+
+  // Next Birthday Calculation
+  let nextBdayYear = tYear;
+  let nextBday = new Date(nextBdayYear, bMonth - 1, bDay);
+  if (nextBday < targetDate) {
+    nextBdayYear++;
+    nextBday = new Date(nextBdayYear, bMonth - 1, bDay);
+  }
+  const daysUntilNextBirthday = Math.round((nextBday.getTime() - targetDate.getTime()) / (1000 * 60 * 60 * 24));
+  const nextBirthdayAge = years + (daysUntilNextBirthday === 0 ? 0 : 1);
+
+  const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const dayOfWeekBorn = WEEKDAYS[birthDate.getDay()];
+  const dayOfWeekNextBirthday = WEEKDAYS[nextBday.getDay()];
+  const isLeapYearBorn = (bYear % 4 === 0 && bYear % 100 !== 0) || (bYear % 400 === 0);
+
+  return {
+    years,
+    months,
+    days,
+    totalMonths: years * 12 + months,
+    totalDays,
+    totalWeeks,
+    remainingDaysAfterWeeks,
+    totalHours,
+    daysUntilNextBirthday,
+    nextBirthdayAge,
+    dayOfWeekBorn,
+    dayOfWeekNextBirthday,
+    isLeapYearBorn,
+  };
+}
+
+/**
+ * 4. Date Difference Calculator Engine
+ */
+export function calculateDateDifferenceMetrics({
+  startDateString = '2026-01-01',
+  endDateString = '2026-12-31',
+  includeEndDate = true,
+  customHolidays = 0,
+}) {
+  const [sYear, sMonth, sDay] = startDateString.split('-').map(Number);
+  const [eYear, eMonth, eDay] = endDateString.split('-').map(Number);
+
+  const startDate = new Date(sYear, sMonth - 1, sDay);
+  const endDate = new Date(eYear, eMonth - 1, eDay);
+
+  if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+    return {
+      totalDays: 0,
+      workingDays: 0,
+      weekendDays: 0,
+      weeks: 0,
+      remainingDays: 0,
+      years: 0,
+      months: 0,
+      percentOfYear: 0,
+    };
+  }
+
+  const isReversed = startDate > endDate;
+  const fromDate = isReversed ? endDate : startDate;
+  const toDate = isReversed ? startDate : endDate;
+
+  let totalDays = Math.round((toDate.getTime() - fromDate.getTime()) / (1000 * 60 * 60 * 24));
+  if (includeEndDate) {
+    totalDays += 1;
+  }
+
+  // Count weekdays vs weekend days
+  let workingDays = 0;
+  let weekendDays = 0;
+  const cur = new Date(fromDate);
+  const endLimit = new Date(toDate);
+  if (!includeEndDate) {
+    endLimit.setDate(endLimit.getDate() - 1);
+  }
+
+  while (cur <= endLimit) {
+    const day = cur.getDay();
+    if (day === 0 || day === 6) {
+      weekendDays++;
+    } else {
+      workingDays++;
+    }
+    cur.setDate(cur.getDate() + 1);
+  }
+
+  const effectiveWorkingDays = Math.max(0, workingDays - Math.max(0, customHolidays));
+  const weeks = Math.floor(totalDays / 7);
+  const remainingDays = totalDays % 7;
+  const percentOfYear = round2((totalDays / 365) * 100);
+
+  return {
+    totalDays,
+    workingDays: effectiveWorkingDays,
+    weekendDays,
+    weeks,
+    remainingDays,
+    percentOfYear,
+    isReversed,
+  };
+}
+
+/**
+ * 5. Universal Unit Converter Engine
+ */
+const UNIT_FACTORS = {
+  length: {
+    base: 'm',
+    rates: {
+      mm: 0.001,
+      cm: 0.01,
+      m: 1,
+      km: 1000,
+      inch: 0.0254,
+      foot: 0.3048,
+      yard: 0.9144,
+      mile: 1609.344,
+    },
+  },
+  weight: {
+    base: 'kg',
+    rates: {
+      mg: 0.000001,
+      g: 0.001,
+      kg: 1,
+      ton: 1000,
+      oz: 0.028349523125,
+      lb: 0.45359237,
+      stone: 6.35029318,
+    },
+  },
+  digital: {
+    base: 'B',
+    rates: {
+      B: 1,
+      KB: 1024,
+      MB: 1024 ** 2,
+      GB: 1024 ** 3,
+      TB: 1024 ** 4,
+      PB: 1024 ** 5,
+    },
+  },
+  speed: {
+    base: 'm/s',
+    rates: {
+      'm/s': 1,
+      'km/h': 1 / 3.6,
+      'mph': 0.44704,
+      'knots': 0.514444,
+    },
+  },
+  volume: {
+    base: 'l',
+    rates: {
+      ml: 0.001,
+      l: 1,
+      floz: 0.0295735,
+      cup: 0.236588,
+      pint: 0.473176,
+      quart: 0.946353,
+      gallon: 3.78541,
+    },
+  },
+};
+
+export function calculateUnitConversion({
+  category = 'length',
+  value = 1,
+  fromUnit = 'm',
+  toUnit = 'km',
+}) {
+  if (category === 'temperature') {
+    let inCelsius = value;
+    if (fromUnit === 'F') inCelsius = (value - 32) * (5 / 9);
+    else if (fromUnit === 'K') inCelsius = value - 273.15;
+
+    let result = inCelsius;
+    if (toUnit === 'F') result = inCelsius * (9 / 5) + 32;
+    else if (toUnit === 'K') result = inCelsius + 273.15;
+
+    return {
+      result: Number(result.toFixed(4)),
+      roundedResult: Number(result.toFixed(2)),
+      formula: `${value}°${fromUnit} = ${Number(result.toFixed(2))}°${toUnit}`,
+    };
+  }
+
+  const catData = UNIT_FACTORS[category] || UNIT_FACTORS.length;
+  const fromRate = catData.rates[fromUnit] || 1;
+  const toRate = catData.rates[toUnit] || 1;
+
+  const inBase = value * fromRate;
+  const converted = inBase / toRate;
+
+  return {
+    result: Number(converted.toFixed(6)),
+    roundedResult: Number(converted.toFixed(4)),
+    formula: `1 ${fromUnit} = ${Number((fromRate / toRate).toFixed(6))} ${toUnit}`,
+  };
+}
+
+/**
+ * 6. Tip & Bill Splitter Calculator Engine
+ */
+export function calculateTipMetrics({
+  billSubtotal = 0,
+  taxRatePercent = 0,
+  tipPercent = 18,
+  numberOfPeople = 1,
+  tippingBasis = 'pre-tax', // 'pre-tax' | 'post-tax'
+  roundOption = 'none', // 'none' | 'round-up-total' | 'round-up-person'
+}) {
+  const safeSubtotal = Math.max(0, billSubtotal);
+  const taxAmount = safeSubtotal * (Math.max(0, taxRatePercent) / 100);
+  const tipBase = tippingBasis === 'post-tax' ? safeSubtotal + taxAmount : safeSubtotal;
+
+  const rawTipAmount = tipBase * (Math.max(0, tipPercent) / 100);
+  let finalTipAmount = rawTipAmount;
+  let finalGrandTotal = safeSubtotal + taxAmount + rawTipAmount;
+  const safePeople = Math.max(1, numberOfPeople);
+
+  let perPersonTotal = finalGrandTotal / safePeople;
+  let perPersonTip = finalTipAmount / safePeople;
+  let perPersonSubtotal = safeSubtotal / safePeople;
+  let perPersonTax = taxAmount / safePeople;
+  let roundingAdjustment = 0;
+
+  if (roundOption === 'round-up-total') {
+    const roundedTotal = Math.ceil(finalGrandTotal);
+    roundingAdjustment = roundedTotal - finalGrandTotal;
+    finalGrandTotal = roundedTotal;
+    finalTipAmount = Math.max(0, finalGrandTotal - safeSubtotal - taxAmount);
+    perPersonTotal = finalGrandTotal / safePeople;
+    perPersonTip = finalTipAmount / safePeople;
+  } else if (roundOption === 'round-up-person') {
+    const roundedPerson = Math.ceil(perPersonTotal);
+    const newTotal = roundedPerson * safePeople;
+    roundingAdjustment = newTotal - finalGrandTotal;
+    finalGrandTotal = newTotal;
+    finalTipAmount = Math.max(0, finalGrandTotal - safeSubtotal - taxAmount);
+    perPersonTotal = roundedPerson;
+    perPersonTip = finalTipAmount / safePeople;
+  }
+
+  const effectiveTipPercent = tipBase > 0 ? (finalTipAmount / tipBase) * 100 : 0;
+
+  return {
+    subtotal: round2(safeSubtotal),
+    taxAmount: round2(taxAmount),
+    tipAmount: round2(finalTipAmount),
+    grandTotal: round2(finalGrandTotal),
+    perPersonTotal: round2(perPersonTotal),
+    perPersonTip: round2(perPersonTip),
+    perPersonSubtotal: round2(perPersonSubtotal),
+    perPersonTax: round2(perPersonTax),
+    roundingAdjustment: round2(roundingAdjustment),
+    effectiveTipPercent: round2(effectiveTipPercent),
+  };
+}
+
+/**
+ * 7. Compound Interest Calculator Engine
+ */
+export function calculateCompoundInterestMetrics({
+  initialPrincipal = 5000,
+  regularDeposit = 500,
+  depositFrequency = 'monthly', // 'monthly' | 'annually'
+  annualInterestRate = 8.0,
+  years = 10,
+  compoundingFrequency = 'monthly', // 'daily' | 'monthly' | 'quarterly' | 'annually'
+  depositTiming = 'end', // 'end' | 'beginning'
+}) {
+  const safePrincipal = Math.max(0, initialPrincipal);
+  const safeDeposit = Math.max(0, regularDeposit);
+  const safeRate = Math.max(0, annualInterestRate) / 100;
+  const safeYears = Math.max(1, years);
+
+  const freqMap = {
+    daily: 365,
+    monthly: 12,
+    quarterly: 4,
+    annually: 1,
+  };
+  const compFreq = freqMap[compoundingFrequency] || 12;
+  const depPerYear = depositFrequency === 'annually' ? 1 : 12;
+
+  // Month-by-month / period simulation for 100% discrete mathematical schedule
+  const schedule = [];
+  let currentBalance = safePrincipal;
+  let totalDepositsToDate = safePrincipal;
+
+  for (let y = 1; y <= safeYears; y++) {
+    const startBalanceOfYear = currentBalance;
+    let depositsThisYear = 0;
+    let interestEarnedThisYear = 0;
+
+    // Simulate 12 monthly slices per year
+    for (let m = 1; m <= 12; m++) {
+      if (depPerYear === 12) {
+        if (depositTiming === 'beginning') {
+          currentBalance += safeDeposit;
+          depositsThisYear += safeDeposit;
+          totalDepositsToDate += safeDeposit;
+        }
+      } else if (depPerYear === 1 && m === 1) {
+        if (depositTiming === 'beginning') {
+          currentBalance += safeDeposit;
+          depositsThisYear += safeDeposit;
+          totalDepositsToDate += safeDeposit;
+        }
+      }
+
+      // Monthly slice compounding interest
+      const monthlyRate = safeRate / 12;
+      const monthInterest = currentBalance * monthlyRate;
+      currentBalance += monthInterest;
+      interestEarnedThisYear += monthInterest;
+
+      if (depPerYear === 12) {
+        if (depositTiming === 'end') {
+          currentBalance += safeDeposit;
+          depositsThisYear += safeDeposit;
+          totalDepositsToDate += safeDeposit;
+        }
+      } else if (depPerYear === 1 && m === 12) {
+        if (depositTiming === 'end') {
+          currentBalance += safeDeposit;
+          depositsThisYear += safeDeposit;
+          totalDepositsToDate += safeDeposit;
+        }
+      }
+    }
+
+    const totalInterestToDate = currentBalance - totalDepositsToDate;
+    schedule.push({
+      year: y,
+      startBalance: round2(startBalanceOfYear),
+      depositsThisYear: round2(depositsThisYear),
+      interestEarnedThisYear: round2(interestEarnedThisYear),
+      totalDepositsToDate: round2(totalDepositsToDate),
+      totalInterestToDate: round2(Math.max(0, totalInterestToDate)),
+      endBalance: round2(currentBalance),
+    });
+  }
+
+  const finalFutureValue = currentBalance;
+  const totalPrincipalInvested = totalDepositsToDate;
+  const totalInterestEarned = Math.max(0, finalFutureValue - totalPrincipalInvested);
+  const investmentMultiplier = totalPrincipalInvested > 0 ? finalFutureValue / totalPrincipalInvested : 0;
+  const interestPercentageOfTotal = finalFutureValue > 0 ? (totalInterestEarned / finalFutureValue) * 100 : 0;
+
+  return {
+    futureValue: round2(finalFutureValue),
+    totalPrincipalInvested: round2(totalPrincipalInvested),
+    totalInterestEarned: round2(totalInterestEarned),
+    investmentMultiplier: round2(investmentMultiplier),
+    interestPercentageOfTotal: round2(interestPercentageOfTotal),
+    schedule,
+  };
+}
+
+
 
 
