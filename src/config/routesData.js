@@ -1738,6 +1738,280 @@ export const ALL_ROUTES = [
       { question: "Does this calculator account for inflation?", answer: "This tool calculates nominal returns. To model real purchasing power, subtract expected inflation (typically 2% to 3%) from your expected return rate (e.g., use 7% instead of 10%)." },
       { question: "Is my financial information private on SwiftKitHub?", answer: "Yes. All projections and investment sums are computed 100% locally in your browser. No financial data is sent to external servers or logged in any database." }
     ]
+  },
+
+  // 33. Google SERP Snippet & Title Simulator
+  {
+    slug: "serp-preview",
+    path: "/serp-preview",
+    title: "Google SERP Simulator & Title Pixel Width Checker (2026)",
+    metaDescription: "Free Google SERP simulator and title pixel checker. Test meta titles up to 600px and meta descriptions on desktop and mobile. 100% free, private, client-side.",
+    h1: "Google SERP Snippet & Title Simulator",
+    subtitle: "Simulate exact Google desktop and mobile search snippet appearances with live canvas pixel width measurement, keyword bolding, and truncation risk alerts.",
+    targetKeyword: "Google SERP simulator free online",
+    shortTitle: "SERP Simulator",
+    badge: "Live Pixel Width Checker • Desktop & Mobile Google SERP • 100% Client-Side",
+    category: "core",
+    defaultInputs: {
+      title: "Google SERP Simulator & Title Pixel Width Checker",
+      slug: "serp-preview",
+      description: "Free Google SERP simulator and title pixel checker. Test meta titles up to 600px and meta descriptions on desktop and mobile. 100% free, private, client-side.",
+      keyword: "SERP simulator"
+    },
+    workedExample: {
+      sellingPrice: 600,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Pixel Allocation",
+      platformFeeAmount: 580,
+      adSpend: 0,
+      grossProfitBeforeAds: 20,
+      breakEvenRoas: 1.0,
+      netProfit: 20,
+      netMargin: 3.33,
+      narrativeSteps: [
+        { step: "Step 1: Title Pixel Measurement", math: "56 Characters in 20px Arial = 542 Pixels (Limit: 600px)", explanation: "Title stays safely within Google's 600px truncation threshold without being cut off by an ellipsis." },
+        { step: "Step 2: Meta Description Measurement", math: "148 Characters in 14px Arial = 890 Pixels (Desktop Limit: 960px)", explanation: "Description displays across 2 full lines on desktop SERPs with zero truncation." },
+        { step: "Step 3: Mobile Viewport Evaluation", math: "Mobile Description Cutoff = ~680 Pixels (~120 Characters)", explanation: "Mobile search results truncate descriptions earlier than desktop due to smaller viewport widths." },
+        { step: "Step 4: Target Keyword Highlighting", math: "Query Matches Bolded in Snippet Body", explanation: "Google automatically bolds query terms matching the user's search intent in both title and description." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Desktop Title Display Limit", rate2026: "600 Pixels (~55–60 chars)", condition: "Rendered in 20px Arial font in standard Google search results" },
+      { feeType: "Mobile Title Display Limit", rate2026: "600 Pixels (~50–60 chars)", condition: "Rendered in 18px–20px Arial font depending on mobile device viewport" },
+      { feeType: "Desktop Snippet Description Limit", rate2026: "960 Pixels (~155–160 chars)", condition: "Standard two-line snippet before Google truncates with ellipsis (...)" },
+      { feeType: "Mobile Snippet Description Limit", rate2026: "680 Pixels (~115–125 chars)", condition: "Truncated earlier on mobile screens to preserve page layout" }
+    ],
+    tacticsList: [
+      { title: "Put High-Value Keywords in the First 400 Pixels", metricImpact: "+15% Higher CTR", description: "Front-loading your target search terms ensures users spot their search query immediately, even on small smartphone screens." },
+      { title: "Avoid ALL-CAPS Words in Titles", metricImpact: "Saves 25%–35% Pixel Width", description: "Capital letters like 'W', 'M', and 'O' occupy up to 3x more pixel width than lowercase letters, causing premature title truncation." },
+      { title: "Include a Direct Call-to-Action in Description", metricImpact: "+20% Organic Clicks", description: "Action-oriented phrases like 'Calculate instantly', 'Free tool', or 'No signup required' boost organic search click-through rates." }
+    ],
+    faqs: [
+      { question: "What is the maximum title length Google displays in search results?", answer: "Google does not enforce a strict character limit; instead, it enforces a 600-pixel container limit for search snippet titles. Because variable-width fonts are used (Arial), this usually equals between 50 and 60 characters." },
+      { question: "Why do some meta descriptions get truncated earlier on mobile devices?", answer: "Mobile screens have a narrower container width than desktop browsers. While desktop search results allow descriptions up to ~960 pixels (around 155–160 characters), mobile Google snippets typically truncate around 680 pixels (around 115–125 characters)." },
+      { question: "Does Google always use my meta description in search results?", answer: "Not always. Google uses the meta description when it considers it an accurate summary of the page matching the user's specific query. In cases where the query matches page text better, Google may dynamically pull a snippet directly from your page content." },
+      { question: "What characters take up the most pixel width in SEO titles?", answer: "Uppercase letters like 'W', 'M', and 'Q' take the most pixel space (around 16–18 pixels each in 20px Arial), while narrow characters like 'i', 'l', 't', and '1' take as little as 4 to 6 pixels." },
+      { question: "Are my titles and descriptions kept private in this tool?", answer: "Yes. All pixel measurements and SERP previews are calculated 100% locally in your browser using the HTML5 Canvas API. No inputs are sent to any server or recorded." }
+    ]
+  },
+
+  // 34. Open Graph Social Card Preview
+  {
+    slug: "open-graph-preview",
+    path: "/open-graph-preview",
+    title: "Open Graph Social Card Preview & OG Meta Tag Generator (2026)",
+    metaDescription: "Free Open Graph preview tool. Test how your website social card looks on Twitter (X), LinkedIn, Facebook, Discord, and WhatsApp. 100% private, client-side.",
+    h1: "Open Graph Social Card Preview Generator",
+    subtitle: "Preview and debug how your website links appear on major social networks with pixel-perfect mockups and instant HTML meta tag generation.",
+    targetKeyword: "Open Graph social card preview free",
+    shortTitle: "OG Card Preview",
+    badge: "Live Social Card Simulator • Twitter, LinkedIn & Facebook • 100% Client-Side",
+    category: "core",
+    defaultInputs: {
+      title: "SwiftKitHub — Free Online Calculators, No Ads, No Signup",
+      description: "72 free online calculators for ecommerce, marketing ROAS, margins, unit conversion, and SEO. 100% private and client-side.",
+      image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      url: "https://swiftkithub.com/open-graph-preview"
+    },
+    workedExample: {
+      sellingPrice: 1200,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Resolution Standard",
+      platformFeeAmount: 630,
+      adSpend: 0,
+      grossProfitBeforeAds: 570,
+      breakEvenRoas: 1.0,
+      netProfit: 570,
+      netMargin: 47.5,
+      narrativeSteps: [
+        { step: "Step 1: Canvas Dimension Selection", math: "1200 × 630 Pixels (1.91:1 Universal Aspect Ratio)", explanation: "The gold standard open graph image dimension supported across all major social crawlers." },
+        { step: "Step 2: Social Platform Rendering", math: "Twitter Large Summary Card + LinkedIn + Facebook Feed", explanation: "Ensures full-width banner display without thumbnail degradation." },
+        { step: "Step 3: Title Character Truncation Check", math: "Target: ≤ 60 Characters (Headline: 58 Chars)", explanation: "Prevents mobile apps on LinkedIn and Twitter from truncating vital headline words." },
+        { step: "Step 4: Tag Export Verification", math: "Generates Clean, Copyable <meta> HTML Block", explanation: "Includes og:title, og:description, og:image, og:url, and twitter:card tags." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Universal OG Image Dimensions", rate2026: "1200 × 630 Pixels (1.91:1)", condition: "Optimal resolution across Twitter, Facebook, LinkedIn, Discord & Slack" },
+      { feeType: "Square Thumbnail Fallback", rate2026: "1:1 Aspect Ratio (min 200×200)", condition: "Used when twitter:card is set to summary rather than summary_large_image" },
+      { feeType: "Open Graph Title Character Cap", rate2026: "60 Characters Safe Zone", condition: "Truncation occurs on mobile devices when exceeding 60–70 characters" },
+      { feeType: "Meta Description Character Cap", rate2026: "155 Characters Safe Zone", condition: "Supported on Facebook/LinkedIn desktop; often hidden on mobile Twitter apps" }
+    ],
+    tacticsList: [
+      { title: "Always Include twitter:card summary_large_image", metricImpact: "2.5x Higher Clickable Surface", description: "Without summary_large_image, Twitter defaults to a compact square thumbnail that gets overlooked in fast-moving timelines." },
+      { title: "Use Absolute URLs for All Image Links", metricImpact: "Guarantees Crawler Scraping", description: "Social bots cannot resolve relative paths like '/og-image.jpg'. Always use fully qualified https:// links." },
+      { title: "Keep Core Text in Central 80% Safe Zone", metricImpact: "Zero Cropping Loss", description: "Discord and mobile app preview bubbles often crop the outer margins of preview cards. Position logos and headlines centrally." }
+    ],
+    faqs: [
+      { question: "What are Open Graph (OG) meta tags?", answer: "Open Graph tags are special HTML meta tags in your website's <head> that instruct social platforms like Facebook, Twitter, LinkedIn, and Discord on what title, description, and thumbnail image to show when someone shares your URL." },
+      { question: "What is the recommended size for Open Graph images?", answer: "The recommended resolution for Open Graph images is 1200 × 630 pixels, which maintains a 1.91:1 aspect ratio. This size ensures high-definition rendering across desktop monitors and retina mobile displays." },
+      { question: "Why does Twitter show a small square thumbnail instead of a wide image?", answer: "Twitter requires the meta tag <meta name='twitter:card' content='summary_large_image'> to render a full-width image card. If omitted, Twitter defaults to 'summary', which renders a small square thumbnail." },
+      { question: "Why is an old preview image showing when I share my updated link?", answer: "Platforms like Facebook and Twitter aggressively cache scraped metadata. Use Facebook's Sharing Debugger or Twitter's card validator to clear the cached preview and force a re-scrape." },
+      { question: "Are my links and images tracked by SwiftKitHub?", answer: "No. This tool runs 100% client-side in your web browser. No URLs, images, or metadata inputs are stored or transmitted to any server." }
+    ]
+  },
+
+  // 35. Meta Tag Generator & Checker
+  {
+    slug: "meta-tag-checker",
+    path: "/meta-tag-checker",
+    title: "Meta Tag Generator & Checker — Free SEO Head Tag Builder (2026)",
+    metaDescription: "Free HTML meta tag generator and checker. Create Title, Description, Robots, Canonical, Open Graph, and Twitter Cards. 100% private, client-side.",
+    h1: "Meta Tag Generator & Checker: SEO <head> Tag Builder",
+    subtitle: "Build, validate, and copy production-ready HTML <head> tags, Open Graph cards, and Twitter meta directives with live character scorecard auditing.",
+    targetKeyword: "meta tag generator free online",
+    shortTitle: "Meta Tag Generator",
+    badge: "Technical SEO Suite • Real-Time HTML Head Generator • 100% Client-Side",
+    category: "core",
+    defaultInputs: {
+      title: "SwiftKitHub — Free Online Calculators, No Ads, No Signup",
+      description: "72 free online calculators for ecommerce, marketing ROAS, margins, unit conversion, and SEO. 100% private and client-side.",
+      author: "SwiftKitHub",
+      canonical: "https://swiftkithub.com/meta-tag-checker",
+      charset: "utf-8",
+      viewport: "width=device-width, initial-scale=1",
+      robotsIndex: true,
+      robotsFollow: true
+    },
+    workedExample: {
+      sellingPrice: 160,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Character Allocation",
+      platformFeeAmount: 60,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 62.5,
+      narrativeSteps: [
+        { step: "Step 1: Primary Title & Description", math: "Title: 58 Chars (Safe: 50–60) | Description: 154 Chars (Safe: 150–160)", explanation: "Fits Google search desktop and mobile result snippet constraints perfectly." },
+        { step: "Step 2: Canonical & Robots Directives", math: "rel='canonical' Defined + content='index, follow'", explanation: "Prevents duplicate URL penalties and permits search bot indexing." },
+        { step: "Step 3: Social Graph Directives", math: "og:type, og:title, og:image, twitter:card Included", explanation: "Ensures rich social card generation on social networks and messaging apps." },
+        { step: "Step 4: Real-Time Tag Compilation", math: "Instant Copyable HTML Snippet Rendered", explanation: "Copy directly into your website template or CMS theme <head> block." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "SEO Title Tag Recommended Length", rate2026: "50 – 60 Characters", condition: "Prevents search engine ellipsis truncation in SERP snippets" },
+      { feeType: "Meta Description Recommended Length", rate2026: "150 – 160 Characters", condition: "Balances informative search snippet detail with layout constraints" },
+      { feeType: "Robots Directive Standard", rate2026: "index, follow", condition: "Standard default instruction for public indexable web pages" },
+      { feeType: "Viewport Mobile Meta Tag", rate2026: "width=device-width, initial-scale=1", condition: "Required for Google mobile-friendly compliance and responsive scaling" }
+    ],
+    tacticsList: [
+      { title: "Avoid Duplicate Title Tags Across Site Pages", metricImpact: "Eliminates Ranking Cannibalization", description: "Every page on your website must have a unique title tag focused on that specific page's primary target keyword." },
+      { title: "Always Add Self-Referencing Canonical Tags", metricImpact: "Stops Tracking Parameter Penalties", description: "Campaign URL parameters (like UTM tags) can create duplicate versions of pages. Canonical tags point crawlers to the authoritative master URL." },
+      { title: "Place Meta Viewport and Charset First", metricImpact: "Accelerates First Contentful Paint", description: "Browsers need charset (UTF-8) and viewport directives in the first 1024 bytes of HTML to parse text encodings without reflows." }
+    ],
+    faqs: [
+      { question: "What is a meta tag generator?", answer: "A meta tag generator is an SEO tool that helps you create essential HTML <head> tags—such as title, description, robots directives, canonical tags, and Open Graph tags—without writing code manually." },
+      { question: "Where do I paste these generated meta tags?", answer: "Paste the generated HTML code between the opening <head> and closing </head> tags of your website's HTML document, or into your CMS theme's header injection settings." },
+      { question: "What does the robots meta tag 'index, follow' mean?", answer: "'index' tells search engine crawlers that they are allowed to index this page and display it in search results. 'follow' instructs crawlers to follow the hyperlinks found on this page to discover other pages." },
+      { question: "Why do I need a canonical tag?", answer: "A canonical tag tells search engines which URL represents the original, authoritative master copy of a webpage, preventing duplicate content penalties caused by URL parameters or session IDs." },
+      { question: "Is this tool free and private?", answer: "Yes. All tags are generated 100% locally in your web browser. No data is stored, sent to any backend server, or tracked." }
+    ]
+  },
+
+  // 36. Sitemap XML Validator & Builder
+  {
+    slug: "sitemap-xml-validator",
+    path: "/sitemap-xml-validator",
+    title: "Sitemap XML Validator & Builder — Free SEO Tool (2026)",
+    metaDescription: "Free XML sitemap validator and builder. Audit schema compliance, validate URL formats, and generate sitemap.xml files. 100% private, client-side.",
+    h1: "Sitemap XML Validator & Builder",
+    subtitle: "Validate sitemap schema compliance, inspect required <loc> tags, and generate clean, valid XML files with automated entity escaping.",
+    targetKeyword: "Sitemap XML validator free online",
+    shortTitle: "Sitemap Validator",
+    badge: "Technical SEO Suite • Real-Time Schema Parser • 100% Client-Side",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 50000,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "URL Capacity",
+      platformFeeAmount: 50000,
+      adSpend: 0,
+      grossProfitBeforeAds: 50,
+      breakEvenRoas: 1.0,
+      netProfit: 50,
+      netMargin: 0.1,
+      narrativeSteps: [
+        { step: "Step 1: XML Syntax & Namespace Parsing", math: "DOMParser checks <urlset xmlns='...'> header", explanation: "Validates sitemaps.org 0.9 schema declaration and well-formed XML syntax." },
+        { step: "Step 2: URL Node Enumeration", math: "Counts Total <url> and Mandatory <loc> Tags", explanation: "Extracts every location entry and verifies valid RFC 3986 HTTP/HTTPS format." },
+        { step: "Step 3: Entity Escaping Check", math: "Ampersands converted to &amp;, brackets to &lt; / &gt;", explanation: "Prevents Google Search Console XML parse errors caused by raw query parameters." },
+        { step: "Step 4: Payload File Size Verification", math: "Monitors Uncompressed Payload vs 50MB Cap", explanation: "Ensures sitemaps stay within Googlebot and Bingbot ingestion limits." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Maximum URLs per Sitemap File", rate2026: "50,000 URLs", condition: "Official Google and Bing crawler limit before requiring sitemap index file" },
+      { feeType: "Maximum Uncompressed File Size", rate2026: "50 MB", condition: "Standard ingestion ceiling for raw XML before gzip compression" },
+      { feeType: "Sitemaps Protocol Schema", rate2026: "sitemaps.org 0.9", condition: "Universal standard supported by Google, Microsoft Bing, Yandex, Baidu" },
+      { feeType: "Lastmod Date Format", rate2026: "W3C Datetime (YYYY-MM-DD)", condition: "ISO 8601 standard for crawler change detection timestamps" }
+    ],
+    tacticsList: [
+      { title: "Only Include 200 OK Canonical URLs", metricImpact: "Conserves 100% Crawl Budget", description: "Never include 301 redirects, 404 dead links, or noindex pages in your XML sitemap. Crawlers waste budget following dead ends." },
+      { title: "Update Lastmod Only When Content Materially Changes", metricImpact: "Maintains Crawl Trust", description: "Search engines penalize sites that fake lastmod timestamps without actual content updates by reducing crawl frequency." },
+      { title: "Reference Sitemaps Inside robots.txt", metricImpact: "Accelerates First Indexing", description: "Add 'Sitemap: https://yourdomain.com/sitemap.xml' at the end of robots.txt for automatic bot discovery." }
+    ],
+    faqs: [
+      { question: "What is an XML sitemap?", answer: "An XML sitemap is a specialized file that lists all important canonical URLs of a website, helping search engine crawlers discover, prioritize, and index all pages efficiently." },
+      { question: "What is the maximum URL limit for a single sitemap file?", answer: "The official sitemaps.org protocol sets a limit of 50,000 URLs and a maximum uncompressed file size of 50MB per sitemap file. For larger websites, use a sitemap index file pointing to multiple individual sitemaps." },
+      { question: "Why do URL parameters cause XML syntax errors?", answer: "XML reserves characters like '&', '<', and '>'. In query strings, '&' must be written as '&amp;' so the XML parser does not confuse it with an XML markup tag." },
+      { question: "How do I submit my sitemap to Google?", answer: "Log into Google Search Console, navigate to the 'Sitemaps' section in the left sidebar, enter your sitemap URL (e.g. 'sitemap.xml'), and click Submit." },
+      { question: "Is my sitemap data kept private?", answer: "Yes. All validation and XML construction occurs 100% client-side in your web browser. No URLs or XML documents are uploaded or stored on any server." }
+    ]
+  },
+
+  // 37. Robots.txt Validator & Generator
+  {
+    slug: "robots-txt-validator",
+    path: "/robots-txt-validator",
+    title: "Robots.txt Validator & Generator — Free REP Tester (2026)",
+    metaDescription: "Free robots.txt validator and generator. Test crawler allow and disallow rules against Googlebot, Bingbot, and GPTBot. 100% private, client-side.",
+    h1: "Robots.txt Validator & Generator",
+    subtitle: "Validate RFC 9309 syntax errors, test specific URL paths against search engine User-Agents, and build clean, production-ready robots.txt files.",
+    targetKeyword: "Robots.txt validator free online",
+    shortTitle: "Robots.txt Validator",
+    badge: "Technical SEO Suite • Live Crawler Authorization Simulator • 100% Client-Side",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Crawler Directives",
+      platformFeeAmount: 85,
+      adSpend: 0,
+      grossProfitBeforeAds: 15,
+      breakEvenRoas: 1.0,
+      netProfit: 15,
+      netMargin: 15.0,
+      narrativeSteps: [
+        { step: "Step 1: Directive Parsing & Syntax Check", math: "User-agent, Allow, Disallow, Sitemap lines evaluated", explanation: "Flags missing colons, invalid directive names, and non-absolute sitemap links." },
+        { step: "Step 2: User-Agent Specific Group Matching", math: "Exact User-Agent group matches take priority over wildcard (*)", explanation: "Complies with RFC 9309 Robots Exclusion Protocol matching precedence." },
+        { step: "Step 3: Longest Path Precedence Comparison", math: "Pattern length comparison resolves Allow vs Disallow ties", explanation: "Longest matching path rule determines whether Googlebot can crawl the target URL." },
+        { step: "Step 4: Output File Generation", math: "Downloadable UTF-8 Plain Text robots.txt", explanation: "Ready to upload directly to your web server root directory." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "File Location Requirement", rate2026: "https://domain.com/robots.txt", condition: "Must reside at the site root, case-sensitive lower-case filename" },
+      { feeType: "Standard Protocol Specification", rate2026: "IETF RFC 9309", condition: "Official Internet standard established in 2022 for all modern web robots" },
+      { feeType: "File Size Ingestion Limit", rate2026: "512 KB Maximum", condition: "Googlebot and Bingbot truncate robots.txt files larger than 512KB" },
+      { feeType: "Crawl-Delay Directive Support", rate2026: "Bingbot & Yandex only", condition: "Googlebot ignores crawl-delay; manage crawl rate in Search Console instead" }
+    ],
+    tacticsList: [
+      { title: "Never Disallow CSS or JavaScript Asset Files", metricImpact: "Prevents Rendering Penalties", description: "Googlebot requires full access to stylesheets and scripts to accurately render and index your responsive mobile layouts." },
+      { title: "Block Internal Admin and Search Parameter URLs", metricImpact: "+30% Crawl Efficiency", description: "Disallowing /admin/, /checkout/, and faceted search query strings prevents bots from wasting crawl budget on duplicate pages." },
+      { title: "Always Declare Sitemap Directive with Absolute HTTPS URL", metricImpact: "Zero-Click Discovery", description: "Appending 'Sitemap: https://yourdomain.com/sitemap.xml' allows search engines to find fresh URLs automatically without manual submission." }
+    ],
+    faqs: [
+      { question: "What is a robots.txt file?", answer: "A robots.txt file is a plain text file placed in the root directory of a website that tells search engine crawlers which pages or files they are permitted or forbidden to request from your server." },
+      { question: "Where should the robots.txt file be located?", answer: "The robots.txt file must always be placed at the absolute root of your domain: https://example.com/robots.txt. Subdirectory locations like https://example.com/folder/robots.txt will be ignored by search engine bots." },
+      { question: "Does robots.txt prevent a page from showing in Google search results?", answer: "No. While robots.txt stops Googlebot from crawling the page content, Google can still index the URL if other websites link to it. To guarantee a page is not indexed, use the <meta name='robots' content='noindex'> tag instead." },
+      { question: "How does the longest match rule work in robots.txt?", answer: "When both an Allow and a Disallow directive match a given URL, the crawler honors whichever directive has the longest character pattern. For example, if 'Disallow: /products/' (19 chars) and 'Allow: /products/featured' (19 chars) conflict, Allow wins." },
+      { question: "Can I test different bots like Googlebot vs GPTBot?", answer: "Yes. This tool allows you to select specific user-agent tokens (Googlebot, Bingbot, GPTBot, or wildcard *) and simulates the exact authorization outcome for any URL path." }
+    ]
   }
 ];
 

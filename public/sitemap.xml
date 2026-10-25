@@ -193,6 +193,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://swiftkithub.com/serp-preview</loc>
+    <lastmod>2026-10-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://swiftkithub.com/open-graph-preview</loc>
+    <lastmod>2026-10-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://swiftkithub.com/meta-tag-checker</loc>
+    <lastmod>2026-10-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://swiftkithub.com/sitemap-xml-validator</loc>
+    <lastmod>2026-10-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://swiftkithub.com/robots-txt-validator</loc>
+    <lastmod>2026-10-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://swiftkithub.com/category/marketing-advertising-calculators</loc>
     <lastmod>2026-10-25</lastmod>
     <changefreq>weekly</changefreq>

@@ -36,6 +36,11 @@ import { DateDifferenceCalculatorPage } from './components/pages/DateDifferenceC
 import { UnitConverterPage } from './components/pages/UnitConverterPage';
 import { TipCalculatorPage } from './components/pages/TipCalculatorPage';
 import { CompoundInterestCalculatorPage } from './components/pages/CompoundInterestCalculatorPage';
+import { SerpPreviewPage } from './components/pages/SerpPreviewPage';
+import { OpenGraphPreviewPage } from './components/pages/OpenGraphPreviewPage';
+import { MetaTagGeneratorPage } from './components/pages/MetaTagGeneratorPage';
+import { SitemapXmlValidatorPage } from './components/pages/SitemapXmlValidatorPage';
+import { RobotsTxtValidatorPage } from './components/pages/RobotsTxtValidatorPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -481,6 +486,26 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'compound-interest-calculator' ? (
         <main className="flex-1 w-full">
           <CompoundInterestCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'serp-preview' ? (
+        <main className="flex-1 w-full">
+          <SerpPreviewPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'open-graph-preview' ? (
+        <main className="flex-1 w-full">
+          <OpenGraphPreviewPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'meta-tag-checker' ? (
+        <main className="flex-1 w-full">
+          <MetaTagGeneratorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'sitemap-xml-validator' ? (
+        <main className="flex-1 w-full">
+          <SitemapXmlValidatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'robots-txt-validator' ? (
+        <main className="flex-1 w-full">
+          <RobotsTxtValidatorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">
