@@ -55,17 +55,28 @@ export function buildOrganizationAndWebsiteSchema() {
         url: `${SITE_ORIGIN}/og/default.png`,
       },
       description:
-        'SwiftKitHub (Swift Kit Hub) is a privacy-first online workbench of 72 client-side calculators and utilities across 10 specialized suites, including Break-Even ROAS, 2026 platform fee schedules (TikTok Shop, Shopify, Etsy, Stripe, PayPal), PDF tools, image compression, SEO auditing, and developer utilities.',
+        'SwiftKitHub (Swift Kit Hub) is a free, no-ads, no-signup online workbench of 72 client-side calculators across 10 specialized suites. Includes ROAS calculator online free, break-even ROAS calculator, CPM/CPC/CTR calculator, Meta Ads profit calculator, Facebook ads ROAS calculator, TikTok Shop fee calculator 2026, Shopify fee calculator, Etsy fee calculator, PDF tools, and developer utilities — instant results, 100% private, client-side.',
       areaServed: SERVED_REGIONS,
       knowsAbout: [
         'Return on Ad Spend (ROAS)',
+        'Free ROAS Calculator Online No Ads',
         'Break-Even ROAS Calculation',
+        'Break-Even ROAS Calculator Online Free',
+        'Target ROAS Calculator',
         'Profit on Ad Spend (POAS)',
+        'Meta Ads Profit Calculator Online Free',
+        'Facebook Ads ROAS Calculator Free',
+        'Instagram Ads ROI Calculator',
+        'CPM Calculator Online Free',
+        'CPC Calculator Online Free No Signup',
+        'CTR Calculator Online',
+        'Ad Campaign Performance Calculator',
         'E-Commerce Unit Economics',
         'TikTok Shop Seller Fees 2026',
         'Shopify Payments Processing Rates',
         'Etsy Seller Transaction & Offsite Ad Fees',
         'Stripe & PayPal Merchant Processing Fees',
+        'Free Online Calculators No Ads No Signup',
         'Client-Side Browser Utilities',
       ],
     },
@@ -74,7 +85,7 @@ export function buildOrganizationAndWebsiteSchema() {
       '@type': 'WebSite',
       '@id': `${SITE_ORIGIN}/#website`,
       url: `${SITE_ORIGIN}/`,
-      name: 'SwiftKitHub — Free Online Tools, ROAS & Profit Calculators',
+      name: 'SwiftKitHub — Free Online Calculators, No Ads, No Signup | ROAS & Profit Tools',
       alternateName: BRAND_ALTERNATE_NAMES,
       publisher: {
         '@id': `${SITE_ORIGIN}/#organization`,
@@ -125,19 +136,19 @@ export function syncDocumentHeadForPath(currentPath: string) {
   const matchedTool = ALL_REGISTRY_TOOLS.find((t) => t.path === cleanPath);
 
   let title =
-    'SwiftKitHub (Swift Kit Hub) — Free Online Calculators, ROAS & 2026 Fee Tools';
+    'SwiftKitHub — Free Online Calculators, No Ads, No Signup | ROAS & Profit Tools (2026)';
   let description =
-    'SwiftKitHub (Swift Kit Hub) is a fast, 100% client-side workbench with 72 free online tools across 10 suites. Calculate Break-Even ROAS, audit 2026 TikTok Shop, Shopify, Etsy & Stripe fees, and optimize media privately in your browser.';
+    'SwiftKitHub is a free, no-ads, no-signup workbench with 72 online calculators. Calculate ROAS online free, break-even ROAS, CPM, CPC, CTR, Meta Ads profit, and 2026 marketplace fees. Instant results, 100% client-side, no signup required.';
   let canonicalUrl = `${SITE_ORIGIN}${isHome ? '/' : cleanPath}`;
   let keywords =
-    'SwiftKitHub, Swift Kit Hub, SwiftKit Hub, Swift KitHub, SwiftKit, SwifKitHub, ROAS calculator, break even ROAS calculator, TikTok Shop fee calculator 2026, Shopify fee calculator, Etsy fee calculator, Stripe fee calculator, e-commerce profit calculator, US UK EU merchant calculators';
+    'SwiftKitHub, Swift Kit Hub, free online calculators no ads, free online calculators no signup, ROAS calculator online free, ROAS calculator online free no ads, ROAS calculator online free no signup, break even ROAS calculator free, break even ROAS calculator online, target ROAS calculator, CPM calculator online free, CPC calculator online free no signup, CTR calculator online, cpm cpc ctr calculator free, meta ads profit calculator online free, facebook ads profit calculator free, facebook ROAS calculator free, meta ads CPA calculator, ecommerce profit calculator online free, ad profit calculator free no ads, TikTok Shop fee calculator 2026, Shopify fee calculator, Etsy fee calculator, Stripe fee calculator';
 
   if (matchedRoute) {
     title = isHome
-      ? 'SwiftKitHub (Swift Kit Hub) — Free Online Tools, ROAS & Profit Calculators (2026)'
+      ? 'SwiftKitHub — Free Online Calculators, No Ads, No Signup | ROAS & Profit Tools (2026)'
       : matchedRoute.title;
     description = matchedRoute.metaDescription;
-    keywords = `${matchedRoute.targetKeyword}, ${matchedRoute.h1}, SwiftKitHub, Swift Kit Hub, SwiftKit, free online calculator, 2026 fee schedule, US UK EU Canada Australia`;
+    keywords = `${matchedRoute.targetKeyword}, ${matchedRoute.h1}, SwiftKitHub, Swift Kit Hub, free online, no ads, no signup, free, fast, online calculator, ${matchedRoute.targetKeyword} free, ${matchedRoute.targetKeyword} online, 2026 fee schedule, US UK Canada Australia`;
   } else if (matchedCategory) {
     title = `${matchedCategory.name} — Free Online Suite | SwiftKitHub (Swift Kit Hub)`;
     description = `${matchedCategory.description} Run ${matchedCategory.tools.length} fast, 100% client-side ${matchedCategory.name.toLowerCase()} in your browser on SwiftKitHub.`;
