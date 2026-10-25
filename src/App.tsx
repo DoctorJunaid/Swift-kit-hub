@@ -43,6 +43,7 @@ import {
 } from './components/mobile/MobilePrimitives';
 import { ArrowRight, Bookmark } from 'lucide-react';
 import { syncDocumentHeadForPath } from './utils/seoSchema';
+import { RotateReorderPdfPage } from './components/pages/RotateReorderPdfPage';
 
 const THEME_STORAGE_KEY = 'swiftkithub_theme_v1';
 const CURRENCY_STORAGE_KEY = 'swiftkithub_currency_v1';
@@ -300,6 +301,7 @@ export const App: React.FC = () => {
       'privacy-policy',
       'terms-of-service',
       'contact',
+      'rotate-reorder-pdf',
     ].includes(activeRoute.slug);
 
   return (
@@ -439,6 +441,10 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'tiktok-ads-performance-calculator' ? (
         <main className="flex-1 w-full">
           <TikTokAdsPerformanceCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'rotate-reorder-pdf' ? (
+        <main className="flex-1 w-full">
+          <RotateReorderPdfPage route={activeRoute} />
         </main>
       ) : (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">

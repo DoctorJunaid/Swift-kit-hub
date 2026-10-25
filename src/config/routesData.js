@@ -1344,5 +1344,19 @@ export const ALL_ROUTES = [
       { question: "How do I calculate TikTok Break-Even ROAS?", answer: "Break-Even ROAS = Retail Price ÷ (Retail Price − Landed COGS − Shipping & Packaging − Payment Processing Fees − Return Drag). If your product sells for $60 and total expenses equal $35, your pre-ad margin is $25, requiring a 2.40x Break-Even ROAS floor ($60 ÷ $25)." },
       { question: "How many creatives should I test per week on TikTok?", answer: "TikTok creative fatigue occurs 3x faster than Meta. Sustainable brands test 5 to 15 new video creatives per week across varied hooks, creator demographics, and UGC demonstration styles." }
     ]
+  },
+
+  // 23. Rotate and Reorder PDF Pages
+  {
+    slug: "rotate-reorder-pdf",
+    path: "/rotate-reorder-pdf",
+    title: "Rearrange and Sort PDFs — Free Online, No Ads, No Signup | SwiftKitHub",
+    metaDescription: "Free online PDF page rearranging tool. Drag and drop pages into a new order, reverse page order, and export locally. 100% private, zero server processing.",
+    h1: "Rearrange and Sort PDFs: Delete, Rotate & Reorder Pages",
+    subtitle: "Organize document page order and orientation with drag-and-drop preview. 100% client-side privacy — your PDFs never leave your browser.",
+    targetKeyword: "Rearrange PDF pages online free",
+    badge: "PDF Page Organizer • Drag and Drop • 100% Client-Side Private",
+    category: "core",
+    faqs: []
   }
 ];

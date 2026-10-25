@@ -307,7 +307,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'rotate-reorder-pdf',
         path: '/rotate-reorder-pdf',
         description: 'Organize document page order and orientation with drag-and-drop preview.',
-        status: 'coming-soon',
+        status: 'live',
         estimatedTime: 'Phase 3'
       },
       {
