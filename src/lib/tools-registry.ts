@@ -299,6 +299,16 @@ export const TOOL_CURATED_META: Record<
     shortTag: 'Stacked Sale',
     formula: 'Price = Original × (1 − d₁) × (1 − d₂) + Tax',
   },
+  'shipping-cost-fee': {
+    rank: 20,
+    shortTag: 'DIM Freight',
+    formula: 'Billable Wt = Max(Scale, L×W×H ÷ 139)',
+  },
+  'discount-sale-price': {
+    rank: 21,
+    shortTag: 'Margin Retention',
+    formula: 'Volume Lift % = (Original GP ÷ New GP − 1) × 100',
+  },
   'age-calculator': {
     rank: 20,
     shortTag: 'Exact Age',

@@ -275,17 +275,17 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
                 onClick={() => handleApplyModel(model)}
                 className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                    : 'bg-slate-50 hover:bg-slate-100/80 text-slate-800 border-slate-200/80'
+                    ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs'
+                    : 'bg-white hover:border-slate-400 text-slate-800 border border-slate-200 shadow-2xs'
                 }`}
               >
                 <div className="flex items-center space-x-2 mb-1.5">
-                  <div className={`p-1 rounded-lg ${isSelected ? 'bg-white/10 text-white' : 'bg-white text-slate-700 border border-slate-200'}`}>
+                  <div className={`p-1 rounded-lg ${isSelected ? 'bg-white/10 text-[#FFC21A]' : 'bg-slate-50 text-slate-700 border border-slate-200'}`}>
                     {model.icon}
                   </div>
                   <span className="text-xs sm:text-sm font-semibold">{model.label}</span>
                 </div>
-                <div className={`text-xs leading-tight ${isSelected ? 'text-slate-300' : 'text-slate-500 font-normal'}`}>
+                <div className={`text-xs leading-tight ${isSelected ? 'text-[#FFC21A]/80' : 'text-slate-500 font-normal'}`}>
                   {model.tag}
                 </div>
               </button>
@@ -297,7 +297,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
         {(() => {
           const activePresetMeta = businessModels.find(m => m.id === activeModel) || businessModels[0];
           return (
-            <div className="mt-5 pt-4 border-t border-slate-100 bg-slate-50/80 rounded-xl p-4 sm:p-5 text-xs sm:text-sm text-slate-600">
+            <div className="mt-5 pt-4 border-t border-slate-100 bg-white border border-slate-200/90 rounded-xl p-4 sm:p-5 text-xs sm:text-sm text-slate-600 shadow-2xs">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-200/70">
                 <div className="flex items-center space-x-2 font-medium text-slate-800">
                   <Info className="w-4 h-4 text-slate-500 shrink-0" />
@@ -350,7 +350,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
           <div>
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-xs">
+                <div className="w-8 h-8 rounded-lg bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 shadow-xs">
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="12" r="10" />
                     <circle cx="12" cy="12" r="6" />
@@ -386,7 +386,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
                 step="1"
                 value={targetMargin}
                 onChange={e => setTargetMargin(parseInt(e.target.value) || 0)}
-                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#F97316]"
+                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#111113]"
               />
             </div>
 
@@ -482,9 +482,9 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
           <div className="pt-4 border-t border-white/10">
             <button
               onClick={handleCopyMediaPlan}
-              className="w-full py-3 px-4 bg-white text-slate-900 hover:bg-slate-100 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center space-x-2 active:scale-95 shadow-sm cursor-pointer"
+              className="w-full py-3 px-4 bg-[#FFC21A] hover:bg-[#FFB300] text-[#111113] rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center space-x-2 active:scale-95 shadow-xs cursor-pointer"
             >
-              {copiedPlan ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+              {copiedPlan ? <Check className="w-4 h-4 text-[#111113]" /> : <Copy className="w-4 h-4" />}
               <span>{copiedPlan ? 'Brief Copied to Clipboard!' : 'Copy Media Plan Brief for Team/Client'}</span>
             </button>
           </div>
@@ -495,7 +495,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
       <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 border-b border-slate-100 gap-3">
           <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-8 h-8 rounded-lg bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 shadow-xs">
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 3v18h18" />
                 <path d="m19 9-5 5-4-4-3 3" />
@@ -534,7 +534,7 @@ Generated with 100% Client-Side Precision at ${window.location.origin}/break-eve
             step="500"
             value={monthlySpend}
             onChange={e => setMonthlySpend(parseInt(e.target.value) || 500)}
-            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#F97316]"
+            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#111113]"
           />
         </div>
 

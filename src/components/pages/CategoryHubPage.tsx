@@ -672,6 +672,85 @@ export const ToolArtwork: React.FC<{ toolId: string; categoryId: string }> = ({ 
     );
   }
 
+  // 4b. Shipping Cost & Fee: 3D Isometric Corrugated Box with Barcode Label
+  if (id === 'shipping-cost-fee') {
+    return (
+      <svg viewBox="0 0 240 140" fill="none" className="w-full h-32 sm:h-36 drop-shadow-xl overflow-visible">
+        <defs>
+          <radialGradient id={`shipSh-${id}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="120" cy="126" rx="72" ry="12" fill={`url(#shipSh-${id})`} className="transition-all duration-300 group-hover:opacity-40" />
+
+        <g transform="translate(68, 28)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-translate-y-1">
+            <path d="M0 20 L52 0 L104 20 L52 40 Z" fill="#d97706" stroke="#b45309" strokeWidth="1" />
+            <path d="M0 20 L52 40 L52 84 L0 64 Z" fill="#b45309" />
+            <path d="M104 20 L52 40 L52 84 L104 64 Z" fill="#92400e" />
+
+            <path d="M22 12 L74 32" stroke="#fef08a" strokeWidth="8" strokeOpacity="0.75" />
+
+            <g transform="translate(10, 36) skewY(20)">
+              <rect x="0" y="0" width="30" height="20" rx="2" fill="#ffffff" />
+              <line x1="4" y1="4" x2="26" y2="4" stroke="#111113" strokeWidth="1.5" />
+              <line x1="4" y1="8" x2="20" y2="8" stroke="#64748b" strokeWidth="1" />
+              <line x1="4" y1="12" x2="4" y2="17" stroke="#111113" strokeWidth="1.2" />
+              <line x1="7" y1="12" x2="7" y2="17" stroke="#111113" strokeWidth="1.2" />
+              <line x1="10" y1="12" x2="10" y2="17" stroke="#111113" strokeWidth="2" />
+              <line x1="14" y1="12" x2="14" y2="17" stroke="#111113" strokeWidth="1" />
+              <line x1="17" y1="12" x2="17" y2="17" stroke="#111113" strokeWidth="1.8" />
+              <line x1="21" y1="12" x2="21" y2="17" stroke="#111113" strokeWidth="1.2" />
+              <line x1="25" y1="12" x2="25" y2="17" stroke="#111113" strokeWidth="1.5" />
+            </g>
+          </g>
+        </g>
+
+        <g transform="translate(148, 22)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-translate-y-1">
+            <rect x="0" y="0" width="60" height="24" rx="12" fill="#111113" stroke="#FFC21A" strokeWidth="1.5" />
+            <text x="30" y="16" textAnchor="middle" fill="#FFC21A" fontSize="9.5" fontWeight="900">DIM 139</text>
+          </g>
+        </g>
+      </svg>
+    );
+  }
+
+  // 4c. Discount & Sale Price: 3D Retail Price Tag with % Markdown Badge
+  if (id === 'discount-sale-price') {
+    return (
+      <svg viewBox="0 0 240 140" fill="none" className="w-full h-32 sm:h-36 drop-shadow-xl overflow-visible">
+        <defs>
+          <radialGradient id={`discSh-${id}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="120" cy="126" rx="72" ry="12" fill={`url(#discSh-${id})`} className="transition-all duration-300 group-hover:opacity-40" />
+
+        <g transform="translate(70, 24)">
+          <g className="transition-transform duration-300 ease-out group-hover:rotate-6 group-hover:-translate-y-1" style={{ transformOrigin: '40px 40px' }}>
+            <path d="M20 0 L70 0 L90 40 L40 40 Z" fill="#f43f5e" stroke="#e11d48" strokeWidth="1" />
+            <path d="M40 40 L90 40 L90 85 L40 85 Z" fill="#e11d48" />
+            <path d="M20 0 L40 40 L40 85 L20 45 Z" fill="#be123c" />
+            <circle cx="32" cy="18" r="4" fill="#ffffff" />
+            <text x="65" y="66" textAnchor="middle" fill="#ffffff" fontSize="18" fontWeight="900" fontFamily="sans-serif">%</text>
+          </g>
+        </g>
+
+        <g transform="translate(148, 30)">
+          <g className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-translate-y-1">
+            <rect x="0" y="0" width="62" height="24" rx="12" fill="#111113" stroke="#FFC21A" strokeWidth="1.5" />
+            <text x="31" y="16" textAnchor="middle" fill="#FFC21A" fontSize="10" fontWeight="900">-20% SALE</text>
+          </g>
+        </g>
+      </svg>
+    );
+  }
+
   // 5. Image Compressor Online: 3D Hydraulic / Vise Press Squeezing Image with -85% KB Badge
   if (id.includes('compress')) {
     return (

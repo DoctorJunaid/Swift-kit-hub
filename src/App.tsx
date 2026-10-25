@@ -46,6 +46,8 @@ import { CompressPdfPage } from './components/pages/CompressPdfPage';
 import { RotateReorderPdfPage } from './components/pages/RotateReorderPdfPage';
 import { ImageToPdfConverterPage } from './components/pages/ImageToPdfConverterPage';
 import { PdfToImagesPage } from './components/pages/PdfToImagesPage';
+import { ShippingCostFeeCalculatorPage } from './components/pages/ShippingCostFeeCalculatorPage';
+import { DiscountSalePriceCalculatorPage } from './components/pages/DiscountSalePriceCalculatorPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -327,6 +329,8 @@ export const App: React.FC = () => {
       'privacy-policy',
       'terms-of-service',
       'contact',
+      'shipping-cost-fee-calculator',
+      'discount-sale-price-calculator',
     ].includes(activeRoute.slug);
 
   return (
@@ -534,6 +538,14 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'pdf-to-images' ? (
         <main className="flex-1 w-full">
           <PdfToImagesPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'shipping-cost-fee-calculator' ? (
+        <main className="flex-1 w-full">
+          <ShippingCostFeeCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'discount-sale-price-calculator' ? (
+        <main className="flex-1 w-full">
+          <DiscountSalePriceCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">

@@ -2267,6 +2267,119 @@ export const ALL_ROUTES = [
       { question: "Can I download all pages at once?", answer: "Yes. You can click 'Download All Pages as ZIP' to download an organized archive containing every page image, or download individual pages one at a time." },
       { question: "Is this tool completely free?", answer: "Yes, this tool is 100% free with no page limits, no daily restrictions, and no watermarks added to your images." }
     ]
+  },
+
+  // 43. Shipping Cost & Fee Calculator
+  {
+    slug: "shipping-cost-fee-calculator",
+    path: "/shipping-cost-fee-calculator",
+    title: "Shipping Cost & Fee Calculator — Dimensional Weight & Surcharges | SwiftKitHub",
+    metaDescription: "Calculate dimensional weight (DIM divisor 139 vs 166), carrier fuel surcharges, residential delivery fees, box costs, and free shipping break-even thresholds.",
+    h1: "Shipping Cost, Carrier Surcharges & Fee Calculator",
+    subtitle: "Simulate USPS, FedEx, and UPS dimensional weight (L×W×H/139), fuel surcharges, residential fees, packaging costs, and free shipping profit thresholds.",
+    targetKeyword: "Shipping Cost and Fee Calculator",
+    shortTitle: "Shipping Cost & Surcharges",
+    badge: "Official 2026 Carrier Schedules • DIM Divisor 139 Matrix",
+    category: "commerce",
+    defaultInputs: {
+      price: 65.00,
+      cogs: 18.00,
+      shippingCost: 9.80,
+      shippingCharged: 0,
+      adSpendCpa: 0,
+    },
+    workedExample: {
+      sellingPrice: 65.00,
+      cogs: 18.00,
+      shipping: 11.30,
+      platformFeeLabel: "Postage & Packaging Total",
+      platformFeeAmount: 11.30,
+      adSpend: 0,
+      grossProfitBeforeAds: 35.70,
+      breakEvenRoas: 1.0,
+      netProfit: 33.52,
+      netMargin: 51.57,
+      narrativeSteps: [
+        { step: "Step 1: Dimensional Weight Audit", math: "(12 × 9 × 4) ÷ 139 = 3.11 lbs DIM vs 2.50 lbs Scale", explanation: "Carrier bills for 3.11 lbs (3.5 lb rate tier) because dimensional volume exceeds scale weight." },
+        { step: "Step 2: Base Postage & Surcharge Accounting", math: "$9.80 Base + $0.00 Fuel + $1.50 Box = $11.30 Landed", explanation: "Sum of carrier transport charges plus box, bubble wrap, and label materials." },
+        { step: "Step 3: Customer Shipping Subsidy", math: "$0.00 Customer Paid - $11.30 Landed = -$11.30 Shipping Deficit", explanation: "Under a Free Shipping offer, seller completely absorbs the $11.30 delivery overhead." },
+        { step: "Step 4: Net Order Profit After Delivery", math: "$65.00 - $18.00 COGS - $11.30 Shipping - $2.18 Card Fee = $33.52 (51.57% Margin)", explanation: "Order remains profitable with a required free shipping basket floor of $24.73." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Commercial DIM Divisor", rate2026: "139 (USPS Priority, FedEx, UPS)", condition: "Length × Width × Height in inches ÷ 139 = Dimensional weight in pounds" },
+      { feeType: "Retail DIM Divisor", rate2026: "166 (Legacy Retail Counters)", condition: "Applicable only to retail counter transactions without commercial discounts" },
+      { feeType: "Residential Delivery Surcharge", rate2026: "$3.50 to $5.50 per parcel", condition: "Added by FedEx and UPS for home deliveries; USPS Ground Advantage has $0 residential fee" },
+      { feeType: "Fuel Surcharge", rate2026: "10.0% to 15.5% floating weekly", condition: "Indexed weekly against US Energy Information Administration diesel benchmarks" }
+    ],
+    tacticsList: [
+      { title: "Trim Box Dimensions by 1 Inch to Avoid DIM Weight Spikes", metricImpact: "Saves $2.40 to $6.80 Per Shipment", description: "Because DIM weight divides cubic volume by 139, shaving just 1 inch off length or height can drop your package into a cheaper billable weight bracket." },
+      { title: "Leverage USPS Ground Advantage for Packages Under 1 lb", metricImpact: "$0 Residential Surcharge", description: "Unlike FedEx and UPS which levy $3.50–$5.50 residential surcharges, USPS Ground Advantage charges zero residential fees nationwide." },
+      { title: "Set Free Shipping Minimum Above Break-Even Basket", metricImpact: "Protects Core Gross Margin from Erosion", description: "Divide your average total fulfillment cost by gross margin % to set an empirical free shipping threshold that motivates upsells without causing net losses." }
+    ],
+    faqs: [
+      { question: "How is dimensional weight calculated in 2026?", answer: "Multiply Length × Width × Height in inches and divide by 139 for commercial accounts (or 166 for retail counters). If this dimensional weight exceeds the physical scale weight, carriers bill you for the dimensional weight." },
+      { question: "Why is shipping cost higher than the base postage rate?", answer: "Carriers add multiple surcharges to base rates, including fuel surcharges (typically 10%–16%), residential delivery fees ($3.50–$5.50), delivery area surcharges (DAS) for rural zip codes, and signature fees." },
+      { question: "How do I calculate a profitable free shipping threshold?", answer: "Divide your landed shipping cost by your gross profit margin percentage. For instance, if shipping costs $9.00 and your gross margin is 45%, your minimum basket must be $9.00 ÷ 0.45 = $20.00 above baseline to absorb the freight." },
+      { question: "What packaging costs should be included in landed fulfillment?", answer: "Include outer corrugated boxes or poly mailers, protective void fill (bubble wrap, air pillows), thermal shipping labels, custom packing tape, and packing slip inserts." },
+      { question: "Does USPS charge residential delivery fees?", answer: "No. The United States Postal Service does not charge residential delivery fees or fuel surcharges on domestic mail classes like USPS Ground Advantage and Priority Mail." }
+    ]
+  },
+
+  // 44. Discount & Sale-Price Calculator
+  {
+    slug: "discount-sale-price-calculator",
+    path: "/discount-sale-price-calculator",
+    title: "Discount & Sale-Price Calculator — Markdown Profit & Volume Lift | SwiftKitHub",
+    metaDescription: "Calculate promotional sale prices, stacked coupon codes, gross margin retention, and the exact sales volume increase needed to break even on discounts.",
+    h1: "Discount & Promotional Sale-Price Calculator",
+    subtitle: "Model customer checkout price, stacked discount codes, sales tax, gross margin retention, and the required volume surge needed to protect gross profit.",
+    targetKeyword: "Discount and Sale-Price Calculator",
+    shortTitle: "Discount & Sale-Price",
+    badge: "E-Commerce Promotional Math • Margin Retention Simulator",
+    category: "commerce",
+    defaultInputs: {
+      price: 85.00,
+      cogs: 25.00,
+      shippingCost: 6.50,
+      discount: 20,
+    },
+    workedExample: {
+      sellingPrice: 85.00,
+      cogs: 25.00,
+      shipping: 6.50,
+      platformFeeLabel: "Primary Promotional Markdown",
+      platformFeeAmount: 17.00,
+      adSpend: 0,
+      grossProfitBeforeAds: 36.50,
+      breakEvenRoas: 1.0,
+      netProfit: 36.50,
+      netMargin: 53.68,
+      narrativeSteps: [
+        { step: "Step 1: Baseline Pre-Sale Unit Economics", math: "$85.00 Retail - $25.00 COGS - $6.50 Shipping = $53.50 Gross Profit", explanation: "Original gross profit margin before running promotional marketing." },
+        { step: "Step 2: 20% Promotional Discount Applied", math: "$85.00 × 20% = $17.00 Markdown ➔ $68.00 Discounted Sale Price", explanation: "Customer checkout price before sales tax and stacked coupon codes." },
+        { step: "Step 3: New Post-Discount Unit Contribution", math: "$68.00 - $25.00 COGS - $6.50 Shipping = $36.50 New Gross Profit", explanation: "Unit dollar profit is reduced by $17.00 (from $53.50 down to $36.50)." },
+        { step: "Step 4: Required Sales Volume Surge Multiplier", math: "$53.50 ÷ $36.50 = 1.47x Multiplier (+46.6% Volume Lift)", explanation: "The store must sell 46.6% more units during the sale just to make the exact same dollar gross profit as before." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Percentage Markdown", rate2026: "10% to 50% Typical Range", condition: "Deducted directly from item retail price; reduces seller gross margin dollar-for-dollar" },
+      { feeType: "Stacked Coupon Codes", rate2026: "Multiplicative Compound Deduction", condition: "Applied sequentially to already discounted subtotal, not added directly" },
+      { feeType: "Sales Tax Assessment", rate2026: "Assessed on Discounted Total", condition: "Most state and national tax authorities tax the net transaction amount paid by shopper" },
+      { feeType: "Required Volume Multiplier", rate2026: "Original Profit ÷ New Profit", condition: "Calculates the exact unit sales surge needed to maintain gross profit dollars" }
+    ],
+    tacticsList: [
+      { title: "Calculate Required Volume Surge Before Launching Sales", metricImpact: "Prevents Hidden Dollar Profit Loss", description: "A 20% discount on a 50% margin product cuts dollar profit by 40%, requiring a +66.7% sales volume increase just to break even on profit." },
+      { title: "Use BOGO (Buy One Get One) to Clear Slower Inventory", metricImpact: "Increases Average Order Basket Size", description: "BOGO 50% gives an effective 25% discount across two items while maintaining higher unit movement than a simple 25% price cut." },
+      { title: "Stack Fixed Dollar Coupons on High-Ticket Items", metricImpact: "Better Perceived Value Than Small Percentages", description: "A $20 coupon feels more substantial to shoppers than a 10% discount on a $200 item, while providing identical economic cost to the store." }
+    ],
+    faqs: [
+      { question: "Why does a small discount require a huge increase in sales volume?", answer: "Discounts come entirely out of your profit margin, not your product costs. If an item costs $60 and sells for $100, your profit is $40. A 20% discount lowers the price to $80, but cuts your profit in half to $20. You must sell 100% more units (+100% volume) just to earn the same profit." },
+      { question: "How do stacked percentage discounts work mathematically?", answer: "Stacked discounts apply in sequence. A 30% sale followed by an extra 10% coupon code results in 30% off, and then 10% off the remaining 70%, yielding an effective 37% discount, not 40%." },
+      { question: "Is sales tax calculated before or after discounts?", answer: "Sales tax is calculated on the final discounted price that the customer actually pays, after all percentage markdowns and coupon codes are applied." },
+      { question: "What is margin retention?", answer: "Margin retention measures how much of your original gross profit margin percentage remains after all promotional discounts, coupons, and credit card processing fees are accounted for." },
+      { question: "When should a store use a fixed dollar coupon vs a percentage discount?", answer: "Use fixed dollar coupons (e.g. '$15 off $75') to enforce minimum basket sizes. Use percentage discounts for clearance events and seasonal door-buster promotions." }
+    ]
   }
 ];
 

@@ -239,18 +239,40 @@ export const CATEGORIES: CategoryDefinition[] = [
         name: 'Shipping Cost and Fee Calculator',
         slug: 'shipping-cost-fee-calculator',
         path: '/shipping-cost-fee-calculator',
-        description: 'Estimate dimensional weight, postage surcharges, and fulfillment margins.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 2'
+        description: 'Estimate dimensional weight, postage surcharges, carrier fees, and fulfillment margins.',
+        status: 'live',
+        badge: 'Live Tool',
+        keywords: [
+          'shipping calculator',
+          'postage calculator',
+          'dimensional weight',
+          'dim weight',
+          'carrier surcharges',
+          'fulfillment cost',
+          'free shipping threshold',
+          'usps shipping',
+          'fedex rates',
+          'ups rates'
+        ]
       },
       {
         id: 'discount-sale-price',
         name: 'Discount and Sale-Price Calculator',
         slug: 'discount-sale-price-calculator',
         path: '/discount-sale-price-calculator',
-        description: 'Calculate promotional markdowns, coupon cuts, and margin retention.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 2'
+        description: 'Calculate promotional markdowns, coupon cuts, profit margins, and required volume surge.',
+        status: 'live',
+        badge: 'Live Tool',
+        keywords: [
+          'discount calculator',
+          'sale price calculator',
+          'promotional markdown',
+          'stacked coupon',
+          'volume lift',
+          'margin retention',
+          'bogo calculator',
+          'black friday sale'
+        ]
       }
     ]
   },

@@ -137,7 +137,7 @@ export const ComparePlatformFeesPage: React.FC<ComparePlatformFeesPageProps> = (
               step="5"
               value={testPrice}
               onChange={e => setTestPrice(parseFloat(e.target.value) || 5)}
-              className="w-full accent-[#F97316] h-2 bg-slate-200 rounded-lg cursor-pointer"
+              className="w-full accent-[#111113] h-2 bg-slate-200 rounded-lg cursor-pointer"
             />
           </div>
         </div>

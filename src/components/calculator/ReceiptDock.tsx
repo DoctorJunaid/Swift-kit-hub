@@ -45,7 +45,7 @@ export const ReceiptDock: React.FC<ReceiptDockProps> = ({
         {/* Left Steps: 1 & 2 */}
         <div className="md:col-span-3 space-y-10 text-center md:text-right">
           <div className="space-y-1.5">
-            <div className="inline-block px-2.5 py-0.5 rounded-md text-xs font-normal tracking-wider text-slate-500 bg-slate-100 uppercase border border-slate-200/80">
+            <div className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider text-[#FFC21A] bg-[#111113] uppercase shadow-xs">
               STEP 1
             </div>
             <h3 className="text-sm sm:text-base font-medium text-slate-800 font-sans">
@@ -57,7 +57,7 @@ export const ReceiptDock: React.FC<ReceiptDockProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <div className="inline-block px-2.5 py-0.5 rounded-md text-xs font-normal tracking-wider text-slate-500 bg-slate-100 uppercase border border-slate-200/80">
+            <div className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider text-[#FFC21A] bg-[#111113] uppercase shadow-xs">
               STEP 2
             </div>
             <h3 className="text-sm sm:text-base font-medium text-slate-800 font-sans">
@@ -173,7 +173,7 @@ export const ReceiptDock: React.FC<ReceiptDockProps> = ({
         {/* Right Steps: 3 & 4 */}
         <div className="md:col-span-3 space-y-10 text-center md:text-left">
           <div className="space-y-1.5">
-            <div className="inline-block px-2.5 py-0.5 rounded-md text-xs font-normal tracking-wider text-slate-500 bg-slate-100 uppercase border border-slate-200/80">
+            <div className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider text-[#FFC21A] bg-[#111113] uppercase shadow-xs">
               STEP 3
             </div>
             <h3 className="text-sm sm:text-base font-medium text-slate-800 font-sans">
@@ -185,7 +185,7 @@ export const ReceiptDock: React.FC<ReceiptDockProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <div className="inline-block px-2.5 py-0.5 rounded-md text-xs font-normal tracking-wider text-slate-500 bg-slate-100 uppercase border border-slate-200/80">
+            <div className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider text-[#FFC21A] bg-[#111113] uppercase shadow-xs">
               STEP 4
             </div>
             <h3 className="text-sm sm:text-base font-medium text-slate-800 font-sans">

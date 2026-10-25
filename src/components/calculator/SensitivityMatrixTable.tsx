@@ -12,8 +12,8 @@ export const SensitivityMatrixTable: React.FC<SensitivityMatrixTableProps> = ({
   currencySymbol = '$'
 }) => {
   return (
-    <div className="bg-surface rounded-2xl border border-border shadow-subtle overflow-hidden mb-6">
-      <div className="p-5 sm:p-6 bg-slate-50/70 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden mb-6">
+      <div className="p-5 sm:p-6 bg-white border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
         <span className="text-sm sm:text-base font-semibold text-slate-900 tracking-tight">
           ROAS Sensitivity & Scaling Matrix
         </span>
@@ -39,7 +39,7 @@ export const SensitivityMatrixTable: React.FC<SensitivityMatrixTableProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
-                <tr className="bg-white text-slate-400 border-b border-border text-xs font-medium uppercase tracking-wider">
+                <tr className="bg-white text-slate-400 border-b border-slate-200 text-xs font-medium uppercase tracking-wider">
                   <th className="py-3.5 px-5 font-medium">Scenario</th>
                   <th className="py-3.5 px-5 font-medium text-right">ROAS</th>
                   <th className="py-3.5 px-5 font-medium text-right">Implied CPA</th>
@@ -48,7 +48,7 @@ export const SensitivityMatrixTable: React.FC<SensitivityMatrixTableProps> = ({
                   <th className="py-3.5 px-5 font-medium text-center">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border text-xs sm:text-sm tabular-nums">
+              <tbody className="divide-y divide-slate-100 text-xs sm:text-sm tabular-nums">
                 {rows.map((row, index) => {
                   const isBe = row.status === 'break-even';
                   const isProfit = row.status === 'profitable';
@@ -58,7 +58,7 @@ export const SensitivityMatrixTable: React.FC<SensitivityMatrixTableProps> = ({
                     <tr
                       key={index}
                       className={`hover:bg-slate-50/70 transition-colors ${
-                        isBe ? 'bg-amber-50/30' : ''
+                        isBe ? 'bg-[#FFC21A]/10 font-medium' : ''
                       }`}
                     >
                       <td className="py-3.5 px-5 font-normal text-slate-800">

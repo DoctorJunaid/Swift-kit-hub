@@ -1441,6 +1441,160 @@ export function calculateCompoundInterestMetrics({
   };
 }
 
+/**
+ * 8. Shipping Cost & Fee Calculator Engine
+ */
+export function calculateShippingCostMetrics({
+  length = 12,
+  width = 9,
+  height = 4,
+  actualWeightLbs = 1.5,
+  dimDivisor = 139,
+  baseRate = 8.50,
+  fuelSurchargePercent = 12,
+  residentialSurcharge = 3.50,
+  deliveryAreaSurcharge = 0,
+  signatureFee = 0,
+  boxPackagingCost = 1.50,
+  customerShippingCharged = 0,
+  productPrice = 55.00,
+  productCogs = 16.00,
+  paymentFeePercent = 2.9,
+  paymentFeeFixed = 0.30,
+}) {
+  const safeL = Math.max(0.1, length);
+  const safeW = Math.max(0.1, width);
+  const safeH = Math.max(0.1, height);
+  const safeActual = Math.max(0.01, actualWeightLbs);
+  const safeDiv = Math.max(1, dimDivisor);
+
+  const safeBase = Math.max(0, baseRate);
+  const safeFuelPct = Math.max(0, fuelSurchargePercent);
+  const safeResi = Math.max(0, residentialSurcharge);
+  const safeDas = Math.max(0, deliveryAreaSurcharge);
+  const safeSig = Math.max(0, signatureFee);
+  const safeBox = Math.max(0, boxPackagingCost);
+
+  const safeCharged = Math.max(0, customerShippingCharged);
+  const safePrice = Math.max(0, productPrice);
+  const safeCogs = Math.max(0, productCogs);
+  const safeFeePct = Math.max(0, paymentFeePercent);
+  const safeFeeFixed = Math.max(0, paymentFeeFixed);
+
+  const cubicInches = round2(safeL * safeW * safeH);
+  const rawDimWeight = (safeL * safeW * safeH) / safeDiv;
+  const dimWeightLbs = round2(rawDimWeight);
+  const billableWeightLbs = round2(Math.max(safeActual, rawDimWeight));
+  const isDimWeightHeavier = rawDimWeight > safeActual;
+
+  const fuelSurchargeAmount = round2(safeBase * (safeFuelPct / 100));
+  const carrierPostageTotal = round2(safeBase + fuelSurchargeAmount + safeResi + safeDas + safeSig);
+  const totalLandedFulfillmentCost = round2(carrierPostageTotal + safeBox);
+
+  const shippingProfitLoss = round2(safeCharged - totalLandedFulfillmentCost);
+  const shippingCoveragePercent = totalLandedFulfillmentCost > 0
+    ? round2((safeCharged / totalLandedFulfillmentCost) * 100)
+    : 100;
+
+  const grossOrderRevenue = round2(safePrice + safeCharged);
+  const processingFee = round2((grossOrderRevenue * (safeFeePct / 100)) + safeFeeFixed);
+  const netOrderProfit = round2(grossOrderRevenue - safeCogs - totalLandedFulfillmentCost - processingFee);
+  const netMarginPercent = grossOrderRevenue > 0 ? round2((netOrderProfit / grossOrderRevenue) * 100) : 0;
+
+  const productContributionMarginRate = safePrice > 0
+    ? (safePrice - safeCogs - ((safePrice * (safeFeePct / 100)) + safeFeeFixed)) / safePrice
+    : 0;
+  const freeShippingBreakEvenBasket = productContributionMarginRate > 0
+    ? round2(totalLandedFulfillmentCost / productContributionMarginRate)
+    : 0;
+
+  return {
+    cubicInches,
+    dimWeightLbs,
+    billableWeightLbs,
+    isDimWeightHeavier,
+    fuelSurchargeAmount,
+    carrierPostageTotal,
+    totalLandedFulfillmentCost,
+    shippingProfitLoss,
+    shippingCoveragePercent,
+    grossOrderRevenue,
+    processingFee,
+    netOrderProfit,
+    netMarginPercent,
+    freeShippingBreakEvenBasket,
+  };
+}
+
+/**
+ * 9. Discount & Sale-Price Calculator Engine for E-Commerce & Retail
+ */
+export function calculateDiscountSalePriceMetrics({
+  originalPrice = 80,
+  discountPercent = 20,
+  additionalPromoPercent = 0,
+  fixedCoupon = 0,
+  taxRatePercent = 8.0,
+  cogs = 24,
+  fulfillmentCost = 6,
+}) {
+  const safeOriginal = Math.max(0, originalPrice);
+  const safeDisc = Math.max(0, Math.min(100, discountPercent));
+  const safePromo = Math.max(0, Math.min(100, additionalPromoPercent));
+  const safeCoupon = Math.max(0, fixedCoupon);
+  const safeTax = Math.max(0, taxRatePercent);
+  const safeCogs = Math.max(0, cogs);
+  const safeFulfill = Math.max(0, fulfillmentCost);
+
+  const primarySavings = round2(safeOriginal * (safeDisc / 100));
+  const afterPrimary = Math.max(0, safeOriginal - primarySavings);
+
+  const secondarySavings = round2(afterPrimary * (safePromo / 100));
+  const afterSecondary = Math.max(0, afterPrimary - secondarySavings);
+
+  const discountedPrice = round2(Math.max(0, afterSecondary - safeCoupon));
+  const totalSavings = round2(safeOriginal - discountedPrice);
+  const effectiveDiscountPercent = safeOriginal > 0 ? round2((totalSavings / safeOriginal) * 100) : 0;
+
+  const taxAmount = round2(discountedPrice * (safeTax / 100));
+  const finalCustomerPrice = round2(discountedPrice + taxAmount);
+
+  const originalGrossProfit = round2(safeOriginal - safeCogs - safeFulfill);
+  const originalGrossMarginPercent = safeOriginal > 0 ? round2((originalGrossProfit / safeOriginal) * 100) : 0;
+
+  const discountedGrossProfit = round2(discountedPrice - safeCogs - safeFulfill);
+  const discountedGrossMarginPercent = discountedPrice > 0 ? round2((discountedGrossProfit / discountedPrice) * 100) : 0;
+  const profitDifference = round2(discountedGrossProfit - originalGrossProfit);
+
+  let volumeMultiplierRequired = null;
+  let volumeLiftPercentRequired = null;
+
+  if (discountedGrossProfit > 0 && originalGrossProfit > 0) {
+    const mult = originalGrossProfit / discountedGrossProfit;
+    volumeMultiplierRequired = round2(mult);
+    volumeLiftPercentRequired = round2((mult - 1) * 100);
+  }
+
+  return {
+    originalPrice: safeOriginal,
+    primarySavings,
+    secondarySavings,
+    fixedCouponSavings: round2(safeCoupon),
+    discountedPrice,
+    totalSavings,
+    effectiveDiscountPercent,
+    taxAmount,
+    finalCustomerPrice,
+    originalGrossProfit,
+    originalGrossMarginPercent,
+    discountedGrossProfit,
+    discountedGrossMarginPercent,
+    profitDifference,
+    volumeMultiplierRequired,
+    volumeLiftPercentRequired,
+  };
+}
+
 
 
 

@@ -3,7 +3,7 @@ import { RouteDefinition } from '../../config/routesData';
 import platformFeesConfig from '../../config/platformFees2026.json';
 import { CalculatorInputs, PlatformConfig } from '../../types/calculator';
 import { calculateOrderMetrics, generateSensitivityMatrix, formatCurrency, formatPercent, formatMultiplier } from '../../utils/calculatorMath';
-import { TikTokIcon, ShopifyIcon, EtsyIcon, StripeIcon } from '../brand/PlatformLogos';
+import { TikTokIcon, ShopifyIcon, EtsyIcon, StripeIcon, GumroadIcon, LemonSqueezyIcon, PayPalIcon } from '../brand/PlatformLogos';
 import { ReceiptDock } from './ReceiptDock';
 import { StackedBreakdownBar } from './StackedBreakdownBar';
 import { SensitivityMatrixTable } from './SensitivityMatrixTable';
@@ -256,33 +256,77 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
   const platformDisplayName = platformConfig?.name || route.targetKeyword;
   const landedTotal = inputs.cogs + inputs.shippingCost;
 
-  // Comparison competitors for the right columns (Exact HYFIN layout from Image 4)
-  const competitors = [
-    {
-      name: 'Shopify',
-      logo: <ShopifyIcon className="w-5 h-5 text-emerald-600" />,
-      rateDisplay: '2.9% + $0.30',
-      fee: (inputs.price * 0.029) + 0.30,
-      net: inputs.price - ((inputs.price * 0.029) + 0.30) - landedTotal - inputs.adSpendCpa,
-      slug: 'shopify-fee-calculator'
-    },
-    {
-      name: 'Etsy',
-      logo: <EtsyIcon className="w-5 h-5 text-orange-600" />,
-      rateDisplay: '6.5% + 3% + $0.45',
-      fee: 0.20 + (inputs.price * 0.065) + (inputs.price * 0.03) + 0.25,
-      net: inputs.price - (0.20 + (inputs.price * 0.065) + (inputs.price * 0.03) + 0.25) - landedTotal - inputs.adSpendCpa,
-      slug: 'etsy-fee-calculator'
-    },
-    {
-      name: 'Stripe',
-      logo: <StripeIcon className="w-5 h-5 text-slate-800" />,
-      rateDisplay: '2.9% + $0.30',
-      fee: (inputs.price * 0.029) + 0.30,
-      net: inputs.price - ((inputs.price * 0.029) + 0.30) - landedTotal - inputs.adSpendCpa,
-      slug: 'stripe-fee-calculator'
-    }
-  ];
+  // Dynamic competitor platforms: active platform is never compared to itself
+  const competitors = useMemo(() => {
+    const allPlatforms = [
+      {
+        id: 'shopify_us',
+        name: 'Shopify',
+        logo: <ShopifyIcon className="w-5 h-5 text-emerald-600" />,
+        rateDisplay: '2.9% + $0.30',
+        fee: (inputs.price * 0.029) + 0.30,
+        net: inputs.price - ((inputs.price * 0.029) + 0.30) - landedTotal - inputs.adSpendCpa,
+        slug: 'shopify-fee-calculator'
+      },
+      {
+        id: 'tiktok_us',
+        name: 'TikTok Shop',
+        logo: <TikTokIcon className="w-5 h-5 text-slate-900" />,
+        rateDisplay: '8.0% Standard',
+        fee: inputs.price * 0.08,
+        net: inputs.price - (inputs.price * 0.08) - landedTotal - inputs.adSpendCpa,
+        slug: 'tiktok-shop-fee-calculator-us'
+      },
+      {
+        id: 'etsy_us',
+        name: 'Etsy',
+        logo: <EtsyIcon className="w-5 h-5 text-orange-600" />,
+        rateDisplay: '6.5% + 3% + $0.45',
+        fee: 0.20 + (inputs.price * 0.065) + (inputs.price * 0.03) + 0.25,
+        net: inputs.price - (0.20 + (inputs.price * 0.065) + (inputs.price * 0.03) + 0.25) - landedTotal - inputs.adSpendCpa,
+        slug: 'etsy-fee-calculator'
+      },
+      {
+        id: 'stripe_us',
+        name: 'Stripe',
+        logo: <StripeIcon className="w-5 h-5 text-slate-800" />,
+        rateDisplay: '2.9% + $0.30',
+        fee: (inputs.price * 0.029) + 0.30,
+        net: inputs.price - ((inputs.price * 0.029) + 0.30) - landedTotal - inputs.adSpendCpa,
+        slug: 'stripe-fee-calculator'
+      },
+      {
+        id: 'paypal_us',
+        name: 'PayPal',
+        logo: <PayPalIcon className="w-5 h-5 text-blue-600" />,
+        rateDisplay: '3.49% + $0.49',
+        fee: (inputs.price * 0.0349) + 0.49,
+        net: inputs.price - ((inputs.price * 0.0349) + 0.49) - landedTotal - inputs.adSpendCpa,
+        slug: 'paypal-fee-calculator'
+      },
+      {
+        id: 'lemon_squeezy',
+        name: 'Lemon Squeezy',
+        logo: <LemonSqueezyIcon className="w-5 h-5 text-amber-600" />,
+        rateDisplay: '5.0% + $0.50',
+        fee: (inputs.price * 0.05) + 0.50,
+        net: inputs.price - ((inputs.price * 0.05) + 0.50) - landedTotal - inputs.adSpendCpa,
+        slug: 'lemon-squeezy-vs-gumroad-calculator'
+      },
+      {
+        id: 'gumroad',
+        name: 'Gumroad',
+        logo: <GumroadIcon className="w-5 h-5 text-pink-600" />,
+        rateDisplay: '10.0% Flat',
+        fee: (inputs.price * 0.10) + 0.50,
+        net: inputs.price - ((inputs.price * 0.10) + 0.50) - landedTotal - inputs.adSpendCpa,
+        slug: 'lemon-squeezy-vs-gumroad-calculator'
+      }
+    ];
+
+    const filtered = allPlatforms.filter(p => p.id !== route.platformKey && p.slug !== route.slug);
+    return filtered.slice(0, 3);
+  }, [inputs.price, landedTotal, inputs.adSpendCpa, route.platformKey, route.slug]);
 
   return (
     <div className="relative">
@@ -381,7 +425,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 step="0.5"
                 value={inputs.adSpendCpa}
                 onChange={e => handleInputChange('adSpendCpa', parseFloat(e.target.value) || 0)}
-                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#F97316]"
+                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#111113]"
               />
             </div>
           </div>
@@ -541,10 +585,10 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                   {formatPercent(outputs.netMarginPercent)} Margin / {formatMultiplier(outputs.breakEvenRoas)} BE ROAS
                 </div>
 
-                {/* Warm Orange CTA Button */}
+                {/* Brand Yellow CTA Button */}
                 <button
                   onClick={handleCopyLink}
-                  className="w-full mt-4 py-3 px-4 bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-medium rounded-xl shadow-xs transition-all flex items-center justify-center space-x-2 active:scale-95 cursor-pointer"
+                  className="w-full mt-4 py-3.5 px-4 bg-[#FFC21A] hover:bg-[#FFB300] text-[#111113] text-sm font-bold rounded-xl shadow-xs transition-all flex items-center justify-center space-x-2 active:scale-95 cursor-pointer font-sans"
                 >
                   <span>{copiedLink ? 'Link Copied to Clipboard!' : 'Share This Scenario'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -569,7 +613,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 {/* Header Row */}
                 <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                   <div className="flex items-center space-x-2.5">
-                    <div className="p-1.5 rounded-lg bg-slate-900 text-white">
+                    <div className="p-1.5 rounded-lg bg-[#111113] text-[#FFC21A] shadow-xs">
                       <Target className="w-4 h-4" />
                     </div>
                     <div>
@@ -577,7 +621,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       <span className="text-xs text-slate-400 block font-normal">Real-time floor & contribution metrics</span>
                     </div>
                   </div>
-                  <span className="text-xs font-normal px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+                  <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#111113] text-[#FFC21A] shadow-xs">
                     Guardrails Active
                   </span>
                 </div>
@@ -646,7 +690,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 </div>
 
                 {/* Mini Unit Economics Waterfall Bar (With Rectangular Swatches, Zero Cheap Dots) */}
-                <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 text-xs sm:text-sm text-slate-600">
+                <div className="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-600 shadow-2xs">
                   <div className="flex justify-between items-center mb-2 text-xs font-medium text-slate-700">
                     <span>Per-Unit Dollar Allocation</span>
                     <span className="tabular-nums font-semibold text-slate-900">{formatCurrency(outputs.grossRevenue, currencySymbol)}</span>
@@ -667,15 +711,20 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
               </div>
             ) : (
               <div>
-                {/* Header Row with Brand Logos */}
-                <div className="grid grid-cols-3 gap-4 pb-3 border-b border-slate-200">
+                {/* Header Row with Brand Logos & Links */}
+                <div className="grid grid-cols-3 gap-3 pb-3 border-b border-slate-200">
                   {competitors.map(c => (
-                    <div key={c.name} className="flex items-center space-x-2">
-                      <div className="p-1.5 rounded-lg bg-white border border-slate-200">
+                    <a
+                      key={c.name}
+                      href={`/${c.slug}`}
+                      className="flex items-center space-x-2 group hover:opacity-85 transition-opacity"
+                      title={`Open ${c.name} Fee Calculator`}
+                    >
+                      <div className="p-1.5 rounded-lg bg-white border border-slate-200 group-hover:border-[#FFC21A] transition-colors shrink-0 shadow-2xs">
                         {c.logo}
                       </div>
-                      <span className="text-sm sm:text-base font-semibold text-slate-900 font-sans">{c.name}</span>
-                    </div>
+                      <span className="text-xs sm:text-sm font-semibold text-slate-900 font-sans group-hover:underline truncate">{c.name}</span>
+                    </a>
                   ))}
                 </div>
 
@@ -808,7 +857,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 <div className="pt-2 flex justify-end">
                   <button
                     onClick={handleResetToOfficial}
-                    className="text-xs sm:text-sm font-medium text-blue-600 hover:text-blue-700 flex items-center space-x-1.5 cursor-pointer"
+                    className="text-xs sm:text-sm font-mono font-bold text-slate-700 hover:text-slate-950 flex items-center space-x-1.5 cursor-pointer transition-colors"
                   >
                     <RotateCcw className="w-4 h-4" />
                     <span>Reset to Official 2026 Rates</span>

@@ -46,7 +46,7 @@ export const StackedBreakdownBar: React.FC<StackedBreakdownBarProps> = ({ output
         {feePct > 0 && (
           <div
             style={{ width: `${feePct}%` }}
-            className="h-full bg-amber-500 rounded-full transition-all duration-300"
+            className="h-full bg-[#FFC21A] rounded-full transition-all duration-300"
             title={`Platform Fees: ${formatCurrency(totalPlatformFees, currencySymbol)} (${formatPercent(feePct)})`}
           />
         )}
@@ -97,7 +97,7 @@ export const StackedBreakdownBar: React.FC<StackedBreakdownBarProps> = ({ output
         </div>
 
         <div className="flex items-center space-x-2">
-          <div className="w-3.5 h-1.5 rounded-xs bg-amber-500" />
+          <div className="w-3.5 h-1.5 rounded-xs bg-[#FFC21A]" />
           <span>Platform Cut: <span className="tabular-nums font-medium text-slate-800">{formatCurrency(totalPlatformFees, currencySymbol)}</span> ({formatPercent(feePct)} of gross)</span>
         </div>
 

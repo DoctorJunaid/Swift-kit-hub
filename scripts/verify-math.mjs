@@ -24,6 +24,8 @@ import {
   calculateUnitConversion,
   calculateTipMetrics,
   calculateCompoundInterestMetrics,
+  calculateShippingCostMetrics,
+  calculateDiscountSalePriceMetrics,
 } from '../src/utils/calculatorMath.js';
 
 
@@ -817,6 +819,50 @@ assert(compound1.schedule.length === 5, 'Compound: Schedule has exactly 5 annual
 
 
 
+
+// Test 35: Shipping Cost & Fee Calculator Engine
+const ship1 = calculateShippingCostMetrics({
+  length: 12,
+  width: 9,
+  height: 4,
+  actualWeightLbs: 2.5,
+  dimDivisor: 139,
+  baseRate: 9.80,
+  fuelSurchargePercent: 0,
+  residentialSurcharge: 0,
+  boxPackagingCost: 1.50,
+  customerShippingCharged: 0,
+  productPrice: 65.00,
+  productCogs: 18.00,
+});
+assert(ship1.cubicInches === 432, 'Shipping: Cubic Volume == 432 cu in', 432, ship1.cubicInches);
+assert(ship1.dimWeightLbs === 3.11, 'Shipping: Dimensional Weight == 3.11 lbs', 3.11, ship1.dimWeightLbs);
+assert(ship1.billableWeightLbs === 3.11, 'Shipping: Billable Weight == 3.11 lbs', 3.11, ship1.billableWeightLbs);
+assert(ship1.isDimWeightHeavier === true, 'Shipping: Dim weight dominates scale weight', true, ship1.isDimWeightHeavier);
+assert(ship1.totalLandedFulfillmentCost === 11.30, 'Shipping: Total Landed Fulfillment == $11.30', 11.30, ship1.totalLandedFulfillmentCost);
+assert(ship1.shippingProfitLoss === -11.30, 'Shipping: Free shipping deficit == -$11.30', -11.30, ship1.shippingProfitLoss);
+assert(ship1.netOrderProfit === 33.52, 'Shipping: Net Order Profit == $33.52', 33.52, ship1.netOrderProfit);
+assert(ship1.netMarginPercent === 51.57, 'Shipping: Net Order Margin == 51.57%', 51.57, ship1.netMarginPercent);
+
+// Test 36: Discount & Sale-Price Calculator Engine
+const sale1 = calculateDiscountSalePriceMetrics({
+  originalPrice: 85.00,
+  discountPercent: 20,
+  additionalPromoPercent: 0,
+  fixedCoupon: 0,
+  taxRatePercent: 8.25,
+  cogs: 25.00,
+  fulfillmentCost: 6.50,
+});
+assert(sale1.primarySavings === 17.00, 'Sale: 20% Markdown on $85 == $17.00', 17.00, sale1.primarySavings);
+assert(sale1.discountedPrice === 68.00, 'Sale: Discounted Price == $68.00', 68.00, sale1.discountedPrice);
+assert(sale1.taxAmount === 5.61, 'Sale: Tax on $68 at 8.25% == $5.61', 5.61, sale1.taxAmount);
+assert(sale1.finalCustomerPrice === 73.61, 'Sale: Final Customer Total == $73.61', 73.61, sale1.finalCustomerPrice);
+assert(sale1.originalGrossProfit === 53.50, 'Sale: Original Gross Profit == $53.50', 53.50, sale1.originalGrossProfit);
+assert(sale1.discountedGrossProfit === 36.50, 'Sale: Discounted Gross Profit == $36.50', 36.50, sale1.discountedGrossProfit);
+assert(sale1.profitDifference === -17.00, 'Sale: Profit Reduction == -$17.00', -17.00, sale1.profitDifference);
+assert(sale1.volumeMultiplierRequired === 1.47, 'Sale: Volume Multiplier Required == 1.47x', 1.47, sale1.volumeMultiplierRequired);
+assert(sale1.volumeLiftPercentRequired === 46.58, 'Sale: Volume Lift Percent Required == +46.58%', 46.58, sale1.volumeLiftPercentRequired);
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {

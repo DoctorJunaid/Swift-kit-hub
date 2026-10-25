@@ -1005,4 +1005,193 @@ export function calculateProductMarginMetrics(inputs: ProductMarginInputs): Prod
   };
 }
 
+export interface ShippingCostInputs {
+  length?: number;
+  width?: number;
+  height?: number;
+  actualWeightLbs?: number;
+  dimDivisor?: number;
+  baseRate?: number;
+  fuelSurchargePercent?: number;
+  residentialSurcharge?: number;
+  deliveryAreaSurcharge?: number;
+  signatureFee?: number;
+  boxPackagingCost?: number;
+  customerShippingCharged?: number;
+  productPrice?: number;
+  productCogs?: number;
+  paymentFeePercent?: number;
+  paymentFeeFixed?: number;
+}
+
+export interface ShippingCostOutputs {
+  cubicInches: number;
+  dimWeightLbs: number;
+  billableWeightLbs: number;
+  isDimWeightHeavier: boolean;
+  fuelSurchargeAmount: number;
+  carrierPostageTotal: number;
+  totalLandedFulfillmentCost: number;
+  shippingProfitLoss: number;
+  shippingCoveragePercent: number;
+  grossOrderRevenue: number;
+  processingFee: number;
+  netOrderProfit: number;
+  netMarginPercent: number;
+  freeShippingBreakEvenBasket: number;
+}
+
+export function calculateShippingCostMetrics(inputs: ShippingCostInputs): ShippingCostOutputs {
+  const length = Math.max(0.1, inputs.length ?? 12);
+  const width = Math.max(0.1, inputs.width ?? 9);
+  const height = Math.max(0.1, inputs.height ?? 4);
+  const actualWeightLbs = Math.max(0.01, inputs.actualWeightLbs ?? 1.5);
+  const dimDivisor = Math.max(1, inputs.dimDivisor ?? 139);
+
+  const baseRate = Math.max(0, inputs.baseRate ?? 8.50);
+  const fuelPercent = Math.max(0, inputs.fuelSurchargePercent ?? 12);
+  const residentialSurcharge = Math.max(0, inputs.residentialSurcharge ?? 3.50);
+  const deliveryAreaSurcharge = Math.max(0, inputs.deliveryAreaSurcharge ?? 0);
+  const signatureFee = Math.max(0, inputs.signatureFee ?? 0);
+  const boxPackagingCost = Math.max(0, inputs.boxPackagingCost ?? 1.50);
+
+  const customerShippingCharged = Math.max(0, inputs.customerShippingCharged ?? 0);
+  const productPrice = Math.max(0, inputs.productPrice ?? 55.00);
+  const productCogs = Math.max(0, inputs.productCogs ?? 16.00);
+  const paymentFeePercent = Math.max(0, inputs.paymentFeePercent ?? 2.9);
+  const paymentFeeFixed = Math.max(0, inputs.paymentFeeFixed ?? 0.30);
+
+  const cubicInches = round2(length * width * height);
+  const rawDimWeight = (length * width * height) / dimDivisor;
+  const dimWeightLbs = round2(rawDimWeight);
+  const billableWeightLbs = round2(Math.max(actualWeightLbs, rawDimWeight));
+  const isDimWeightHeavier = rawDimWeight > actualWeightLbs;
+
+  const fuelSurchargeAmount = round2(baseRate * (fuelPercent / 100));
+  const carrierPostageTotal = round2(baseRate + fuelSurchargeAmount + residentialSurcharge + deliveryAreaSurcharge + signatureFee);
+  const totalLandedFulfillmentCost = round2(carrierPostageTotal + boxPackagingCost);
+
+  const shippingProfitLoss = round2(customerShippingCharged - totalLandedFulfillmentCost);
+  const shippingCoveragePercent = totalLandedFulfillmentCost > 0
+    ? round2((customerShippingCharged / totalLandedFulfillmentCost) * 100)
+    : 100;
+
+  const grossOrderRevenue = round2(productPrice + customerShippingCharged);
+  const processingFee = round2((grossOrderRevenue * (paymentFeePercent / 100)) + paymentFeeFixed);
+  const netOrderProfit = round2(grossOrderRevenue - productCogs - totalLandedFulfillmentCost - processingFee);
+  const netMarginPercent = grossOrderRevenue > 0 ? round2((netOrderProfit / grossOrderRevenue) * 100) : 0;
+
+  // Free shipping break-even order value
+  const productContributionMarginRate = productPrice > 0
+    ? (productPrice - productCogs - ((productPrice * (paymentFeePercent / 100)) + paymentFeeFixed)) / productPrice
+    : 0;
+  const freeShippingBreakEvenBasket = productContributionMarginRate > 0
+    ? round2(totalLandedFulfillmentCost / productContributionMarginRate)
+    : 0;
+
+  return {
+    cubicInches,
+    dimWeightLbs,
+    billableWeightLbs,
+    isDimWeightHeavier,
+    fuelSurchargeAmount,
+    carrierPostageTotal,
+    totalLandedFulfillmentCost,
+    shippingProfitLoss,
+    shippingCoveragePercent,
+    grossOrderRevenue,
+    processingFee,
+    netOrderProfit,
+    netMarginPercent,
+    freeShippingBreakEvenBasket,
+  };
+}
+
+export interface DiscountSalePriceInputs {
+  originalPrice?: number;
+  discountPercent?: number;
+  additionalPromoPercent?: number;
+  fixedCoupon?: number;
+  taxRatePercent?: number;
+  cogs?: number;
+  fulfillmentCost?: number;
+}
+
+export interface DiscountSalePriceOutputs {
+  originalPrice: number;
+  primarySavings: number;
+  secondarySavings: number;
+  fixedCouponSavings: number;
+  discountedPrice: number;
+  totalSavings: number;
+  effectiveDiscountPercent: number;
+  taxAmount: number;
+  finalCustomerPrice: number;
+  originalGrossProfit: number;
+  originalGrossMarginPercent: number;
+  discountedGrossProfit: number;
+  discountedGrossMarginPercent: number;
+  profitDifference: number;
+  volumeMultiplierRequired: number | null;
+  volumeLiftPercentRequired: number | null;
+}
+
+export function calculateDiscountSalePriceMetrics(inputs: DiscountSalePriceInputs): DiscountSalePriceOutputs {
+  const originalPrice = Math.max(0, inputs.originalPrice ?? 80);
+  const discountPercent = Math.max(0, Math.min(100, inputs.discountPercent ?? 20));
+  const additionalPromoPercent = Math.max(0, Math.min(100, inputs.additionalPromoPercent ?? 0));
+  const fixedCoupon = Math.max(0, inputs.fixedCoupon ?? 0);
+  const taxRatePercent = Math.max(0, inputs.taxRatePercent ?? 8.0);
+  const cogs = Math.max(0, inputs.cogs ?? 24);
+  const fulfillmentCost = Math.max(0, inputs.fulfillmentCost ?? 6);
+
+  const primarySavings = round2(originalPrice * (discountPercent / 100));
+  const afterPrimary = Math.max(0, originalPrice - primarySavings);
+
+  const secondarySavings = round2(afterPrimary * (additionalPromoPercent / 100));
+  const afterSecondary = Math.max(0, afterPrimary - secondarySavings);
+
+  const discountedPrice = round2(Math.max(0, afterSecondary - fixedCoupon));
+  const totalSavings = round2(originalPrice - discountedPrice);
+  const effectiveDiscountPercent = originalPrice > 0 ? round2((totalSavings / originalPrice) * 100) : 0;
+
+  const taxAmount = round2(discountedPrice * (taxRatePercent / 100));
+  const finalCustomerPrice = round2(discountedPrice + taxAmount);
+
+  const originalGrossProfit = round2(originalPrice - cogs - fulfillmentCost);
+  const originalGrossMarginPercent = originalPrice > 0 ? round2((originalGrossProfit / originalPrice) * 100) : 0;
+
+  const discountedGrossProfit = round2(discountedPrice - cogs - fulfillmentCost);
+  const discountedGrossMarginPercent = discountedPrice > 0 ? round2((discountedGrossProfit / discountedPrice) * 100) : 0;
+  const profitDifference = round2(discountedGrossProfit - originalGrossProfit);
+
+  let volumeMultiplierRequired: number | null = null;
+  let volumeLiftPercentRequired: number | null = null;
+
+  if (discountedGrossProfit > 0 && originalGrossProfit > 0) {
+    const mult = originalGrossProfit / discountedGrossProfit;
+    volumeMultiplierRequired = round2(mult);
+    volumeLiftPercentRequired = round2((mult - 1) * 100);
+  }
+
+  return {
+    originalPrice,
+    primarySavings,
+    secondarySavings,
+    fixedCouponSavings: round2(fixedCoupon),
+    discountedPrice,
+    totalSavings,
+    effectiveDiscountPercent,
+    taxAmount,
+    finalCustomerPrice,
+    originalGrossProfit,
+    originalGrossMarginPercent,
+    discountedGrossProfit,
+    discountedGrossMarginPercent,
+    profitDifference,
+    volumeMultiplierRequired,
+    volumeLiftPercentRequired,
+  };
+}
+
 
