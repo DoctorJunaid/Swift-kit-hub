@@ -318,7 +318,7 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
             <div className="h-4 w-px bg-[var(--line)]" />
             <div>
               <span className="text-[10px] text-[var(--ink-3)] uppercase tracking-wider block">Docs</span>
-              <span className="text-xs font-bold text-emerald-400">
+              <span className="text-xs font-bold text-amber-400">
                 {files.length} ({totalPagesCount} pgs)
               </span>
             </div>
@@ -326,7 +326,7 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
           <button
             onClick={mode === 'merge' ? processMerge : processSplit}
             disabled={isProcessing || files.length === 0 || (mode === 'merge' && files.length < 2)}
-            className="px-3.5 py-1.5 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
+            className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
           >
             {isProcessing ? 'Working...' : mode === 'merge' ? 'Merge Now' : 'Split Now'}
           </button>
@@ -345,9 +345,9 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
               <button
                 type="button"
                 onClick={() => handleModeSwitch('merge')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
                   mode === 'merge'
-                    ? 'bg-emerald-500 text-white shadow-sm'
+                    ? 'bg-amber-500 text-slate-950 shadow-sm'
                     : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                 }`}
               >
@@ -357,9 +357,9 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
               <button
                 type="button"
                 onClick={() => handleModeSwitch('split')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
                   mode === 'split'
-                    ? 'bg-emerald-500 text-white shadow-sm'
+                    ? 'bg-amber-500 text-slate-950 shadow-sm'
                     : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                 }`}
               >
@@ -369,7 +369,7 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
             </div>
 
             <div className="flex items-center gap-2 text-xs text-[var(--ink-3)] font-medium">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <ShieldCheck className="w-4 h-4 text-amber-400" />
               <span>100% Client-Side • Zero Server Uploads</span>
             </div>
           </div>
@@ -378,7 +378,7 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
           <div className="space-y-6">
             {/* Mode Description Banner */}
             <div className="p-4 rounded-2xl bg-[var(--surface-2)]/60 border border-[var(--line)] flex items-start gap-3">
-              <FileCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+              <FileCheck className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
               <div className="text-xs text-[var(--ink-2)] leading-relaxed">
                 {mode === 'merge' ? (
                   <p>
@@ -386,7 +386,7 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
                   </p>
                 ) : (
                   <p>
-                    <strong className="text-[var(--ink)]">Split Mode:</strong> Upload a single PDF document. Extract all pages into an organized ZIP archive, or specify a custom page range (e.g. <code className="px-1.5 py-0.5 bg-[var(--surface)] rounded border border-[var(--line)] text-emerald-400">1-3, 5</code>).
+                    <strong className="text-[var(--ink)]">Split Mode:</strong> Upload a single PDF document. Extract all pages into an organized ZIP archive, or specify a custom page range (e.g. <code className="px-1.5 py-0.5 bg-[var(--surface)] rounded border border-[var(--line)] text-amber-400">1-3, 5</code>).
                   </p>
                 )}
               </div>
@@ -395,7 +395,7 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
             {/* Drag & Drop File Upload Area */}
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-[var(--line)] hover:border-emerald-500/60 hover:bg-emerald-500/5 rounded-2xl p-8 text-center cursor-pointer transition-all duration-200 bg-[var(--surface)] group"
+              className="border-2 border-dashed border-[var(--line)] hover:border-amber-500/60 hover:bg-amber-500/5 rounded-2xl p-8 text-center cursor-pointer transition-all duration-200 bg-[var(--surface)] group"
             >
               <input
                 ref={fileInputRef}
@@ -405,7 +405,7 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
                 className="hidden"
                 onChange={handleFileUpload}
               />
-              <div className="w-14 h-14 bg-emerald-500/10 text-emerald-400 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-emerald-500/20 group-hover:scale-105 transition-transform">
+              <div className="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-amber-500/20 group-hover:scale-105 transition-transform">
                 <UploadCloud className="w-7 h-7" />
               </div>
               <h3 className="text-base font-bold text-[var(--ink)] mb-1">
@@ -430,14 +430,14 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
                     value={splitRange}
                     onChange={(e) => setSplitRange(e.target.value)}
                     placeholder="all or 1-3, 5"
-                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] text-xs focus:outline-none focus:border-emerald-500 transition-colors"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] text-xs focus:outline-none focus:border-amber-500 transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setSplitRange('all')}
                     className={`px-3 py-2 text-xs font-semibold rounded-lg border transition-colors ${
                       splitRange === 'all'
-                        ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
+                        ? 'bg-amber-500/20 text-amber-400 border-amber-500/30'
                         : 'bg-[var(--surface-2)] text-[var(--ink-2)] border-[var(--line)] hover:text-[var(--ink)]'
                     }`}
                   >
@@ -460,8 +460,8 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
 
             {/* Status Notification */}
             {statusMessage && (
-              <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400 mt-0.5" />
+              <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs text-amber-300 flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-amber-400 mt-0.5" />
                 <span>{statusMessage}</span>
               </div>
             )}
@@ -488,7 +488,7 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
                       key={f.id}
                       className="flex items-center gap-3 p-3 bg-[var(--surface)] border border-[var(--line)] rounded-xl hover:border-slate-700 transition-colors"
                     >
-                      <div className="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
                         <FileText className="w-4 h-4" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -541,7 +541,7 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
                 type="button"
                 onClick={mode === 'merge' ? processMerge : processSplit}
                 disabled={isProcessing || (mode === 'merge' && files.length < 2)}
-                className="w-full h-12 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm"
+                className="w-full h-12 bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm"
               >
                 {isProcessing ? (
                   <span>Processing Document(s)...</span>
@@ -592,7 +592,7 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
 
             {/* Security Guarantee Box */}
             <div className="p-5 rounded-2xl bg-[var(--surface-2)]/60 border border-[var(--line)] space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-emerald-400">
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-400">
                 <ShieldCheck className="w-4 h-4" />
                 Air-Gapped Client-Side Security
               </div>
@@ -601,13 +601,13 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
               </p>
               <div className="flex items-center gap-3 pt-2 text-[11px] text-[var(--ink-3)] border-t border-[var(--line)]">
                 <span className="flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-400" /> 0 KB Network Cost
+                  <CheckCircle2 className="w-3 h-3 text-amber-400" /> 0 KB Network Cost
                 </span>
                 <span className="flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-400" /> No File Limits
+                  <CheckCircle2 className="w-3 h-3 text-amber-400" /> No File Limits
                 </span>
                 <span className="flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-400" /> Instant Export
+                  <CheckCircle2 className="w-3 h-3 text-amber-400" /> Instant Export
                 </span>
               </div>
             </div>
@@ -622,7 +622,7 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
                   Traditional web PDF mergers upload your documents to backend servers (often running Ghostscript or Poppler) to generate combined files. This exposes sensitive personal, medical, or financial documents to third-party infrastructure.
                 </p>
                 <p>
-                  SwiftKitHub executes all PDF stream parsing, cross-reference table indexing, and page tree merging entirely inside your device's memory using JavaScript and WebAssembly via <code className="px-1.5 py-0.5 bg-[var(--surface-2)] rounded text-emerald-400">pdf-lib</code>.
+                  SwiftKitHub executes all PDF stream parsing, cross-reference table indexing, and page tree merging entirely inside your device's memory using JavaScript and WebAssembly via <code className="px-1.5 py-0.5 bg-[var(--surface-2)] rounded text-amber-400">pdf-lib</code>.
                 </p>
                 <h4 className="text-sm font-bold text-[var(--ink)] pt-2">Best Practices for Merging Documents</h4>
                 <ul className="list-disc pl-5 space-y-1.5">

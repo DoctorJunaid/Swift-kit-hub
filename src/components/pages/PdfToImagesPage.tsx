@@ -220,7 +220,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
           <div className="flex items-center gap-3">
             <div>
               <span className="text-[10px] text-[var(--ink-3)] uppercase tracking-wider block">Pages</span>
-              <span className="text-xs font-bold text-emerald-400">{pages.length}</span>
+              <span className="text-xs font-bold text-amber-400">{pages.length}</span>
             </div>
             <div className="h-4 w-px bg-[var(--line)]" />
             <div>
@@ -232,7 +232,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
             <button
               onClick={handleDownloadZip}
               disabled={isProcessing}
-              className="px-3.5 py-1.5 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-40 text-white text-xs font-semibold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-slate-950 text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               ZIP All
@@ -240,7 +240,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
           ) : (
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="px-3.5 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
             >
               Upload PDF
             </button>
@@ -267,9 +267,9 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
                       setFormat(fmt);
                       if (pdfFile) processPdf(pdfFile, fmt, scale);
                     }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold uppercase transition-all ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-all ${
                       format === fmt
-                        ? 'bg-emerald-500 text-white shadow-sm'
+                        ? 'bg-amber-500 text-slate-950 shadow-sm'
                         : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                     }`}
                   >
@@ -288,9 +288,9 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
                       setScale(s);
                       if (pdfFile) processPdf(pdfFile, format, s);
                     }}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       scale === s
-                        ? 'bg-emerald-500 text-white shadow-sm'
+                        ? 'bg-amber-500 text-slate-950 shadow-sm'
                         : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                     }`}
                   >
@@ -301,7 +301,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
             </div>
 
             <div className="flex items-center gap-2 text-xs text-[var(--ink-3)] font-medium">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <ShieldCheck className="w-4 h-4 text-amber-400" />
               <span>100% Client-Side Rendering • Zero Server Uploads</span>
             </div>
           </div>
@@ -312,7 +312,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
             {!pdfFile ? (
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-[var(--line)] hover:border-emerald-500/60 hover:bg-emerald-500/5 rounded-2xl p-8 text-center cursor-pointer transition-all duration-200 bg-[var(--surface)] group"
+                className="border-2 border-dashed border-[var(--line)] hover:border-amber-500/60 hover:bg-amber-500/5 rounded-2xl p-8 text-center cursor-pointer transition-all duration-200 bg-[var(--surface)] group"
               >
                 <input
                   ref={fileInputRef}
@@ -322,7 +322,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
                   onChange={handleFileUpload}
                   disabled={isProcessing}
                 />
-                <div className="w-14 h-14 bg-emerald-500/10 text-emerald-400 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-emerald-500/20 group-hover:scale-105 transition-transform">
+                <div className="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-amber-500/20 group-hover:scale-105 transition-transform">
                   <UploadCloud className="w-7 h-7" />
                 </div>
                 <h3 className="text-base font-bold text-[var(--ink)] mb-1">
@@ -336,7 +336,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
               <div className="space-y-4">
                 <div className="flex items-center justify-between p-3.5 bg-[var(--surface)] rounded-xl border border-[var(--line)]">
                   <div className="flex items-center gap-2.5 truncate">
-                    <FileText className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <FileText className="w-4 h-4 text-amber-400 shrink-0" />
                     <span className="text-xs font-bold text-[var(--ink)] truncate">{pdfFile.name}</span>
                     <span className="text-[11px] text-[var(--ink-3)] shrink-0">
                       ({pages.length} pages rendered)
@@ -359,7 +359,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
                     </div>
                     <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-emerald-500 transition-all duration-200"
+                        className="h-full bg-amber-500 transition-all duration-200"
                         style={{ width: `${(renderProgress.current / renderProgress.total) * 100}%` }}
                       />
                     </div>
@@ -393,7 +393,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
                               type="button"
                               onClick={() => handleDownloadSingle(page)}
                               title="Download Single Page"
-                              className="p-1.5 bg-emerald-500/10 hover:bg-emerald-500 text-emerald-400 hover:text-white rounded-lg transition-colors"
+                              className="p-1.5 bg-amber-500/10 hover:bg-amber-500 text-amber-400 hover:text-slate-950 rounded-lg transition-colors"
                             >
                               <Download className="w-3.5 h-3.5" />
                             </button>
@@ -407,7 +407,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
                       type="button"
                       onClick={handleDownloadZip}
                       disabled={isProcessing}
-                      className="w-full h-12 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-40 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm"
+                      className="w-full h-12 bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-slate-950 font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm"
                     >
                       <Download className="w-4 h-4" />
                       <span>Download All {pages.length} Pages as ZIP</span>
@@ -427,8 +427,8 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
 
             {/* Status Message */}
             {statusMessage && (
-              <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400 mt-0.5" />
+              <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs text-amber-300 flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-amber-400 mt-0.5" />
                 <span>{statusMessage}</span>
               </div>
             )}
@@ -466,7 +466,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
 
             {/* Privacy Callout */}
             <div className="p-5 rounded-2xl bg-[var(--surface-2)]/60 border border-[var(--line)] space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-emerald-400">
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-400">
                 <ShieldCheck className="w-4 h-4" />
                 Confidential Page Extraction
               </div>
@@ -482,7 +482,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
               <div className="space-y-4 text-xs text-[var(--ink-2)] leading-relaxed">
                 <h4 className="text-sm font-bold text-[var(--ink)]">Resolution Scaling (DPI Multipliers)</h4>
                 <p>
-                  Standard PDFs are defined in points where 1 point = 1/72 inch (72 DPI). Selecting <code className="px-1 py-0.5 bg-[var(--surface)] rounded text-emerald-400">2x</code> renders at 144 DPI for crisp displays, while <code className="px-1 py-0.5 bg-[var(--surface)] rounded text-emerald-400">3x</code> produces 216 DPI print-grade graphics suitable for posters, presentations, and OCR scanning.
+                  Standard PDFs are defined in points where 1 point = 1/72 inch (72 DPI). Selecting <code className="px-1 py-0.5 bg-[var(--surface)] rounded text-amber-400">2x</code> renders at 144 DPI for crisp displays, while <code className="px-1 py-0.5 bg-[var(--surface)] rounded text-amber-400">3x</code> produces 216 DPI print-grade graphics suitable for posters, presentations, and OCR scanning.
                 </p>
                 <h4 className="text-sm font-bold text-[var(--ink)] pt-2">PNG vs. JPEG Output</h4>
                 <ul className="list-disc pl-5 space-y-1.5">

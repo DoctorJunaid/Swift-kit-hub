@@ -213,7 +213,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
           <div className="flex items-center gap-3">
             <div>
               <span className="text-[10px] text-[var(--ink-3)] uppercase tracking-wider block">Pages</span>
-              <span className="text-xs font-bold text-emerald-400">{pages.length}</span>
+              <span className="text-xs font-bold text-amber-400">{pages.length}</span>
             </div>
             <div className="h-4 w-px bg-[var(--line)]" />
             <div>
@@ -227,7 +227,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
             <button
               onClick={exportModifiedPdf}
               disabled={isProcessing}
-              className="px-3.5 py-1.5 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-40 text-white text-xs font-semibold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-slate-950 text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               Save PDF
@@ -235,7 +235,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
           ) : (
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="px-3.5 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
             >
               Upload PDF
             </button>
@@ -259,7 +259,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
                     onClick={rotateAll}
                     className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--surface-2)] hover:bg-slate-800 text-[var(--ink)] border border-[var(--line)] rounded-lg text-xs font-semibold transition-colors"
                   >
-                    <RotateCw className="w-3.5 h-3.5 text-emerald-400" />
+                    <RotateCw className="w-3.5 h-3.5 text-amber-400" />
                     Rotate All 90°
                   </button>
                   <button
@@ -267,7 +267,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
                     onClick={reverseAll}
                     className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--surface-2)] hover:bg-slate-800 text-[var(--ink)] border border-[var(--line)] rounded-lg text-xs font-semibold transition-colors"
                   >
-                    <ArrowRightLeft className="w-3.5 h-3.5 text-emerald-400" />
+                    <ArrowRightLeft className="w-3.5 h-3.5 text-amber-400" />
                     Reverse Order
                   </button>
                 </>
@@ -275,7 +275,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
             </div>
 
             <div className="flex items-center gap-2 text-xs text-[var(--ink-3)] font-medium">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <ShieldCheck className="w-4 h-4 text-amber-400" />
               <span>100% In-Browser Manipulation • Zero Telemetry</span>
             </div>
           </div>
@@ -286,7 +286,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
             {pages.length === 0 ? (
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-[var(--line)] hover:border-emerald-500/60 hover:bg-emerald-500/5 rounded-2xl p-10 text-center cursor-pointer transition-all duration-200 bg-[var(--surface)] group"
+                className="border-2 border-dashed border-[var(--line)] hover:border-amber-500/60 hover:bg-amber-500/5 rounded-2xl p-10 text-center cursor-pointer transition-all duration-200 bg-[var(--surface)] group"
               >
                 <input
                   ref={fileInputRef}
@@ -296,7 +296,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
                   onChange={handleFileUpload}
                   disabled={isProcessing}
                 />
-                <div className="w-14 h-14 bg-emerald-500/10 text-emerald-400 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-emerald-500/20 group-hover:scale-105 transition-transform">
+                <div className="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-amber-500/20 group-hover:scale-105 transition-transform">
                   <UploadCloud className="w-7 h-7" />
                 </div>
                 <h3 className="text-base font-bold text-[var(--ink)] mb-1">
@@ -310,7 +310,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
               <div className="space-y-4">
                 <div className="flex items-center justify-between p-3.5 bg-[var(--surface)] rounded-xl border border-[var(--line)]">
                   <div className="flex items-center gap-2.5 truncate">
-                    <FileText className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <FileText className="w-4 h-4 text-amber-400 shrink-0" />
                     <span className="text-xs font-bold text-[var(--ink)] truncate">{fileName}</span>
                     <span className="text-[11px] text-[var(--ink-3)] shrink-0">({pages.length} pages)</span>
                   </div>
@@ -333,7 +333,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
                       onDrop={() => handleDrop(idx)}
                       className={`relative bg-[var(--surface)] rounded-xl border transition-all p-3 flex flex-col justify-between group ${
                         draggedIdx === idx
-                          ? 'opacity-40 border-emerald-500 ring-2 ring-emerald-500/30'
+                          ? 'opacity-40 border-amber-500 ring-2 ring-amber-500/30'
                           : 'border-[var(--line)] hover:border-slate-700'
                       }`}
                     >
@@ -343,7 +343,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
                           className="w-12 h-16 border border-slate-700 bg-slate-900/60 rounded flex flex-col items-center justify-center gap-1 transition-transform duration-200"
                           style={{ transform: `rotate(${p.rotation}deg)` }}
                         >
-                          <FileText className="w-5 h-5 text-emerald-400" />
+                          <FileText className="w-5 h-5 text-amber-400" />
                           <div className="w-6 h-0.5 bg-slate-700 rounded" />
                           <div className="w-4 h-0.5 bg-slate-700 rounded" />
                         </div>
@@ -351,7 +351,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
                           #{idx + 1}
                         </span>
                         {p.rotation > 0 && (
-                          <span className="absolute bottom-1.5 right-1.5 text-[9px] font-bold px-1 py-0.5 bg-emerald-500/20 text-emerald-300 rounded border border-emerald-500/30">
+                          <span className="absolute bottom-1.5 right-1.5 text-[9px] font-bold px-1 py-0.5 bg-amber-500/20 text-amber-300 rounded border border-amber-500/30">
                             {p.rotation}°
                           </span>
                         )}
@@ -384,7 +384,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
                             type="button"
                             onClick={() => rotatePage(idx)}
                             title="Rotate 90° Clockwise"
-                            className="p-1 rounded text-[var(--ink-3)] hover:text-emerald-400 hover:bg-[var(--surface-2)]"
+                            className="p-1 rounded text-[var(--ink-3)] hover:text-amber-400 hover:bg-[var(--surface-2)]"
                           >
                             <RotateCw className="w-3.5 h-3.5" />
                           </button>
@@ -407,7 +407,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
                   type="button"
                   onClick={exportModifiedPdf}
                   disabled={isProcessing || pages.length === 0}
-                  className="w-full h-12 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-40 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm"
+                  className="w-full h-12 bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-slate-950 font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm"
                 >
                   {isProcessing ? (
                     <span>Exporting Document...</span>
@@ -431,8 +431,8 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
 
             {/* Status Message */}
             {statusMessage && (
-              <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400 mt-0.5" />
+              <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs text-amber-300 flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-amber-400 mt-0.5" />
                 <span>{statusMessage}</span>
               </div>
             )}
@@ -469,7 +469,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
 
             {/* Privacy Callout */}
             <div className="p-5 rounded-2xl bg-[var(--surface-2)]/60 border border-[var(--line)] space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-emerald-400">
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-400">
                 <ShieldCheck className="w-4 h-4" />
                 No Cloud Uploads Required
               </div>
@@ -485,7 +485,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
               <div className="space-y-4 text-xs text-[var(--ink-2)] leading-relaxed">
                 <h4 className="text-sm font-bold text-[var(--ink)]">How PDF Page Rotation Works</h4>
                 <p>
-                  In the ISO 32000 PDF specification, each page dictionary includes an optional <code className="px-1.5 py-0.5 bg-[var(--surface-2)] rounded text-emerald-400">/Rotate</code> entry that specifies the number of degrees by which the page should be rotated clockwise when displayed or printed (must be a multiple of 90). Our client-side engine updates this entry directly without re-rendering or degrading original vector art.
+                  In the ISO 32000 PDF specification, each page dictionary includes an optional <code className="px-1.5 py-0.5 bg-[var(--surface-2)] rounded text-amber-400">/Rotate</code> entry that specifies the number of degrees by which the page should be rotated clockwise when displayed or printed (must be a multiple of 90). Our client-side engine updates this entry directly without re-rendering or degrading original vector art.
                 </p>
                 <h4 className="text-sm font-bold text-[var(--ink)] pt-2">Rearranging and Deleting Pages</h4>
                 <p>

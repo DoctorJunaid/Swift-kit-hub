@@ -171,7 +171,7 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
             <div className="h-4 w-px bg-[var(--line)]" />
             <div>
               <span className="text-[10px] text-[var(--ink-3)] uppercase tracking-wider block">Saved</span>
-              <span className="text-xs font-bold text-emerald-400">
+              <span className="text-xs font-bold text-amber-400">
                 {processedFile ? `${processedFile.savedPercent.toFixed(1)}%` : '0%'}
               </span>
             </div>
@@ -179,7 +179,7 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
           {processedFile ? (
             <button
               onClick={handleDownload}
-              className="px-3.5 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               Download
@@ -188,7 +188,7 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
             <button
               onClick={() => fileInputRef.current?.click()}
               disabled={isProcessing}
-              className="px-3.5 py-1.5 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-40 text-white text-xs font-semibold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-slate-950 text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-colors"
             >
               Upload PDF
             </button>
@@ -210,9 +210,9 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
                   key={p}
                   type="button"
                   onClick={() => setPreset(p)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-all ${
                     preset === p
-                      ? 'bg-emerald-500 text-white shadow-sm'
+                      ? 'bg-amber-500 text-slate-950 shadow-sm'
                       : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                   }`}
                 >
@@ -222,7 +222,7 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
             </div>
 
             <div className="flex items-center gap-2 text-xs text-[var(--ink-3)] font-medium">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <ShieldCheck className="w-4 h-4 text-amber-400" />
               <span>100% In-Memory Compression • Air-Gapped Privacy</span>
             </div>
           </div>
@@ -235,13 +235,13 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
                 onClick={() => setPreset('low')}
                 className={`p-4 rounded-2xl border cursor-pointer transition-all ${
                   preset === 'low'
-                    ? 'bg-emerald-500/10 border-emerald-500 text-[var(--ink)]'
+                    ? 'bg-amber-500/10 border-amber-500 text-[var(--ink)]'
                     : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink-2)] hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-bold text-[var(--ink)]">Low</span>
-                  {preset === 'low' && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
+                  {preset === 'low' && <CheckCircle2 className="w-4 h-4 text-amber-400" />}
                 </div>
                 <p className="text-[11px] text-[var(--ink-3)]">
                   Fastest processing. Preserves maximum visual fidelity without re-encoding.
@@ -252,16 +252,16 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
                 onClick={() => setPreset('recommended')}
                 className={`p-4 rounded-2xl border cursor-pointer relative transition-all ${
                   preset === 'recommended'
-                    ? 'bg-emerald-500/10 border-emerald-500 text-[var(--ink)]'
+                    ? 'bg-amber-500/10 border-amber-500 text-[var(--ink)]'
                     : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink-2)] hover:border-slate-700'
                 }`}
               >
-                <span className="absolute -top-2.5 right-4 bg-emerald-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full shadow-sm uppercase tracking-wider">
+                <span className="absolute -top-2.5 right-4 bg-amber-500 text-slate-950 text-[9px] font-bold px-2 py-0.5 rounded-full shadow-sm uppercase tracking-wider">
                   Recommended
                 </span>
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-bold text-[var(--ink)]">Balanced</span>
-                  {preset === 'recommended' && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
+                  {preset === 'recommended' && <CheckCircle2 className="w-4 h-4 text-amber-400" />}
                 </div>
                 <p className="text-[11px] text-[var(--ink-3)]">
                   Packs cross-reference streams. Optimal balance for email sharing and web uploads.
@@ -272,13 +272,13 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
                 onClick={() => setPreset('extreme')}
                 className={`p-4 rounded-2xl border cursor-pointer transition-all ${
                   preset === 'extreme'
-                    ? 'bg-emerald-500/10 border-emerald-500 text-[var(--ink)]'
+                    ? 'bg-amber-500/10 border-amber-500 text-[var(--ink)]'
                     : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink-2)] hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-bold text-[var(--ink)]">Extreme</span>
-                  {preset === 'extreme' && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
+                  {preset === 'extreme' && <CheckCircle2 className="w-4 h-4 text-amber-400" />}
                 </div>
                 <p className="text-[11px] text-[var(--ink-3)]">
                   Strips metadata, creation dates, and packs streams for the smallest footprint.
@@ -290,7 +290,7 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
             {!processedFile ? (
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className={`border-2 border-dashed border-[var(--line)] hover:border-emerald-500/60 hover:bg-emerald-500/5 rounded-2xl p-8 text-center cursor-pointer transition-all duration-200 bg-[var(--surface)] group ${
+                className={`border-2 border-dashed border-[var(--line)] hover:border-amber-500/60 hover:bg-amber-500/5 rounded-2xl p-8 text-center cursor-pointer transition-all duration-200 bg-[var(--surface)] group ${
                   isProcessing ? 'opacity-50 pointer-events-none' : ''
                 }`}
               >
@@ -302,7 +302,7 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
                   onChange={handleFileUpload}
                   disabled={isProcessing}
                 />
-                <div className="w-14 h-14 bg-emerald-500/10 text-emerald-400 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-emerald-500/20 group-hover:scale-105 transition-transform">
+                <div className="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-amber-500/20 group-hover:scale-105 transition-transform">
                   <UploadCloud className="w-7 h-7" />
                 </div>
                 <h3 className="text-base font-bold text-[var(--ink)] mb-1">
@@ -315,10 +315,10 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
                 </p>
               </div>
             ) : (
-              <div className="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-4">
+              <div className="p-6 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
                       <CheckCircle2 className="w-5 h-5" />
                     </div>
                     <div>
@@ -340,8 +340,8 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
                     <span className="text-sm font-bold text-[var(--ink)]">{formatSize(processedFile.originalSize)}</span>
                   </div>
                   <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--line)]">
-                    <span className="text-[10px] text-emerald-400 block uppercase tracking-wider">After ({preset})</span>
-                    <span className="text-sm font-bold text-emerald-400">{formatSize(processedFile.compressedSize)}</span>
+                    <span className="text-[10px] text-amber-400 block uppercase tracking-wider">After ({preset})</span>
+                    <span className="text-sm font-bold text-amber-400">{formatSize(processedFile.compressedSize)}</span>
                   </div>
                 </div>
 
@@ -354,7 +354,7 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="w-full h-12 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm"
+                  className="w-full h-12 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm"
                 >
                   <Download className="w-4 h-4" />
                   Download Compressed PDF ({formatSize(processedFile.compressedSize)})
@@ -403,7 +403,7 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
 
             {/* Client-Side Architecture Callout */}
             <div className="p-5 rounded-2xl bg-[var(--surface-2)]/60 border border-[var(--line)] space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-emerald-400">
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-400">
                 <Zap className="w-4 h-4" />
                 How In-Browser Compression Works
               </div>
@@ -412,10 +412,10 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
               </p>
               <div className="flex items-center gap-3 pt-2 text-[11px] text-[var(--ink-3)] border-t border-[var(--line)]">
                 <span className="flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-400" /> Zero Upload Wait
+                  <CheckCircle2 className="w-3 h-3 text-amber-400" /> Zero Upload Wait
                 </span>
                 <span className="flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-400" /> 100% Private
+                  <CheckCircle2 className="w-3 h-3 text-amber-400" /> 100% Private
                 </span>
               </div>
             </div>

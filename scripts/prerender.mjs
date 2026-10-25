@@ -1188,7 +1188,7 @@ function generateCalculatorStaticContent(route, allRoutes) {
                 </div>
               `).join('')}
             </div>
-            <div class="p-4 bg-emerald-50 rounded-input border border-emerald-200 text-xs text-emerald-900 mt-4 leading-relaxed">
+            <div class="p-4 bg-amber-50 rounded-input border border-amber-200 text-xs text-amber-900 mt-4 leading-relaxed">
               <strong>Key Economic Takeaway:</strong> Maintaining healthy unit economics requires keeping blended fulfillment and payment deductions strictly below 45% of gross order value, leaving adequate margin for paid ad scaling.
             </div>
           </section>
@@ -1209,7 +1209,7 @@ function generateCalculatorStaticContent(route, allRoutes) {
               ]).map(t => `
                 <div class="p-3.5 bg-slate-50 rounded-input border border-border flex flex-col justify-between">
                   <div>
-                    <span class="inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono font-bold text-xs mb-2">${t.metricImpact}</span>
+                    <span class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-mono font-bold text-xs mb-2">${t.metricImpact}</span>
                     <h3 class="font-bold text-slate-900 text-xs mb-1.5">${t.title}</h3>
                   </div>
                   <p class="text-xs text-slate-600 leading-relaxed">${t.description}</p>
