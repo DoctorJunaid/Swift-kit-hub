@@ -87,7 +87,7 @@ for (const route of ALL_ROUTES) {
   assert(h1Matches && h1Matches.length === 1, `Route ${route.path} has exactly 1 <h1> tag`);
 
   // JSON-LD structured schemas
-  assert(html.includes('"@type": "SoftwareApplication"'), `Route ${route.path} contains SoftwareApplication JSON-LD schema`);
+  assert(html.includes('"SoftwareApplication"'), `Route ${route.path} contains SoftwareApplication JSON-LD schema`);
   assert(html.includes('"@type": "FAQPage"'), `Route ${route.path} contains FAQPage JSON-LD schema`);
 
   // Word count audit (minimum 650 words on calculator pages, 400+ on legal/contact pages)

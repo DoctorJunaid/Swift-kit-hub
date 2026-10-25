@@ -1328,7 +1328,7 @@ async function runPrerender() {
 
     const softwareSchema = {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
+      "@type": ["WebApplication", "SoftwareApplication"],
       "name": route.h1,
       "alternateName": isHome
         ? [
@@ -1506,11 +1506,30 @@ async function runPrerender() {
     routeHtml = routeHtml.replace(/<link rel="canonical" href="[\s\S]*?" \/>/i, `<link rel="canonical" href="${routeUrl}" />`);
 
     // Replace OpenGraph & Twitter tags
-    const ogImageFilename = isHome ? 'default.png' : `${slug}.png`;
+const ogImageFilename = isHome ? 'default.png' : `${slug}.png`;
     const ogImageUrl = `https://swiftkithub.com/og/${ogImageFilename}`;
+
+    // OpenGraph
+    routeHtml = routeHtml.replace(/<meta property="og:type" content="[\s\S]*?" \/>/i, ''); // clean if exists
+    routeHtml = routeHtml.replace(/<head>/i, `<head>\n    <meta property="og:type" content="website" />`);
+
     routeHtml = routeHtml.replace(/<meta property="og:title" content="[\s\S]*?" \/>/i, `<meta property="og:title" content="${route.title}" />`);
     routeHtml = routeHtml.replace(/<meta property="og:description" content="[\s\S]*?" \/>/i, `<meta property="og:description" content="${route.metaDescription}" />`);
+    routeHtml = routeHtml.replace(/<meta property="og:url" content="[\s\S]*?" \/>/i, `<meta property="og:url" content="https://swiftkithub.com/${slug}" />`);
     routeHtml = routeHtml.replace(/<meta property="og:image" content="[\s\S]*?" \/>/i, `<meta property="og:image" content="${ogImageUrl}" />`);
+
+    // Twitter
+    routeHtml = routeHtml.replace(/<meta name="twitter:card" content="[\s\S]*?" \/>/i, '');
+    routeHtml = routeHtml.replace(/<meta name="twitter:title" content="[\s\S]*?" \/>/i, '');
+    routeHtml = routeHtml.replace(/<meta name="twitter:description" content="[\s\S]*?" \/>/i, '');
+    routeHtml = routeHtml.replace(/<meta name="twitter:image" content="[\s\S]*?" \/>/i, '');
+
+    const twitterMeta = `
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${route.title}" />
+    <meta name="twitter:description" content="${route.metaDescription}" />
+    <meta name="twitter:image" content="${ogImageUrl}" />`;
+    routeHtml = routeHtml.replace(/<\/head>/i, `${twitterMeta}\n</head>`);
 
     // Clean any existing JSON-LD schemas from previous runs
     routeHtml = routeHtml.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, '');

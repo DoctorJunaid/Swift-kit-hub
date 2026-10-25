@@ -223,7 +223,7 @@ export const ALL_ROUTES = [
       {
         question: "How does this calculator handle decimal precision and rounding across fees and contributions?",
         answer: "SwiftKitHub uses a dual-layer precision architecture: Downstream calculations (such as multi-order monthly scaling simulations and break-even floors) maintain full floating-point precision internally (e.g. $33.605 unrounded contribution per order). For presentation clarity on single-order receipts and sensitivity tables, displayed monetary amounts are rounded to 2 decimal places ($33.60). This prevents cumulative rounding drift across high volume while ensuring displayed line items reconcile cleanly to the penny."
-      }
+      },
     ]
   },
 
@@ -1156,5 +1156,51 @@ export const ALL_ROUTES = [
       { question: "Are my files or financial figures stored on a server?", answer: "Never. All calculators, file format converters, and image processors execute client-side directly within your browser sandbox." },
       { question: "Can I bookmark or share direct links to specific tools?", answer: "Yes. Every tool has its own clean, bookmarkable direct URL for instant access and team sharing." }
     ]
-  }
+  },
+
+  // 20. Merge & Split PDF
+  {
+    slug: "merge-split-pdf",
+    path: "/merge-split-pdf",
+    title: "Merge and Split PDFs — Free Online Tool | SwiftKitHub",
+    metaDescription: "Free online PDF merger and splitter. Combine multiple PDFs or extract pages instantly with zero server uploads.",
+    h1: "Merge & Split PDFs Online",
+    subtitle: "Combine or separate PDF pages entirely in your browser.",
+    targetKeyword: "merge split pdf online free",
+    badge: "100% Client-Side • Drag & Drop",
+    category: "core",
+    faqs: [
+      { question: "Is my document secure?", answer: "Yes, all processing happens locally in your browser. No files are uploaded to our servers." }
+    ]
+  },
+  // 21. JPG to WebP Converter (Supports SVG)
+  {
+    slug: "jpg-to-webp-converter",
+    path: "/jpg-to-webp-converter",
+    title: "Batch JPG to WebP & SVG Converter — Free Online | SwiftKitHub",
+    metaDescription: "Batch convert JPG, PNG, and SVG graphics to WebP with custom scaling and quality adjustments.",
+    h1: "Batch JPG & SVG to WebP Converter",
+    subtitle: "Convert raster and vector formats to next-gen WebP images with a custom scale factor.",
+    targetKeyword: "jpg to webp svg converter",
+    badge: "Canvas Engine • Batch Download",
+    category: "core",
+    faqs: [
+      { question: "Can I convert SVG files here?", answer: "Yes, this converter natively supports uploading SVGs and scaling them up to high-resolution raster outputs." }
+    ]
+  },
+  // 22. PNG to JPG Converter (Supports SVG)
+  {
+    slug: "png-to-jpg-converter",
+    path: "/png-to-jpg-converter",
+    title: "Batch PNG to JPG & SVG Converter — Free Online | SwiftKitHub",
+    metaDescription: "Batch convert PNG and SVG graphics to JPG with custom scaling and quality adjustments.",
+    h1: "Batch PNG & SVG to JPG Converter",
+    subtitle: "Convert raster and vector formats to standard JPG images with a custom scale factor.",
+    targetKeyword: "png to jpg svg converter",
+    badge: "Canvas Engine • Batch Download",
+    category: "core",
+    faqs: [
+      { question: "Can I convert SVG files here?", answer: "Yes, this converter natively supports uploading SVGs and scaling them up to high-resolution raster outputs." }
+    ]
+  },
 ];

@@ -285,7 +285,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'merge-split-pdf',
         path: '/merge-split-pdf',
         description: 'Combine multiple PDF files or extract pages into separate documents.',
-        status: 'coming-soon',
+        status: 'live',
         keywords: ['merge pdf', 'combine pdf', 'split pdf'],
         estimatedTime: 'Phase 3'
       },
@@ -437,7 +437,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'jpg-to-webp-converter',
         path: '/jpg-to-webp-converter',
         description: 'Convert legacy images into next-gen WebP format for faster page speed.',
-        status: 'coming-soon',
+        status: 'live',
         estimatedTime: 'Phase 4'
       },
       {
@@ -446,7 +446,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'png-to-jpg-converter',
         path: '/png-to-jpg-converter',
         description: 'Convert transparent or heavy PNG files to standard JPG format.',
-        status: 'coming-soon',
+        status: 'live',
         estimatedTime: 'Phase 4'
       },
       {

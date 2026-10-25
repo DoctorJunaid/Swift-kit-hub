@@ -178,12 +178,20 @@ export function syncDocumentHeadForPath(currentPath: string) {
 
   setMeta('name', 'description', description);
   setMeta('name', 'keywords', keywords);
+  setMeta('property', 'og:type', 'website');
   setMeta('property', 'og:title', title);
   setMeta('property', 'og:description', description);
   setMeta('property', 'og:url', canonicalUrl);
   setMeta('property', 'og:site_name', 'Swift Kit Hub');
+
+  // Set og:image dynamically based on route (or fallback)
+  const ogImageSlug = matchedRoute ? matchedRoute.slug : matchedTool ? matchedTool.slug : (isHome ? 'home' : 'default');
+  setMeta('property', 'og:image', `${SITE_ORIGIN}/og/${ogImageSlug}.png`);
+
+  setMeta('name', 'twitter:card', 'summary_large_image');
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', description);
+  setMeta('name', 'twitter:image', `${SITE_ORIGIN}/og/${ogImageSlug}.png`);
 
   // Set robots meta: noindex, nofollow for any unreleased/coming-soon tool placeholder
   const isComingSoon = matchedTool ? matchedTool.status !== 'live' : false;

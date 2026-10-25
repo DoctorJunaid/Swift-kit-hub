@@ -610,6 +610,37 @@ export const USE_CASE_BUNDLES: UseCaseBundle[] = [
       'Fast client-side document, image, and creator rate calculators built for zero-wait daily workflows.',
     toolIds: ['tiktok-affiliate', 'lemon-vs-gumroad', 'compress-pdf', 'image-compressor'],
   },
+
+  {
+    id: 'merge-split-pdf',
+    name: 'Merge and Split PDFs',
+    path: '/merge-split-pdf',
+    formula: 'PDF Document API',
+    categoryName: 'PDF & Document Tools',
+    categoryPath: '/category/pdf-document-tools',
+    shortDescription: 'Combine multiple PDF files or extract pages into separate documents.',
+    shortTag: 'merge split pdf'
+  },
+  {
+    id: 'jpg-to-webp-converter',
+    name: 'JPG & SVG to WebP Converter',
+    path: '/jpg-to-webp-converter',
+    formula: 'HTML5 Canvas',
+    categoryName: 'Image & Media Tools',
+    categoryPath: '/category/image-media-tools',
+    shortDescription: 'Batch convert raster and vector SVG graphics to high-resolution WebP with custom scaling.',
+    shortTag: 'jpg svg webp'
+  },
+  {
+    id: 'png-to-jpg-converter',
+    name: 'PNG & SVG to JPG Converter',
+    path: '/png-to-jpg-converter',
+    formula: 'HTML5 Canvas',
+    categoryName: 'Image & Media Tools',
+    categoryPath: '/category/image-media-tools',
+    shortDescription: 'Batch convert raster and vector SVG graphics to high-resolution JPG with custom scaling.',
+    shortTag: 'png svg jpg'
+  }
 ];
 
 export { CATEGORIES };
