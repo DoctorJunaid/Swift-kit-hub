@@ -360,11 +360,12 @@ export const CATEGORIES: CategoryDefinition[] = [
       },
       {
         id: 'meta-tag-checker',
-        name: 'Meta-Tag Checker',
+        name: 'Meta Tag Generator & Checker',
         slug: 'meta-tag-checker',
         path: '/meta-tag-checker',
-        description: 'Inspect canonical tags, robots directives, and viewport configurations.',
-        status: 'coming-soon',
+        description: 'Generate and inspect title, description, canonical, robots, and OpenGraph/Twitter meta tags instantly.',
+        status: 'live',
+        keywords: ['meta tag generator', 'seo tags generator', 'html head generator', 'meta tags checker', 'open graph generator'],
         estimatedTime: 'Phase 4'
       },
       {
