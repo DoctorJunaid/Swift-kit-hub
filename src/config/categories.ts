@@ -380,8 +380,15 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'sitemap-xml-validator',
         path: '/sitemap-xml-validator',
         description: 'Validate sitemap XML schema, lastmod timestamps, and URL count limits.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 4'
+        status: 'live',
+        badge: 'Live Tool',
+        keywords: [
+          'sitemap validator',
+          'xml generator',
+          'seo sitemap',
+          'validate xml',
+          'create sitemap'
+        ]
       },
       {
         id: 'utm-link-builder',
