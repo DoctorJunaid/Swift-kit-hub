@@ -26,6 +26,9 @@ import { MetaAdsProfitCalculatorPage } from './components/pages/MetaAdsProfitCal
 import { CpmCpcCtrCalculatorPage } from './components/pages/CpmCpcCtrCalculatorPage';
 import { BreakEvenCalculatorPage } from './components/pages/BreakEvenCalculatorPage';
 import { RoasCalculatorPage } from './components/pages/RoasCalculatorPage';
+import { CpaCostPerLeadCalculatorPage } from './components/pages/CpaCostPerLeadCalculatorPage';
+import { AdBudgetConversionForecastPage } from './components/pages/AdBudgetConversionForecastPage';
+import { TikTokAdsPerformanceCalculatorPage } from './components/pages/TikTokAdsPerformanceCalculatorPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -288,6 +291,9 @@ export const App: React.FC = () => {
       'break-even-roas-calculator',
       'roas-calculator',
       'product-margin-calculator',
+      'cpa-cost-per-lead-calculator',
+      'ad-budget-conversion-forecast',
+      'tiktok-ads-performance-calculator',
       'compare-platform-fees',
       'ecommerce-formulas-guide',
       'about',
@@ -421,6 +427,18 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'product-margin-calculator' ? (
         <main className="flex-1 w-full">
           <ProductMarginCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'cpa-cost-per-lead-calculator' ? (
+        <main className="flex-1 w-full">
+          <CpaCostPerLeadCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'ad-budget-conversion-forecast' ? (
+        <main className="flex-1 w-full">
+          <AdBudgetConversionForecastPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'tiktok-ads-performance-calculator' ? (
+        <main className="flex-1 w-full">
+          <TikTokAdsPerformanceCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">

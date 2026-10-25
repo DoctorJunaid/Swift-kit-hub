@@ -705,4 +705,211 @@ export function calculateMetaAdsMetrics(inputs) {
   };
 }
 
+/**
+ * Calculates CPA and Cost-Per-Lead economics, funnel metrics, and target acquisition ceilings.
+ */
+export function calculateCpaMetrics({
+  adSpend = 0,
+  leads = 0,
+  closeRate = 0,
+  dealValue = 0,
+  cogsPerCustomer = 0,
+  targetMargin = 0,
+}) {
+  const safeLeads = Math.max(0, leads);
+  const safeCloseRate = Math.max(0, closeRate) / 100;
+  const safeDealValue = Math.max(0, dealValue);
+
+  const cpl = safeLeads > 0 ? Number((adSpend / safeLeads).toFixed(4)) : 0;
+  const closedCustomers = Number(((safeLeads * closeRate) / 100).toFixed(4));
+  const safeCustomers = closedCustomers > 0 ? closedCustomers : 0;
+  const cpa = safeCustomers > 0 ? Number((adSpend / safeCustomers).toFixed(4)) : 0;
+
+  const grossRevenue = Number((closedCustomers * safeDealValue).toFixed(4));
+  const totalCogs = Number((closedCustomers * cogsPerCustomer).toFixed(4));
+  const grossProfitBeforeAds = Number((grossRevenue - totalCogs).toFixed(4));
+  const unitContributionBeforeAds = Number((safeDealValue - cogsPerCustomer).toFixed(4));
+
+  const breakEvenCpa = unitContributionBeforeAds > 0 ? unitContributionBeforeAds : 0;
+  const breakEvenCpl = Number((breakEvenCpa * safeCloseRate).toFixed(4));
+  const targetAllowableCpa = Math.max(0, Number((unitContributionBeforeAds - (safeDealValue * (targetMargin / 100))).toFixed(4)));
+  const targetAllowableCpl = Number((targetAllowableCpa * safeCloseRate).toFixed(4));
+
+  const netProfit = Number((grossProfitBeforeAds - adSpend).toFixed(4));
+  const netMarginPercent = grossRevenue > 0 ? Number(((netProfit / grossRevenue) * 100).toFixed(2)) : 0;
+  const roas = adSpend > 0 ? Number((grossRevenue / adSpend).toFixed(2)) : 0;
+
+  return {
+    cpl: round2(cpl),
+    rawCpl: cpl,
+    cpa: round2(cpa),
+    rawCpa: cpa,
+    closedCustomers: Math.round(closedCustomers),
+    rawClosedCustomers: closedCustomers,
+    grossRevenue: round2(grossRevenue),
+    rawGrossRevenue: grossRevenue,
+    totalCogs: round2(totalCogs),
+    rawTotalCogs: totalCogs,
+    grossProfitBeforeAds: round2(grossProfitBeforeAds),
+    rawGrossProfitBeforeAds: grossProfitBeforeAds,
+    unitContributionBeforeAds: round2(unitContributionBeforeAds),
+    rawUnitContributionBeforeAds: unitContributionBeforeAds,
+    breakEvenCpa: round2(breakEvenCpa),
+    rawBreakEvenCpa: breakEvenCpa,
+    breakEvenCpl: round2(breakEvenCpl),
+    rawBreakEvenCpl: breakEvenCpl,
+    targetAllowableCpa: round2(targetAllowableCpa),
+    rawTargetAllowableCpa: targetAllowableCpa,
+    targetAllowableCpl: round2(targetAllowableCpl),
+    rawTargetAllowableCpl: targetAllowableCpl,
+    netProfit: round2(netProfit),
+    rawNetProfit: netProfit,
+    netMarginPercent,
+    roas,
+  };
+}
+
+/**
+ * Calculates media planning and budget conversion forecasts.
+ */
+export function calculateAdBudgetForecastMetrics({
+  monthlyBudget = 0,
+  cpm = 0,
+  ctr = 0,
+  cvr = 0,
+  aov = 0,
+  grossMarginPercent = 0,
+  fixedAgencyFee = 0,
+}) {
+  const safeBudget = Math.max(0, monthlyBudget);
+  const safeCpm = Math.max(0.01, cpm);
+  const safeCtr = Math.max(0, ctr) / 100;
+  const safeCvr = Math.max(0, cvr) / 100;
+  const safeAov = Math.max(0, aov);
+  const safeMargin = Math.max(0, grossMarginPercent) / 100;
+
+  const impressions = safeCpm > 0 ? Math.round((safeBudget / safeCpm) * 1000) : 0;
+  const clicks = Math.round(impressions * safeCtr);
+  const cpc = clicks > 0 ? Number((safeBudget / clicks).toFixed(4)) : 0;
+  const orders = Math.round(clicks * safeCvr);
+  const cpa = orders > 0 ? Number((safeBudget / orders).toFixed(4)) : 0;
+
+  const grossRevenue = Number((orders * safeAov).toFixed(4));
+  const grossProfit = Number((grossRevenue * safeMargin).toFixed(4));
+  const totalCosts = Number((safeBudget + fixedAgencyFee + (grossRevenue * (1 - safeMargin))).toFixed(4));
+  const netOperatingProfit = Number((grossProfit - safeBudget - fixedAgencyFee).toFixed(4));
+  const netMarginPercent = grossRevenue > 0 ? Number(((netOperatingProfit / grossRevenue) * 100).toFixed(2)) : 0;
+
+  const roas = safeBudget > 0 ? Number((grossRevenue / safeBudget).toFixed(2)) : 0;
+  const poas = safeBudget > 0 ? Number((grossProfit / safeBudget).toFixed(2)) : 0;
+  const breakEvenRoas = safeMargin > 0 ? Number((1 / safeMargin).toFixed(2)) : null;
+  const breakEvenOrders = (safeAov * safeMargin) > 0 ? Math.ceil((safeBudget + fixedAgencyFee) / (safeAov * safeMargin)) : 0;
+
+  return {
+    impressions,
+    clicks,
+    cpc: round2(cpc),
+    rawCpc: cpc,
+    orders,
+    cpa: round2(cpa),
+    rawCpa: cpa,
+    grossRevenue: round2(grossRevenue),
+    rawGrossRevenue: grossRevenue,
+    grossProfit: round2(grossProfit),
+    rawGrossProfit: grossProfit,
+    totalCosts: round2(totalCosts),
+    rawTotalCosts: totalCosts,
+    netOperatingProfit: round2(netOperatingProfit),
+    rawNetOperatingProfit: netOperatingProfit,
+    netMarginPercent,
+    roas,
+    poas,
+    breakEvenRoas,
+    breakEvenOrders,
+  };
+}
+
+/**
+ * Calculates TikTok ads auction metrics, hook rates, attribution haircuts, and ROAS/POAS.
+ */
+export function calculateTikTokAdsMetrics({
+  adSpend = 0,
+  cpm = 0,
+  hookRate = 0,
+  ctr = 0,
+  cvr = 0,
+  directOrders = 0,
+  aov = 0,
+  cogs = 0,
+  shipping = 0,
+  feePercent = 0,
+  feeFixed = 0,
+  attributionHaircut = 0,
+  mode = 'unit-order',
+}) {
+  const safeSpend = Math.max(0, adSpend);
+  const safeCpm = Math.max(0.01, cpm);
+  const safeCtr = Math.max(0, ctr) / 100;
+  const safeCvr = Math.max(0, cvr) / 100;
+  const safeAov = Math.max(0, aov);
+
+  const impressions = safeCpm > 0 ? Math.round((safeSpend / safeCpm) * 1000) : 0;
+  const hookViews = Math.round(impressions * (hookRate / 100));
+  const clicks = Math.round(impressions * safeCtr);
+  const cpc = clicks > 0 ? Number((safeSpend / clicks).toFixed(4)) : 0;
+
+  const reportedOrders = mode === 'unit-order' ? Math.round(clicks * safeCvr) : directOrders;
+  const reportedCpa = reportedOrders > 0 ? Number((safeSpend / reportedOrders).toFixed(4)) : 0;
+  const reportedRevenue = Number((reportedOrders * safeAov).toFixed(4));
+  const reportedRoas = safeSpend > 0 ? Number((reportedRevenue / safeSpend).toFixed(2)) : 0;
+
+  const haircutMultiplier = 1 - (attributionHaircut / 100);
+  const realizedOrders = Math.round(reportedOrders * haircutMultiplier);
+  const realizedRevenue = Number((realizedOrders * safeAov).toFixed(4));
+  const realizedRoas = safeSpend > 0 ? Number((realizedRevenue / safeSpend).toFixed(2)) : 0;
+  const realizedCpa = realizedOrders > 0 ? Number((safeSpend / realizedOrders).toFixed(4)) : 0;
+
+  const processingPerOrder = Number(((safeAov * (feePercent / 100)) + feeFixed).toFixed(4));
+  const totalVariableCostPerOrder = Number((cogs + shipping + processingPerOrder).toFixed(4));
+  const unitContribution = Number((safeAov - totalVariableCostPerOrder).toFixed(4));
+  const breakEvenCpa = unitContribution > 0 ? unitContribution : 0;
+  const breakEvenRoas = breakEvenCpa > 0 ? Number((safeAov / breakEvenCpa).toFixed(2)) : 0;
+
+  const totalCogs = Number((realizedOrders * cogs).toFixed(4));
+  const totalShipping = Number((realizedOrders * shipping).toFixed(4));
+  const totalFees = Number((realizedOrders * processingPerOrder).toFixed(4));
+  const totalFulfillment = Number((totalCogs + totalShipping + totalFees).toFixed(4));
+  const netRealizedProfit = Number((realizedRevenue - totalFulfillment - safeSpend).toFixed(4));
+  const netMarginPercent = realizedRevenue > 0 ? Number(((netRealizedProfit / realizedRevenue) * 100).toFixed(2)) : 0;
+  const poas = safeSpend > 0 ? Number(((realizedRevenue - totalFulfillment) / safeSpend).toFixed(2)) : 0;
+
+  return {
+    impressions,
+    hookViews,
+    clicks,
+    cpc: round2(cpc),
+    rawCpc: cpc,
+    reportedOrders,
+    reportedCpa: round2(reportedCpa),
+    rawReportedCpa: reportedCpa,
+    reportedRevenue: round2(reportedRevenue),
+    rawReportedRevenue: reportedRevenue,
+    reportedRoas,
+    realizedOrders,
+    realizedRevenue: round2(realizedRevenue),
+    rawRealizedRevenue: realizedRevenue,
+    realizedRoas,
+    realizedCpa: round2(realizedCpa),
+    rawRealizedCpa: realizedCpa,
+    breakEvenCpa: round2(breakEvenCpa),
+    rawBreakEvenCpa: breakEvenCpa,
+    breakEvenRoas,
+    netRealizedProfit: round2(netRealizedProfit),
+    rawNetRealizedProfit: netRealizedProfit,
+    netMarginPercent,
+    poas,
+  };
+}
+
+
 

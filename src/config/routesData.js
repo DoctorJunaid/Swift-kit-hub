@@ -1156,5 +1156,193 @@ export const ALL_ROUTES = [
       { question: "Are my files or financial figures stored on a server?", answer: "Never. All calculators, file format converters, and image processors execute client-side directly within your browser sandbox." },
       { question: "Can I bookmark or share direct links to specific tools?", answer: "Yes. Every tool has its own clean, bookmarkable direct URL for instant access and team sharing." }
     ]
+  },
+
+  // 20. CPA and Cost-Per-Lead Calculator
+  {
+    slug: "cpa-cost-per-lead-calculator",
+    path: "/cpa-cost-per-lead-calculator",
+    title: "CPA and Cost-Per-Lead Calculator — Free Online, No Ads, No Signup | SwiftKitHub",
+    metaDescription: "Free CPA and Cost-Per-Lead calculator online. No ads, no signup. Calculate target CPA, CPL ceiling, sales close rates, customer LTV, and lead generation ROI.",
+    h1: "CPA & Cost-Per-Lead Calculator: Target CPA & Lead Gen Math",
+    subtitle: "Free online CPA and CPL calculator. Model lead-to-customer conversion rates, max allowable lead generation cost, deal margin, and sales pipeline return. Zero ads, no signup.",
+    targetKeyword: "CPA and Cost-Per-Lead Calculator Online Free",
+    shortTitle: "CPA & Cost-Per-Lead",
+    badge: "B2B & Lead Gen Economics • 100% Client-Side • No Ads • No Signup",
+    category: "core",
+    defaultInputs: {
+      mode: "lead-funnel",
+      adSpend: 2500.00,
+      leads: 125,
+      closeRate: 8.0,
+      dealValue: 1200.00,
+      cogsPerCustomer: 250.00,
+      targetMargin: 25.0,
+      leadQualificationRate: 60.0,
+    },
+    workedExample: {
+      sellingPrice: 1200.00,
+      cogs: 250.00,
+      shipping: 0.00,
+      platformFeeLabel: "Merchant & Contract Processing",
+      platformFeeAmount: 35.10,
+      adSpend: 250.00,
+      grossProfitBeforeAds: 914.90,
+      breakEvenRoas: 1.31,
+      netProfit: 664.90,
+      netMargin: 55.41,
+      narrativeSteps: [
+        { step: "Step 1: Cost Per Lead (CPL)", math: "$2,500.00 Spend ÷ 125 Inbound Leads = $20.00 CPL", explanation: "Raw acquisition cost per submitted lead form or prospect inquiry." },
+        { step: "Step 2: Sales Close Conversion", math: "125 Leads × 8.0% Sales Close Rate = 10 Paying Customers", explanation: "Number of closed deals generated from total raw lead volume." },
+        { step: "Step 3: Effective CPA", math: "$2,500.00 Spend ÷ 10 Paying Customers = $250.00 CPA", explanation: "True customer acquisition cost after lead leakage across the sales pipeline ($20.00 CPL ÷ 0.08)." },
+        { step: "Step 4: Pipeline Net Profit & ROAS", math: "(10 × $1,200) − (10 × $250 COGS) − $2,500 Ad Spend = $7,000 Net Cash", explanation: "Total cash generated after product fulfillment, sales commissions, and paid media spend." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "B2B SaaS / High-Ticket", rate2026: "$45–$180 CPL", condition: "Google Search & LinkedIn Sponsored Content (5%–12% close rate)" },
+      { feeType: "Real Estate & Mortgage", rate2026: "$25–$95 CPL", condition: "Meta Lead Gen Forms & Local Services (2%–5% qualification close)" },
+      { feeType: "Legal & Professional", rate2026: "$85–$350 CPL", condition: "High-intent Google Search & Local Services Ads (10%–20% close)" },
+      { feeType: "Home Services & Trades", rate2026: "$18–$55 CPL", condition: "Meta Click-to-Call & Google Local Services (20%–35% booking rate)" },
+      { feeType: "High-Ticket Info / Coaching", rate2026: "$8–$28 CPL", condition: "Webinar / VSL Opt-in Funnels (8%–15% sales call close rate)" }
+    ],
+    tacticsList: [
+      { title: "Implement Instant Phone Follow-Up (<5 Mins)", metricImpact: "+42% Close Rate", description: "Leads contacted within 5 minutes convert at 8x higher velocity than prospects contacted after 60 minutes." },
+      { title: "Add 2 Qualifying Filter Questions on Forms", metricImpact: "-35% Disqualified CPA", description: "Filtering by budget or timeline slightly raises initial CPL but eliminates dead sales calls, plummeting true customer acquisition cost." },
+      { title: "Calculate Maximum Allowable CPL Ceiling", metricImpact: "Never Overbid", description: "Max CPL = (Customer Lifetime Value − COGS − Target Profit) × Sales Close Rate. Never exceed this bid cap." }
+    ],
+    faqs: [
+      { question: "What is the difference between CPA and CPL?", answer: "CPL (Cost Per Lead) is the money spent to capture a prospect's contact details (name, email, phone). CPA (Cost Per Acquisition) is the total money spent to acquire a paying customer. CPA is always higher than CPL because only a fraction of leads convert into paying clients." },
+      { question: "How do you calculate Maximum Allowable CPL?", answer: "Max Allowable CPL = (Customer Value − Landed COGS − Target Net Profit) × Sales Closing Rate %. If a customer is worth $1,000, fulfillment is $200, your target profit is $300, and your sales team closes 10% of leads, your Max CPL is ($1,000 - $200 - $300) × 0.10 = $50.00." },
+      { question: "What is a good Lead-to-Customer conversion close rate?", answer: "Industry standards vary: Inbound high-intent search leads typically close at 15% to 25%. Meta/TikTok lead form prospects typically convert at 4% to 10%. Outbound or webinar registrants average 2% to 6%." },
+      { question: "Why does my Meta Ads Manager show a low CPL but sales team says leads are poor?", answer: "Low-friction lead forms (instant forms with auto-filled contact details) produce cheap leads with low commercial intent. Introducing 2 custom qualifying dropdowns or sending traffic to an interactive quiz filters out tire-kickers and increases sales velocity." },
+      { question: "How does sales cycle length impact lead generation cash flow?", answer: "If your sales cycle takes 45 days from inquiry to signature, ad spend must be financed 6 weeks before cash collections arrive. Model your working capital cushion accordingly." },
+      { question: "How do I calculate Break-Even CPL?", answer: "Break-Even CPL = (Gross Revenue per Customer − COGS − Transaction Fees) × Sales Close Rate %. Bidding at your Break-Even CPL results in exactly $0 profit and represents your absolute survival ceiling." }
+    ]
+  },
+
+  // 21. Ad Budget & Conversion Forecast
+  {
+    slug: "ad-budget-conversion-forecast",
+    path: "/ad-budget-conversion-forecast",
+    title: "Ad Budget & Conversion Forecast — Free Online Media Planner | SwiftKitHub",
+    metaDescription: "Free ad budget and conversion forecast calculator online. No ads, no signup. Project impressions, clicks, orders, blended ROAS, and monthly revenue across channels.",
+    h1: "Ad Budget & Conversion Forecast: Paid Media Traffic & Revenue Planner",
+    subtitle: "Free online media planning and conversion forecasting simulator. Model monthly ad spend, CPM, CTR, funnel conversion rates, and net cash profit. No ads, no signup.",
+    targetKeyword: "Ad Budget and Conversion Forecast Online Free",
+    shortTitle: "Ad Budget & Forecast",
+    badge: "Full-Funnel Traffic Modeler • 100% Client-Side • No Ads • No Signup",
+    category: "core",
+    defaultInputs: {
+      mode: "spend-to-revenue",
+      monthlyBudget: 10000.00,
+      cpm: 22.00,
+      ctr: 1.80,
+      cvr: 2.20,
+      aov: 75.00,
+      grossMarginPercent: 65.0,
+      fixedAgencyFee: 1500.00,
+    },
+    workedExample: {
+      sellingPrice: 75.00,
+      cogs: 26.25,
+      shipping: 6.50,
+      platformFeeLabel: "Blended Payments & Gateways",
+      platformFeeAmount: 2.48,
+      adSpend: 55.62,
+      grossProfitBeforeAds: 39.77,
+      breakEvenRoas: 1.89,
+      netProfit: 19.38,
+      netMargin: 25.84,
+      narrativeSteps: [
+        { step: "Step 1: Impressions Generated", math: "($10,000 Budget ÷ $22.00 CPM) × 1,000 = 454,545 Views", explanation: "Total ad exposures delivered across Meta, Google, and TikTok feeds." },
+        { step: "Step 2: Store Traffic (Clicks)", math: "454,545 Views × 1.80% CTR = 8,182 Landing Page Visitors", explanation: "Targeted outbound store visits driven to product collection pages ($1.22 CPC)." },
+        { step: "Step 3: Orders Generated", math: "8,182 Visitors × 2.20% Store CVR = 180 Completed Purchases", explanation: "Total realized customer orders ($55.56 Blended CPA)." },
+        { step: "Step 4: Projected Gross Revenue & ROAS", math: "180 Orders × $75.00 AOV = $13,500 Revenue ➔ 1.35x ROAS", explanation: "Total top-line receipts generated from $10,000 media investment." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Bootstrap E-Commerce", rate2026: "$1,500–$5,000/mo", condition: "1–2 Meta/TikTok campaigns, focus on creative testing" },
+      { feeType: "Growth Stage DTC", rate2026: "$10,000–$35,000/mo", condition: "Meta + Google PMax + TikTok mix, weekly creative rotation" },
+      { feeType: "Scale Brand", rate2026: "$50,000–$250,000/mo", condition: "Omnichannel paid media with blended MER attribution" },
+      { feeType: "B2B Lead Gen", rate2026: "$3,000–$15,000/mo", condition: "Google Search + LinkedIn Sponsored InMail" },
+      { feeType: "Local Service Business", rate2026: "$1,000–$4,000/mo", condition: "Geo-fenced Meta Lead Forms & Google LSA" }
+    ],
+    tacticsList: [
+      { title: "Scale Budgets Incrementally by 15%–20%", metricImpact: "Shield Algorithmic Reset", description: "Bumping campaign budgets by more than 20% within 24 hours forces ad algorithms into aggressive learning phase." },
+      { title: "Improve On-Site CVR by 0.5%", metricImpact: "+22% Revenue at Same Spend", description: "Lifting store conversion rate from 2.0% to 2.5% turns 10,000 clicks from 200 orders to 250 orders with zero additional ad dollars." },
+      { title: "Amortize Fixed Agency Overhead", metricImpact: "Accurate Net Operating Income", description: "Always account for agency retainers ($1,500–$5,000/mo) when forecasting true company bottom line." }
+    ],
+    faqs: [
+      { question: "How do I calculate how much ad budget I need to reach my revenue goal?", answer: "Required Budget = (Target Revenue ÷ AOV) ÷ Store CVR % × CPC. Alternatively: Required Budget = Target Revenue ÷ Target ROAS. For example, to generate $50,000 at a 2.5x ROAS, your required monthly ad spend is $20,000." },
+      { question: "What is the relationship between CPM, CTR, and CPC?", answer: "CPC is mathematically determined by CPM and CTR: CPC = CPM ÷ (1,000 × (CTR % ÷ 100)). A $20 CPM with a 2% CTR results in a $1.00 CPC. Halving your CPM or doubling your CTR cuts your traffic cost in half." },
+      { question: "What conversion rate should I assume for a new e-commerce store?", answer: "Established DTC stores typically convert between 1.8% and 3.2%. For financial projections, always use a conservative 1.5% to 2.0% baseline until paid traffic data validates product-market fit." },
+      { question: "Why does ROAS often decrease as ad budget scales?", answer: "Ad platforms auction impressions to the highest-intent users first. As spend scales 2x to 5x, algorithms expand into broader audiences with lower average purchase intent, increasing CPM and reducing conversion rates." },
+      { question: "What is Blended MER and how is it used in budget forecasting?", answer: "Marketing Efficiency Ratio (MER) = Total Store Revenue ÷ Total Marketing Spend across all channels. While single-channel platform ROAS suffers from attribution double-counting, MER provides an unfiltered truth of business health." },
+      { question: "How much buffer should I allocate for creative testing?", answer: "High-growth brands dedicate 15% to 25% of monthly budget strictly to creative concept testing (hooks, angles, creators) while keeping 75% to 85% in validated evergreen scaling campaigns." }
+    ]
+  },
+
+  // 22. TikTok Ads Performance Calculator
+  {
+    slug: "tiktok-ads-performance-calculator",
+    path: "/tiktok-ads-performance-calculator",
+    title: "TikTok Ads Performance Calculator — Free Online, No Ads, No Signup | SwiftKitHub",
+    metaDescription: "Free TikTok ads performance calculator online. No ads, no signup. Model In-Feed & Spark ads, video hook rate, retention drop-off, attribution overlap, and true ROAS.",
+    h1: "TikTok Ads Performance Calculator: Auction ROAS & Spark Ads Simulator",
+    subtitle: "Free TikTok advertising performance calculator. Model 2026 TikTok CPMs, 2-second hook rates, click-through rates, attribution haircuts, and net order profit. No signup.",
+    targetKeyword: "TikTok Ads Performance Calculator Online Free",
+    shortTitle: "TikTok Ads Performance",
+    badge: "TikTok Auction & Hook Rate Math • 100% Client-Side • No Ads • No Signup",
+    category: "core",
+    defaultInputs: {
+      mode: "auction-funnel",
+      adSpend: 1500.00,
+      cpm: 15.00,
+      hookRate: 35.0,
+      ctr: 1.85,
+      cvr: 2.20,
+      aov: 58.00,
+      cogs: 14.50,
+      shipping: 5.00,
+      attributionHaircut: 20.0,
+      isSparkAds: true,
+    },
+    workedExample: {
+      sellingPrice: 58.00,
+      cogs: 14.50,
+      shipping: 5.00,
+      platformFeeLabel: "Merchant & Processing Fees",
+      platformFeeAmount: 1.98,
+      adSpend: 31.25,
+      grossProfitBeforeAds: 36.52,
+      breakEvenRoas: 1.59,
+      netProfit: 5.27,
+      netMargin: 9.09,
+      narrativeSteps: [
+        { step: "Step 1: Impressions & Hook Rate", math: "($1,500.00 ÷ $15.00) × 1,000 = 100,000 Impressions ➔ 35,000 2-sec Hooks", explanation: "Total video impressions delivered and audience hooked past the critical 2-second drop-off window." },
+        { step: "Step 2: Clicks & Outbound Traffic", math: "100,000 Impressions × 1.85% CTR = 1,850 Clicks ($0.81 CPC)", explanation: "High-intent users clicking the interactive anchor card or CTA button." },
+        { step: "Step 3: In-Platform Tracked Purchases", math: "1,850 Clicks × 2.20% CVR = 40.7 Purchases ($36.85 Reported CPA)", explanation: "Purchases recorded by TikTok Pixel / Events API." },
+        { step: "Step 4: Realized Deductions & Haircut", math: "40.7 Orders × (1 − 20% Haircut) = 32.6 Realized Orders ➔ $1,891 Realized Revenue", explanation: "Accounting for TikTok 7-day click / 1-day view attribution inflation and overlap with Meta/Google." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Spark Ads (Creator Whitelisted)", rate2026: "$12–$22 CPM", condition: "Highest native engagement, 20%–40% lower CPA than standard ads" },
+      { feeType: "Standard In-Feed Video", rate2026: "$9–$18 CPM", condition: "Brand account direct ads, requires heavy hook testing" },
+      { feeType: "TikTok Video Shopping Ads (VSA)", rate2026: "$14–$26 CPM", condition: "Dynamic product catalog ads linked directly to TikTok Shop / PDP" },
+      { feeType: "TopView Takeover", rate2026: "Flat reservation ($50k+)", condition: "Full screen app launch takeover (enterprise branding only)" }
+    ],
+    tacticsList: [
+      { title: "Optimize First 2 Seconds for 35%+ Hook Rate", metricImpact: "-40% Auction CPM", description: "TikTok's recommendation engine penalizes videos whose 2-second view rate falls below 25%, sharply inflating auction CPMs." },
+      { title: "Whitelist Creator Spark Ads", metricImpact: "+30% Higher Outbound CTR", description: "Boosting native creator videos under their authentic handle delivers higher trust than generic brand account uploads." },
+      { title: "Apply 15%–25% Attribution Haircut", metricImpact: "Truth in Net Profit", description: "TikTok's default 1-day view attribution claims credit for organic searches. Discount reported revenue to protect actual cash." }
+    ],
+    faqs: [
+      { question: "What is the difference between Spark Ads and Non-Spark Ads on TikTok?", answer: "Spark Ads use existing organic TikTok posts from creator handles or brand accounts, preserving comments, shares, music, and profile follow buttons. Non-Spark ads are standard dark ads uploaded through Ads Manager without a native post link. Spark Ads consistently achieve 30% higher completion rates and 20% lower CPAs." },
+      { question: "What is a good 2-second hook rate on TikTok ads?", answer: "Average TikTok ads achieve a 20% to 25% 2-second hook rate. Winning viral creatives surpass 35% to 45%. If fewer than 25% of viewers watch past second #2, pause the creative and test a new visual hook or bold opening text overlay." },
+      { question: "Why does TikTok Ads Manager show a much higher ROAS than Shopify analytics?", answer: "TikTok's default attribution window includes 7-day click and 1-day view. Users who merely see a video for 1 second and later buy via Google or direct are claimed by TikTok. Applying a 15% to 25% attribution haircut aligns TikTok reporting with your true bank account deposits." },
+      { question: "What is a typical TikTok ad CPM in 2026?", answer: "TikTok CPMs for standard US e-commerce targeting range between $12.00 and $22.00. High-competition fourth-quarter (Q4) peak weeks can spike to $28.00+, while broad open targeting in low-competition months can drop under $10.00." },
+      { question: "How do I calculate TikTok Break-Even ROAS?", answer: "Break-Even ROAS = Retail Price ÷ (Retail Price − Landed COGS − Shipping & Packaging − Payment Processing Fees − Return Drag). If your product sells for $60 and total expenses equal $35, your pre-ad margin is $25, requiring a 2.40x Break-Even ROAS floor ($60 ÷ $25)." },
+      { question: "How many creatives should I test per week on TikTok?", answer: "TikTok creative fatigue occurs 3x faster than Meta. Sustainable brands test 5 to 15 new video creatives per week across varied hooks, creator demographics, and UGC demonstration styles." }
+    ]
   }
 ];

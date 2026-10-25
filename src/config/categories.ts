@@ -87,28 +87,30 @@ export const CATEGORIES: CategoryDefinition[] = [
         name: 'CPA and Cost-Per-Lead Calculator',
         slug: 'cpa-cost-per-lead-calculator',
         path: '/cpa-cost-per-lead-calculator',
-        description: 'Calculate target cost per acquisition and maximum allowable lead generation cost.',
-        status: 'coming-soon',
-        keywords: ['cpa', 'cpl', 'cost per lead', 'lead generation', 'customer acquisition'],
-        estimatedTime: 'Phase 2'
+        description: 'Calculate target cost per acquisition, CPL, sales closing rate, and max allowable lead cost.',
+        status: 'live',
+        badge: 'Live Tool',
+        keywords: ['cpa', 'cpl', 'cost per lead', 'lead generation', 'customer acquisition', 'b2b leads', 'sales closing rate']
       },
       {
         id: 'ad-budget-forecast',
         name: 'Ad Budget & Conversion Forecast',
         slug: 'ad-budget-conversion-forecast',
         path: '/ad-budget-conversion-forecast',
-        description: 'Model paid media traffic, funnel conversion rates, and projected revenue.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 2'
+        description: 'Model paid media traffic, funnel conversion rates, blended ROAS, and projected revenue.',
+        status: 'live',
+        badge: 'Live Tool',
+        keywords: ['ad budget', 'media plan', 'conversion forecast', 'traffic model', 'ad spend projection', 'revenue forecast']
       },
       {
         id: 'tiktok-ads-performance',
         name: 'TikTok Ads Performance Calculator',
         slug: 'tiktok-ads-performance-calculator',
         path: '/tiktok-ads-performance-calculator',
-        description: 'Simulate TikTok In-Feed and Spark ad unit economics and retention.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 2'
+        description: 'Simulate TikTok In-Feed and Spark ad unit economics, hook rates, and attribution overlap.',
+        status: 'live',
+        badge: 'Live Tool',
+        keywords: ['tiktok ads', 'spark ads', 'hook rate', 'tiktok cpm', 'tiktok roas', 'in-feed ads', 'video views']
       },
       {
         id: 'meta-ads-profit',

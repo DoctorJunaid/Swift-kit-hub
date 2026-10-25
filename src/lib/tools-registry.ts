@@ -274,6 +274,21 @@ export const TOOL_CURATED_META: Record<
     shortTag: 'Creator Split',
     formula: 'Net = GMV − Creator % − Shop Fee %',
   },
+  'cpa-cost-per-lead': {
+    rank: 15,
+    shortTag: 'Lead Gen',
+    formula: 'CPA = CPL ÷ Sales Close Rate %',
+  },
+  'ad-budget-forecast': {
+    rank: 16,
+    shortTag: 'Media Plan',
+    formula: 'Revenue = (Spend ÷ CPM × 1000) × CTR × CVR × AOV',
+  },
+  'tiktok-ads-performance': {
+    rank: 17,
+    shortTag: 'TikTok Auction',
+    formula: 'ROAS = Realized Revenue ÷ TikTok Spend',
+  },
 };
 
 export interface RegistryTool extends ToolItem {

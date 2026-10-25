@@ -14,6 +14,9 @@ import {
   calculateProductMarginMetrics,
   calculateMetaAdsMetrics,
   calculateCpmFunnelMetrics,
+  calculateCpaMetrics,
+  calculateAdBudgetForecastMetrics,
+  calculateTikTokAdsMetrics,
 } from '../src/utils/calculatorMath.js';
 
 
@@ -629,6 +632,72 @@ const cpmZero = calculateCpmFunnelMetrics({
 assert(cpmZero.cpc === 0, 'Zero CPC is 0, not NaN', 0, cpmZero.cpc);
 assert(cpmZero.cpa === 0, 'Zero CPA is 0, not NaN', 0, cpmZero.cpa);
 assert(cpmZero.roas === null, 'Zero ROAS is null', null, cpmZero.roas);
+
+// Test 25: CPA & Cost-Per-Lead Calculator Engine
+const cpaTest1 = calculateCpaMetrics({
+  adSpend: 5000,
+  leads: 85,
+  closeRate: 8.5,
+  dealValue: 3500,
+  cogsPerCustomer: 450,
+  targetMargin: 35.0,
+});
+assert(cpaTest1.cpl === 58.82, 'CPA/CPL: CPL == $58.82 ($5000 / 85)', 58.82, cpaTest1.cpl);
+assert(cpaTest1.cpa === 692.04, 'CPA/CPL: CPA == $692.04 ($5000 / 7.225 closed deals)', 692.04, cpaTest1.cpa);
+assert(cpaTest1.breakEvenCpa === 3050.00, 'CPA/CPL: Break-Even CPA == $3,050.00 ($3500 - $450)', 3050.00, cpaTest1.breakEvenCpa);
+assert(cpaTest1.breakEvenCpl === 259.25, 'CPA/CPL: Break-Even CPL == $259.25 ($3050 * 8.5%)', 259.25, cpaTest1.breakEvenCpl);
+assert(cpaTest1.targetAllowableCpa === 1825.00, 'CPA/CPL: Target Allowable CPA == $1,825.00 ($3050 - 35% margin)', 1825.00, cpaTest1.targetAllowableCpa);
+assert(cpaTest1.targetAllowableCpl === 155.13, 'CPA/CPL: Target Allowable CPL == $155.13 ($1825 * 8.5%)', 155.13, cpaTest1.targetAllowableCpl);
+assert(cpaTest1.netProfit === 17036.25, 'CPA/CPL: Net Cash Profit == $17,036.25', 17036.25, cpaTest1.netProfit);
+assert(cpaTest1.roas === 5.06, 'CPA/CPL: ROAS == 5.06x ($25,287.50 / $5,000)', 5.06, cpaTest1.roas);
+
+// Test 26: Ad Budget & Conversion Forecast Engine
+const forecastTest1 = calculateAdBudgetForecastMetrics({
+  monthlyBudget: 10000,
+  cpm: 22.0,
+  ctr: 1.85,
+  cvr: 2.20,
+  aov: 75.0,
+  grossMarginPercent: 65.0,
+  fixedAgencyFee: 1500,
+});
+assert(forecastTest1.impressions === 454545, 'Forecast: 454,545 Impressions ($10k / $22 * 1000)', 454545, forecastTest1.impressions);
+assert(forecastTest1.clicks === 8409, 'Forecast: 8,409 Clicks (454545 * 1.85%)', 8409, forecastTest1.clicks);
+assert(forecastTest1.cpc === 1.19, 'Forecast: $1.19 CPC ($10,000 / 8,409)', 1.19, forecastTest1.cpc);
+assert(forecastTest1.orders === 185, 'Forecast: 185 Conversions (8409 * 2.20%)', 185, forecastTest1.orders);
+assert(forecastTest1.cpa === 54.05, 'Forecast: $54.05 CPA ($10,000 / 185)', 54.05, forecastTest1.cpa);
+assert(forecastTest1.grossRevenue === 13875.00, 'Forecast: $13,875.00 Revenue (185 * $75)', 13875.00, forecastTest1.grossRevenue);
+assert(forecastTest1.breakEvenRoas === 1.54, 'Forecast: 1.54x Break-Even ROAS (1 / 0.65)', 1.54, forecastTest1.breakEvenRoas);
+assert(forecastTest1.breakEvenOrders === 236, 'Forecast: 236 Break-Even Orders ($11,500 / $48.75 contribution)', 236, forecastTest1.breakEvenOrders);
+assert(forecastTest1.netOperatingProfit === -2481.25, 'Forecast: -$2,481.25 Net Profit ($9018.75 - $11,500)', -2481.25, forecastTest1.netOperatingProfit);
+
+// Test 27: TikTok Ads Performance Engine
+const tiktokTest1 = calculateTikTokAdsMetrics({
+  adSpend: 1500,
+  cpm: 18.0,
+  hookRate: 38.0,
+  ctr: 2.40,
+  cvr: 2.80,
+  aov: 58.0,
+  cogs: 14.0,
+  shipping: 5.0,
+  feePercent: 2.9,
+  feeFixed: 0.30,
+  attributionHaircut: 15.0,
+});
+assert(tiktokTest1.impressions === 83333, 'TikTok: 83,333 Impressions ($1500 / $18 * 1000)', 83333, tiktokTest1.impressions);
+assert(tiktokTest1.hookViews === 31667, 'TikTok: 31,667 2-Sec Hook Views (83333 * 38%)', 31667, tiktokTest1.hookViews);
+assert(tiktokTest1.clicks === 2000, 'TikTok: 2,000 Clicks (83333 * 2.40%)', 2000, tiktokTest1.clicks);
+assert(tiktokTest1.cpc === 0.75, 'TikTok: $0.75 CPC ($1500 / 2000)', 0.75, tiktokTest1.cpc);
+assert(tiktokTest1.reportedOrders === 56, 'TikTok: 56 Reported Orders (2000 * 2.8%)', 56, tiktokTest1.reportedOrders);
+assert(tiktokTest1.reportedCpa === 26.79, 'TikTok: $26.79 Reported CPA ($1500 / 56)', 26.79, tiktokTest1.reportedCpa);
+assert(tiktokTest1.realizedOrders === 48, 'TikTok: 48 Realized Orders (56 * 0.85 haircut)', 48, tiktokTest1.realizedOrders);
+assert(tiktokTest1.realizedCpa === 31.25, 'TikTok: $31.25 Realized CPA ($1500 / 48)', 31.25, tiktokTest1.realizedCpa);
+assert(tiktokTest1.realizedRoas === 1.86, 'TikTok: 1.86x Realized ROAS ($2784 / $1500)', 1.86, tiktokTest1.realizedRoas);
+assert(tiktokTest1.breakEvenCpa === 37.02, 'TikTok: $37.02 Break-Even CPA ($58 - $20.98 variable costs)', 37.02, tiktokTest1.breakEvenCpa);
+assert(tiktokTest1.breakEvenRoas === 1.57, 'TikTok: 1.57x Break-Even ROAS ($58 / $37.02)', 1.57, tiktokTest1.breakEvenRoas);
+assert(tiktokTest1.netRealizedProfit === 276.86, 'TikTok: $276.86 Realized Cash Profit', 276.86, tiktokTest1.netRealizedProfit);
+
 
 
 
