@@ -330,7 +330,7 @@ export const App: React.FC = () => {
     ].includes(activeRoute.slug);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased selection:bg-[#FFC21A]/30">
+    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased selection:bg-emerald-500/30">
       {/* 1. Workbench Sticky Dark Header */}
       <Header
         currentPath={currentPath}
@@ -386,7 +386,7 @@ export const App: React.FC = () => {
             {pinnedToolsList.map((tool) => (
               <div
                 key={tool.id}
-                className="relative min-h-[56px] px-3.5 py-2.5 rounded-[14px] bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors group"
+                className="relative min-h-[56px] px-3.5 py-2.5 rounded-[14px] bg-[var(--bg)] hover:bg-emerald-500 hover:text-white border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors group"
               >
                 <a
                   href={tool.path}

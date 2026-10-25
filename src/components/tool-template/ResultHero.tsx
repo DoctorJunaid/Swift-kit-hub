@@ -18,7 +18,7 @@ export const ResultHero: React.FC<ResultHeroProps> = ({ derived, currencySymbol 
   if (isProfit) {
     profitColor = 'text-[#12B76A]';
   } else if (isBreakEven) {
-    profitColor = 'text-[#FFC21A]';
+    profitColor = 'text-[#10B981]';
   }
 
   const formattedProfit = formatCurrencySafe(netProfitPerOrder, currencySymbol);

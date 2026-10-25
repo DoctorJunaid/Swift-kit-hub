@@ -33,13 +33,13 @@ export const InsightBanner: React.FC<InsightBannerProps> = ({
   };
 
   return (
-    <div className="w-full rounded-[18px] bg-[#111113] text-[#FFC21A] p-4 border border-[#111113] shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
+    <div className="w-full rounded-[18px] bg-[#111113] text-[#10B981] p-4 border border-[#111113] shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
       <div className="flex items-start gap-2.5 min-w-0">
-        <div className="w-7 h-7 rounded-full bg-[#FFC21A]/15 border border-[#FFC21A]/30 flex items-center justify-center shrink-0 mt-0.5">
-          <Zap className="w-3.5 h-3.5 text-[#FFC21A] fill-[#FFC21A]" />
+        <div className="w-7 h-7 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 flex items-center justify-center shrink-0 mt-0.5">
+          <Zap className="w-3.5 h-3.5 text-[#10B981] fill-[#10B981]" />
         </div>
         <div className="min-w-0">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#FFC21A]/90">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#10B981]/90">
             MEDIA BUYER AD RULE • 2026 AUDIT
           </div>
           <p className="font-sans text-xs sm:text-sm font-medium text-white/95 leading-snug mt-0.5">
@@ -51,7 +51,7 @@ export const InsightBanner: React.FC<InsightBannerProps> = ({
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-[#FFC21A] hover:bg-white text-[#14120A] font-mono text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0 self-start sm:self-auto"
+        className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-[#10B981] hover:bg-white text-[#14120A] font-mono text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0 self-start sm:self-auto"
         title="Copy executive unit economics brief to clipboard"
       >
         {copied ? <Check className="w-3.5 h-3.5 text-[#14120A]" /> : <Copy className="w-3.5 h-3.5" />}

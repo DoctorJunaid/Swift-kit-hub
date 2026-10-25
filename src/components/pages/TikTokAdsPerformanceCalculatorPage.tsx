@@ -199,7 +199,7 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
 
   const isLoss = netProfit < -0.05;
   const isBreakEven = Math.abs(netProfit) <= 0.05;
-  const profitColor = isLoss ? 'text-[#F04438]' : isBreakEven ? 'text-[#FFC21A]' : 'text-[#12B76A]';
+  const profitColor = isLoss ? 'text-[#F04438]' : isBreakEven ? 'text-[#10B981]' : 'text-[#12B76A]';
   const statusText = isLoss ? 'Loss' : isBreakEven ? 'Break-Even' : 'Profitable';
 
   const formatCurrency = (val: number) => {
@@ -287,7 +287,7 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
               TIKTOK NET PROFIT
             </span>
             <div className="flex items-baseline gap-2">
@@ -307,14 +307,14 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
               Realized <strong className="text-white font-bold">{realizedRoas.toFixed(2)}x</strong>
             </span>
             <span className="text-[10px] text-white/60">
-              POAS <strong className="text-[#FFC21A] font-bold">{poas.toFixed(2)}x</strong>
+              POAS <strong className="text-[#10B981] font-bold">{poas.toFixed(2)}x</strong>
             </span>
           </div>
 
           <button
             type="button"
             onClick={() => setIsHudExpanded(!isHudExpanded)}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#FFC21A] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#10B981] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             aria-label="Toggle mobile KPI sheet"
           >
             {isHudExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -325,22 +325,22 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
       {isHudExpanded && (
         <div className="p-3 bg-[#18181B] border-t border-white/10 grid grid-cols-2 gap-2 text-left animate-in slide-in-from-top-2 duration-150">
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">2-sec Hook Rate</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">2-sec Hook Rate</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{hookRate.toFixed(1)}%</span>
             <span className="font-mono text-[10px] text-white/60">{hookViews.toLocaleString()} hooked</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Realized CPA</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Realized CPA</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatCurrency(realizedCpa)}</span>
             <span className="font-mono text-[10px] text-white/60">Floor: {formatCurrency(killPointCpa)}</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Realized Orders</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Realized Orders</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{realizedOrders}</span>
             <span className="font-mono text-[10px] text-white/60">−{attributionHaircut}% haircut</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Break-Even ROAS</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Break-Even ROAS</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{breakEvenRoas?.toFixed(2) || 'N/A'}x</span>
             <span className="font-mono text-[10px] text-white/60">Survival threshold</span>
           </div>
@@ -365,7 +365,7 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
               onClick={() => handleApplyPreset(p)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isSelected
-                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
+                  ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs font-bold'
                   : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
               }`}
             >
@@ -377,7 +377,7 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
 
       <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold shrink-0">
         <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">FORMAT:</span>
-        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+        <span className="font-bold text-[#10B981] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
           {TIKTOK_PRESETS.find((p) => p.id === activePreset)?.niche || 'Spark UGC'}
         </span>
       </div>
@@ -607,7 +607,7 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
         <button
           type="button"
           onClick={handleCopyBrief}
-          className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-full bg-[#111113] hover:bg-[#FFC21A] text-[#FFC21A] hover:text-[#14120A] border border-[#111113] hover:border-[#E5CE52] font-mono text-xs font-bold transition-all cursor-pointer shadow-xs"
+          className="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-full bg-[#111113] hover:bg-[#10B981] text-[#10B981] hover:text-[#14120A] border border-[#111113] hover:border-[#10B981] font-mono text-xs font-bold transition-all cursor-pointer shadow-xs"
         >
           {copiedBrief ? <Check className="w-3.5 h-3.5 text-[#12B76A]" /> : <Copy className="w-3.5 h-3.5" />}
           <span>{copiedBrief ? 'Audit Copied!' : 'Copy TikTok Audit'}</span>
@@ -645,7 +645,7 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full font-mono text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  ? 'bg-[#111113] text-[#10B981] shadow-xs'
                   : 'text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface)]'
               }`}
             >
@@ -670,7 +670,7 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
               </div>
               <div className="p-3.5 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)]">
                 <span className="text-[10px] text-[var(--ink-3)] uppercase font-bold block mb-1">Realized CPA</span>
-                <div className="text-xl font-bold text-[#FFC21A]">{formatCurrency(realizedCpa)}</div>
+                <div className="text-xl font-bold text-[#10B981]">{formatCurrency(realizedCpa)}</div>
                 <div className="text-xs text-[var(--ink-2)] mt-1">After −{attributionHaircut}% overlap haircut</div>
               </div>
               <div className="p-3.5 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)]">
@@ -717,7 +717,7 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
               </div>
               <div className="p-3.5 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)]">
                 <span className="text-[10px] text-[var(--ink-3)] uppercase font-bold block mb-1">25% – 35% Hook Rate</span>
-                <div className="text-base font-bold text-[#FFC21A]">Standard Performance</div>
+                <div className="text-base font-bold text-[#10B981]">Standard Performance</div>
                 <div className="text-[11px] text-[var(--ink-2)] mt-1">Average CPMs, steady baseline retention.</div>
               </div>
               <div className="p-3.5 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)]">
@@ -742,7 +742,7 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
 
               return (
                 <div key={scaleFactor} className="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] space-y-2 text-left">
-                  <span className="font-mono text-[10px] font-bold text-[#FFC21A] uppercase tracking-wider block">
+                  <span className="font-mono text-[10px] font-bold text-[#10B981] uppercase tracking-wider block">
                     {scaleFactor === 1 ? 'Current Spend' : `${scaleFactor}x Monthly Scale`}
                   </span>
                   <div className="text-xl font-bold text-[var(--ink)]">{formatCurrency(scaledSpend)}</div>

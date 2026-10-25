@@ -193,7 +193,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
               CONVERTED RESULT
             </span>
             <div className="flex items-baseline gap-2">
@@ -235,7 +235,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
           </div>
           <div>
             <span className="text-white/50 block text-[9px] uppercase tracking-wider">Input</span>
-            <span className="text-[#FFC21A] font-bold">{value} {fromUnit}</span>
+            <span className="text-[#10B981] font-bold">{value} {fromUnit}</span>
           </div>
         </div>
       )}
@@ -258,7 +258,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
               onClick={() => handleApplyPreset(p)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isSelected
-                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
+                  ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs font-bold'
                   : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
               }`}
             >
@@ -270,7 +270,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
 
       <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold shrink-0">
         <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">CATEGORY:</span>
-        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px] uppercase">
+        <span className="font-bold text-[#10B981] bg-[#111113] px-2 py-0.5 rounded-full text-[10px] uppercase">
           {selectedCategory}
         </span>
       </div>
@@ -299,7 +299,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
               onClick={() => handleCategoryChange(cat.id)}
               className={`py-2 px-2 text-xs font-mono font-bold rounded-lg transition-all text-center cursor-pointer ${
                 selectedCategory === cat.id
-                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  ? 'bg-[#111113] text-[#10B981] shadow-xs'
                   : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
               }`}
             >
@@ -330,7 +330,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
               id="unit-from"
               value={fromUnit}
               onChange={(e) => setFromUnit(e.target.value)}
-              className="w-full h-11 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-sm text-[var(--ink)] focus:outline-none focus:border-[#FFC21A]"
+              className="w-full h-11 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-sm text-[var(--ink)] focus:outline-none focus:border-[#10B981]"
             >
               {currentCategoryConfig.units.map((u) => (
                 <option key={u.id} value={u.id}>{u.label}</option>
@@ -357,7 +357,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
               id="unit-to"
               value={toUnit}
               onChange={(e) => setToUnit(e.target.value)}
-              className="w-full h-11 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-sm text-[var(--ink)] focus:outline-none focus:border-[#FFC21A]"
+              className="w-full h-11 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-sm text-[var(--ink)] focus:outline-none focus:border-[#10B981]"
             >
               {currentCategoryConfig.units.map((u) => (
                 <option key={u.id} value={u.id}>{u.label}</option>
@@ -399,7 +399,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
           <div className="mt-2.5 font-mono text-xs text-[var(--ink-2)] flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="font-bold text-[var(--ink)]">{value} {fromUnit} = {metrics.roundedResult} {toUnit}</span>
             <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
-            <span className="font-bold text-[#FFC21A]">{metrics.formula}</span>
+            <span className="font-bold text-[#10B981]">{metrics.formula}</span>
           </div>
         </div>
 
@@ -458,7 +458,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
         <button
           type="button"
           onClick={handleCopyLink}
-          className="flex-1 min-h-[44px] flex items-center justify-center gap-2 text-xs font-mono font-bold bg-[#111113] text-[#FFC21A] hover:bg-[#222226] rounded-xl transition-all cursor-pointer shadow-xs"
+          className="flex-1 min-h-[44px] flex items-center justify-center gap-2 text-xs font-mono font-bold bg-[#111113] text-[#10B981] hover:bg-[#222226] rounded-xl transition-all cursor-pointer shadow-xs"
         >
           {copiedLink ? <Check size={14} /> : <Copy size={14} />}
           <span>{copiedLink ? 'Link Copied!' : 'Copy Conversion Result'}</span>
@@ -476,7 +476,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
           onClick={() => setActiveTab('matrix')}
           className={`py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
             activeTab === 'matrix'
-              ? 'bg-[#111113] text-[#FFC21A]'
+              ? 'bg-[#111113] text-[#10B981]'
               : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
           }`}
         >
@@ -487,7 +487,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
           onClick={() => setActiveTab('standards')}
           className={`py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
             activeTab === 'standards'
-              ? 'bg-[#111113] text-[#FFC21A]'
+              ? 'bg-[#111113] text-[#10B981]'
               : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
           }`}
         >

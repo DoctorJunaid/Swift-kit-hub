@@ -115,7 +115,7 @@ export const ComparePlatformFeesPage: React.FC<ComparePlatformFeesPageProps> = (
                   onClick={() => setTestPrice(preset)}
                   className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors tabular-nums cursor-pointer ${
                     testPrice === preset
-                      ? 'bg-[#111113] border-[#111113] text-[#FFC21A] shadow-xs'
+                      ? 'bg-[#111113] border-[#111113] text-[#10B981] shadow-xs'
                       : 'bg-[var(--surface)] border-[#C8C8D0] dark:border-white/25 text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs'
                   }`}
                 >

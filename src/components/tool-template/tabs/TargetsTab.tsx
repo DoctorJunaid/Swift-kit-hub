@@ -35,7 +35,7 @@ export const TargetsTab: React.FC<TargetsTabProps> = ({
           <h3 className="font-display font-bold text-base text-[var(--ink)]">Target Profit Margin</h3>
           <p className="text-xs text-[var(--ink-2)]">Never scale campaigns at $0 break-even. Protect your net profit target.</p>
         </div>
-        <div className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#111113] text-[#FFC21A]">
+        <div className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#111113] text-[#10B981]">
           {formatPercentSafe(targetMarginPercent)} Target
         </div>
       </div>
@@ -73,7 +73,7 @@ export const TargetsTab: React.FC<TargetsTabProps> = ({
             step="1"
             value={targetMarginPercent}
             onChange={(e) => onUpdateTargetMargin(parseFloat(e.target.value) || 0)}
-            className="w-full h-2 rounded-lg bg-[var(--line-strong)] accent-[#FFC21A] cursor-pointer"
+            className="w-full h-2 rounded-lg bg-[var(--line-strong)] accent-[#10B981] cursor-pointer"
             aria-valuetext={`${targetMarginPercent} percent net margin`}
           />
           <span className="font-mono text-sm font-bold text-[var(--ink)] w-12 text-right tabular-nums">

@@ -244,7 +244,7 @@ export const RobotsTxtValidatorPage: React.FC<RobotsTxtValidatorPageProps> = ({
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
               ROBOTS.TXT STATUS
             </span>
             <span className="font-mono text-xs font-bold text-white tracking-tight">
@@ -254,7 +254,7 @@ export const RobotsTxtValidatorPage: React.FC<RobotsTxtValidatorPageProps> = ({
         </div>
         <button
           onClick={handleCopy}
-          className="px-2.5 py-1 bg-[#FFC21A] text-slate-950 font-mono text-xs font-bold rounded cursor-pointer shrink-0"
+          className="px-2.5 py-1 bg-[#10B981] text-slate-950 font-mono text-xs font-bold rounded cursor-pointer shrink-0"
         >
           {isCopied ? 'COPIED' : 'COPY FILE'}
         </button>
@@ -295,7 +295,7 @@ export const RobotsTxtValidatorPage: React.FC<RobotsTxtValidatorPageProps> = ({
         <button
           type="button"
           onClick={handleCopy}
-          className="px-3 py-1.5 text-xs font-mono font-bold text-slate-950 bg-[#FFC21A] hover:bg-[#E5AC15] rounded-xl transition-all flex items-center gap-1.5 cursor-pointer"
+          className="px-3 py-1.5 text-xs font-mono font-bold text-slate-950 bg-[#10B981] hover:bg-[#E5AC15] rounded-xl transition-all flex items-center gap-1.5 cursor-pointer"
         >
           {isCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
           {isCopied ? 'Copied' : 'Copy'}
@@ -330,7 +330,7 @@ export const RobotsTxtValidatorPage: React.FC<RobotsTxtValidatorPageProps> = ({
               <div
                 key={i}
                 className={`h-5 flex items-center justify-end w-full leading-5 ${
-                  matchedLine === r.line ? 'text-[#FFC21A] font-bold' : ''
+                  matchedLine === r.line ? 'text-[#10B981] font-bold' : ''
                 } ${r.error ? 'text-[#F04438] font-bold' : ''}`}
               >
                 {r.line}
@@ -399,7 +399,7 @@ export const RobotsTxtValidatorPage: React.FC<RobotsTxtValidatorPageProps> = ({
         {/* URL Test Box */}
         <div className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--line)] space-y-4">
           <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
-            <Search className="w-3.5 h-3.5 text-[#FFC21A]" />
+            <Search className="w-3.5 h-3.5 text-[#10B981]" />
             Test Crawler Path Authorization
           </h3>
 
@@ -409,7 +409,7 @@ export const RobotsTxtValidatorPage: React.FC<RobotsTxtValidatorPageProps> = ({
               <select
                 value={testUserAgent}
                 onChange={(e) => setTestUserAgent(e.target.value)}
-                className="w-full bg-[var(--surface)] border border-[var(--line)] rounded-xl px-3 py-2 text-xs font-mono text-[var(--ink)] focus:outline-none focus:border-[#FFC21A]"
+                className="w-full bg-[var(--surface)] border border-[var(--line)] rounded-xl px-3 py-2 text-xs font-mono text-[var(--ink)] focus:outline-none focus:border-[#10B981]"
               >
                 <option value="Googlebot">Googlebot (Google Web Search)</option>
                 <option value="Bingbot">Bingbot (Microsoft Bing)</option>
@@ -426,7 +426,7 @@ export const RobotsTxtValidatorPage: React.FC<RobotsTxtValidatorPageProps> = ({
                 value={testUrl}
                 onChange={(e) => setTestUrl(e.target.value)}
                 placeholder="/admin/settings or https://example.com/page"
-                className="w-full bg-[var(--surface)] border border-[var(--line)] rounded-xl px-3 py-2 text-xs font-mono text-[var(--ink)] focus:outline-none focus:border-[#FFC21A]"
+                className="w-full bg-[var(--surface)] border border-[var(--line)] rounded-xl px-3 py-2 text-xs font-mono text-[var(--ink)] focus:outline-none focus:border-[#10B981]"
               />
             </div>
           </div>

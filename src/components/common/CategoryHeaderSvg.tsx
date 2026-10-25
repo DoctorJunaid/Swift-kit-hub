@@ -56,7 +56,7 @@ export const CategoryHeaderSvg: React.FC<CategoryHeaderSvgProps> = ({
       <svg viewBox="0 0 48 48" fill="none" className={`${className} shrink-0`} aria-hidden="true">
         <defs>
           <linearGradient id="hdrEcomRibbon" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FEF08A" />
+            <stop offset="0%" stopColor="#A7F3D0" />
             <stop offset="50%" stopColor="#FACC15" />
             <stop offset="100%" stopColor="#CA8A04" />
           </linearGradient>
@@ -239,7 +239,7 @@ export const CategoryHeaderSvg: React.FC<CategoryHeaderSvgProps> = ({
       <svg viewBox="0 0 48 48" fill="none" className={`${className} shrink-0`} aria-hidden="true">
         <defs>
           <linearGradient id="hdrPenGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FEF08A" />
+            <stop offset="0%" stopColor="#A7F3D0" />
             <stop offset="50%" stopColor="#FACC15" />
             <stop offset="100%" stopColor="#CA8A04" />
           </linearGradient>

@@ -372,7 +372,7 @@ export const MetaTagGeneratorPage: React.FC<MetaTagGeneratorPageProps> = ({
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
               META TAG BUILDER
             </span>
             <span className="font-mono text-xs font-bold text-white tracking-tight">
@@ -382,7 +382,7 @@ export const MetaTagGeneratorPage: React.FC<MetaTagGeneratorPageProps> = ({
         </div>
         <button
           onClick={handleCopyHtml}
-          className="px-2.5 py-1 bg-[#FFC21A] text-slate-950 font-mono text-xs font-bold rounded cursor-pointer shrink-0"
+          className="px-2.5 py-1 bg-[#10B981] text-slate-950 font-mono text-xs font-bold rounded cursor-pointer shrink-0"
         >
           {copiedHtml ? 'COPIED' : 'COPY TAGS'}
         </button>

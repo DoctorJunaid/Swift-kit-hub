@@ -219,7 +219,7 @@ https://swiftkithub.com/percentage-calculator`);
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
               {activeTab === 'validator' ? 'SITEMAP AUDIT' : 'SITEMAP BUILDER'}
             </span>
             <span className="font-mono text-xs font-bold text-white tracking-tight">
@@ -231,7 +231,7 @@ https://swiftkithub.com/percentage-calculator`);
         </div>
         <button
           onClick={handleCopyXml}
-          className="px-2.5 py-1 bg-[#FFC21A] text-slate-950 font-mono text-xs font-bold rounded cursor-pointer shrink-0"
+          className="px-2.5 py-1 bg-[#10B981] text-slate-950 font-mono text-xs font-bold rounded cursor-pointer shrink-0"
         >
           {copiedCode ? 'COPIED' : 'COPY XML'}
         </button>
@@ -247,7 +247,7 @@ https://swiftkithub.com/percentage-calculator`);
           onClick={() => setActiveTab('validator')}
           className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-2 ${
             activeTab === 'validator'
-              ? 'bg-[#FFC21A] text-slate-950 shadow-sm'
+              ? 'bg-[#10B981] text-slate-950 shadow-sm'
               : 'bg-[var(--surface-2)] text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)]'
           }`}
         >
@@ -259,7 +259,7 @@ https://swiftkithub.com/percentage-calculator`);
           onClick={() => setActiveTab('builder')}
           className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-2 ${
             activeTab === 'builder'
-              ? 'bg-[#FFC21A] text-slate-950 shadow-sm'
+              ? 'bg-[#10B981] text-slate-950 shadow-sm'
               : 'bg-[var(--surface-2)] text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)]'
           }`}
         >
@@ -273,7 +273,7 @@ https://swiftkithub.com/percentage-calculator`);
         onClick={handleLoadSample}
         className="px-3.5 py-1.5 text-xs font-mono font-bold text-[var(--ink)] bg-[var(--surface-2)] hover:bg-[var(--line)] border border-[var(--line)] rounded-xl transition-all flex items-center gap-1.5 cursor-pointer"
       >
-        <Upload className="w-3.5 h-3.5 text-[#FFC21A]" />
+        <Upload className="w-3.5 h-3.5 text-[#10B981]" />
         Load Sample Sitemap
       </button>
     </div>
@@ -297,7 +297,7 @@ https://swiftkithub.com/percentage-calculator`);
               value={xmlInput}
               onChange={(e) => setXmlInput(e.target.value)}
               placeholder="Paste raw sitemap.xml source here (e.g. <?xml version='1.0' encoding='UTF-8'?>...)"
-              className="w-full h-80 px-4 py-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] font-mono text-xs text-[var(--ink)] focus:outline-none focus:border-[#FFC21A] transition-all resize-y"
+              className="w-full h-80 px-4 py-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] font-mono text-xs text-[var(--ink)] focus:outline-none focus:border-[#10B981] transition-all resize-y"
             />
           </div>
         ) : (
@@ -306,7 +306,7 @@ https://swiftkithub.com/percentage-calculator`);
               value={rawUrlsInput}
               onChange={(e) => setRawUrlsInput(e.target.value)}
               placeholder={"https://example.com/\nhttps://example.com/about\nhttps://example.com/pricing"}
-              className="w-full h-80 px-4 py-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] font-mono text-xs text-[var(--ink)] focus:outline-none focus:border-[#FFC21A] transition-all resize-y"
+              className="w-full h-80 px-4 py-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] font-mono text-xs text-[var(--ink)] focus:outline-none focus:border-[#10B981] transition-all resize-y"
             />
           </div>
         )}
@@ -324,7 +324,7 @@ https://swiftkithub.com/percentage-calculator`);
           <div className="flex items-center gap-2">
             <button
               onClick={handleCopyXml}
-              className="px-2.5 py-1 text-xs font-mono font-bold text-slate-900 bg-[#FFC21A] hover:bg-[#E5AC15] rounded-lg transition-all flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1 text-xs font-mono font-bold text-slate-900 bg-[#10B981] hover:bg-[#E5AC15] rounded-lg transition-all flex items-center gap-1 cursor-pointer"
             >
               {copiedCode ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               {copiedCode ? 'Copied' : 'Copy'}

@@ -254,7 +254,7 @@ export const MetaAdsProfitCalculatorPage: React.FC<MetaAdsProfitCalculatorPagePr
     profitColor = 'text-[#12B76A]';
     statusText = 'Profitable Campaign';
   } else if (isBreakEven) {
-    profitColor = 'text-[#FFC21A]';
+    profitColor = 'text-[#10B981]';
     statusText = 'Break-Even';
   }
 
@@ -656,7 +656,7 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
         <button
           type="button"
           onClick={handleCopyBrief}
-          className="flex-1 min-h-[44px] px-5 rounded-full bg-[#FFC21A] hover:bg-white text-[#14120A] border border-[#E5CE52] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="flex-1 min-h-[44px] px-5 rounded-full bg-[#10B981] hover:bg-white text-[#14120A] border border-[#10B981] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           {copiedBrief ? <Check className="w-4 h-4 text-[#14120A]" /> : <Copy className="w-4 h-4 text-[#14120A]" />}
           <span>{copiedBrief ? 'Executive Brief Copied!' : 'Copy Executive Brief'}</span>
@@ -696,7 +696,7 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
               NET PROFIT
             </span>
             <div className="flex items-baseline gap-2">
@@ -716,14 +716,14 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
               Realized <strong className="text-white font-bold">{formatMultiplier(metrics.realizedRoas)}</strong>
             </span>
             <span className="text-[10px] text-white/60">
-              POAS <strong className="text-[#FFC21A] font-bold">{formatMultiplier(metrics.poas)}</strong>
+              POAS <strong className="text-[#10B981] font-bold">{formatMultiplier(metrics.poas)}</strong>
             </span>
           </div>
 
           <button
             type="button"
             onClick={() => setIsHudExpanded(!isHudExpanded)}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#FFC21A] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#10B981] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             aria-label="Toggle mobile KPI sheet"
           >
             {isHudExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -734,22 +734,22 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
       {isHudExpanded && (
         <div className="p-3 bg-[#18181B] border-t border-white/10 grid grid-cols-2 gap-2 text-left animate-in slide-in-from-top-2 duration-150">
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Break-Even ROAS</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Break-Even ROAS</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatMultiplier(metrics.breakEvenRoas)}</span>
             <span className="font-mono text-[10px] text-white/60">Survival floor</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Realized ROAS</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Realized ROAS</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatMultiplier(metrics.realizedRoas)}</span>
             <span className="font-mono text-[10px] text-white/60">True ad return</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Realized CPA</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Realized CPA</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatCurrency(metrics.realizedCpa, currencySymbol)}</span>
             <span className="font-mono text-[10px] text-white/60">Kill: {formatCurrency(metrics.breakEvenCpa, currencySymbol)}</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">True POAS</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">True POAS</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatMultiplier(metrics.poas)}</span>
             <span className="font-mono text-[10px] text-white/60">Margin deposit</span>
           </div>
@@ -774,12 +774,12 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
               onClick={() => handleApplyPreset(p)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isSelected
-                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
+                  ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs font-bold'
                   : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
               }`}
             >
               <span>{p.name}</span>
-              <span className={`text-[10px] font-mono ${isSelected ? 'text-[#FFC21A]/80' : 'text-[var(--ink-3)]'}`}>
+              <span className={`text-[10px] font-mono ${isSelected ? 'text-[#10B981]/80' : 'text-[var(--ink-3)]'}`}>
                 (${p.cpm} CPM)
               </span>
             </button>
@@ -789,7 +789,7 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
 
       <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold shrink-0">
         <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">ATTRIBUTION:</span>
-        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+        <span className="font-bold text-[#10B981] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
           −{attributionDiscount}% Haircut
         </span>
       </div>
@@ -816,7 +816,7 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full font-mono text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                 isActive
-                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  ? 'bg-[#111113] text-[#10B981] shadow-xs'
                   : 'text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-white/40'
               }`}
             >
@@ -882,7 +882,7 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
         {activeTab === 'attribution' && (
           <div className="space-y-4 font-mono text-xs sm:text-sm">
             <div className="p-4 rounded-[16px] bg-[#111113] text-white space-y-2">
-              <span className="font-mono text-[10px] uppercase font-bold text-[#FFC21A] block">
+              <span className="font-mono text-[10px] uppercase font-bold text-[#10B981] block">
                 META VIEW-THROUGH ATTRIBUTION ANALYSIS
               </span>
               <p className="font-sans text-xs sm:text-sm text-white/80 leading-relaxed">
@@ -936,9 +936,9 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
                     });
 
                     return (
-                      <tr key={multiplier} className={isCurrent ? 'bg-[#FFC21A]/10 font-bold' : 'hover:bg-white/40'}>
+                      <tr key={multiplier} className={isCurrent ? 'bg-[#10B981]/10 font-bold' : 'hover:bg-white/40'}>
                         <td className="py-2.5 px-3 font-bold text-[var(--ink)] whitespace-nowrap">
-                          {formatCurrency(spend, currencySymbol)} {isCurrent && <span className="text-[#14120A] bg-[#FFC21A] text-[10px] px-1.5 py-0.5 rounded ml-1 font-mono">Current</span>}
+                          {formatCurrency(spend, currencySymbol)} {isCurrent && <span className="text-[#14120A] bg-[#10B981] text-[10px] px-1.5 py-0.5 rounded ml-1 font-mono">Current</span>}
                         </td>
                         {roasCols.map((val, idx) => (
                           <td
@@ -969,7 +969,7 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
 
               return (
                 <div key={scaleFactor} className="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] space-y-2 text-left">
-                  <span className="font-mono text-[10px] font-bold text-[#FFC21A] uppercase tracking-wider block">
+                  <span className="font-mono text-[10px] font-bold text-[#10B981] uppercase tracking-wider block">
                     {scaleFactor === 1 ? 'Current Spend' : `${scaleFactor}x Monthly Scale`}
                   </span>
                   <div className="text-xl font-bold text-[var(--ink)]">{formatCurrency(scaledSpend, currencySymbol)} Ad Spend</div>

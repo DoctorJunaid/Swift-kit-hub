@@ -59,13 +59,13 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
                   {feeScheduleTable.map((fee, idx) => (
                     <tr
                       key={idx}
-                      className="group/fee hover:bg-[#FFC21A] transition-colors duration-150"
+                      className="group/fee hover:bg-[#10B981] transition-colors duration-150"
                     >
                       <td className="py-4 px-4 sm:px-6 font-display font-bold text-[var(--ink)] group-hover/fee:text-[#14120A]">
                         {fee.feeType}
                       </td>
                       <td className="py-4 px-4 sm:px-6 font-mono text-xs font-bold text-[var(--ink)] group-hover/fee:text-[#14120A] tabular-nums">
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#FFC21A]/15 text-[var(--ink)] group-hover/fee:bg-[#14120A] group-hover/fee:text-[#FFC21A] font-mono text-xs font-bold tabular-nums transition-colors">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#10B981]/15 text-[var(--ink)] group-hover/fee:bg-[#14120A] group-hover/fee:text-[#10B981] font-mono text-xs font-bold tabular-nums transition-colors">
                           {fee.rate2026}
                         </span>
                       </td>
@@ -147,7 +147,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
                   className="p-5 rounded-[18px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between text-left"
                 >
                   <div>
-                    <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[#111113] inline-block px-2.5 py-0.5 rounded mb-3">
+                    <div className="font-mono text-xs font-bold text-[#10B981] bg-[#111113] inline-block px-2.5 py-0.5 rounded mb-3">
                       STEP 0{step.stepNumber}
                     </div>
                     <h3 className="font-display font-bold text-[16px] text-[var(--ink)] mb-1.5">
@@ -189,7 +189,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
                 className="p-5 rounded-[18px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between text-left"
               >
                 <div>
-                  <div className="font-mono text-[10px] font-bold text-[#FFC21A] bg-[#111113] inline-block px-2.5 py-0.5 rounded mb-3">
+                  <div className="font-mono text-[10px] font-bold text-[#10B981] bg-[#111113] inline-block px-2.5 py-0.5 rounded mb-3">
                     TACTIC 0{idx + 1}
                   </div>
                   <h3 className="font-display font-bold text-[16px] text-[var(--ink)] mb-2">
@@ -264,7 +264,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 pb-3 border-b border-[var(--line)]">
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-2)] mb-1">
-              <Layers className="w-3.5 h-3.5 text-[#FFC21A]" />
+              <Layers className="w-3.5 h-3.5 text-[#10B981]" />
               <span>CONTEXTUAL UTILITY SUITES</span>
             </div>
             <h2 className="font-display font-bold text-xl sm:text-2xl text-[var(--ink)] tracking-[-0.035em]">
@@ -287,7 +287,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
               <a
                 key={related.slug}
                 href={related.path}
-                className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-[18px] bg-[var(--surface)] hover:bg-[#FFC21A] text-[var(--ink)] hover:text-[#14120A] border border-[var(--line)] hover:border-[#E5CE52] shadow-2xs transition-colors duration-200 min-h-[140px]"
+                className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-[18px] bg-[var(--surface)] hover:bg-[#10B981] text-[var(--ink)] hover:text-[#14120A] border border-[var(--line)] hover:border-[#10B981] shadow-2xs transition-colors duration-200 min-h-[140px]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">

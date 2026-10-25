@@ -140,7 +140,7 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
               {mode === 'percentage-of' ? 'CALCULATED RESULT' : 'PERCENTAGE VALUE'}
             </span>
             <div className="flex items-baseline gap-2">
@@ -152,7 +152,7 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
                   ? 'bg-[#F04438]/20 text-[#F04438]'
                   : isPositiveChange
                   ? 'bg-[#12B76A]/20 text-[#12B76A]'
-                  : 'bg-[#FFC21A]/20 text-[#FFC21A]'
+                  : 'bg-[#10B981]/20 text-[#10B981]'
               }`}>
                 {mode === 'increase-decrease' ? (metrics.percentChange >= 0 ? '+Growth' : '-Drop') : 'Exact'}
               </span>
@@ -188,7 +188,7 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
           </div>
           <div>
             <span className="text-white/50 block text-[9px] uppercase tracking-wider">Multiplier</span>
-            <span className="text-[#FFC21A] font-bold">{metrics.multiplier}x</span>
+            <span className="text-[#10B981] font-bold">{metrics.multiplier}x</span>
           </div>
         </div>
       )}
@@ -211,7 +211,7 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
               onClick={() => handleApplyPreset(p)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isSelected
-                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
+                  ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs font-bold'
                   : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
               }`}
             >
@@ -223,7 +223,7 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
 
       <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold shrink-0">
         <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">CONTEXT:</span>
-        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+        <span className="font-bold text-[#10B981] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
           {PERCENT_PRESETS.find((p) => p.id === activePreset)?.context || 'Everyday Math'}
         </span>
       </div>
@@ -250,7 +250,7 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
             onClick={() => setMode('percentage-of')}
             className={`py-2 px-2.5 text-xs font-mono font-bold rounded-lg transition-all text-center cursor-pointer ${
               mode === 'percentage-of'
-                ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                ? 'bg-[#111113] text-[#10B981] shadow-xs'
                 : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
             }`}
           >
@@ -261,7 +261,7 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
             onClick={() => setMode('is-what-percentage')}
             className={`py-2 px-2.5 text-xs font-mono font-bold rounded-lg transition-all text-center cursor-pointer ${
               mode === 'is-what-percentage'
-                ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                ? 'bg-[#111113] text-[#10B981] shadow-xs'
                 : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
             }`}
           >
@@ -272,7 +272,7 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
             onClick={() => setMode('increase-decrease')}
             className={`py-2 px-2.5 text-xs font-mono font-bold rounded-lg transition-all text-center cursor-pointer ${
               mode === 'increase-decrease'
-                ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                ? 'bg-[#111113] text-[#10B981] shadow-xs'
                 : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
             }`}
           >
@@ -283,7 +283,7 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
             onClick={() => setMode('percentage-difference')}
             className={`py-2 px-2.5 text-xs font-mono font-bold rounded-lg transition-all text-center cursor-pointer ${
               mode === 'percentage-difference'
-                ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                ? 'bg-[#111113] text-[#10B981] shadow-xs'
                 : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
             }`}
           >
@@ -436,7 +436,7 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
         <button
           type="button"
           onClick={handleCopyLink}
-          className="flex-1 min-h-[44px] flex items-center justify-center gap-2 text-xs font-mono font-bold bg-[#111113] text-[#FFC21A] hover:bg-[#222226] rounded-xl transition-all cursor-pointer shadow-xs"
+          className="flex-1 min-h-[44px] flex items-center justify-center gap-2 text-xs font-mono font-bold bg-[#111113] text-[#10B981] hover:bg-[#222226] rounded-xl transition-all cursor-pointer shadow-xs"
         >
           {copiedLink ? <Check size={14} /> : <Copy size={14} />}
           <span>{copiedLink ? 'Link Copied!' : 'Copy Scenario Link'}</span>
@@ -454,7 +454,7 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
           onClick={() => setActiveTab('matrix')}
           className={`py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
             activeTab === 'matrix'
-              ? 'bg-[#111113] text-[#FFC21A]'
+              ? 'bg-[#111113] text-[#10B981]'
               : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
           }`}
         >
@@ -465,7 +465,7 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
           onClick={() => setActiveTab('formulas')}
           className={`py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
             activeTab === 'formulas'
-              ? 'bg-[#111113] text-[#FFC21A]'
+              ? 'bg-[#111113] text-[#10B981]'
               : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
           }`}
         >

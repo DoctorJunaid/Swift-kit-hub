@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
         {/* Top Workbench Status Banner */}
         <div className="p-5 sm:p-7 rounded-[24px] bg-[#1B1B1F] border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 mb-10 sm:mb-14">
           <div className="flex items-center gap-4">
-            <div className="w-11 h-11 rounded-2xl bg-[#FFC21A] text-[#14120A] flex items-center justify-center shrink-0 font-display font-extrabold text-lg shadow-sm">
+            <div className="w-11 h-11 rounded-2xl bg-[#10B981] text-[#14120A] flex items-center justify-center shrink-0 font-display font-extrabold text-lg shadow-sm">
               <Zap className="w-5 h-5 fill-[#14120A]" />
             </div>
             <div>
@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0">
             <a
               href="/tools"
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full bg-[#FFC21A] hover:bg-[#FFB300] text-[#14120A] font-display font-bold text-xs transition-colors"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full bg-[#10B981] hover:bg-[#059669] text-[#14120A] font-display font-bold text-xs transition-colors"
             >
               <span>All 72 Tools</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -66,7 +66,7 @@ export const Footer: React.FC = () => {
               type="button"
               onClick={() => toggleCol('core')}
               aria-expanded={openMobileCol === 'core'}
-              className="w-full min-h-[52px] py-3 flex items-center justify-between text-left font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#FFC21A] cursor-pointer"
+              className="w-full min-h-[52px] py-3 flex items-center justify-between text-left font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#10B981] cursor-pointer"
             >
               <span>Core ROAS &amp; Profit</span>
               <ChevronDown
@@ -88,7 +88,7 @@ export const Footer: React.FC = () => {
                   </li>
                 ))}
                 <li>
-                  <a href="/tools" className="block py-1 text-[#FFC21A] font-medium">
+                  <a href="/tools" className="block py-1 text-[#10B981] font-medium">
                     Full Tool Directory →
                   </a>
                 </li>
@@ -204,7 +204,7 @@ export const Footer: React.FC = () => {
         <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-5 gap-8 mb-14">
           {/* Col 1: Core ROAS & Profit */}
           <div>
-            <h3 className="font-mono text-[11px] font-semibold text-[#FFC21A] uppercase tracking-[0.08em] mb-4">
+            <h3 className="font-mono text-[11px] font-semibold text-[#10B981] uppercase tracking-[0.08em] mb-4">
               Core ROAS &amp; Profit
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
@@ -219,7 +219,7 @@ export const Footer: React.FC = () => {
                 </li>
               ))}
               <li>
-                <a href="/tools" className="text-[#FFC21A] hover:underline font-medium">
+                <a href="/tools" className="text-[#10B981] hover:underline font-medium">
                   Full Tool Directory →
                 </a>
               </li>
@@ -340,7 +340,7 @@ export const Footer: React.FC = () => {
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full bg-white/10 hover:bg-[#FFC21A] text-white hover:text-[#14120A] font-mono text-[11px] font-semibold transition-colors cursor-pointer ml-1"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full bg-white/10 hover:bg-[#10B981] text-white hover:text-[#14120A] font-mono text-[11px] font-semibold transition-colors cursor-pointer ml-1"
             >
               <span>Top</span>
               <ArrowUp className="w-3.5 h-3.5" />

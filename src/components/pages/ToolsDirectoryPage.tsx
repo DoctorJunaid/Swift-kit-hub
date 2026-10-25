@@ -230,7 +230,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                   animate={{ pathLength: 1 }}
                   transition={{ duration: 0.7, delay: 0.25, ease: 'easeOut' }}
                   d="M4 11.5C58 4.5 148 3.5 216 10.5"
-                  stroke="#FFC21A"
+                  stroke="#10B981"
                   strokeWidth="6"
                   strokeLinecap="round"
                 />
@@ -258,7 +258,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 
           {/* Executive 4-Stat Scorecard */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8 w-full max-w-4xl text-left">
-            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
+            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#10B981]/50 transition-colors">
               <span className="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">
                 TOTAL UTILITIES
               </span>
@@ -270,7 +270,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               <p className="text-[11px] text-[var(--ink-2)] mt-1">Across 10 curated suites</p>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
+            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#10B981]/50 transition-colors">
               <span className="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">
                 LIVE CALCULATORS
               </span>
@@ -282,7 +282,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               <p className="text-[11px] text-[var(--ink-2)] mt-1">199/199 math tests pass</p>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
+            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#10B981]/50 transition-colors">
               <span className="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">
                 PRIVACY STANDARD
               </span>
@@ -294,7 +294,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               <p className="text-[11px] text-[var(--ink-2)] mt-1">0 KB cloud payload</p>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
+            <div className="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#10B981]/50 transition-colors">
               <span className="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">
                 PLATFORM PRESETS
               </span>
@@ -318,13 +318,13 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             {/* Search Input */}
             <div className="relative flex-1 max-w-lg">
-              <Search className="w-4 h-4 text-[#FFC21A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#10B981] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search 72 tools by name, formula, or platform (e.g. ROAS, Shopify, PDF)..."
-                className="w-full h-11 pl-10 pr-9 bg-[var(--surface-2)] border border-[var(--line)] rounded-full sm:rounded-[14px] text-xs sm:text-sm text-[var(--ink)] placeholder-[var(--ink-3)] focus:bg-[var(--surface)] focus:outline-none focus:border-[#FFC21A] transition-all font-sans"
+                className="w-full h-11 pl-10 pr-9 bg-[var(--surface-2)] border border-[var(--line)] rounded-full sm:rounded-[14px] text-xs sm:text-sm text-[var(--ink)] placeholder-[var(--ink-3)] focus:bg-[var(--surface)] focus:outline-none focus:border-[#10B981] transition-all font-sans"
               />
               {searchQuery && (
                 <button
@@ -347,7 +347,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                   onClick={() => setStatusFilter('all')}
                   className={`px-3 py-1.5 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer ${
                     statusFilter === 'all'
-                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      ? 'bg-[#111113] text-[#10B981] shadow-xs'
                       : 'text-[var(--ink)] hover:text-[var(--ink)] hover:bg-[var(--surface)]'
                   }`}
                 >
@@ -358,7 +358,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                   onClick={() => setStatusFilter('live')}
                   className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer ${
                     statusFilter === 'live'
-                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      ? 'bg-[#111113] text-[#10B981] shadow-xs'
                       : 'text-[var(--ink)] hover:text-[var(--ink)] hover:bg-[var(--surface)]'
                   }`}
                 >
@@ -369,7 +369,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                   onClick={() => setStatusFilter('coming-soon')}
                   className={`px-3 py-1.5 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer ${
                     statusFilter === 'coming-soon'
-                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      ? 'bg-[#111113] text-[#10B981] shadow-xs'
                       : 'text-[var(--ink)] hover:text-[var(--ink)] hover:bg-[var(--surface)]'
                   }`}
                 >
@@ -379,7 +379,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 
               {/* Sort Dropdown */}
               <div className="inline-flex items-center gap-1.5 bg-[var(--surface-2)] px-3 py-1.5 rounded-full border border-[#C8C8D0] dark:border-white/25 text-xs">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#FFC21A]" />
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#10B981]" />
                 <label htmlFor="directory-sort" className="font-mono text-[10px] uppercase text-[var(--ink-3)] font-bold">
                   Sort:
                 </label>
@@ -404,7 +404,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                   onClick={() => setViewMode('suites')}
                   className={`px-3 py-1 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     viewMode === 'suites'
-                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      ? 'bg-[#111113] text-[#10B981] shadow-xs'
                       : 'text-[var(--ink)] hover:bg-[var(--surface)]'
                   }`}
                   title="Curated Bento Suites View"
@@ -417,7 +417,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                   onClick={() => setViewMode('grid')}
                   className={`px-3 py-1 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     viewMode === 'grid'
-                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      ? 'bg-[#111113] text-[#10B981] shadow-xs'
                       : 'text-[var(--ink)] hover:bg-[var(--surface)]'
                   }`}
                   title="Individual Multicolor Cards Grid"
@@ -430,7 +430,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                   onClick={() => setViewMode('grouped')}
                   className={`px-3 py-1 rounded-full font-mono text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     viewMode === 'grouped'
-                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      ? 'bg-[#111113] text-[#10B981] shadow-xs'
                       : 'text-[var(--ink)] hover:bg-[var(--surface)]'
                   }`}
                   title="Grouped by Category Sections"
@@ -452,12 +452,12 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               }}
               className={`shrink-0 min-h-[38px] h-[38px] px-3.5 rounded-full inline-flex items-center gap-2 text-xs font-bold leading-none transition-all cursor-pointer ${
                 selectedCategory === 'all'
-                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs'
+                  ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs'
                   : 'bg-[var(--surface)] text-[var(--ink)] hover:text-[#111113] hover:border-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 shadow-2xs'
               }`}
             >
               <span>All Suites</span>
-              <span className={`font-mono text-[10px] px-2 py-0.5 rounded-full font-bold ${selectedCategory === 'all' ? 'bg-[#FFC21A]/20 text-[#FFC21A]' : 'bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--line)]'}`}>
+              <span className={`font-mono text-[10px] px-2 py-0.5 rounded-full font-bold ${selectedCategory === 'all' ? 'bg-[#10B981]/20 text-[#10B981]' : 'bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--line)]'}`}>
                 {totalCount}
               </span>
             </button>
@@ -476,7 +476,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                   }}
                   className={`shrink-0 min-h-[38px] h-[38px] px-3.5 rounded-full inline-flex items-center gap-2 text-xs font-bold leading-none transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs'
+                      ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs'
                       : 'bg-[var(--surface)] text-[var(--ink)] hover:text-[#111113] hover:border-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 shadow-2xs'
                   }`}
                 >
@@ -485,7 +485,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                     style={{ background: `linear-gradient(135deg, ${palette.from}, ${palette.to})` }}
                   />
                   <span>{palette.shortName}</span>
-                  <span className={`font-mono text-[10px] px-2 py-0.5 rounded-full font-bold ${isSelected ? 'bg-[#FFC21A]/20 text-[#FFC21A]' : 'bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--line)]'}`}>
+                  <span className={`font-mono text-[10px] px-2 py-0.5 rounded-full font-bold ${isSelected ? 'bg-[#10B981]/20 text-[#10B981]' : 'bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--line)]'}`}>
                     {toolCount}
                   </span>
                 </button>
@@ -528,7 +528,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         {filteredTools.length === 0 ? (
           <div className="bg-[var(--surface)] rounded-[24px] border border-[var(--line)] p-12 text-center max-w-lg mx-auto shadow-card">
-            <div className="w-12 h-12 rounded-full bg-[var(--surface-2)] flex items-center justify-center mx-auto mb-4 text-[#FFC21A]">
+            <div className="w-12 h-12 rounded-full bg-[var(--surface-2)] flex items-center justify-center mx-auto mb-4 text-[#10B981]">
               <Search className="w-6 h-6" />
             </div>
             <h3 className="font-display font-bold text-lg text-[var(--ink)] mb-1">No matching tools found</h3>
@@ -560,7 +560,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
-                className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#10B981] transition-colors cursor-pointer"
               >
                 <span>Switch to 72 individual cards view →</span>
               </button>
@@ -633,7 +633,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 
                     <a
                       href={cat.path}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] transition-colors shrink-0 self-start sm:self-end"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#10B981] transition-colors shrink-0 self-start sm:self-end"
                     >
                       <span>Explore Suite Hub</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -699,7 +699,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
               <div className="p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
                 <div>
-                  <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[#111113] inline-block px-2.5 py-0.5 rounded-full mb-3">
+                  <div className="font-mono text-xs font-bold text-[#10B981] bg-[#111113] inline-block px-2.5 py-0.5 rounded-full mb-3">
                     01 OPEN
                   </div>
                   <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
@@ -713,7 +713,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 
               <div className="p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
                 <div>
-                  <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[#111113] inline-block px-2.5 py-0.5 rounded-full mb-3">
+                  <div className="font-mono text-xs font-bold text-[#10B981] bg-[#111113] inline-block px-2.5 py-0.5 rounded-full mb-3">
                     02 INPUT
                   </div>
                   <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
@@ -727,7 +727,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 
               <div className="p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
                 <div>
-                  <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[#111113] inline-block px-2.5 py-0.5 rounded-full mb-3">
+                  <div className="font-mono text-xs font-bold text-[#10B981] bg-[#111113] inline-block px-2.5 py-0.5 rounded-full mb-3">
                     03 AUDIT
                   </div>
                   <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
@@ -763,7 +763,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               </div>
 
               <div className="p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#FFC21A]/20 text-[#D97706] dark:text-[#FFC21A] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-full bg-[#10B981]/20 text-[#D97706] dark:text-[#10B981] flex items-center justify-center shrink-0">
                   <Share2 className="w-4 h-4" />
                 </div>
                 <div>
@@ -779,7 +779,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
             <div className="rounded-[24px] bg-[#111113] text-white p-6 sm:p-7 border border-white/10 shadow-2xl">
               <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-[#FFC21A]" />
+                  <Terminal className="w-4 h-4 text-[#10B981]" />
                   <span className="font-mono text-xs font-bold uppercase tracking-wider">
                     BROWSER SANDBOX INSPECTOR
                   </span>
@@ -792,7 +792,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               <div className="space-y-3 font-mono text-xs">
                 <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
                   <span className="text-white/70">Execution Engine</span>
-                  <span className="text-[#FFC21A] font-bold text-right">V8 / WebAssembly Local</span>
+                  <span className="text-[#10B981] font-bold text-right">V8 / WebAssembly Local</span>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
@@ -807,7 +807,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 
                 <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
                   <span className="text-white/70">Platform Fee Presets</span>
-                  <span className="text-[#FFC21A] font-bold text-right">2026 Merchant Terms</span>
+                  <span className="text-[#10B981] font-bold text-right">2026 Merchant Terms</span>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
@@ -818,7 +818,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 
               <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
                 <span>Latency: &lt; 16ms</span>
-                <span className="text-[#FFC21A] font-semibold">Zero-Log Architecture</span>
+                <span className="text-[#10B981] font-semibold">Zero-Log Architecture</span>
               </div>
             </div>
           </div>
@@ -875,7 +875,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
         <div className="mt-16 pt-12 border-t border-[var(--line)] space-y-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Column 1: Brand & Deterministic Methodology */}
-            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
+            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#10B981]/50 transition-colors">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">
@@ -893,14 +893,14 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 
               <div className="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
                 <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">01</div>
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#10B981] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">01</div>
                   <div>
                     <span className="font-bold text-[var(--ink)] block">Exact Cent Reconciled</span>
                     <span className="text-[11px] text-[var(--ink-2)] font-sans">Gateway fixed fees, referral tiers, affiliate rev-shares &amp; return drag</span>
                   </div>
                 </div>
                 <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">02</div>
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#10B981] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">02</div>
                   <div>
                     <span className="font-bold text-[var(--ink)] block">Zero Fluff Formulas</span>
                     <span className="text-[11px] text-[var(--ink-2)] font-sans">No naive <code className="px-1 py-0.2 bg-[var(--surface)] rounded border border-[var(--line)]">1 ÷ Margin</code> shortcuts; real landed economics</span>
@@ -910,7 +910,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
             </article>
 
             {/* Column 2: Regional & Multi-Jurisdiction Fee Coverage */}
-            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
+            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#10B981]/50 transition-colors">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">
@@ -928,14 +928,14 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 
               <div className="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
                 <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">US</div>
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#10B981] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">US</div>
                   <div>
                     <span className="font-bold text-[var(--ink)] block">US Marketplace Schedules</span>
                     <span className="text-[11px] text-[var(--ink-2)] font-sans">TikTok Shop US 6.0% referral tier, Shopify Payments 2.9% + $0.30</span>
                   </div>
                 </div>
                 <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">EU</div>
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#10B981] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">EU</div>
                   <div>
                     <span className="font-bold text-[var(--ink)] block">UK &amp; EU VAT Isolation</span>
                     <span className="text-[11px] text-[var(--ink-2)] font-sans">TikTok Shop UK 5–9%, 20% VAT net margin, Etsy regulatory fees</span>
@@ -945,13 +945,13 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
             </article>
 
             {/* Column 3: Direct Formula & Verification Guarantee */}
-            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#FFC21A]/50 transition-colors">
+            <article className="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:border-[#10B981]/50 transition-colors">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">
                     199 UNIT TESTS PASS
                   </span>
-                  <span className="font-mono text-[10px] text-[#FFC21A] font-bold">&lt; 16MS</span>
+                  <span className="font-mono text-[10px] text-[#10B981] font-bold">&lt; 16MS</span>
                 </div>
                 <h3 className="font-display font-bold text-xl text-[var(--ink)] tracking-tight mb-2">
                   Built for Direct Tool Discovery &amp; Instant Permalinks
@@ -963,14 +963,14 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 
               <div className="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
                 <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">01</div>
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#10B981] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">01</div>
                   <div>
                     <span className="font-bold text-[var(--ink)] block">Sub-16ms Execution</span>
                     <span className="text-[11px] text-[var(--ink-2)] font-sans">100% in-browser 64-bit IEEE 754 precision math</span>
                   </div>
                 </div>
                 <div className="p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-start gap-2.5">
-                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#FFC21A] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">02</div>
+                  <div className="w-5 h-5 rounded-md bg-[#111113] text-[#10B981] flex items-center justify-center shrink-0 font-bold text-[10px] mt-0.5">02</div>
                   <div>
                     <span className="font-bold text-[var(--ink)] block">1-Click Shareable Links</span>
                     <span className="text-[11px] text-[var(--ink-2)] font-sans">Stateless URL parameters preserve entire scenario state</span>
@@ -999,7 +999,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               </div>
               <a
                 href="/tools"
-                className="font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] inline-flex items-center gap-1.5 transition-colors self-start sm:self-auto px-3.5 py-2 rounded-full bg-[var(--surface-2)] border border-[var(--line)] hover:border-[var(--ink)]"
+                className="font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#10B981] inline-flex items-center gap-1.5 transition-colors self-start sm:self-auto px-3.5 py-2 rounded-full bg-[var(--surface-2)] border border-[var(--line)] hover:border-[var(--ink)]"
               >
                 <span>Full 72-Tool Sitemap</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -1155,7 +1155,7 @@ const HighEndMultiColorToolCard: React.FC<HighEndMultiColorToolCardProps> = ({
   const rankFormatted = String(rank).padStart(2, '0');
 
   return (
-    <article className="group/card relative rounded-[22px] bg-[var(--surface)] border border-[var(--line)] hover:border-[#FFC21A]/70 flex flex-col justify-between overflow-hidden shadow-card hover:shadow-[0_22px_45px_-12px_rgba(0,0,0,0.18)] transition-all duration-300 ease-[var(--ease-out)] hover:-translate-y-1.5 min-h-[320px]">
+    <article className="group/card relative rounded-[22px] bg-[var(--surface)] border border-[var(--line)] hover:border-[#10B981]/70 flex flex-col justify-between overflow-hidden shadow-card hover:shadow-[0_22px_45px_-12px_rgba(0,0,0,0.18)] transition-all duration-300 ease-[var(--ease-out)] hover:-translate-y-1.5 min-h-[320px]">
       {/* Top Multi-Color Gradient Banner with 3D Icon & Category Eyebrow */}
       <div
         className="relative p-4 sm:p-5 text-white overflow-hidden transition-all duration-300"
@@ -1216,7 +1216,7 @@ const HighEndMultiColorToolCard: React.FC<HighEndMultiColorToolCardProps> = ({
       {/* Bottom Content Body */}
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between text-left">
         <div>
-          <h3 className="font-display font-bold text-[18px] sm:text-[19px] leading-[1.22] tracking-[-0.02em] text-[var(--ink)] group-hover/card:text-[#FFC21A] transition-colors line-clamp-2">
+          <h3 className="font-display font-bold text-[18px] sm:text-[19px] leading-[1.22] tracking-[-0.02em] text-[var(--ink)] group-hover/card:text-[#10B981] transition-colors line-clamp-2">
             {isLive ? (
               <a
                 href={tool.path}
@@ -1244,7 +1244,7 @@ const HighEndMultiColorToolCard: React.FC<HighEndMultiColorToolCardProps> = ({
           {isLive ? (
             <span
               aria-hidden="true"
-              className="w-8 h-8 rounded-full bg-[var(--surface-2)] group-hover/card:bg-[#111113] group-hover/card:text-[#FFC21A] text-[var(--ink)] flex items-center justify-center transition-all duration-300 ease-[var(--ease-out)] group-hover/card:rotate-45 shrink-0"
+              className="w-8 h-8 rounded-full bg-[var(--surface-2)] group-hover/card:bg-[#111113] group-hover/card:text-[#10B981] text-[var(--ink)] flex items-center justify-center transition-all duration-300 ease-[var(--ease-out)] group-hover/card:rotate-45 shrink-0"
             >
               <ArrowUpRight className="w-3.5 h-3.5" />
             </span>

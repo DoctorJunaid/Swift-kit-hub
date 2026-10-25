@@ -152,7 +152,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         className="hidden xl:block absolute top-8 left-6 2xl:left-12 z-10 animate-hero-float-1 cursor-grab active:cursor-grabbing"
       >
         <div className="relative w-[268px]">
-          <div className="relative bg-[#FFF29C] text-[#14120A] border border-[#E5CE52] rounded-[16px] shadow-[0_14px_32px_-8px_rgba(20,18,10,0.16)] p-4.5 -rotate-[1.5deg] hover:rotate-0 transition-transform duration-300">
+          <div className="relative bg-[#FFF29C] text-[#14120A] border border-[#10B981] rounded-[16px] shadow-[0_14px_32px_-8px_rgba(20,18,10,0.16)] p-4.5 -rotate-[1.5deg] hover:rotate-0 transition-transform duration-300">
             {/* Red Pushpin & Drag Handle */}
             <div className="flex items-center justify-between mb-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#5C4E08]">
@@ -166,7 +166,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               “Pin your go-to ROAS & fee calculators here — 100% runs inside your browser, zero server logs.”
             </p>
 
-            <div className="mt-3 pt-2.5 border-t border-[#E5CE52]/80 flex items-center justify-between font-mono text-[10px] font-semibold text-[#5C4E08] uppercase tracking-[0.06em]">
+            <div className="mt-3 pt-2.5 border-t border-[#10B981]/80 flex items-center justify-between font-mono text-[10px] font-semibold text-[#5C4E08] uppercase tracking-[0.06em]">
               <span>DRAG ME</span>
               <span>0 KB CLOUD</span>
             </div>
@@ -244,7 +244,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <span className="text-xs font-semibold text-[var(--ink-2)]">
                 {currentPlatform.name}
               </span>
-              <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FFC21A]/25 text-[var(--ink)]">
+              <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#10B981]/25 text-[var(--ink)]">
                 {currentPlatform.tag}
               </span>
             </div>
@@ -290,7 +290,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   initial={{ width: 0 }}
                   animate={{ width: '74%' }}
                   transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                  className="h-full bg-[#111113] dark:bg-[#FFC21A] rounded-full"
+                  className="h-full bg-[#111113] dark:bg-[#10B981] rounded-full"
                 />
               </div>
             </div>
@@ -410,7 +410,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   animate={{ pathLength: 1 }}
                   transition={{ duration: 0.65, ease: 'easeOut' }}
                   d="M4 11.5C58 4.5 148 3.5 216 10.5"
-                  stroke="#FFC21A"
+                  stroke="#10B981"
                   strokeWidth="6"
                   strokeLinecap="round"
                 />
@@ -544,18 +544,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8C8A83]">
                   BREAK-EVEN ROAS
                 </span>
-                <span className="font-mono text-[10px] font-semibold text-[#FFC21A]">
+                <span className="font-mono text-[10px] font-semibold text-[#10B981]">
                   {quickMetrics.statusLabel}
                 </span>
               </div>
 
               <div className="flex items-baseline justify-between mt-0.5">
-                <span className="font-mono text-2xl font-extrabold text-[#FFC21A] tabular-nums tracking-tight">
+                <span className="font-mono text-2xl font-extrabold text-[#10B981] tabular-nums tracking-tight">
                   {quickMetrics.breakEvenRoas ? `${quickMetrics.breakEvenRoas.toFixed(2)}x` : 'N/A'}
                 </span>
                 <a
                   href={`/break-even-roas-calculator?price=${quickMetrics.price}&cogs=${quickMetrics.cogs}`}
-                  className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-white hover:text-[#FFC21A] transition-colors"
+                  className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-white hover:text-[#10B981] transition-colors"
                 >
                   <span>Full Audit</span>
                   <ArrowRight className="w-3 h-3" />
@@ -599,7 +599,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* MOBILE / TABLET SCROLL-SNAP WIDGET STRIP (xl:hidden)                      */}
       {/* ========================================================================= */}
       <div className="w-full max-w-2xl mx-auto mt-8 flex xl:hidden overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3 px-2 pb-2">
-        <div className="w-[260px] shrink-0 snap-center bg-[#FFF29C] text-[#14120A] border border-[#E5CE52] rounded-[16px] p-4 text-left">
+        <div className="w-[260px] shrink-0 snap-center bg-[#FFF29C] text-[#14120A] border border-[#10B981] rounded-[16px] p-4 text-left">
           <div className="font-mono text-[10px] font-bold uppercase text-[#5C4E08] mb-1">
             WORKBENCH NOTE
           </div>

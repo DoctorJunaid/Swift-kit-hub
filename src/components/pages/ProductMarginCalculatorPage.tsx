@@ -393,10 +393,10 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
     profitColor = 'text-[#F04438]';
     profitStatusLabel = 'Negative Margin';
   } else if (isBreakEven) {
-    profitColor = 'text-[#FFC21A]';
+    profitColor = 'text-[#10B981]';
     profitStatusLabel = 'Break-Even';
   } else if (isTight) {
-    profitColor = 'text-[#FFC21A]';
+    profitColor = 'text-[#10B981]';
     profitStatusLabel = 'Thin Margin Cushion';
   } else {
     profitColor = 'text-[#12B76A]';
@@ -453,7 +453,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
               onClick={() => handleModeChange('cost-and-price')}
               className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                 mode === 'cost-and-price'
-                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  ? 'bg-[#111113] text-[#10B981] shadow-xs'
                   : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
               }`}
             >
@@ -464,7 +464,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
               onClick={() => handleModeChange('cost-and-margin')}
               className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                 mode === 'cost-and-margin'
-                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  ? 'bg-[#111113] text-[#10B981] shadow-xs'
                   : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
               }`}
             >
@@ -475,7 +475,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
               onClick={() => handleModeChange('cost-and-markup')}
               className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                 mode === 'cost-and-markup'
-                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  ? 'bg-[#111113] text-[#10B981] shadow-xs'
                   : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
               }`}
             >
@@ -566,7 +566,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
                 }}
                 className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold transition-all cursor-pointer shrink-0 ${
                   targetMargin === m
-                    ? 'bg-[#111113] text-[#FFC21A] border border-[#111113]'
+                    ? 'bg-[#111113] text-[#10B981] border border-[#111113]'
                     : 'bg-[var(--surface-2)] text-[var(--ink-2)] border border-[var(--line)] hover:text-[var(--ink)]'
                 }`}
               >
@@ -591,7 +591,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
                 }}
                 className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold transition-all cursor-pointer shrink-0 ${
                   targetMarkup === mk
-                    ? 'bg-[#111113] text-[#FFC21A] border border-[#111113]'
+                    ? 'bg-[#111113] text-[#10B981] border border-[#111113]'
                     : 'bg-[var(--surface-2)] text-[var(--ink-2)] border border-[var(--line)] hover:text-[var(--ink)]'
                 }`}
               >
@@ -801,13 +801,13 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
 
         {/* Insight Banner */}
         <div className="mb-4">
-          <div className="w-full rounded-[18px] bg-[#111113] text-[#FFC21A] p-4 border border-[#111113] shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
+          <div className="w-full rounded-[18px] bg-[#111113] text-[#10B981] p-4 border border-[#111113] shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
             <div className="flex items-start gap-2.5 min-w-0">
-              <div className="w-7 h-7 rounded-full bg-[#FFC21A]/15 border border-[#FFC21A]/30 flex items-center justify-center shrink-0 mt-0.5">
-                <Zap className="w-3.5 h-3.5 text-[#FFC21A] fill-[#FFC21A]" />
+              <div className="w-7 h-7 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 flex items-center justify-center shrink-0 mt-0.5">
+                <Zap className="w-3.5 h-3.5 text-[#10B981] fill-[#10B981]" />
               </div>
               <div className="min-w-0">
-                <div className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#FFC21A]/90">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#10B981]/90">
                   PRICING &amp; MARGIN RULE • 2026 AUDIT
                 </div>
                 <p className="font-sans text-xs sm:text-sm font-medium text-white/95 leading-snug mt-0.5">
@@ -823,7 +823,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
             <button
               type="button"
               onClick={handleCopyPlan}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-[#FFC21A] hover:bg-white text-[#14120A] font-mono text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0 self-start sm:self-auto"
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-[#10B981] hover:bg-white text-[#14120A] font-mono text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0 self-start sm:self-auto"
               title="Copy pricing & margin plan to clipboard"
             >
               {copiedBrief ? <Check className="w-3.5 h-3.5 text-[#14120A]" /> : <Copy className="w-3.5 h-3.5 text-[#14120A]" />}
@@ -866,7 +866,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
         <button
           type="button"
           onClick={handleCopyPlan}
-          className="flex-1 min-h-[44px] px-5 rounded-full bg-[#FFC21A] hover:bg-white text-[#14120A] border border-[#E5CE52] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="flex-1 min-h-[44px] px-5 rounded-full bg-[#10B981] hover:bg-white text-[#14120A] border border-[#10B981] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           {copiedBrief ? <Check className="w-4 h-4 text-[#14120A]" /> : <Copy className="w-4 h-4 text-[#14120A]" />}
           <span>{copiedBrief ? 'Pricing Plan Copied!' : 'Copy Pricing Plan'}</span>
@@ -911,12 +911,12 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
               onClick={() => handleSelectPreset(preset)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isActive
-                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
+                  ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs font-bold'
                   : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
               }`}
             >
               <span>{preset.name}</span>
-              <span className={`text-[10px] font-mono ${isActive ? 'text-[#FFC21A]/80' : 'text-[var(--ink-3)]'}`}>
+              <span className={`text-[10px] font-mono ${isActive ? 'text-[#10B981]/80' : 'text-[var(--ink-3)]'}`}>
                 ({preset.targetMargin}% margin)
               </span>
             </button>
@@ -926,7 +926,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
 
       <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold">
         <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">SECTOR:</span>
-        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+        <span className="font-bold text-[#10B981] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
           {MARGIN_PRESETS.find((p) => p.id === activePreset)?.sector || 'Custom'}
         </span>
       </div>
@@ -954,7 +954,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-[12px] font-mono text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  ? 'bg-[#111113] text-[#10B981] shadow-xs'
                   : 'text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface)]'
               }`}
             >
@@ -1000,7 +1000,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
                       <td className="py-2.5 px-3 font-semibold text-[var(--ink)]">
                         {tier.margin}%
                         {isClosest && (
-                          <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-[#111113] text-[#FFC21A] font-bold">
+                          <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-[#111113] text-[#10B981] font-bold">
                             Current Tier
                           </span>
                         )}
@@ -1200,7 +1200,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
                       <td className="py-2.5 px-3 font-semibold text-[var(--ink)]">
                         {unitsTier.toLocaleString()} units
                         {isCurrent && (
-                          <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-[#111113] text-[#FFC21A] font-bold">
+                          <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-[#111113] text-[#10B981] font-bold">
                             Current Target
                           </span>
                         )}
@@ -1235,7 +1235,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
         {/* Left: Net Profit Number & Clean Minimal Status */}
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
               NET / UNIT
             </span>
             <div className="flex items-baseline gap-2">
@@ -1256,14 +1256,14 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
               PRICE <strong className="text-white font-bold">{formatCurrency(metrics.price, currencySymbol)}</strong>
             </span>
             <span className="text-[10px] text-white/60">
-              MARGIN <strong className="text-[#FFC21A] font-bold">{formatPercent(metrics.netMarginPercent)}</strong>
+              MARGIN <strong className="text-[#10B981] font-bold">{formatPercent(metrics.netMarginPercent)}</strong>
             </span>
           </div>
 
           <button
             type="button"
             onClick={() => setIsHudExpanded(!isHudExpanded)}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#FFC21A] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#10B981] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             aria-label="Toggle mobile KPI sheet"
           >
             {isHudExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -1275,22 +1275,22 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
       {isHudExpanded && (
         <div className="p-3 bg-[#18181B] border-t border-white/10 grid grid-cols-2 gap-2 text-left animate-in slide-in-from-top-2 duration-150">
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">COGS Basis</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">COGS Basis</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatCurrency(cost, currencySymbol)}</span>
             <span className="font-mono text-[10px] text-white/60">Landed unit cost</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Gross Margin</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Gross Margin</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatPercent(metrics.grossMarginPercent)}</span>
             <span className="font-mono text-[10px] text-white/60">{formatCurrency(metrics.grossProfit, currencySymbol)} profit</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Markup %</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Markup %</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatPercent(metrics.markupPercent)}</span>
             <span className="font-mono text-[10px] text-white/60">{(metrics.price / (cost || 1)).toFixed(2)}x multiplier</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Break-Even</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Break-Even</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{metrics.breakEvenUnits !== null ? `${metrics.breakEvenUnits}u` : '—'}</span>
             <span className="font-mono text-[10px] text-white/60">Fixed overhead</span>
           </div>

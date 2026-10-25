@@ -99,7 +99,7 @@ export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPage
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
               TOTAL SPAN
             </span>
             <div className="flex items-baseline gap-2">
@@ -141,7 +141,7 @@ export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPage
           </div>
           <div>
             <span className="text-white/50 block text-[9px] uppercase tracking-wider">% of Year</span>
-            <span className="text-[#FFC21A] font-bold">{metrics.percentOfYear}%</span>
+            <span className="text-[#10B981] font-bold">{metrics.percentOfYear}%</span>
           </div>
         </div>
       )}
@@ -164,7 +164,7 @@ export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPage
               onClick={() => handleApplyPreset(p)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isSelected
-                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
+                  ? 'bg-[#111113] text-[#10B981] border-2 border-[#111113] shadow-xs font-bold'
                   : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
               }`}
             >
@@ -176,7 +176,7 @@ export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPage
 
       <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold shrink-0">
         <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">PROJECT:</span>
-        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+        <span className="font-bold text-[#10B981] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
           {DATE_PRESETS.find((p) => p.id === activePreset)?.tag || 'Timeline'}
         </span>
       </div>
@@ -207,7 +207,7 @@ export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPage
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full h-11 px-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-sm text-[var(--ink)] focus:outline-none focus:border-[#FFC21A] transition-colors"
+                className="w-full h-11 px-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-sm text-[var(--ink)] focus:outline-none focus:border-[#10B981] transition-colors"
               />
             </div>
             <div>
@@ -219,7 +219,7 @@ export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPage
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full h-11 px-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-sm text-[var(--ink)] focus:outline-none focus:border-[#FFC21A] transition-colors"
+                className="w-full h-11 px-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] font-mono text-sm text-[var(--ink)] focus:outline-none focus:border-[#10B981] transition-colors"
               />
             </div>
           </div>
@@ -284,7 +284,7 @@ export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPage
           <div className="mt-2.5 font-mono text-xs text-[var(--ink-2)] flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="font-bold text-[var(--ink)]">{metrics.weeks} Weeks and {metrics.remainingDays} Days</span>
             <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
-            <span className="font-bold text-[#FFC21A]">{metrics.percentOfYear}% of Full Year</span>
+            <span className="font-bold text-[#10B981]">{metrics.percentOfYear}% of Full Year</span>
           </div>
         </div>
 
@@ -332,7 +332,7 @@ export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPage
           </div>
           <div className="flex justify-between items-center text-[var(--ink-2)]">
             <span>Public Holiday Deductions:</span>
-            <span className="font-bold text-[#FFC21A]">{customHolidays} days</span>
+            <span className="font-bold text-[#10B981]">{customHolidays} days</span>
           </div>
           <div className="flex justify-between items-center pt-2 border-t border-[var(--line)] text-[var(--ink)]">
             <span className="font-bold">Net Productive Working Days:</span>
@@ -345,7 +345,7 @@ export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPage
         <button
           type="button"
           onClick={handleCopyLink}
-          className="flex-1 min-h-[44px] flex items-center justify-center gap-2 text-xs font-mono font-bold bg-[#111113] text-[#FFC21A] hover:bg-[#222226] rounded-xl transition-all cursor-pointer shadow-xs"
+          className="flex-1 min-h-[44px] flex items-center justify-center gap-2 text-xs font-mono font-bold bg-[#111113] text-[#10B981] hover:bg-[#222226] rounded-xl transition-all cursor-pointer shadow-xs"
         >
           {copiedLink ? <Check size={14} /> : <Copy size={14} />}
           <span>{copiedLink ? 'Link Copied!' : 'Copy Date Span Summary'}</span>
@@ -363,7 +363,7 @@ export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPage
           onClick={() => setActiveTab('span-breakdown')}
           className={`py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
             activeTab === 'span-breakdown'
-              ? 'bg-[#111113] text-[#FFC21A]'
+              ? 'bg-[#111113] text-[#10B981]'
               : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
           }`}
         >
@@ -374,7 +374,7 @@ export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPage
           onClick={() => setActiveTab('working-rules')}
           className={`py-1.5 px-3 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
             activeTab === 'working-rules'
-              ? 'bg-[#111113] text-[#FFC21A]'
+              ? 'bg-[#111113] text-[#10B981]'
               : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
           }`}
         >
@@ -394,7 +394,7 @@ export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPage
           </div>
           <div className="p-3.5 bg-[var(--surface-2)] rounded-xl border border-[var(--line)]">
             <span className="text-[var(--ink-3)] block text-[10px] uppercase font-bold mb-1">PERCENTAGE OF YEAR</span>
-            <span className="text-xl font-bold text-[#FFC21A]">{metrics.percentOfYear}%</span>
+            <span className="text-xl font-bold text-[#10B981]">{metrics.percentOfYear}%</span>
           </div>
         </div>
       )}

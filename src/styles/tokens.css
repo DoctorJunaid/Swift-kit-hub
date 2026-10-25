@@ -42,29 +42,29 @@
   --header-h: 56px;
   --header-offset: 56px;
 
-  /* Neutrals (Light Theme Default — Warm Paper Workbench) */
-  --bg:            #F7F6F2;
-  --bg-dotted:     rgba(11, 11, 12, 0.075);
+  /* Neutrals (Light Theme Default — Crisp Modern Slate & Emerald) */
+  --bg:            #F8FAFC;
+  --bg-dotted:     rgba(15, 23, 42, 0.06);
   --surface:       #FFFFFF;
-  --surface-2:     #F0EEE8;
+  --surface-2:     #F1F5F9;
   --card-bg:       #FFFFFF;
-  --card-border:   rgba(14, 14, 16, 0.08);
-  --card-border-hover: rgba(14, 14, 16, 0.18);
-  --chip-bg:       #F1EFE9;
+  --card-border:   rgba(15, 23, 42, 0.08);
+  --card-border-hover: rgba(16, 185, 129, 0.28);
+  --chip-bg:       #F1F5F9;
 
   /* Ink */
-  --ink:           #0E0E10;
-  --ink-2:         #55534D;
-  --ink-3:         #8C8A83;
-  --line:          rgba(14, 14, 16, 0.08);
-  --line-strong:   rgba(14, 14, 16, 0.18);
+  --ink:           #0F172A;
+  --ink-2:         #475569;
+  --ink-3:         #94A3B8;
+  --line:          rgba(15, 23, 42, 0.08);
+  --line-strong:   rgba(15, 23, 42, 0.16);
 
-  /* Brand Accent (SwiftKit Yellow) */
-  --yellow:        #FFC21A;
-  --yellow-hover:  #FFB300;
-  --yellow-ink:    #14120A;
-  --yellow-soft:   #FFF4CF;
-  --yellow-line:   #F5D77A;
+  /* Brand Accent (Emerald Green) */
+  --yellow:        #10B981;
+  --yellow-hover:  #059669;
+  --yellow-ink:    #FFFFFF;
+  --yellow-soft:   rgba(16, 185, 129, 0.12);
+  --yellow-line:   rgba(16, 185, 129, 0.35);
 
   /* Status */
   --live:          #12B76A;
@@ -76,9 +76,9 @@
   --breakeven-bg:  rgba(247, 144, 9, 0.14);
   --loss:          #F04438;
   --loss-bg:       rgba(240, 68, 56, 0.12);
-  --focus:         #3B6BFF;
-  --brand:         #FFC21A;
-  --brand-ink:     #14120A;
+  --focus:         #10B981;
+  --brand:         #10B981;
+  --brand-ink:     #FFFFFF;
 
   /* Dark Chrome (Header, Footer, Sandbox) */
   --chrome:        #111113;
@@ -135,8 +135,13 @@
   --ink-3:         #7C7A74;
   --line:          rgba(255, 255, 255, 0.10);
   --line-strong:   rgba(255, 255, 255, 0.22);
-  --yellow-soft:   rgba(255, 194, 26, 0.16);
-  --yellow-line:   rgba(255, 194, 26, 0.45);
+  --yellow:        #10B981;
+  --yellow-hover:  #059669;
+  --yellow-ink:    #FFFFFF;
+  --yellow-soft:   rgba(16, 185, 129, 0.16);
+  --yellow-line:   rgba(16, 185, 129, 0.45);
+  --brand:         #10B981;
+  --brand-ink:     #FFFFFF;
   --shadow-rest:   0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.28);
   --shadow-hover:  0 4px 12px rgba(0, 0, 0, 0.45), 0 20px 48px rgba(0, 0, 0, 0.50);
 }

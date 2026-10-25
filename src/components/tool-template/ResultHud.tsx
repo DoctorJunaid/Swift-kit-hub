@@ -35,7 +35,7 @@ export const ResultHud: React.FC<ResultHudProps> = ({ derived, currencySymbol = 
     profitColor = 'text-[#12B76A]';
     statusText = 'Profit';
   } else if (isBreakEven) {
-    profitColor = 'text-[#FFC21A]';
+    profitColor = 'text-[#10B981]';
     statusText = 'Break-Even';
   }
 
@@ -52,7 +52,7 @@ export const ResultHud: React.FC<ResultHudProps> = ({ derived, currencySymbol = 
         {/* Left: Net Profit Number & Clean Minimal Status */}
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#10B981] font-bold leading-none mb-1">
               NET / ORDER
             </span>
             <div className="flex items-baseline gap-2">
@@ -73,14 +73,14 @@ export const ResultHud: React.FC<ResultHudProps> = ({ derived, currencySymbol = 
               BE <strong className="text-white font-bold">{formatMultiplierSafe(breakEvenRoas)}</strong>
             </span>
             <span className="text-[10px] text-white/60">
-              POAS <strong className="text-[#FFC21A] font-bold">{formatMultiplierSafe(currentPoas)}</strong>
+              POAS <strong className="text-[#10B981] font-bold">{formatMultiplierSafe(currentPoas)}</strong>
             </span>
           </div>
 
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#FFC21A] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#10B981] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             aria-label="Toggle mobile KPI sheet"
           >
             {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -92,22 +92,22 @@ export const ResultHud: React.FC<ResultHudProps> = ({ derived, currencySymbol = 
       {isExpanded && (
         <div className="p-3 bg-[#18181B] border-t border-white/10 grid grid-cols-2 gap-2 text-left animate-in slide-in-from-top-2 duration-150">
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">BE ROAS</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">BE ROAS</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatMultiplierSafe(breakEvenRoas)}</span>
             <span className="font-mono text-[10px] text-white/60">Survival floor</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Current ROAS</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Current ROAS</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatMultiplierSafe(currentRoas)}</span>
             <span className="font-mono text-[10px] text-white/60">Realized return</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Kill-Point CPA</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Kill-Point CPA</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatCurrencySafe(contributionMargin, currencySymbol)}</span>
             <span className="font-mono text-[10px] text-white/60">Max ad acquisition</span>
           </div>
           <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
-            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Target CPA (20%)</span>
+            <span className="font-mono text-[9px] font-bold uppercase text-[#10B981] block">Target CPA (20%)</span>
             <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatCurrencySafe(targetCpa, currencySymbol)}</span>
             <span className="font-mono text-[10px] text-white/60">Margin target</span>
           </div>
