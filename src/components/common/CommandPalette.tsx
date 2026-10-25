@@ -305,11 +305,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="md:hidden min-h-[44px] px-3 rounded-full bg-[#F0EEE8] text-[#0E0E10] font-sans text-sm font-semibold shrink-0 cursor-pointer"
+                className="md:hidden min-h-[44px] px-3 rounded-full bg-[#F1F5F9] text-[#0E0E10] font-sans text-sm font-semibold shrink-0 cursor-pointer"
               >
                 Cancel
               </button>
-              <kbd className="hidden md:inline-flex items-center px-2 py-1 rounded-md bg-[#F0EEE8] border border-black/10 text-[11px] font-mono font-semibold text-[#55534D]">
+              <kbd className="hidden md:inline-flex items-center px-2 py-1 rounded-md bg-[#F1F5F9] border border-black/10 text-[11px] font-mono font-semibold text-[#55534D]">
                 ESC
               </kbd>
             </div>
@@ -355,7 +355,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                             className={`group min-h-[56px] flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-[14px] cursor-pointer transition-colors duration-150 ${
                               isActive
                                 ? 'bg-[#FFC21A] text-[#14120A]'
-                                : 'text-[#0E0E10] hover:bg-[#F7F6F2]'
+                                : 'text-[#0E0E10] hover:bg-[#F1F5F9]'
                             }`}
                           >
                             <div className="flex items-center gap-3 min-w-0">

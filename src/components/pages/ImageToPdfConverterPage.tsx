@@ -333,7 +333,7 @@ export const ImageToPdfConverterPage: React.FC<ImageToPdfConverterPageProps> = (
               </div>
 
               {/* Margins */}
-              <div className="flex items-center gap-1 p-1 bg-[var(--surface-2)] rounded-xl border border-[var(--line)]">
+              <div className="flex items-center gap-1 p-1 bg-white rounded-xl border border-[var(--line)]">
                 {(['None', 'Small', 'Large'] as const).map(m => (
                   <button
                     key={m}
@@ -341,7 +341,7 @@ export const ImageToPdfConverterPage: React.FC<ImageToPdfConverterPageProps> = (
                     onClick={() => setMargin(m)}
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       margin === m
-                        ? 'bg-amber-500 text-slate-950 shadow-sm'
+                        ? 'bg-amber-500 text-slate-950'
                         : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                     }`}
                   >
@@ -352,7 +352,7 @@ export const ImageToPdfConverterPage: React.FC<ImageToPdfConverterPageProps> = (
             </div>
 
             <div className="flex items-center gap-2 text-xs text-[var(--ink-3)] font-medium">
-              <ShieldCheck className="w-4 h-4 text-amber-400" />
+              <ShieldCheck className="w-4 h-4 text-amber-500" />
               <span>100% Client-Side Conversion • No Cloud Uploads</span>
             </div>
           </div>
@@ -362,7 +362,7 @@ export const ImageToPdfConverterPage: React.FC<ImageToPdfConverterPageProps> = (
             {/* Upload Area */}
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-[var(--line)] hover:border-amber-500/60 hover:bg-amber-500/5 rounded-2xl p-8 text-center cursor-pointer transition-all duration-200 bg-[var(--surface)] group"
+              className="border-2 border-dashed border-[#FFC21A] hover:border-[#FFB300] hover:bg-[#FFFDF5] rounded-2xl p-8 text-center cursor-pointer transition-all duration-200 bg-white group"
             >
               <input
                 ref={fileInputRef}
@@ -373,7 +373,7 @@ export const ImageToPdfConverterPage: React.FC<ImageToPdfConverterPageProps> = (
                 onChange={handleFileUpload}
                 disabled={isProcessing}
               />
-              <div className="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-amber-500/20 group-hover:scale-105 transition-transform">
+              <div className="w-14 h-14 bg-[#FFF4CF] text-[#B45309] rounded-2xl flex items-center justify-center mx-auto mb-4 border border-[#FFC21A]/40 group-hover:scale-105 transition-transform">
                 <UploadCloud className="w-7 h-7" />
               </div>
               <h3 className="text-base font-bold text-[var(--ink)] mb-1">
@@ -403,9 +403,9 @@ export const ImageToPdfConverterPage: React.FC<ImageToPdfConverterPageProps> = (
                   {images.map((item, idx) => (
                     <div
                       key={item.id}
-                      className="flex items-center gap-3 p-3 bg-[var(--surface)] border border-[var(--line)] rounded-xl hover:border-slate-700 transition-colors"
+                      className="flex items-center gap-3 p-3 bg-white border border-[var(--line)] rounded-xl hover:border-slate-400 transition-colors"
                     >
-                      <div className="w-12 h-12 rounded-lg bg-[var(--surface-2)] overflow-hidden shrink-0 border border-[var(--line)] flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-lg bg-white overflow-hidden shrink-0 border border-[var(--line)] flex items-center justify-center">
                         <img
                           src={item.previewUrl}
                           alt={item.name}

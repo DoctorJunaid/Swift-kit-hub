@@ -68,8 +68,8 @@ export const PresetRow: React.FC<PresetRowProps> = ({
                 }}
                 className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
-                    : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
+                    ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] font-bold'
+                    : 'bg-white text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[#FFC21A] hover:bg-[#FFFDF5] font-bold'
                 }`}
               >
                 <span className={isActive ? 'text-[#FFC21A]' : 'text-[var(--ink)]'}>

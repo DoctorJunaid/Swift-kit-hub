@@ -127,16 +127,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="w-full min-h-[calc(100vh-72px)] bg-workbench-dots border-b border-[var(--line)] relative flex flex-col justify-center items-center py-12 lg:py-16 px-4 sm:px-6 lg:px-10 overflow-hidden"
+      className="w-full min-h-[calc(100vh-72px)] bg-[var(--bg)] border-b border-[var(--line)] relative flex flex-col justify-center items-center py-12 lg:py-16 px-4 sm:px-6 lg:px-10 overflow-hidden"
     >
-      {/* Subtle Radial Paper Vignette */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 42%, transparent 45%, rgba(14,14,16,0.035) 100%)',
-        }}
-      />
 
       {/* ========================================================================= */}
       {/* 4 ORBITING DESKTOP WORKBENCH WIDGETS (High Contrast AA, Tilt <= 2deg)     */}

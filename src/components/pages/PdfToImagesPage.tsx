@@ -312,7 +312,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
             {!pdfFile ? (
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-[var(--line)] hover:border-amber-500/60 hover:bg-amber-500/5 rounded-2xl p-8 text-center cursor-pointer transition-all duration-200 bg-[var(--surface)] group"
+                className="border-2 border-dashed border-[#FFC21A] hover:border-[#FFB300] hover:bg-[#FFFDF5] rounded-2xl p-8 text-center cursor-pointer transition-all duration-200 bg-white group"
               >
                 <input
                   ref={fileInputRef}
@@ -322,7 +322,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
                   onChange={handleFileUpload}
                   disabled={isProcessing}
                 />
-                <div className="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-amber-500/20 group-hover:scale-105 transition-transform">
+                <div className="w-14 h-14 bg-[#FFF4CF] text-[#B45309] rounded-2xl flex items-center justify-center mx-auto mb-4 border border-[#FFC21A]/40 group-hover:scale-105 transition-transform">
                   <UploadCloud className="w-7 h-7" />
                 </div>
                 <h3 className="text-base font-bold text-[var(--ink)] mb-1">
@@ -334,9 +334,9 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-3.5 bg-[var(--surface)] rounded-xl border border-[var(--line)]">
+                <div className="flex items-center justify-between p-3.5 bg-white rounded-xl border border-[var(--line)]">
                   <div className="flex items-center gap-2.5 truncate">
-                    <FileText className="w-4 h-4 text-amber-400 shrink-0" />
+                    <FileText className="w-4 h-4 text-amber-500 shrink-0" />
                     <span className="text-xs font-bold text-[var(--ink)] truncate">{pdfFile.name}</span>
                     <span className="text-[11px] text-[var(--ink-3)] shrink-0">
                       ({pages.length} pages rendered)
@@ -352,7 +352,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
 
                 {/* Progress Indicator */}
                 {isProcessing && renderProgress && (
-                  <div className="p-4 bg-[var(--surface-2)] rounded-xl border border-[var(--line)] space-y-2">
+                  <div className="p-4 bg-white rounded-xl border border-[var(--line)] space-y-2">
                     <div className="flex justify-between text-xs text-[var(--ink-2)]">
                       <span>Rendering pages...</span>
                       <span>{renderProgress.current} / {renderProgress.total}</span>

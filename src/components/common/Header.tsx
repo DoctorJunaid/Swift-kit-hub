@@ -180,15 +180,13 @@ export const Header: React.FC<HeaderProps> = ({
           <nav className="hidden lg:flex items-center gap-1.5" aria-label="Main Navigation">
             <a
               href="/"
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all nav-roll-link ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
                 currentPath === '/'
-                  ? 'bg-[#1B1B1F] text-white border border-white/10 shadow-xs'
-                  : 'text-[#F3F2EE]/75 hover:text-white hover:bg-white/[0.06]'
+                  ? 'bg-[#1B1B1F] text-white border border-white/10'
+                  : 'text-[#F3F2EE]/75 hover:text-white hover:bg-white/[0.08]'
               }`}
             >
-              <span className="nav-roll-text" data-text="Home">
-                Home
-              </span>
+              Home
             </a>
 
             {/* 10-Tile Categories Mega-Menu Trigger */}
@@ -202,10 +200,10 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => setIsMegaOpen(!isMegaOpen)}
                 aria-expanded={isMegaOpen}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   currentPath.startsWith('/category/') || isMegaOpen
                     ? 'bg-[#1B1B1F] text-white border border-white/10'
-                    : 'text-[#F3F2EE]/75 hover:text-white hover:bg-white/[0.06]'
+                    : 'text-[#F3F2EE]/75 hover:text-white hover:bg-white/[0.08]'
                 }`}
               >
                 <span>Categories</span>
@@ -300,15 +298,13 @@ export const Header: React.FC<HeaderProps> = ({
                 <a
                   key={item.path}
                   href={item.path}
-                  className={`inline-flex px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all nav-roll-link ${
+                  className={`inline-flex px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                     isActive
-                      ? 'bg-[#1B1B1F] text-white border border-white/10 shadow-xs'
-                      : 'text-[#F3F2EE]/75 hover:text-white hover:bg-white/[0.06]'
+                      ? 'bg-[#1B1B1F] text-white border border-white/10'
+                      : 'text-[#F3F2EE]/75 hover:text-white hover:bg-white/[0.08]'
                   }`}
                 >
-                  <span className="nav-roll-text" data-text={item.label}>
-                    {item.label}
-                  </span>
+                  {item.label}
                 </a>
               );
             })}

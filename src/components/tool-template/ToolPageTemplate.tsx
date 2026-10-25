@@ -55,16 +55,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   };
 
   return (
-    <div className="w-full min-h-screen bg-workbench-dots relative flex flex-col text-[var(--ink)] font-sans antialiased selection:bg-[#FFC21A]/30 text-left">
-      {/* Subtle Radial Paper Vignette matching Home Page */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 25%, transparent 45%, rgba(14,14,16,0.035) 100%)',
-        }}
-      />
-
+    <div className="w-full min-h-screen bg-[var(--bg)] relative flex flex-col text-[var(--ink)] font-sans antialiased selection:bg-[#FFC21A]/30 text-left">
       {/* Sticky Mobile HUD (Obsidian Glass bar on <1024px) */}
       {stickyHud}
 
@@ -89,13 +80,13 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           <div className="flex items-center gap-2 shrink-0">
             {/* Mode Toggle (Segmented Control matching Home) */}
             {showModeToggle && (
-              <div className="hidden sm:inline-flex p-1 rounded-full bg-[var(--surface-2)] border border-[var(--line)] font-mono text-xs font-bold gap-1">
+              <div className="hidden sm:inline-flex p-1 rounded-full bg-white border border-[var(--line)] font-mono text-xs font-bold gap-1">
                 <button
                   type="button"
                   onClick={() => onModeChange('unit-order')}
                   className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                     mode === 'unit-order'
-                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      ? 'bg-[#111113] text-[#FFC21A]'
                       : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                   }`}
                 >
@@ -106,7 +97,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                   onClick={() => onModeChange('total-campaign')}
                   className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                     mode === 'total-campaign'
-                      ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                      ? 'bg-[#111113] text-[#FFC21A]'
                       : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                   }`}
                 >
@@ -120,7 +111,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <button
                 type="button"
                 onClick={onReset}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)] hover:border-[var(--ink-2)] transition-all cursor-pointer shadow-2xs font-semibold"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)] hover:border-[var(--ink-2)] transition-all cursor-pointer font-semibold"
                 title="Reset to defaults"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -130,7 +121,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <button
                 type="button"
                 onClick={onShare}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#111113] hover:bg-[#FFC21A] text-[#FFC21A] hover:text-[#14120A] border border-[#111113] hover:border-[#E5CE52] font-bold shadow-xs transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#111113] hover:bg-[#FFC21A] text-[#FFC21A] hover:text-[#14120A] border border-[#111113] hover:border-[#FFC21A] font-bold transition-all cursor-pointer"
                 title="Copy shareable scenario link"
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5 text-[#12B76A]" /> : <Share2 className="w-3.5 h-3.5" />}
@@ -143,21 +134,21 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <button
                 type="button"
                 onClick={() => setShowMobileMenu(!showMobileMenu)}
-                className="w-9 h-9 rounded-full bg-[var(--surface-2)] text-[var(--ink)] flex items-center justify-center border border-[var(--line)] cursor-pointer"
+                className="w-9 h-9 rounded-full bg-white text-[var(--ink)] flex items-center justify-center border border-[var(--line)] cursor-pointer"
                 aria-label="More actions"
               >
                 <MoreHorizontal className="w-4 h-4" />
               </button>
 
               {showMobileMenu && (
-                <div className="absolute right-0 top-full mt-1.5 w-48 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] shadow-xl p-1.5 z-50 text-left text-xs font-mono animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute right-0 top-full mt-1.5 w-48 rounded-[16px] bg-white border border-[var(--line)] shadow-xl p-1.5 z-50 text-left text-xs font-mono animate-in fade-in zoom-in-95 duration-100">
                   <button
                     type="button"
                     onClick={() => {
                       onReset();
                       setShowMobileMenu(false);
                     }}
-                    className="w-full flex items-center gap-2 p-2 rounded-[10px] hover:bg-[var(--surface-2)] text-[var(--ink)]"
+                    className="w-full flex items-center gap-2 p-2 rounded-[10px] hover:bg-slate-50 text-[var(--ink)]"
                   >
                     <RotateCcw className="w-3.5 h-3.5 text-[var(--ink-2)]" />
                     <span>Reset Defaults</span>
@@ -168,7 +159,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                       onShare();
                       setShowMobileMenu(false);
                     }}
-                    className="w-full flex items-center gap-2 p-2 rounded-[10px] hover:bg-[var(--surface-2)] text-[var(--ink)] font-bold text-[#FFC21A]"
+                    className="w-full flex items-center gap-2 p-2 rounded-[10px] hover:bg-slate-50 text-[var(--ink)] font-bold text-[#FFC21A]"
                   >
                     <Share2 className="w-3.5 h-3.5" />
                     <span>Share Scenario</span>
@@ -181,13 +172,13 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
 
         {/* Mobile Full-Width Segmented Mode Switcher */}
         {showModeToggle && (
-          <div className="sm:hidden w-full p-1 rounded-[14px] bg-[var(--surface-2)] border border-[var(--line)] flex font-mono text-xs font-bold gap-1">
+          <div className="sm:hidden w-full p-1 rounded-[14px] bg-white border border-[var(--line)] flex font-mono text-xs font-bold gap-1">
             <button
               type="button"
               onClick={() => onModeChange('unit-order')}
               className={`flex-1 py-2 rounded-[10px] transition-all cursor-pointer text-center ${
                 mode === 'unit-order'
-                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  ? 'bg-[#111113] text-[#FFC21A]'
                   : 'text-[var(--ink-2)]'
               }`}
             >
@@ -198,7 +189,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               onClick={() => onModeChange('total-campaign')}
               className={`flex-1 py-2 rounded-[10px] transition-all cursor-pointer text-center ${
                 mode === 'total-campaign'
-                  ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                  ? 'bg-[#111113] text-[#FFC21A]'
                   : 'text-[var(--ink-2)]'
               }`}
             >

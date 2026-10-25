@@ -188,15 +188,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
       {/* ========================================================================= */}
       {/* 1. MASTER EDITORIAL HERO BANNER                                           */}
       {/* ========================================================================= */}
-      <section className="w-full bg-workbench-dots border-b border-[var(--line)] relative py-12 lg:py-16 px-4 sm:px-6 lg:px-10 overflow-hidden">
-        {/* Subtle Radial Paper Vignette */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(circle at 50% 35%, transparent 45%, rgba(14,14,16,0.035) 100%)',
-          }}
-        />
+      <section className="w-full bg-[var(--bg)] border-b border-[var(--line)] relative py-12 lg:py-16 px-4 sm:px-6 lg:px-10 overflow-hidden">
 
         <div className="relative z-20 max-w-5xl mx-auto text-center flex flex-col items-center">
           {/* Breadcrumbs Navigation */}

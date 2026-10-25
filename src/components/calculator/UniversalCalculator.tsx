@@ -287,7 +287,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
   return (
     <div className="relative">
       {/* MASTER CALCULATOR CARD (Clean, Thin Poppins Typography & Generous Spaceship-Style Spacing) */}
-      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-6xl mx-auto">
+      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 max-w-6xl mx-auto">
         
         {/* TOP INPUT BAR (Clean 4-Column Layout with Large Readable Inputs) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pb-6 border-b border-slate-100">
@@ -310,7 +310,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 onInput={e => handleRawInputChange('price', e.currentTarget.value)}
                 onBlur={e => handleInputBlur('price', e.currentTarget.value)}
                 onWheel={e => e.currentTarget.blur()}
-                className="w-full min-h-[48px] pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
+                className="w-full min-h-[48px] pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FFC21A] focus:border-[#FFC21A] tabular-nums transition-colors"
               />
             </div>
           </div>
@@ -334,7 +334,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 onInput={e => handleRawInputChange('cogs', e.currentTarget.value)}
                 onBlur={e => handleInputBlur('cogs', e.currentTarget.value)}
                 onWheel={e => e.currentTarget.blur()}
-                className="w-full min-h-[48px] pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
+                className="w-full min-h-[48px] pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FFC21A] focus:border-[#FFC21A] tabular-nums transition-colors"
               />
             </div>
           </div>
@@ -358,7 +358,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 onInput={e => handleRawInputChange('shippingCost', e.currentTarget.value)}
                 onBlur={e => handleInputBlur('shippingCost', e.currentTarget.value)}
                 onWheel={e => e.currentTarget.blur()}
-                className="w-full min-h-[48px] pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 tabular-nums transition-colors"
+                className="w-full min-h-[48px] pl-9 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-lg font-normal text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FFC21A] focus:border-[#FFC21A] tabular-nums transition-colors"
               />
             </div>
           </div>
@@ -394,10 +394,10 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-start">
           
           {/* LEFT HERO CARD (Highlighted Winner / Platform Net Profit) */}
-          <div className="lg:col-span-5 bg-slate-50/70 rounded-2xl p-5 sm:p-6 border border-slate-200/80 flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-col justify-between">
             <div>
               {/* Header with Platform Name & Preset Dropdown */}
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200/80">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <span className="text-sm sm:text-base font-semibold text-slate-900 font-sans">
                   {platformDisplayName}
                 </span>
@@ -410,7 +410,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                         const preset = platformConfig.altPresets?.find(p => p.id === e.target.value);
                         if (preset) handleSelectPreset(preset);
                       }}
-                      className="text-xs font-normal text-slate-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1 focus:outline-none cursor-pointer shadow-2xs"
+                      className="text-xs font-normal text-slate-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1 focus:outline-none cursor-pointer"
                     >
                       {platformConfig.altPresets.map(p => (
                         <option key={p.id} value={p.id}>{p.label}</option>
@@ -418,7 +418,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                     </select>
                   </div>
                 ) : (
-                  <span className="text-xs font-normal text-slate-600 tabular-nums bg-white px-2.5 py-1 rounded-lg border border-slate-200/80 shadow-2xs">
+                  <span className="text-xs font-normal text-slate-600 tabular-nums bg-white px-2.5 py-1 rounded-lg border border-slate-200">
                     {inputs.referralFeePercent}% Rate
                   </span>
                 )}
@@ -671,7 +671,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                 <div className="grid grid-cols-3 gap-4 pb-3 border-b border-slate-200">
                   {competitors.map(c => (
                     <div key={c.name} className="flex items-center space-x-2">
-                      <div className="p-1.5 rounded-lg bg-slate-50 border border-slate-200/80">
+                      <div className="p-1.5 rounded-lg bg-white border border-slate-200">
                         {c.logo}
                       </div>
                       <span className="text-sm sm:text-base font-semibold text-slate-900 font-sans">{c.name}</span>
@@ -734,7 +734,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
               <button
                 type="button"
                 onClick={() => setIsAdvancedOpen(!isAdvancedOpen)}
-                className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
+                className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
               >
                 {isAdvancedOpen ? 'Close Settings' : 'Custom Price & Fees'}
               </button>
@@ -742,7 +742,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
 
             {/* Expandable Custom Rates Panel */}
             {isAdvancedOpen && (
-              <div className="mt-4 p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 text-sm space-y-4 animate-fadeIn">
+              <div className="mt-4 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 text-sm space-y-4 animate-fadeIn">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-slate-700 font-medium mb-1.5 text-xs sm:text-sm">Buyer Shipping Charged ({currencySymbol})</label>
@@ -755,7 +755,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       onInput={e => handleRawInputChange('shippingCharged', e.currentTarget.value)}
                       onBlur={e => handleInputBlur('shippingCharged', e.currentTarget.value)}
                       onWheel={e => e.currentTarget.blur()}
-                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-2xs focus:outline-none focus:ring-1 focus:ring-slate-900"
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-900"
                     />
                   </div>
                   <div>
@@ -769,7 +769,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       onInput={e => handleRawInputChange('discount', e.currentTarget.value)}
                       onBlur={e => handleInputBlur('discount', e.currentTarget.value)}
                       onWheel={e => e.currentTarget.blur()}
-                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-2xs focus:outline-none focus:ring-1 focus:ring-slate-900"
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-900"
                     />
                   </div>
                 </div>
@@ -786,7 +786,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       onInput={e => handleRawInputChange('refundRatePercent', e.currentTarget.value)}
                       onBlur={e => handleInputBlur('refundRatePercent', e.currentTarget.value)}
                       onWheel={e => e.currentTarget.blur()}
-                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-2xs focus:outline-none focus:ring-1 focus:ring-slate-900"
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-900"
                     />
                   </div>
                   <div>
@@ -800,7 +800,7 @@ Platform Fees (Effective): ${formatCurrency(outputs.totalPlatformFees, currencyS
                       onInput={e => handleRawInputChange('referralFeePercent', e.currentTarget.value)}
                       onBlur={e => handleInputBlur('referralFeePercent', e.currentTarget.value)}
                       onWheel={e => e.currentTarget.blur()}
-                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 shadow-2xs focus:outline-none focus:ring-1 focus:ring-slate-900"
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl font-normal tabular-nums text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-900"
                     />
                   </div>
                 </div>

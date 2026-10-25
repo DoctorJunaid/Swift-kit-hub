@@ -52,7 +52,7 @@ export const RecommendedToolsRail: React.FC = () => {
           <a
             key={tool.name}
             href={tool.path}
-            className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-[18px] bg-[var(--surface)] hover:bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--line)] hover:border-[#111113] dark:hover:border-white shadow-card transition-all duration-200 min-h-[140px]"
+            className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-[18px] bg-white hover:bg-white text-[var(--ink)] border border-[var(--line)] hover:border-[#FFC21A] transition-all duration-200 min-h-[140px]"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
