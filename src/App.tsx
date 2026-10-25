@@ -29,6 +29,7 @@ import { RoasCalculatorPage } from './components/pages/RoasCalculatorPage';
 import { CpaCostPerLeadCalculatorPage } from './components/pages/CpaCostPerLeadCalculatorPage';
 import { AdBudgetConversionForecastPage } from './components/pages/AdBudgetConversionForecastPage';
 import { TikTokAdsPerformanceCalculatorPage } from './components/pages/TikTokAdsPerformanceCalculatorPage';
+import { CompressPdfPage } from './components/pages/CompressPdfPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -439,6 +440,10 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'tiktok-ads-performance-calculator' ? (
         <main className="flex-1 w-full">
           <TikTokAdsPerformanceCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'compress-pdf' ? (
+        <main className="flex-1 w-full">
+          <CompressPdfPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">

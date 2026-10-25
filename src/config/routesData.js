@@ -1344,5 +1344,25 @@ export const ALL_ROUTES = [
       { question: "How do I calculate TikTok Break-Even ROAS?", answer: "Break-Even ROAS = Retail Price ÷ (Retail Price − Landed COGS − Shipping & Packaging − Payment Processing Fees − Return Drag). If your product sells for $60 and total expenses equal $35, your pre-ad margin is $25, requiring a 2.40x Break-Even ROAS floor ($60 ÷ $25)." },
       { question: "How many creatives should I test per week on TikTok?", answer: "TikTok creative fatigue occurs 3x faster than Meta. Sustainable brands test 5 to 15 new video creatives per week across varied hooks, creator demographics, and UGC demonstration styles." }
     ]
+  },
+
+  // 23. Compress PDF
+  {
+    slug: "compress-pdf",
+    path: "/compress-pdf",
+    title: "Compress PDF Online Free — Fast & Private | SwiftKitHub",
+    metaDescription: "Compress PDF files instantly in your browser. 100% private client-side processing, no uploads, no limits. Choose low, recommended, or extreme quality.",
+    h1: "Compress PDF Online",
+    subtitle: "Reduce PDF file sizes instantly in your browser. 100% private, no server uploads, no size limits.",
+    targetKeyword: "Compress PDF Online Free",
+    shortTitle: "Compress PDF",
+    badge: "100% Client-Side • No Uploads • Free Forever",
+    category: "tool",
+    defaultInputs: {},
+    faqs: [
+      { question: "Are my PDF files uploaded to a server?", answer: "No. The entire compression process happens locally in your browser using JavaScript. Your files never leave your device." },
+      { question: "Is there a file size limit?", answer: "Since processing happens on your device, the only limit is your browser's available memory." },
+      { question: "How does the compression work?", answer: "We optimize the PDF by removing unnecessary metadata and compressing object streams without sacrificing document quality." }
+    ]
   }
 ];

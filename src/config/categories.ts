@@ -297,9 +297,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'compress-pdf',
         path: '/compress-pdf',
         description: 'Reduce PDF file size without degrading visual document readability.',
-        status: 'coming-soon',
-        keywords: ['compress pdf', 'reduce pdf', 'shrink pdf', 'pdf size'],
-        estimatedTime: 'Phase 3'
+        status: 'live',
+        keywords: ['compress pdf', 'reduce pdf', 'shrink pdf', 'pdf size']
       },
       {
         id: 'rotate-reorder-pdf',
