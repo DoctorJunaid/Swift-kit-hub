@@ -191,7 +191,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
 
       setStatusMessage(`Exported ${pages.length} pages successfully.`);
     } catch (err: any) {

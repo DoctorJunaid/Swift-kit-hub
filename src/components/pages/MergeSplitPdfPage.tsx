@@ -166,7 +166,7 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
 
       setStatusMessage(`Successfully merged ${files.length} documents into one PDF.`);
     } catch (err: any) {
@@ -253,7 +253,7 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
 
         setStatusMessage(`Extracted page ${targetIndices[0] + 1} successfully.`);
         setIsProcessing(false);
@@ -282,7 +282,7 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
 
       setStatusMessage(`Extracted ${targetIndices.length} pages into a ZIP archive.`);
     } catch (err: any) {

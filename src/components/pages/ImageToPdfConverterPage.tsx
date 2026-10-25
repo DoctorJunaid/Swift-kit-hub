@@ -249,7 +249,7 @@ export const ImageToPdfConverterPage: React.FC<ImageToPdfConverterPageProps> = (
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
 
       setStatusMessage(`Successfully converted ${images.length} images into PDF.`);
     } catch (err: any) {

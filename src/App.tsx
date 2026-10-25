@@ -224,6 +224,9 @@ export const App: React.FC = () => {
           href.startsWith('https://') ||
           href.startsWith('mailto:') ||
           href.startsWith('tel:') ||
+          href.startsWith('blob:') ||
+          href.startsWith('data:') ||
+          target.hasAttribute('download') ||
           target.getAttribute('target') === '_blank' ||
           href.startsWith('#')
         ) {

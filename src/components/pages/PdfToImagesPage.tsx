@@ -187,7 +187,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
 
       setStatusMessage(`Downloaded ${pages.length} images in a ZIP archive.`);
     } catch (err: any) {
