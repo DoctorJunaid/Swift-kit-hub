@@ -2,6 +2,22 @@
 // Universal 18-Route Programmatic SEO & Calculator Configuration
 
 export const ALL_ROUTES = [
+  {
+    slug: "split-pdf",
+    path: "/split-pdf",
+    title: "Split PDF Online | Fast, Free, No Ads",
+    metaDescription: "Instantly extract specific pages, split by N pages, or burst a PDF into single pages client-side. 100% private, no signup.",
+    h1: "Split PDF Online: Private Page Extractor",
+    subtitle: "Extract specific page ranges, split your document into smaller parts, or burst a PDF into single pages entirely in your browser.",
+    targetKeyword: "Split PDF Online",
+    badge: "PDF Utility • 100% Client-Side",
+    category: "pdf-document",
+    faqs: [
+      { question: "Are my PDFs uploaded to a server?", answer: "No, all PDF parsing and splitting runs directly within your browser. Your files never touch our servers." },
+      { question: "Can I extract specific pages?", answer: "Yes, you can enter a specific page range like '1-3, 5' to create a new PDF containing only those pages." },
+      { question: "How does the 'Burst' option work?", answer: "The Burst option splits your uploaded PDF so that every single page becomes its own standalone PDF file." }
+    ]
+  },
   // 1. Master Hub
   {
     slug: "",

@@ -280,12 +280,12 @@ export const CATEGORIES: CategoryDefinition[] = [
         estimatedTime: 'Phase 3'
       },
       {
-        id: 'merge-split-pdf',
-        name: 'Merge and Split PDFs',
-        slug: 'merge-split-pdf',
-        path: '/merge-split-pdf',
-        description: 'Combine multiple PDF files or extract pages into separate documents.',
-        status: 'coming-soon',
+        id: 'split-pdf',
+        name: 'Split PDF Online',
+        slug: 'split-pdf',
+        path: '/split-pdf',
+        description: 'Extract pages from a PDF or burst it into single pages instantly in your browser.',
+        status: 'live',
         keywords: ['merge pdf', 'combine pdf', 'split pdf'],
         estimatedTime: 'Phase 3'
       },

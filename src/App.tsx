@@ -32,6 +32,7 @@ import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
 import { TermsPage } from './components/pages/TermsPage';
 import { ContactPage } from './components/pages/ContactPage';
 import { ToolsDirectoryPage } from './components/pages/ToolsDirectoryPage';
+import { SplitPdfPage } from './components/pages/pdf/SplitPdfPage';
 import {
   BottomTabBar,
   CategoryBottomSheet,
@@ -288,6 +289,7 @@ export const App: React.FC = () => {
       'break-even-roas-calculator',
       'roas-calculator',
       'product-margin-calculator',
+      'split-pdf',
       'compare-platform-fees',
       'ecommerce-formulas-guide',
       'about',
@@ -417,6 +419,10 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'meta-ads-profit-calculator' ? (
         <main className="flex-1 w-full">
           <MetaAdsProfitCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'split-pdf' ? (
+        <main className="flex-1 w-full">
+          <SplitPdfPage route={activeRoute} />
         </main>
       ) : activeRoute.slug === 'product-margin-calculator' ? (
         <main className="flex-1 w-full">
