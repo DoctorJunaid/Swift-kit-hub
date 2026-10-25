@@ -354,9 +354,9 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'open-graph-preview',
         path: '/open-graph-preview',
         description: 'Preview how URLs render on Twitter/X, Facebook, LinkedIn, and Slack.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         keywords: ['open graph', 'og image', 'social card preview', 'twitter card'],
-        estimatedTime: 'Phase 4'
       },
       {
         id: 'meta-tag-checker',

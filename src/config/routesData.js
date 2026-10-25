@@ -1344,5 +1344,30 @@ export const ALL_ROUTES = [
       { question: "How do I calculate TikTok Break-Even ROAS?", answer: "Break-Even ROAS = Retail Price ÷ (Retail Price − Landed COGS − Shipping & Packaging − Payment Processing Fees − Return Drag). If your product sells for $60 and total expenses equal $35, your pre-ad margin is $25, requiring a 2.40x Break-Even ROAS floor ($60 ÷ $25)." },
       { question: "How many creatives should I test per week on TikTok?", answer: "TikTok creative fatigue occurs 3x faster than Meta. Sustainable brands test 5 to 15 new video creatives per week across varied hooks, creator demographics, and UGC demonstration styles." }
     ]
-  }
+  },
+
+  // Open Graph Preview Tool
+  {
+    slug: "open-graph-preview",
+    path: "/open-graph-preview",
+    title: "Open Graph Social Card Preview — Free OG Meta Tag Generator | SwiftKitHub",
+    metaDescription: "Free Open Graph (OG) meta tag preview tool. Simulate how your website URL card looks when shared on Twitter (X), LinkedIn, Facebook, Discord, and Slack.",
+    h1: "Open Graph Social Card Preview Generator",
+    subtitle: "Preview and debug how your website links appear on major social networks. Auto-generate the exact HTML <meta> tags needed for perfect link sharing.",
+    targetKeyword: "Open Graph Social Card Preview",
+    badge: "SEO & Web Auditing Suite • Live Network Simulator",
+    category: "seo-web",
+    defaultInputs: {},
+    tacticsList: [
+      { title: "Optimize Image Dimensions for All Networks", metricImpact: "1200x630 is Universal", description: "Facebook, X (Twitter), and LinkedIn all scale perfectly from a 1200x630 pixel canvas (1.91:1 ratio). Avoid using 1:1 squares for open graph images." },
+      { title: "Keep Titles Under 60 Characters", metricImpact: "Prevents Truncation", description: "Mobile feeds brutally cut off long titles. Keep your core value proposition in the first 40 characters before the ellipsis (...) hits." },
+      { title: "Use High-Contrast Text Overlays", metricImpact: "+15% Higher CTR", description: "Most users do not read the small subtitle text. Place the primary headline directly inside the hero image using bold, readable typography." }
+    ],
+    faqs: [
+      { question: "What is an Open Graph (OG) meta tag?", answer: "Open Graph tags are snippets of code in the <head> of your website that dictate how a link appears when shared on social media. They control the title, description, and preview image." },
+      { question: "What is the best image size for Open Graph?", answer: "The universally accepted size for OG images is 1200 x 630 pixels. This 1.91:1 aspect ratio ensures the image spans full-width on Facebook, Twitter, and LinkedIn feeds without awkward cropping." },
+      { question: "Why is Twitter not showing my large image?", answer: "Twitter requires a specific tag to display a full-width image: <meta name='twitter:card' content='summary_large_image'>. Without this, Twitter defaults to a tiny square thumbnail." },
+      { question: "Why is Facebook showing an old version of my image?", answer: "Facebook aggressively caches OG data. If you change your image, you must force Facebook to scrape it again using their official Sharing Debugger tool." }
+    ]
+  },
 ];
