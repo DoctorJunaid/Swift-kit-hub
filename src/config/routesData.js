@@ -2,6 +2,23 @@
 // Universal 18-Route Programmatic SEO & Calculator Configuration
 
 export const ALL_ROUTES = [
+  {
+    slug: "serp-preview",
+    path: "/serp-preview",
+    title: "SERP Title & Meta Description Preview Simulator | SwiftKitHub",
+    metaDescription: "Free SERP preview tool to simulate Google search desktop and mobile snippet appearance. Check pixel widths and truncate limits for your meta titles and descriptions.",
+    h1: "Google SERP Snippet & Title Simulator",
+    subtitle: "Check your meta title and description lengths in pixels and characters. Preview exactly how your page will look in Google search results on desktop and mobile.",
+    targetKeyword: "serp preview tool",
+    shortTitle: "SERP Preview",
+    badge: "Live Pixel Width Checker • Desktop & Mobile • SEO Tool",
+    category: "core",
+    faqs: [
+      { question: "What is a SERP preview tool?", answer: "A SERP preview tool simulates how your webpage will appear in Google search results, helping you optimize your meta title and description lengths." },
+      { question: "What is the maximum pixel width for a Google title?", answer: "Google typically truncates titles after 600 pixels, which is roughly 50-60 characters depending on the letters used." },
+      { question: "Why do my meta descriptions get cut off?", answer: "Meta descriptions are usually truncated around 960 pixels (approx 155-160 characters) on desktop and 680 pixels (approx 120 characters) on mobile." }
+    ]
+  },
   // 1. Master Hub
   {
     slug: "",

@@ -344,7 +344,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'serp-preview',
         path: '/serp-preview',
         description: 'Simulate Google search desktop and mobile snippet appearance and pixel widths.',
-        status: 'coming-soon',
+        status: 'live',
         keywords: ['serp preview', 'google search preview', 'meta title', 'meta description'],
         estimatedTime: 'Phase 4'
       },

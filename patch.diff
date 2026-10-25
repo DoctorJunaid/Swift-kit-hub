@@ -1,0 +1,64 @@
+<<<<<<< SEARCH
+function highlightKeyword(text: string, keyword: string) {
+  if (!keyword.trim()) return text;
+
+  const regex = new RegExp(`(${keyword})`, 'gi');
+  const parts = text.split(regex);
+
+  return parts.map((part, i) =>
+    regex.test(part) ? <strong key={i} className="font-bold">{part}</strong> : part
+  );
+}
+=======
+function highlightKeyword(text: string, keyword: string) {
+  if (!keyword.trim()) return text;
+
+  // Escape special regex characters in the keyword to prevent syntax errors
+  const escapedKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  try {
+    const regex = new RegExp(`(${escapedKeyword})`, 'gi');
+    const parts = text.split(regex);
+
+    return parts.map((part, i) =>
+      regex.test(part) ? <strong key={i} className="font-bold">{part}</strong> : part
+    );
+  } catch (e) {
+    return text;
+  }
+}
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+  // Parse slug for breadcrumb display
+  const breadcrumbSlug = slug.replace(/^\/+/, '').split('/').filter(Boolean).join(' › ');
+  const displayUrl = `https://www.example.com ${breadcrumbSlug ? '› ' + breadcrumbSlug : ''}`;
+=======
+  // Parse slug for breadcrumb display
+  let displayUrl = 'https://www.example.com';
+  try {
+    if (slug.trim()) {
+      // If it looks like a full URL, attempt to parse it
+      if (slug.startsWith('http://') || slug.startsWith('https://')) {
+        const urlObj = new URL(slug);
+        const domain = urlObj.hostname.replace(/^www\./, '');
+        const paths = urlObj.pathname.split('/').filter(Boolean);
+        displayUrl = `${domain} ${paths.length > 0 ? '› ' + paths.join(' › ') : ''}`;
+      } else {
+        // Assume it's just a slug or domain + slug
+        const cleaned = slug.replace(/^www\./, '').replace(/^\/+/, '');
+        const parts = cleaned.split('/').filter(Boolean);
+        if (parts.length > 0) {
+          // If first part looks like a domain, use it, else use example
+          if (parts[0].includes('.')) {
+             displayUrl = `${parts[0]} ${parts.length > 1 ? '› ' + parts.slice(1).join(' › ') : ''}`;
+          } else {
+             displayUrl = `example.com › ${parts.join(' › ')}`;
+          }
+        }
+      }
+    }
+  } catch (e) {
+    // Fallback on error
+    displayUrl = 'example.com › invalid-url';
+  }
+>>>>>>> REPLACE
