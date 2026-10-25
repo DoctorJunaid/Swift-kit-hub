@@ -945,6 +945,27 @@ export const ALL_ROUTES = [
     ]
   },
 
+
+  // 12.5. Discount and Sale Price Calculator
+  {
+    slug: "discount-sale-price-calculator",
+    path: "/discount-sale-price-calculator",
+    title: "Discount & Sale Price Calculator — Free Online, No Ads | SwiftKitHub",
+    metaDescription: "Calculate stacked discounts, BOGO offers, and net profit margins. Determine effective discount rates and final sale prices. Free, zero ads.",
+    h1: "Discount & Sale Price Calculator",
+    subtitle: "Calculate effective discount rates, final sale prices after stacked promos or BOGO offers, and ensure your net margin remains profitable.",
+    targetKeyword: "Discount Sale Price Calculator",
+    shortTitle: "Discount Calculator",
+    badge: "Free Online Pricing Engine • Zero Ads • 100% Client-Side",
+    category: "commerce",
+    faqs: [
+      { question: "How does stacking percentage discounts work mathematically?", answer: "When discounts are stacked, the second discount applies to the already discounted price, not the original price. For example, a $100 item with a 20% discount plus an extra 10% off becomes $80 (after 20%), then $72 (after 10% off $80). The effective total discount is 28%, not 30%." },
+      { question: "Why do BOGO (Buy One Get One) offers compress profit margins faster than percentage discounts?", answer: "A 'Buy One Get One Free' offer is an effective 50% discount on revenue while still paying 100% of the COGS and fulfillment costs for two physical items. BOGO deals drive volume but severely erode unit economics compared to a 25% or 30% cart discount." },
+      { question: "What is the difference between a markdown and a margin reduction?", answer: "A markdown is the percentage taken off the retail price to incentivize a sale. Margin reduction is the percentage points of profit lost. Because profit is a fraction of the sale price, a 20% markdown can often result in a 40% or 50% reduction in net cash profit." },
+      { question: "How do I calculate if I can afford a 30% Black Friday discount?", answer: "You must calculate your net profit margin after COGS, fulfillment, and ad CPA. If your normal net margin is 45%, a 30% discount drops your margin to 15%. If your normal net margin is 25%, a 30% discount means you lose money on every order." }
+    ]
+  },
+
   // 13. Product Margin & Markup Calculator
   {
     slug: "product-margin-calculator",

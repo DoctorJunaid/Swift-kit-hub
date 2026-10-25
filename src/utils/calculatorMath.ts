@@ -1006,3 +1006,110 @@ export function calculateProductMarginMetrics(inputs: ProductMarginInputs): Prod
 }
 
 
+
+export interface DiscountInputs {
+  originalPrice: number;
+  discount1Type: 'percent' | 'fixed';
+  discount1Value: number;
+  discount2Type: 'percent' | 'fixed';
+  discount2Value: number;
+  bogoType: 'none' | 'bogo-free' | 'bogo-half';
+  taxRatePercent: number;
+  cogs: number;
+  shippingCost: number;
+}
+
+export interface DiscountOutputs {
+  finalSalePrice: number;
+  totalDiscountAmount: number;
+  effectiveDiscountRate: number;
+  taxAmount: number;
+  totalPriceWithTax: number;
+  netProfit: number;
+  netMarginPercent: number;
+  marginHealth: 'healthy' | 'tight' | 'loss';
+  marginHealthLabel: string;
+}
+
+export function calculateDiscountMetrics(inputs: DiscountInputs): DiscountOutputs {
+  const original = Math.max(0, Number(inputs.originalPrice) || 0);
+  let price = original;
+  let currentDiscountTotal = 0;
+
+  // Apply Discount 1
+  const d1Val = Math.max(0, Number(inputs.discount1Value) || 0);
+  if (inputs.discount1Type === 'percent') {
+    const amt = price * (d1Val / 100);
+    currentDiscountTotal += amt;
+    price -= amt;
+  } else if (inputs.discount1Type === 'fixed') {
+    const amt = Math.min(price, d1Val);
+    currentDiscountTotal += amt;
+    price -= amt;
+  }
+
+  // Apply Discount 2
+  const d2Val = Math.max(0, Number(inputs.discount2Value) || 0);
+  if (inputs.discount2Type === 'percent') {
+    const amt = price * (d2Val / 100);
+    currentDiscountTotal += amt;
+    price -= amt;
+  } else if (inputs.discount2Type === 'fixed') {
+    const amt = Math.min(price, d2Val);
+    currentDiscountTotal += amt;
+    price -= amt;
+  }
+
+  // Apply BOGO Logic (affects unit economics, we assume this calculation is PER UNIT effectively)
+  // For BOGO Free: buy 1 get 1 free means you pay price for 2 items. Effective price per unit = price / 2
+  // For BOGO Half: buy 1 get 1 50% off means you pay 1.5 * price for 2 items. Effective price per unit = 1.5 * price / 2 = 0.75 * price
+  if (inputs.bogoType === 'bogo-free') {
+      const bogoDiscount = price / 2;
+      currentDiscountTotal += bogoDiscount;
+      price = price / 2;
+  } else if (inputs.bogoType === 'bogo-half') {
+      const bogoDiscount = price * 0.25;
+      currentDiscountTotal += bogoDiscount;
+      price = price * 0.75;
+  }
+
+  const finalSalePrice = Math.max(0, price);
+  const totalDiscountAmount = original - finalSalePrice;
+  const effectiveDiscountRate = original > 0 ? (totalDiscountAmount / original) * 100 : 0;
+
+  const taxRate = Math.max(0, Number(inputs.taxRatePercent) || 0);
+  const taxAmount = finalSalePrice * (taxRate / 100);
+  const totalPriceWithTax = finalSalePrice + taxAmount;
+
+  const cogs = Math.max(0, Number(inputs.cogs) || 0);
+  const shipping = Math.max(0, Number(inputs.shippingCost) || 0);
+
+  const netProfit = finalSalePrice - cogs - shipping;
+  const netMarginPercent = finalSalePrice > 0 ? (netProfit / finalSalePrice) * 100 : 0;
+
+  let marginHealth: 'healthy' | 'tight' | 'loss' = 'loss';
+  let marginHealthLabel = 'Unprofitable — Loss Per Unit';
+
+  if (netProfit < 0) {
+      marginHealth = 'loss';
+      marginHealthLabel = 'Negative Margin';
+  } else if (netMarginPercent < 15) {
+      marginHealth = 'tight';
+      marginHealthLabel = 'Thin Margin Cushion';
+  } else {
+      marginHealth = 'healthy';
+      marginHealthLabel = 'Healthy Margin';
+  }
+
+  return {
+    finalSalePrice: round2(finalSalePrice),
+    totalDiscountAmount: round2(totalDiscountAmount),
+    effectiveDiscountRate: round2(effectiveDiscountRate),
+    taxAmount: round2(taxAmount),
+    totalPriceWithTax: round2(totalPriceWithTax),
+    netProfit: round2(netProfit),
+    netMarginPercent: round2(netMarginPercent),
+    marginHealth,
+    marginHealthLabel
+  };
+}

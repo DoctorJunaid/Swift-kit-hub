@@ -32,6 +32,7 @@ import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
 import { TermsPage } from './components/pages/TermsPage';
 import { ContactPage } from './components/pages/ContactPage';
 import { ToolsDirectoryPage } from './components/pages/ToolsDirectoryPage';
+import { DiscountSalePriceCalculatorPage } from './components/pages/DiscountSalePriceCalculatorPage';
 import {
   BottomTabBar,
   CategoryBottomSheet,
@@ -417,6 +418,10 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'meta-ads-profit-calculator' ? (
         <main className="flex-1 w-full">
           <MetaAdsProfitCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'discount-sale-price-calculator' ? (
+        <main className="flex-1 w-full">
+          <DiscountSalePriceCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : activeRoute.slug === 'product-margin-calculator' ? (
         <main className="flex-1 w-full">

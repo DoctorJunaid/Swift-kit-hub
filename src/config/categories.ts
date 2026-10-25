@@ -247,8 +247,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'discount-sale-price-calculator',
         path: '/discount-sale-price-calculator',
         description: 'Calculate promotional markdowns, coupon cuts, and margin retention.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 2'
+        status: 'live',
+        badge: 'Live Tool'
       }
     ]
   },
