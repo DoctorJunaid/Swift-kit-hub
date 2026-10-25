@@ -30,6 +30,7 @@ import {
   Percent,
   DollarSign,
   Package,
+  Zap,
 } from 'lucide-react';
 
 interface ProductMarginCalculatorPageProps {
@@ -379,13 +380,28 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
     document.body.removeChild(link);
   };
 
-  // Health Classification
-  const isLoss = metrics.netProfit <= 0 || metrics.grossProfit <= 0;
-  const isTight = metrics.grossMarginPercent < 35 || metrics.netMarginPercent < 15;
-  const profitColor = isLoss ? 'text-[#F04438]' : (isTight ? 'text-[#FFC21A]' : 'text-[#12B76A]');
-  const profitStatusLabel = isLoss
-    ? 'Underpriced / Negative Margin'
-    : (isTight ? 'Thin Margin Cushion' : 'Healthy Unit Margin');
+  // Health Classification (matching ResultHero.tsx convention)
+  const isLoss = metrics.netProfit < -0.05;
+  const isBreakEven = Math.abs(metrics.netProfit) <= 0.05;
+  const isTight = !isLoss && !isBreakEven && (metrics.grossMarginPercent < 35 || metrics.netMarginPercent < 15);
+  const isProfit = metrics.netProfit > 0.05 && !isTight;
+
+  let profitColor = 'text-[#F04438]';
+  let profitStatusLabel = 'Underpriced / Loss';
+
+  if (isLoss) {
+    profitColor = 'text-[#F04438]';
+    profitStatusLabel = 'Negative Margin';
+  } else if (isBreakEven) {
+    profitColor = 'text-[#FFC21A]';
+    profitStatusLabel = 'Break-Even';
+  } else if (isTight) {
+    profitColor = 'text-[#FFC21A]';
+    profitStatusLabel = 'Thin Margin Cushion';
+  } else {
+    profitColor = 'text-[#12B76A]';
+    profitStatusLabel = 'Healthy Margin';
+  }
 
   // Revenue Allocation Fractions for Stacked Bar
   const revenueDenominator = metrics.price > 0 ? metrics.price : 1;
@@ -714,145 +730,166 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
     </div>
   );
 
-  // 2. Results Scorecard Panel Card
+  // 2. Results Scorecard Panel Card (Signature Vibrant Green/Red/Yellow Hierarchy matching ROAS & Meta Ads)
   const resultsPanel = (
     <div className="w-full h-full p-4 sm:p-6 rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between text-left">
       <div>
-        {/* Results Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[var(--line)] mb-4">
-          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-2)]">
-            2 · PRODUCT PROFITABILITY &amp; TARGET PRICE
-          </span>
-          <span className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded-full ${isLoss ? 'bg-[#F04438]/10 text-[#F04438]' : (isTight ? 'bg-[#FFC21A]/10 text-[#FFC21A]' : 'bg-[#12B76A]/10 text-[#12B76A]')}`}>
-            {profitStatusLabel}
-          </span>
+        {/* Result Hero Headline: Vibrant Green / Red / Yellow Net Profit */}
+        <div className="w-full pb-4 mb-4 border-b border-[var(--line)] text-left">
+          {/* Top Header: Clean Mono Label + Subtle Minimal Status Indicator (NO PILLS, NO DOTS) */}
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)]">
+              MODELED NET CASH PROFIT / UNIT
+            </span>
+            <div className="flex items-center font-mono text-[11px] font-bold" role="status">
+              <span className={profitColor}>{profitStatusLabel}</span>
+            </div>
+          </div>
+
+          {/* Large Tabular Display Profit Figure */}
+          <div className="flex items-baseline gap-3">
+            <div
+              className={`font-display font-black text-[42px] sm:text-[54px] lg:text-[62px] leading-[0.95] tracking-[-0.04em] tabular-nums transition-colors duration-250 ${profitColor}`}
+            >
+              {formatCurrency(metrics.netProfit, currencySymbol)}
+            </div>
+          </div>
+
+          {/* Clean Editorial Metric Readout (NO BUBBLY PILLS) */}
+          <div className="mt-2.5 font-mono text-xs text-[var(--ink-2)] flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="font-bold text-[var(--ink)]">{formatPercent(metrics.netMarginPercent)} Net Margin</span>
+            <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
+            <span className="font-bold text-[var(--ink)]">{formatCurrency(metrics.price, currencySymbol)} Selling Price ({(metrics.price / (cost || 1)).toFixed(2)}x)</span>
+            <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
+            <span className={`font-semibold ${metrics.netProfit > 0 ? 'text-[#12B76A]' : 'text-[#F04438]'}`}>
+              {metrics.netProfit > 0 ? 'Cash Accretive' : 'Cash Dilutive'}
+            </span>
+          </div>
         </div>
 
-        {/* Hero Metric: Target Selling Price */}
-        <div className="mb-4">
-          <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-3)] font-semibold mb-1">
-            Required Selling Price
-          </div>
-          <div className="font-display font-black text-3xl sm:text-4xl text-[var(--ink)] tracking-tight tabular-nums">
-            {formatCurrency(metrics.price, currencySymbol)}
-          </div>
-          <p className="font-mono text-xs text-[var(--ink-2)] mt-1">
-            Cost Basis: {formatCurrency(cost, currencySymbol)} · <span className="font-bold text-[var(--ink)]">{(metrics.price / (cost || 1)).toFixed(2)}x Multiplier</span>
-          </p>
-        </div>
-
-        {/* Core KPI Tiles Grid */}
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 mb-4">
+        {/* 4 KPI Tiles Grid (1 row desktop, 2x2 phone/tablet) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-4">
+          <KpiTile
+            label="Target Selling Price"
+            value={formatCurrency(metrics.price, currencySymbol)}
+            subnote={`${(metrics.price / (cost || 1)).toFixed(2)}x Multiplier`}
+            formula="Cost ÷ (1 - Margin%)"
+            tooltipText="Customer retail selling price to achieve your target profit margin after all unit costs."
+          />
           <KpiTile
             label="Gross Profit / Unit"
             value={formatCurrency(metrics.grossProfit, currencySymbol)}
-            subnote="Selling Price - Cost"
+            subnote={`${formatPercent(metrics.grossMarginPercent)} Gross margin`}
             formula="Price - Landed COGS"
-            tooltipText="Net cash remaining per order before fulfillment, processing fees, and digital ads"
-          />
-          <KpiTile
-            label="Gross Margin (%)"
-            value={formatPercent(metrics.grossMarginPercent)}
-            subnote="(Profit ÷ Price) × 100"
-            formula="((Price - Cost) ÷ Price) × 100"
-            tooltipText="Percentage of customer sales price kept as gross profit"
+            tooltipText="Gross unit cash contribution remaining before fulfillment logistics and paid media spend."
           />
           <KpiTile
             label="Markup (%)"
             value={formatPercent(metrics.markupPercent)}
-            subnote="(Profit ÷ Cost) × 100"
+            subnote="Added to cost basis"
             formula="((Price - Cost) ÷ Cost) × 100"
-            tooltipText="Percentage added directly to product manufacturing cost"
+            tooltipText="Percentage added on top of your product manufacturing cost basis."
           />
           <KpiTile
-            label="Net Cash Profit"
-            value={formatCurrency(metrics.netProfit, currencySymbol)}
-            subnote={`${formatPercent(metrics.netMarginPercent)} Net Margin`}
-            formula="Price - Total Variable Costs"
-            tooltipText="True take-home cash after product cost, customer shipping, packaging, merchant processing, and marketing CPA"
+            label="Net Cash Margin"
+            value={formatPercent(metrics.netMarginPercent)}
+            subnote={`${formatCurrency(metrics.netProfit, currencySymbol)} take-home`}
+            formula="Price - All Variable Costs"
+            tooltipText="Actual net take-home cash profit per unit after COGS, customer shipping, packaging, and ad CPA."
           />
         </div>
 
-        {/* Secondary KPI Tiles (When Overhead or Advanced Enabled) */}
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 pt-3 border-t border-[var(--line)] mb-4">
-          <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
-            <span className="font-mono text-[10px] text-[var(--ink-3)] font-semibold uppercase tracking-wider block">
-              Volume Break-Even
-            </span>
-            <span className="font-display font-bold text-lg text-[var(--ink)] tabular-nums block mt-0.5">
-              {metrics.breakEvenUnits !== null ? `${metrics.breakEvenUnits} units/mo` : 'Unattainable'}
-            </span>
-            <span className="font-mono text-[10px] text-[var(--ink-3)]">
-              To cover {formatCurrency(monthlyOverhead, currencySymbol)} fixed overhead
-            </span>
-          </div>
+        {/* Insight Banner */}
+        <div className="mb-4">
+          <div className="w-full rounded-[18px] bg-[#111113] text-[#FFC21A] p-4 border border-[#111113] shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
+            <div className="flex items-start gap-2.5 min-w-0">
+              <div className="w-7 h-7 rounded-full bg-[#FFC21A]/15 border border-[#FFC21A]/30 flex items-center justify-center shrink-0 mt-0.5">
+                <Zap className="w-3.5 h-3.5 text-[#FFC21A] fill-[#FFC21A]" />
+              </div>
+              <div className="min-w-0">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#FFC21A]/90">
+                  PRICING &amp; MARGIN RULE • 2026 AUDIT
+                </div>
+                <p className="font-sans text-xs sm:text-sm font-medium text-white/95 leading-snug mt-0.5">
+                  {isLoss
+                    ? `UNDERPRICED WARNING: Current price of ${formatCurrency(metrics.price, currencySymbol)} produces a loss of ${formatCurrency(Math.abs(metrics.netProfit), currencySymbol)}/unit. Raise price above ${formatCurrency(metrics.totalVariableCost, currencySymbol)} to cover variable logistics & ad costs.`
+                    : isTight
+                    ? `TIGHT MARGIN CUSHION: Net margin (${formatPercent(metrics.netMarginPercent)}) leaves less than 15% safety buffer. Cap customer acquisition CPA under ${formatCurrency(marketingCost, currencySymbol)} to avoid net losses on returns.`
+                    : `HEALTHY UNIT ECONOMICS: ${(metrics.price / (cost || 1)).toFixed(2)}x cost multiplier leaves ${formatCurrency(metrics.netProfit, currencySymbol)} cash profit per order (${formatPercent(metrics.netMarginPercent)} net margin) after shipping, packaging, and ad spend.`}
+                </p>
+              </div>
+            </div>
 
-          <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
-            <span className="font-mono text-[10px] text-[var(--ink-3)] font-semibold uppercase tracking-wider block">
-              Projected Monthly Net
-            </span>
-            <span className={`font-display font-bold text-lg tabular-nums block mt-0.5 ${metrics.projectedMonthlyNetProfit >= 0 ? 'text-[#12B76A]' : 'text-[#F04438]'}`}>
-              {metrics.projectedMonthlyNetProfit >= 0 ? '+' : ''}{formatCurrency(metrics.projectedMonthlyNetProfit, currencySymbol)}
-            </span>
-            <span className="font-mono text-[10px] text-[var(--ink-3)]">
-              @ {monthlyUnits.toLocaleString()} units ({formatCurrency(metrics.projectedMonthlyRevenue, currencySymbol)} revenue)
-            </span>
+            <button
+              type="button"
+              onClick={handleCopyPlan}
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-[#FFC21A] hover:bg-white text-[#14120A] font-mono text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0 self-start sm:self-auto"
+              title="Copy pricing & margin plan to clipboard"
+            >
+              {copiedBrief ? <Check className="w-3.5 h-3.5 text-[#14120A]" /> : <Copy className="w-3.5 h-3.5 text-[#14120A]" />}
+              <span>{copiedBrief ? 'Plan Copied' : 'Copy Plan'}</span>
+            </button>
           </div>
         </div>
 
-        {/* Visual Revenue Stacked Bar */}
-        <div className="pt-3 border-t border-[var(--line)]">
-          <div className="flex items-center justify-between text-xs font-mono font-semibold text-[var(--ink-2)] mb-1.5">
-            <span>Visual Selling Price Allocation</span>
-            <span className="text-[var(--ink)]">{formatCurrency(metrics.price, currencySymbol)} (100%)</span>
+        {/* Mini Breakdown Summary (4 rows matching GlobalToolWorkbench) */}
+        <div className="p-3.5 sm:p-4 rounded-[16px] bg-[var(--surface-2)] border border-[var(--line)] space-y-2 font-mono text-xs">
+          <div className="flex items-center justify-between text-[var(--ink-2)]">
+            <span>Gross margin spread (pre-logistics):</span>
+            <span className="font-bold text-[var(--ink)]">
+              {formatCurrency(metrics.grossProfit, currencySymbol)} ({formatPercent(metrics.grossMarginPercent)})
+            </span>
           </div>
-          <div className="w-full h-3 rounded-full overflow-hidden flex bg-[var(--line)]">
-            <div style={{ width: `${costPct}%` }} className="bg-[#64748B] transition-all duration-300" title={`COGS: ${costPct.toFixed(1)}%`} />
-            {shippingPct > 0 && <div style={{ width: `${shippingPct}%` }} className="bg-[#3B82F6] transition-all duration-300" title={`Shipping: ${shippingPct.toFixed(1)}%`} />}
-            {packagingPct > 0 && <div style={{ width: `${packagingPct}%` }} className="bg-[#06B6D4] transition-all duration-300" title={`Packaging: ${packagingPct.toFixed(1)}%`} />}
-            {processingPct > 0 && <div style={{ width: `${processingPct}%` }} className="bg-[#F59E0B] transition-all duration-300" title={`Processing: ${processingPct.toFixed(1)}%`} />}
-            {marketingPct > 0 && <div style={{ width: `${marketingPct}%` }} className="bg-[#8B5CF6] transition-all duration-300" title={`Marketing CPA: ${marketingPct.toFixed(1)}%`} />}
-            {netProfitPct > 0 && <div style={{ width: `${netProfitPct}%` }} className="bg-[#12B76A] transition-all duration-300" title={`Net Profit: ${netProfitPct.toFixed(1)}%`} />}
+          <div className="flex items-center justify-between text-[var(--ink-2)]">
+            <span>Variable fulfillment &amp; processing:</span>
+            <span className="font-bold text-[var(--ink)]">
+              {formatCurrency(metrics.totalVariableCost - cost, currencySymbol)} (Shipping + Pack + Gateway)
+            </span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-[10px] font-mono text-[var(--ink-3)]">
-            <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#64748B]" /> COGS {costPct.toFixed(0)}%</span>
-            {(shippingPct + packagingPct) > 0 && <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#3B82F6]" /> Fulfillment {(shippingPct + packagingPct).toFixed(0)}%</span>}
-            {processingPct > 0 && <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#F59E0B]" /> Gateway {processingPct.toFixed(0)}%</span>}
-            {marketingPct > 0 && <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#8B5CF6]" /> CPA {marketingPct.toFixed(0)}%</span>}
-            {netProfitPct > 0 && <span className="flex items-center gap-1 font-bold text-[#12B76A]"><span className="w-2 h-2 rounded-full bg-[#12B76A]" /> Net Profit {netProfitPct.toFixed(0)}%</span>}
+          <div className="flex items-center justify-between text-[var(--ink-2)]">
+            <span>Target CPA marketing cushion:</span>
+            <span className="font-bold text-[var(--ink)]">
+              {formatCurrency(marketingCost, currencySymbol)} / order ({formatPercent(metrics.price > 0 ? (marketingCost / metrics.price) * 100 : 0)})
+            </span>
+          </div>
+          <div className="flex items-center justify-between text-[var(--ink-2)]">
+            <span>Volume break-even threshold:</span>
+            <span className="font-bold text-[var(--ink)]">
+              {metrics.breakEvenUnits !== null ? `${metrics.breakEvenUnits} units/month` : 'Unattainable'} (@ {formatCurrency(monthlyOverhead, currencySymbol)} overhead)
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Export Action Buttons */}
+      {/* Primary Actions Row (Brand Yellow Primary matching Home & GlobalToolWorkbench) */}
       <div className="mt-4 pt-3 border-t border-[var(--line)] flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={handleCopyPlan}
           className="flex-1 min-h-[44px] px-5 rounded-full bg-[#FFC21A] hover:bg-white text-[#14120A] border border-[#E5CE52] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
         >
-          {copiedBrief ? <Check className="w-4 h-4 text-emerald-800" /> : <Copy className="w-4 h-4" />}
-          <span>{copiedBrief ? 'Copied to Clipboard' : 'Copy Pricing Plan'}</span>
+          {copiedBrief ? <Check className="w-4 h-4 text-[#14120A]" /> : <Copy className="w-4 h-4 text-[#14120A]" />}
+          <span>{copiedBrief ? 'Pricing Plan Copied!' : 'Copy Pricing Plan'}</span>
         </button>
 
         <button
           type="button"
           onClick={handleShareLink}
-          className="min-h-[44px] px-4 rounded-full bg-[var(--surface)] text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)] hover:border-[var(--ink-2)] font-mono text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs"
-          title="Share calculation permalink"
+          className="min-h-[44px] px-4 rounded-full bg-[var(--surface-2)] hover:bg-[#111113] hover:text-white text-[var(--ink)] font-mono text-xs font-bold border border-[var(--line)] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          title="Share calculation link"
         >
-          {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5" />}
-          <span>{copiedLink ? 'Link Copied' : 'Share'}</span>
+          {copiedLink ? <Check className="w-3.5 h-3.5 text-[#12B76A]" /> : <Share2 className="w-3.5 h-3.5 text-[var(--ink)]" />}
+          <span className="hidden sm:inline">{copiedLink ? 'Copied' : 'Share'}</span>
         </button>
 
         <button
           type="button"
           onClick={handleExportCsv}
-          className="min-h-[44px] px-4 rounded-full bg-[var(--surface)] text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)] hover:border-[var(--ink-2)] font-mono text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs"
-          title="Download CSV Audit"
+          className="min-h-[44px] px-4 rounded-full bg-[var(--surface-2)] hover:bg-[#111113] hover:text-white text-[var(--ink)] font-mono text-xs font-bold border border-[var(--line)] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          title="Export CSV audit file"
         >
           <Download className="w-3.5 h-3.5" />
-          <span>CSV</span>
+          <span className="hidden sm:inline">CSV</span>
         </button>
       </div>
     </div>
@@ -1186,80 +1223,75 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
     </div>
   );
 
-  // 5. Sticky Mobile HUD Component
+  // 5. Sticky Mobile HUD Component (matching ResultHud.tsx)
   const stickyHud = (
     <div
       style={{ top: isHeaderHidden ? '0px' : 'var(--header-offset, 56px)' }}
       className={`lg:hidden sticky z-40 w-full bg-[#111113]/95 text-white backdrop-blur-md border-b border-white/10 shadow-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        isHudVisible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'
+        isHudVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 overflow-x-auto no-scrollbar py-0.5">
-          <div className="flex flex-col shrink-0">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-white/50">Selling Price</span>
-            <span className="text-sm font-bold font-mono text-white tabular-nums">
-              {formatCurrency(metrics.price, currencySymbol)}
+      <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
+        {/* Left: Net Profit Number & Clean Minimal Status */}
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex flex-col text-left shrink-0">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
+              NET / UNIT
             </span>
-          </div>
-
-          <div className="h-6 w-px bg-white/10 shrink-0" />
-
-          <div className="flex flex-col shrink-0">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-white/50">Gross Margin</span>
-            <span className="text-sm font-bold font-mono text-[#FFC21A] tabular-nums">
-              {formatPercent(metrics.grossMarginPercent)}
-            </span>
-          </div>
-
-          <div className="h-6 w-px bg-white/10 shrink-0" />
-
-          <div className="flex flex-col shrink-0">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-white/50">Markup</span>
-            <span className="text-sm font-bold font-mono text-white tabular-nums">
-              {formatPercent(metrics.markupPercent)}
-            </span>
-          </div>
-
-          <div className="h-6 w-px bg-white/10 shrink-0" />
-
-          <div className="flex flex-col shrink-0">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-white/50">Net Profit</span>
-            <span className={`text-sm font-bold font-mono tabular-nums ${metrics.netProfit >= 0 ? 'text-[#12B76A]' : 'text-[#F04438]'}`}>
+            <span className={`font-mono font-black text-[21px] leading-none tabular-nums tracking-tight ${profitColor}`}>
               {formatCurrency(metrics.netProfit, currencySymbol)}
             </span>
           </div>
+
+          <span className={`hidden min-[360px]:inline-block font-mono text-[11px] font-bold uppercase tracking-wider ${profitColor}`}>
+            {profitStatusLabel}
+          </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setIsHudExpanded(!isHudExpanded)}
-          className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 transition-colors shrink-0"
-          aria-label={isHudExpanded ? 'Collapse HUD' : 'Expand HUD'}
-        >
-          {isHudExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-        </button>
+        {/* Right: Price & Net Margin mini stats + Expand Button */}
+        <div className="flex items-center gap-2 text-right shrink-0">
+          <div className="flex flex-col font-mono text-[11px] leading-tight text-white/80">
+            <span>
+              PRICE <strong className="text-white font-bold">{formatCurrency(metrics.price, currencySymbol)}</strong>
+            </span>
+            <span className="text-[10px] text-white/60">
+              MARGIN <strong className="text-[#FFC21A] font-bold">{formatPercent(metrics.netMarginPercent)}</strong>
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsHudExpanded(!isHudExpanded)}
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#FFC21A] hover:text-[#14120A] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            aria-label="Toggle mobile KPI sheet"
+          >
+            {isHudExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+          </button>
+        </div>
       </div>
 
+      {/* Expandable 2x2 Obsidian Glass KPI Sheet on mobile */}
       {isHudExpanded && (
-        <div className="px-4 pb-3 pt-1 border-t border-white/10 grid grid-cols-2 gap-2 text-xs font-mono bg-black/40">
-          <div>
-            <span className="text-white/50">Product Cost: </span>
-            <span className="text-white font-bold">{formatCurrency(cost, currencySymbol)}</span>
+        <div className="p-3 bg-[#18181B] border-t border-white/10 grid grid-cols-2 gap-2 text-left animate-in slide-in-from-top-2 duration-150">
+          <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">COGS Basis</span>
+            <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatCurrency(cost, currencySymbol)}</span>
+            <span className="font-mono text-[10px] text-white/60">Landed unit cost</span>
           </div>
-          <div>
-            <span className="text-white/50">Multiplier: </span>
-            <span className="text-white font-bold">{(metrics.price / (cost || 1)).toFixed(2)}x</span>
+          <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Gross Margin</span>
+            <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatPercent(metrics.grossMarginPercent)}</span>
+            <span className="font-mono text-[10px] text-white/60">{formatCurrency(metrics.grossProfit, currencySymbol)} profit</span>
           </div>
-          <div>
-            <span className="text-white/50">Break-Even Units: </span>
-            <span className="text-white font-bold">{metrics.breakEvenUnits !== null ? `${metrics.breakEvenUnits}u` : 'N/A'}</span>
+          <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Markup %</span>
+            <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{formatPercent(metrics.markupPercent)}</span>
+            <span className="font-mono text-[10px] text-white/60">{(metrics.price / (cost || 1)).toFixed(2)}x multiplier</span>
           </div>
-          <div>
-            <span className="text-white/50">Monthly Net: </span>
-            <span className={`font-bold ${metrics.projectedMonthlyNetProfit >= 0 ? 'text-[#12B76A]' : 'text-[#F04438]'}`}>
-              {formatCurrency(metrics.projectedMonthlyNetProfit, currencySymbol)}
-            </span>
+          <div className="p-2.5 rounded-[12px] bg-white/[0.05] border border-white/10">
+            <span className="font-mono text-[9px] font-bold uppercase text-[#FFC21A] block">Break-Even</span>
+            <span className="font-mono text-[17px] font-extrabold text-white block tabular-nums">{metrics.breakEvenUnits !== null ? `${metrics.breakEvenUnits}u` : '—'}</span>
+            <span className="font-mono text-[10px] text-white/60">Fixed overhead</span>
           </div>
         </div>
       )}
