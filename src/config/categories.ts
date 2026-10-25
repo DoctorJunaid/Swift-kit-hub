@@ -285,7 +285,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'merge-split-pdf',
         path: '/merge-split-pdf',
         description: 'Combine multiple PDF files or extract pages into separate documents.',
-        status: 'coming-soon',
+        status: 'live',
         keywords: ['merge pdf', 'combine pdf', 'split pdf'],
         estimatedTime: 'Phase 3'
       },

@@ -2,6 +2,31 @@
 // Universal 18-Route Programmatic SEO & Calculator Configuration
 
 export const ALL_ROUTES = [
+  {
+    slug: "merge-split-pdf",
+    path: "/merge-split-pdf",
+    title: "Merge PDF Online Free — Combine PDF Files Client-Side | SwiftKitHub",
+    metaDescription: "Merge PDF files online for free. 100% client-side PDF merging with instant download. No signup, no ads, no file limits, total privacy.",
+    h1: "Merge PDF: Combine Documents Instantly",
+    subtitle: "Combine multiple PDF files instantly. Runs 100% locally in your browser for total privacy—no files ever sent to a server.",
+    targetKeyword: "Merge PDF Online",
+    badge: "100% Client-Side • Secure • Free",
+    category: "core",
+    faqs: [
+      {
+        question: "Is my data secure when I merge PDFs here?",
+        answer: "Yes, completely secure. The PDF merging runs entirely in your browser memory via WebAssembly. Your sensitive files never leave your device and are never uploaded to a cloud server."
+      },
+      {
+        question: "Can I reorder my PDFs before merging?",
+        answer: "Yes, simply drag and drop the file cards in the preview area to arrange them in the exact order you want before clicking merge."
+      },
+      {
+        question: "Are there any file size or page limits?",
+        answer: "No hard limits from us! Since it runs locally, you are only limited by your device's available RAM and processing power. Most modern devices can easily merge hundreds of pages in seconds."
+      }
+    ]
+  },
   // 1. Master Hub
   {
     slug: "",

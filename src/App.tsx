@@ -22,6 +22,7 @@ import { CategoryHubPage } from './components/pages/CategoryHubPage';
 import { ComingSoonToolPage } from './components/common/ComingSoonToolPage';
 import { ComparePlatformFeesPage } from './components/pages/ComparePlatformFeesPage';
 import { ProductMarginCalculatorPage } from './components/pages/ProductMarginCalculatorPage';
+import { MergePdfPage } from './components/pages/MergePdfPage';
 import { MetaAdsProfitCalculatorPage } from './components/pages/MetaAdsProfitCalculatorPage';
 import { CpmCpcCtrCalculatorPage } from './components/pages/CpmCpcCtrCalculatorPage';
 import { BreakEvenCalculatorPage } from './components/pages/BreakEvenCalculatorPage';
@@ -421,6 +422,10 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'product-margin-calculator' ? (
         <main className="flex-1 w-full">
           <ProductMarginCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'merge-split-pdf' ? (
+        <main className="flex-1 w-full">
+          <MergePdfPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">
