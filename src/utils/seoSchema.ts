@@ -55,7 +55,7 @@ export function buildOrganizationAndWebsiteSchema() {
         url: `${SITE_ORIGIN}/og/default.png`,
       },
       description:
-        'SwiftKitHub (Swift Kit Hub) is a free, no-ads, no-signup online workbench of 72 client-side calculators across 10 specialized suites. Includes ROAS calculator online free, break-even ROAS calculator, CPM/CPC/CTR calculator, Meta Ads profit calculator, Facebook ads ROAS calculator, TikTok Shop fee calculator 2026, Shopify fee calculator, Etsy fee calculator, PDF tools, and developer utilities — instant results, 100% private, client-side.',
+        'SwiftKitHub is a free, no-ads, no-signup online workbench of 72 client-side calculators across 10 specialized suites. Includes ROAS calculator online free, break-even ROAS calculator, CPM/CPC/CTR calculator, Meta Ads profit calculator, Facebook ads ROAS calculator, TikTok Shop fee calculator 2026, Shopify fee calculator, Etsy fee calculator, PDF tools, and developer utilities — instant results, 100% private, client-side.',
       areaServed: SERVED_REGIONS,
       knowsAbout: [
         'Return on Ad Spend (ROAS)',
@@ -85,7 +85,7 @@ export function buildOrganizationAndWebsiteSchema() {
       '@type': 'WebSite',
       '@id': `${SITE_ORIGIN}/#website`,
       url: `${SITE_ORIGIN}/`,
-      name: 'SwiftKitHub — Free Online Calculators, No Ads, No Signup | ROAS & Profit Tools',
+      name: 'Swift Kit Hub',
       alternateName: BRAND_ALTERNATE_NAMES,
       publisher: {
         '@id': `${SITE_ORIGIN}/#organization`,
@@ -145,17 +145,17 @@ export function syncDocumentHeadForPath(currentPath: string) {
 
   if (matchedRoute) {
     title = isHome
-      ? 'SwiftKitHub — Free Online Calculators, No Ads, No Signup | ROAS & Profit Tools (2026)'
+      ? 'SwiftKitHub — Free Online Calculators, No Ads, No Signup (2026)'
       : matchedRoute.title;
     description = matchedRoute.metaDescription;
     keywords = `${matchedRoute.targetKeyword}, ${matchedRoute.h1}, SwiftKitHub, Swift Kit Hub, free online, no ads, no signup, free, fast, online calculator, ${matchedRoute.targetKeyword} free, ${matchedRoute.targetKeyword} online, 2026 fee schedule, US UK Canada Australia`;
   } else if (matchedCategory) {
-    title = `${matchedCategory.name} — Free Online Suite | SwiftKitHub (Swift Kit Hub)`;
+    title = `${matchedCategory.name} — Free Online Suite | SwiftKitHub`;
     description = `${matchedCategory.description} Run ${matchedCategory.tools.length} fast, 100% client-side ${matchedCategory.name.toLowerCase()} in your browser on SwiftKitHub.`;
     keywords = `${matchedCategory.name}, ${matchedCategory.tools.map((t) => t.name).join(', ')}, SwiftKitHub, Swift Kit Hub`;
   } else if (matchedTool) {
     title = `${matchedTool.name} — Free Online Tool (${matchedTool.formula}) | SwiftKitHub`;
-    description = `${matchedTool.shortDescription} Formula: ${matchedTool.formula}. 100% client-side execution with zero server uploads on SwiftKitHub (Swift Kit Hub).`;
+    description = `${matchedTool.shortDescription} Formula: ${matchedTool.formula}. 100% client-side execution with zero server uploads on SwiftKitHub.`;
     keywords = `${matchedTool.name}, ${matchedTool.shortTag}, ${matchedTool.categoryName}, SwiftKitHub, Swift Kit Hub, free online tool`;
   }
 
@@ -178,7 +178,7 @@ export function syncDocumentHeadForPath(currentPath: string) {
   setMeta('property', 'og:title', title);
   setMeta('property', 'og:description', description);
   setMeta('property', 'og:url', canonicalUrl);
-  setMeta('property', 'og:site_name', 'SwiftKitHub');
+  setMeta('property', 'og:site_name', 'Swift Kit Hub');
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', description);
 
@@ -260,7 +260,7 @@ export function syncDocumentHeadForPath(currentPath: string) {
         '@type': 'ItemList',
         name: 'SwiftKitHub All 72 Online Tools & Utilities Catalog',
         description:
-          'Exhaustive directory of all 72 client-side tools across 10 digital suites on SwiftKitHub (Swift Kit Hub).',
+          'Exhaustive directory of all 72 client-side tools across 10 digital suites on SwiftKitHub.',
         numberOfItems: ALL_REGISTRY_TOOLS.length,
         itemListElement: ALL_REGISTRY_TOOLS.map((t, idx) => ({
           '@type': 'ListItem',

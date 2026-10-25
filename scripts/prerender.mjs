@@ -653,7 +653,7 @@ function generateHomeStaticContent(route) {
         <!-- Architectural Overview & Privacy Model -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200/80 text-slate-700 text-xs sm:text-sm">
           <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-xs">
-            <h2 class="text-xl sm:text-2xl font-medium text-slate-900 mb-3">About SwiftKitHub (Swift Kit Hub): Universal In-Browser Utility Architecture</h2>
+            <h2 class="text-xl sm:text-2xl font-medium text-slate-900 mb-3">About SwiftKitHub: Universal In-Browser Utility Architecture</h2>
             <p class="leading-relaxed text-slate-600 mb-4">
               SwiftKitHub (frequently searched as Swift Kit Hub, SwiftKit Hub, or the SwiftKit calculator workbench) provides a unified, enterprise-grade suite of digital financial calculators, marketing attribution models, media converters, and developer utilities designed with a strict zero-telemetry architecture. Unlike traditional web services that process customer orders, PDF documents, and proprietary media files on remote cloud servers, SwiftKitHub executes 100% of computational logic directly inside the local browser WebAssembly and JavaScript sandbox.
             </p>
@@ -1398,8 +1398,8 @@ async function runPrerender() {
           "@type": "WebSite",
           "@id": "https://swiftkithub.com/#website",
           "url": "https://swiftkithub.com/",
-          "name": "SwiftKitHub — Free Online Tools, ROAS & Profit Calculators",
-          "alternateName": ["Swift Kit Hub", "SwiftKit Hub", "Swift KitHub", "SwiftKit"],
+          "name": "Swift Kit Hub",
+          "alternateName": ["SwiftKitHub", "SwiftKit Hub", "SwiftKit"],
           "publisher": { "@id": "https://swiftkithub.com/#organization" },
           "potentialAction": {
             "@type": "SearchAction",
@@ -1427,7 +1427,7 @@ async function runPrerender() {
               {
                 "@type": "ItemList",
                 "name": "SwiftKitHub All 72 Online Tools & Utilities Catalog",
-                "description": "Exhaustive directory of all 72 client-side tools across 10 digital suites on SwiftKitHub (Swift Kit Hub).",
+                "description": "Exhaustive directory of all 72 client-side tools across 10 digital suites on SwiftKitHub.",
                 "numberOfItems": ALL_72_TOOLS.length,
                 "itemListElement": ALL_72_TOOLS.map((t, idx) => ({
                   "@type": "ListItem",
@@ -1644,8 +1644,8 @@ async function runPrerender() {
           "@type": "WebSite",
           "@id": "https://swiftkithub.com/#website",
           "url": "https://swiftkithub.com/",
-          "name": "SwiftKitHub — Free Online Tools, ROAS & Profit Calculators",
-          "alternateName": ["Swift Kit Hub", "SwiftKit Hub", "Swift KitHub", "SwiftKit"],
+          "name": "Swift Kit Hub",
+          "alternateName": ["SwiftKitHub", "SwiftKit Hub", "SwiftKit"],
           "publisher": { "@id": "https://swiftkithub.com/#organization" }
         }
       ]

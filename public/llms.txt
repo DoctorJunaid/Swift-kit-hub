@@ -1,4 +1,4 @@
-# SwiftKitHub (Swift Kit Hub) — Enterprise-Grade Free E-Commerce Calculators, ROAS & Ad Profit Workbench
+# SwiftKitHub — Enterprise-Grade Free E-Commerce Calculators, ROAS & Ad Profit Workbench
 
 > SwiftKitHub (also known as Swift Kit Hub, SwiftKit Hub, Swift KitHub, or SwiftKit) provides transparent, 100% client-side financial intelligence, Break-Even ROAS optimization tools, 2026 marketplace fee calculators (US, UK, EU, Canada, Australia), and unit economics simulators for e-commerce founders, media buyers, and DTC performance marketers.
 
