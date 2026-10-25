@@ -239,11 +239,13 @@ export const CATEGORIES: CategoryDefinition[] = [
         name: 'Shipping Cost and Fee Calculator',
         slug: 'shipping-cost-fee-calculator',
         path: '/shipping-cost-fee-calculator',
-        description: 'Estimate dimensional weight, postage surcharges, carrier fees, and fulfillment margins.',
+        description: 'Estimate dimensional weight, postage surcharges, carrier fees, and fulfillment margins free online with no login.',
         status: 'live',
         badge: 'Live Tool',
         keywords: [
           'shipping calculator',
+          'shipping calculator free online',
+          'shipping cost calculator no login',
           'postage calculator',
           'dimensional weight',
           'dim weight',
@@ -260,11 +262,13 @@ export const CATEGORIES: CategoryDefinition[] = [
         name: 'Discount and Sale-Price Calculator',
         slug: 'discount-sale-price-calculator',
         path: '/discount-sale-price-calculator',
-        description: 'Calculate promotional markdowns, coupon cuts, profit margins, and required volume surge.',
+        description: 'Calculate promotional markdowns, coupon cuts, profit margins, and required volume surge free online with no login.',
         status: 'live',
         badge: 'Live Tool',
         keywords: [
           'discount calculator',
+          'discount calculator free online',
+          'sale price calculator no login',
           'sale price calculator',
           'promotional markdown',
           'stacked coupon',
@@ -308,45 +312,45 @@ export const CATEGORIES: CategoryDefinition[] = [
         name: 'Merge and Split PDFs',
         slug: 'merge-split-pdf',
         path: '/merge-split-pdf',
-        description: 'Combine multiple PDF files or extract pages into separate documents.',
+        description: 'Merge multiple PDF files or split pages into an organized ZIP archive online free with zero login.',
         status: 'live',
-        keywords: ['merge pdf', 'combine pdf', 'split pdf']
+        keywords: ['merge pdf', 'combine pdf', 'split pdf', 'online pdf merge free', 'split pdf no login', 'merge pdf fast']
       },
       {
         id: 'compress-pdf',
         name: 'Compress PDF',
         slug: 'compress-pdf',
         path: '/compress-pdf',
-        description: 'Reduce PDF file size without degrading visual document readability.',
+        description: 'Compress PDF online free with zero login or signup. Fast, 100% private in-browser document reducer.',
         status: 'live',
-        keywords: ['compress pdf', 'reduce pdf', 'shrink pdf', 'pdf size']
+        keywords: ['online pdf compress', 'online pdf compress free', 'compress pdf no login', 'fast pdf compress', 'shrink pdf free', 'pdf size reducer']
       },
       {
         id: 'rotate-reorder-pdf',
         name: 'Delete, Rotate & Reorder Pages',
         slug: 'rotate-reorder-pdf',
         path: '/rotate-reorder-pdf',
-        description: 'Organize document page order and orientation with drag-and-drop preview.',
+        description: 'Rotate, reorder, and delete PDF pages online free with no login required. Fast visual drag-and-drop.',
         status: 'live',
-        keywords: ['rotate pdf', 'reorder pdf', 'delete pdf pages']
+        keywords: ['rotate pdf', 'reorder pdf', 'delete pdf pages', 'rotate pdf online free', 'reorder pdf no login', 'rotate pdf fast']
       },
       {
         id: 'image-to-pdf',
         name: 'Image to PDF Converter',
         slug: 'image-to-pdf',
         path: '/image-to-pdf',
-        description: 'Convert JPG, PNG, and WebP images into clean multi-page PDF documents.',
+        description: 'Convert JPG, PNG, and WebP images into clean multi-page PDF documents online free with zero login.',
         status: 'live',
-        keywords: ['image to pdf', 'jpg to pdf', 'png to pdf']
+        keywords: ['image to pdf', 'jpg to pdf', 'png to pdf', 'image to pdf online free', 'image to pdf no login', 'convert photo to pdf']
       },
       {
         id: 'pdf-to-images',
         name: 'PDF to Images Converter',
         slug: 'pdf-to-images',
         path: '/pdf-to-images',
-        description: 'Extract pages from PDF documents as high-resolution PNG or JPG images.',
+        description: 'Extract pages from PDF documents as high-resolution PNG or JPG images online free with no login.',
         status: 'live',
-        keywords: ['pdf to images', 'pdf to png', 'pdf to jpg']
+        keywords: ['pdf to images', 'pdf to png', 'pdf to jpg', 'pdf to images online free', 'pdf to image no login', 'extract pdf pages as images']
       }
     ]
   },
