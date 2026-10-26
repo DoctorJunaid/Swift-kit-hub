@@ -13,10 +13,11 @@ interface ToolPageTemplateProps {
   inputsPanel: React.ReactNode;
   resultPanel: React.ReactNode;
   stickyHud?: React.ReactNode;
-  analysisTabs: React.ReactNode;
+  analysisTabs?: React.ReactNode;
   recommendedRail?: React.ReactNode;
   guideSection?: React.ReactNode;
   relatedSection?: React.ReactNode;
+  seoContent?: React.ReactNode;
   copiedLink?: boolean;
   showModeToggle?: boolean;
   modeLabels?: { unit: string; campaign: string };
@@ -36,6 +37,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   recommendedRail,
   guideSection,
   relatedSection,
+  seoContent,
   copiedLink = false,
   showModeToggle = true,
   modeLabels = { unit: 'Per Order', campaign: 'Campaign Totals' },
@@ -214,9 +216,11 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
         </section>
 
         {/* Progressive Disclosure: Analysis Tabs Panel */}
-        <section aria-label="In-Depth Campaign Analysis" className="w-full">
-          {analysisTabs}
-        </section>
+        {analysisTabs && (
+          <section aria-label="In-Depth Campaign Analysis" className="w-full">
+            {analysisTabs}
+          </section>
+        )}
 
         {/* Sentinel boundary marking the end of calculator inputs and outputs (HUD disappears past this point) */}
         <div id="calculator-workbench-boundary" className="w-full h-px pointer-events-none" aria-hidden="true" />
@@ -236,9 +240,9 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
         )}
 
         {/* Related Tools Rail */}
-        {relatedSection && (
+        {(relatedSection || seoContent) && (
           <section aria-label="Related Calculators" className="w-full">
-            {relatedSection}
+            {relatedSection || seoContent}
           </section>
         )}
       </div>

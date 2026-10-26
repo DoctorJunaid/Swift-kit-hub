@@ -33,7 +33,11 @@ const RECOMMENDED_INTERNAL_TOOLS: InternalToolRecommendation[] = [
   },
 ];
 
-export const RecommendedToolsRail: React.FC = () => {
+interface RecommendedToolsRailProps {
+  currentSlug?: string;
+}
+
+export const RecommendedToolsRail: React.FC<RecommendedToolsRailProps> = ({ currentSlug }) => {
   return (
     <div className="w-full text-left">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-[var(--line)]">

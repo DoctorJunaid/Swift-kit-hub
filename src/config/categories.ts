@@ -536,7 +536,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'json-formatter-validator',
         path: '/json-formatter-validator',
         description: 'Format, minify, and validate JSON payloads with syntax error detection.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 5'
       },
       {
@@ -545,7 +546,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'base64-encoder-decoder',
         path: '/base64-encoder-decoder',
         description: 'Encode plain text or decode Base64 strings client-side.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 5'
       },
       {
@@ -554,7 +556,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'url-encoder-decoder',
         path: '/url-encoder-decoder',
         description: 'Escape and unescape URI query string components reliably.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 5'
       },
       {
@@ -572,7 +575,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'uuid-generator',
         path: '/uuid-generator',
         description: 'Generate bulk cryptographically secure UUID version-4 strings.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 5'
       },
       {
@@ -833,7 +837,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'password-generator',
         path: '/password-generator',
         description: 'Generate high-entropy random passwords with symbols, numbers, and custom length.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 6'
       },
       {
@@ -842,7 +847,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'color-code-converter',
         path: '/color-code-converter',
         description: 'Convert color values between HEX, RGB, HSL, and CMYK with live preview.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 6'
       },
       {

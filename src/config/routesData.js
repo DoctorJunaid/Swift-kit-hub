@@ -2635,7 +2635,308 @@ export const ALL_ROUTES = [
       { question: "Does the character count include spaces?", answer: "SwiftKitHub provides both metrics side-by-side: Total Characters (with spaces) for social media limits like Twitter and LinkedIn, and Characters (no spaces) for academic papers and manuscript submissions." },
       { question: "What are the character limits for major social platforms?", answer: "X (Twitter) allows 280 characters for standard accounts; Instagram allows 2,200 characters per caption; LinkedIn allows 3,000 characters per post; Google search displays up to 60 characters for title tags and 160 characters for meta descriptions." }
     ]
+  },
+
+  // 50. JSON Formatter & Validator
+  {
+    slug: "json-formatter-validator",
+    path: "/json-formatter-validator",
+    title: "Free JSON Formatter & Validator — Clean, Format & Validate JSON Online",
+    metaDescription: "Format, beautify, minify, and validate JSON payloads instantly. Detect syntax errors with exact line and column numbers, view hierarchical tree nodes, 100% private in-browser.",
+    h1: "JSON Formatter & Validator — Beautify, Minify & Inspect JSON Online",
+    subtitle: "Clean, indent, validate, and debug JSON payloads with instant error detection. 100% client-side memory execution with tree viewer, key sorting, and zero server logging.",
+    targetKeyword: "json formatter validator online free beautify minify",
+    shortTitle: "JSON Formatter",
+    badge: "Developer Suite • Syntax Error Detection • Tree Inspector",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "JSON Tokenizer",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Recursive Syntax Validation", math: "RFC 8259 ECMAScript JSON parser parsing", explanation: "Validates string tokens against strict JSON specifications, capturing precise byte offset and line numbers on syntax failure." },
+        { step: "Step 2: Pretty-Print Lexical Indentation", math: "JSON.stringify(payload, null, spaces)", explanation: "Indents nested arrays and objects uniformly with configurable 2-space, 4-space, or tab hierarchies." },
+        { step: "Step 3: Object Key Lexicographical Sort", math: "Recursive key traversal with Object.keys().sort()", explanation: "Stabilizes object key order for clean Git diff comparisons and predictable serialized hashes." },
+        { step: "Step 4: Minification & Payload Compression", math: "Whitespace and newline elimination", explanation: "Calculates total payload bytes saved by stripping formatting whitespace prior to network transmission." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Execution Architecture", rate2026: "100% Client-Side In-Memory", condition: "Your API keys, user payloads, and database exports never touch remote servers" },
+      { feeType: "Formatting Modes", rate2026: "2 Spaces, 4 Spaces, Tabs, Minify", condition: "Single-click toggle for compact production payloads or clean developer inspection" },
+      { feeType: "Syntax Error Detection", rate2026: "Exact Line, Column & Human Hint", condition: "Pinpoints missing commas, trailing commas, single quotes, and unmatched brackets" },
+      { feeType: "Tree Inspection", rate2026: "Interactive Collapsible Node View", condition: "Navigate deep nested JSON objects and arrays with element counting and type tags" }
+    ],
+    tacticsList: [
+      { title: "Sort JSON Keys Before Committing Configuration Files", metricImpact: "Eliminates Noisy Git Diffs", description: "Alphabetically ordering keys ensures predictable schema serialization across team merge requests and CI/CD pipelines." },
+      { title: "Minify JSON Payloads Before Storing in Redis or LocalStorage", metricImpact: "Saves 25%–40% Storage", description: "Stripping indentation and unnecessary newlines reduces memory pressure and network transfer latency over HTTP endpoints." },
+      { title: "Use Client-Side Tools to Protect Sensitive API Secrets", metricImpact: "Zero Data Exposure Risk", description: "Never paste production database JSON or JWT tokens into server-backed web formatters that log payload queries." }
+    ],
+    faqs: [
+      { question: "Is my JSON data uploaded or saved to any server?", answer: "No. SwiftKitHub executes 100% of formatting, validation, and tree rendering locally in your browser memory heap via Web APIs. Your confidential payloads, tokens, and data never leave your computer." },
+      { question: "Why does my JSON fail to parse with 'Unexpected token'?", answer: "The most common JSON syntax errors are: trailing commas after the last item in an object or array, unquoted keys, single quotes instead of double quotes around strings, or unescaped control characters." },
+      { question: "What is the difference between Minifying and Beautifying?", answer: "Beautifying adds newlines and indentation (2 or 4 spaces) to make JSON human-readable. Minifying strips all unnecessary whitespace to minimize byte size for high-speed network transmission." },
+      { question: "Can this tool handle large JSON files?", answer: "Yes, because all parsing runs in your browser engine using native C++ JSON parsers, it can comfortably format and inspect JSON payloads up to several megabytes in milliseconds." }
+    ]
+  },
+
+  // 51. Strong Password Generator
+  {
+    slug: "password-generator",
+    path: "/password-generator",
+    title: "Strong Password Generator — Cryptographically Secure & High Entropy | SwiftKitHub",
+    metaDescription: "Generate strong, high-entropy random passwords with symbols, numbers, and custom lengths. 100% client-side crypto.getRandomValues, zero cloud transmission, no ads.",
+    h1: "Strong Password Generator — Cryptographically Secure & Custom Entropy",
+    subtitle: "Create high-entropy passwords, passphrases, and secure pins instantly. Powered by hardware-level crypto.getRandomValues with real-time NIST entropy analysis and brute-force crack time estimates.",
+    targetKeyword: "password generator online secure random crypto high entropy",
+    shortTitle: "Password Generator",
+    badge: "Security Suite • crypto.getRandomValues • NIST Entropy Meter",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "CSPRNG Entropy",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Character Pool Synthesis", math: "Pool size N = 26(upper) + 26(lower) + 10(digits) + 32(symbols) = 94", explanation: "Constructs uniform character set with optional exclusion of visually ambiguous glyphs (1, l, I, 0, O)." },
+        { step: "Step 2: Hardware Entropy Sampling", math: "Uint32Array sampled via window.crypto.getRandomValues", explanation: "Draws hardware-level cryptographic random integers to prevent pseudorandom seed prediction." },
+        { step: "Step 3: Unbiased Modulo Character Selection", math: "Index = randomUint % poolLength with rejection sampling", explanation: "Maps random byte streams into pool indices without modulo bias for uniform probability distribution." },
+        { step: "Step 4: Shannon Entropy & Crack Time Computation", math: "E = L * log2(N) bits of entropy", explanation: "Calculates mathematical password strength and estimates theoretical brute force resistance against 100 billion guesses/sec." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Entropy Source", rate2026: "Web Cryptography API (CSPRNG)", condition: "crypto.getRandomValues ensures true hardware randomness, never Math.random()" },
+      { feeType: "Customization Range", rate2026: "4 to 128 Characters", condition: "Granular control over uppercase, lowercase, numbers, symbols, and ambiguous character exclusions" },
+      { feeType: "Presets", rate2026: "Web Standard, Max Security, PIN, Passphrase", condition: "1-click generation tailored to banking, Wi-Fi, server SSH keys, and everyday accounts" },
+      { feeType: "Privacy Standard", rate2026: "100% Air-Gapped In-Browser", condition: "Generated credentials are never sent over the wire, logged, or cached in cookies" }
+    ],
+    tacticsList: [
+      { title: "Target at Least 80 Bits of Entropy for Critical Accounts", metricImpact: "Decades of Brute Force Protection", description: "A 16-character password combining letters, digits, and symbols yields ~95 bits of entropy, rendering brute force attacks computationally infeasible." },
+      { title: "Avoid Reusing Passwords Across Multiple Services", metricImpact: "Prevents Credential Stuffing", description: "Use uniquely generated credentials for every platform so that a breach on one service never compromises your primary email or banking." },
+      { title: "Exclude Ambiguous Characters for Printed Credentials", metricImpact: "Eliminates Login Typos", description: "Excluding characters like uppercase 'O' vs digit '0' or lowercase 'l' vs digit '1' prevents customer errors when sharing Wi-Fi or temporary passwords." }
+    ],
+    faqs: [
+      { question: "Are passwords generated here safe from interception?", answer: "Yes. All randomness is derived from your device OS hardware entropy pool via window.crypto.getRandomValues(). Generated passwords exist only in your browser memory and are never transmitted across the internet." },
+      { question: "Why is crypto.getRandomValues better than Math.random()?", answer: "Math.random() uses predictable pseudo-random algorithms that can be reverse-engineered by attackers knowing recent outputs. Web Crypto API provides cryptographically secure pseudo-random number generators (CSPRNG) designed specifically for security credentials." },
+      { question: "How long should a strong password be in 2026?", answer: "Security standards recommend a minimum of 16 characters with mixed uppercase, lowercase, numbers, and symbols for online accounts, and 20+ characters for master passwords, crypto wallets, and root server keys." },
+      { question: "What is bits of entropy?", answer: "Entropy measures password unpredictability in logarithmic bits. 60–80 bits provides good security for consumer accounts; 90–128+ bits provides institutional resilience against nation-state supercomputers." }
+    ]
+  },
+
+  // 52. Base64 Encoder & Decoder
+  {
+    slug: "base64-encoder-decoder",
+    path: "/base64-encoder-decoder",
+    title: "Base64 Encoder & Decoder — Encode & Decode Text, Files & Data URIs Online",
+    metaDescription: "Encode text and files to Base64 or decode Base64 strings client-side. Supports UTF-8 Unicode, URL-safe Base64, data URIs, and binary file downloads with 100% browser privacy.",
+    h1: "Base64 Encoder & Decoder — Text, Image & File Base64 Tool",
+    subtitle: "Fast, private, and bidirectional Base64 converter. Encode strings and drag-and-drop files to Data URIs, or decode Base64 back into plain text or binary file downloads.",
+    targetKeyword: "base64 encoder decoder online free text file data uri",
+    shortTitle: "Base64 Encoder",
+    badge: "Developer Suite • UTF-8 Unicode Safe • File & Data URI Support",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Radix-64 Mapping",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: UTF-8 Stream Serialization", math: "TextEncoder().encode(input) into Uint8Array", explanation: "Encodes multi-byte Unicode strings (emojis, accented characters) safely without Latin1 byte truncation." },
+        { step: "Step 2: 24-Bit Block Partitioning", math: "3 bytes (24 bits) divided into 4 x 6-bit chunks", explanation: "Groups binary data into 6-bit integers corresponding to 64 ASCII printable characters (A-Z, a-z, 0-9, +, /)." },
+        { step: "Step 3: Radix-64 Character Translation", math: "Index lookup against RFC 4648 Base64 alphabet", explanation: "Substitutes 6-bit numbers with corresponding ASCII glyphs, applying padding '=' characters when input is not divisible by 3." },
+        { step: "Step 4: URL-Safe Transformation", math: "Replace + with - and / with _, strip padding =", explanation: "Adapts standard Base64 for query strings and HTTP header safety." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Encoding Alphabet", rate2026: "RFC 4648 Standard & URL-Safe", condition: "Choose standard Base64 or URL-safe Base64 (- and _ substitutions)" },
+      { feeType: "File & Data URI Support", rate2026: "Images, PDF, Audio, Binary", condition: "Drag and drop any file to generate base64 data:image/... URIs directly in memory" },
+      { feeType: "Unicode Integrity", rate2026: "Full UTF-8 Multibyte Protection", condition: "Prevents btoa() URI malformed exceptions on international characters and emojis" },
+      { feeType: "Security & Confidentiality", rate2026: "100% In-Browser Execution", condition: "Zero server uploads; works completely offline" }
+    ],
+    tacticsList: [
+      { title: "Embed Small SVG Icons as Base64 Data URIs to Cut HTTP Requests", metricImpact: "-1 Network Roundtrip", description: "Inlining micro-icons directly inside CSS or HTML data URIs improves initial page render speeds by eliminating DNS and TCP handshakes." },
+      { title: "Use URL-Safe Base64 for Web Tokens and Query Parameters", metricImpact: "Eliminates URL Escaping Bugs", description: "Standard Base64 contains '+' and '/' which break URL paths and query strings; URL-safe encoding prevents server parsing crashes." },
+      { title: "Remember the 33% Bandwidth Overhead of Base64", metricImpact: "+33% Byte Size", description: "Base64 turns every 3 bytes into 4 ASCII characters; for files larger than 10KB, prefer binary transfers with gzip/brotli compression." }
+    ],
+    faqs: [
+      { question: "Why does Base64 increase data size by 33%?", answer: "Base64 represents 6 bits of binary data using an 8-bit ASCII character. Therefore, 3 bytes of binary data (24 bits) expand into 4 Base64 characters (32 bits), resulting in a consistent ~33% overhead." },
+      { question: "How does this tool handle emojis and Unicode text?", answer: "Standard JavaScript btoa() crashes on characters outside Latin-1. SwiftKitHub uses modern Web TextEncoder/TextDecoder APIs to ensure flawless UTF-8 encoding for any language and emoji sequence." },
+      { question: "Can I convert images to Base64 to use in HTML <img> tags?", answer: "Yes! Drag and drop any image into the tool to instantly generate a complete 'data:image/png;base64,...' URI ready to paste into HTML src attributes or CSS stylesheets." },
+      { question: "What is URL-Safe Base64?", answer: "Standard Base64 uses '+' and '/' characters, which have special meanings in URLs. URL-Safe Base64 replaces '+' with '-' and '/' with '_', and often omits '=' padding to prevent URL parsing errors." }
+    ]
+  },
+
+  // 53. UUID Generator
+  {
+    slug: "uuid-generator",
+    path: "/uuid-generator",
+    title: "UUID Generator — Free RFC4122 v4 & v1 Universally Unique Identifier Tool",
+    metaDescription: "Generate cryptographically secure RFC4122 Version 4 and Version 1 UUIDs/GUIDs. Bulk generate up to 100 UUIDs, customize hyphens, uppercase, and validate existing UUIDs client-side.",
+    h1: "UUID Generator — Cryptographically Secure UUID v4 & v1 Online",
+    subtitle: "Generate random, collision-resistant UUIDs (Universally Unique Identifiers) instantly. Powered by hardware-level crypto.randomUUID with batch generation, formatting options, and built-in validator.",
+    targetKeyword: "uuid generator online free guid rfc4122 v4 batch",
+    shortTitle: "UUID Generator",
+    badge: "Developer Suite • RFC4122 UUID v4 • Bulk Generation",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "UUID Bit Allocation",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: 128-Bit CSPRNG Buffer Allocation", math: "16 bytes sampled via Web Cryptography API", explanation: "Allocates 128 bits of true cryptographic randomness from the host operating system." },
+        { step: "Step 2: Version 4 Identifier Stamping", math: "time_hi_and_version byte: (byte & 0x0f) | 0x40", explanation: "Sets bits 48 through 51 to 0100 to designate the 128-bit block as an official RFC 4122 Version 4 UUID." },
+        { step: "Step 3: RFC 4122 Variant Stamping", math: "clock_seq_hi_and_reserved: (byte & 0x3f) | 0x80", explanation: "Sets bits 64 and 65 to 10 to confirm the standard Leach-Salz variant." },
+        { step: "Step 4: Canonical 8-4-4-4-12 Hex Serialization", math: "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx", explanation: "Converts binary octets into canonical 32-character hexadecimal notation with 4 standard hyphens." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Standard Conformance", rate2026: "RFC 4122 Specification", condition: "Compliant with official IETF standards for v4 (random) and v1 (timestamp) identifiers" },
+      { feeType: "Collision Probability", rate2026: "1 in 5.3 x 10^36", condition: "Mathematically negligible; you would need to generate 1 billion UUIDs per second for 100 years to reach a 50% collision chance" },
+      { feeType: "Batch Size", rate2026: "1 to 100 UUIDs per Click", condition: "Instant generation with 1-click 'Copy All' and download as plain text .txt" },
+      { feeType: "Formatting Toggles", rate2026: "Uppercase, Lowercase, No-Hyphens, Braces", condition: "Adapt output for SQL schemas, C# GUIDs, programming constants, or raw hex" }
+    ],
+    tacticsList: [
+      { title: "Use UUID v4 for Database Primary Keys to Prevent ID Enumeration", metricImpact: "Eliminates Insecure Direct Object References", description: "Sequential integer IDs allow competitors and scrapers to guess order and user counts; UUIDs make record guessing mathematically impossible." },
+      { title: "Strip Hyphens When Storing UUIDs in Binary Database Columns", metricImpact: "50% Index Size Reduction", description: "Storing UUIDs as 16-byte BINARY(16) or UUID native types rather than 36-byte VARCHAR strings dramatically speeds up B-Tree index lookups." },
+      { title: "Use UUIDs as Distributed Idempotency Keys in Payment APIs", metricImpact: "Prevents Double-Billing", description: "Send a fresh UUID in the Idempotency-Key header on Stripe or PayPal checkouts so network retries never charge a customer twice." }
+    ],
+    faqs: [
+      { question: "What is the difference between a UUID and a GUID?", answer: "UUID (Universally Unique Identifier) is the standard IETF term, while GUID (Globally Unique Identifier) is Microsoft's implementation term. In modern software engineering, they refer to the exact same 128-bit standard." },
+      { question: "Can two generated UUID v4s ever collide?", answer: "With 122 bits of pure randomness, the total number of possible UUIDs is 2^122 (approx 5.3 x 10^36). Generating one billion UUIDs every second for 85 years would yield less than a one in a billion chance of a single duplicate." },
+      { question: "What does the 8-4-4-4-12 format mean?", answer: "A canonical UUID consists of 32 hexadecimal digits displayed in 5 groups separated by hyphens (8 digits, 4 digits, 4 digits, 4 digits, and 12 digits), representing a total of 128 bits." },
+      { question: "What is a Nil UUID?", answer: "The Nil UUID is a special-case identifier where all 128 bits are set to zero: 00000000-0000-0000-0000-000000000000. It is frequently used in APIs to represent an uninitialized or empty foreign key." }
+    ]
+  },
+
+  // 54. URL Encoder & Decoder
+  {
+    slug: "url-encoder-decoder",
+    path: "/url-encoder-decoder",
+    title: "URL Encoder & Decoder — Free Percent-Encoding & Query Parameter Tool",
+    metaDescription: "Encode and decode URLs and query string parameters online. Percent-encode special characters, parse URL components, inspect UTM parameters with 100% browser privacy.",
+    h1: "URL Encoder & Decoder — Percent-Encoding & Query Inspector",
+    subtitle: "Fast, accurate percent-encoding and decoding for web addresses, query strings, and API payloads. Features live URL breakdown, key-value parameter editor, and zero tracking.",
+    targetKeyword: "url encoder decoder online free percent encoding parse query",
+    shortTitle: "URL Encoder",
+    badge: "Developer Suite • RFC 3986 Standard • Query String Inspector",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Percent Encoding",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Character Classification (RFC 3986)", math: "Unreserved: A-Z a-z 0-9 - _ . ~", explanation: "Identifies characters safe to transmit in web URLs without percent-encoding escaping." },
+        { step: "Step 2: UTF-8 Byte Stream Conversion", math: "Characters mapped into 1 to 4 UTF-8 octets", explanation: "Converts international glyphs and reserved characters into respective byte values." },
+        { step: "Step 3: Hexadecimal Escape Replacement", math: "Byte converted to %HH uppercase triplet", explanation: "Replaces reserved characters (spaces, &, ?, =, /) with percent signs followed by two hexadecimal digits." },
+        { step: "Step 4: URL Component Decomposition", math: "URL() object splits protocol, host, pathname, search", explanation: "Deconstructs complete web addresses into individual query parameters for rapid inspection." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Encoding Modes", rate2026: "encodeURIComponent & encodeURI", condition: "Choose component-level encoding for query parameters or full-URL encoding for complete links" },
+      { feeType: "Query Inspector", rate2026: "Interactive Key-Value Parameter Table", condition: "View, edit, add, or delete individual query parameters (UTMs, tracking IDs) in real time" },
+      { feeType: "Form URL Encoding", rate2026: "Spaces as + or %20", condition: "Supports application/x-www-form-urlencoded standards alongside standard percent-encoding" },
+      { feeType: "Privacy Standard", rate2026: "100% Client-Side In-Memory", condition: "Your tracking links, tokens, and redirect destinations are never logged" }
+    ],
+    tacticsList: [
+      { title: "Always Use encodeURIComponent on Query Parameter Values", metricImpact: "Prevents Broken Tracking Links", description: "Failing to encode query values containing '&' or '=' prematurely truncates campaign tracking strings in Google Analytics." },
+      { title: "Verify Space Encoding Standards Between APIs", metricImpact: "Eliminates 400 Bad Request Errors", description: "Standard RFC 3986 uses %20 for spaces, while HTML form POST queries often expect '+'. Check your receiving API documentation." },
+      { title: "Audit URL Length Before Submitting HTTP GET Requests", metricImpact: "Prevents 414 Request-URI Too Long", description: "While modern browsers support long URLs, proxies and CDNs often truncate or drop GET requests exceeding 2,048 characters." }
+    ],
+    faqs: [
+      { question: "What is the difference between encodeURI and encodeURIComponent?", answer: "encodeURI is meant for complete URLs and leaves characters like ':', '/', '?', and '&' intact so the link structure remains valid. encodeURIComponent encodes EVERY special character, which is required when passing a parameter value inside a query string." },
+      { question: "Why do spaces become %20 or +?", answer: "In standard RFC 3986 percent-encoding, a space character (ASCII 32) is encoded as %20. In HTML form data submission (application/x-www-form-urlencoded), spaces are historically encoded as the plus '+' character." },
+      { question: "Can percent-encoding handle foreign languages and emojis?", answer: "Yes! Modern web standards convert non-ASCII characters into their UTF-8 byte representation first, then percent-encode each individual byte. For example, the rocket emoji 🚀 encodes into %F0%9F%9A%80." },
+      { question: "Why does my decoded URL contain unexpected characters?", answer: "If a URL was accidentally double-encoded (e.g., %2520 instead of %20), decoding it once will reveal %20 instead of a space. SwiftKitHub allows you to perform multiple decode passes to unwrap nested encodings." }
+    ]
+  },
+
+  // 55. Color Code Converter
+  {
+    slug: "color-code-converter",
+    path: "/color-code-converter",
+    title: "Color Code Converter — HEX, RGB, HSL, CMYK & WCAG Contrast Checker",
+    metaDescription: "Convert color values between HEX, RGB, HSL, HSV, and CMYK with live preview. Check WCAG 2.1 accessibility contrast ratios, generate color palettes, and export CSS.",
+    h1: "Color Code Converter — HEX, RGB, HSL, CMYK & Accessibility Suite",
+    subtitle: "Precision color converter, palette generator, and WCAG accessibility contrast tester. Convert color models, test readability against dark and light surfaces, and export CSS with zero ads.",
+    targetKeyword: "color code converter hex rgb hsl cmyk contrast checker wcag",
+    shortTitle: "Color Converter",
+    badge: "Design Suite • Multi-Color Model Converter • WCAG Contrast",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Color Model Transform",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Color Space Hex Normalization", math: "#RRGGBB deconstructed into R, G, B normalized to [0, 1]", explanation: "Converts 6-digit hexadecimal color values into linear float components for color math." },
+        { step: "Step 2: RGB to HSL Cylindrical Coordinate Transform", math: "H = arctan2(chroma), S = delta/(1 - |2L-1|), L = (max+min)/2", explanation: "Maps Cartesian RGB color coordinates into intuitive cylindrical Hue, Saturation, and Lightness values." },
+        { step: "Step 3: CMYK Subtractive Pigment Calculation", math: "K = 1 - max(R,G,B), C = (1-R-K)/(1-K)", explanation: "Calculates equivalent 4-color printing ink percentages for commercial offset press preparation." },
+        { step: "Step 4: WCAG 2.1 Relative Luminance & Contrast Ratio", math: "Contrast = (L1 + 0.05) / (L2 + 0.05)", explanation: "Computes official W3C accessibility contrast ratio to certify AA and AAA compliance for normal and large typography." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Color Spaces", rate2026: "HEX, RGB, HSL, HSV, CMYK", condition: "Bidirectional conversion with live color swatch preview and eyedropper support" },
+      { feeType: "WCAG 2.1 Contrast Testing", rate2026: "AA (4.5:1) & AAA (7:1) Compliance", condition: "Instant verification for normal text, large headings, and UI graphics on white & black" },
+      { feeType: "Palette Harmonies", rate2026: "Complementary, Triadic, Analogous", condition: "Mathematical geometric color wheel harmony generation with 1-click hex copying" },
+      { feeType: "Code Export", rate2026: "CSS Variables, Tailwind, SwiftUI, Compose", condition: "Ready-to-paste snippets for web and mobile software development" }
+    ],
+    tacticsList: [
+      { title: "Ensure Call-to-Action Buttons Meet WCAG AA 4.5:1 Contrast", metricImpact: "+14% Click-Through Rate", description: "Low contrast buttons fail accessibility audits and are hard to read under direct sunlight on mobile screens." },
+      { title: "Use HSL Instead of HEX When Designing Design System Color Scales", metricImpact: "Predictable Tinting & Shading", description: "With HSL, you can adjust lightness (L) while keeping Hue (H) constant to create balanced 50–900 color tokens." },
+      { title: "Convert to CMYK Before Sending Digital Assets to Print Shops", metricImpact: "Eliminates Muddy Print Colors", description: "Vibrant RGB screen colors often fall outside the printable CMYK gamut; checking values early prevents disappointing physical brochures." }
+    ],
+    faqs: [
+      { question: "What is the difference between RGB and CMYK?", answer: "RGB (Red, Green, Blue) is an additive color model used for glowing digital screens. CMYK (Cyan, Magenta, Yellow, Black) is a subtractive color model used for physical ink printing on paper." },
+      { question: "What is the WCAG 2.1 contrast requirement for readable text?", answer: "WCAG 2.1 Level AA requires a contrast ratio of at least 4.5:1 for normal text (under 18pt) and 3:1 for large text (18pt+ or 14pt bold). Level AAA requires 7:1 for normal text and 4.5:1 for large text." },
+      { question: "What is the Eyedropper tool?", answer: "On supported browsers (Chrome, Edge, Opera), the Eyedropper API allows you to click anywhere on your screen—even outside the browser window—to sample an exact pixel color." },
+      { question: "Why does HSL make UI design easier?", answer: "HSL separates color hue (0°–360° on the color wheel) from saturation and brightness. This makes it trivial to create hover states, active states, and dark mode variations simply by adjusting the Lightness percentage." }
+    ]
   }
+
 ];
 
 

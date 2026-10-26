@@ -53,6 +53,12 @@ import { SignPdfPage } from './components/pages/SignPdfPage';
 import { SocialMediaResizerPage } from './components/pages/SocialMediaResizerPage';
 import { QrCodeGeneratorPage } from './components/pages/QrCodeGeneratorPage';
 import { WordCounterPage } from './components/pages/WordCounterPage';
+import { JsonFormatterValidatorPage } from './components/pages/JsonFormatterValidatorPage';
+import { PasswordGeneratorPage } from './components/pages/PasswordGeneratorPage';
+import { Base64EncoderDecoderPage } from './components/pages/Base64EncoderDecoderPage';
+import { UuidGeneratorPage } from './components/pages/UuidGeneratorPage';
+import { UrlEncoderDecoderPage } from './components/pages/UrlEncoderDecoderPage';
+import { ColorCodeConverterPage } from './components/pages/ColorCodeConverterPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -571,6 +577,30 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'word-counter' ? (
         <main className="flex-1 w-full">
           <WordCounterPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'json-formatter-validator' ? (
+        <main className="flex-1 w-full">
+          <JsonFormatterValidatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'password-generator' ? (
+        <main className="flex-1 w-full">
+          <PasswordGeneratorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'base64-encoder-decoder' ? (
+        <main className="flex-1 w-full">
+          <Base64EncoderDecoderPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'uuid-generator' ? (
+        <main className="flex-1 w-full">
+          <UuidGeneratorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'url-encoder-decoder' ? (
+        <main className="flex-1 w-full">
+          <UrlEncoderDecoderPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'color-code-converter' ? (
+        <main className="flex-1 w-full">
+          <ColorCodeConverterPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : isUniversalCalcPage ? (
         <main className="flex-1 w-full">
