@@ -2584,6 +2584,57 @@ export const ALL_ROUTES = [
       { question: "Which file format should I download for graphic design and print?", answer: "Download Vector SVG if you are sending your QR code to a print shop, graphic designer, or placing it in Adobe Illustrator/Figma. Download PNG (1024px or 2048px) for websites, emails, Word docs, and standard office printers." },
       { question: "What is the difference between static and dynamic QR codes?", answer: "Static QR codes store the actual destination text or link directly in the barcode, meaning they never expire, don't track users, and cannot be shut down. Dynamic QR codes route through a third-party company's server; when their free trial ends, the link breaks and they demand monthly subscriptions. SwiftKitHub only generates permanent static codes." }
     ]
+  },
+
+  // 49. Word & Character Counter (Flesch Readability, Keyword Density, Social Limits)
+  {
+    slug: "word-counter",
+    path: "/word-counter",
+    title: "Word Counter Free — Real-Time Word & Character Count, Flesch Reading Ease | SwiftKitHub",
+    metaDescription: "Count words, characters, sentences, paragraphs, and reading time in real-time. Calculate Flesch Reading Ease readability scores, keyword density, and social media limits free with no ads.",
+    h1: "Word & Character Counter Free — Real-Time Analysis & Readability",
+    subtitle: "Analyze words, characters, sentences, reading time, and US grade levels in real-time. 100% private in-browser text analysis with Flesch readability scoring, keyword density, and social limit meters.",
+    targetKeyword: "word counter online free character count no ads",
+    shortTitle: "Word Counter",
+    badge: "Writing Suite • Flesch Readability Scoring • Keyword Density",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Text Tokenization",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Lexical Stream Tokenization", math: "Deconstructs Unicode stream into word & character tokens", explanation: "Parses whitespace and punctuation boundaries in real-time without transmission to remote servers." },
+        { step: "Step 2: Flesch Reading Ease Evaluation", math: "206.835 - 1.015(words/sentences) - 84.6(syllables/words)", explanation: "Computes standard 0–100 readability metric indicating ease of comprehension for general audiences." },
+        { step: "Step 3: Flesch-Kincaid Grade Level Mapping", math: "0.39(words/sentences) + 11.8(syllables/words) - 15.59", explanation: "Translates structural syllable density and sentence length into equivalent US school grade levels." },
+        { step: "Step 4: N-Gram Keyword Density Extraction", math: "Frequency distribution indexed over total word count", explanation: "Calculates occurrence percentage for top keywords after filtering common English stop words." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Execution Architecture", rate2026: "100% Client-Side In-Memory", condition: "Your essays, articles, and confidential drafts are never sent to remote cloud servers or logged" },
+      { feeType: "Core Counting Metrics", rate2026: "Words, Characters, Sentences, Paragraphs", condition: "Instant 60fps live updates as you type, edit, or paste" },
+      { feeType: "Readability Engines", rate2026: "Flesch Reading Ease & Grade Level", condition: "Objective evaluation for SEO copywriting, essays, and technical documentation" },
+      { feeType: "Platform Character Limits", rate2026: "X/Twitter, Instagram, LinkedIn, Google SERP", condition: "Real-time progress bars prevent accidental truncation on social feeds" }
+    ],
+    tacticsList: [
+      { title: "Aim for 60–70 Flesch Score for Web Copy and Landing Pages", metricImpact: "+18% Conversion Lift", description: "A reading ease score between 60 and 70 matches an 8th-grade level, which converts best for online marketing and consumer articles." },
+      { title: "Keep Keyword Density Under 2.5% to Avoid Search Penalties", metricImpact: "Prevents Keyword Stuffing", description: "Search engine crawlers flag articles where target keywords exceed 3% density; use synonyms to maintain natural linguistic flow." },
+      { title: "Format Post Lengths to Avoid 'See More' Mobile Collapses", metricImpact: "Maximizes CTR", description: "On LinkedIn and social feeds, keep hook intros under 140 characters before the 'see more' fold to maximize reader engagement." }
+    ],
+    faqs: [
+      { question: "How does this word counter protect my confidential writing?", answer: "SwiftKitHub processes 100% of your text locally in your browser's JavaScript memory heap. Unlike other word counters that upload drafts to analytics servers, your essays, business proposals, and legal contracts never touch a remote server." },
+      { question: "What is a good Flesch Reading Ease score?", answer: "A score of 60 to 70 (Plain English / 8th–9th grade level) is ideal for web content, blog posts, and marketing copy. Academic papers typically score 30 to 50 (College level), while children's books score 80 to 100." },
+      { question: "How are reading and speaking times estimated?", answer: "Silent reading time is calculated using the industry benchmark of 225 words per minute (WPM). Speaking or speech presentation time is calculated at 130 words per minute." },
+      { question: "Does the character count include spaces?", answer: "SwiftKitHub provides both metrics side-by-side: Total Characters (with spaces) for social media limits like Twitter and LinkedIn, and Characters (no spaces) for academic papers and manuscript submissions." },
+      { question: "What are the character limits for major social platforms?", answer: "X (Twitter) allows 280 characters for standard accounts; Instagram allows 2,200 characters per caption; LinkedIn allows 3,000 characters per post; Google search displays up to 60 characters for title tags and 160 characters for meta descriptions." }
+    ]
   }
 ];
 

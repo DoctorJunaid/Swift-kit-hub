@@ -743,10 +743,17 @@ export const CATEGORIES: CategoryDefinition[] = [
         name: 'Word & Character Counter',
         slug: 'word-counter',
         path: '/word-counter',
-        description: 'Count words, characters, sentences, paragraphs, and reading time in real-time.',
-        status: 'coming-soon',
-        keywords: ['word count', 'character count', 'reading time', 'text length'],
-        estimatedTime: 'Phase 6'
+        description: 'Count words, characters, sentences, paragraphs, reading time, and Flesch readability grade in real-time online free with zero login.',
+        status: 'live',
+        badge: 'Live Tool',
+        keywords: [
+          'word counter',
+          'character counter',
+          'word count online free',
+          'character count with spaces',
+          'flesch reading ease calculator',
+          'word counter no ads'
+        ]
       },
       {
         id: 'case-converter',

@@ -52,6 +52,7 @@ import { ImageCompressorPage } from './components/pages/ImageCompressorPage';
 import { SignPdfPage } from './components/pages/SignPdfPage';
 import { SocialMediaResizerPage } from './components/pages/SocialMediaResizerPage';
 import { QrCodeGeneratorPage } from './components/pages/QrCodeGeneratorPage';
+import { WordCounterPage } from './components/pages/WordCounterPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -566,6 +567,10 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'qr-code-generator' ? (
         <main className="flex-1 w-full">
           <QrCodeGeneratorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'word-counter' ? (
+        <main className="flex-1 w-full">
+          <WordCounterPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : isUniversalCalcPage ? (
         <main className="flex-1 w-full">
