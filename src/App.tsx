@@ -50,6 +50,7 @@ import { ShippingCostFeeCalculatorPage } from './components/pages/ShippingCostFe
 import { DiscountSalePriceCalculatorPage } from './components/pages/DiscountSalePriceCalculatorPage';
 import { ImageCompressorPage } from './components/pages/ImageCompressorPage';
 import { SignPdfPage } from './components/pages/SignPdfPage';
+import { SocialMediaResizerPage } from './components/pages/SocialMediaResizerPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -556,6 +557,10 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'sign-pdf' ? (
         <main className="flex-1 w-full">
           <SignPdfPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'social-media-image-resizer' ? (
+        <main className="flex-1 w-full">
+          <SocialMediaResizerPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : isUniversalCalcPage ? (
         <main className="flex-1 w-full">

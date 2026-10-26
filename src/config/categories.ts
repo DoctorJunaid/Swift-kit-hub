@@ -508,9 +508,17 @@ export const CATEGORIES: CategoryDefinition[] = [
         name: 'Social Media Image Resizer',
         slug: 'social-media-image-resizer',
         path: '/social-media-image-resizer',
-        description: 'Format pictures for Instagram feed, Stories, YouTube banner, and LinkedIn.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 4'
+        description: 'Resize and crop pictures for Instagram, YouTube banner, TikTok, LinkedIn, Twitter, and Shopify free online with zero login.',
+        status: 'live',
+        badge: 'Live Tool',
+        keywords: [
+          'social media image resizer',
+          'resize image for instagram',
+          'youtube banner resizer',
+          'resize image online free',
+          'crop image 16:9 online',
+          'social media image crop no login'
+        ]
       }
     ]
   },

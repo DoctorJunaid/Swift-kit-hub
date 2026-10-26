@@ -2482,6 +2482,57 @@ export const ALL_ROUTES = [
       { question: "Can I place multiple signatures or dates on different pages?", answer: "Yes! You can add multiple signature stamps, date stamps, and names, and place them across any page of a multi-page document using the interactive page navigator." },
       { question: "Why is this tool completely free without an account?", answer: "Commercial PDF tools like DocuSign and Adobe Acrobat lock signature features behind expensive recurring subscriptions. SwiftKitHub runs entirely client-side using WebAssembly and HTML5, requiring zero expensive cloud processing, allowing us to offer it completely free without ads or paywalls." }
     ]
+  },
+
+  // 47. Social Media Image Resizer (Instagram, YouTube, TikTok, LinkedIn, X, Shopify)
+  {
+    slug: "social-media-image-resizer",
+    path: "/social-media-image-resizer",
+    title: "Social Media Image Resizer Free — Instagram, YouTube, TikTok | SwiftKitHub",
+    metaDescription: "Resize and crop images for Instagram, YouTube banner, TikTok, LinkedIn, Twitter, and Shopify free online. Smart blur backgrounds, custom dimensions, and batch ZIP export with no login.",
+    h1: "Social Media Image Resizer Free — Fast, No Login & Batch ZIP",
+    subtitle: "Format pictures for Instagram feed, Stories, YouTube banner, TikTok, LinkedIn, and Shopify with zero login or signup. Smart blur framing, custom dimensions, and instant batch ZIP download.",
+    targetKeyword: "social media image resizer free no login",
+    shortTitle: "Social Media Resizer",
+    badge: "Image Media Suite • Multi-Platform Formatter • Batch ZIP",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Resolution Resampling",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: In-Memory Bitmap Ingestion", math: "Decodes source image bytes locally in RAM", explanation: "Loads and decodes the master photograph into an offscreen HTML5 canvas without uploading a single byte to cloud servers." },
+        { step: "Step 2: Multi-Platform Aspect Ratio Normalization", math: "Target dimensions matched (1:1, 4:5, 9:16, 16:9)", explanation: "Calculates precise bounding matrices for Instagram, YouTube, TikTok, LinkedIn, and custom pixel dimensions." },
+        { step: "Step 3: Smart Blur-Bleed Framing Synthesis", math: "Gaussian 35px blur magnification of source photo", explanation: "Fills peripheral letterboxing with an aesthetic frosted bleed of the photo, preserving full subject visibility without harsh black bars." },
+        { step: "Step 4: High-Fidelity Multi-Format Rendering", math: "Canvas.toBlob('image/webp', qualityPreset)", explanation: "Applies bicubic resampling to render razor-sharp WebP, JPG, or PNG files, plus one-click batch ZIP pack generation." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Processing Architecture", rate2026: "100% Client-Side Local", condition: "Photos never leave your device memory; zero cloud uploads, tracking, or account creation" },
+      { feeType: "Platform Specifications", rate2026: "Instagram, YouTube, TikTok, LinkedIn, X, Shopify", condition: "Native presets for feed posts, reels, video covers, profile avatars, and header banners" },
+      { feeType: "Framing & Canvas Modes", rate2026: "Smart Blur Fit, Solid Color Fit, Fill & Crop, Stretch", condition: "Aesthetic frosted margins, branded solid borders, or full edge-to-edge focal crop" },
+      { feeType: "Batch Pack Export", rate2026: "Unlimited Multi-Preset ZIP Bundle", condition: "One-click generation of all core social media assets inside an organized .ZIP archive" }
+    ],
+    tacticsList: [
+      { title: "Use 4:5 Portrait on Instagram to Maximize Feed Real Estate", metricImpact: "+25% Mobile Screen Space", description: "Vertical 1080x1350 posts occupy 25% more screen space on mobile phones than 1:1 square posts, significantly boosting engagement." },
+      { title: "Apply Smart Blur to Avoid Ugly Black Letterbox Bars", metricImpact: "Designer Magazine Aesthetic", description: "When fitting landscape photos into vertical 9:16 stories, smart blur creates an authentic editorial aesthetic without cropping key subjects." },
+      { title: "Batch Export All Dimensions in One Click", metricImpact: "Saves 15 Mins Per Campaign", description: "Download the complete social media pack (.ZIP) to deploy consistent campaign visual creative across Meta, TikTok, YouTube, and LinkedIn in seconds." }
+    ],
+    faqs: [
+      { question: "What are the best image dimensions for Instagram in 2026?", answer: "Instagram portraits perform best at 1080x1350 px (4:5 ratio) for feed posts, 1080x1080 px (1:1 ratio) for carousels, and 1080x1920 px (9:16 ratio) for Stories and Reels." },
+      { question: "What is the correct size for a YouTube channel banner?", answer: "YouTube recommends 2560x1440 px with a minimum safe area of 1546x423 px in the center where text and logos will not be cut off on mobile devices." },
+      { question: "Does resizing my photo reduce its image quality?", answer: "No. SwiftKitHub uses bicubic canvas interpolation with configurable 90%+ quality settings and optional lossless PNG or next-gen WebP export, keeping your photos crisp and sharp." },
+      { question: "What does the 'Smart Blur' framing mode do?", answer: "Smart Blur scales and applies a soft frosted blur of your original photo to fill any empty padding around the edges. This prevents harsh black or white bars and gives your posts a professional designer look." },
+      { question: "Can I resize multiple social formats at once?", answer: "Yes! Simply click 'Download Full Social Media Pack (.ZIP Archive)' and SwiftKitHub will generate Instagram, YouTube, LinkedIn, and Twitter versions packed inside a single ZIP file." }
+    ]
   }
 ];
 
