@@ -59,6 +59,11 @@ import { Base64EncoderDecoderPage } from './components/pages/Base64EncoderDecode
 import { UuidGeneratorPage } from './components/pages/UuidGeneratorPage';
 import { UrlEncoderDecoderPage } from './components/pages/UrlEncoderDecoderPage';
 import { ColorCodeConverterPage } from './components/pages/ColorCodeConverterPage';
+import { JwtDecoderPage } from './components/pages/JwtDecoderPage';
+import { TextDiffCheckerPage } from './components/pages/TextDiffCheckerPage';
+import { ImageCropperPage } from './components/pages/ImageCropperPage';
+import { JpgToWebpConverterPage } from './components/pages/JpgToWebpConverterPage';
+import { PngToJpgConverterPage } from './components/pages/PngToJpgConverterPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -601,6 +606,26 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'color-code-converter' ? (
         <main className="flex-1 w-full">
           <ColorCodeConverterPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'jwt-decoder' ? (
+        <main className="flex-1 w-full">
+          <JwtDecoderPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'text-diff-checker' ? (
+        <main className="flex-1 w-full">
+          <TextDiffCheckerPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'image-cropper' ? (
+        <main className="flex-1 w-full">
+          <ImageCropperPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'jpg-to-webp-converter' ? (
+        <main className="flex-1 w-full">
+          <JpgToWebpConverterPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'png-to-jpg-converter' ? (
+        <main className="flex-1 w-full">
+          <PngToJpgConverterPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : isUniversalCalcPage ? (
         <main className="flex-1 w-full">

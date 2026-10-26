@@ -2935,6 +2935,256 @@ export const ALL_ROUTES = [
       { question: "What is the Eyedropper tool?", answer: "On supported browsers (Chrome, Edge, Opera), the Eyedropper API allows you to click anywhere on your screen—even outside the browser window—to sample an exact pixel color." },
       { question: "Why does HSL make UI design easier?", answer: "HSL separates color hue (0°–360° on the color wheel) from saturation and brightness. This makes it trivial to create hover states, active states, and dark mode variations simply by adjusting the Lightness percentage." }
     ]
+  },
+
+  // 56. JWT Token Decoder
+  {
+    slug: "jwt-decoder",
+    path: "/jwt-decoder",
+    title: "JWT Token Decoder — Decode & Inspect JSON Web Tokens Safely Online",
+    metaDescription: "Decode and inspect JSON Web Tokens (JWT) client-side in memory. Parse header, payload claims, expiration timestamps, and signature verification with zero server transmission.",
+    h1: "JWT Token Decoder — In-Browser JSON Web Token Inspector",
+    subtitle: "Decode, debug, and inspect JSON Web Tokens (JWT) safely. 100% in-browser parsing for headers, claims, expiration dates, and algorithm analysis without exposing credentials.",
+    targetKeyword: "jwt decoder online free token inspector debugger",
+    shortTitle: "JWT Decoder",
+    badge: "Developer Suite • Zero Server Transmission • Claim Analysis",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "JWT Token Parsing",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: JWS Compact Serialization Deconstruction", math: "Split token string on '.' into [header, payload, signature]", explanation: "Divides standard 3-part Base64URL-encoded RFC 7519 structure directly in browser memory." },
+        { step: "Step 2: Base64URL to JSON Deserialization", math: "Base64URL decode with padding + TextDecoder(utf-8)", explanation: "Translates URL-safe Base64 octets into valid JSON objects representing cryptographic headers and claims." },
+        { step: "Step 3: Temporal Epoch Claims Validation", math: "Evaluate exp, nbf, and iat against client Date.now() / 1000", explanation: "Determines whether the token is currently active, expired, or not yet valid according to standard Unix epoch timestamps." },
+        { step: "Step 4: Algorithm & Security Analysis", math: "Header alg inspection (RS256, HS256, ES256, none)", explanation: "Flags dangerous configurations such as unsigned 'none' algorithms or weak symmetric keys." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Execution Architecture", rate2026: "100% In-Browser Memory", condition: "Your bearer tokens, API secrets, and sensitive user payloads never touch a network socket" },
+      { feeType: "Supported Token Types", rate2026: "JWT, JWS, OAuth 2.0 & OIDC", condition: "Inspect access tokens, ID tokens, and refresh tokens from Auth0, Firebase, Supabase, and AWS Cognito" },
+      { feeType: "Claim Timestamps", rate2026: "Human-Readable UTC & Relative Time", condition: "Instantly translates epoch seconds into local calendar dates and remaining active minutes" },
+      { feeType: "Algorithm Support", rate2026: "HS256, RS256, ES256, EdDSA", condition: "Identifies hashing and asymmetric public key cryptographic specifications" }
+    ],
+    tacticsList: [
+      { title: "Never Paste Production Admin Tokens into Server-Backed Debuggers", metricImpact: "Eliminates Account Hijack Risk", description: "Remote debuggers often log user inputs in access logs; always use client-side tools to inspect production session tokens." },
+      { title: "Check Expiration (exp) Claims to Prevent Random Session Logout Bugs", metricImpact: "Debugs Mobile Session Drops", description: "Compare the expiration timestamp with your client refresh interval to guarantee tokens refresh before expiration." },
+      { title: "Verify Asymmetric RS256 Tokens Over Symmetric HS256 in Microservices", metricImpact: "Zero Shared Secret Leakage", description: "RS256 allows downstream services to verify tokens using only public certificates without knowing the private signing key." }
+    ],
+    faqs: [
+      { question: "Is it safe to paste my production JWT token into this decoder?", answer: "Yes! SwiftKitHub runs 100% client-side in your browser JavaScript memory. The token is never sent over any network request or logged on any server." },
+      { question: "What is the difference between a JWT Header, Payload, and Signature?", answer: "The Header specifies the signing algorithm (e.g. HS256, RS256); the Payload contains the claims (user ID, roles, expiration date); and the Signature cryptographically validates that the payload has not been tampered with." },
+      { question: "Can this tool tell me if a JWT token has expired?", answer: "Yes. The inspector automatically decodes the 'exp' (expiration time) and 'iat' (issued at) claims and compares them to the current time, indicating whether the token is expired, active, or not yet valid." },
+      { question: "Why doesn't this tool verify private HMAC signatures?", answer: "Verifying an HMAC-signed token requires entering your private secret key. In keeping with our strict zero-trust privacy policy, we never ask for or process private signing keys in the browser." }
+    ]
+  },
+
+  // 57. Text Diff Checker
+  {
+    slug: "text-diff-checker",
+    path: "/text-diff-checker",
+    title: "Text Diff Checker — Free Side-by-Side & Inline Text Difference Comparison",
+    metaDescription: "Compare two texts or code files side-by-side online. Highlight additions, deletions, line changes, and character differences with 100% client-side privacy.",
+    h1: "Text Diff Checker — Compare Differences Between Two Texts Online",
+    subtitle: "High-precision character and line difference comparison engine. Compare documents, code snippets, and essays with unified or split side-by-side views with zero data collection.",
+    targetKeyword: "text diff checker compare differences online free side by side",
+    shortTitle: "Text Diff Checker",
+    badge: "Developer Suite • Myers Diff Algorithm • Side-by-Side Comparison",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Diff Matrix",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Text Tokenization by Line and Word", math: "Deconstruct strings A and B into ordered line/word arrays", explanation: "Splits multiline texts while preserving whitespace and indentation nuances." },
+        { step: "Step 2: Longest Common Subsequence (LCS) Computation", math: "O(ND) Myers diff graph shortest edit path traversal", explanation: "Computes the minimal number of insertions and deletions required to transform Text A into Text B." },
+        { step: "Step 3: Character-Level Intra-Line Analysis", math: "Sub-token Levenshtein alignment for modified lines", explanation: "Identifies precise character modifications inside lines rather than flagging entire blocks as changed." },
+        { step: "Step 4: Dual Visual Surface Synthesis", math: "Render split side-by-side and unified unified-diff streams", explanation: "Generates high-contrast visual indicators with line numbers, insertion green badges, and deletion red badges." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Comparison Views", rate2026: "Side-by-Side (Split) & Inline (Unified)", condition: "Switch layout depending on screen width and document length" },
+      { feeType: "Granularity", rate2026: "Line-by-Line & Word-by-Word", condition: "Detect macro paragraph shifts down to micro typo corrections" },
+      { feeType: "Whitespace Handling", rate2026: "Strict or Ignore Whitespace / Case", condition: "Filter out trailing spaces or case shifts to focus on substantive changes" },
+      { feeType: "Data Privacy", rate2026: "100% Client-Side In-Memory", condition: "Confidential contracts, legal briefs, and proprietary code never leave your browser" }
+    ],
+    tacticsList: [
+      { title: "Use Word-Level Diffing for Reviewing Legal Contracts", metricImpact: "Spots Hidden Clause Changes", description: "Line-level diffs can obscure single-word alterations like 'shall' to 'may'; word-level diffing flags exact modifications instantly." },
+      { title: "Toggle Ignore Whitespace When Comparing Minified Code", metricImpact: "Eliminates Formatting Noise", description: "Isolate true functional logic changes without being distracted by differences in indentation or newline formatting." },
+      { title: "Compare SEO Meta Tags Across Staging and Production Deployments", metricImpact: "Prevents Indexing Accidents", description: "Verify that robots tags, canonical URLs, and schema JSON-LD match expected release configurations." }
+    ],
+    faqs: [
+      { question: "Are my compared texts uploaded or stored anywhere?", answer: "No. The entire diff algorithm runs directly in your browser's local JavaScript thread. Your private files, code, and documents are never sent across the internet." },
+      { question: "What is the difference between Split and Unified diff views?", answer: "Split view displays the original text on the left and the modified text on the right side-by-side. Unified view combines both texts into a single scrolling pane with + and - markers." },
+      { question: "Can I ignore spaces and case differences?", answer: "Yes, you can toggle options to ignore leading/trailing whitespace, ignore blank lines, or ignore case differences to focus on substantive content changes." },
+      { question: "How large of a document can I compare?", answer: "Because our implementation runs natively in your browser engine, it can easily handle source code files and articles up to tens of thousands of lines without lag." }
+    ]
+  },
+
+  // 58. Image Cropper
+  {
+    slug: "image-cropper",
+    path: "/image-cropper",
+    title: "Image Cropper Free — Crop Photos to Exact Aspect Ratios Online",
+    metaDescription: "Crop photos to exact aspect ratios (1:1, 16:9, 4:5, 9:16) with interactive grid guides. Lossless client-side canvas cropping with zero watermarks and zero server uploads.",
+    h1: "Image Cropper Free — Crop Photos to Exact Aspect Ratios Online",
+    subtitle: "Precision browser image cropper with preset aspect ratios for Instagram, TikTok, YouTube, and LinkedIn. 100% private client-side canvas execution with zero quality loss and no ads.",
+    targetKeyword: "image cropper online free crop photo aspect ratio",
+    shortTitle: "Image Cropper",
+    badge: "Media Suite • Exact Aspect Ratios • Zero Watermarks",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Canvas Coordinate Transform",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Client-Side Bitmap Decoding", math: "createImageBitmap() from local File object", explanation: "Decodes image directly into hardware memory without transmitting to a cloud server." },
+        { step: "Step 2: Aspect Ratio Constraint Enforcement", math: "Width = Height * (targetRatio.x / targetRatio.y)", explanation: "Enforces exact geometric proportions (1:1 square, 16:9 landscape, 9:16 vertical stories)." },
+        { step: "Step 3: Normalized Coordinate Sub-Region Mapping", math: "ctx.drawImage(src, sx, sy, sWidth, sHeight, 0, 0, dWidth, dHeight)", explanation: "Transfers the defined pixel window onto an offscreen canvas at full original resolution." },
+        { step: "Step 4: Lossless Canvas Export", math: "canvas.toBlob(blob, mimeType, 0.95)", explanation: "Encodes clean cropped photo as JPEG, PNG, or WebP with zero watermark branding." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Aspect Ratio Presets", rate2026: "1:1, 16:9, 9:16, 4:5, 4:3, Freeform", condition: "Ready-to-use dimensions for Instagram, TikTok, YouTube, Twitter/X, and LinkedIn" },
+      { feeType: "Export Formats", rate2026: "Original, PNG, JPG, WebP", condition: "Select output container format and compression quality" },
+      { feeType: "Watermarks & Limits", rate2026: "Zero Watermarks & Unlimited Photos", condition: "100% free for unrestricted personal and commercial e-commerce use" },
+      { feeType: "Privacy Standard", rate2026: "100% Air-Gapped In-Browser", condition: "Your personal and commercial photography never leaves your local device" }
+    ],
+    tacticsList: [
+      { title: "Use 1:1 Aspect Ratio for Shopify and Amazon Main Product Hero Images", metricImpact: "+12% Mobile Conversion Lift", description: "Square product images fill mobile shopping screens predictably without leaving awkward white letterboxing borders." },
+      { title: "Crop TikTok and Reels Thumbnails to 9:16 Vertical Dimensions", metricImpact: "Maximizes Feed Real Estate", description: "Vertical full-screen video thumbnails capture maximum thumb attention on algorithmic mobile feeds." },
+      { title: "Maintain 16:9 Ratios for YouTube Thumbnails and Blog Header Cards", metricImpact: "Prevents Black Letterbox Bars", description: "Standard 16:9 proportions fit video players and Open Graph social sharing cards without clipping important headlines." }
+    ],
+    faqs: [
+      { question: "Are my photos uploaded to any server when cropping?", answer: "No! All image rendering and cropping runs entirely on your device using your browser's HTML5 Canvas API. Your pictures never leave your computer or phone." },
+      { question: "Does cropping lower the image resolution?", answer: "No. The crop is performed against the full native resolution of your original photo, preserving crispness and clarity." },
+      { question: "What aspect ratio should I use for Instagram?", answer: "Use 1:1 for standard square feed posts, 4:5 (portrait) for maximizing vertical screen height in the feed, and 9:16 for full-screen Stories and Reels." },
+      { question: "Are there any watermarks or export limits?", answer: "Zero watermarks and zero limits. All tools on SwiftKitHub are completely free for personal and commercial projects." }
+    ]
+  },
+
+  // 59. JPG to WebP Converter
+  {
+    slug: "jpg-to-webp-converter",
+    path: "/jpg-to-webp-converter",
+    title: "JPG to WebP Converter Free — Fast Batch Image Optimization Online",
+    metaDescription: "Convert JPG/JPEG images to next-gen WebP format online. Reduce image file size by up to 70% with zero quality loss. 100% in-browser batch converter with zero uploads.",
+    h1: "JPG to WebP Converter Free — Next-Gen Image Compression Online",
+    subtitle: "Convert standard JPG and JPEG photos into Google next-gen WebP format instantly. Cut website image weights by 50%–70% for faster Core Web Vitals and SEO rankings.",
+    targetKeyword: "jpg to webp converter free online fast batch client side",
+    shortTitle: "JPG to WebP",
+    badge: "Media Suite • Next-Gen WebP • 70% Size Reduction",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "WebP Transform",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: JPEG Color Transform Decompression", math: "Decode YCbCr JPEG macroblocks into RGB pixel buffer", explanation: "Decompresses legacy lossy JPEG into high-fidelity raster canvas buffer." },
+        { step: "Step 2: Predictive Coding Spatial Analysis", math: "VP8 intra-frame block predictive filtering", explanation: "Calculates spatial predictive blocks to encode color differences with minimal bits." },
+        { step: "Step 3: WebP Compression Encoding", math: "canvas.toBlob('image/webp', quality)", explanation: "Encodes next-generation WebP bitstream utilizing modern arithmetic entropy coding." },
+        { step: "Step 4: Bandwidth Savings Audit", math: "(1 - (WebPBytes / JpgBytes)) * 100", explanation: "Measures exact kilobyte savings to demonstrate Core Web Vitals speed acceleration." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Compression Efficiency", rate2026: "30%–70% Smaller than JPG", condition: "Significantly cuts page payload without visible degradation on Retina displays" },
+      { feeType: "Browser Compatibility", rate2026: "97%+ Global Web Browsers", condition: "Supported across all modern versions of Chrome, Safari, Edge, Firefox, iOS, and Android" },
+      { feeType: "Batch Processing", rate2026: "Multi-File Drag & Drop", condition: "Convert multiple JPGs simultaneously with single-click batch download" },
+      { feeType: "Confidentiality", rate2026: "100% In-Browser Execution", condition: "Zero server uploads; works completely offline" }
+    ],
+    tacticsList: [
+      { title: "Convert E-Commerce Product Catalogs to WebP to Slash LCP Times", metricImpact: "-1.2s Largest Contentful Paint", description: "Faster loading hero images dramatically improve Google Core Web Vitals scores and mobile conversion rates." },
+      { title: "Use 80%–85% WebP Quality for Optimal Compression Sweet Spot", metricImpact: "60% Bandwidth Savings", description: "WebP at 82% quality is visually indistinguishable from 90% JPEG while consuming less than half the file size." },
+      { title: "Implement WebP Across Mobile Shopify and WooCommerce Stores", metricImpact: "Reduces CDN Bandwidth Bills", description: "Lighter images consume significantly less cellular data for shoppers on 4G and 5G connections." }
+    ],
+    faqs: [
+      { question: "Why is WebP better than JPG?", answer: "WebP is a modern image format developed by Google that provides superior lossless and lossy compression. WebP images are typically 30% to 70% smaller than equivalent JPEG images at comparable visual quality." },
+      { question: "Are my images uploaded to any remote server?", answer: "No. All conversion happens directly inside your web browser using the native HTML5 Canvas encoding engine. Your files never leave your local device." },
+      { question: "Do all web browsers support WebP in 2026?", answer: "Yes. WebP is supported by virtually all modern web browsers including Google Chrome, Apple Safari (iOS & macOS), Mozilla Firefox, and Microsoft Edge (representing over 97% global market share)." },
+      { question: "Will converting to WebP ruin the quality of my photography?", answer: "No. At our recommended 80%–90% quality setting, WebP preserves sharp details, smooth gradients, and vibrant colors while stripping redundant metadata and bloat." }
+    ]
+  },
+
+  // 60. PNG to JPG Converter
+  {
+    slug: "png-to-jpg-converter",
+    path: "/png-to-jpg-converter",
+    title: "PNG to JPG Converter Free — Fast Batch Image Conversion Online",
+    metaDescription: "Convert PNG images to standard JPG/JPEG format online. Flatten transparent backgrounds to clean white and reduce file size instantly. 100% in-browser, no upload limits.",
+    h1: "PNG to JPG Converter Free — Fast Client-Side Image Converter",
+    subtitle: "Convert large transparent PNG files to lightweight standard JPG/JPEG images instantly. Customize background matte colors, optimize compression, with zero server uploads.",
+    targetKeyword: "png to jpg converter free online batch client side transparent",
+    shortTitle: "PNG to JPG",
+    badge: "Media Suite • Transparency Flattening • Batch Conversion",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Alpha Channel Flattening",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: RGBA Bitstream Ingestion", math: "Load PNG 32-bit RGBA pixel matrix into Canvas", explanation: "Decodes transparent alpha channels directly in browser memory." },
+        { step: "Step 2: Matte Background Compositing", math: "Composite Alpha over White (#FFFFFF) or custom background", explanation: "Prevents ugly black backgrounds from appearing when removing transparency for JPG format." },
+        { step: "Step 3: Discrete Cosine Transform (DCT) Compression", math: "Canvas.toBlob('image/jpeg', quality)", explanation: "Compresses solid pixel values into standard JPEG baseline format." },
+        { step: "Step 4: Real-Time Kilobyte Savings Metric", math: "OldPNGBytes - NewJPGBytes", explanation: "Reports immediate file weight reduction achieved by flattening uncompressed PNGs." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Transparency Handling", rate2026: "Automatic White Matte Compositing", condition: "Cleanly renders transparent logos and graphics without black background artifacts" },
+      { feeType: "File Size Reduction", rate2026: "Up to 80% Smaller", condition: "Replaces heavy uncompressed PNG matrices with efficient JPEG compression" },
+      { feeType: "Batch Ingestion", rate2026: "Multi-File Drag & Drop", condition: "Convert multiple PNG graphics and screenshots in one seamless action" },
+      { feeType: "Security Standard", rate2026: "100% Air-Gapped In-Browser", condition: "Proprietary design mockups and confidential screenshots never touch external servers" }
+    ],
+    tacticsList: [
+      { title: "Convert Screenshot PNGs to JPG Before Emailing or Uploading", metricImpact: "Saves 70%–85% File Size", description: "Desktop screenshots are often captured as uncompressed PNGs measuring 5MB+; converting to JPG reduces them to under 500KB." },
+      { title: "Avoid Black Backgrounds on Transparent PNGs by Using Matte Filling", metricImpact: "Maintains Brand Quality", description: "JPEG does not support transparency; our tool automatically blends transparent pixels over a clean white background." },
+      { title: "Keep Original PNG Masters for Vector Logos and Icons", metricImpact: "Preserves Master Graphics", description: "Use JPG for photos, screenshots, and web presentation, but retain PNG masters whenever you need crisp transparency." }
+    ],
+    faqs: [
+      { question: "What happens to the transparent background in my PNG?", answer: "Because the JPG format does not support transparency (alpha channels), our converter automatically composites the transparent areas over a crisp white background so your image looks clean and professional." },
+      { question: "Why are PNG files usually much larger than JPGs?", answer: "PNG uses lossless compression designed for computer graphics and text, storing exact pixel details. JPG uses lossy compression optimized for human vision, discarding imperceptible color data to achieve much smaller file sizes." },
+      { question: "Is my converted image saved on any remote server?", answer: "No. The entire conversion and background compositing process happens on your local device via HTML5 Canvas. Your files are never uploaded or tracked." },
+      { question: "Can I convert multiple PNG files at the same time?", answer: "Yes! You can drag and drop multiple PNG files into the batch workspace and convert them all simultaneously with one click." }
+    ]
   }
 
 ];

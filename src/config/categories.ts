@@ -482,7 +482,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'jpg-to-webp-converter',
         path: '/jpg-to-webp-converter',
         description: 'Convert legacy images into next-gen WebP format for faster page speed.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 4'
       },
       {
@@ -491,7 +492,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'png-to-jpg-converter',
         path: '/png-to-jpg-converter',
         description: 'Convert transparent or heavy PNG files to standard JPG format.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 4'
       },
       {
@@ -500,7 +502,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'image-cropper',
         path: '/image-cropper',
         description: 'Crop photos to exact ratios (1:1, 16:9, 4:5, 9:16) with grid guide.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 4'
       },
       {
@@ -594,7 +597,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'jwt-decoder',
         path: '/jwt-decoder',
         description: 'Decode JSON Web Token headers and payloads without transmitting secrets.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 5'
       }
     ]
@@ -783,7 +787,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'text-diff-checker',
         path: '/text-diff-checker',
         description: 'Compare two text blocks and highlight additions, deletions, and alterations.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 6'
       },
       {
