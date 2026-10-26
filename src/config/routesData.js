@@ -3185,6 +3185,206 @@ export const ALL_ROUTES = [
       { question: "Is my converted image saved on any remote server?", answer: "No. The entire conversion and background compositing process happens on your local device via HTML5 Canvas. Your files are never uploaded or tracked." },
       { question: "Can I convert multiple PNG files at the same time?", answer: "Yes! You can drag and drop multiple PNG files into the batch workspace and convert them all simultaneously with one click." }
     ]
+  },
+
+  // 61. Lorem Ipsum Generator
+  {
+    slug: "lorem-ipsum-generator",
+    path: "/lorem-ipsum-generator",
+    title: "Lorem Ipsum Generator Free — Paragraphs, Sentences & Words Placeholder Text",
+    metaDescription: "Generate customizable dummy and placeholder text in paragraphs, sentences, or word counts. Features classic Latin text or modern English variants with HTML tag wrapping.",
+    h1: "Lorem Ipsum Generator Free — Fast Dummy & Placeholder Text Online",
+    subtitle: "High-speed placeholder dummy text generator for UI designers, mockups, and typography previews. Generate paragraphs, sentences, or lists with HTML tag wrapping and instant copy.",
+    targetKeyword: "lorem ipsum generator free placeholder text dummy text online",
+    shortTitle: "Lorem Ipsum Generator",
+    badge: "Writing Suite • Paragraph & Word Generation • HTML Wrapping",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Cicero Corpus Tokenizer",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Classical Cicero Vocabulary Corpus Indexing", math: "De Finibus Bonorum et Malorum Latin dictionary pool loaded", explanation: "Samples from historical 1st-century BC Latin philosophical texts to ensure authentic linguistic distribution." },
+        { step: "Step 2: Syntactic Sentence Generation", math: "Variable word cluster lengths (8 to 18 words) with grammatical punctuation", explanation: "Applies natural sentence structures with standard commas, periods, and capitalization." },
+        { step: "Step 3: Paragraph Hierarchy Structuring", math: "3 to 6 sentences grouped per paragraph with newline delimiters", explanation: "Simulates authentic editorial layout cadence for design mockups in Figma, Webflow, and CSS containers." },
+        { step: "Step 4: Semantic HTML Markup Wrapping", math: "Optional <p>, <li>, <blockquote> tags injected", explanation: "Outputs clean semantic HTML ready to paste directly into codebases and CMS rich text editors." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Generation Units", rate2026: "Paragraphs, Sentences, Words, Lists", condition: "Tailor output precisely to your UI layout, wireframe, or database seeds" },
+      { feeType: "Lead-in Standard", rate2026: "'Lorem ipsum dolor sit amet' Toggle", condition: "Choose whether to begin with the iconic 500-year-old printing press intro or randomize" },
+      { feeType: "Markup Formatting", rate2026: "Plain Text or Semantic HTML", condition: "Wrap output in <p>, <li>, or <h3> tags for rapid web development" },
+      { feeType: "Execution Speed", rate2026: "Instant Zero-Latency In-Browser", condition: "100% client-side memory generation with zero server roundtrips" }
+    ],
+    tacticsList: [
+      { title: "Use HTML Tag Wrapping When Prototyping CMS Blog Post Templates", metricImpact: "Saves 10 Minutes per Mockup", description: "Generating text pre-wrapped in <p> tags allows you to test CSS typography line-heights and margin spacing instantly." },
+      { title: "Toggle Start with 'Lorem Ipsum' to Familiarize Stakeholders", metricImpact: "Eliminates Copy Confusion", description: "Clients immediately recognize the standard opening phrase as intentional placeholder copy rather than unreviewed text." },
+      { title: "Test UI Card Containers with Varying Word Counts to Check Overflow", metricImpact: "Catches Mobile CSS Layout Glitches", description: "Generate both a short 10-word summary and a long 80-word paragraph to ensure cards gracefully handle text truncation." }
+    ],
+    faqs: [
+      { question: "What is the origin of Lorem Ipsum dummy text?", answer: "Lorem Ipsum has been the industry standard dummy text since the 1500s, when an unknown printer scrambled parts of Cicero's 45 BC treatise 'De Finibus Bonorum et Malorum' to make a type specimen book." },
+      { question: "Why do designers use Lorem Ipsum instead of English text?", answer: "Using readable English distracts reviewers from evaluating design elements like layout, typography, and contrast because their eyes naturally read the words. Latin placeholder text creates a natural visual texture without distraction." },
+      { question: "Can I generate HTML tags like <p> and <li> automatically?", answer: "Yes! You can toggle HTML markup mode to wrap paragraphs in <p>...</p> tags or generate bulleted lists wrapped in <ul><li>...</li></ul> for immediate pasting into HTML or React components." },
+      { question: "Is there any limit to how much text I can generate?", answer: "No. You can generate anywhere from 1 word to 100 paragraphs in milliseconds, 100% free with zero ads and no signup." }
+    ]
+  },
+
+  // 62. Random Number Generator
+  {
+    slug: "random-number-generator",
+    path: "/random-number-generator",
+    title: "Random Number Generator Free — True CSPRNG Integer & Dice Roller Online",
+    metaDescription: "Generate cryptographically secure random numbers in custom min/max ranges. Features single or batch generation, duplicate filtering, sorting, and coin flip / dice rolls.",
+    h1: "Random Number Generator — Cryptographically Secure Random Numbers",
+    subtitle: "Hardware-level cryptographically secure random number generator (CSPRNG). Generate single or bulk numbers with custom min/max boundaries, unique constraints, and sorting.",
+    targetKeyword: "random number generator online free csprng crypto dice coin",
+    shortTitle: "Random Number Generator",
+    badge: "Math Suite • Hardware CSPRNG • Custom Range & Batch",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "CSPRNG Integer Sampling",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Domain Boundary Normalization", math: "Range R = Max - Min + 1 where Min <= Max", explanation: "Defines the finite integer interval [Min, Max] for uniform random sampling." },
+        { step: "Step 2: Cryptographic Entropy Buffer Allocation", math: "Uint32Array buffer allocated via Web Cryptography API", explanation: "Draws hardware-level cryptographic random integers from OS entropy to prevent PRNG predictability." },
+        { step: "Step 3: Unbiased Rejection Sampling", math: "Threshold = floor(2^32 / R) * R to eliminate modulo bias", explanation: "Discards random values in the biased upper tail to guarantee mathematically uniform probability across all numbers." },
+        { step: "Step 4: Scaled Integer Translation", math: "Result = Min + (randomUint % R)", explanation: "Translates unbiased random integer into the user-specified interval." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Randomness Source", rate2026: "Web Cryptography API (CSPRNG)", condition: "Powered by window.crypto.getRandomValues, never predictable Math.random()" },
+      { feeType: "Range Flexibility", rate2026: "Supports Negative to Massive Integers", condition: "Configurable min and max values with boundary validation" },
+      { feeType: "Batch Size", rate2026: "1 to 500 Numbers per Generation", condition: "Generate single lucky draws or massive statistical datasets in one click" },
+      { feeType: "Duplicate Options", rate2026: "Allow Duplicates or Strict Unique", condition: "Select unique numbers for raffles, lotteries, and bingo without replacement" }
+    ],
+    tacticsList: [
+      { title: "Enable Unique (No Duplicates) Mode for Raffles and Giveaways", metricImpact: "Guarantees Fair Draws", description: "Drawing numbers without replacement prevents picking the same participant or ticket twice during contests." },
+      { title: "Use Hardware CSPRNG for Sensitive Raffles and Cryptographic Keys", metricImpact: "Prevents Seed Prediction", description: "Standard Math.random() can be mathematically reverse-engineered; CSPRNG hardware entropy guarantees unpredictable outputs." },
+      { title: "Sort Generated Numbers for Easy Ticket Auditing", metricImpact: "Simplifies Result Verification", description: "Automatically ordering numbers from lowest to highest speeds up cross-referencing lottery or bingo cards." }
+    ],
+    faqs: [
+      { question: "Why is this random number generator more secure than standard tools?", answer: "Most websites use JavaScript's Math.random(), which relies on predictable pseudo-random algorithms. SwiftKitHub uses the Web Cryptography API (crypto.getRandomValues) with hardware entropy and rejection sampling to ensure true unpredictability and zero modulo bias." },
+      { question: "Can I generate numbers without duplicates (for raffles/lotteries)?", answer: "Yes! Simply check the 'Unique Numbers (No Duplicates)' option to ensure that every drawn number in your batch is completely unique, simulating drawing tickets from a hat without replacement." },
+      { question: "What is the maximum and minimum range I can enter?", answer: "You can enter any integer from -999,999,999 to 999,999,999, provided the minimum value is less than or equal to the maximum value." },
+      { question: "Can this tool generate dice rolls and coin flips?", answer: "Yes! Setting the range from 1 to 6 simulates a standard 6-sided die, while setting 1 to 2 simulates a fair 50/50 coin flip." }
+    ]
+  },
+
+  // 63. Duplicate Line Remover
+  {
+    slug: "duplicate-line-remover",
+    path: "/duplicate-line-remover",
+    title: "Duplicate Line Remover Free — Clean, Deduplicate & Sort Text Lists Online",
+    metaDescription: "Remove duplicate lines from text files and data lists online. Features case-sensitive toggles, blank row stripping, and alphabetical sorting with 100% browser privacy.",
+    h1: "Duplicate Line Remover — Clean, Deduplicate & Sort Text Lists",
+    subtitle: "High-speed list deduplication and cleanup engine. Remove repeated lines, strip empty rows, trim whitespace, and sort alphabetically with zero server transmission.",
+    targetKeyword: "duplicate line remover free online deduplicate text list sort",
+    shortTitle: "Duplicate Line Remover",
+    badge: "Text Suite • High-Speed Deduplication • Alphabetical Sort",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Set Deduplication",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Multiline Stream Tokenization", math: "rawText.split(/\r?\n/)", explanation: "Partitions plain text lists into individual line items while preserving line sequence." },
+        { step: "Step 2: Normalization & Whitespace Trimming", math: "Trim leading/trailing whitespace and normalize case", explanation: "Applies optional case-insensitive rules so 'Apple' and 'apple' can be treated as duplicates." },
+        { step: "Step 3: Hash Set Deduplication O(N)", math: "O(1) hash lookup with JavaScript new Set()", explanation: "Retains only the first occurrence of each unique entry, filtering subsequent duplicate items." },
+        { step: "Step 4: Lexicographical Ordering", math: "Array.sort(Intl.Collator().compare)", explanation: "Orders final unique entries alphabetically (A-Z or Z-A) for clean spreadsheet integration." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Deduplication Algorithm", rate2026: "O(N) Hash Set Filter", condition: "Instant processing even for lists exceeding 50,000 lines without UI freezes" },
+      { feeType: "Case Sensitivity", rate2026: "Case-Sensitive or Insensitive", condition: "Control whether 'Item' and 'item' are treated as identical entries" },
+      { feeType: "Empty Rows", rate2026: "Automatic Empty Line Filter", condition: "Strips extraneous newlines and whitespace-only rows" },
+      { feeType: "Confidentiality", rate2026: "100% In-Browser Memory", condition: "Customer email lists, lead CSVs, and proprietary databases never touch a cloud server" }
+    ],
+    tacticsList: [
+      { title: "Deduplicate Email Marketing Lists Before Uploading to Klaviyo or Mailchimp", metricImpact: "Saves Monthly Subscriber Costs", description: "Email marketing platforms bill by total list count; removing repeated email entries immediately lowers your monthly software bill." },
+      { title: "Clean Keyword Target Lists Before Launching Google Search Campaigns", metricImpact: "Prevents Keyword Cannibalization", description: "Deduplicating keyword lists prevents ad groups from competing against one another in paid search auctions." },
+      { title: "Sort Product SKUs Alphabetically Before Importing into Inventory Systems", metricImpact: "Speeds Up Warehouse Audits", description: "Alphabetically ordered SKU lists make manual inventory reconciliation significantly faster." }
+    ],
+    faqs: [
+      { question: "Is it safe to paste customer email lists or phone numbers here?", answer: "Yes! SwiftKitHub runs 100% client-side in your local browser memory. No data is ever transmitted over the network or logged on any remote server." },
+      { question: "Can I remove empty blank lines at the same time?", answer: "Yes, you can check the 'Remove Empty Lines' toggle to automatically filter out blank rows and extraneous spacing." },
+      { question: "How does the alphabetical sorting option work?", answer: "You can choose to preserve the original order of the first occurrence, sort A-Z alphabetically, or sort Z-A in reverse order." },
+      { question: "How many lines can this tool handle without slowing down?", answer: "Because modern browser JavaScript engines execute Set deduplication in compiled C++, this tool can easily process lists of 50,000+ lines in under a second." }
+    ]
+  },
+
+  // 64. Whitespace & Line Break Cleaner
+  {
+    slug: "whitespace-cleaner",
+    path: "/whitespace-cleaner",
+    title: "Whitespace Cleaner Free — Remove Extra Spaces & Line Breaks Online",
+    metaDescription: "Clean, trim, and format messy text online. Remove leading and trailing spaces, collapse multiple spaces, remove blank rows, and convert tabs to spaces client-side.",
+    h1: "Whitespace Cleaner Free — Strip Extra Spaces & Fix Line Breaks",
+    subtitle: "Clean messy copy and formatting artifacts instantly. Strip leading and trailing spaces, collapse duplicate spaces, remove excess blank lines, and fix broken text with zero ads.",
+    targetKeyword: "whitespace cleaner remove extra spaces line breaks trim text online",
+    shortTitle: "Whitespace Cleaner",
+    badge: "Text Suite • Regex Cleanup Engine • Zero Server Transmission",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Whitespace Normalization",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Unicode Whitespace Detection", math: "Match [ \t\v\f\r\n\u00A0\u2000-\u200B]", explanation: "Detects standard ASCII spaces, tabs, and invisible non-breaking Unicode space artifacts." },
+        { step: "Step 2: Consecutive Space Compaction", math: "text.replace(/[ \t]+/g, ' ')", explanation: "Collapses runs of multiple adjacent spaces into a single standard space." },
+        { step: "Step 3: Line Boundary Trimming", math: "lines.map(line => line.trim())", explanation: "Removes invisible whitespace at the beginning and end of every line." },
+        { step: "Step 4: Excess Newline Collapsing", math: "text.replace(/\n{3,}/g, '\n\n')", explanation: "Standardizes double line breaks between paragraphs while eliminating massive empty gaps." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Cleanup Actions", rate2026: "Strip Leading/Trailing, Collapse Spaces, Fix Breaks", condition: "Configurable toggles for custom formatting and code indentation" },
+      { feeType: "Invisible Spaces", rate2026: "Removes Non-Breaking Spaces (&nbsp; / \u00A0)", condition: "Eliminates phantom copy-paste glitches from Word, Google Docs, and PDFs" },
+      { feeType: "Line Break Formats", rate2026: "Unix LF (\n) & Windows CRLF (\r\n)", condition: "Normalizes cross-platform newline discrepancies" },
+      { feeType: "Privacy Guarantee", rate2026: "100% In-Browser Memory", condition: "Your documents and drafts never leave your local machine" }
+    ],
+    tacticsList: [
+      { title: "Clean Text Copied from PDFs to Remove Mid-Sentence Line Breaks", metricImpact: "Restores Natural Paragraph Flow", description: "PDFs frequently insert hard line breaks at margin edges; our cleaner fuses broken sentences back into continuous paragraphs." },
+      { title: "Strip Non-Breaking Spaces Before Importing Data into MySQL or PostgreSQL", metricImpact: "Prevents Database Syntax Errors", description: "Invisible non-breaking spaces (Unicode 0x00A0) frequently crash SQL parsers and search queries." },
+      { title: "Collapse Multiple Empty Lines in Articles Before Publishing to CMS", metricImpact: "Ensures Clean CSS Spacing", description: "Rely on CSS margin styles rather than multiple empty returns to control typography white space." }
+    ],
+    faqs: [
+      { question: "Why do texts copied from PDFs have broken line breaks?", answer: "PDFs are visual layout documents that place text using absolute page coordinates. When you copy text, the PDF reader inserts a hard line break at the end of every visual line, splitting sentences in half. This tool merges them into fluid paragraphs." },
+      { question: "What is an invisible or non-breaking space?", answer: "Non-breaking spaces (&nbsp; or Unicode \u00A0) look identical to regular spaces but prevent automated line wraps. They often cause formatting and database bugs. Our cleaner converts them into standard spaces." },
+      { question: "Can I convert tabs to spaces?", answer: "Yes, you can toggle the option to convert tab characters into standard 2-space or 4-space indentations." },
+      { question: "Does this tool store or upload my text?", answer: "No. All text transformations run 100% inside your browser's local memory using regular expressions. Your content is never uploaded or monitored." }
+    ]
   }
 
 ];

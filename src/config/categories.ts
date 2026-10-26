@@ -778,7 +778,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'duplicate-line-remover',
         path: '/duplicate-line-remover',
         description: 'Deduplicate text lists, sort alphabetically, and remove blank rows.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 6'
       },
       {
@@ -806,7 +807,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'whitespace-cleaner',
         path: '/whitespace-cleaner',
         description: 'Strip leading/trailing spaces, multiple spaces, and excess line breaks.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 6'
       }
     ]
@@ -871,7 +873,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'lorem-ipsum-generator',
         path: '/lorem-ipsum-generator',
         description: 'Generate placeholder text paragraphs, sentences, or word lists.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 6'
       },
       {
@@ -880,7 +883,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'random-number-generator',
         path: '/random-number-generator',
         description: 'Generate true random numbers in custom min/max ranges client-side.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 6'
       },
       {

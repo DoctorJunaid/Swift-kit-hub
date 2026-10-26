@@ -64,6 +64,10 @@ import { TextDiffCheckerPage } from './components/pages/TextDiffCheckerPage';
 import { ImageCropperPage } from './components/pages/ImageCropperPage';
 import { JpgToWebpConverterPage } from './components/pages/JpgToWebpConverterPage';
 import { PngToJpgConverterPage } from './components/pages/PngToJpgConverterPage';
+import { LoremIpsumGeneratorPage } from './components/pages/LoremIpsumGeneratorPage';
+import { RandomNumberGeneratorPage } from './components/pages/RandomNumberGeneratorPage';
+import { DuplicateLineRemoverPage } from './components/pages/DuplicateLineRemoverPage';
+import { WhitespaceCleanerPage } from './components/pages/WhitespaceCleanerPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -626,6 +630,22 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'png-to-jpg-converter' ? (
         <main className="flex-1 w-full">
           <PngToJpgConverterPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'lorem-ipsum-generator' ? (
+        <main className="flex-1 w-full">
+          <LoremIpsumGeneratorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'random-number-generator' ? (
+        <main className="flex-1 w-full">
+          <RandomNumberGeneratorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'duplicate-line-remover' ? (
+        <main className="flex-1 w-full">
+          <DuplicateLineRemoverPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'whitespace-cleaner' ? (
+        <main className="flex-1 w-full">
+          <WhitespaceCleanerPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : isUniversalCalcPage ? (
         <main className="flex-1 w-full">
