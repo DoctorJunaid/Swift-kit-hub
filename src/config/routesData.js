@@ -3385,6 +3385,206 @@ export const ALL_ROUTES = [
       { question: "Can I convert tabs to spaces?", answer: "Yes, you can toggle the option to convert tab characters into standard 2-space or 4-space indentations." },
       { question: "Does this tool store or upload my text?", answer: "No. All text transformations run 100% inside your browser's local memory using regular expressions. Your content is never uploaded or monitored." }
     ]
+  },
+
+  // 65. Social Media Engagement Rate Calculator
+  {
+    slug: "social-media-engagement-calculator",
+    path: "/social-media-engagement-calculator",
+    title: "Social Media Engagement Calculator Free — Measure Cross-Platform ER Online",
+    metaDescription: "Calculate true social media engagement rate based on followers, likes, comments, and shares. Benchmarks for Instagram, TikTok, LinkedIn, and YouTube with zero ads.",
+    h1: "Social Media Engagement Calculator — Measure Cross-Platform ER",
+    subtitle: "Calculate true engagement rates across Instagram, TikTok, LinkedIn, and YouTube. Measure interaction rates by followers or reach with niche influencer benchmark scoring.",
+    targetKeyword: "social media engagement rate calculator free cross platform er",
+    shortTitle: "Engagement Calculator",
+    badge: "Social Suite • Cross-Platform ER • Influencer Benchmarking",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Engagement Normalization",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Aggregate Interaction Codification", math: "Total Interactions = Likes + Comments + Shares + Saves", explanation: "Sums all high-intent audience touchpoints across a published post or campaign." },
+        { step: "Step 2: Follower-Based Engagement Rate (ERR)", math: "(Total Interactions / Follower Count) * 100", explanation: "Calculates the traditional account-level benchmark standard required by influencer talent agencies." },
+        { step: "Step 3: Reach/Impression-Based Rate (ERR)", math: "(Total Interactions / Total Reach) * 100", explanation: "Isolates the actual creative resonance against people who truly saw the piece of content." },
+        { step: "Step 4: Niche Grade & Score Classification", math: "Evaluate against 2026 industry tiers (<1% Low, 1-3.5% Good, >6% Viral)", explanation: "Provides actionable feedback for brand sponsorships, media kit pricing, and creator partnerships." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Calculation Methods", rate2026: "By Followers & By Impressions/Reach", condition: "Compare profile baseline against actual per-post viral reach" },
+      { feeType: "Supported Networks", rate2026: "Instagram, TikTok, YouTube, LinkedIn, X", condition: "Universal multi-platform mathematical weighting" },
+      { feeType: "Benchmark Scoring", rate2026: "Low, Average, High, Viral Tier", condition: "Calibrated against verified 2026 creator economy analytics standards" },
+      { feeType: "Privacy Guarantee", rate2026: "100% Client-Side In-Memory", condition: "Your confidential client metrics and campaign budgets are never logged" }
+    ],
+    tacticsList: [
+      { title: "Prioritize Saves and Shares Over Passive Likes for Algorithmic Lift", metricImpact: "3x More For-You Feed Impressions", description: "Social algorithms reward content that users bookmark or forward via DMs far more than simple double-taps." },
+      { title: "Calculate Engagement by Reach When Auditing Viral Reels and TikToks", metricImpact: "Accurate Viral Evaluation", description: "Because algorithmic feeds show videos to millions of non-followers, follower-based ER skews artificially low; use reach-based ER." },
+      { title: "Include Verified Engagement Rates in Influencer Sponsorship Pitch Decks", metricImpact: "+35% Brand Deal Close Rate", description: "Brands care significantly more about audience engagement quality (2%–5%+) than vanity follower counts." }
+    ],
+    faqs: [
+      { question: "What is a good social media engagement rate in 2026?", answer: "Across most major platforms, an engagement rate between 1.5% and 3.5% is considered healthy and average. An engagement rate between 3.5% and 6% is strong, while rates above 7% are exceptional and indicate viral reach or a highly dedicated community." },
+      { question: "Should I calculate engagement rate by followers or by impressions?", answer: "Calculate by followers when auditing an overall creator account or building an agency media kit. Calculate by impressions or reach when evaluating a specific viral post to measure creative hook effectiveness." },
+      { question: "Why do larger accounts have lower engagement rates?", answer: "As follower counts grow past 100,000, algorithms expose content to broader, less targeted audiences who may not interact with every post, naturally lowering the percentage even though absolute numbers increase." },
+      { question: "Does this calculator save my social media numbers?", answer: "No. All formulas calculate instantaneously in your local browser memory. No metrics or handles are ever transmitted to any server." }
+    ]
+  },
+
+  // 66. TikTok Engagement Rate Calculator
+  {
+    slug: "tiktok-engagement-rate-calculator",
+    path: "/tiktok-engagement-rate-calculator",
+    title: "TikTok Engagement Rate Calculator Free — Views & Followers Formula",
+    metaDescription: "Calculate TikTok engagement rate by views or followers. Include likes, comments, shares, and saves with 2026 FYP algorithmic benchmarks and zero ads.",
+    h1: "TikTok Engagement Rate Calculator — By Views & Followers",
+    subtitle: "Precision TikTok video and profile analytics tool. Measure view-based engagement rates, save/share distribution, and assess creator sponsorship potential with zero tracking.",
+    targetKeyword: "tiktok engagement rate calculator free fyp views formula online",
+    shortTitle: "TikTok Engagement Calculator",
+    badge: "Social Suite • View-Based FYP Formula • Save/Share Weights",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "TikTok FYP Ratio",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Ingestion of High-Intent Metric Signals", math: "Total = Likes + Comments + (Shares * 1.5) + (Saves * 2.0)", explanation: "Weights high-friction saves and shares that heavily drive the TikTok recommendation engine." },
+        { step: "Step 2: Video View-Based Denominator Normalization", math: "View-Based ER = (Total / Total Video Views) * 100", explanation: "Applies the modern FYP standard since 90%+ of TikTok viewers discover content outside follower feeds." },
+        { step: "Step 3: Follower Baseline Comparative Audit", math: "Follower ER = (Total / Total Profile Followers) * 100", explanation: "Compares current piece of content performance against historical follower base loyalty." },
+        { step: "Step 4: Algorithmic FYP Tier Classification", math: "Benchmark against 4%–9% standard median creator performance", explanation: "Determines whether the video has achieved high-retention status for sustained algorithmic distribution." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Algorithm Standard", rate2026: "View-Based ER (True FYP)", condition: "The gold standard metric used by TikTok agencies, influencer managers, and brand sponsors" },
+      { feeType: "Signals Tracked", rate2026: "Likes, Comments, Shares, Saves", condition: "Comprehensive accounting of all 4 primary interactive buttons on the TikTok UI" },
+      { feeType: "Performance Tiers", rate2026: "Low (<4%), Good (4%–9%), Viral (10%+)", condition: "Calibrated specifically to TikTok's high-velocity algorithmic distribution model" },
+      { feeType: "Privacy Model", rate2026: "100% In-Browser Execution", condition: "Client credentials, handles, and performance metrics are never stored" }
+    ],
+    tacticsList: [
+      { title: "Optimize for Saves by Creating Reference-Worthy Tutorials and Templates", metricImpact: "Boosts Second-Wave FYP Distribution", description: "When viewers save a video to collections, TikTok treats it as institutional value and promotes it to similar user clusters for days." },
+      { title: "Aim for a 1:10 Like-to-View Ratio on Short Form Content", metricImpact: "10% View-Based ER", description: "Videos that achieve 1 like for every 10 views consistently cross the threshold into viral algorithmic amplification." },
+      { title: "Ask a Specific Question in Captions to Drive High-Scoring Comments", metricImpact: "+40% Comment Velocity", description: "Comment threads signal high session dwell time, encouraging the TikTok algorithm to keep circulating the video." }
+    ],
+    faqs: [
+      { question: "Why is TikTok engagement calculated by views instead of followers?", answer: "Because TikTok's For You Page (FYP) serves content algorithmically, most views come from people who do not follow the creator. Calculating engagement based on followers yields misleading results; views provide an accurate measure of how viewers actually resonated with that specific video." },
+      { question: "What is a good TikTok engagement rate by views?", answer: "On TikTok, an engagement rate by views between 4% and 9% is considered solid and average. Rates between 9% and 15% are very strong, and anything above 15% represents viral, top-tier engagement." },
+      { question: "How do saves and shares affect the TikTok algorithm?", answer: "Saves and shares are the highest-weighted signals in TikTok's recommendation engine. They indicate that the user found the content valuable enough to revisit later or recommend to personal friends, triggering widespread FYP distribution." },
+      { question: "Can I calculate average engagement across an entire TikTok profile?", answer: "Yes! Take the sum of likes, comments, shares, and saves from your last 10 videos, divide by the sum of views across those 10 videos, and multiply by 100 to find your 10-video rolling median engagement rate." }
+    ]
+  },
+
+  // 67. YouTube Engagement Calculator
+  {
+    slug: "youtube-engagement-calculator",
+    path: "/youtube-engagement-calculator",
+    title: "YouTube Engagement Calculator Free — Long-Form & Shorts ER Formula",
+    metaDescription: "Calculate YouTube video and Shorts engagement rates online. Benchmark likes, comments, and shares against views and subscriber counts with 100% privacy.",
+    h1: "YouTube Engagement Calculator — Video & Shorts Benchmarking",
+    subtitle: "Precision engagement benchmarking for YouTube creators and media buyers. Measure engagement percentages for standard widescreen videos and Shorts with zero ads.",
+    targetKeyword: "youtube engagement rate calculator free shorts video views",
+    shortTitle: "YouTube Engagement",
+    badge: "Social Suite • Long-Form & Shorts • Click & Retention Benchmarks",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "YouTube Algorithm Ratio",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Creator Feedback Metric Aggregation", math: "Engagement Actions = Likes + Comments + Shares", explanation: "Sums deliberate active feedback signals indicating high viewer satisfaction." },
+        { step: "Step 2: View-Based Video Benchmark", math: "Video ER = (Engagement Actions / Total Views) * 100", explanation: "Measures content resonance independently of historical subscriber subscriber base size." },
+        { step: "Step 3: Subscriber Base Conversion Ratio", math: "Sub ER = (Total Views / Channel Subscribers) * 100", explanation: "Measures the channel's core audience loyalty and thumbnail click-through appeal." },
+        { step: "Step 4: Long-Form vs Shorts Normalization", math: "Categorize against 2.5% long-form vs 5.0% Shorts median benchmark", explanation: "Accounts for differences in short-form swipe-away speed versus long-form deep watch time." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Content Types", rate2026: "Standard Videos & YouTube Shorts", condition: "Calibrated benchmarks tailored to 10-minute long-form vs 60-second shorts" },
+      { feeType: "Core Metrics", rate2026: "Likes, Comments, Shares, Views", condition: "Complete assessment of visible interactive engagement signals" },
+      { feeType: "Benchmark Tiers", rate2026: "Average (1.5%–3.5%), High (4%–6%), Exceptional (7%+)", condition: "Reflects modern 2026 creator economy sponsorship evaluation standards" },
+      { feeType: "Security", rate2026: "100% Client-Side In-Memory", condition: "Channel analytics and sponsor CPM calculations are never sent to external servers" }
+    ],
+    tacticsList: [
+      { title: "Pin a Conversation-Starting Comment to Multiply Comment Velocity", metricImpact: "+25% Comment Section Growth", description: "Viewers are significantly more likely to comment when responding to a specific, interesting question pinned by the creator." },
+      { title: "Integrate a Clear Mid-Roll Call-to-Action for Likes Before Climax Moments", metricImpact: "Increases Like-to-View Ratio", description: "Reminding viewers to tap like right after delivering a high-value insight yields 2x higher engagement than asking in outro cards." },
+      { title: "Use High Engagement Metrics to Command Premium Brand Sponsorship Rates", metricImpact: "+$10 to +$20 YouTube CPM", description: "Channels with 4%+ engagement can justify substantially higher flat-rate integration fees because their viewers actively convert." }
+    ],
+    faqs: [
+      { question: "What is an average engagement rate on YouTube?", answer: "For long-form YouTube videos, a view-based engagement rate of 1.5% to 3.5% is standard and healthy. For YouTube Shorts, average rates are higher (typically 3% to 6%) due to rapid mobile interactions." },
+      { question: "Why is subscriber count less important than view engagement?", answer: "YouTube's homepage and recommended video algorithms serve videos based on audience satisfaction, click-through rate (CTR), and retention, rather than subscriber count. Channels with 20,000 subscribers regularly outperform channels with 500,000 dormant subscribers." },
+      { question: "Do dislikes negatively affect video ranking?", answer: "Dislikes are private to creators and still count as user engagement in YouTube's algorithm. However, an unusually high ratio of dislikes to likes can signal clickbait or misleading titles, affecting viewer retention." },
+      { question: "Can I calculate engagement for sponsored brand segments?", answer: "Yes! Tracking view-based interaction rates across sponsored uploads gives you verifiable proof of viewer trust to show prospective brand partners." }
+    ]
+  },
+
+  // 68. Video Aspect-Ratio & Dimension Calculator
+  {
+    slug: "video-aspect-ratio-calculator",
+    path: "/video-aspect-ratio-calculator",
+    title: "Video Aspect Ratio Calculator — 16:9, 9:16 Shorts, 4:5 Feed Dimensions",
+    metaDescription: "Calculate exact video pixel dimensions for 16:9 widescreen, 9:16 Shorts/TikTok, 4:5 Instagram feeds, and 1:1 squares. Instant scaling and bitrate calculator.",
+    h1: "Video Aspect Ratio Calculator — 16:9, 9:16 Shorts, 4:5 Dimensions",
+    subtitle: "Calculate pixel-perfect video resolutions, aspect ratios, and crop boundaries. Optimize dimensions for YouTube, TikTok, Instagram Reels, and Premiere Pro exports with zero ads.",
+    targetKeyword: "video aspect ratio calculator dimensions resolution 16 9 9 16 online",
+    shortTitle: "Video Aspect Ratio",
+    badge: "Video Suite • 16:9 / 9:16 / 4:5 Presets • Resolution Scaling",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Aspect Ratio Math",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Greatest Common Divisor (GCD) Evaluation", math: "Euclidean algorithm gcd(width, height)", explanation: "Simplifies raw pixel coordinates into standard integer aspect ratio representations (e.g., 1920:1080 -> 16:9)." },
+        { step: "Step 2: Proportional Dimension Scaling", math: "New Height = Math.round((New Width * Ratio.y) / Ratio.x)", explanation: "Preserves exact visual proportions without stretching or squishing video frames." },
+        { step: "Step 3: Macroblock Divisibility Alignment", math: "Ensure dimensions are divisible by 2 (or 16 for H.264/HEVC)", explanation: "Prevents video encoding crashes in ffmpeg, Adobe Premiere Pro, and DaVinci Resolve." },
+        { step: "Step 4: Platform Frame Matching", math: "Map to 9:16 TikTok, 16:9 YouTube, 4:5 Instagram Feed", explanation: "Certifies export dimensions match exact native mobile player boundaries without black bars." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Standard Presets", rate2026: "16:9 Widescreen, 9:16 Vertical, 4:5 Portrait, 1:1 Square", condition: "Instant resolution mapping for YouTube 4K/1080p, TikTok, Reels, and ads" },
+      { feeType: "Divisibility Safety", rate2026: "Even Pixel Check (mod 2 = 0)", condition: "Guarantees compatibility with H.264, H.265 (HEVC), and AV1 video codecs" },
+      { feeType: "Custom Dimensions", rate2026: "Lock Width or Lock Height Scaling", condition: "Resize videos to any arbitrary width or height while locking aspect ratio" },
+      { feeType: "Privacy Model", rate2026: "100% In-Browser Memory", condition: "No video uploads or metadata tracking" }
+    ],
+    tacticsList: [
+      { title: "Always Export H.264 and MP4 Videos with Even-Numbered Pixel Dimensions", metricImpact: "Prevents Codec Export Errors", description: "H.264 compression requires frame dimensions divisible by 2; odd numbers cause render errors in Adobe Premiere and ffmpeg." },
+      { title: "Use 1080x1920 (9:16) for Maximum Quality on TikTok and Instagram Reels", metricImpact: "Eliminates Compression Blur", description: "Uploading 4K vertical videos often causes aggressive mobile platform re-compression; 1080x1920 uploads remain sharp." },
+      { title: "Adopt 4:5 (1080x1350) for Instagram Feed Videos to Dominate Screen Height", metricImpact: "+20% Visible Feed Area", description: "The 4:5 vertical portrait ratio occupies significantly more vertical screen space than square 1:1 on mobile feeds." }
+    ],
+    faqs: [
+      { question: "What is the best aspect ratio for YouTube Shorts and TikTok?", answer: "The standard aspect ratio for TikTok, YouTube Shorts, and Instagram Reels is 9:16 vertical video. The recommended resolution is 1080 × 1920 pixels." },
+      { question: "What is the standard widescreen aspect ratio?", answer: "The universal widescreen standard for YouTube videos, television, and computer monitors is 16:9. Common resolutions include 1920 × 1080 (Full HD) and 3840 × 2160 (4K UHD)." },
+      { question: "Why do video editors require dimensions divisible by 2?", answer: "Modern video codecs (such as H.264 and HEVC) compress frames by grouping pixels into 2x2 chroma subsampling blocks (YUV 4:2:0). Odd-numbered pixel dimensions cause encoding pipeline failures or green line artifacts." },
+      { question: "What resolution is 4:5 for Instagram posts?", answer: "The standard 4:5 vertical portrait resolution for Instagram feed posts is 1080 × 1350 pixels." }
+    ]
   }
 
 ];

@@ -617,7 +617,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'social-media-engagement-calculator',
         path: '/social-media-engagement-calculator',
         description: 'Calculate true engagement rate based on followers, likes, comments, and shares.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 5'
       },
       {
@@ -626,7 +627,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'tiktok-engagement-rate-calculator',
         path: '/tiktok-engagement-rate-calculator',
         description: 'Measure TikTok video retention and engagement against niche benchmarks.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 5'
       },
       {
@@ -635,7 +637,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'youtube-engagement-calculator',
         path: '/youtube-engagement-calculator',
         description: 'Benchmark YouTube video like/view and comment/view ratios.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 5'
       },
       {
@@ -653,7 +656,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'video-aspect-ratio-calculator',
         path: '/video-aspect-ratio-calculator',
         description: 'Calculate dimensions for 9:16 vertical shorts, 16:9 widescreen, and 4:5 feeds.',
-        status: 'coming-soon',
+        status: 'live',
+        badge: 'Live Tool',
         estimatedTime: 'Phase 5'
       }
     ]

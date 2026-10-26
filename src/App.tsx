@@ -68,6 +68,10 @@ import { LoremIpsumGeneratorPage } from './components/pages/LoremIpsumGeneratorP
 import { RandomNumberGeneratorPage } from './components/pages/RandomNumberGeneratorPage';
 import { DuplicateLineRemoverPage } from './components/pages/DuplicateLineRemoverPage';
 import { WhitespaceCleanerPage } from './components/pages/WhitespaceCleanerPage';
+import { SocialMediaEngagementPage } from './components/pages/SocialMediaEngagementPage';
+import { TikTokEngagementPage } from './components/pages/TikTokEngagementPage';
+import { YouTubeEngagementPage } from './components/pages/YouTubeEngagementPage';
+import { VideoAspectRatioPage } from './components/pages/VideoAspectRatioPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -646,6 +650,22 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'whitespace-cleaner' ? (
         <main className="flex-1 w-full">
           <WhitespaceCleanerPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'social-media-engagement-calculator' ? (
+        <main className="flex-1 w-full">
+          <SocialMediaEngagementPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'tiktok-engagement-rate-calculator' ? (
+        <main className="flex-1 w-full">
+          <TikTokEngagementPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'youtube-engagement-calculator' ? (
+        <main className="flex-1 w-full">
+          <YouTubeEngagementPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'video-aspect-ratio-calculator' ? (
+        <main className="flex-1 w-full">
+          <VideoAspectRatioPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : isUniversalCalcPage ? (
         <main className="flex-1 w-full">
