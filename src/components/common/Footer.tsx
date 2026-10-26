@@ -325,6 +325,18 @@ export const Footer: React.FC = () => {
           <p className="max-w-3xl text-center md:text-left leading-relaxed">
             © 2026 SwiftKitHub. Financial outputs are deterministic estimates based on user inputs and published 2026 merchant fee schedules. For educational and modeling purposes only.
           </p>
+          <p className="text-center md:text-left mt-2 text-white/35">
+            Built &amp; designed by{' '}
+            <a
+              href="https://muhammadjunaid.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/55 hover:text-[#FFC21A] transition-colors underline underline-offset-2"
+            >
+              Muhammad Junaid
+            </a>
+            {' '}— Full Stack Engineer
+          </p>
           <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-[11px] shrink-0">
             <a href="/privacy-policy" className="hover:text-white transition-colors py-1">
               Privacy
