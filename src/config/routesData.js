@@ -3585,8 +3585,107 @@ export const ALL_ROUTES = [
       { question: "Why do video editors require dimensions divisible by 2?", answer: "Modern video codecs (such as H.264 and HEVC) compress frames by grouping pixels into 2x2 chroma subsampling blocks (YUV 4:2:0). Odd-numbered pixel dimensions cause encoding pipeline failures or green line artifacts." },
       { question: "What resolution is 4:5 for Instagram posts?", answer: "The standard 4:5 vertical portrait resolution for Instagram feed posts is 1080 × 1350 pixels." }
     ]
+  },
+
+  // 69. Case Converter
+  {
+    slug: "case-converter",
+    path: "/case-converter",
+    title: "Case Converter Online Free — Uppercase, Lowercase, Title Case, camelCase",
+    metaDescription: "Transform text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, kebab-case, snake_case, and CONSTANT_CASE instantly in your browser with zero data logging.",
+    h1: "Case Converter Online — Transform Text Formats Instantly",
+    subtitle: "Convert text into UPPERCASE, lowercase, Title Case, Sentence case, camelCase, kebab-case, snake_case, and CONSTANT_CASE. Free, instant, and 100% private.",
+    targetKeyword: "case converter online free text transform title case camelcase",
+    shortTitle: "Case Converter",
+    badge: "Text Tools • 100% Private • Multi-Format",
+    category: "text",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      productCost: 40,
+      adSpend: 30,
+      shippingCost: 5,
+      otherFees: 3,
+      unitsSold: 1
+    },
+    actionChecklist: [
+      { title: "Use Title Case for Headlines and Email Subject Lines", metricImpact: "+14% Higher Readability", description: "Standardizing headline capitalization establishes editorial authority and enhances visual scanning across blogs and newsletters." },
+      { title: "Standardize Code Variables with snake_case or camelCase", metricImpact: "Eliminates Syntax Bugs", description: "Ensure consistent naming conventions across backend schemas (snake_case) and frontend TypeScript codebases (camelCase)." },
+      { title: "Convert URLs and File Names to kebab-case", metricImpact: "Optimizes Search Engine Crawlability", description: "Search engine crawlers treat hyphens as natural word separators, whereas underscores can concatenate words." }
+    ],
+    faqs: [
+      { question: "What is Title Case vs Sentence Case?", answer: "Title Case capitalizes the first letter of major words while keeping short prepositions and articles lowercase. Sentence case capitalizes only the very first letter of the sentence and proper nouns." },
+      { question: "What is the difference between camelCase and PascalCase?", answer: "camelCase starts with a lowercase letter and capitalizes each subsequent word (e.g. userProfileData). PascalCase capitalizes the first letter of every word (e.g. UserProfileData)." },
+      { question: "When should I use kebab-case vs snake_case?", answer: "kebab-case separates words with hyphens (e.g. my-cool-post) and is the gold standard for URLs and CSS class names. snake_case uses underscores (e.g. user_id) and is standard in Python, SQL, and database columns." },
+      { question: "Is my text uploaded or stored on any server?", answer: "No. All text manipulations execute directly inside your browser memory using client-side JavaScript. Zero bytes are uploaded or monitored." }
+    ]
+  },
+
+  // 70. Unix Timestamp Converter
+  {
+    slug: "unix-timestamp-converter",
+    path: "/unix-timestamp-converter",
+    title: "Unix Timestamp Converter — Epoch to Human Date & Real-Time Clock",
+    metaDescription: "Convert Unix timestamps (epoch) to human-readable dates, UTC, ISO 8601, and local time. Calculate epochs in seconds and milliseconds with a real-time ticking clock.",
+    h1: "Unix Timestamp Converter — Epoch to Date & Timestamp Generator",
+    subtitle: "Convert seconds and milliseconds epoch timestamps to human-readable UTC and local dates, or convert dates back to Unix timestamps. Free, accurate, and 100% private.",
+    targetKeyword: "unix timestamp converter epoch to human date epoch converter online",
+    shortTitle: "Unix Timestamp Converter",
+    badge: "Developer Tools • Real-Time Epoch Clock • ISO-8601",
+    category: "dev",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      productCost: 40,
+      adSpend: 30,
+      shippingCost: 5,
+      otherFees: 3,
+      unitsSold: 1
+    },
+    actionChecklist: [
+      { title: "Always Verify Seconds (10 digits) vs Milliseconds (13 digits)", metricImpact: "Prevents 1970 Epoch Overflow Bugs", description: "Standard Unix timestamps have 10 digits (seconds). JavaScript Date.now() returns 13 digits (milliseconds); mixing them causes 50-year date errors." },
+      { title: "Store Timestamps in UTC in Databases", metricImpact: "Eliminates Daylight Saving Glitches", description: "Always persist epoch timestamps or UTC strings in database backends; convert to user local time only at the client display layer." },
+      { title: "Use ISO-8601 Format for REST and GraphQL APIs", metricImpact: "Universal Parser Compatibility", description: "Format timestamps as YYYY-MM-DDTHH:mm:ss.sssZ to ensure seamless cross-language interoperability across Python, Go, and JavaScript." }
+    ],
+    faqs: [
+      { question: "What is a Unix timestamp (epoch)?", answer: "The Unix timestamp is the total number of seconds that have elapsed since the Unix Epoch: January 1, 1970 at 00:00:00 UTC (Universal Coordinated Time)." },
+      { question: "How do I know if a timestamp is in seconds or milliseconds?", answer: "Timestamps in seconds currently have 10 digits (e.g. 1700000000), while timestamps in milliseconds have 13 digits (e.g. 1700000000000). JavaScript timestamps operate in milliseconds." },
+      { question: "What is the Year 2038 problem (Y2K38)?", answer: "On January 19, 2038 at 03:14:07 UTC, 32-bit signed integer timestamps will overflow and roll back to 1901. Modern 64-bit systems resolve this, extending timestamp capability for billions of years." },
+      { question: "Does this timestamp converter track or store my queries?", answer: "No. All conversions happen entirely in your web browser using local system time and UTC date mathematics." }
+    ]
+  },
+
+  // 71. UTM Link Builder
+  {
+    slug: "utm-link-builder",
+    path: "/utm-link-builder",
+    title: "UTM Link Builder Online — Google Analytics Campaign URL Generator",
+    metaDescription: "Generate clean, tracking-ready campaign URLs with utm_source, utm_medium, utm_campaign, utm_content, and utm_term for Google Analytics 4 (GA4). Free and private.",
+    h1: "UTM Campaign Link Builder — Clean URL Tracking Generator",
+    subtitle: "Build consistent, standard Google Analytics 4 (GA4) campaign tracking links. Automatically sanitize spaces, encode parameters, and preview tracking URLs instantly.",
+    targetKeyword: "utm link builder online free campaign url generator ga4",
+    shortTitle: "UTM Link Builder",
+    badge: "Marketing Tools • Google Analytics 4 Ready • Auto-Sanitizing",
+    category: "marketing",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      productCost: 40,
+      adSpend: 30,
+      shippingCost: 5,
+      otherFees: 3,
+      unitsSold: 1
+    },
+    actionChecklist: [
+      { title: "Always Use Strict Lowercase for UTM Parameters", metricImpact: "Prevents Fragmented Analytics Reports", description: "Google Analytics is case-sensitive; using Facebook and facebook splits your campaign metrics into two separate channels." },
+      { title: "Standardize utm_medium with GA4 Default Channel Definitions", metricImpact: "Accurate Traffic Attribution", description: "Use standard channels like cpc, paid_social, email, organic_social, or affiliate to ensure proper GA4 channel grouping." },
+      { title: "Replace Spaces with Hyphens or Underscores", metricImpact: "Eliminates Ugly %20 Characters in URLs", description: "Clean URL parameters improve user trust and click-through rates when shared on social media and email newsletters." }
+    ],
+    faqs: [
+      { question: "What are UTM parameters?", answer: "UTM (Urchin Tracking Module) parameters are five standard tags added to the end of a URL (utm_source, utm_medium, utm_campaign, utm_term, utm_content) that allow Google Analytics to accurately identify where traffic originates." },
+      { question: "Which UTM parameters are mandatory?", answer: "At minimum, utm_source, utm_medium, and utm_campaign are required to accurately track marketing traffic in Google Analytics 4." },
+      { question: "Are UTM codes case-sensitive?", answer: "Yes! Google Analytics treats Email, email, and EMAIL as three completely separate traffic sources. It is best practice to always enforce lowercase tags." },
+      { question: "Does this UTM builder save or log my URLs?", answer: "No. The entire URL assembly and query string encoding process runs 100% inside your browser. No campaign links are ever saved to a server." }
+    ]
   }
-
 ];
-
-
