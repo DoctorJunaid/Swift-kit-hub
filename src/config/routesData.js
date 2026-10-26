@@ -2533,6 +2533,57 @@ export const ALL_ROUTES = [
       { question: "What does the 'Smart Blur' framing mode do?", answer: "Smart Blur scales and applies a soft frosted blur of your original photo to fill any empty padding around the edges. This prevents harsh black or white bars and gives your posts a professional designer look." },
       { question: "Can I resize multiple social formats at once?", answer: "Yes! Simply click 'Download Full Social Media Pack (.ZIP Archive)' and SwiftKitHub will generate Instagram, YouTube, LinkedIn, and Twitter versions packed inside a single ZIP file." }
     ]
+  },
+
+  // 48. Free QR Code Generator (Never Expires, Vector SVG)
+  {
+    slug: "qr-code-generator",
+    path: "/qr-code-generator",
+    title: "Free QR Code Generator — No Sign Up, Never Expires, Vector SVG | SwiftKitHub",
+    metaDescription: "Create 100% free permanent QR codes for URLs, Wi-Fi networks, and vCard contact cards without account or expiration. Download crisp vector SVG or 2048px PNG.",
+    h1: "Free QR Code Generator — No Sign Up, Never Expires & Vector SVG",
+    subtitle: "Generate custom 100% permanent QR codes for websites, Wi-Fi networks, and contact cards free online. Zero subscriptions, zero redirects, and instant vector SVG and high-resolution PNG export.",
+    targetKeyword: "free qr code generator no sign up never expires",
+    shortTitle: "QR Code Generator",
+    badge: "Generators Suite • 100% Static Permanent Matrix • Vector SVG",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Static Barcode Matrix",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Payload Byte Stream Serialization", math: "ISO/IEC 18004 2D matrix payload formatted", explanation: "Serializes incoming content into standard URI, Wi-Fi configuration, or vCard 3.0 specification strings." },
+        { step: "Step 2: Reed-Solomon Error Correction", math: "Galois Field GF(256) parity codewords computed", explanation: "Generates fault-tolerant parity blocks (L 7%, M 15%, Q 25%, H 30%) to guarantee smartphone camera readability even on scratched surfaces." },
+        { step: "Step 3: Optimal Matrix Masking Selection", math: "8 standard QR penalty evaluation masks evaluated", explanation: "Applies mathematical penalty functions to eliminate module clumps and false finder patterns." },
+        { step: "Step 4: Vector & High-Res Bitmap Synthesis", math: "Pure XML <svg> and 2048px Canvas PNG rendered", explanation: "Emits infinitely scalable vector SVG for print shops and sharp 2048px PNG files directly in local memory with zero redirects." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Code Architecture", rate2026: "100% Static & Permanent", condition: "Encodes data directly into barcode modules; zero third-party redirects or dynamic expiration traps" },
+      { feeType: "Supported Data Types", rate2026: "URL, Wi-Fi, vCard 3.0, Email, SMS, Plain Text", condition: "Direct native iOS and Android camera trigger actions with zero latency" },
+      { feeType: "Graphic Export Formats", rate2026: "Vector SVG, High-Res PNG (512–2048px), Print Card", condition: "Lossless vector XML for commercial print shops, flyers, menus, and business cards" },
+      { feeType: "Privacy & Cost", rate2026: "100% Free Forever Client-Side", condition: "Zero subscription fees, monthly scan limits, accounts, or cloud tracking cookies" }
+    ],
+    tacticsList: [
+      { title: "Use High (H) Error Correction for Printed Signage and Menus", metricImpact: "Up to 30% Damage Tolerance", description: "Level H recovery allows up to 30% of the QR code to be obscured or damaged while still scanning instantly on customer smartphones." },
+      { title: "Generate Wi-Fi Codes to Eliminate Guest Password Friction", metricImpact: "Instant 1-Tap Connection", description: "Wi-Fi QR codes allow cafe and Airbnb guests to connect with one camera tap without typing long, complex network passwords." },
+      { title: "Choose Vector SVG for Large-Format Print Billboards", metricImpact: "Infinite Lossless Scaling", description: "Unlike raster PNGs that become pixelated when enlarged, SVG vectors scale infinitely with razor-sharp edges on physical signage." }
+    ],
+    faqs: [
+      { question: "Do QR codes generated on SwiftKitHub ever expire?", answer: "No! SwiftKitHub creates 100% static QR codes. The destination URL or data is encoded directly into the black and white pixel matrix itself, with zero intermediate redirect servers. It will continue working forever." },
+      { question: "Can I use these QR codes for commercial print, packaging, and menus?", answer: "Yes. All generated QR codes are 100% free for unrestricted personal and commercial use without attribution, subscriptions, or watermarks." },
+      { question: "How do Wi-Fi QR codes work on smartphones?", answer: "When a customer or guest scans the Wi-Fi QR code with an iPhone or Android camera, a native banner pops up asking 'Join Wi-Fi Network'. Tapping it connects their phone immediately with zero typing." },
+      { question: "Which file format should I download for graphic design and print?", answer: "Download Vector SVG if you are sending your QR code to a print shop, graphic designer, or placing it in Adobe Illustrator/Figma. Download PNG (1024px or 2048px) for websites, emails, Word docs, and standard office printers." },
+      { question: "What is the difference between static and dynamic QR codes?", answer: "Static QR codes store the actual destination text or link directly in the barcode, meaning they never expire, don't track users, and cannot be shut down. Dynamic QR codes route through a third-party company's server; when their free trial ends, the link breaks and they demand monthly subscriptions. SwiftKitHub only generates permanent static codes." }
+    ]
   }
 ];
 

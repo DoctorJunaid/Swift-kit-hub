@@ -808,10 +808,17 @@ export const CATEGORIES: CategoryDefinition[] = [
         name: 'QR Code Generator',
         slug: 'qr-code-generator',
         path: '/qr-code-generator',
-        description: 'Create custom QR codes for URLs, WiFi access, and contact cards instantly.',
-        status: 'coming-soon',
-        keywords: ['qr code', 'generate qr', 'custom qr'],
-        estimatedTime: 'Phase 6'
+        description: 'Create 100% free permanent QR codes for URLs, Wi-Fi networks, and vCard contact cards with vector SVG and high-res PNG download.',
+        status: 'live',
+        badge: 'Live Tool',
+        keywords: [
+          'qr code generator free',
+          'free qr code no sign up',
+          'qr code generator without expiration',
+          'wifi qr code generator',
+          'permanent qr code generator',
+          'svg qr code generator'
+        ]
       },
       {
         id: 'password-generator',
