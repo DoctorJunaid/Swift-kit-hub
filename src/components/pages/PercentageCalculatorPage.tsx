@@ -474,31 +474,57 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
       </div>
 
       {activeTab === 'matrix' && (
-        <div className="overflow-x-auto">
-          <table className="w-full text-left font-mono text-xs">
-            <thead>
-              <tr className="border-b border-[var(--line)] text-[var(--ink-3)]">
-                <th className="py-2 px-3">Percentage</th>
-                <th className="py-2 px-3">Decimal Multiplier</th>
-                <th className="py-2 px-3">Calculated Share ({val2})</th>
-                <th className="py-2 px-3">Remaining Balance</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
-              {[5, 10, 15, 20, 25, 30, 40, 50, 75].map((pct) => {
-                const share = (pct / 100) * val2;
-                const remaining = Math.max(0, val2 - share);
-                return (
-                  <tr key={pct} className="hover:bg-[var(--surface-2)]">
-                    <td className="py-2 px-3 font-bold">{pct}%</td>
-                    <td className="py-2 px-3 text-[var(--ink-2)]">{(pct / 100).toFixed(2)}</td>
-                    <td className="py-2 px-3 text-[#12B76A] font-bold">{share.toFixed(2)}</td>
-                    <td className="py-2 px-3 text-[var(--ink-2)]">{remaining.toFixed(2)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <div>
+          {/* Desktop Table (>= 768px) */}
+          <div className="hidden md:block overflow-x-auto">
+            <table className="w-full text-left font-mono text-xs">
+              <thead>
+                <tr className="border-b border-[var(--line)] text-[var(--ink-3)]">
+                  <th className="py-2 px-3">Percentage</th>
+                  <th className="py-2 px-3">Decimal Multiplier</th>
+                  <th className="py-2 px-3">Calculated Share ({val2})</th>
+                  <th className="py-2 px-3">Remaining Balance</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
+                {[5, 10, 15, 20, 25, 30, 40, 50, 75].map((pct) => {
+                  const share = (pct / 100) * val2;
+                  const remaining = Math.max(0, val2 - share);
+                  return (
+                    <tr key={pct} className="hover:bg-[var(--surface-2)]">
+                      <td className="py-2 px-3 font-bold">{pct}%</td>
+                      <td className="py-2 px-3 text-[var(--ink-2)]">{(pct / 100).toFixed(2)}</td>
+                      <td className="py-2 px-3 text-[#12B76A] font-bold">{share.toFixed(2)}</td>
+                      <td className="py-2 px-3 text-[var(--ink-2)]">{remaining.toFixed(2)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile Card Stack (< 768px) */}
+          <div className="md:hidden space-y-2.5">
+            {[5, 10, 15, 20, 25, 30, 40, 50, 75].map((pct) => {
+              const share = (pct / 100) * val2;
+              const remaining = Math.max(0, val2 - share);
+              return (
+                <div
+                  key={pct}
+                  className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--line)] text-xs font-mono"
+                >
+                  <div className="flex items-center justify-between pb-1.5 border-b border-[var(--line)]">
+                    <span className="font-bold text-[var(--ink)]">{pct}% Share</span>
+                    <span className="font-bold text-[#12B76A]">+{share.toFixed(2)}</span>
+                  </div>
+                  <div className="flex items-center justify-between pt-1.5 text-[11px]">
+                    <span className="text-[var(--ink-3)]">Multiplier: {(pct / 100).toFixed(2)}</span>
+                    <span className="text-[var(--ink-2)]">Remaining: {remaining.toFixed(2)}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 

@@ -424,31 +424,63 @@ export const CompoundInterestCalculatorPage: React.FC<CompoundInterestCalculator
       </div>
 
       {activeTab === 'schedule' && (
-        <div className="overflow-x-auto max-h-96 scrollbar-thin">
-          <table className="w-full text-left font-mono text-xs">
-            <thead className="sticky top-0 bg-[var(--surface)]">
-              <tr className="border-b border-[var(--line)] text-[var(--ink-3)]">
-                <th className="py-2 px-3">Year</th>
-                <th className="py-2 px-3">Starting Balance</th>
-                <th className="py-2 px-3">Annual Deposit</th>
-                <th className="py-2 px-3">Interest Earned</th>
-                <th className="py-2 px-3">Total Invested</th>
-                <th className="py-2 px-3">Ending Balance</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
-              {metrics.schedule.map((row) => (
-                <tr key={row.year} className="hover:bg-[var(--surface-2)]">
-                  <td className="py-2 px-3 font-bold">Year {row.year}</td>
-                  <td className="py-2 px-3 text-[var(--ink-2)]">{formatMoney(row.startBalance)}</td>
-                  <td className="py-2 px-3">{formatMoney(row.depositsThisYear)}</td>
-                  <td className="py-2 px-3 text-[#12B76A] font-bold">+{formatMoney(row.interestEarnedThisYear)}</td>
-                  <td className="py-2 px-3 text-[var(--ink-2)]">{formatMoney(row.totalDepositsToDate)}</td>
-                  <td className="py-2 px-3 font-bold">{formatMoney(row.endBalance)}</td>
+        <div>
+          {/* Desktop Table (>= 768px) */}
+          <div className="hidden md:block overflow-x-auto max-h-96 scrollbar-thin">
+            <table className="w-full text-left font-mono text-xs">
+              <thead className="sticky top-0 bg-[var(--surface)]">
+                <tr className="border-b border-[var(--line)] text-[var(--ink-3)]">
+                  <th className="py-2 px-3">Year</th>
+                  <th className="py-2 px-3">Starting Balance</th>
+                  <th className="py-2 px-3">Annual Deposit</th>
+                  <th className="py-2 px-3">Interest Earned</th>
+                  <th className="py-2 px-3">Total Invested</th>
+                  <th className="py-2 px-3">Ending Balance</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
+                {metrics.schedule.map((row) => (
+                  <tr key={row.year} className="hover:bg-[var(--surface-2)]">
+                    <td className="py-2 px-3 font-bold">Year {row.year}</td>
+                    <td className="py-2 px-3 text-[var(--ink-2)]">{formatMoney(row.startBalance)}</td>
+                    <td className="py-2 px-3">{formatMoney(row.depositsThisYear)}</td>
+                    <td className="py-2 px-3 text-[#12B76A] font-bold">+{formatMoney(row.interestEarnedThisYear)}</td>
+                    <td className="py-2 px-3 text-[var(--ink-2)]">{formatMoney(row.totalDepositsToDate)}</td>
+                    <td className="py-2 px-3 font-bold">{formatMoney(row.endBalance)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile Card Stack (< 768px) */}
+          <div className="md:hidden space-y-2.5 max-h-96 overflow-y-auto pr-1 scrollbar-thin">
+            {metrics.schedule.map((row) => (
+              <div
+                key={row.year}
+                className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--line)] text-xs font-mono"
+              >
+                <div className="flex items-center justify-between pb-1.5 border-b border-[var(--line)]">
+                  <span className="font-bold text-[var(--ink)]">Year {row.year}</span>
+                  <span className="font-bold text-[var(--ink)]">{formatMoney(row.endBalance)}</span>
+                </div>
+                <div className="grid grid-cols-2 gap-2 pt-1.5 text-[11px]">
+                  <div>
+                    <span className="text-[var(--ink-3)] block text-[10px]">Annual Deposit</span>
+                    <span className="text-[var(--ink-2)]">{formatMoney(row.depositsThisYear)}</span>
+                  </div>
+                  <div>
+                    <span className="text-[var(--ink-3)] block text-[10px]">Interest Earned</span>
+                    <span className="text-[#12B76A] font-bold">+{formatMoney(row.interestEarnedThisYear)}</span>
+                  </div>
+                  <div className="col-span-2 pt-1 border-t border-[var(--line)]/50 flex justify-between">
+                    <span className="text-[var(--ink-3)] text-[10px]">Total Invested to Date:</span>
+                    <span className="text-[var(--ink-2)] font-semibold">{formatMoney(row.totalDepositsToDate)}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

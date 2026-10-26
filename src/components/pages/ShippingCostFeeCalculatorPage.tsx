@@ -523,7 +523,8 @@ export const ShippingCostFeeCalculatorPage: React.FC<ShippingCostFeeCalculatorPa
               Carriers charge whichever is higher: the scale weight or the volume of the box divided by their dimensional divisor factor.
             </p>
 
-            <div className="overflow-x-auto">
+            {/* Desktop Table View (>= 768px) */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-500 font-mono">
@@ -558,6 +559,48 @@ export const ShippingCostFeeCalculatorPage: React.FC<ShippingCostFeeCalculatorPa
                   </tr>
                 </tbody>
               </table>
+            </div>
+
+            {/* Mobile Adaptive Card Stack (< 768px, zero awkward horizontal scroll) */}
+            <div className="md:hidden space-y-3 font-mono text-xs">
+              {[
+                { name: 'Commercial 139 (USPS/FedEx/UPS)', div: 139, note: 'Commercial shipping accounts' },
+                { name: 'Retail 166 (Legacy Standard)', div: 166, note: 'Counter retail walk-in rate' },
+                { name: 'International Air 139', div: 139, note: 'Cross-border air transport' }
+              ].map((tier, idx) => {
+                const calcDim = Number(((length * width * height) / tier.div).toFixed(2));
+                const billable = Math.max(actualWeightLbs, calcDim);
+                const isDim = calcDim > actualWeightLbs;
+
+                return (
+                  <div key={idx} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="font-bold text-slate-900 text-xs">{tier.name}</span>
+                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${isDim ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700'}`}>
+                        {isDim ? 'Dim Dominates' : 'Scale Weight'}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-slate-200/60">
+                      <div>
+                        <span className="text-slate-400 block text-[9px] uppercase">Formula</span>
+                        <span className="text-slate-700 font-medium">{length}×{width}×{height} ÷ {tier.div}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-400 block text-[9px] uppercase">Calculated Dim Wt</span>
+                        <span className="text-slate-900 font-bold">{calcDim} lbs</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-400 block text-[9px] uppercase">Scale Weight</span>
+                        <span className="text-slate-700">{actualWeightLbs.toFixed(2)} lbs</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-400 block text-[9px] uppercase">Billable Weight</span>
+                        <span className="text-amber-700 font-bold">{billable} lbs</span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

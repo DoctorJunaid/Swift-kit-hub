@@ -427,7 +427,8 @@ export const DiscountSalePriceCalculatorPage: React.FC<DiscountSalePriceCalculat
               Understand the hidden math of promotional sales. Deeper discounts dramatically spike the number of units you must sell just to stay even.
             </p>
 
-            <div className="overflow-x-auto">
+            {/* Desktop Table (>= 768px) */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-500 font-mono">
@@ -474,6 +475,71 @@ export const DiscountSalePriceCalculatorPage: React.FC<DiscountSalePriceCalculat
                   })}
                 </tbody>
               </table>
+            </div>
+
+            {/* Mobile Card Stack (< 768px) */}
+            <div className="md:hidden space-y-3">
+              {[0, 10, 15, 20, 25, 30, 40, 50].map((disc) => {
+                const simulatedPrice = originalPrice * (1 - disc / 100);
+                const simulatedGrossProfit = simulatedPrice - cogs - fulfillmentCost;
+                const simulatedMargin = simulatedPrice > 0 ? (simulatedGrossProfit / simulatedPrice) * 100 : 0;
+                const originalProfit = originalPrice - cogs - fulfillmentCost;
+                const lift = simulatedGrossProfit > 0 && originalProfit > 0
+                  ? ((originalProfit / simulatedGrossProfit) - 1) * 100
+                  : null;
+
+                const isCurrent = disc === discountPercent;
+
+                return (
+                  <div
+                    key={disc}
+                    className={`p-3.5 rounded-xl border text-xs font-mono transition-all ${
+                      isCurrent
+                        ? 'bg-amber-50/70 border-amber-300 shadow-xs'
+                        : 'bg-white border-slate-200'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                      <div className="flex items-center gap-1.5 font-bold text-slate-900">
+                        <span>{disc}% Off</span>
+                        {isCurrent && (
+                          <span className="text-[10px] bg-amber-200/80 text-amber-900 px-1.5 py-0.2 rounded font-sans">
+                            Selected
+                          </span>
+                        )}
+                      </div>
+                      <span className="font-bold text-amber-800">
+                        {formatCurrency(simulatedPrice, currencySymbol)}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 pt-2 text-[11px]">
+                      <div>
+                        <span className="text-slate-500 block">Unit Gross Profit</span>
+                        <span className={`font-semibold ${simulatedGrossProfit > 0 ? 'text-slate-800' : 'text-rose-600 font-bold'}`}>
+                          {formatCurrency(simulatedGrossProfit, currencySymbol)}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-slate-500 block">Gross Margin</span>
+                        <span className="font-semibold text-slate-800">
+                          {simulatedMargin.toFixed(1)}%
+                        </span>
+                      </div>
+                      <div className="col-span-2 pt-1 border-t border-slate-100">
+                        <span className="text-slate-500 block">Required Volume Lift</span>
+                        {lift !== null ? (
+                          <span className={`font-bold ${lift > 100 ? 'text-rose-600' : 'text-emerald-700'}`}>
+                            +{lift.toFixed(1)}% sales volume needed
+                          </span>
+                        ) : (
+                          <span className="text-rose-600 font-bold">Unviable unit loss</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

@@ -1120,6 +1120,85 @@ function generateToolsDirectoryStaticContent(route) {
 }
 
 function generateCalculatorStaticContent(route, allRoutes) {
+  const isPdfTool =
+    route.slug.includes('pdf') ||
+    route.slug.includes('image-to-pdf') ||
+    route.category === 'pdf';
+
+  const isMarketingTool =
+    route.category === 'marketing' ||
+    route.slug.includes('roas') ||
+    route.slug.includes('meta-ads') ||
+    route.slug.includes('cpm') ||
+    route.slug.includes('cpa') ||
+    route.slug.includes('tiktok-ads') ||
+    route.slug.includes('ad-budget');
+
+  const isCommerceTool =
+    route.category === 'platform' ||
+    route.category === 'commerce' ||
+    route.slug.includes('fee') ||
+    route.slug.includes('discount') ||
+    route.slug.includes('shipping') ||
+    route.slug.includes('dropshipping');
+
+  const toolTitle = route.shortTitle || route.h1 || 'Tool';
+
+  const fallbackSteps = isPdfTool
+    ? [
+        { step: "Step 1: Document Stream Ingestion", math: "100% In-Memory Parsing", explanation: "Document cross-reference table and dictionary indexed directly in client RAM." },
+        { step: "Step 2: Stream Flate Compaction", math: "Loose objects packed into /ObjStm", explanation: "Consolidates individual PDF objects into compressed streams to shrink byte footprint." },
+        { step: "Step 3: Asset & Metadata Optimization", math: "Redundant metadata purged", explanation: "Removes author tags, modification logs, and editing history safely." },
+        { step: "Step 4: Anti-Bloat Safeguard", math: "Verification: New Size < Input Size", explanation: "Guarantees output size never expands if the source document is already compressed." }
+      ]
+    : isMarketingTool
+    ? [
+        { step: "Step 1: Gross Order Revenue", math: "$50.00 Gross Sale Price", explanation: "Target customer checkout value before platform fee deductions and shipping." },
+        { step: "Step 2: Platform Deductions", math: "$50.00 × Estimated Fee Rate = $4.50 Fees", explanation: "Blended marketplace referral commissions and merchant payment processing fees." },
+        { step: "Step 3: Fulfillment & COGS", math: "$12.00 COGS + $4.50 Packaging & Shipping = $16.50", explanation: "Total landed product manufacturing, packaging, and parcel logistics expense." },
+        { step: "Step 4: Break-Even Floor & ROAS", math: "$50.00 - $16.50 - $4.50 = $29.00 Max CPA Floor", explanation: "Maximum allowable advertising acquisition cost before incurring an operating loss ($50.00 ÷ $29.00 = 1.72x ROAS)." }
+      ]
+    : [
+        { step: "Step 1: Parameter Identification", math: "Core Inputs Registered", explanation: "Registers all primary variable values into the client-side execution engine." },
+        { step: "Step 2: Mathematical Deduction", math: "Standard Formula Evaluation", explanation: "Applies verified financial and algebraic principles to compute exact values." },
+        { step: "Step 3: Margin & Net Reconciliation", math: "Cross-Variable Balancing", explanation: "Validates boundary conditions and ensures zero floating-point calculation drift." },
+        { step: "Step 4: Instant Result Generation", math: "60fps Live Update", explanation: "Renders formatted currency, percentages, or file outputs without server round-trips." }
+      ];
+
+  const narrativeSteps = (route.workedExample && route.workedExample.narrativeSteps && route.workedExample.narrativeSteps.length > 0)
+    ? route.workedExample.narrativeSteps
+    : fallbackSteps;
+
+  const fallbackTactics = isPdfTool
+    ? [
+        { title: "Select Balanced Profile for Invoices & Portals", metricImpact: "Universal Compatibility", description: "Packs object streams cleanly while retaining important metadata required for formal audits." },
+        { title: "Use Extreme Profile for Email Attachments", metricImpact: "Up to 60–80% Cut", description: "Aggressively optimizes scan images and strips metadata so files slip under 25MB corporate email limits." },
+        { title: "Verify with Anti-Bloat Safeguards", metricImpact: "Zero Accidental Growth", description: "Pre-flattened or heavily optimized PDFs are automatically preserved in original form if re-compression would add bytes." }
+      ]
+    : isCommerceTool
+    ? [
+        { title: "Bundle Complementary SKUs to Increase AOV", metricImpact: "+22% Margin Buffer", description: "Fixed per-transaction fees shrink dramatically as a percentage of total checkout when order value surpasses $60." },
+        { title: "Renegotiate Sourcing & Bulk Packaging Tiers", metricImpact: "-$2.40 per Unit", description: "Ordering packaging materials in 5,000-unit runs and negotiating tiered discounts directly lowers break-even costs." },
+        { title: "Optimize First-Party Post-Checkout Upsells", metricImpact: "Pure Take-Home Cash", description: "One-click post-purchase upsells require zero additional ad spend, boosting customer lifetime value without acquisition drag." }
+      ]
+    : isMarketingTool
+    ? [
+        { title: "Bundle Complementary SKUs to Increase AOV", metricImpact: "+22% Margin Buffer", description: "Fixed per-transaction fees ($0.30–$0.49) shrink dramatically as a percentage of total checkout when order value surpasses $60." },
+        { title: "Renegotiate Sourcing & Bulk Packaging Tiers", metricImpact: "-$2.40 per Unit", description: "Ordering packaging materials in 5,000-unit runs and negotiating tiered manufacturer discounts directly lowers your required break-even ROAS floor." },
+        { title: "Establish Strict Target CPA Ceilings", metricImpact: "Eliminate Ad Waste", description: "Automate bid rules to pause ad sets whose 3-day trailing acquisition cost exceeds your calculated Max Allowable CPA floor." }
+      ]
+    : [
+        { title: "Maintain Consistent Base Input Assumptions", metricImpact: "Accurate Projections", description: "Ensure baseline figures reflect real-world values before executing sensitivity or variance analysis." },
+        { title: "Audit Intermediate Variables Frequently", metricImpact: "Eliminate Variance", description: "Double-check compound frequencies, tax rules, and unit bounds to maintain calculation integrity." },
+        { title: "Plan for Volatility & Margin Buffers", metricImpact: "Risk Protection", description: "Model best-case, expected, and conservative scenarios to ensure operational resilience." }
+      ];
+
+  const tactics = (route.tacticsList && route.tacticsList.length >= 3) ? route.tacticsList : fallbackTactics;
+
+  const relatedTools = allRoutes
+    .filter(r => r.slug !== route.slug && (isPdfTool ? (r.slug.includes('pdf') || r.category === 'pdf') : true))
+    .slice(0, 8);
+
   return `
     <div class="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased">
       ${getPrerenderHeader(route.path)}
@@ -1133,54 +1212,74 @@ function generateCalculatorStaticContent(route, allRoutes) {
           <p class="text-sm text-slate-600 max-w-3xl">${route.subtitle}</p>
         </div>
 
-        <!-- Educational Content & Fee Architecture (Indexable for Googlebot) -->
+        <!-- Educational Content & Technical Architecture (Indexable for Googlebot) -->
         <div class="space-y-8 my-8 text-slate-700 text-sm">
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
-            <h2 class="text-lg font-bold text-slate-900 mb-3">About This Calculator & Exact 2026 Fee Schedule</h2>
+            <h2 class="text-lg font-bold text-slate-900 mb-3">
+              ${isPdfTool
+                ? `About ${toolTitle} & Technical Specifications`
+                : isCommerceTool
+                ? 'About This Calculator & Exact 2026 Fee Schedule'
+                : isMarketingTool
+                ? 'About This Calculator & Advertising Performance Benchmarks'
+                : `About ${toolTitle} & Reference Guide`}
+            </h2>
             <p class="mb-3 leading-relaxed">${route.metaDescription}</p>
             <p class="mb-4 leading-relaxed">
-              Operating a profitable e-commerce business requires precision accounting across gross order values, marketplace transaction cuts, payment gateway fees, fulfillment packaging, and customer acquisition costs (CPA). This tool provides real-time client-side financial intelligence tailored to official October 2026 platform rate updates.
+              ${isPdfTool
+                ? "SwiftKitHub document processing tools execute 100% inside your browser's local JavaScript/WebAssembly memory heap. No files, page images, or text streams are ever transmitted to remote cloud servers, ensuring strict privacy, zero upload wait times, and air-gapped security."
+                : isCommerceTool
+                ? "Operating a profitable e-commerce business requires precision accounting across gross order values, marketplace transaction cuts, payment gateway fees, fulfillment packaging, and customer acquisition costs (CPA). This tool provides real-time client-side financial intelligence tailored to official October 2026 platform rate updates."
+                : isMarketingTool
+                ? "Media buyers and brand founders must maintain tight governance over customer acquisition cost ceilings and blended return on ad spend (ROAS). This calculator models campaign unit economics in real time directly within your browser runtime."
+                : "This utility provides deterministic client-side calculation intelligence designed for speed, privacy, and precision arithmetic without external server dependencies."}
             </p>
-            ${route.feeScheduleTable ? `
-              <div class="overflow-x-auto my-4">
-                <table class="w-full text-left text-xs border-collapse">
-                  <thead>
-                    <tr class="bg-slate-50 border-b border-border text-slate-700">
-                      <th class="p-2.5 font-bold">Fee Category</th>
-                      <th class="p-2.5 font-bold">Documented Standard Rate</th>
-                      <th class="p-2.5 font-bold">Application Scope & Calculation Notes</th>
+            <div class="overflow-x-auto my-4">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-border text-slate-700">
+                    <th class="p-2.5 font-bold">${isPdfTool ? 'Parameter / Feature' : 'Metric / Fee Category'}</th>
+                    <th class="p-2.5 font-bold">${isPdfTool ? 'Standard Specification' : 'Standard Rate / Formula'}</th>
+                    <th class="p-2.5 font-bold">${isPdfTool ? 'Scope & Behavior Notes' : 'Application Scope & Definition'}</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  ${(route.feeScheduleTable || [
+                    { feeType: "Gross Margin %", rate2026: "((Revenue - COGS) ÷ Revenue) × 100", condition: "Foundational product profitability percentage prior to advertising and variable fulfillment expenses." },
+                    { feeType: "Break-Even ROAS", rate2026: "Gross Revenue ÷ Contribution Profit", condition: "Target minimum multiplier required to pay for inventory, gateway processing, and advertising." },
+                    { feeType: "Max Allowable CPA", rate2026: "Equal to Gross Profit Before Ads", condition: "Maximum customer acquisition cost ceiling before sustaining an operating loss on the order." },
+                    { feeType: "Marketing Efficiency (MER)", rate2026: "Total Revenue ÷ Total Ad Spend", condition: "Holistic macro metric measuring blended store performance across all paid channels." }
+                  ]).map(f => `
+                    <tr>
+                      <td class="p-2.5 font-medium text-slate-900">${f.feeType}</td>
+                      <td class="p-2.5 font-mono font-bold text-brand-700">${f.rate2026}</td>
+                      <td class="p-2.5 text-slate-600">${f.condition}</td>
                     </tr>
-                  </thead>
-                  <tbody class="divide-y divide-border">
-                    ${route.feeScheduleTable.map(f => `
-                      <tr>
-                        <td class="p-2.5 font-medium text-slate-900">${f.feeType}</td>
-                        <td class="p-2.5 font-mono font-bold text-brand-700">${f.rate2026}</td>
-                        <td class="p-2.5 text-slate-600">${f.condition}</td>
-                      </tr>
-                    `).join('')}
-                  </tbody>
-                </table>
-              </div>
-            ` : ''}
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
             <p class="text-xs text-slate-500 leading-relaxed mt-2">
-              All platform presets are pre-loaded from verified 2026 documentation and remain 100% editable by the user for custom negotiated rates or category-specific commission schedules.
+              ${isPdfTool
+                ? 'All document manipulation routines run in an isolated client-side sandbox with zero cloud telemetry.'
+                : 'All platform presets are pre-loaded from verified 2026 documentation and remain 100% editable by the user for custom negotiated rates or category-specific commission schedules.'}
             </p>
           </section>
 
-          <!-- Worked Example Section -->
+          <!-- Worked Example / Architecture Walkthrough Section -->
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
-            <h2 class="text-lg font-bold text-slate-900 mb-3">Worked Real-World Mathematical Example (Step-by-Step)</h2>
+            <h2 class="text-lg font-bold text-slate-900 mb-3">
+              ${isPdfTool
+                ? 'Technical Document Processing Flow (Step-by-Step)'
+                : 'Worked Real-World Mathematical Example (Step-by-Step)'}
+            </h2>
             <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-              To understand the complete mathematical flow from customer checkout to net take-home bank deposit, consider a representative order scenario with standard landed costs and ad acquisition expenses:
+              ${isPdfTool
+                ? 'To understand how document streams are parsed, compacted, and re-indexed in browser memory, review the step-by-step pipeline:'
+                : 'To understand the complete mathematical flow from customer checkout to net take-home bank deposit, consider a representative order scenario with standard landed costs and ad acquisition expenses:'}
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-              ${(route.workedExample ? route.workedExample.narrativeSteps : [
-                { step: "Step 1: Gross Order Revenue", math: "$50.00 Gross Sale Price", explanation: "Target customer checkout value before platform fee deductions and shipping." },
-                { step: "Step 2: Platform Deductions", math: "$50.00 × Estimated Fee Rate = $4.50 Fees", explanation: "Blended marketplace referral commissions and merchant payment processing fees." },
-                { step: "Step 3: Fulfillment & COGS", math: "$12.00 COGS + $4.50 Packaging & Shipping = $16.50", explanation: "Total landed product manufacturing, packaging, and parcel logistics expense." },
-                { step: "Step 4: Break-Even Floor & ROAS", math: "$50.00 - $16.50 - $4.50 = $29.00 Max CPA Floor", explanation: "Maximum allowable advertising acquisition cost before incurring an operating loss ($50.00 ÷ $29.00 = 1.72x ROAS)." }
-              ]).map(s => `
+              ${narrativeSteps.map(s => `
                 <div class="p-3.5 bg-slate-50 rounded-input border border-border">
                   <div class="font-bold text-slate-900 text-xs uppercase mb-1">${s.step}</div>
                   <div class="font-mono text-xs text-brand-700 font-semibold mb-1.5">${s.math}</div>
@@ -1189,27 +1288,34 @@ function generateCalculatorStaticContent(route, allRoutes) {
               `).join('')}
             </div>
             <div class="p-4 bg-amber-50 rounded-input border border-amber-200 text-xs text-amber-900 mt-4 leading-relaxed">
-              <strong>Key Economic Takeaway:</strong> Maintaining healthy unit economics requires keeping blended fulfillment and payment deductions strictly below 45% of gross order value, leaving adequate margin for paid ad scaling.
+              <strong>${isPdfTool ? 'Integrity Guarantee:' : 'Key Economic Takeaway:'}</strong>
+              ${isPdfTool
+                ? 'Vector fonts and structural geometries remain intact. If re-encoding does not yield a reduction, the original document is preserved.'
+                : 'Maintaining healthy unit economics requires keeping blended fulfillment and payment deductions strictly below 45% of gross order value, leaving adequate margin for paid ad scaling.'}
             </div>
           </section>
 
-          <!-- 5 Tactics Section -->
+          <!-- Tactics / Best Practices Section -->
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
-            <h2 class="text-lg font-bold text-slate-900 mb-3">5 Proven Levers to Protect Margins & Lower Break-Even ROAS</h2>
+            <h2 class="text-lg font-bold text-slate-900 mb-3">
+              ${isPdfTool
+                ? `${toolTitle} Optimization & Best Practices`
+                : isCommerceTool
+                ? '5 Proven Levers to Protect Margins & Maximize Profit'
+                : isMarketingTool
+                ? '5 Proven Levers to Protect Margins & Lower Break-Even ROAS'
+                : `${toolTitle} Application Guidelines & Best Practices`}
+            </h2>
             <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-              Media buyers and brand founders can deploy these five tactical optimizations to widen the buffer between customer acquisition costs and net profitability:
+              ${isPdfTool
+                ? 'Deploy these technical recommendations to maximize document compression and ensure universal reader compatibility:'
+                : 'Media buyers and brand founders can deploy these tactical optimizations to widen the buffer between acquisition costs and net profitability:'}
             </p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
-              ${(route.tacticsList && route.tacticsList.length >= 3 ? route.tacticsList : [
-                { title: "Bundle Complementary SKUs to Increase AOV", metricImpact: "+22% Margin Buffer", description: "Fixed per-transaction fees ($0.30–$0.49) shrink dramatically as a percentage of total checkout when order value surpasses $60." },
-                { title: "Renegotiate Sourcing & Bulk Packaging Tiers", metricImpact: "-$2.40 per Unit", description: "Ordering packaging materials in 5,000-unit runs and negotiating tiered manufacturer discounts directly lowers your required break-even ROAS floor." },
-                { title: "Optimize First-Party Post-Checkout Upsells", metricImpact: "Pure Take-Home Cash", description: "One-click post-purchase upsells require zero additional ad spend, boosting customer lifetime value without increasing acquisition drag." },
-                { title: "Implement Automated Return Safeguards", metricImpact: "+3.5% Cash Saved", description: "Detailed size guides, product unboxing videos, and clear shipping timelines dramatically reduce customer refund velocity." },
-                { title: "Establish Strict Target CPA Ceilings", metricImpact: "Eliminate Ad Waste", description: "Automate bid rules to pause ad sets whose 3-day trailing acquisition cost exceeds your calculated Max Allowable CPA floor." }
-              ]).map(t => `
+              ${tactics.map(t => `
                 <div class="p-3.5 bg-slate-50 rounded-input border border-border flex flex-col justify-between">
                   <div>
-                    <span class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-mono font-bold text-xs mb-2">${t.metricImpact}</span>
+                    <span class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-mono font-bold text-xs mb-2">${t.metricImpact || 'Best Practice'}</span>
                     <h3 class="font-bold text-slate-900 text-xs mb-1.5">${t.title}</h3>
                   </div>
                   <p class="text-xs text-slate-600 leading-relaxed">${t.description}</p>
@@ -1218,41 +1324,101 @@ function generateCalculatorStaticContent(route, allRoutes) {
             </div>
           </section>
 
-          <!-- Deep SEO Context & Merchant Economics Section -->
+          <!-- Deep SEO Context Section -->
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
-            <h2 class="text-lg font-bold text-slate-900 mb-3">Understanding Break-Even Economics & Platform Take-Rates</h2>
+            <h2 class="text-lg font-bold text-slate-900 mb-3">
+              ${isPdfTool
+                ? 'In-Browser Client-Side Processing vs Server Upload Risks'
+                : isCommerceTool
+                ? 'Understanding Marketplace Take-Rates & Platform Economics'
+                : isMarketingTool
+                ? 'Understanding Break-Even Economics & Platform Take-Rates'
+                : `Core Principles of ${toolTitle}`}
+            </h2>
             <div class="space-y-3 text-xs leading-relaxed text-slate-600">
-              <p>
-                In digital commerce, top-line gross merchandise value (GMV) frequently conceals operational margin decay. E-commerce platforms typically deduct a combination of percentage referral cuts, fixed per-order listing assessments, and payment processing fees (typically 2.9% + $0.30 per transaction for standard domestic cards). When combined with customer returns and refund reserves, total platform take-rates can range from 3% on self-hosted direct stores up to 25% or more on marketplace and social discovery platforms.
-              </p>
-              <p>
-                Calculating your exact Break-Even ROAS is crucial because advertising networks (Meta Ads, TikTok Ads, Google Performance Max) optimize campaigns for top-line revenue rather than net cash flow. A campaign generating 3.0x ROAS might be highly lucrative for a high-margin digital brand (65%+ gross margin), yet completely unprofitable for a physical goods merchant burdened with high product COGS, expedited packaging, and marketplace commission cuts.
-              </p>
-              <p>
-                By establishing your Max Allowable CPA (equal to Gross Profit Before Ads), you provide your media buying team with a hard ceiling for bidding strategies. Setting bid caps or target cost controls below this threshold ensures that every acquisition contributes positive unit-level margin to business operations.
-              </p>
+              ${isPdfTool ? `
+                <p>
+                  Most legacy online PDF services require uploading confidential documents to remote cloud servers where files are queued, processed, and stored on third-party disks. This architecture exposes sensitive corporate documents, legal agreements, medical records, and financial invoices to unauthorized data harvesting and cloud leaks.
+                </p>
+                <p>
+                  SwiftKitHub employs a zero-transmission, client-side WebAssembly and JavaScript architecture. When you load a document into our compression or reorganization tools, the binary byte buffer is manipulated entirely inside your device's local memory heap. No document bytes ever travel across the network.
+                </p>
+                <p>
+                  This guarantees full compliance with strict privacy standards (including GDPR, HIPAA, and corporate NDA requirements) while delivering instant processing speeds unaffected by server queues or bandwidth throttling.
+                </p>
+              ` : isCommerceTool ? `
+                <p>
+                  In digital commerce, top-line gross merchandise value (GMV) frequently conceals operational margin decay. E-commerce platforms typically deduct a combination of percentage referral cuts, fixed per-order listing assessments, and payment processing fees (typically 2.9% + $0.30 per transaction for standard domestic cards).
+                </p>
+                <p>
+                  When combined with customer returns and refund reserves, total platform take-rates can range from 3% on self-hosted direct stores up to 25% or more on marketplace and social discovery platforms. Calculating exact net payouts prevents unexpected cash flow shortfalls.
+                </p>
+              ` : isMarketingTool ? `
+                <p>
+                  In digital commerce, top-line gross merchandise value (GMV) frequently conceals operational margin decay. E-commerce platforms typically deduct a combination of percentage referral cuts, fixed per-order listing assessments, and payment processing fees (typically 2.9% + $0.30 per transaction for standard domestic cards). When combined with customer returns and refund reserves, total platform take-rates can range from 3% on self-hosted direct stores up to 25% or more on marketplace and social discovery platforms.
+                </p>
+                <p>
+                  Calculating your exact Break-Even ROAS is crucial because advertising networks (Meta Ads, TikTok Ads, Google Performance Max) optimize campaigns for top-line revenue rather than net cash flow. A campaign generating 3.0x ROAS might be highly lucrative for a high-margin digital brand (65%+ gross margin), yet completely unprofitable for a physical goods merchant burdened with high product COGS, expedited packaging, and marketplace commission cuts.
+                </p>
+              ` : `
+                <p>
+                  Deterministic calculations require rigorous adhering to verified mathematical principles and boundary checks. This utility evaluates inputs in real time, accounting for compounding intervals, variable adjustments, and unit conversions without relying on third-party backend servers.
+                </p>
+              `}
             </div>
           </section>
 
-          <!-- Strategic ROAS Sensitivity & Scaling Framework -->
-          <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
-            <h2 class="text-lg font-bold text-slate-900 mb-3">ROAS Sensitivity & Campaign Scaling Framework</h2>
-            <div class="space-y-3 text-xs leading-relaxed text-slate-600">
-              <p>
-                Media buyers rarely operate at a static return on ad spend throughout the calendar month. Seasonal auction volatility, competitor bid pressure during Q4, and creative fatigue cause daily ROAS to oscillate. This is why our calculator generates a dynamic 5-tier Sensitivity Matrix modeling exact net margin outcomes across performance bands:
-              </p>
-              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
-                <li><strong>Below Break-Even Tier:</strong> Signals negative contribution margin where ad acquisition costs exceed gross margins. Requires immediate creative hook testing or bid rule pauses.</li>
-                <li><strong>Break-Even Floor:</strong> The exact multiplier where customer revenue pays for inventory, delivery, platform take-rate, and ad spend with $0 net profit.</li>
-                <li><strong>Moderate Scale Band:</strong> Delivers between 10% and 18% net margin, allowing brands to safely test new ad audiences without jeopardizing operating cash reserves.</li>
-                <li><strong>Target Scale Band:</strong> Generates healthy 20%+ net margins, creating surplus cash to re-invest into creator sample seeding, bulk inventory volume discounts, and omnichannel expansion.</li>
-                <li><strong>High Efficiency Tier:</strong> Peak campaign performance (3.5x to 5.0x ROAS) typically seen in warm retargeting and high-intent branded search funnels.</li>
-              </ul>
-            </div>
-          </section>
+          <!-- Category-Specific Strategic Framework Section -->
+          ${isPdfTool ? `
+            <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
+              <h2 class="text-lg font-bold text-slate-900 mb-3">PDF Compression Architecture & Document Stream Standards</h2>
+              <div class="space-y-3 text-xs leading-relaxed text-slate-600">
+                <p>
+                  Modern PDF files conform to the ISO 32000 specifications, organizing content into cross-reference tables (XRef), dictionary catalogs, content streams, and embedded font subsets. Size bloat typically originates from uncompressed legacy streams, redundant editing revisions, and unoptimized raster images.
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                  <li><strong>Object Stream Compression (PDF 1.5+):</strong> Groups individual indirect objects into a single compressed stream, drastically reducing structural dictionary overhead.</li>
+                  <li><strong>Flate Deflate Encoding:</strong> Applies lossless LZW/Deflate algorithmic packing to internal page vectors and text positioning operators.</li>
+                  <li><strong>Font Subset Preservation:</strong> Ensures only glyphs actively utilized in the document are retained, preserving crisp vector typography at infinite zoom.</li>
+                  <li><strong>Anti-Bloat Verification:</strong> Employs a post-optimization size comparison to ensure files never expand if the source PDF is already in a compact state.</li>
+                </ul>
+              </div>
+            </section>
+          ` : isMarketingTool ? `
+            <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
+              <h2 class="text-lg font-bold text-slate-900 mb-3">ROAS Sensitivity & Campaign Scaling Framework</h2>
+              <div class="space-y-3 text-xs leading-relaxed text-slate-600">
+                <p>
+                  Media buyers rarely operate at a static return on ad spend throughout the calendar month. Seasonal auction volatility, competitor bid pressure during Q4, and creative fatigue cause daily ROAS to oscillate. This is why our calculator generates a dynamic 5-tier Sensitivity Matrix modeling exact net margin outcomes across performance bands:
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                  <li><strong>Below Break-Even Tier:</strong> Signals negative contribution margin where ad acquisition costs exceed gross margins. Requires immediate creative hook testing or bid rule pauses.</li>
+                  <li><strong>Break-Even Floor:</strong> The exact multiplier where customer revenue pays for inventory, delivery, platform take-rate, and ad spend with $0 net profit.</li>
+                  <li><strong>Moderate Scale Band:</strong> Delivers between 10% and 18% net margin, allowing brands to safely test new ad audiences without jeopardizing operating cash reserves.</li>
+                  <li><strong>Target Scale Band:</strong> Generates healthy 20%+ net margins, creating surplus cash to re-invest into creator sample seeding, bulk inventory volume discounts, and omnichannel expansion.</li>
+                  <li><strong>High Efficiency Tier:</strong> Peak campaign performance (3.5x to 5.0x ROAS) typically seen in warm retargeting and high-intent branded search funnels.</li>
+                </ul>
+              </div>
+            </section>
+          ` : isCommerceTool ? `
+            <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
+              <h2 class="text-lg font-bold text-slate-900 mb-3">Merchant Margin Protection & Platform Deduction Framework</h2>
+              <div class="space-y-3 text-xs leading-relaxed text-slate-600">
+                <p>
+                  Protecting net profit margins requires analyzing every component of unit economics:
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                  <li><strong>Landed COGS:</strong> Product manufacturing, sea freight, customs clearance, and inbound domestic freight.</li>
+                  <li><strong>Platform Commissions:</strong> Variable marketplace referral fees ranging from 6% to 20% depending on product category.</li>
+                  <li><strong>Payment Gateway Fees:</strong> Credit card processing rates (standard 2.9% + $0.30 per successful charge).</li>
+                  <li><strong>Fulfillment & Parcel Surcharges:</strong> Pick-pack fees, dimensional weight charges, and carrier fuel adjustments.</li>
+                </ul>
+              </div>
+            </section>
+          ` : ''}
 
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
-            <h2 class="text-lg font-bold text-slate-900 mb-3">Frequently Asked Questions & Merchant Economics</h2>
+            <h2 class="text-lg font-bold text-slate-900 mb-3">Frequently Asked Questions</h2>
             <div class="space-y-4">
               ${route.faqs.map(faq => `
                 <div class="border-b border-border pb-3.5">
@@ -1265,9 +1431,17 @@ function generateCalculatorStaticContent(route, allRoutes) {
 
           <!-- Related Calculators Internal Linking Grid -->
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
-            <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">Related E-Commerce & ROAS Calculators</h2>
+            <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">
+              ${isPdfTool
+                ? 'Related PDF & Document Utilities'
+                : isMarketingTool
+                ? 'Related Advertising & ROAS Calculators'
+                : isCommerceTool
+                ? 'Related E-Commerce & Fee Calculators'
+                : 'Related Tools & Calculators'}
+            </h2>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 text-xs">
-              ${allRoutes.filter(r => r.slug !== route.slug).slice(0, 8).map(r => `
+              ${relatedTools.map(r => `
                 <a href="${r.path}" class="p-2.5 rounded-input bg-slate-50 hover:bg-slate-100 border border-border text-slate-700 hover:text-slate-900 font-medium transition-colors truncate">
                   ${r.targetKeyword}
                 </a>
@@ -1278,7 +1452,7 @@ function generateCalculatorStaticContent(route, allRoutes) {
       </main>
 
       <footer class="bg-white border-t border-border p-6 text-xs text-slate-500 text-center">
-        <p>© 2026 SwiftKitHub. Financial outputs are estimates based on user inputs and documented platform fee assumptions.</p>
+        <p>© 2026 SwiftKitHub. Deterministic client-side calculations based on documented standards and user inputs.</p>
       </footer>
     </div>
   `;

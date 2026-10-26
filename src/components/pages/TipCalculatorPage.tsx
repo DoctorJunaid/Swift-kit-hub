@@ -446,37 +446,69 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
       </div>
 
       {activeTab === 'matrix' && (
-        <div className="overflow-x-auto">
-          <table className="w-full text-left font-mono text-xs">
-            <thead>
-              <tr className="border-b border-[var(--line)] text-[var(--ink-3)]">
-                <th className="py-2 px-3">Tip Rate</th>
-                <th className="py-2 px-3">Tip Total</th>
-                <th className="py-2 px-3">Grand Total</th>
-                <th className="py-2 px-3">Each Person Pays ({numberOfPeople})</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
-              {[10, 15, 18, 20, 22, 25].map((pct) => {
-                const m = calculateTipMetrics({
-                  billSubtotal,
-                  taxRatePercent,
-                  tipPercent: pct,
-                  numberOfPeople,
-                  tippingBasis,
-                  roundOption: 'none',
-                });
-                return (
-                  <tr key={pct} className="hover:bg-[var(--surface-2)]">
-                    <td className="py-2 px-3 font-bold">{pct}%</td>
-                    <td className="py-2 px-3 text-[#12B76A]">{formatMoney(m.tipAmount)}</td>
-                    <td className="py-2 px-3">{formatMoney(m.grandTotal)}</td>
-                    <td className="py-2 px-3 font-bold text-[#FFC21A]">{formatMoney(m.perPersonTotal)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <div>
+          {/* Desktop Table (>= 768px) */}
+          <div className="hidden md:block overflow-x-auto">
+            <table className="w-full text-left font-mono text-xs">
+              <thead>
+                <tr className="border-b border-[var(--line)] text-[var(--ink-3)]">
+                  <th className="py-2 px-3">Tip Rate</th>
+                  <th className="py-2 px-3">Tip Total</th>
+                  <th className="py-2 px-3">Grand Total</th>
+                  <th className="py-2 px-3">Each Person Pays ({numberOfPeople})</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
+                {[10, 15, 18, 20, 22, 25].map((pct) => {
+                  const m = calculateTipMetrics({
+                    billSubtotal,
+                    taxRatePercent,
+                    tipPercent: pct,
+                    numberOfPeople,
+                    tippingBasis,
+                    roundOption: 'none',
+                  });
+                  return (
+                    <tr key={pct} className="hover:bg-[var(--surface-2)]">
+                      <td className="py-2 px-3 font-bold">{pct}%</td>
+                      <td className="py-2 px-3 text-[#12B76A]">{formatMoney(m.tipAmount)}</td>
+                      <td className="py-2 px-3">{formatMoney(m.grandTotal)}</td>
+                      <td className="py-2 px-3 font-bold text-[#FFC21A]">{formatMoney(m.perPersonTotal)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile Card Stack (< 768px) */}
+          <div className="md:hidden space-y-2.5">
+            {[10, 15, 18, 20, 22, 25].map((pct) => {
+              const m = calculateTipMetrics({
+                billSubtotal,
+                taxRatePercent,
+                tipPercent: pct,
+                numberOfPeople,
+                tippingBasis,
+                roundOption: 'none',
+              });
+              return (
+                <div
+                  key={pct}
+                  className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--line)] text-xs font-mono"
+                >
+                  <div className="flex items-center justify-between pb-1.5 border-b border-[var(--line)]">
+                    <span className="font-bold text-[var(--ink)]">{pct}% Gratuity</span>
+                    <span className="font-bold text-[#FFC21A]">{formatMoney(m.perPersonTotal)} / person</span>
+                  </div>
+                  <div className="flex items-center justify-between pt-1.5 text-[11px]">
+                    <span className="text-[var(--ink-2)]">Tip: <strong className="text-[#12B76A]">{formatMoney(m.tipAmount)}</strong></span>
+                    <span className="text-[var(--ink-3)]">Total: <strong className="text-[var(--ink)]">{formatMoney(m.grandTotal)}</strong></span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 

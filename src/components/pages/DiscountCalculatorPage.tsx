@@ -514,38 +514,69 @@ export const DiscountCalculatorPage: React.FC<DiscountCalculatorPageProps> = ({
       </div>
 
       {activeTab === 'savings-breakdown' && (
-        <div className="overflow-x-auto">
-          <table className="w-full text-left font-mono text-xs">
-            <thead>
-              <tr className="border-b border-[var(--line)] text-[var(--ink-3)]">
-                <th className="py-2 px-3">Primary Sale</th>
-                <th className="py-2 px-3">Extra Coupon</th>
-                <th className="py-2 px-3">Apparent Sum</th>
-                <th className="py-2 px-3">Actual Realized Discount</th>
-                <th className="py-2 px-3">You Pay (Pre-Tax on ${originalPrice})</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
-              {[
-                { d1: 20, d2: 10, sum: 30, real: 28 },
-                { d1: 30, d2: 15, sum: 45, real: 40.5 },
-                { d1: 40, d2: 20, sum: 60, real: 52 },
-                { d1: 50, d2: 20, sum: 70, real: 60 },
-                { d1: 60, d2: 25, sum: 85, real: 70 },
-              ].map((row) => {
-                const pay = originalPrice * (1 - row.real / 100);
-                return (
-                  <tr key={row.sum} className="hover:bg-[var(--surface-2)]">
-                    <td className="py-2 px-3">{row.d1}% Off</td>
-                    <td className="py-2 px-3">+{row.d2}% Extra</td>
-                    <td className="py-2 px-3 text-[var(--ink-3)] line-through">{row.sum}%</td>
-                    <td className="py-2 px-3 font-bold text-[#12B76A]">{row.real}% Real Off</td>
-                    <td className="py-2 px-3 font-bold">{formatMoney(pay)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <div>
+          {/* Desktop Table (>= 768px) */}
+          <div className="hidden md:block overflow-x-auto">
+            <table className="w-full text-left font-mono text-xs">
+              <thead>
+                <tr className="border-b border-[var(--line)] text-[var(--ink-3)]">
+                  <th className="py-2 px-3">Primary Sale</th>
+                  <th className="py-2 px-3">Extra Coupon</th>
+                  <th className="py-2 px-3">Apparent Sum</th>
+                  <th className="py-2 px-3">Actual Realized Discount</th>
+                  <th className="py-2 px-3">You Pay (Pre-Tax on ${originalPrice})</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
+                {[
+                  { d1: 20, d2: 10, sum: 30, real: 28 },
+                  { d1: 30, d2: 15, sum: 45, real: 40.5 },
+                  { d1: 40, d2: 20, sum: 60, real: 52 },
+                  { d1: 50, d2: 20, sum: 70, real: 60 },
+                  { d1: 60, d2: 25, sum: 85, real: 70 },
+                ].map((row) => {
+                  const pay = originalPrice * (1 - row.real / 100);
+                  return (
+                    <tr key={row.sum} className="hover:bg-[var(--surface-2)]">
+                      <td className="py-2 px-3">{row.d1}% Off</td>
+                      <td className="py-2 px-3">+{row.d2}% Extra</td>
+                      <td className="py-2 px-3 text-[var(--ink-3)] line-through">{row.sum}%</td>
+                      <td className="py-2 px-3 font-bold text-[#12B76A]">{row.real}% Real Off</td>
+                      <td className="py-2 px-3 font-bold">{formatMoney(pay)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile Card Stack (< 768px) */}
+          <div className="md:hidden space-y-2.5">
+            {[
+              { d1: 20, d2: 10, sum: 30, real: 28 },
+              { d1: 30, d2: 15, sum: 45, real: 40.5 },
+              { d1: 40, d2: 20, sum: 60, real: 52 },
+              { d1: 50, d2: 20, sum: 70, real: 60 },
+              { d1: 60, d2: 25, sum: 85, real: 70 },
+            ].map((row) => {
+              const pay = originalPrice * (1 - row.real / 100);
+              return (
+                <div
+                  key={row.sum}
+                  className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--line)] text-xs font-mono"
+                >
+                  <div className="flex items-center justify-between pb-1.5 border-b border-[var(--line)]">
+                    <span className="font-bold text-[var(--ink)]">{row.d1}% + {row.d2}% Coupon</span>
+                    <span className="font-bold text-[#12B76A]">{row.real}% Real Off</span>
+                  </div>
+                  <div className="flex items-center justify-between pt-1.5 text-[11px]">
+                    <span className="text-[var(--ink-3)] line-through">Apparent {row.sum}%</span>
+                    <span className="font-bold text-[var(--ink)]">You Pay: {formatMoney(pay)}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 
