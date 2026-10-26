@@ -2431,6 +2431,57 @@ export const ALL_ROUTES = [
       { question: "Are transparent PNG backgrounds preserved?", answer: "Yes. When compressing PNG or converting to WebP, alpha transparency channels are fully preserved. Only JPG format flattens transparent backgrounds into clean white canvas fills." },
       { question: "Is there a limit on how many images or file size I can compress?", answer: "Because all processing happens on your local computer or phone hardware, there are no artificial subscriptions, watermarks, or file limits. You can compress as many files as your device's memory allows." }
     ]
+  },
+
+  // 46. Sign PDF Online Free (E-Sign, No Login)
+  {
+    slug: "sign-pdf",
+    path: "/sign-pdf",
+    title: "Sign PDF Online Free — Fast, No Login & 100% Private | SwiftKitHub",
+    metaDescription: "Sign PDF contracts, agreements, and forms online free without account or login. Draw, type, or upload transparent electronic signatures client-side with zero file uploads.",
+    h1: "Sign PDF Online Free — Fast, No Login & 100% Private",
+    subtitle: "Create electronic signatures and sign PDF contracts securely client-side. Draw, type, or upload transparent signatures with zero server uploads and instant download.",
+    targetKeyword: "sign pdf online free no login",
+    shortTitle: "Sign PDF Online",
+    badge: "Document Suite • 100% In-Browser Air-Gapped Signature Studio",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Document Signing",
+      platformFeeAmount: 0,
+      adSpend: 0,
+      grossProfitBeforeAds: 100,
+      breakEvenRoas: 1.0,
+      netProfit: 100,
+      netMargin: 100.0,
+      narrativeSteps: [
+        { step: "Step 1: Client-Side Document Ingestion", math: "PDF.js & pdf-lib loaded in RAM", explanation: "Loads PDF into local browser memory using client-side libraries with zero bytes transmitted to cloud servers." },
+        { step: "Step 2: Signature Studio Vectorization", math: "Canvas rendering with transparent alpha mask", explanation: "Generates high-resolution transparent PNG signature via canvas pen stroke smoothing, cursive font rendering, or alpha-mask background removal." },
+        { step: "Step 3: Interactive Coordinate Normalization", math: "Viewport (x%, y%) converted to ISO 32000 points (pt)", explanation: "Translates percentage viewport drag-and-drop coordinates into standard PDF points with bottom-left origin mapping." },
+        { step: "Step 4: Lossless Vector Byte Synthesis", math: "PDFDocument.embedPng() + drawImage()", explanation: "Embeds transparent PNG signature layers directly into the PDF object stream, preserving razor-sharp text layers and original vector fonts without destructive rasterization." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "E-Signature Storage & Privacy", rate2026: "100% Client-Side Air-Gapped", condition: "Zero document transmission or cloud storage; complete GDPR and HIPAA privacy isolation" },
+      { feeType: "Signature Input Methods", rate2026: "Draw Canvas, Cursive Font, Image Upload", condition: "Supports responsive touch stylus drawing, elegant signature typography, and camera paper upload with auto-transparency" },
+      { feeType: "Document Resolution Fidelity", rate2026: "Native Vector Preservation", condition: "Embedded stamps maintain native document vector layers without converting pages into blurry low-res scans" },
+      { feeType: "Usage Limits & Subscriptions", rate2026: "Free & Unlimited", condition: "Zero paywalls, monthly quotas, account logins, or credit card requirements" }
+    ],
+    tacticsList: [
+      { title: "Draw with Responsive Touch or Pen Stylus", metricImpact: "Natural Ink Feel", description: "High-frequency touch event interpolation creates authentic, fluid ink curves that look like natural fountain pen strokes on touchscreens." },
+      { title: "Auto-Remove White Paper Backgrounds", metricImpact: "Crisp Clean Stamps", description: "Uploading a smartphone photo of your paper signature automatically removes gray paper textures, leaving a crisp transparent stamp." },
+      { title: "Burn and Flatten Without Rasterizing", metricImpact: "Preserves Vector Text", description: "pdf-lib embeds your signature directly into the PDF coordinate stream, ensuring the original contract text stays selectable and searchable." }
+    ],
+    faqs: [
+      { question: "Is my confidential PDF uploaded to your servers when signing?", answer: "No. SwiftKitHub executes 100% of the PDF rendering and stamp embedding directly inside your browser's local JavaScript heap. Your sensitive contracts, NDAs, and tax forms never touch any server or cloud database." },
+      { question: "Are electronic signatures created on SwiftKitHub legally binding?", answer: "Yes. Under the US ESIGN Act and European eIDAS Regulation, electronic signatures that show intent to sign and an associated tamper-evident document have legal force for contracts, NDAs, and commercial agreements." },
+      { question: "How do I sign a PDF from my phone?", answer: "Simply open SwiftKitHub's Sign PDF tool in Safari or Chrome on your mobile phone, tap to upload your document, draw your signature with your finger on the canvas, place it on the signature line, and tap Download Signed PDF." },
+      { question: "Can I place multiple signatures or dates on different pages?", answer: "Yes! You can add multiple signature stamps, date stamps, and names, and place them across any page of a multi-page document using the interactive page navigator." },
+      { question: "Why is this tool completely free without an account?", answer: "Commercial PDF tools like DocuSign and Adobe Acrobat lock signature features behind expensive recurring subscriptions. SwiftKitHub runs entirely client-side using WebAssembly and HTML5, requiring zero expensive cloud processing, allowing us to offer it completely free without ads or paywalls." }
+    ]
   }
 ];
 

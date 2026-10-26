@@ -300,12 +300,20 @@ export const CATEGORIES: CategoryDefinition[] = [
       },
       {
         id: 'sign-pdf',
-        name: 'Sign PDF Online',
+        name: 'Sign PDF Online Free',
         slug: 'sign-pdf',
         path: '/sign-pdf',
-        description: 'Create electronic signatures and sign PDF contracts securely client-side.',
-        status: 'coming-soon',
-        estimatedTime: 'Phase 3'
+        description: 'Sign PDF documents online free with zero login or signup. Create electronic signatures, place stamps, and sign contracts 100% private in-browser.',
+        status: 'live',
+        badge: 'Live Tool',
+        keywords: [
+          'sign pdf online free',
+          'sign pdf free no login',
+          'e-sign pdf online',
+          'free electronic signature pdf',
+          'sign contract pdf online',
+          'sign pdf without account'
+        ]
       },
       {
         id: 'merge-split-pdf',
