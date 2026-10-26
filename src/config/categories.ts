@@ -447,13 +447,16 @@ export const CATEGORIES: CategoryDefinition[] = [
     tools: [
       {
         id: 'image-compressor',
-        name: 'Image Compressor Online',
+        name: 'Image Compressor (PNG, JPG, WebP)',
+        shortTitle: 'Compress Image',
         slug: 'image-compressor',
         path: '/image-compressor',
-        description: 'Compress PNG and JPG images with zero quality degradation in browser.',
-        status: 'coming-soon',
+        description: 'Compress PNG, JPG, and WebP images with zero quality loss in browser.',
+        formula: 'Lossless WebP / Canvas Engine • Batch ZIP',
+        category: 'image-media-tools',
+        status: 'live',
         keywords: ['compress image', 'shrink photo', 'reduce image size', 'tinypng', 'optimize image'],
-        estimatedTime: 'Phase 4'
+        badge: 'Zero Upload • In-Memory'
       },
       {
         id: 'image-resizer',

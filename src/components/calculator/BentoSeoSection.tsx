@@ -29,6 +29,13 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
     route.slug.includes('image-to-pdf') ||
     route.category === 'pdf';
 
+  const isImageTool =
+    route.slug.includes('image-compressor') ||
+    route.slug.includes('image-resizer') ||
+    route.category === 'image-media-tools';
+
+  const isMediaOrDocTool = isPdfTool || isImageTool;
+
   const isMarketingTool =
     route.category === 'marketing' ||
     route.slug.includes('roas') ||
@@ -60,7 +67,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
               <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#12B76A] mb-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>
-                  {isPdfTool
+                  {isMediaOrDocTool
                     ? 'VERIFIED CLIENT-SIDE ENGINE • 100% PRIVATE'
                     : isMarketingTool
                     ? 'BENCHMARK CAMPAIGN METRICS & TIERS'
@@ -70,7 +77,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
                 </span>
               </div>
               <h2 className="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-[var(--ink)] tracking-[-0.035em]">
-                {isPdfTool ? (
+                {isMediaOrDocTool ? (
                   <>
                     {toolTitle} Technical <span className="font-serif italic font-normal">Specifications.</span>
                   </>
@@ -188,14 +195,14 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
               )}
             </h2>
             <p className="text-xs sm:text-sm text-[var(--ink-2)] mt-1 max-w-2xl">
-              {isPdfTool
-                ? 'Client-side PDF stream optimization and document transformation pipeline with zero server uploads.'
+              {isMediaOrDocTool
+                ? 'Client-side media & stream optimization pipeline with zero server uploads and air-gapped privacy.'
                 : 'Dollar-for-dollar audit modeling gross checkout, landed supplier COGS, shipping, and payment gateway deductions.'}
             </p>
           </div>
 
           {/* 4 Summary Stat Cards (Contextual: Only show e-commerce metrics on e-commerce/ad tools) */}
-          {isPdfTool ? (
+          {isMediaOrDocTool ? (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
               <div className="p-4 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] shadow-2xs">
                 <div className="font-mono text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-wider mb-1">
@@ -207,10 +214,10 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
               </div>
               <div className="p-4 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] shadow-2xs">
                 <div className="font-mono text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-wider mb-1">
-                  Object Streams
+                  {isImageTool ? 'Quantization' : 'Object Streams'}
                 </div>
                 <div className="font-mono font-extrabold text-base sm:text-lg text-[var(--ink)]">
-                  Flate Packed
+                  {isImageTool ? 'Adaptive DCT' : 'Flate Packed'}
                 </div>
               </div>
               <div className="p-4 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] shadow-2xs">
@@ -318,7 +325,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route, currenc
               </span>
             </div>
             <h2 className="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-[var(--ink)] tracking-[-0.035em]">
-              {isPdfTool ? (
+              {isMediaOrDocTool ? (
                 <>
                   {toolTitle} Optimization &amp; Best <span className="font-serif italic font-normal">Practices.</span>
                 </>

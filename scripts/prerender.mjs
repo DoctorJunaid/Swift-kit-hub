@@ -1125,6 +1125,13 @@ function generateCalculatorStaticContent(route, allRoutes) {
     route.slug.includes('image-to-pdf') ||
     route.category === 'pdf';
 
+  const isImageTool =
+    route.slug.includes('image-compressor') ||
+    route.slug.includes('image-resizer') ||
+    route.category === 'image-media-tools';
+
+  const isMediaOrDocTool = isPdfTool || isImageTool;
+
   const isMarketingTool =
     route.category === 'marketing' ||
     route.slug.includes('roas') ||
@@ -1144,7 +1151,14 @@ function generateCalculatorStaticContent(route, allRoutes) {
 
   const toolTitle = route.shortTitle || route.h1 || 'Tool';
 
-  const fallbackSteps = isPdfTool
+  const fallbackSteps = isImageTool
+    ? [
+        { step: "Step 1: In-Memory Canvas Ingestion", math: "HTML5 Image decoded in RAM", explanation: "Decodes source image bytes locally without uploading any data to cloud servers." },
+        { step: "Step 2: Adaptive Quantization", math: "Chroma Subsampling & DCT", explanation: "Applies perceptual compression algorithms to remove redundant visual frequencies." },
+        { step: "Step 3: Alpha & Metadata Cleanse", math: "EXIF & Geolocation Stripped", explanation: "Purges heavy camera metadata and GPS tags while keeping transparent backgrounds." },
+        { step: "Step 4: Anti-Bloat Verification", math: "New Size < Input Size Checked", explanation: "Guarantees files never expand if the source image is already compressed." }
+      ]
+    : isPdfTool
     ? [
         { step: "Step 1: Document Stream Ingestion", math: "100% In-Memory Parsing", explanation: "Document cross-reference table and dictionary indexed directly in client RAM." },
         { step: "Step 2: Stream Flate Compaction", math: "Loose objects packed into /ObjStm", explanation: "Consolidates individual PDF objects into compressed streams to shrink byte footprint." },
@@ -1169,7 +1183,13 @@ function generateCalculatorStaticContent(route, allRoutes) {
     ? route.workedExample.narrativeSteps
     : fallbackSteps;
 
-  const fallbackTactics = isPdfTool
+  const fallbackTactics = isImageTool
+    ? [
+        { title: "Convert Heavy PNGs to Next-Gen WebP", metricImpact: "60%–80% Smaller", description: "Convert transparent product photography from heavy PNG format into lightweight WebP format to speed up e-commerce page load times." },
+        { title: "Standardize Store Photos to 2048px Bounds", metricImpact: "Optimizes LCP & Speed", description: "Use the optional max-dimension downscaler to cap raw camera 6000px captures to web-optimal 2048px, preventing mobile sluggishness." },
+        { title: "Inspect Text with Split Comparison", metricImpact: "Zero Perceptible Blur", description: "Drag the interactive before/after split slider across fine text and contrast borders to verify image clarity before downloading." }
+      ]
+    : isPdfTool
     ? [
         { title: "Select Balanced Profile for Invoices & Portals", metricImpact: "Universal Compatibility", description: "Packs object streams cleanly while retaining important metadata required for formal audits." },
         { title: "Use Extreme Profile for Email Attachments", metricImpact: "Up to 60–80% Cut", description: "Aggressively optimizes scan images and strips metadata so files slip under 25MB corporate email limits." },
@@ -1196,7 +1216,7 @@ function generateCalculatorStaticContent(route, allRoutes) {
   const tactics = (route.tacticsList && route.tacticsList.length >= 3) ? route.tacticsList : fallbackTactics;
 
   const relatedTools = allRoutes
-    .filter(r => r.slug !== route.slug && (isPdfTool ? (r.slug.includes('pdf') || r.category === 'pdf') : true))
+    .filter(r => r.slug !== route.slug && (isImageTool ? (r.slug.includes('image') || r.category === 'image-media-tools') : isPdfTool ? (r.slug.includes('pdf') || r.category === 'pdf') : true))
     .slice(0, 8);
 
   return `
@@ -1216,7 +1236,9 @@ function generateCalculatorStaticContent(route, allRoutes) {
         <div class="space-y-8 my-8 text-slate-700 text-sm">
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
             <h2 class="text-lg font-bold text-slate-900 mb-3">
-              ${isPdfTool
+              ${isImageTool
+                ? `About ${toolTitle} & Image Optimization Specifications`
+                : isPdfTool
                 ? `About ${toolTitle} & Technical Specifications`
                 : isCommerceTool
                 ? 'About This Calculator & Exact 2026 Fee Schedule'
@@ -1226,7 +1248,9 @@ function generateCalculatorStaticContent(route, allRoutes) {
             </h2>
             <p class="mb-3 leading-relaxed">${route.metaDescription}</p>
             <p class="mb-4 leading-relaxed">
-              ${isPdfTool
+              ${isImageTool
+                ? "SwiftKitHub image processing and compression tools execute 100% inside your browser's local JavaScript/Canvas memory heap. No photos, graphics, or personal media files are ever transmitted to remote cloud servers, ensuring strict privacy, zero upload wait times, and air-gapped security."
+                : isPdfTool
                 ? "SwiftKitHub document processing tools execute 100% inside your browser's local JavaScript/WebAssembly memory heap. No files, page images, or text streams are ever transmitted to remote cloud servers, ensuring strict privacy, zero upload wait times, and air-gapped security."
                 : isCommerceTool
                 ? "Operating a profitable e-commerce business requires precision accounting across gross order values, marketplace transaction cuts, payment gateway fees, fulfillment packaging, and customer acquisition costs (CPA). This tool provides real-time client-side financial intelligence tailored to official October 2026 platform rate updates."
@@ -1238,9 +1262,9 @@ function generateCalculatorStaticContent(route, allRoutes) {
               <table class="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr class="bg-slate-50 border-b border-border text-slate-700">
-                    <th class="p-2.5 font-bold">${isPdfTool ? 'Parameter / Feature' : 'Metric / Fee Category'}</th>
-                    <th class="p-2.5 font-bold">${isPdfTool ? 'Standard Specification' : 'Standard Rate / Formula'}</th>
-                    <th class="p-2.5 font-bold">${isPdfTool ? 'Scope & Behavior Notes' : 'Application Scope & Definition'}</th>
+                    <th class="p-2.5 font-bold">${isMediaOrDocTool ? 'Parameter / Feature' : 'Metric / Fee Category'}</th>
+                    <th class="p-2.5 font-bold">${isMediaOrDocTool ? 'Standard Specification' : 'Standard Rate / Formula'}</th>
+                    <th class="p-2.5 font-bold">${isMediaOrDocTool ? 'Scope & Behavior Notes' : 'Application Scope & Definition'}</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-border">
@@ -1260,8 +1284,8 @@ function generateCalculatorStaticContent(route, allRoutes) {
               </table>
             </div>
             <p class="text-xs text-slate-500 leading-relaxed mt-2">
-              ${isPdfTool
-                ? 'All document manipulation routines run in an isolated client-side sandbox with zero cloud telemetry.'
+              ${isMediaOrDocTool
+                ? 'All media manipulation routines run in an isolated client-side sandbox with zero cloud telemetry.'
                 : 'All platform presets are pre-loaded from verified 2026 documentation and remain 100% editable by the user for custom negotiated rates or category-specific commission schedules.'}
             </p>
           </section>
@@ -1269,13 +1293,13 @@ function generateCalculatorStaticContent(route, allRoutes) {
           <!-- Worked Example / Architecture Walkthrough Section -->
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
             <h2 class="text-lg font-bold text-slate-900 mb-3">
-              ${isPdfTool
-                ? 'Technical Document Processing Flow (Step-by-Step)'
+              ${isMediaOrDocTool
+                ? 'Technical Processing Pipeline (Step-by-Step)'
                 : 'Worked Real-World Mathematical Example (Step-by-Step)'}
             </h2>
             <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-              ${isPdfTool
-                ? 'To understand how document streams are parsed, compacted, and re-indexed in browser memory, review the step-by-step pipeline:'
+              ${isMediaOrDocTool
+                ? 'To understand how visual payloads are parsed, quantized, and re-encoded in browser memory, review the step-by-step pipeline:'
                 : 'To understand the complete mathematical flow from customer checkout to net take-home bank deposit, consider a representative order scenario with standard landed costs and ad acquisition expenses:'}
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
@@ -1288,9 +1312,9 @@ function generateCalculatorStaticContent(route, allRoutes) {
               `).join('')}
             </div>
             <div class="p-4 bg-amber-50 rounded-input border border-amber-200 text-xs text-amber-900 mt-4 leading-relaxed">
-              <strong>${isPdfTool ? 'Integrity Guarantee:' : 'Key Economic Takeaway:'}</strong>
-              ${isPdfTool
-                ? 'Vector fonts and structural geometries remain intact. If re-encoding does not yield a reduction, the original document is preserved.'
+              <strong>${isMediaOrDocTool ? 'Integrity Guarantee:' : 'Key Economic Takeaway:'}</strong>
+              ${isMediaOrDocTool
+                ? 'Visual sharpness and transparency layers remain intact. If re-encoding does not yield a reduction, the original image bytes are preserved.'
                 : 'Maintaining healthy unit economics requires keeping blended fulfillment and payment deductions strictly below 45% of gross order value, leaving adequate margin for paid ad scaling.'}
             </div>
           </section>
@@ -1298,7 +1322,7 @@ function generateCalculatorStaticContent(route, allRoutes) {
           <!-- Tactics / Best Practices Section -->
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
             <h2 class="text-lg font-bold text-slate-900 mb-3">
-              ${isPdfTool
+              ${isMediaOrDocTool
                 ? `${toolTitle} Optimization & Best Practices`
                 : isCommerceTool
                 ? '5 Proven Levers to Protect Margins & Maximize Profit'
@@ -1307,8 +1331,8 @@ function generateCalculatorStaticContent(route, allRoutes) {
                 : `${toolTitle} Application Guidelines & Best Practices`}
             </h2>
             <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-              ${isPdfTool
-                ? 'Deploy these technical recommendations to maximize document compression and ensure universal reader compatibility:'
+              ${isMediaOrDocTool
+                ? 'Deploy these technical recommendations to maximize compression and ensure ultra-fast load times on desktop and mobile:'
                 : 'Media buyers and brand founders can deploy these tactical optimizations to widen the buffer between acquisition costs and net profitability:'}
             </p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
@@ -1327,7 +1351,9 @@ function generateCalculatorStaticContent(route, allRoutes) {
           <!-- Deep SEO Context Section -->
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
             <h2 class="text-lg font-bold text-slate-900 mb-3">
-              ${isPdfTool
+              ${isImageTool
+                ? 'In-Browser Client-Side Image Compression vs Cloud Server Risks'
+                : isPdfTool
                 ? 'In-Browser Client-Side Processing vs Server Upload Risks'
                 : isCommerceTool
                 ? 'Understanding Marketplace Take-Rates & Platform Economics'
@@ -1336,7 +1362,17 @@ function generateCalculatorStaticContent(route, allRoutes) {
                 : `Core Principles of ${toolTitle}`}
             </h2>
             <div class="space-y-3 text-xs leading-relaxed text-slate-600">
-              ${isPdfTool ? `
+              ${isImageTool ? `
+                <p>
+                  Most online image compressors upload your sensitive product photos, family portraits, and documents to remote cloud storage buckets where images are queued and compressed on third-party servers. This model poses significant data harvesting and privacy risks while forcing users to wait for slow network uploads and downloads.
+                </p>
+                <p>
+                  SwiftKitHub employs a zero-transmission, client-side HTML5 Canvas and WebAssembly architecture. Images are rendered, downsampled, and encoded into WebP and MozJPEG directly in your browser's local memory heap. Your media never leaves your computer or phone.
+                </p>
+                <p>
+                  This guarantees air-gapped privacy compliance (GDPR and CCPA safe) while delivering lightning-fast batch processing with multi-file ZIP archive downloads.
+                </p>
+              ` : isPdfTool ? `
                 <p>
                   Most legacy online PDF services require uploading confidential documents to remote cloud servers where files are queued, processed, and stored on third-party disks. This architecture exposes sensitive corporate documents, legal agreements, medical records, and financial invoices to unauthorized data harvesting and cloud leaks.
                 </p>
@@ -1369,7 +1405,22 @@ function generateCalculatorStaticContent(route, allRoutes) {
           </section>
 
           <!-- Category-Specific Strategic Framework Section -->
-          ${isPdfTool ? `
+          ${isImageTool ? `
+            <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
+              <h2 class="text-lg font-bold text-slate-900 mb-3">Modern Web Image Compression & Core Web Vitals Standards</h2>
+              <div class="space-y-3 text-xs leading-relaxed text-slate-600">
+                <p>
+                  Image payloads account for over 60% of total page weight on modern e-commerce stores and media websites. Uncompressed raw camera files degrade Google Core Web Vitals, causing slow Largest Contentful Paint (LCP) scores and increasing mobile shopper bounce rates.
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                  <li><strong>Next-Gen WebP Encoding:</strong> Provides 25%–35% superior compression efficiency over legacy JPEG without degrading edge contrast or color saturation.</li>
+                  <li><strong>Alpha Channel Preservation:</strong> Preserves transparent PNG cutouts seamlessly when compressing or converting to WebP.</li>
+                  <li><strong>Responsive Dimension Scaling:</strong> Caps oversized 6000px camera photos to web-optimal 2048px bounds, preventing mobile memory spikes.</li>
+                  <li><strong>Lossless EXIF Metadata Pruning:</strong> Automatically strips location coordinates, camera models, and timestamp tags to reduce byte overhead and protect personal privacy.</li>
+                </ul>
+              </div>
+            </section>
+          ` : isPdfTool ? `
             <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
               <h2 class="text-lg font-bold text-slate-900 mb-3">PDF Compression Architecture & Document Stream Standards</h2>
               <div class="space-y-3 text-xs leading-relaxed text-slate-600">
@@ -1432,7 +1483,9 @@ function generateCalculatorStaticContent(route, allRoutes) {
           <!-- Related Calculators Internal Linking Grid -->
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
             <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">
-              ${isPdfTool
+              ${isImageTool
+                ? 'Related Image & Media Tools'
+                : isPdfTool
                 ? 'Related PDF & Document Utilities'
                 : isMarketingTool
                 ? 'Related Advertising & ROAS Calculators'

@@ -2380,6 +2380,57 @@ export const ALL_ROUTES = [
       { question: "What is margin retention?", answer: "Margin retention measures how much of your original gross profit margin percentage remains after all promotional discounts, coupons, and credit card processing fees are accounted for." },
       { question: "When should a store use a fixed dollar coupon vs a percentage discount?", answer: "Use fixed dollar coupons (e.g. '$15 off $75') to enforce minimum basket sizes. Use percentage discounts for clearance events and seasonal door-buster promotions." }
     ]
+  },
+
+  // 45. Image Compressor Online (PNG, JPG, WebP)
+  {
+    slug: "image-compressor",
+    path: "/image-compressor",
+    title: "Online Image Compressor Free — Fast, No Login, Batch ZIP | SwiftKitHub",
+    metaDescription: "Compress PNG, JPG, WebP, and GIF images online free without signup. Fast, 100% private in-browser compression with side-by-side visual comparison and batch ZIP download.",
+    h1: "Online Image Compressor Free — Fast, No Login & Batch ZIP",
+    subtitle: "Compress images online free with zero login or signup. Fast, 100% private in-browser compression for PNG, JPG, and WebP with live split comparison and batch ZIP export.",
+    targetKeyword: "online image compressor free no login",
+    shortTitle: "Image Compressor",
+    badge: "Image Media Suite • In-Browser Canvas Optimizer • Batch ZIP",
+    category: "core",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Bytes Compressed",
+      platformFeeAmount: 75,
+      adSpend: 0,
+      grossProfitBeforeAds: 75,
+      breakEvenRoas: 1.0,
+      netProfit: 75,
+      netMargin: 75.0,
+      narrativeSteps: [
+        { step: "Step 1: In-Memory Bitmap Ingestion", math: "HTML5 Image & Canvas object loaded in RAM", explanation: "Decodes source image bytes locally without uploading a single byte to remote cloud servers." },
+        { step: "Step 2: Discrete Cosine & WebP Quantization", math: "Canvas.toBlob('image/webp', qualityPreset)", explanation: "Applies adaptive chroma subsampling and frequency quantization to compress visual details with zero perceptible degradation." },
+        { step: "Step 3: Alpha Transparency & EXIF Stripping", math: "Alpha channels preserved, GPS and camera metadata purged", explanation: "Removes unnecessary camera metadata and orientation headers to minimize byte footprint while keeping transparency." },
+        { step: "Step 4: Anti-Bloat Safeguard Verification", math: "Evaluation: Compressed Size < Original Size", explanation: "Guarantees that if a pre-compressed image cannot be reduced further, original bytes are retained to prevent accidental size growth." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Processing Architecture", rate2026: "100% Client-Side Local", condition: "Images never leave your browser memory; zero cloud storage risk or privacy leakage" },
+      { feeType: "Supported File Formats", rate2026: "PNG, JPG, JPEG, WebP, BMP, SVG", condition: "Universal web bitmap formats accepted with optional cross-format export (e.g., PNG to WebP)" },
+      { feeType: "Compression Presets", rate2026: "Balanced (72%), High (85%), Extreme (50%)", condition: "Configurable quality factors to target strict email attachment caps or web store speed standards" },
+      { feeType: "Batch Compression & ZIP", rate2026: "Unlimited Batch Processing", condition: "Multi-file concurrent compression with one-click organized .ZIP archive download" }
+    ],
+    tacticsList: [
+      { title: "Convert Heavy Product PNGs to Next-Gen WebP", metricImpact: "60%–80% Instant Reduction", description: "Convert transparent product photography from heavy PNG format into lightweight WebP format to speed up e-commerce page load times while maintaining transparent backgrounds." },
+      { title: "Standardize Store Photos to 2048px Bounds", metricImpact: "Boosts Shopify & Mobile Speed", description: "Use the optional max-dimension downscaler to cap raw camera 6000px captures to web-optimal 2048px, preventing mobile browser sluggishness." },
+      { title: "Inspect Text & Edges with the Split Comparison Slider", metricImpact: "Zero Perceptible Blur", description: "Drag the interactive before/after split slider across fine text, typography, and contrast borders to verify image clarity before downloading." }
+    ],
+    faqs: [
+      { question: "How does in-browser image compression work without uploading files?", answer: "The tool loads your images directly into an offscreen HTML5 canvas inside your browser's local memory heap. Using native browser image encoders (WebP, MozJPEG), it compresses visual data and exports the optimized files directly onto your device without sending any data over the internet." },
+      { question: "Will compressing my photos make them blurry or pixelated?", answer: "No. The Balanced and High Quality presets use perceptual quantization algorithms that eliminate redundant high-frequency details invisible to the human eye while preserving razor-sharp edges and vibrant color fidelity." },
+      { question: "Can I compress multiple images at once?", answer: "Yes! You can drag and drop dozens of images simultaneously. The batch processor optimizes each image concurrently and provides both individual download links and a single 'Download All (.ZIP)' archive." },
+      { question: "Are transparent PNG backgrounds preserved?", answer: "Yes. When compressing PNG or converting to WebP, alpha transparency channels are fully preserved. Only JPG format flattens transparent backgrounds into clean white canvas fills." },
+      { question: "Is there a limit on how many images or file size I can compress?", answer: "Because all processing happens on your local computer or phone hardware, there are no artificial subscriptions, watermarks, or file limits. You can compress as many files as your device's memory allows." }
+    ]
   }
 ];
 

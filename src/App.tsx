@@ -48,6 +48,7 @@ import { ImageToPdfConverterPage } from './components/pages/ImageToPdfConverterP
 import { PdfToImagesPage } from './components/pages/PdfToImagesPage';
 import { ShippingCostFeeCalculatorPage } from './components/pages/ShippingCostFeeCalculatorPage';
 import { DiscountSalePriceCalculatorPage } from './components/pages/DiscountSalePriceCalculatorPage';
+import { ImageCompressorPage } from './components/pages/ImageCompressorPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -546,6 +547,10 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'discount-sale-price-calculator' ? (
         <main className="flex-1 w-full">
           <DiscountSalePriceCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'image-compressor' ? (
+        <main className="flex-1 w-full">
+          <ImageCompressorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : isUniversalCalcPage ? (
         <main className="flex-1 w-full">
