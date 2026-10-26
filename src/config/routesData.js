@@ -3687,5 +3687,107 @@ export const ALL_ROUTES = [
       { question: "Are UTM codes case-sensitive?", answer: "Yes! Google Analytics treats Email, email, and EMAIL as three completely separate traffic sources. It is best practice to always enforce lowercase tags." },
       { question: "Does this UTM builder save or log my URLs?", answer: "No. The entire URL assembly and query string encoding process runs 100% inside your browser. No campaign links are ever saved to a server." }
     ]
+  },
+
+  // 72. Regex Tester & Matcher
+  {
+    slug: "regex-tester",
+    path: "/regex-tester",
+    title: "Regex Tester & Debugger Online — Real-Time Regular Expression Evaluator",
+    metaDescription: "Test regular expressions in real-time with instant syntax highlighting, capture groups breakdown, cheat sheets, and flag toggles. 100% private and client-side.",
+    h1: "Regex Tester & Matcher — Test Regular Expressions Online",
+    subtitle: "Real-time regular expression evaluator with interactive match highlighting, capture group inspection, and common pattern presets. Free and zero data tracking.",
+    targetKeyword: "regex tester online free regular expression matcher debugger javascript",
+    shortTitle: "Regex Tester",
+    badge: "Developer Utilities • Real-Time Engine • 100% Private",
+    category: "dev",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      productCost: 40,
+      adSpend: 30,
+      shippingCost: 5,
+      otherFees: 3,
+      unitsSold: 1
+    },
+    actionChecklist: [
+      { title: "Always Use the Global Flag (g) to Find All Occurrences", metricImpact: "Prevents Early Termination", description: "Without the /g flag, JavaScript regex engines halt after finding the very first match in your test string." },
+      { title: "Avoid Catastrophic Backtracking with Strict Quantifiers", metricImpact: "Eliminates Browser Freezes", description: "Nested quantifiers cause exponential search spaces when matching long non-matching strings." },
+      { title: "Validate Capture Groups Before Indexing in Production Code", metricImpact: "Prevents Null Pointer Exceptions", description: "Always verify match array items exist before attempting property access or substring mutations." }
+    ],
+    faqs: [
+      { question: "What is a regular expression (Regex)?", answer: "A regular expression is a sequence of characters that forms a search pattern used for text matching, string validation, find-and-replace routines, and parsing." },
+      { question: "What do the regex flags g, i, and m mean?", answer: "Flag 'g' enables global matching (finds all matches rather than stopping at the first). Flag 'i' enforces case-insensitive matching. Flag 'm' enables multiline mode (^ and $ match beginning and end of each line)." },
+      { question: "Is my test data uploaded or inspected on a server?", answer: "No. All regular expression compilations and pattern evaluations run 100% in your local browser sandbox using standard ECMAScript JavaScript regex engines." },
+      { question: "Can I use capture groups with this tester?", answer: "Yes! Parentheses in your pattern define capture groups, and the results panel breaks down full matches alongside individual group captures." }
+    ]
+  },
+
+  // 73. CSS Box-Shadow Generator
+  {
+    slug: "css-box-shadow-generator",
+    path: "/css-box-shadow-generator",
+    title: "CSS Box Shadow Generator — Multi-Layer Shadow & Tailwind CSS Exporter",
+    metaDescription: "Design layered CSS box shadows with live interactive preview, horizontal/vertical offsets, blur, spread, color opacity, and instant Tailwind CSS code copy.",
+    h1: "CSS Box Shadow Generator — Craft Smooth Elevation & Glows",
+    subtitle: "Visual CSS box-shadow designer with multi-layer stacking, inset inner shadows, blur radius tuning, and one-click CSS and Tailwind code export. Free & private.",
+    targetKeyword: "css box shadow generator multi layer shadow tailwind visual editor",
+    shortTitle: "Box Shadow Generator",
+    badge: "CSS Tools • Multi-Layer Stacking • Tailwind Exporter",
+    category: "dev",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      productCost: 40,
+      adSpend: 30,
+      shippingCost: 5,
+      otherFees: 3,
+      unitsSold: 1
+    },
+    actionChecklist: [
+      { title: "Stack Multiple Subtle Shadows Instead of One Heavy Shadow", metricImpact: "+40% More Realistic Depth", description: "Layering a tight dark contact shadow with a soft diffused ambient shadow mimics natural lighting physics." },
+      { title: "Use Low Opacity Black (rgba 0,0,0,0.05-0.15) for Light Themes", metricImpact: "Prevents Dirty Muddy Edges", description: "Harsh dark shadows create visual clutter; subtle low-opacity spreads keep UI cards clean and modern." },
+      { title: "Export to Tailwind CSS Utility Classes for Clean Codebases", metricImpact: "Eliminates Custom Style Bloat", description: "Use arbitrary Tailwind classes like shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1)] for maintainable component architecture." }
+    ],
+    faqs: [
+      { question: "What are the components of the CSS box-shadow property?", answer: "CSS box-shadow accepts: horizontal offset (X), vertical offset (Y), blur radius, spread radius, color (with alpha opacity), and an optional 'inset' keyword." },
+      { question: "Why do multi-layered shadows look more natural?", answer: "In the real world, light sources bounce off surfaces, creating multiple penumbras. Stacking 2 to 4 subtle shadows mimics ambient occlusion and contact shadows." },
+      { question: "Can I export shadows directly to Tailwind CSS?", answer: "Yes! Our generator provides both standard raw CSS declarations (box-shadow: ...) and arbitrary Tailwind CSS utility classes." },
+      { question: "What is an inset box shadow?", answer: "Adding the 'inset' keyword draws the shadow inside the frame of the element, making the container appear sunken or recessed into the background." }
+    ]
+  },
+
+  // 74. CSS Gradient Generator
+  {
+    slug: "css-gradient-generator",
+    path: "/css-gradient-generator",
+    title: "CSS Gradient Generator — Linear, Radial & Mesh CSS / Tailwind Code",
+    metaDescription: "Create smooth linear, radial, and conic CSS gradients with multi-color stops, angle controls, preset libraries, and instant CSS / Tailwind CSS export.",
+    h1: "CSS Gradient Generator — Design Modern Color Blends",
+    subtitle: "Interactive visual gradient studio. Craft 2-stop and multi-stop linear and radial gradients with angle rotation, color pickers, and clean CSS code generation.",
+    targetKeyword: "css gradient generator linear radial gradient maker online tailwind",
+    shortTitle: "Gradient Generator",
+    badge: "Design Suite • Linear & Radial • 100% Private",
+    category: "dev",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      productCost: 40,
+      adSpend: 30,
+      shippingCost: 5,
+      otherFees: 3,
+      unitsSold: 1
+    },
+    actionChecklist: [
+      { title: "Keep Gradient Color Stops Within Analogous Color Families", metricImpact: "Eliminates Murky Gray Midtones", description: "Blending colors that sit near each other on the color wheel prevents murky gray midtones in the center." },
+      { title: "Use 135deg or 45deg Angles for Natural Diagonal Flow", metricImpact: "Enhances Visual Hierarchy", description: "Diagonal lighting angles direct the user eye naturally from top-left to bottom-right across hero banners." },
+      { title: "Include a Fallback Solid Background Color in Production CSS", metricImpact: "Guarantees Legacy Support", description: "Declare a background color before background-image: linear-gradient to guarantee legibility on all rendering clients." }
+    ],
+    faqs: [
+      { question: "What is the difference between linear and radial gradients?", answer: "Linear gradients transition colors along a straight directional line at a specified angle. Radial gradients radiate outward from a central circular or elliptical point." },
+      { question: "How many color stops can I add to a CSS gradient?", answer: "CSS supports an unlimited number of color stops. For clean web design, 2 to 4 harmonious stops produce the most professional visual aesthetic." },
+      { question: "How do I use this gradient in Tailwind CSS?", answer: "You can copy the generated arbitrary background utility or use the standard linear-gradient string in your tailwind.config.js theme extension." },
+      { question: "Are my color palettes stored or sent anywhere?", answer: "No. The entire visual canvas and CSS code compilation happens 100% locally in your browser memory." }
+    ]
   }
 ];

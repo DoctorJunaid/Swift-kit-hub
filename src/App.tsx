@@ -75,6 +75,9 @@ import { VideoAspectRatioPage } from './components/pages/VideoAspectRatioPage';
 import { CaseConverterPage } from './components/pages/CaseConverterPage';
 import { UnixTimestampConverterPage } from './components/pages/UnixTimestampConverterPage';
 import { UtmLinkBuilderPage } from './components/pages/UtmLinkBuilderPage';
+import { RegexTesterPage } from './components/pages/RegexTesterPage';
+import { CssBoxShadowPage } from './components/pages/CssBoxShadowPage';
+import { CssGradientPage } from './components/pages/CssGradientPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -681,6 +684,18 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'utm-link-builder' ? (
         <main className="flex-1 w-full">
           <UtmLinkBuilderPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'regex-tester' ? (
+        <main className="flex-1 w-full">
+          <RegexTesterPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'css-box-shadow-generator' ? (
+        <main className="flex-1 w-full">
+          <CssBoxShadowPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'css-gradient-generator' ? (
+        <main className="flex-1 w-full">
+          <CssGradientPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : isUniversalCalcPage ? (
         <main className="flex-1 w-full">

@@ -585,10 +585,7 @@ export const CATEGORIES: CategoryDefinition[] = [
       {
         id: 'regex-tester',
         name: 'Regex Tester & Matcher',
-        slug: 'regex-tester',
-        path: '/regex-tester',
-        description: 'Test regular expressions against sample strings with instant highlight.',
-        status: 'coming-soon',
+        slug: 'regex-tester', path: '/regex-tester', description: 'Test regular expressions against sample strings with instant highlight.', status: 'live',
         estimatedTime: 'Phase 5'
       },
       {
@@ -770,10 +767,7 @@ export const CATEGORIES: CategoryDefinition[] = [
       {
         id: 'case-converter',
         name: 'Case Converter',
-        slug: 'case-converter',
-        path: '/case-converter',
-        description: 'Convert text to UPPERCASE, lowercase, Title Case, camelCase, and kebab-case.',
-        status: 'coming-soon',
+        slug: 'case-converter', path: '/case-converter', description: 'Convert text to UPPERCASE, lowercase, Title Case, camelCase, and kebab-case.', status: 'live',
         estimatedTime: 'Phase 6'
       },
       {
@@ -865,10 +859,7 @@ export const CATEGORIES: CategoryDefinition[] = [
       {
         id: 'css-gradient-generator',
         name: 'CSS Gradient Generator',
-        slug: 'css-gradient-generator',
-        path: '/css-gradient-generator',
-        description: 'Design linear and radial CSS gradients with visual stops and copyable CSS.',
-        status: 'coming-soon',
+        slug: 'css-gradient-generator', path: '/css-gradient-generator', description: 'Design linear and radial CSS gradients with visual stops and copyable CSS.', status: 'live',
         estimatedTime: 'Phase 6'
       },
       {
@@ -894,10 +885,7 @@ export const CATEGORIES: CategoryDefinition[] = [
       {
         id: 'css-box-shadow',
         name: 'CSS Box-Shadow Generator',
-        slug: 'css-box-shadow-generator',
-        path: '/css-box-shadow-generator',
-        description: 'Craft subtle elevation shadows with blur, spread, and opacity controls.',
-        status: 'coming-soon',
+        slug: 'css-box-shadow-generator', path: '/css-box-shadow-generator', description: 'Craft subtle elevation shadows with blur, spread, and opacity controls.', status: 'live',
         estimatedTime: 'Phase 6'
       }
     ]
