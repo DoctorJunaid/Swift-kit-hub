@@ -10,17 +10,15 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.resolve(rootDir, 'dist');
 
-// Dynamically extract categories and all 72 tools from src/config/categories.ts
+import esbuild from 'esbuild';
+
+// Dynamically extract categories and all 72 tools from src/config/categories.ts using esbuild
 const catSource = fs.readFileSync(path.resolve(rootDir, 'src/config/categories.ts'), 'utf-8');
-const cleanCat = catSource
-  .replace(/export interface[\s\S]*?\n\}/g, '')
-  .replace(/export const/g, 'const')
-  .replace(/: CategoryDefinition\[\]/g, '')
-  .replace(/: ToolItem\[\]/g, '')
-  .replace(/: string/g, '')
-  .replace(/as const/g, '');
-const parseFn = new Function(cleanCat + '; return { CATEGORIES, ALL_TOOLS };');
-const { CATEGORIES: CATEGORIES_FULL, ALL_TOOLS: ALL_72_TOOLS } = parseFn();
+const catTranspiled = esbuild.transformSync(catSource, { loader: 'ts', format: 'cjs' }).code;
+const catModule = { exports: {} };
+const runCat = new Function('module', 'exports', catTranspiled);
+runCat(catModule, catModule.exports);
+const { CATEGORIES: CATEGORIES_FULL, ALL_TOOLS: ALL_72_TOOLS } = catModule.exports;
 
 const CATEGORIES_DATA = CATEGORIES_FULL.map((c) => ({
   id: c.id,
@@ -236,7 +234,9 @@ function getCategoryFaqs(cat) {
 
 function generateCategoryStaticContent(cat, categoryTools) {
   const faqs = getCategoryFaqs(cat);
-  const liveCount = categoryTools.filter((t) => t.status === 'live').length;
+  const liveTools = categoryTools.filter((t) => t.status === 'live');
+  const comingSoonTools = categoryTools.filter((t) => t.status !== 'live');
+  const liveCount = liveTools.length;
 
   return `
     <div class="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased">
@@ -246,8 +246,12 @@ function generateCategoryStaticContent(cat, categoryTools) {
         <!-- Suite Hero Banner -->
         <section class="w-full bg-workbench-dots border-b border-[var(--line)] relative py-12 lg:py-16 px-4 sm:px-6 lg:px-10 overflow-hidden">
           <div class="relative z-20 max-w-5xl mx-auto text-center flex flex-col items-center">
-            <nav class="font-mono text-xs text-[var(--ink-3)] mb-4" aria-label="Breadcrumb">
-              <a href="/" class="hover:underline">Home</a> &gt; <a href="/tools" class="hover:underline">Categories</a> &gt; <span>${cat.name}</span>
+            <nav class="font-sans text-sm font-medium text-slate-500 mb-4" aria-label="Breadcrumb">
+              <ol class="inline-flex items-center space-x-2">
+                <li><a href="/" class="hover:underline">Home</a></li>
+                <li><span>&gt;</span></li>
+                <li><span class="text-[var(--ink)] font-semibold" aria-current="page">${cat.name}</span></li>
+              </ol>
             </nav>
             <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FFC21A] bg-[#111113] px-3 py-1 rounded-full border border-white/10 mb-3">
               ZERO-TELEMETRY WORKBENCH SUITE
@@ -285,50 +289,78 @@ function generateCategoryStaticContent(cat, categoryTools) {
           </div>
         </section>
 
-        <!-- Tools Grid Section -->
+        <!-- Live Tools Grid Section -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-[var(--line)]">
             <div>
               <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">SUITE TOOLKIT</span>
               <h2 class="font-display font-bold text-2xl sm:text-3xl text-[var(--ink)] tracking-tight">Available Tools &amp; Engines</h2>
             </div>
-            <span class="font-mono text-xs text-[var(--ink-2)]">${categoryTools.length} In-Browser Tools</span>
+            <span class="font-mono text-xs text-[var(--ink-2)]">${liveTools.length} Live In-Browser Tools</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            ${categoryTools.map((tool, idx) => `
+            ${liveTools.map((tool, idx) => `
               <div class="p-6 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between hover:shadow-lg transition-all duration-200">
                 <div>
                   <div class="flex items-center justify-between mb-3">
                     <span class="font-mono text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-wider">Tool #${String(idx + 1).padStart(2, '0')}</span>
-                    <span class="px-2.5 py-0.5 rounded-full ${tool.status === 'live' ? 'bg-[#12B76A]/10 text-[#12B76A] border border-[#12B76A]/20' : 'bg-[var(--surface-2)] text-[var(--ink-3)]'} text-[10px] font-mono font-bold">
-                      ${tool.status === 'live' ? 'Live Tool' : (tool.estimatedTime || 'Phase Rollout')}
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#12B76A]/10 text-[#12B76A] border border-[#12B76A]/20 text-[10px] font-mono font-bold">
+                      Live Tool
                     </span>
                   </div>
                   <h3 class="font-display font-bold text-xl text-[var(--ink)] tracking-tight mb-2">
-                    ${tool.status === 'live'
-                      ? `<a href="${tool.path}" class="hover:text-[#FFC21A] transition-colors">${tool.name}</a>`
-                      : `<span class="cursor-default select-none">${tool.name}</span>`
-                    }
+                    <a href="${tool.path}" class="hover:text-[#FFC21A] transition-colors">${tool.name}</a>
                   </h3>
-                  <p class="text-xs text-[var(--ink-2)] leading-relaxed font-normal mb-4">${tool.description}</p>
+                  <p class="text-xs text-[var(--ink-2)] leading-relaxed font-normal mb-4">${tool.description || tool.shortDescription}</p>
                 </div>
                 <div class="pt-4 border-t border-[var(--line)] flex items-center justify-between">
                   <span class="font-mono text-[10px] text-[var(--ink-3)] truncate max-w-[160px]">${tool.keywords?.[0] || 'Client-Side'}</span>
-                  ${tool.status === 'live'
-                    ? `<a href="${tool.path}" class="font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] inline-flex items-center gap-1 transition-colors">
-                        <span>Launch Tool</span>
-                        <span>→</span>
-                      </a>`
-                    : `<span class="font-mono text-xs font-medium text-[var(--ink-3)] inline-flex items-center gap-1 select-none">
-                        <span>Coming Soon</span>
-                      </span>`
-                  }
+                  <a href="${tool.path}" class="font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] inline-flex items-center gap-1 transition-colors">
+                    <span>Launch Tool</span>
+                    <span>→</span>
+                  </a>
                 </div>
               </div>
             `).join('')}
           </div>
         </section>
+
+        ${comingSoonTools.length > 0 ? `
+        <!-- In Development / Upcoming Tools (Non-Clickable for Crawl Budget Protection) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-[var(--line)]">
+            <div>
+              <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">ROADMAP PIPELINE</span>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-[var(--ink-2)] tracking-tight">In Development &amp; Verification</h2>
+            </div>
+            <span class="font-mono text-xs text-[var(--ink-3)]">${comingSoonTools.length} Upcoming Utilities</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 opacity-75">
+            ${comingSoonTools.map((tool, idx) => `
+              <div class="p-6 rounded-[22px] bg-[var(--surface-2)] border border-[var(--line)] shadow-xs flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="font-mono text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-wider">Queue #${String(idx + 1).padStart(2, '0')}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[var(--surface)] text-[var(--ink-3)] border border-[var(--line)] text-[10px] font-mono font-medium">
+                      In Verification
+                    </span>
+                  </div>
+                  <h3 class="font-display font-bold text-lg text-[var(--ink-2)] tracking-tight mb-2 select-none">
+                    ${tool.name}
+                  </h3>
+                  <p class="text-xs text-[var(--ink-3)] leading-relaxed font-normal mb-4">${tool.description || tool.shortDescription}</p>
+                </div>
+                <div class="pt-4 border-t border-[var(--line)] flex items-center justify-between">
+                  <span class="font-mono text-[10px] text-[var(--ink-3)]">Local Sandbox</span>
+                  <span class="font-mono text-xs text-[var(--ink-3)] select-none">Coming Soon</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+        ` : ''}
 
         <!-- Deep Educational & Architectural Section (> 500 words) -->
         <section class="max-w-[1440px] mx-auto px-4 sm:px-8 mt-12 pt-12 border-t border-[var(--line)] text-left">
@@ -429,9 +461,13 @@ function generateCategoryStaticContent(cat, categoryTools) {
               <p class="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed mb-6">
                 Technical documentation, formula methodologies, and privacy standards for the ${cat.name} suite.
               </p>
+              ${(cat.slug === 'marketing-advertising-calculators' || cat.slug === 'ecommerce-shopify-calculators') ? `
               <a href="/ecommerce-formulas-guide" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--surface)] border border-[var(--line)] font-mono text-xs font-semibold text-[var(--ink)]">
                 Read Complete E-Commerce Formulas Guide &rarr;
-              </a>
+              </a>` : `
+              <a href="/tools" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--surface)] border border-[var(--line)] font-mono text-xs font-semibold text-[var(--ink)]">
+                Browse All 72 Digital Utilities &rarr;
+              </a>`}
             </div>
 
             <div class="lg:col-span-7 space-y-3">
@@ -467,18 +503,83 @@ function generateCategoryStaticContent(cat, categoryTools) {
         </section>
       </main>
 
-      <footer class="bg-[var(--surface)] border-t border-[var(--line)] p-8 text-xs text-[var(--ink-2)] text-center font-normal">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© 2026 SwiftKitHub. 100% Client-Side Privacy Guaranteed.</p>
-          <div class="flex items-center space-x-4">
-            <a href="/tools" class="hover:text-[var(--ink)]">All Tools</a>
-            <a href="/compare-platform-fees" class="hover:text-[var(--ink)]">Platform Fees</a>
-            <a href="/privacy-policy" class="hover:text-[var(--ink)]">Privacy Policy</a>
-            <a href="/terms-of-service" class="hover:text-[var(--ink)]">Terms of Service</a>
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
+function getPrerenderFooter() {
+  return `
+    <footer class="bg-[#111113] text-white border-t border-white/10 pt-16 pb-12 mt-auto">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10 text-left">
+          <!-- Col 1: Brand & Privacy Promise -->
+          <div class="space-y-4">
+            <a href="/" class="flex items-center gap-2.5 text-[#F3F2EE] hover:opacity-95 transition-opacity">
+              <div class="w-8 h-8 rounded-[10px] bg-[#1B1B1F] border border-white/15 flex items-center justify-center">
+                <svg viewBox="0 0 32 32" class="w-4 h-4" fill="none" aria-hidden="true">
+                  <path d="M9 8h14v3.2l-7.5 4.8 7.5 4.8V24H9v-3.2l7.5-4.8L9 11.2V8z" fill="#FFFFFF" />
+                  <circle cx="23" cy="16" r="2.2" fill="#FFC21A" />
+                </svg>
+              </div>
+              <span class="font-display font-bold text-lg tracking-[-0.03em] text-white">SwiftKitHub</span>
+            </a>
+            <p class="text-xs text-[#8C8A83] leading-relaxed">
+              Zero-telemetry client-side computational workbench. Every tool executes directly in local V8/WebAssembly memory. Zero data logging.
+            </p>
+            <div class="flex items-center gap-2 text-[11px] font-mono text-[#12B76A] bg-[#12B76A]/10 border border-[#12B76A]/20 px-3 py-1.5 rounded-full w-fit">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#12B76A] animate-pulse"></span>
+              <span>100% Client-Side • 0 KB Server Data</span>
+            </div>
+          </div>
+
+          <!-- Col 2: Core Utility Suites (1–5) -->
+          <div class="space-y-3">
+            <h4 class="font-mono text-xs font-semibold text-[#FFC21A] uppercase tracking-wider">Core Utility Suites (1–5)</h4>
+            <ul class="space-y-2 text-xs text-[#8C8A83]">
+              <li><a href="/category/marketing-advertising-calculators" class="hover:text-white transition-colors">Marketing &amp; Ad Calculators</a></li>
+              <li><a href="/category/ecommerce-shopify-calculators" class="hover:text-white transition-colors">E-Commerce &amp; Shopify Calculators</a></li>
+              <li><a href="/category/pdf-document-tools" class="hover:text-white transition-colors">PDF &amp; Document Tools</a></li>
+              <li><a href="/category/seo-website-tools" class="hover:text-white transition-colors">SEO &amp; Website Tools</a></li>
+              <li><a href="/category/image-media-tools" class="hover:text-white transition-colors">Image &amp; Media Tools</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Core Utility Suites (6–10) -->
+          <div class="space-y-3">
+            <h4 class="font-mono text-xs font-semibold text-[#FFC21A] uppercase tracking-wider">Core Utility Suites (6–10)</h4>
+            <ul class="space-y-2 text-xs text-[#8C8A83]">
+              <li><a href="/category/developer-utilities" class="hover:text-white transition-colors">Developer Utilities</a></li>
+              <li><a href="/category/social-media-utilities" class="hover:text-white transition-colors">Social Media Utilities</a></li>
+              <li><a href="/category/everyday-calculators" class="hover:text-white transition-colors">Everyday Calculators</a></li>
+              <li><a href="/category/text-writing-utilities" class="hover:text-white transition-colors">Text &amp; Writing Utilities</a></li>
+              <li><a href="/category/generators-converters" class="hover:text-white transition-colors">Generators &amp; Converters</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Guides, Trust & Legal -->
+          <div class="space-y-3">
+            <h4 class="font-mono text-xs font-semibold text-[#FFC21A] uppercase tracking-wider">Guides, Trust &amp; Legal</h4>
+            <ul class="space-y-2 text-xs text-[#8C8A83]">
+              <li><a href="/tools" class="hover:text-white transition-colors">Universal Tools Directory</a></li>
+              <li><a href="/compare-platform-fees" class="hover:text-white transition-colors">Compare Platform Fees</a></li>
+              <li><a href="/about" class="hover:text-white transition-colors">About SwiftKitHub</a></li>
+              <li><a href="/privacy-policy" class="hover:text-white transition-colors">Privacy Policy</a></li>
+              <li><a href="/terms-of-service" class="hover:text-white transition-colors">Terms of Service</a></li>
+              <li><a href="/contact" class="hover:text-white transition-colors">Contact</a></li>
+            </ul>
           </div>
         </div>
-      </footer>
-    </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8C8A83]">
+          <p>© 2026 SwiftKitHub. 100% Client-Side Privacy Guaranteed.</p>
+          <div class="flex items-center gap-6">
+            <span>Client V8 / WebAssembly Engine</span>
+            <span>Zero Remote Telemetry</span>
+          </div>
+        </div>
+      </div>
+    </footer>
   `;
 }
 
@@ -734,17 +835,7 @@ function generateHomeStaticContent(route) {
         </section>
       </main>
 
-      <footer class="bg-white border-t border-slate-200 p-8 text-xs text-slate-500 text-center font-normal">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© 2026 SwiftKitHub. 100% Client-Side Privacy Guaranteed.</p>
-          <div class="flex items-center space-x-4">
-            <a href="/tools" class="hover:text-slate-900">All Tools</a>
-            <a href="/compare-platform-fees" class="hover:text-slate-900">Platform Fees</a>
-            <a href="/privacy-policy" class="hover:text-slate-900">Privacy Policy</a>
-            <a href="/terms-of-service" class="hover:text-slate-900">Terms of Service</a>
-          </div>
-        </div>
-      </footer>
+      ${getPrerenderFooter()}
     </div>
   `;
 }
@@ -1104,130 +1195,273 @@ function generateToolsDirectoryStaticContent(route) {
         </section>
       </main>
 
-      <footer class="bg-[var(--surface)] border-t border-[var(--line)] p-8 text-xs text-[var(--ink-2)] text-center font-normal">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© 2026 SwiftKitHub. 100% Client-Side Privacy Guaranteed.</p>
-          <div class="flex items-center space-x-4">
-            <a href="/tools" class="hover:text-[var(--ink)]">All Tools</a>
-            <a href="/compare-platform-fees" class="hover:text-[var(--ink)]">Platform Fees</a>
-            <a href="/privacy-policy" class="hover:text-[var(--ink)]">Privacy Policy</a>
-            <a href="/terms-of-service" class="hover:text-[var(--ink)]">Terms of Service</a>
-          </div>
-        </div>
-      </footer>
+      ${getPrerenderFooter()}
     </div>
   `;
 }
 
 function generateCalculatorStaticContent(route, allRoutes) {
-  const isPdfTool =
-    route.slug.includes('pdf') ||
-    route.slug.includes('image-to-pdf') ||
-    route.category === 'pdf';
+  // Locate tool in ALL_72_TOOLS
+  const toolObj = ALL_72_TOOLS.find((t) => t.slug === route.slug || t.path === route.path) || route;
+  const parentCat = CATEGORIES_FULL.find(
+    (c) => c.slug === toolObj.categorySlug || c.tools.some((t) => t.slug === route.slug)
+  );
+  const catSlug = parentCat?.slug || toolObj.categorySlug || route.categorySlug || '';
+  const catName = parentCat?.name || toolObj.categoryName || 'Calculators';
 
-  const isImageTool =
-    route.slug.includes('image-compressor') ||
-    route.slug.includes('image-resizer') ||
-    route.category === 'image-media-tools';
-
+  const isMarketingTool = catSlug === 'marketing-advertising-calculators';
+  const isCommerceTool = catSlug === 'ecommerce-shopify-calculators';
+  const isPdfTool = catSlug === 'pdf-document-tools';
+  const isImageTool = catSlug === 'image-media-tools';
+  const isDevTool = catSlug === 'developer-utilities';
+  const isSeoTool = catSlug === 'seo-website-tools';
+  const isSocialTool = catSlug === 'social-media-utilities';
+  const isEverydayTool = catSlug === 'everyday-calculators';
+  const isTextTool = catSlug === 'text-writing-utilities';
+  const isGenTool = catSlug === 'generators-converters';
   const isMediaOrDocTool = isPdfTool || isImageTool;
 
-  const isMarketingTool =
-    route.category === 'marketing' ||
-    route.slug.includes('roas') ||
-    route.slug.includes('meta-ads') ||
-    route.slug.includes('cpm') ||
-    route.slug.includes('cpa') ||
-    route.slug.includes('tiktok-ads') ||
-    route.slug.includes('ad-budget');
+  const toolTitle = toolObj.name || route.shortTitle || route.h1 || 'Tool';
+  const toolFormulaOrSpec = toolObj.formulaOrSpecs || route.formula || 'Standard Deterministic Math';
 
-  const isCommerceTool =
-    route.category === 'platform' ||
-    route.category === 'commerce' ||
-    route.slug.includes('fee') ||
-    route.slug.includes('discount') ||
-    route.slug.includes('shipping') ||
-    route.slug.includes('dropshipping');
+  // Strict sibling siloing: only tools sharing the exact same parent category!
+  const siblingTools = (parentCat ? parentCat.tools : [])
+    .filter((t) => t.slug !== route.slug && t.status === 'live');
+  const relatedTools = siblingTools.length > 0
+    ? siblingTools.slice(0, 6)
+    : allRoutes.filter((r) => r.slug !== route.slug && r.categorySlug === catSlug).slice(0, 6);
 
-  const toolTitle = route.shortTitle || route.h1 || 'Tool';
+  // Specifications table
+  let tableHeaders = { col1: 'Parameter / Metric', col2: 'Standard Rate / Formula', col3: 'Application Scope & Definition' };
+  let tableRows = [];
 
-  const fallbackSteps = isImageTool
-    ? [
-        { step: "Step 1: In-Memory Canvas Ingestion", math: "HTML5 Image decoded in RAM", explanation: "Decodes source image bytes locally without uploading any data to cloud servers." },
-        { step: "Step 2: Adaptive Quantization", math: "Chroma Subsampling & DCT", explanation: "Applies perceptual compression algorithms to remove redundant visual frequencies." },
-        { step: "Step 3: Alpha & Metadata Cleanse", math: "EXIF & Geolocation Stripped", explanation: "Purges heavy camera metadata and GPS tags while keeping transparent backgrounds." },
-        { step: "Step 4: Anti-Bloat Verification", math: "New Size < Input Size Checked", explanation: "Guarantees files never expand if the source image is already compressed." }
-      ]
-    : isPdfTool
-    ? [
-        { step: "Step 1: Document Stream Ingestion", math: "100% In-Memory Parsing", explanation: "Document cross-reference table and dictionary indexed directly in client RAM." },
-        { step: "Step 2: Stream Flate Compaction", math: "Loose objects packed into /ObjStm", explanation: "Consolidates individual PDF objects into compressed streams to shrink byte footprint." },
-        { step: "Step 3: Asset & Metadata Optimization", math: "Redundant metadata purged", explanation: "Removes author tags, modification logs, and editing history safely." },
-        { step: "Step 4: Anti-Bloat Safeguard", math: "Verification: New Size < Input Size", explanation: "Guarantees output size never expands if the source document is already compressed." }
-      ]
-    : isMarketingTool
-    ? [
-        { step: "Step 1: Gross Order Revenue", math: "$50.00 Gross Sale Price", explanation: "Target customer checkout value before platform fee deductions and shipping." },
-        { step: "Step 2: Platform Deductions", math: "$50.00 × Estimated Fee Rate = $4.50 Fees", explanation: "Blended marketplace referral commissions and merchant payment processing fees." },
-        { step: "Step 3: Fulfillment & COGS", math: "$12.00 COGS + $4.50 Packaging & Shipping = $16.50", explanation: "Total landed product manufacturing, packaging, and parcel logistics expense." },
-        { step: "Step 4: Break-Even Floor & ROAS", math: "$50.00 - $16.50 - $4.50 = $29.00 Max CPA Floor", explanation: "Maximum allowable advertising acquisition cost before incurring an operating loss ($50.00 ÷ $29.00 = 1.72x ROAS)." }
-      ]
-    : [
-        { step: "Step 1: Parameter Identification", math: "Core Inputs Registered", explanation: "Registers all primary variable values into the client-side execution engine." },
-        { step: "Step 2: Mathematical Deduction", math: "Standard Formula Evaluation", explanation: "Applies verified financial and algebraic principles to compute exact values." },
-        { step: "Step 3: Margin & Net Reconciliation", math: "Cross-Variable Balancing", explanation: "Validates boundary conditions and ensures zero floating-point calculation drift." },
-        { step: "Step 4: Instant Result Generation", math: "60fps Live Update", explanation: "Renders formatted currency, percentages, or file outputs without server round-trips." }
-      ];
+  if (isMarketingTool) {
+    tableHeaders = { col1: 'Ad Metric / Factor', col2: 'Calculation Formula', col3: 'Media Buying Scope' };
+    tableRows = (route.feeScheduleTable && route.feeScheduleTable.length > 0) ? route.feeScheduleTable : [
+      { feeType: "Gross Margin %", rate2026: "((Revenue - COGS) ÷ Revenue) × 100", condition: "Foundational product profitability percentage prior to advertising and variable fulfillment expenses." },
+      { feeType: "Break-Even ROAS", rate2026: "Gross Revenue ÷ Contribution Profit", condition: "Target minimum multiplier required to pay for inventory, gateway processing, and advertising." },
+      { feeType: "Max Allowable CPA", rate2026: "Equal to Gross Profit Before Ads", condition: "Maximum customer acquisition cost ceiling before sustaining an operating loss on the order." },
+      { feeType: "Marketing Efficiency (MER)", rate2026: "Total Revenue ÷ Total Ad Spend", condition: "Holistic macro metric measuring blended store performance across all paid channels." }
+    ];
+  } else if (isCommerceTool) {
+    tableHeaders = { col1: 'Platform / Fee Tier', col2: 'Official 2026 Rate', col3: 'Application Scope & Deductions' };
+    tableRows = (route.feeScheduleTable && route.feeScheduleTable.length > 0) ? route.feeScheduleTable : [
+      { feeType: "TikTok Shop US Fee", rate2026: "6.0% (Standard) / 8.0% (Cap)", condition: "Marketplace referral commission applied to total customer checkout value." },
+      { feeType: "Shopify Payments", rate2026: "2.9% + $0.30 (Domestic)", condition: "Online credit card processing fee for standard Shopify plan." },
+      { feeType: "Etsy Seller Cut", rate2026: "6.5% transaction + 3% + $0.25", condition: "Combined marketplace referral cut plus integrated payment processing." },
+      { feeType: "Stripe Processing", rate2026: "2.9% + $0.30 per charge", condition: "Standard domestic card acquiring fee across global developer stores." }
+    ];
+  } else if (isPdfTool) {
+    tableHeaders = { col1: 'PDF Execution Parameter', col2: 'Technical Standard', col3: 'Operational Behavior' };
+    tableRows = [
+      { feeType: "Execution Sandbox", rate2026: "Browser Memory (RAM)", condition: "Decodes and parses PDF cross-reference tables locally without cloud uploads." },
+      { feeType: "Stream Flate Compaction", rate2026: "Deflate /ObjStm Packing", condition: "Consolidates loose dictionary objects into compressed binary streams." },
+      { feeType: "Metadata Preservation", rate2026: "ISO 32000 Conforming", condition: "Preserves font subsets, document structural integrity, and cryptographic signatures." },
+      { feeType: "Data Privacy Guarantee", rate2026: "0 KB Server Transmission", condition: "Air-gapped local processing ensures strict compliance with enterprise confidentiality." }
+    ];
+  } else if (isImageTool) {
+    tableHeaders = { col1: 'Image Processing Parameter', col2: 'Optimization Standard', col3: 'Pipeline Behavior' };
+    tableRows = [
+      { feeType: "Canvas Decoder", rate2026: "HTML5 Canvas RAM", condition: "Decodes source image bytes locally in browser memory without server hops." },
+      { feeType: "Quantization Engine", rate2026: "WebP / MozJPEG Codecs", condition: "Perceptual frequency optimization to eliminate redundant byte bloat." },
+      { feeType: "Alpha Channel", rate2026: "32-bit RGBA Translucency", condition: "Preserves crisp transparent borders for product photography and logos." },
+      { feeType: "Privacy Standard", rate2026: "100% Client-Side", condition: "Zero graphic assets or camera metadata sent to third-party endpoints." }
+    ];
+  } else if (isDevTool) {
+    tableHeaders = { col1: 'Utility Specification', col2: 'Technical Standard', col3: 'Execution Protocol' };
+    tableRows = [
+      { feeType: "Execution Engine", rate2026: "V8 Engine / Web APIs", condition: "Parses payloads and generates hashes in client memory." },
+      { feeType: "Specification Model", rate2026: toolFormulaOrSpec, condition: "Deterministic transformation conforming to modern internet RFC standards." },
+      { feeType: "Cryptographic Entropy", rate2026: "window.crypto CSPRNG", condition: "Adheres to cryptographically secure randomness standards." },
+      { feeType: "Payload Security", rate2026: "Zero Server Logs", condition: "Sensitive tokens, configs, and payloads remain strictly in local RAM." }
+    ];
+  } else if (isSeoTool) {
+    tableHeaders = { col1: 'SEO Parameter', col2: 'Algorithm Standard', col3: 'Search Engine Benchmark' };
+    tableRows = [
+      { feeType: "Title Tag Width", rate2026: "Max 600px (~60 chars)", condition: "Google desktop SERP container cutoff threshold based on Arial font metrics." },
+      { feeType: "Meta Description", rate2026: "Max 960px (~160 chars)", condition: "Optimal search snippet viewport allocation without truncation." },
+      { feeType: "Social OpenGraph", rate2026: "1200×630px (1.91:1)", condition: "Standard preview card aspect ratio across social platforms." },
+      { feeType: "Crawling Standard", rate2026: "RFC 9309 Directives", condition: "Ensures robots.txt and sitemap directives correctly index target content." }
+    ];
+  } else if (isSocialTool) {
+    tableHeaders = { col1: 'Social Metric', col2: 'Evaluation Formula', col3: 'Benchmark Definition' };
+    tableRows = [
+      { feeType: "Engagement Rate", rate2026: "((Interactions ÷ Views) × 100)", condition: "Evaluates active interaction ratio rather than static vanity follower counts." },
+      { feeType: "Video Safe Zones", rate2026: "9:16 Aspect (1080×1920px)", condition: "Optimized for TikTok, Reels, and Shorts UI margins and text overlays." },
+      { feeType: "Creator Pricing", rate2026: "Baseline CPM ($15–$35)", condition: "Data-backed sponsorship rate calculations adjusted for niche authority." },
+      { feeType: "Local Privacy", rate2026: "Zero OAuth Storage", condition: "No account linking or credential access required to model channel metrics." }
+    ];
+  } else if (isTextTool) {
+    tableHeaders = { col1: 'Text Engine Parameter', col2: 'Algorithmic Standard', col3: 'Processing Behavior' };
+    tableRows = [
+      { feeType: "Diff Algorithm", rate2026: "Myers Linear Difference", condition: "Identifies additions and deletions with character-level accuracy." },
+      { feeType: "Reading Benchmark", rate2026: "225 Words Per Minute", condition: "Standard adult silent reading speed for accurate content duration." },
+      { feeType: "Slug Transformation", rate2026: "RFC 3986 Safe URI", condition: "Transforms headlines into clean, lowercase, hyphenated URL slugs." },
+      { feeType: "Editorial Privacy", rate2026: "In-Browser State", condition: "Zero text streams are transmitted or saved on external servers." }
+    ];
+  } else if (isGenTool) {
+    tableHeaders = { col1: 'Generator Specification', col2: 'Algorithmic Standard', col3: 'Behavior & Output' };
+    tableRows = [
+      { feeType: "Random Generation", rate2026: "window.crypto.getRandomValues", condition: "Cryptographically strong entropy with zero predictable seed bias." },
+      { feeType: "Color Transformation", rate2026: "64-bit IEEE 754 Arithmetic", condition: "Exact conversions across HEX, RGB, HSL, and CMYK color spaces." },
+      { feeType: "Contrast Ratio", rate2026: "WCAG 2.1 AA / AAA Math", condition: "Calculates luminance contrast ratios for accessible web typography." },
+      { feeType: "Export Format", rate2026: "Pure CSS / Canvas / SVG", condition: "One-click copyable code ready for modern frontend workflows." }
+    ];
+  } else {
+    tableHeaders = { col1: 'Calculation Parameter', col2: 'Mathematical Standard', col3: 'Behavior Specification' };
+    tableRows = [
+      { feeType: "Mathematical Model", rate2026: toolFormulaOrSpec, condition: "Verified deterministic formula evaluated with 64-bit floating point precision." },
+      { feeType: "Execution Speed", rate2026: "Sub-16ms Reactivity", condition: "Live updates on every keystroke without server round-trips." },
+      { feeType: "Boundary Validation", rate2026: "Zero Calculation Drift", condition: "Validates inputs against divide-by-zero, negative limits, and precision bounds." },
+      { feeType: "Offline Availability", rate2026: "100% Client-Side", condition: "Operates seamlessly on mobile and desktop without persistent internet access." }
+    ];
+  }
 
-  const narrativeSteps = (route.workedExample && route.workedExample.narrativeSteps && route.workedExample.narrativeSteps.length > 0)
-    ? route.workedExample.narrativeSteps
-    : fallbackSteps;
+  // Narrative steps
+  let narrativeSteps = [];
+  if (route.workedExample && route.workedExample.narrativeSteps && route.workedExample.narrativeSteps.length > 0) {
+    narrativeSteps = route.workedExample.narrativeSteps;
+  } else if (isImageTool) {
+    narrativeSteps = [
+      { step: "Step 1: Canvas Ingestion", math: "HTML5 Image decoded in RAM", explanation: "Decodes source image bytes locally without uploading any data to cloud servers." },
+      { step: "Step 2: Adaptive Quantization", math: "Chroma Subsampling & DCT", explanation: "Applies perceptual compression algorithms to remove redundant visual frequencies." },
+      { step: "Step 3: Alpha & Metadata Cleanse", math: "EXIF & Geolocation Stripped", explanation: "Purges heavy camera metadata and GPS tags while keeping transparent backgrounds." },
+      { step: "Step 4: Anti-Bloat Verification", math: "New Size < Input Size Checked", explanation: "Guarantees files never expand if the source image is already compressed." }
+    ];
+  } else if (isPdfTool) {
+    narrativeSteps = [
+      { step: "Step 1: Stream Ingestion", math: "100% In-Memory Parsing", explanation: "Document cross-reference table and dictionary indexed directly in client RAM." },
+      { step: "Step 2: Flate Compaction", math: "Objects packed into /ObjStm", explanation: "Consolidates individual PDF objects into compressed streams to shrink byte footprint." },
+      { step: "Step 3: Structural Cleanse", math: "Redundant metadata purged", explanation: "Removes author tags, modification logs, and editing history safely." },
+      { step: "Step 4: Output Guarantee", math: "Verified New Size < Input Size", explanation: "Guarantees output size never expands if the source document is already compressed." }
+    ];
+  } else if (isMarketingTool) {
+    narrativeSteps = [
+      { step: "Step 1: Gross Order Revenue", math: "$50.00 Gross Sale Price", explanation: "Target customer checkout value before platform fee deductions and shipping." },
+      { step: "Step 2: Platform Deductions", math: "$50.00 × Estimated Fee Rate = $4.50 Fees", explanation: "Blended marketplace referral commissions and merchant payment processing fees." },
+      { step: "Step 3: Fulfillment & COGS", math: "$12.00 COGS + $4.50 Packaging = $16.50", explanation: "Total landed product manufacturing, packaging, and parcel logistics expense." },
+      { step: "Step 4: Break-Even Floor", math: "$50.00 - $16.50 - $4.50 = $29.00 Max CPA", explanation: "Maximum allowable advertising acquisition cost before incurring an operating loss." }
+    ];
+  } else if (isCommerceTool) {
+    narrativeSteps = [
+      { step: "Step 1: Gross Checkout Value", math: "Item Price + Shipping Charged", explanation: "Total amount collected from the customer before fees and taxes." },
+      { step: "Step 2: Marketplace Commission", math: "Gross × Referral Fee %", explanation: "Platform take-rate deducted by the sales channel or marketplace." },
+      { step: "Step 3: Payment Processing", math: "(Gross × Card Rate) + Fixed Charge", explanation: "Credit card gateway fee deducted per successful transaction." },
+      { step: "Step 4: Net Merchant Payout", math: "Gross - Commission - Gateway - COGS", explanation: "Actual take-home cash deposited directly into the merchant bank account." }
+    ];
+  } else if (isDevTool) {
+    narrativeSteps = [
+      { step: "Step 1: Ingestion & Lexing", math: "Local Browser Memory Heap", explanation: "Loads payload directly into RAM without sending bytes across the network." },
+      { step: "Step 2: Validation & Parsing", math: "Standard RFC Parsing", explanation: "Verifies structure, syntax, and encoding constraints against verified specifications." },
+      { step: "Step 3: Algorithmic Transformation", math: toolFormulaOrSpec, explanation: "Executes deterministic formatting, hash computation, or encoding logic." },
+      { step: "Step 4: Instant Output", math: "Sub-16ms Reactivity", explanation: "Outputs sanitized, formatted result ready for one-click clipboard copying." }
+    ];
+  } else {
+    narrativeSteps = [
+      { step: "Step 1: Parameter Identification", math: "Inputs Registered", explanation: "Registers all primary variable values into the client-side execution engine." },
+      { step: "Step 2: Mathematical Deduction", math: toolFormulaOrSpec, explanation: "Applies verified algebraic principles to compute exact values." },
+      { step: "Step 3: Margin & Net Reconciliation", math: "Cross-Variable Balancing", explanation: "Validates boundary conditions and ensures zero floating-point calculation drift." },
+      { step: "Step 4: Instant Result Generation", math: "60fps Live Update", explanation: "Renders formatted currency, percentages, or outputs without server round-trips." }
+    ];
+  }
 
-  const fallbackTactics = isImageTool
-    ? [
-        { title: "Convert Heavy PNGs to Next-Gen WebP", metricImpact: "60%–80% Smaller", description: "Convert transparent product photography from heavy PNG format into lightweight WebP format to speed up e-commerce page load times." },
-        { title: "Standardize Store Photos to 2048px Bounds", metricImpact: "Optimizes LCP & Speed", description: "Use the optional max-dimension downscaler to cap raw camera 6000px captures to web-optimal 2048px, preventing mobile sluggishness." },
-        { title: "Inspect Text with Split Comparison", metricImpact: "Zero Perceptible Blur", description: "Drag the interactive before/after split slider across fine text and contrast borders to verify image clarity before downloading." }
-      ]
-    : isPdfTool
-    ? [
-        { title: "Select Balanced Profile for Invoices & Portals", metricImpact: "Universal Compatibility", description: "Packs object streams cleanly while retaining important metadata required for formal audits." },
-        { title: "Use Extreme Profile for Email Attachments", metricImpact: "Up to 60–80% Cut", description: "Aggressively optimizes scan images and strips metadata so files slip under 25MB corporate email limits." },
-        { title: "Verify with Anti-Bloat Safeguards", metricImpact: "Zero Accidental Growth", description: "Pre-flattened or heavily optimized PDFs are automatically preserved in original form if re-compression would add bytes." }
-      ]
-    : isCommerceTool
-    ? [
-        { title: "Bundle Complementary SKUs to Increase AOV", metricImpact: "+22% Margin Buffer", description: "Fixed per-transaction fees shrink dramatically as a percentage of total checkout when order value surpasses $60." },
-        { title: "Renegotiate Sourcing & Bulk Packaging Tiers", metricImpact: "-$2.40 per Unit", description: "Ordering packaging materials in 5,000-unit runs and negotiating tiered discounts directly lowers break-even costs." },
-        { title: "Optimize First-Party Post-Checkout Upsells", metricImpact: "Pure Take-Home Cash", description: "One-click post-purchase upsells require zero additional ad spend, boosting customer lifetime value without acquisition drag." }
-      ]
-    : isMarketingTool
-    ? [
-        { title: "Bundle Complementary SKUs to Increase AOV", metricImpact: "+22% Margin Buffer", description: "Fixed per-transaction fees ($0.30–$0.49) shrink dramatically as a percentage of total checkout when order value surpasses $60." },
-        { title: "Renegotiate Sourcing & Bulk Packaging Tiers", metricImpact: "-$2.40 per Unit", description: "Ordering packaging materials in 5,000-unit runs and negotiating tiered manufacturer discounts directly lowers your required break-even ROAS floor." },
-        { title: "Establish Strict Target CPA Ceilings", metricImpact: "Eliminate Ad Waste", description: "Automate bid rules to pause ad sets whose 3-day trailing acquisition cost exceeds your calculated Max Allowable CPA floor." }
-      ]
-    : [
-        { title: "Maintain Consistent Base Input Assumptions", metricImpact: "Accurate Projections", description: "Ensure baseline figures reflect real-world values before executing sensitivity or variance analysis." },
-        { title: "Audit Intermediate Variables Frequently", metricImpact: "Eliminate Variance", description: "Double-check compound frequencies, tax rules, and unit bounds to maintain calculation integrity." },
-        { title: "Plan for Volatility & Margin Buffers", metricImpact: "Risk Protection", description: "Model best-case, expected, and conservative scenarios to ensure operational resilience." }
-      ];
+  // Key takeaway
+  let keyTakeawayLabel = 'Key Takeaway:';
+  let keyTakeawayText = '';
+  if (isMarketingTool) {
+    keyTakeawayLabel = 'Advertising Efficiency Takeaway:';
+    keyTakeawayText = 'Maintaining profitable ad campaigns requires keeping customer acquisition cost strictly below your calculated Max Allowable CPA floor. Scale ad spend only when trailing ROAS exceeds your Break-Even threshold.';
+  } else if (isCommerceTool) {
+    keyTakeawayLabel = 'Merchant Margin Takeaway:';
+    keyTakeawayText = 'Protecting net profit margins requires analyzing the compound drag of marketplace referral commissions and gateway processing fees. Raising Average Order Value (AOV) significantly dilutes fixed transaction fee impact.';
+  } else if (isMediaOrDocTool) {
+    keyTakeawayLabel = 'Privacy & Integrity Guarantee:';
+    keyTakeawayText = 'Processing runs 100% inside your browser\'s local JavaScript and WebAssembly memory heap. No files or images are ever transmitted to remote cloud servers, ensuring complete document confidentiality.';
+  } else if (isDevTool) {
+    keyTakeawayLabel = 'Developer Security Standard:';
+    keyTakeawayText = 'Payloads, tokens, and configuration files remain in private browser RAM and are never logged, cached, or transmitted to external endpoints.';
+  } else if (isSeoTool) {
+    keyTakeawayLabel = 'Search Performance Principle:';
+    keyTakeawayText = 'Optimizing metadata within exact pixel boundaries prevents premature truncation in search results, maximizing organic search click-through rates (CTR).';
+  } else if (isSocialTool) {
+    keyTakeawayLabel = 'Creator Economics Principle:';
+    keyTakeawayText = 'Engagement calculated against actual view reach delivers a far more reliable performance signal than follower counts when forecasting sponsorship pricing and conversion rates.';
+  } else if (isTextTool) {
+    keyTakeawayLabel = 'Editorial Precision Standard:';
+    keyTakeawayText = 'Content diffing and formatting execute locally in memory, ensuring proprietary manuscripts, articles, and contractual clauses remain private.';
+  } else {
+    keyTakeawayLabel = 'Deterministic Precision Standard:';
+    keyTakeawayText = 'Calculations execute using 64-bit IEEE 754 floating-point arithmetic for mathematically repeatable precision without external API dependencies.';
+  }
 
-  const tactics = (route.tacticsList && route.tacticsList.length >= 3) ? route.tacticsList : fallbackTactics;
-
-  const relatedTools = allRoutes
-    .filter(r => r.slug !== route.slug && (isImageTool ? (r.slug.includes('image') || r.category === 'image-media-tools') : isPdfTool ? (r.slug.includes('pdf') || r.category === 'pdf') : true))
-    .slice(0, 8);
+  // Best practices tactics
+  let tactics = [];
+  if (route.tacticsList && route.tacticsList.length >= 3) {
+    tactics = route.tacticsList;
+  } else if (isImageTool) {
+    tactics = [
+      { title: "Convert Heavy PNGs to Next-Gen WebP", metricImpact: "60%–80% Smaller", description: "Convert transparent product photography from heavy PNG format into lightweight WebP format to speed up e-commerce page load times." },
+      { title: "Standardize Store Photos to 2048px Bounds", metricImpact: "Optimizes LCP & Speed", description: "Use the optional max-dimension downscaler to cap raw camera 6000px captures to web-optimal 2048px, preventing mobile sluggishness." },
+      { title: "Inspect Text with Split Comparison", metricImpact: "Zero Perceptible Blur", description: "Drag the interactive before/after split slider across fine text and contrast borders to verify image clarity before downloading." }
+    ];
+  } else if (isPdfTool) {
+    tactics = [
+      { title: "Select Balanced Profile for Invoices & Portals", metricImpact: "Universal Compatibility", description: "Packs object streams cleanly while retaining important metadata required for formal audits." },
+      { title: "Use Extreme Profile for Email Attachments", metricImpact: "Up to 60–80% Cut", description: "Aggressively optimizes scan images and strips metadata so files slip under 25MB corporate email limits." },
+      { title: "Verify with Anti-Bloat Safeguards", metricImpact: "Zero Accidental Growth", description: "Pre-flattened or heavily optimized PDFs are automatically preserved in original form if re-compression would add bytes." }
+    ];
+  } else if (isMarketingTool) {
+    tactics = [
+      { title: "Establish Strict Target CPA Ceilings", metricImpact: "Eliminate Ad Waste", description: "Automate bid rules to pause ad sets whose 3-day trailing acquisition cost exceeds your calculated Max Allowable CPA floor." },
+      { title: "Bundle Complementary Products to Boost AOV", metricImpact: "+22% Margin Buffer", description: "Higher average order values widen your allowable ad budget per customer checkout." },
+      { title: "Monitor Blended Marketing Efficiency (MER)", metricImpact: "Holistic Store Health", description: "Cross-reference platform-reported ROAS with total blended revenue to eliminate attribution double-counting." }
+    ];
+  } else if (isCommerceTool) {
+    tactics = [
+      { title: "Bundle Complementary SKUs to Increase AOV", metricImpact: "+22% Margin Buffer", description: "Fixed per-transaction fees shrink dramatically as a percentage of total checkout when order value surpasses $60." },
+      { title: "Renegotiate Sourcing & Bulk Packaging Tiers", metricImpact: "-$2.40 per Unit", description: "Ordering packaging materials in 5,000-unit runs and negotiating tiered discounts directly lowers break-even costs." },
+      { title: "Optimize First-Party Post-Checkout Upsells", metricImpact: "Pure Take-Home Cash", description: "One-click post-purchase upsells require zero additional ad spend, boosting customer lifetime value without acquisition drag." }
+    ];
+  } else if (isDevTool) {
+    tactics = [
+      { title: "Validate Syntax Against Standard Specifications", metricImpact: "Zero Production Bugs", description: "Always format and validate data structures prior to deploying configuration changes into production systems." },
+      { title: "Use Cryptographically Secure Random Sources", metricImpact: "RFC 4122 Compliant", description: "Rely on browser Web Crypto CSPRNG implementations rather than pseudo-random functions for critical identifiers." },
+      { title: "Maintain In-Memory Payload Isolation", metricImpact: "Air-Gapped Security", description: "Process API keys and authentication tokens in client-side memory rather than sending them across third-party web formatters." }
+    ];
+  } else if (isSeoTool) {
+    tactics = [
+      { title: "Design for Pixel Widths over Character Counts", metricImpact: "Eliminate Truncation", description: "Measure font rendering in pixels (max 600px for desktop titles) rather than relying strictly on rough character counts." },
+      { title: "Align Title Tags with Exact User Search Intent", metricImpact: "+18% Organic CTR", description: "Position primary target search queries near the start of the title tag to capture searcher attention." },
+      { title: "Audit Mobile Snippet Appearance Regularly", metricImpact: "Mobile-First Parity", description: "Verify that responsive mobile SERP viewports display critical branding and value propositions cleanly." }
+    ];
+  } else {
+    tactics = [
+      { title: "Verify Base Input Values Before Computing", metricImpact: "Accurate Outputs", description: "Ensure initial assumptions reflect true operational or financial baseline parameters." },
+      { title: "Model Sensitivity Across Variable Bands", metricImpact: "Risk Protection", description: "Test conservative, expected, and aggressive scenarios to determine operational resilience." },
+      { title: "Bookmark Stateless Permalinks for Future Audits", metricImpact: "1-Click Scenario Load", description: "Save or share the customized scenario URL to immediately reload active calculations with identical inputs." }
+    ];
+  }
 
   return `
     <div class="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased">
       ${getPrerenderHeader(route.path)}
 
       <main class="max-w-7xl w-full mx-auto px-4 py-8 flex-1">
+        <!-- Hierarchical Breadcrumb Navigation -->
+        <nav aria-label="Breadcrumb" class="mb-4">
+          <ol class="flex items-center space-x-2 text-sm font-sans font-medium text-slate-500">
+            <li><a href="/" class="hover:text-amber-600 transition-colors">Home</a></li>
+            <li><span class="mx-1 text-slate-400">/</span></li>
+            <li><a href="/category/${parentCat ? parentCat.slug : 'marketing-advertising-calculators'}" class="hover:text-amber-600 transition-colors">${catName}</a></li>
+            <li><span class="mx-1 text-slate-400">/</span></li>
+            <li><span class="text-slate-800 font-semibold" aria-current="page">${toolTitle}</span></li>
+          </ol>
+        </nav>
+
         <div class="mb-6">
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
             <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${route.h1}</h1>
-            <span class="text-xs font-mono text-slate-500">${route.badge}</span>
+            <span class="text-xs font-mono text-slate-500">${route.badge || '2026 Verified'}</span>
           </div>
           <p class="text-sm text-slate-600 max-w-3xl">${route.subtitle}</p>
         </div>
@@ -1236,44 +1470,29 @@ function generateCalculatorStaticContent(route, allRoutes) {
         <div class="space-y-8 my-8 text-slate-700 text-sm">
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
             <h2 class="text-lg font-bold text-slate-900 mb-3">
-              ${isImageTool
-                ? `About ${toolTitle} & Image Optimization Specifications`
-                : isPdfTool
-                ? `About ${toolTitle} & Technical Specifications`
-                : isCommerceTool
-                ? 'About This Calculator & Exact 2026 Fee Schedule'
-                : isMarketingTool
-                ? 'About This Calculator & Advertising Performance Benchmarks'
-                : `About ${toolTitle} & Reference Guide`}
+              About ${toolTitle} &amp; Technical Specifications
             </h2>
             <p class="mb-3 leading-relaxed">${route.metaDescription}</p>
             <p class="mb-4 leading-relaxed">
-              ${isImageTool
-                ? "SwiftKitHub image processing and compression tools execute 100% inside your browser's local JavaScript/Canvas memory heap. No photos, graphics, or personal media files are ever transmitted to remote cloud servers, ensuring strict privacy, zero upload wait times, and air-gapped security."
-                : isPdfTool
-                ? "SwiftKitHub document processing tools execute 100% inside your browser's local JavaScript/WebAssembly memory heap. No files, page images, or text streams are ever transmitted to remote cloud servers, ensuring strict privacy, zero upload wait times, and air-gapped security."
+              ${isMediaOrDocTool
+                ? "SwiftKitHub document and media processing tools execute 100% inside your browser's local JavaScript and WebAssembly memory heap. No files, page images, or text streams are ever transmitted to remote cloud servers, ensuring strict privacy, zero upload wait times, and air-gapped security."
                 : isCommerceTool
-                ? "Operating a profitable e-commerce business requires precision accounting across gross order values, marketplace transaction cuts, payment gateway fees, fulfillment packaging, and customer acquisition costs (CPA). This tool provides real-time client-side financial intelligence tailored to official October 2026 platform rate updates."
+                ? "Operating a profitable e-commerce business requires precision accounting across gross order values, marketplace transaction cuts, payment gateway fees, fulfillment packaging, and customer acquisition costs. This tool provides real-time client-side financial intelligence tailored to official 2026 platform rate updates."
                 : isMarketingTool
-                ? "Media buyers and brand founders must maintain tight governance over customer acquisition cost ceilings and blended return on ad spend (ROAS). This calculator models campaign unit economics in real time directly within your browser runtime."
+                ? "Media buyers and brand founders must maintain tight governance over customer acquisition cost ceilings and blended return on ad spend (ROAS). This calculator models campaign unit economics in real time directly within your browser runtime with zero server telemetry."
                 : "This utility provides deterministic client-side calculation intelligence designed for speed, privacy, and precision arithmetic without external server dependencies."}
             </p>
             <div class="overflow-x-auto my-4">
               <table class="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr class="bg-slate-50 border-b border-border text-slate-700">
-                    <th class="p-2.5 font-bold">${isMediaOrDocTool ? 'Parameter / Feature' : 'Metric / Fee Category'}</th>
-                    <th class="p-2.5 font-bold">${isMediaOrDocTool ? 'Standard Specification' : 'Standard Rate / Formula'}</th>
-                    <th class="p-2.5 font-bold">${isMediaOrDocTool ? 'Scope & Behavior Notes' : 'Application Scope & Definition'}</th>
+                    <th class="p-2.5 font-bold">${tableHeaders.col1}</th>
+                    <th class="p-2.5 font-bold">${tableHeaders.col2}</th>
+                    <th class="p-2.5 font-bold">${tableHeaders.col3}</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-border">
-                  ${(route.feeScheduleTable || [
-                    { feeType: "Gross Margin %", rate2026: "((Revenue - COGS) ÷ Revenue) × 100", condition: "Foundational product profitability percentage prior to advertising and variable fulfillment expenses." },
-                    { feeType: "Break-Even ROAS", rate2026: "Gross Revenue ÷ Contribution Profit", condition: "Target minimum multiplier required to pay for inventory, gateway processing, and advertising." },
-                    { feeType: "Max Allowable CPA", rate2026: "Equal to Gross Profit Before Ads", condition: "Maximum customer acquisition cost ceiling before sustaining an operating loss on the order." },
-                    { feeType: "Marketing Efficiency (MER)", rate2026: "Total Revenue ÷ Total Ad Spend", condition: "Holistic macro metric measuring blended store performance across all paid channels." }
-                  ]).map(f => `
+                  ${tableRows.map((f) => `
                     <tr>
                       <td class="p-2.5 font-medium text-slate-900">${f.feeType}</td>
                       <td class="p-2.5 font-mono font-bold text-brand-700">${f.rate2026}</td>
@@ -1286,24 +1505,22 @@ function generateCalculatorStaticContent(route, allRoutes) {
             <p class="text-xs text-slate-500 leading-relaxed mt-2">
               ${isMediaOrDocTool
                 ? 'All media manipulation routines run in an isolated client-side sandbox with zero cloud telemetry.'
-                : 'All platform presets are pre-loaded from verified 2026 documentation and remain 100% editable by the user for custom negotiated rates or category-specific commission schedules.'}
+                : 'All platform presets are pre-loaded from verified documentation and remain 100% editable by the user for custom negotiated rates.'}
             </p>
           </section>
 
           <!-- Worked Example / Architecture Walkthrough Section -->
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
             <h2 class="text-lg font-bold text-slate-900 mb-3">
-              ${isMediaOrDocTool
-                ? 'Technical Processing Pipeline (Step-by-Step)'
-                : 'Worked Real-World Mathematical Example (Step-by-Step)'}
+              ${isMediaOrDocTool ? 'Technical Processing Pipeline (Step-by-Step)' : 'Worked Mathematical Example &amp; Operational Flow'}
             </h2>
             <p class="text-xs text-slate-600 mb-4 leading-relaxed">
               ${isMediaOrDocTool
-                ? 'To understand how visual payloads are parsed, quantized, and re-encoded in browser memory, review the step-by-step pipeline:'
-                : 'To understand the complete mathematical flow from customer checkout to net take-home bank deposit, consider a representative order scenario with standard landed costs and ad acquisition expenses:'}
+                ? 'To understand how binary payloads are parsed, transformed, and re-encoded in browser memory, review the step-by-step pipeline:'
+                : 'To understand the complete mathematical flow and variable transformations, review the step-by-step execution walkthrough:'}
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-              ${narrativeSteps.map(s => `
+              ${narrativeSteps.map((s) => `
                 <div class="p-3.5 bg-slate-50 rounded-input border border-border">
                   <div class="font-bold text-slate-900 text-xs uppercase mb-1">${s.step}</div>
                   <div class="font-mono text-xs text-brand-700 font-semibold mb-1.5">${s.math}</div>
@@ -1312,31 +1529,20 @@ function generateCalculatorStaticContent(route, allRoutes) {
               `).join('')}
             </div>
             <div class="p-4 bg-amber-50 rounded-input border border-amber-200 text-xs text-amber-900 mt-4 leading-relaxed">
-              <strong>${isMediaOrDocTool ? 'Integrity Guarantee:' : 'Key Economic Takeaway:'}</strong>
-              ${isMediaOrDocTool
-                ? 'Visual sharpness and transparency layers remain intact. If re-encoding does not yield a reduction, the original image bytes are preserved.'
-                : 'Maintaining healthy unit economics requires keeping blended fulfillment and payment deductions strictly below 45% of gross order value, leaving adequate margin for paid ad scaling.'}
+              <strong>${keyTakeawayLabel}</strong> ${keyTakeawayText}
             </div>
           </section>
 
           <!-- Tactics / Best Practices Section -->
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
             <h2 class="text-lg font-bold text-slate-900 mb-3">
-              ${isMediaOrDocTool
-                ? `${toolTitle} Optimization & Best Practices`
-                : isCommerceTool
-                ? '5 Proven Levers to Protect Margins & Maximize Profit'
-                : isMarketingTool
-                ? '5 Proven Levers to Protect Margins & Lower Break-Even ROAS'
-                : `${toolTitle} Application Guidelines & Best Practices`}
+              ${toolTitle} Application Guidelines &amp; Best Practices
             </h2>
             <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-              ${isMediaOrDocTool
-                ? 'Deploy these technical recommendations to maximize compression and ensure ultra-fast load times on desktop and mobile:'
-                : 'Media buyers and brand founders can deploy these tactical optimizations to widen the buffer between acquisition costs and net profitability:'}
+              Deploy these tactical optimizations and operational guidelines to maximize accuracy, efficiency, and performance:
             </p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
-              ${tactics.map(t => `
+              ${tactics.map((t) => `
                 <div class="p-3.5 bg-slate-50 rounded-input border border-border flex flex-col justify-between">
                   <div>
                     <span class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-mono font-bold text-xs mb-2">${t.metricImpact || 'Best Practice'}</span>
@@ -1348,69 +1554,13 @@ function generateCalculatorStaticContent(route, allRoutes) {
             </div>
           </section>
 
-          <!-- Deep SEO Context Section -->
-          <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
-            <h2 class="text-lg font-bold text-slate-900 mb-3">
-              ${isImageTool
-                ? 'In-Browser Client-Side Image Compression vs Cloud Server Risks'
-                : isPdfTool
-                ? 'In-Browser Client-Side Processing vs Server Upload Risks'
-                : isCommerceTool
-                ? 'Understanding Marketplace Take-Rates & Platform Economics'
-                : isMarketingTool
-                ? 'Understanding Break-Even Economics & Platform Take-Rates'
-                : `Core Principles of ${toolTitle}`}
-            </h2>
-            <div class="space-y-3 text-xs leading-relaxed text-slate-600">
-              ${isImageTool ? `
-                <p>
-                  Most online image compressors upload your sensitive product photos, family portraits, and documents to remote cloud storage buckets where images are queued and compressed on third-party servers. This model poses significant data harvesting and privacy risks while forcing users to wait for slow network uploads and downloads.
-                </p>
-                <p>
-                  SwiftKitHub employs a zero-transmission, client-side HTML5 Canvas and WebAssembly architecture. Images are rendered, downsampled, and encoded into WebP and MozJPEG directly in your browser's local memory heap. Your media never leaves your computer or phone.
-                </p>
-                <p>
-                  This guarantees air-gapped privacy compliance (GDPR and CCPA safe) while delivering lightning-fast batch processing with multi-file ZIP archive downloads.
-                </p>
-              ` : isPdfTool ? `
-                <p>
-                  Most legacy online PDF services require uploading confidential documents to remote cloud servers where files are queued, processed, and stored on third-party disks. This architecture exposes sensitive corporate documents, legal agreements, medical records, and financial invoices to unauthorized data harvesting and cloud leaks.
-                </p>
-                <p>
-                  SwiftKitHub employs a zero-transmission, client-side WebAssembly and JavaScript architecture. When you load a document into our compression or reorganization tools, the binary byte buffer is manipulated entirely inside your device's local memory heap. No document bytes ever travel across the network.
-                </p>
-                <p>
-                  This guarantees full compliance with strict privacy standards (including GDPR, HIPAA, and corporate NDA requirements) while delivering instant processing speeds unaffected by server queues or bandwidth throttling.
-                </p>
-              ` : isCommerceTool ? `
-                <p>
-                  In digital commerce, top-line gross merchandise value (GMV) frequently conceals operational margin decay. E-commerce platforms typically deduct a combination of percentage referral cuts, fixed per-order listing assessments, and payment processing fees (typically 2.9% + $0.30 per transaction for standard domestic cards).
-                </p>
-                <p>
-                  When combined with customer returns and refund reserves, total platform take-rates can range from 3% on self-hosted direct stores up to 25% or more on marketplace and social discovery platforms. Calculating exact net payouts prevents unexpected cash flow shortfalls.
-                </p>
-              ` : isMarketingTool ? `
-                <p>
-                  In digital commerce, top-line gross merchandise value (GMV) frequently conceals operational margin decay. E-commerce platforms typically deduct a combination of percentage referral cuts, fixed per-order listing assessments, and payment processing fees (typically 2.9% + $0.30 per transaction for standard domestic cards). When combined with customer returns and refund reserves, total platform take-rates can range from 3% on self-hosted direct stores up to 25% or more on marketplace and social discovery platforms.
-                </p>
-                <p>
-                  Calculating your exact Break-Even ROAS is crucial because advertising networks (Meta Ads, TikTok Ads, Google Performance Max) optimize campaigns for top-line revenue rather than net cash flow. A campaign generating 3.0x ROAS might be highly lucrative for a high-margin digital brand (65%+ gross margin), yet completely unprofitable for a physical goods merchant burdened with high product COGS, expedited packaging, and marketplace commission cuts.
-                </p>
-              ` : `
-                <p>
-                  Deterministic calculations require rigorous adhering to verified mathematical principles and boundary checks. This utility evaluates inputs in real time, accounting for compounding intervals, variable adjustments, and unit conversions without relying on third-party backend servers.
-                </p>
-              `}
-            </div>
-          </section>
-
-          <!-- Category-Specific Strategic Framework Section -->
+          <!-- Category-Specific Deep Context Section -->
           ${isImageTool ? `
             <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
-              <h2 class="text-lg font-bold text-slate-900 mb-3">Modern Web Image Compression & Core Web Vitals Standards</h2>
+              <h2 class="text-lg font-bold text-slate-900 mb-3">Modern Web Image Compression &amp; Core Web Vitals Standards</h2>
               <div class="space-y-3 text-xs leading-relaxed text-slate-600">
                 <p>
-                  Image payloads account for over 60% of total page weight on modern e-commerce stores and media websites. Uncompressed raw camera files degrade Google Core Web Vitals, causing slow Largest Contentful Paint (LCP) scores and increasing mobile shopper bounce rates.
+                  Image payloads account for over 60% of total page weight on modern digital properties. Uncompressed raw camera files degrade Google Core Web Vitals, causing slow Largest Contentful Paint (LCP) scores and increasing mobile shopper bounce rates.
                 </p>
                 <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
                   <li><strong>Next-Gen WebP Encoding:</strong> Provides 25%–35% superior compression efficiency over legacy JPEG without degrading edge contrast or color saturation.</li>
@@ -1422,7 +1572,7 @@ function generateCalculatorStaticContent(route, allRoutes) {
             </section>
           ` : isPdfTool ? `
             <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
-              <h2 class="text-lg font-bold text-slate-900 mb-3">PDF Compression Architecture & Document Stream Standards</h2>
+              <h2 class="text-lg font-bold text-slate-900 mb-3">PDF Compression Architecture &amp; Document Stream Standards</h2>
               <div class="space-y-3 text-xs leading-relaxed text-slate-600">
                 <p>
                   Modern PDF files conform to the ISO 32000 specifications, organizing content into cross-reference tables (XRef), dictionary catalogs, content streams, and embedded font subsets. Size bloat typically originates from uncompressed legacy streams, redundant editing revisions, and unoptimized raster images.
@@ -1437,10 +1587,10 @@ function generateCalculatorStaticContent(route, allRoutes) {
             </section>
           ` : isMarketingTool ? `
             <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
-              <h2 class="text-lg font-bold text-slate-900 mb-3">ROAS Sensitivity & Campaign Scaling Framework</h2>
+              <h2 class="text-lg font-bold text-slate-900 mb-3">ROAS Sensitivity &amp; Campaign Scaling Framework</h2>
               <div class="space-y-3 text-xs leading-relaxed text-slate-600">
                 <p>
-                  Media buyers rarely operate at a static return on ad spend throughout the calendar month. Seasonal auction volatility, competitor bid pressure during Q4, and creative fatigue cause daily ROAS to oscillate. This is why our calculator generates a dynamic 5-tier Sensitivity Matrix modeling exact net margin outcomes across performance bands:
+                  Media buyers rarely operate at a static return on ad spend throughout the calendar month. Seasonal auction volatility, competitor bid pressure during Q4, and creative fatigue cause daily ROAS to oscillate. This is why our calculator models exact net margin outcomes across performance bands:
                 </p>
                 <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
                   <li><strong>Below Break-Even Tier:</strong> Signals negative contribution margin where ad acquisition costs exceed gross margins. Requires immediate creative hook testing or bid rule pauses.</li>
@@ -1453,7 +1603,7 @@ function generateCalculatorStaticContent(route, allRoutes) {
             </section>
           ` : isCommerceTool ? `
             <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
-              <h2 class="text-lg font-bold text-slate-900 mb-3">Merchant Margin Protection & Platform Deduction Framework</h2>
+              <h2 class="text-lg font-bold text-slate-900 mb-3">Merchant Margin Protection &amp; Platform Deduction Framework</h2>
               <div class="space-y-3 text-xs leading-relaxed text-slate-600">
                 <p>
                   Protecting net profit margins requires analyzing every component of unit economics:
@@ -1462,7 +1612,97 @@ function generateCalculatorStaticContent(route, allRoutes) {
                   <li><strong>Landed COGS:</strong> Product manufacturing, sea freight, customs clearance, and inbound domestic freight.</li>
                   <li><strong>Platform Commissions:</strong> Variable marketplace referral fees ranging from 6% to 20% depending on product category.</li>
                   <li><strong>Payment Gateway Fees:</strong> Credit card processing rates (standard 2.9% + $0.30 per successful charge).</li>
-                  <li><strong>Fulfillment & Parcel Surcharges:</strong> Pick-pack fees, dimensional weight charges, and carrier fuel adjustments.</li>
+                  <li><strong>Fulfillment &amp; Parcel Surcharges:</strong> Pick-pack fees, dimensional weight charges, and carrier fuel adjustments.</li>
+                </ul>
+              </div>
+            </section>
+          ` : isDevTool ? `
+            <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
+              <h2 class="text-lg font-bold text-slate-900 mb-3">Developer RFC Standards &amp; Client Memory Sandbox</h2>
+              <div class="space-y-3 text-xs leading-relaxed text-slate-600">
+                <p>
+                  Modern software development requires deterministic data formatting and parsing tools that comply strictly with international RFC standards while maintaining zero-leak security guarantees.
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                  <li><strong>RFC 4122 Conformance:</strong> Generates version 4 universally unique identifiers with 122 bits of cryptographic entropy.</li>
+                  <li><strong>RFC 4648 Specification:</strong> Implements standard and URL-safe Base64 encoding and decoding for byte arrays and UTF-8 strings.</li>
+                  <li><strong>Strict JSON Lexing:</strong> Formats, lints, and validates deeply nested JSON data trees with precise syntax highlighting.</li>
+                  <li><strong>Air-Gapped Privacy:</strong> Payloads and credentials remain strictly in volatile browser RAM and are never transmitted to cloud endpoints.</li>
+                </ul>
+              </div>
+            </section>
+          ` : isTextTool ? `
+            <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
+              <h2 class="text-lg font-bold text-slate-900 mb-3">Text Engineering &amp; In-Memory Editorial Standards</h2>
+              <div class="space-y-3 text-xs leading-relaxed text-slate-600">
+                <p>
+                  Content workflows demand high-precision string manipulation, lexical analysis, and text transformation without exposing proprietary manuscripts or sensitive copy to remote cloud databases.
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                  <li><strong>Myers Diff Algorithm:</strong> Computes the minimal edit script between two text revisions with character and word-level accuracy.</li>
+                  <li><strong>Reading Speed Benchmarks:</strong> Projects reading duration based on standard adult silent reading rate of 225 words per minute.</li>
+                  <li><strong>URI-Safe Transliteration:</strong> Converts titles, headlines, and strings into clean, search-engine-friendly URL slugs.</li>
+                  <li><strong>In-Memory String Security:</strong> Content is analyzed strictly in client memory buffers, ensuring draft articles and confidential copy remain private.</li>
+                </ul>
+              </div>
+            </section>
+          ` : isGenTool ? `
+            <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
+              <h2 class="text-lg font-bold text-slate-900 mb-3">Generative Synthesis, Color Models &amp; CSS Standards</h2>
+              <div class="space-y-3 text-xs leading-relaxed text-slate-600">
+                <p>
+                  Web design and engineering require precision generation of visual assets, styling properties, and cryptographic tokens conforming to modern W3C and CSS specifications.
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                  <li><strong>Color Space Transformation:</strong> Converts color models across HEX, RGB, HSL, and CMYK with 64-bit arithmetic precision.</li>
+                  <li><strong>WCAG 2.1 Contrast Standards:</strong> Computes relative luminance to ensure text elements satisfy AA and AAA accessibility thresholds.</li>
+                  <li><strong>ISO/IEC 18004 QR Matrix Encoding:</strong> Generates permanent, client-rendered QR codes without redirect intermediaries or tracking links.</li>
+                  <li><strong>Modern CSS Syntax:</strong> Exports ready-to-use CSS declarations, Tailwind classes, and cross-browser box-shadows with one-click copying.</li>
+                </ul>
+              </div>
+            </section>
+          ` : isSeoTool ? `
+            <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
+              <h2 class="text-lg font-bold text-slate-900 mb-3">Search Engine Results Page (SERP) Geometry &amp; Pixel Standards</h2>
+              <div class="space-y-3 text-xs leading-relaxed text-slate-600">
+                <p>
+                  Optimizing organic search snippets requires understanding Google's desktop and mobile SERP container specifications to maximize organic click-through rates.
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                  <li><strong>Pixel-Based Truncation:</strong> Simulates Google's 600px desktop title container and 960px meta description viewport allocation.</li>
+                  <li><strong>Social Graph Specifications:</strong> Validates 1.91:1 aspect ratios and 1200×630px social card dimensions across OpenGraph and Twitter cards.</li>
+                  <li><strong>RFC 9309 Parser Conformance:</strong> Evaluates robots.txt directives and XML sitemap hierarchies for search engine crawler indexing.</li>
+                  <li><strong>Zero-Telemetry Content Audits:</strong> Evaluates on-page headings and metadata locally in browser memory without sending draft URLs to third parties.</li>
+                </ul>
+              </div>
+            </section>
+          ` : isSocialTool ? `
+            <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
+              <h2 class="text-lg font-bold text-slate-900 mb-3">Social Media Performance Metrics &amp; Creator Valuation Models</h2>
+              <div class="space-y-3 text-xs leading-relaxed text-slate-600">
+                <p>
+                  Creators and digital marketers require objective, data-backed models to calculate engagement depth, video formatting bounds, and commercial sponsorship values.
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                  <li><strong>True Interaction Ratio:</strong> Calculates engagement rates against view reach rather than vanity follower counts for realistic performance insights.</li>
+                  <li><strong>Vertical Video Safe Zones:</strong> Formats 9:16 vertical video assets (1080×1920px) to prevent UI icons and overlays from obscuring text captions.</li>
+                  <li><strong>Data-Backed Sponsorship Rates:</strong> Blends baseline CPM benchmarks with creator engagement multipliers to estimate fair campaign pricing.</li>
+                  <li><strong>Privacy &amp; Credential Protection:</strong> Evaluates channel metrics with zero OAuth authorization, password requests, or account linking.</li>
+                </ul>
+              </div>
+            </section>
+          ` : isEverydayTool ? `
+            <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
+              <h2 class="text-lg font-bold text-slate-900 mb-3">Deterministic Mathematical Principles &amp; Precision Arithmetic</h2>
+              <div class="space-y-3 text-xs leading-relaxed text-slate-600">
+                <p>
+                  Financial and everyday mathematical utilities require rigorous adhering to verified algebraic formulas and boundary checks without relying on server-side calculation queues.
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                  <li><strong>64-bit IEEE 754 Precision:</strong> Evaluates mathematical models with double-precision floating-point arithmetic to eliminate rounding drift.</li>
+                  <li><strong>Compound Accrual Models:</strong> Accurately projects periodic compounding frequencies across annual, monthly, and daily periods.</li>
+                  <li><strong>Sub-16ms Reactivity:</strong> Updates calculation outcomes dynamically on every keystroke for instant scenario exploration.</li>
+                  <li><strong>Universal Device Availability:</strong> Runs seamlessly on mobile and desktop devices without requiring active network connectivity.</li>
                 </ul>
               </div>
             </section>
@@ -1471,7 +1711,7 @@ function generateCalculatorStaticContent(route, allRoutes) {
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
             <h2 class="text-lg font-bold text-slate-900 mb-3">Frequently Asked Questions</h2>
             <div class="space-y-4">
-              ${route.faqs.map(faq => `
+              ${route.faqs.map((faq) => `
                 <div class="border-b border-border pb-3.5">
                   <h3 class="font-bold text-slate-900 text-sm mb-1.5">${faq.question}</h3>
                   <p class="text-xs text-slate-600 leading-relaxed">${faq.answer}</p>
@@ -1480,23 +1720,15 @@ function generateCalculatorStaticContent(route, allRoutes) {
             </div>
           </section>
 
-          <!-- Related Calculators Internal Linking Grid -->
+          <!-- Strictly Siloed Related Instruments Internal Linking Grid -->
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
             <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">
-              ${isImageTool
-                ? 'Related Image & Media Tools'
-                : isPdfTool
-                ? 'Related PDF & Document Utilities'
-                : isMarketingTool
-                ? 'Related Advertising & ROAS Calculators'
-                : isCommerceTool
-                ? 'Related E-Commerce & Fee Calculators'
-                : 'Related Tools & Calculators'}
+              Related ${catName}
             </h2>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 text-xs">
-              ${relatedTools.map(r => `
+              ${relatedTools.map((r) => `
                 <a href="${r.path}" class="p-2.5 rounded-input bg-slate-50 hover:bg-slate-100 border border-border text-slate-700 hover:text-slate-900 font-medium transition-colors truncate">
-                  ${r.targetKeyword}
+                  ${r.name || r.shortTitle || r.h1}
                 </a>
               `).join('')}
             </div>
@@ -1504,9 +1736,7 @@ function generateCalculatorStaticContent(route, allRoutes) {
         </div>
       </main>
 
-      <footer class="bg-white border-t border-border p-6 text-xs text-slate-500 text-center">
-        <p>© 2026 SwiftKitHub. Deterministic client-side calculations based on documented standards and user inputs.</p>
-      </footer>
+      ${getPrerenderFooter()}
     </div>
   `;
 }
@@ -1532,6 +1762,7 @@ async function runPrerender() {
     const slug = route.slug;
     const isHome = slug === '';
     const routeUrl = isHome ? 'https://swiftkithub.com/' : `https://swiftkithub.com/${slug}`;
+    const toolObj = ALL_72_TOOLS.find((t) => t.slug === slug || t.path === `/${slug}`);
     sitemapUrls.push(routeUrl);
 
     // Build FAQPage schema
@@ -1552,37 +1783,34 @@ async function runPrerender() {
     const parentCat = CATEGORIES_FULL.find((c) =>
       c.tools.some((t) => t.path === route.path || t.slug === route.slug)
     );
+    const isMarketing = parentCat?.slug === 'marketing-advertising-calculators';
+    const isCommerce = parentCat?.slug === 'ecommerce-shopify-calculators';
 
     const softwareSchema = {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": route.h1,
+      "name": toolObj?.name || route.h1,
       "alternateName": isHome
         ? [
             "SwiftKitHub",
             "Swift Kit Hub",
             "SwiftKit Hub",
             "Swift KitHub",
-            "SwiftKit",
-            "SwifKitHub",
-            "Swift Kit Tools",
-            "Swift Hub Calculators"
+            "SwiftKit"
           ]
         : [
-            route.targetKeyword,
-            `${route.targetKeyword} — SwiftKitHub`,
-            `${route.targetKeyword} — Swift Kit Hub`,
-            `${route.shortTitle || route.h1} Calculator`,
-            `${route.h1} Online Free`
+            toolObj?.name || route.h1,
+            `${toolObj?.name || route.h1} — SwiftKitHub`,
+            route.shortTitle || toolObj?.name
           ].filter(Boolean),
       "url": routeUrl,
       "operatingSystem": "All",
-      "applicationCategory": "BusinessApplication",
+      "applicationCategory": (isMarketing || isCommerce) ? "BusinessApplication" : "UtilitiesApplication",
       "browserRequirements": "Requires JavaScript. 100% client-side execution.",
       "featureList": [
         "100% client-side execution",
         "Zero server data logging",
-        "2026 official fee schedules",
+        "2026 verified calculation standards",
         "Stateless shareable URL permalinks",
         "Multi-currency support (USD, GBP, EUR, CAD, AUD)"
       ],
@@ -1683,9 +1911,9 @@ async function runPrerender() {
               {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                  { "@type": "ListItem", "position": 1, "name": "SwiftKitHub", "item": "https://swiftkithub.com/" },
+                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://swiftkithub.com/" },
                   ...(parentCat ? [{ "@type": "ListItem", "position": 2, "name": parentCat.name, "item": `https://swiftkithub.com/category/${parentCat.slug}` }] : []),
-                  { "@type": "ListItem", "position": parentCat ? 3 : 2, "name": route.targetKeyword || route.h1, "item": routeUrl }
+                  { "@type": "ListItem", "position": parentCat ? 3 : 2, "name": toolObj?.name || route.shortTitle || route.h1, "item": routeUrl }
                 ]
               }
             ])
@@ -1812,9 +2040,8 @@ async function runPrerender() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "SwiftKitHub", "item": "https://swiftkithub.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Categories", "item": "https://swiftkithub.com/tools" },
-        { "@type": "ListItem", "position": 3, "name": cat.name, "item": catUrl }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://swiftkithub.com/" },
+        { "@type": "ListItem", "position": 2, "name": cat.name, "item": catUrl }
       ]
     };
 
@@ -1926,34 +2153,92 @@ async function runPrerender() {
     console.log(`✓ Rendered /category/${cat.slug} (Complete HTML, ${catTools.length} tools, JSON-LD Schemas)`);
   }
 
-  // Pre-render /popular and /new routes
+  // Pre-render /popular and /new routes (non-canonical secondary filter views; excluded from sitemap.xml)
   for (const extra of ['popular', 'new']) {
-    const extraUrl = `https://swiftkithub.com/${extra}`;
-    sitemapUrls.push(extraUrl);
     const extraSubdir = path.resolve(distDir, extra);
     if (!fs.existsSync(extraSubdir)) {
       fs.mkdirSync(extraSubdir, { recursive: true });
     }
     fs.writeFileSync(path.resolve(extraSubdir, 'index.html'), baseHtml, 'utf-8');
     fs.writeFileSync(path.resolve(distDir, `${extra}.html`), baseHtml, 'utf-8');
-    console.log(`✓ Rendered /${extra}`);
+    console.log(`✓ Rendered /${extra} (Secondary Filter Route)`);
   }
 
-  // Generate XML Sitemap
+  // Generate Canonical XML Sitemap with strict hierarchy & lastmod
   const today = new Date().toISOString().split('T')[0];
+  const sitemapEntries = [];
+
+  // 1. Homepage (priority 1.0, daily)
+  sitemapEntries.push({
+    url: 'https://swiftkithub.com/',
+    lastmod: today,
+    changefreq: 'daily',
+    priority: '1.0'
+  });
+
+  // 2. All 10 Category Hub Pages (priority 0.8, weekly)
+  for (const cat of CATEGORIES_FULL) {
+    sitemapEntries.push({
+      url: `https://swiftkithub.com/category/${cat.slug}`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '0.8'
+    });
+  }
+
+  // 3. Core Guide & Trust Pages (priority 0.6, monthly)
+  const trustAndGuideSlugs = new Set([
+    'compare-platform-fees',
+    'ecommerce-formulas-guide',
+    'tools',
+    'about',
+    'privacy-policy',
+    'terms-of-service',
+    'contact'
+  ]);
+
+  // 4. All Live Tool Pages (priority 0.9, weekly)
+  for (const route of ALL_ROUTES) {
+    const slug = route.slug;
+    if (!slug) continue; // home handled above
+    if (slug === 'popular' || slug === 'new') continue; // non-canonical filter routes excluded
+
+    if (trustAndGuideSlugs.has(slug) || route.category === 'legal') {
+      sitemapEntries.push({
+        url: `https://swiftkithub.com/${slug}`,
+        lastmod: today,
+        changefreq: 'monthly',
+        priority: '0.6'
+      });
+      continue;
+    }
+
+    const toolObj = ALL_72_TOOLS.find((t) => t.slug === slug || t.path === `/${slug}`);
+    if (toolObj && toolObj.status !== 'live') {
+      continue; // Exclude coming soon / in-development tools
+    }
+
+    sitemapEntries.push({
+      url: `https://swiftkithub.com/${slug}`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '0.9'
+    });
+  }
+
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls.map(url => `  <url>
-    <loc>${url}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${url === 'https://swiftkithub.com/' ? '1.0' : '0.8'}</priority>
+${sitemapEntries.map((e) => `  <url>
+    <loc>${e.url}</loc>
+    <lastmod>${e.lastmod}</lastmod>
+    <changefreq>${e.changefreq}</changefreq>
+    <priority>${e.priority}</priority>
   </url>`).join('\n')}
 </urlset>
 `;
   fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.resolve(rootDir, 'public/sitemap.xml'), sitemapXml, 'utf-8');
-  console.log('✓ Generated dist/sitemap.xml and public/sitemap.xml');
+  console.log(`✓ Generated dist/sitemap.xml and public/sitemap.xml (${sitemapEntries.length} canonical URLs)`);
 
   // Generate robots.txt
   const robotsTxt = `User-agent: *

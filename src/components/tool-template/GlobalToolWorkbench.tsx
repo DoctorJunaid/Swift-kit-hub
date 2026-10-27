@@ -465,7 +465,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path || '/roas-calcula
           currencySymbol={currencySymbol}
         />
       }
-      recommendedRail={<RecommendedToolsRail />}
+      recommendedRail={<RecommendedToolsRail currentSlug={route.slug} />}
       guideSection={
         <GuideAccordion title={guideTitle}>
           {typeof guideContent === 'function'

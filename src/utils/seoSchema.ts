@@ -221,7 +221,7 @@ export function syncDocumentHeadForPath(currentPath: string) {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'SwiftKitHub', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
           { '@type': 'ListItem', position: 2, name: matchedCategory.name, item: canonicalUrl },
         ],
       },
@@ -309,6 +309,11 @@ export function syncDocumentHeadForPath(currentPath: string) {
     }
   } else {
     const appName = matchedRoute?.h1 || matchedTool?.name || title;
+    const isMarketingOrCommerce = matchedTool
+      ? matchedTool.categorySlug === 'marketing-advertising-calculators' ||
+        matchedTool.categorySlug === 'ecommerce-shopify-calculators'
+      : matchedRoute?.category === 'marketing' || matchedRoute?.category === 'commerce';
+
     schemas.push(
       {
         '@context': 'https://schema.org',
@@ -319,7 +324,7 @@ export function syncDocumentHeadForPath(currentPath: string) {
           : undefined,
         url: canonicalUrl,
         description,
-        applicationCategory: 'BusinessApplication',
+        applicationCategory: isMarketingOrCommerce ? 'BusinessApplication' : 'UtilitiesApplication',
         operatingSystem: 'All',
         browserRequirements: 'Requires JavaScript. 100% client-side execution.',
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
@@ -335,7 +340,7 @@ export function syncDocumentHeadForPath(currentPath: string) {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'SwiftKitHub', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
           ...(matchedTool
             ? [
                 {

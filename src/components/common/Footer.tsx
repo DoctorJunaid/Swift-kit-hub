@@ -1,15 +1,9 @@
 import React, { useState } from 'react';
-import { ALL_ROUTES } from '../../config/routesData';
 import { CATEGORIES } from '../../config/categories';
-import { ArrowRight, ArrowUp, ChevronDown, Lock, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUp, ChevronDown, Lock, Zap, ShieldCheck, Cpu } from 'lucide-react';
 
 export const Footer: React.FC = () => {
-  const coreRoutes = ALL_ROUTES.filter((r) => r.category === 'core');
-  const platformRoutes = ALL_ROUTES.filter((r) => r.category === 'platform');
-  const guideRoutes = ALL_ROUTES.filter((r) => r.category === 'guide');
-  const legalRoutes = ALL_ROUTES.filter((r) => r.category === 'legal');
-
-  const [openMobileCol, setOpenMobileCol] = useState<string | null>('core');
+  const [openMobileCol, setOpenMobileCol] = useState<string | null>('suites-1');
 
   const toggleCol = (id: string) => {
     setOpenMobileCol((prev) => (prev === id ? null : id));
@@ -20,6 +14,18 @@ export const Footer: React.FC = () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
+
+  const suites1to5 = CATEGORIES.slice(0, 5);
+  const suites6to10 = CATEGORIES.slice(5, 10);
+
+  const trustLinks = [
+    { label: 'Full Tool Directory', path: '/tools' },
+    { label: 'Platform Fee Comparison', path: '/compare-platform-fees' },
+    { label: 'About SwiftKitHub', path: '/about' },
+    { label: 'Privacy Policy', path: '/privacy-policy' },
+    { label: 'Terms of Use', path: '/terms-of-service' },
+    { label: 'Contact Us', path: '/contact' },
+  ];
 
   return (
     <footer className="bg-[#111113] text-[#F3F2EE] border-t border-white/10 pt-12 sm:pt-16 pb-safe-page overflow-hidden text-xs">
@@ -35,7 +41,7 @@ export const Footer: React.FC = () => {
                 <span>SwiftKitHub • The Client-Side Workbench</span>
               </div>
               <p className="text-white/65 text-xs sm:text-sm mt-1 leading-relaxed max-w-2xl">
-                72 online tools &amp; 15 deterministic calculators running 100% inside your browser. Zero server storage, zero signup walls.
+                73 specialized instruments across 10 digital suites. 100% in-browser WebAssembly and V8 execution with zero cloud storage.
               </p>
             </div>
           </div>
@@ -45,7 +51,7 @@ export const Footer: React.FC = () => {
               href="/tools"
               className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full bg-[#FFC21A] hover:bg-[#FFB300] text-[#14120A] font-display font-bold text-xs transition-colors"
             >
-              <span>All 72 Tools</span>
+              <span>All 73 Tools</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
             <a
@@ -58,93 +64,37 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* MOBILE (<768px): Collapsible Accordion Link Sections */}
+        {/* MOBILE (<768px): Semantic Collapsible Sections */}
         <div className="md:hidden divide-y divide-white/10 border-y border-white/10 mb-8">
-          {/* Mobile Section 1: Core ROAS & Profit */}
+          {/* Mobile Col 1: Brand & Privacy Guarantee */}
+          <div className="py-4">
+            <div className="flex items-center gap-2 text-[#12B76A] font-mono text-xs font-bold uppercase tracking-wider mb-2">
+              <Lock className="w-3.5 h-3.5" />
+              <span>100% Client-Side Privacy Promise</span>
+            </div>
+            <p className="text-white/65 text-xs leading-relaxed">
+              Every tool executes inside your browser&apos;s isolated sandbox. 0 KB server uploads, zero logs, zero signup walls.
+            </p>
+          </div>
+
+          {/* Mobile Col 2: Core Utility Suites (1–5) */}
           <div>
             <button
               type="button"
-              onClick={() => toggleCol('core')}
-              aria-expanded={openMobileCol === 'core'}
+              onClick={() => toggleCol('suites-1')}
+              aria-expanded={openMobileCol === 'suites-1'}
               className="w-full min-h-[52px] py-3 flex items-center justify-between text-left font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#FFC21A] cursor-pointer"
             >
-              <span>Core ROAS &amp; Profit</span>
+              <span>Utility Suites (Part 1)</span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform ${
-                  openMobileCol === 'core' ? 'rotate-180' : ''
+                  openMobileCol === 'suites-1' ? 'rotate-180' : ''
                 }`}
               />
             </button>
-            {openMobileCol === 'core' && (
+            {openMobileCol === 'suites-1' && (
               <ul className="pb-4 space-y-2.5 text-sm">
-                {coreRoutes.map((r) => (
-                  <li key={r.slug || 'home'}>
-                    <a
-                      href={r.path}
-                      className="block py-1 text-white/75 hover:text-white transition-colors"
-                    >
-                      {r.targetKeyword}
-                    </a>
-                  </li>
-                ))}
-                <li>
-                  <a href="/tools" className="block py-1 text-[#FFC21A] font-medium">
-                    Full Tool Directory →
-                  </a>
-                </li>
-              </ul>
-            )}
-          </div>
-
-          {/* Mobile Section 2: 2026 Fee Calculators */}
-          <div>
-            <button
-              type="button"
-              onClick={() => toggleCol('platform')}
-              aria-expanded={openMobileCol === 'platform'}
-              className="w-full min-h-[52px] py-3 flex items-center justify-between text-left font-mono text-xs font-semibold uppercase tracking-[0.08em] text-white/90 cursor-pointer"
-            >
-              <span>2026 Fee Calculators</span>
-              <ChevronDown
-                className={`w-4 h-4 transition-transform ${
-                  openMobileCol === 'platform' ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-            {openMobileCol === 'platform' && (
-              <ul className="pb-4 space-y-2.5 text-sm">
-                {platformRoutes.map((r) => (
-                  <li key={r.slug}>
-                    <a
-                      href={r.path}
-                      className="block py-1 text-white/75 hover:text-white transition-colors"
-                    >
-                      {r.targetKeyword}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          {/* Mobile Section 3: 10 Utility Suites */}
-          <div>
-            <button
-              type="button"
-              onClick={() => toggleCol('suites')}
-              aria-expanded={openMobileCol === 'suites'}
-              className="w-full min-h-[52px] py-3 flex items-center justify-between text-left font-mono text-xs font-semibold uppercase tracking-[0.08em] text-white/90 cursor-pointer"
-            >
-              <span>10 Utility Suites</span>
-              <ChevronDown
-                className={`w-4 h-4 transition-transform ${
-                  openMobileCol === 'suites' ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-            {openMobileCol === 'suites' && (
-              <ul className="pb-4 space-y-2.5 text-sm">
-                {CATEGORIES.map((cat) => (
+                {suites1to5.map((cat) => (
                   <li key={cat.id}>
                     <a
                       href={cat.path}
@@ -158,40 +108,61 @@ export const Footer: React.FC = () => {
             )}
           </div>
 
-          {/* Mobile Section 4: Guides & Legal */}
+          {/* Mobile Col 3: Core Utility Suites (6–10) */}
           <div>
             <button
               type="button"
-              onClick={() => toggleCol('legal')}
-              aria-expanded={openMobileCol === 'legal'}
+              onClick={() => toggleCol('suites-2')}
+              aria-expanded={openMobileCol === 'suites-2'}
+              className="w-full min-h-[52px] py-3 flex items-center justify-between text-left font-mono text-xs font-semibold uppercase tracking-[0.08em] text-white/90 cursor-pointer"
+            >
+              <span>Utility Suites (Part 2)</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform ${
+                  openMobileCol === 'suites-2' ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+            {openMobileCol === 'suites-2' && (
+              <ul className="pb-4 space-y-2.5 text-sm">
+                {suites6to10.map((cat) => (
+                  <li key={cat.id}>
+                    <a
+                      href={cat.path}
+                      className="block py-1 text-white/75 hover:text-white transition-colors"
+                    >
+                      {cat.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          {/* Mobile Col 4: Guides, Trust & Legal */}
+          <div>
+            <button
+              type="button"
+              onClick={() => toggleCol('trust')}
+              aria-expanded={openMobileCol === 'trust'}
               className="w-full min-h-[52px] py-3 flex items-center justify-between text-left font-mono text-xs font-semibold uppercase tracking-[0.08em] text-white/90 cursor-pointer"
             >
               <span>Guides, Trust &amp; Legal</span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform ${
-                  openMobileCol === 'legal' ? 'rotate-180' : ''
+                  openMobileCol === 'trust' ? 'rotate-180' : ''
                 }`}
               />
             </button>
-            {openMobileCol === 'legal' && (
+            {openMobileCol === 'trust' && (
               <ul className="pb-4 space-y-2.5 text-sm">
-                {guideRoutes.map((r) => (
-                  <li key={r.slug}>
+                {trustLinks.map((link) => (
+                  <li key={link.path}>
                     <a
-                      href={r.path}
+                      href={link.path}
                       className="block py-1 text-white/75 hover:text-white transition-colors"
                     >
-                      {r.targetKeyword}
-                    </a>
-                  </li>
-                ))}
-                {legalRoutes.map((r) => (
-                  <li key={r.slug}>
-                    <a
-                      href={r.path}
-                      className="block py-1 text-white/75 hover:text-white transition-colors"
-                    >
-                      {r.targetKeyword}
+                      {link.label}
                     </a>
                   </li>
                 ))}
@@ -200,138 +171,104 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* TABLET & DESKTOP (>=768px): 5-Column Directory Grid */}
-        <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-5 gap-8 mb-14">
-          {/* Col 1: Core ROAS & Profit */}
-          <div>
-            <h3 className="font-mono text-[11px] font-semibold text-[#FFC21A] uppercase tracking-[0.08em] mb-4">
-              Core ROAS &amp; Profit
+        {/* TABLET & DESKTOP (>=768px): Clean 4-Column Semantic Hierarchy */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-14">
+          {/* Column 1: Brand & Privacy Promise */}
+          <div className="space-y-4">
+            <h3 className="font-mono text-[11px] font-semibold text-[#FFC21A] uppercase tracking-[0.08em]">
+              Brand &amp; Privacy Promise
             </h3>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
-              {coreRoutes.map((r) => (
-                <li key={r.slug || 'home'}>
-                  <a
-                    href={r.path}
-                    className="text-white/65 hover:text-white transition-colors"
-                  >
-                    {r.targetKeyword}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href="/tools" className="text-[#FFC21A] hover:underline font-medium">
-                  Full Tool Directory →
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 2: Platform Fee Calculators */}
-          <div>
-            <h3 className="font-mono text-[11px] font-semibold text-white/90 uppercase tracking-[0.08em] mb-4">
-              2026 Fee Calculators
-            </h3>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
-              {platformRoutes.map((r) => (
-                <li key={r.slug}>
-                  <a
-                    href={r.path}
-                    className="text-white/65 hover:text-white transition-colors"
-                  >
-                    {r.targetKeyword}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 3: Tool Suites */}
-          <div>
-            <h3 className="font-mono text-[11px] font-semibold text-white/90 uppercase tracking-[0.08em] mb-4">
-              10 Utility Suites
-            </h3>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
-              {CATEGORIES.slice(0, 7).map((cat) => (
-                <li key={cat.id}>
-                  <a
-                    href={cat.path}
-                    className="text-white/65 hover:text-white transition-colors"
-                  >
-                    {cat.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 4: Guides & More Suites */}
-          <div>
-            <h3 className="font-mono text-[11px] font-semibold text-white/90 uppercase tracking-[0.08em] mb-4">
-              Guides &amp; Research
-            </h3>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
-              {guideRoutes.map((r) => (
-                <li key={r.slug}>
-                  <a
-                    href={r.path}
-                    className="text-white/65 hover:text-white transition-colors"
-                  >
-                    {r.targetKeyword}
-                  </a>
-                </li>
-              ))}
-              {CATEGORIES.slice(7).map((cat) => (
-                <li key={cat.id}>
-                  <a
-                    href={cat.path}
-                    className="text-white/65 hover:text-white transition-colors"
-                  >
-                    {cat.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 5: Trust & Legal */}
-          <div>
-            <h3 className="font-mono text-[11px] font-semibold text-white/90 uppercase tracking-[0.08em] mb-4">
-              Trust &amp; Legal
-            </h3>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
-              {legalRoutes.map((r) => (
-                <li key={r.slug}>
-                  <a
-                    href={r.path}
-                    className="text-white/65 hover:text-white transition-colors"
-                  >
-                    {r.targetKeyword}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-5 p-3 rounded-xl bg-white/[0.04] border border-white/10 font-mono text-[11px] text-white/60 space-y-1">
-              <div className="flex items-center gap-1.5 text-[#12B76A] font-bold">
-                <Lock className="w-3 h-3" />
-                <span>100% Client-Side</span>
+            <p className="text-white/65 text-xs sm:text-sm leading-relaxed">
+              SwiftKitHub is engineered for speed, privacy, and mathematical certainty. Calculations and file transformations execute strictly in your local browser sandbox.
+            </p>
+            <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2.5 font-mono text-[11px]">
+              <div className="flex items-center gap-2 text-[#12B76A] font-bold">
+                <Lock className="w-3.5 h-3.5" />
+                <span>100% Client-Side Engine</span>
               </div>
-              <div>0 KB server upload. Keyboard shortcut: ⌘K</div>
+              <div className="text-white/70">
+                0 KB server upload. Zero remote database telemetry.
+              </div>
+              <div className="flex items-center gap-2 text-white/50 pt-1 border-t border-white/10">
+                <Cpu className="w-3.5 h-3.5 text-[#FFC21A]" />
+                <span>WebAssembly &amp; V8 Local Engine</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Column 2: Core Utility Suites (1–5) */}
+          <div>
+            <h3 className="font-mono text-[11px] font-semibold text-white/90 uppercase tracking-[0.08em] mb-4">
+              Core Utility Suites (1–5)
+            </h3>
+            <ul className="space-y-2.5 text-xs sm:text-sm">
+              {suites1to5.map((cat) => (
+                <li key={cat.id}>
+                  <a
+                    href={cat.path}
+                    className="text-white/65 hover:text-white transition-colors block py-0.5"
+                  >
+                    {cat.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Core Utility Suites (6–10) */}
+          <div>
+            <h3 className="font-mono text-[11px] font-semibold text-white/90 uppercase tracking-[0.08em] mb-4">
+              Core Utility Suites (6–10)
+            </h3>
+            <ul className="space-y-2.5 text-xs sm:text-sm">
+              {suites6to10.map((cat) => (
+                <li key={cat.id}>
+                  <a
+                    href={cat.path}
+                    className="text-white/65 hover:text-white transition-colors block py-0.5"
+                  >
+                    {cat.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Guides, Trust & Legal */}
+          <div>
+            <h3 className="font-mono text-[11px] font-semibold text-white/90 uppercase tracking-[0.08em] mb-4">
+              Guides, Trust &amp; Legal
+            </h3>
+            <ul className="space-y-2.5 text-xs sm:text-sm">
+              {trustLinks.map((link) => (
+                <li key={link.path}>
+                  <a
+                    href={link.path}
+                    className="text-white/65 hover:text-white transition-colors block py-0.5"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 pt-4 border-t border-white/10 font-mono text-[11px] text-white/45">
+              Keyboard Shortcut: <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-white font-semibold">⌘K</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-white font-semibold">/</kbd>
             </div>
           </div>
         </div>
 
         {/* Bottom Disclaimers & Back-to-Top */}
         <div className="pt-6 pb-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-white/55 text-xs gap-4">
-          <p className="max-w-3xl text-center md:text-left leading-relaxed">
-            © 2026 SwiftKitHub. Financial outputs are deterministic estimates based on user inputs and published 2026 merchant fee schedules. For educational and modeling purposes only.
+          <p className="max-w-2xl text-center md:text-left leading-relaxed">
+            © 2026 SwiftKitHub. 100% Client-Side Privacy Guaranteed. Financial outputs are deterministic estimates based on user inputs and published 2026 merchant fee schedules.
           </p>
-          <p className="text-center md:text-left mt-2 text-white/35">
+          <p className="text-center md:text-left text-white/40">
             Built &amp; designed by{' '}
             <a
               href="https://muhammadjunaid.dev"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/55 hover:text-[#FFC21A] transition-colors underline underline-offset-2"
+              className="text-white/60 hover:text-[#FFC21A] transition-colors underline underline-offset-2"
             >
               Muhammad Junaid
             </a>
@@ -352,7 +289,8 @@ export const Footer: React.FC = () => {
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full bg-white/10 hover:bg-[#FFC21A] text-white hover:text-[#14120A] font-mono text-[11px] font-semibold transition-colors cursor-pointer ml-1"
+              aria-label="Scroll to top of page"
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-full bg-white/10 hover:bg-[#FFC21A] text-white hover:text-[#14120A] font-mono text-[11px] font-semibold transition-colors cursor-pointer ml-1"
             >
               <span>Top</span>
               <ArrowUp className="w-3.5 h-3.5" />

@@ -24,10 +24,10 @@ import {
 interface CommandPaletteProps {
   isOpen: boolean;
   onClose: () => void;
-  currency: string;
-  onCurrencyChange: (code: string) => void;
-  theme: 'light' | 'dark';
-  onToggleTheme: () => void;
+  currency?: string;
+  onCurrencyChange?: (code: string) => void;
+  theme?: string;
+  onToggleTheme?: () => void;
   initialQuery?: string;
 }
 
@@ -132,17 +132,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       });
 
       const actionItems: PaletteItem[] = [
-        {
-          id: 'action-theme',
-          type: 'action',
-          title: `Switch to ${theme === 'light' ? 'Dark' : 'Light'} Workbench Theme`,
-          subtitle: 'Appearance Preference',
-          badge: 'THEME',
-          onSelect: () => {
-            onToggleTheme();
-            onClose();
-          },
-        },
         ...Object.keys(CURRENCY_MAP).map((code) => ({
           id: `action-curr-${code}`,
           type: 'action' as const,
@@ -150,7 +139,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           subtitle: CURRENCY_MAP[code].name,
           badge: currency === code ? 'ACTIVE' : code,
           onSelect: () => {
-            onCurrencyChange(code);
+            onCurrencyChange?.(code);
             onClose();
           },
         })),

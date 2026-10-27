@@ -1243,6 +1243,61 @@ const UNIT_FACTORS = {
       gallon: 3.78541,
     },
   },
+  area: {
+    base: 'm2',
+    rates: {
+      mm2: 0.000001,
+      cm2: 0.0001,
+      m2: 1,
+      km2: 1000000,
+      in2: 0.00064516,
+      ft2: 0.09290304,
+      yd2: 0.83612736,
+      acre: 4046.8564224,
+      hectare: 10000,
+      mi2: 2589988.110336,
+    },
+  },
+  time: {
+    base: 's',
+    rates: {
+      ms: 0.001,
+      s: 1,
+      min: 60,
+      hr: 3600,
+      day: 86400,
+      week: 604800,
+      month: 2629746,
+      year: 31556952,
+    },
+  },
+  pressure: {
+    base: 'pa',
+    rates: {
+      pa: 1,
+      kpa: 1000,
+      mpa: 1000000,
+      bar: 100000,
+      atm: 101325,
+      psi: 6894.757293168,
+      mmhg: 133.322387415,
+      inhg: 3386.389,
+    },
+  },
+  energy: {
+    base: 'j',
+    rates: {
+      j: 1,
+      kj: 1000,
+      cal: 4.184,
+      kcal: 4184,
+      wh: 3600,
+      kwh: 3600000,
+      btu: 1055.05585262,
+      ftlb: 1.3558179483,
+      ev: 1.602176634e-19,
+    },
+  },
 };
 
 export function calculateUnitConversion({

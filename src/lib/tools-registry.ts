@@ -355,17 +355,53 @@ export const ALL_REGISTRY_TOOLS: RegistryTool[] = CATEGORIES.flatMap((cat, catId
     return {
       ...tool,
       categoryId: cat.id,
+      categorySlug: cat.slug,
       categoryName: cat.name,
       categoryShortName: palette.shortName,
       categoryPath: cat.path,
       dotColor: palette.dotColor,
       shortTag: meta?.shortTag || (tool.status === 'live' ? 'Live Tool' : palette.shortName),
-      formula: meta?.formula || '100% Client-Side Execution',
+      formula: meta?.formula || tool.formulaOrSpecs || '100% Client-Side Execution',
+      formulaOrSpecs: tool.formulaOrSpecs || meta?.formula || '100% Client-Side Execution',
       rank: meta?.rank ?? 100 + catIdx * 20 + toolIdx,
-      shortDescription: tool.description,
+      shortDescription: tool.shortDescription || tool.description,
     };
   });
 });
+
+/**
+ * Returns strictly siloed sibling tools for a given tool or slug.
+ * All returned tools belong strictly to the SAME categorySlug, are 'live', and exclude the current tool.
+ */
+export function getSiloedRelatedTools(
+  currentSlugOrTool: string | RegistryTool | ToolItem,
+  limit: number = 4
+): RegistryTool[] {
+  const currentSlug = typeof currentSlugOrTool === 'string' ? currentSlugOrTool : currentSlugOrTool.slug;
+  const tool = ALL_REGISTRY_TOOLS.find((t) => t.slug === currentSlug || t.id === currentSlug);
+  if (!tool) return [];
+
+  const siblings = ALL_REGISTRY_TOOLS.filter(
+    (t) => t.categorySlug === tool.categorySlug && t.slug !== tool.slug && t.status === 'live'
+  );
+
+  if (tool.relatedToolSlugs && tool.relatedToolSlugs.length > 0) {
+    const prioritized = tool.relatedToolSlugs
+      .map((slug) => siblings.find((s) => s.slug === slug || s.id === slug))
+      .filter((t): t is RegistryTool => Boolean(t));
+    if (prioritized.length >= limit) {
+      return prioritized.slice(0, limit);
+    }
+    const remaining = siblings.filter((s) => !tool.relatedToolSlugs.includes(s.slug));
+    return [...prioritized, ...remaining].slice(0, limit);
+  }
+
+  return siblings.slice(0, limit);
+}
+
+export function getRegistryTool(slug: string): RegistryTool | undefined {
+  return ALL_REGISTRY_TOOLS.find((t) => t.slug === slug || t.id === slug);
+}
 
 /**
  * Single count helpers so counts never disagree across Hero, FilterBar, SuiteCard, or Directory.

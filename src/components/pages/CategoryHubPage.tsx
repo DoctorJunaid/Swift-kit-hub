@@ -1341,6 +1341,9 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
     return matchesSearch;
   });
 
+  const liveTools = filteredTools.filter((t) => t.status === 'live');
+  const comingSoonTools = filteredTools.filter((t) => t.status !== 'live');
+
   return (
     <div className="max-w-6xl mx-auto py-4">
       {/* 1. Breadcrumbs */}
@@ -1405,93 +1408,128 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
         </div>
       </div>
 
-      {/* 4. Tools Grid (Kraving-Style Tactile Cards with Unique Vibrant Colors & 3D SVGs) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-14">
-        {filteredTools.map((tool, index) => {
-          const theme = getToolTheme(index);
-          const kicker = getToolKicker(tool, index, category.id);
-          const isLive = tool.status === 'live';
+      {/* 4. Live Production Tools Grid */}
+      {liveTools.length > 0 && (
+        <div className="mb-14">
+          <div className="flex items-center gap-2 mb-6 pb-2 border-b border-slate-200">
+            <span className="w-2 h-2 rounded-full bg-[#12B76A]" />
+            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-slate-800">
+              Live Production Engines ({liveTools.length})
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {liveTools.map((tool, index) => {
+              const theme = getToolTheme(index);
+              const kicker = getToolKicker(tool, index, category.id);
 
-          const cardContent = (
-            <>
-              {/* Ambient Soft Glow Behind Card */}
-              <div className={`absolute -top-14 -right-14 w-44 h-44 rounded-full ${theme.glow} blur-2xl pointer-events-none`} />
+              return (
+                <a
+                  key={tool.id}
+                  href={tool.path}
+                  className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[30px] sm:rounded-[34px] bg-gradient-to-br ${theme.gradient} border ${theme.border} min-h-[440px] sm:min-h-[460px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left cursor-pointer no-underline block`}
+                >
+                  <div className={`absolute -top-14 -right-14 w-44 h-44 rounded-full ${theme.glow} blur-2xl pointer-events-none`} />
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between mb-3.5">
+                      <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${theme.badgeBg}`}>
+                        {kicker}
+                      </span>
+                      <div className="flex items-center space-x-2">
+                        <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-[#FFC21A]/20 text-[#FFC21A] border border-[#FFC21A]/35 text-[9px] font-bold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#FFC21A] animate-pulse" />
+                          <span>Live</span>
+                        </span>
+                        <span className="text-[11px] font-mono font-bold text-white/50">
+                          #{String(index + 1).padStart(2, '0')}
+                        </span>
+                      </div>
+                    </div>
 
-              {/* Top Section: Kicker Badge, Subtle Index Number, Bold Heading, Crisp Description */}
-              <div className="relative z-10">
-                <div className="flex items-center justify-between mb-3.5">
-                  <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${theme.badgeBg}`}>
-                    {kicker}
-                  </span>
-                  <div className="flex items-center space-x-2">
-                    {isLive ? (
-                      <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-[#FFC21A]/20 text-[#FFC21A] border border-[#FFC21A]/35 text-[9px] font-bold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#FFC21A] animate-pulse" />
-                        <span>Live</span>
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug group-hover:underline">
+                      {tool.name}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-white/80 font-normal leading-relaxed mt-2.5 line-clamp-3">
+                      {tool.description}
+                    </p>
+                  </div>
+
+                  <div className="my-5 flex items-center justify-center relative z-10 transform group-hover:scale-105 transition-transform duration-300">
+                    <ToolArtwork toolId={tool.id} categoryId={category.id} />
+                  </div>
+
+                  <div className="relative z-10 pt-2">
+                    <div className="w-full py-3.5 px-6 rounded-full bg-white text-slate-900 group-hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-md group-hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 group-hover:shadow-white/20">
+                      <span>{getToolCtaLabel(tool, category.id)}</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* 5. Coming Soon Tools (Non-Clickable Cards - Zero Soft-404 Crawl Waste) */}
+      {comingSoonTools.length > 0 && (
+        <div className="mb-14">
+          <div className="flex items-center gap-2 mb-6 pb-2 border-b border-slate-200">
+            <span className="w-2 h-2 rounded-full bg-amber-500" />
+            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-slate-800">
+              In Development &amp; Coming Soon ({comingSoonTools.length})
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {comingSoonTools.map((tool, index) => {
+              const theme = getToolTheme(index + liveTools.length);
+              const kicker = getToolKicker(tool, index, category.id);
+
+              return (
+                <div
+                  key={tool.id}
+                  className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[30px] sm:rounded-[34px] bg-gradient-to-br ${theme.gradient} border ${theme.border} min-h-[440px] sm:min-h-[460px] shadow-lg opacity-85 overflow-hidden text-left cursor-default select-none block`}
+                >
+                  <div className={`absolute -top-14 -right-14 w-44 h-44 rounded-full ${theme.glow} blur-2xl pointer-events-none`} />
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between mb-3.5">
+                      <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${theme.badgeBg}`}>
+                        {kicker}
                       </span>
-                    ) : (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-white/10 text-white/70 text-[9px] font-mono font-semibold uppercase">
-                        Coming Soon
-                      </span>
-                    )}
-                    <span className="text-[11px] font-mono font-bold text-white/50">
-                      #{String(index + 1).padStart(2, '0')}
-                    </span>
+                      <div className="flex items-center space-x-2">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-white/10 text-white/70 text-[9px] font-mono font-semibold uppercase">
+                          Coming Soon
+                        </span>
+                        <span className="text-[11px] font-mono font-bold text-white/50">
+                          #{String(index + 1 + liveTools.length).padStart(2, '0')}
+                        </span>
+                      </div>
+                    </div>
+
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+                      {tool.name}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-white/80 font-normal leading-relaxed mt-2.5 line-clamp-3">
+                      {tool.description}
+                    </p>
+                  </div>
+
+                  <div className="my-5 flex items-center justify-center relative z-10">
+                    <ToolArtwork toolId={tool.id} categoryId={category.id} />
+                  </div>
+
+                  <div className="relative z-10 pt-2">
+                    <div className="w-full py-3 px-6 rounded-full bg-black/25 text-white/80 font-mono text-[11px] font-semibold flex items-center justify-center select-none">
+                      <span>Coming Soon • In Development</span>
+                    </div>
                   </div>
                 </div>
-
-                <h3 className={`text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug ${isLive ? 'group-hover:underline' : ''}`}>
-                  {tool.name}
-                </h3>
-
-                <p className="text-xs sm:text-sm text-white/80 font-normal leading-relaxed mt-2.5 line-clamp-3">
-                  {tool.description}
-                </p>
-              </div>
-
-              {/* Center Section: Tactile 3D SVG Artwork with Hover Motion */}
-              <div className={`my-5 flex items-center justify-center relative z-10 transform ${isLive ? 'group-hover:scale-105' : ''} transition-transform duration-300`}>
-                <ToolArtwork toolId={tool.id} categoryId={category.id} />
-              </div>
-
-              {/* Bottom Section: High-Contrast White Pill CTA Button or Coming Soon notice */}
-              <div className="relative z-10 pt-2">
-                {isLive ? (
-                  <div
-                    className="w-full py-3.5 px-6 rounded-full bg-white text-slate-900 group-hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-md group-hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 group-hover:shadow-white/20"
-                  >
-                    <span>{getToolCtaLabel(tool, category.id)}</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                ) : (
-                  <div
-                    className="w-full py-3 px-6 rounded-full bg-black/25 text-white/80 font-mono text-[11px] font-semibold flex items-center justify-center select-none"
-                  >
-                    <span>Coming Soon • In Development</span>
-                  </div>
-                )}
-              </div>
-            </>
-          );
-
-          return isLive ? (
-            <a
-              key={tool.id}
-              href={tool.path}
-              className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[30px] sm:rounded-[34px] bg-gradient-to-br ${theme.gradient} border ${theme.border} min-h-[440px] sm:min-h-[460px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left cursor-pointer no-underline block`}
-            >
-              {cardContent}
-            </a>
-          ) : (
-            <div
-              key={tool.id}
-              className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[30px] sm:rounded-[34px] bg-gradient-to-br ${theme.gradient} border ${theme.border} min-h-[440px] sm:min-h-[460px] shadow-lg opacity-85 overflow-hidden text-left cursor-default select-none block`}
-            >
-              {cardContent}
-            </div>
-          );
-        })}
-      </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {filteredTools.length === 0 && (
         <div className="text-center py-12 bg-white rounded-2xl border border-slate-200 p-8 shadow-xs">

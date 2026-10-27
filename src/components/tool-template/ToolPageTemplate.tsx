@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { RotateCcw, Share2, MoreHorizontal, Check, ShieldCheck } from 'lucide-react';
 import { CalculationMode } from '../../stores/roasStore';
+import { Breadcrumbs } from '../common/Breadcrumbs';
+import { ALL_REGISTRY_TOOLS } from '../../lib/tools-registry';
 
 interface ToolPageTemplateProps {
   route: RouteDefinition;
@@ -44,37 +46,33 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
 }) => {
   const [showMobileMenu, setShowMobileMenu] = useState<boolean>(false);
 
-  const categoryMap: Record<string, { label: string; path: string }> = {
-    commerce: { label: 'E-Commerce & Shopify', path: '/category/ecommerce-shopify-calculators' },
-    core: { label: 'Marketing & Ads', path: '/category/marketing-advertising-calculators' },
-    platform: { label: 'E-Commerce & Shopify', path: '/category/ecommerce-shopify-calculators' },
-    guide: { label: 'Guides & Formulas', path: '/tools' },
-    everyday: { label: 'Everyday Calculators', path: '/category/everyday-calculators' },
-  };
-  const categoryInfo = categoryMap[route.category] || {
-    label: 'Marketing & Ads',
-    path: '/category/marketing-advertising-calculators',
-  };
+  const currentTool = ALL_REGISTRY_TOOLS.find(
+    (t) => t.slug === route.slug || t.id === route.slug
+  );
+  const categoryName = currentTool?.categoryName || 'Marketing & Advertising Calculators';
+  const categorySlug = currentTool?.categorySlug || 'marketing-advertising-calculators';
+  const toolDisplayName = currentTool?.name || route.shortTitle || route.h1 || 'Calculator';
 
   return (
-    <div className="w-full min-h-screen bg-[var(--bg)] relative flex flex-col text-[var(--ink)] font-sans antialiased selection:bg-[#FFC21A]/30 text-left">
-      {/* Sticky Mobile HUD (Obsidian Glass bar on <1024px) */}
+    <div className="w-full min-h-screen bg-slate-50 relative flex flex-col text-slate-900 font-sans antialiased selection:bg-blue-500/20 text-left">
+      {/* Sticky Mobile HUD */}
       {stickyHud}
 
-      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-6 pb-28 md:pb-12 flex-1 flex flex-col gap-4 sm:gap-6">
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 md:py-6 pb-20 md:pb-12 flex-1 flex flex-col gap-3 md:gap-5">
         {/* Title Row (Compact & Aligned: Breadcrumb + H1 on left, Actions on right) */}
-        <section className="flex items-center justify-between gap-3 pb-2.5 sm:pb-3 border-b border-[var(--line)]">
+        <section className="flex items-center justify-between gap-3 pb-2 sm:pb-3 border-b border-slate-200">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 mb-0.5">
-              <nav className="font-mono text-[11px] sm:text-[12px] text-[var(--ink-3)] truncate" aria-label="Breadcrumb">
-                <a href="/" className="hover:underline">Home</a> &gt; <a href={categoryInfo.path} className="hover:underline">{categoryInfo.label}</a> &gt; <span className="text-[var(--ink)] font-medium">{route.shortTitle || route.targetKeyword || 'ROAS Calculator'}</span>
-              </nav>
-            </div>
+            <Breadcrumbs
+              items={[
+                { label: categoryName, path: `/category/${categorySlug}` },
+                { label: toolDisplayName },
+              ]}
+              className="text-xs text-slate-500 mb-0.5 truncate"
+            />
 
-            <h1 className="font-display font-extrabold text-[19px] sm:text-[28px] lg:text-[32px] text-[var(--ink)] tracking-[-0.035em] leading-[1.05] truncate">
-              {route.shortTitle || (route.targetKeyword ? route.targetKeyword.replace(/ (Calculator|Online|Free|No Ads|No Signup)/gi, '').trim() : 'ROAS & Ad Profit')}{' '}
-              <span className="font-serif italic font-normal text-[var(--ink)]">Workbench.</span>
-              <span className="sr-only">: {route.h1 || 'Calculate Break-Even ROAS and Ad Profit'}</span>
+            <h1 className="font-sans font-bold tracking-tight text-slate-900 text-xl sm:text-2xl md:text-3xl leading-tight truncate">
+              {toolDisplayName}
+              <span className="sr-only">: {route.h1 || toolDisplayName}</span>
             </h1>
           </div>
 
@@ -82,14 +80,14 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           <div className="flex items-center gap-2 shrink-0">
             {/* Mode Toggle (Segmented Control matching Home) */}
             {showModeToggle && (
-              <div className="hidden sm:inline-flex p-1 rounded-full bg-white border border-[var(--line)] font-mono text-xs font-bold gap-1">
+              <div className="hidden sm:inline-flex p-1 rounded-full bg-white border border-slate-200 font-sans text-xs font-semibold gap-1">
                 <button
                   type="button"
                   onClick={() => onModeChange('unit-order')}
                   className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                     mode === 'unit-order'
-                      ? 'bg-[#111113] text-[#FFC21A]'
-                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {modeLabels.unit}
@@ -99,8 +97,8 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                   onClick={() => onModeChange('total-campaign')}
                   className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                     mode === 'total-campaign'
-                      ? 'bg-[#111113] text-[#FFC21A]'
-                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {modeLabels.campaign}
@@ -109,24 +107,24 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
             )}
 
             {/* Desktop Reset & Share */}
-            <div className="hidden sm:flex items-center gap-1.5 font-mono text-xs">
+            <div className="hidden sm:flex items-center gap-2">
               <button
                 type="button"
                 onClick={onReset}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)] hover:border-[var(--ink-2)] transition-all cursor-pointer font-semibold"
+                className="inline-flex items-center gap-1.5 bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 font-sans text-sm font-medium px-3.5 py-2 rounded-lg shadow-xs transition-all cursor-pointer"
                 title="Reset to defaults"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
                 <span>Reset</span>
               </button>
 
               <button
                 type="button"
                 onClick={onShare}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#111113] hover:bg-[#FFC21A] text-[#FFC21A] hover:text-[#14120A] border border-[#111113] hover:border-[#FFC21A] font-bold transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 font-sans text-sm font-medium px-3.5 py-2 rounded-lg shadow-xs transition-all cursor-pointer"
                 title="Copy shareable scenario link"
               >
-                {copiedLink ? <Check className="w-3.5 h-3.5 text-[#12B76A]" /> : <Share2 className="w-3.5 h-3.5" />}
+                {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5 text-slate-500" />}
                 <span>{copiedLink ? 'Link Copied!' : 'Share Scenario'}</span>
               </button>
             </div>
@@ -136,23 +134,23 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <button
                 type="button"
                 onClick={() => setShowMobileMenu(!showMobileMenu)}
-                className="w-9 h-9 rounded-full bg-white text-[var(--ink)] flex items-center justify-center border border-[var(--line)] cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-white text-slate-700 flex items-center justify-center border border-slate-300 shadow-xs cursor-pointer"
                 aria-label="More actions"
               >
                 <MoreHorizontal className="w-4 h-4" />
               </button>
 
               {showMobileMenu && (
-                <div className="absolute right-0 top-full mt-1.5 w-48 rounded-[16px] bg-white border border-[var(--line)] shadow-xl p-1.5 z-50 text-left text-xs font-mono animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute right-0 top-full mt-1.5 w-48 rounded-[14px] bg-white border border-slate-200 shadow-xl p-1.5 z-50 text-left text-sm font-sans animate-in fade-in zoom-in-95 duration-100">
                   <button
                     type="button"
                     onClick={() => {
                       onReset();
                       setShowMobileMenu(false);
                     }}
-                    className="w-full flex items-center gap-2 p-2 rounded-[10px] hover:bg-slate-50 text-[var(--ink)]"
+                    className="w-full flex items-center gap-2 p-2 rounded-[8px] hover:bg-slate-50 text-slate-700 font-medium"
                   >
-                    <RotateCcw className="w-3.5 h-3.5 text-[var(--ink-2)]" />
+                    <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
                     <span>Reset Defaults</span>
                   </button>
                   <button
@@ -161,9 +159,9 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                       onShare();
                       setShowMobileMenu(false);
                     }}
-                    className="w-full flex items-center gap-2 p-2 rounded-[10px] hover:bg-slate-50 text-[var(--ink)] font-bold text-[#FFC21A]"
+                    className="w-full flex items-center gap-2 p-2 rounded-[8px] hover:bg-slate-50 text-slate-700 font-medium"
                   >
-                    <Share2 className="w-3.5 h-3.5" />
+                    <Share2 className="w-3.5 h-3.5 text-slate-500" />
                     <span>Share Scenario</span>
                   </button>
                 </div>
@@ -225,9 +223,9 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
         {/* Sentinel boundary marking the end of calculator inputs and outputs (HUD disappears past this point) */}
         <div id="calculator-workbench-boundary" className="w-full h-px pointer-events-none" aria-hidden="true" />
 
-        {/* Recommended Tools Rail (Slim cards) */}
+        {/* Recommended Sibling Tools Rail (Slim cards) */}
         {recommendedRail && (
-          <section aria-label="Recommended Media Stack" className="w-full">
+          <section aria-label="Recommended Sibling Instruments" className="w-full">
             {recommendedRail}
           </section>
         )}
@@ -239,9 +237,9 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           </section>
         )}
 
-        {/* Related Tools Rail */}
+        {/* Related Sibling Tools Section */}
         {(relatedSection || seoContent) && (
-          <section aria-label="Related Calculators" className="w-full">
+          <section aria-label="Related Sibling Instruments" className="w-full">
             {relatedSection || seoContent}
           </section>
         )}

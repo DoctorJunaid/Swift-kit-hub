@@ -392,18 +392,7 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
-          {/* Theme Toggle (Sun / Moon) - visible on tablet/desktop; in drawer on phone */}
-          {onToggleTheme && (
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
-              aria-label="Toggle color theme"
-              className="hidden md:inline-flex min-w-[40px] min-h-[40px] items-center justify-center rounded-full bg-[#1B1B1F] border border-white/10 text-[#F3F2EE]/80 hover:text-[#FFC21A] hover:border-white/20 transition-colors cursor-pointer"
-            >
-              {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-            </button>
-          )}
+          {/* Theme Toggle disabled - 100% Light Mode enforced */}
 
           {/* Currency Selector Pill - visible on tablet/desktop */}
           <div ref={currRef} className="hidden md:block relative">

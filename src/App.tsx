@@ -121,17 +121,8 @@ export const App: React.FC = () => {
     return 'USD';
   });
 
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const saved = localStorage.getItem(THEME_STORAGE_KEY);
-        if (saved === 'dark' || saved === 'light') return saved;
-      } catch {
-        // ignore
-      }
-    }
-    return 'light';
-  });
+  // Force 100% pure light theme across the application
+  const theme = 'light';
 
   const [isProModalOpen, setIsProModalOpen] = useState<boolean>(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
@@ -163,17 +154,19 @@ export const App: React.FC = () => {
     setPinnedIds(updated);
   };
 
-  // Sync theme to document root
+  // Strictly enforce 100% light theme globally
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.theme = 'light';
+      document.documentElement.classList.remove('dark');
       try {
-        localStorage.setItem(THEME_STORAGE_KEY, theme);
+        localStorage.removeItem(THEME_STORAGE_KEY);
+        localStorage.removeItem('theme');
       } catch {
         // ignore
       }
     }
-  }, [theme]);
+  }, []);
 
   // Persist currency selection
   const handleCurrencyChange = (newCurrency: string) => {
@@ -379,8 +372,7 @@ export const App: React.FC = () => {
         onOpenProModal={() => setIsProModalOpen(true)}
         onOpenCommandPalette={handleOpenCommandPalette}
         onOpenCategorySheet={handleOpenCategorySheet}
-        theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        theme="light"
       />
 
       {/* Global Command Palette (⌘K / Ctrl+K / /) */}
@@ -388,8 +380,7 @@ export const App: React.FC = () => {
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}
         initialQuery={commandPaletteQuery}
-        theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        theme="light"
       />
 
       {/* Mobile & Tablet Category Bottom Sheet */}
