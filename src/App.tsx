@@ -78,6 +78,11 @@ import { UtmLinkBuilderPage } from './components/pages/UtmLinkBuilderPage';
 import { RegexTesterPage } from './components/pages/RegexTesterPage';
 import { CssBoxShadowPage } from './components/pages/CssBoxShadowPage';
 import { CssGradientPage } from './components/pages/CssGradientPage';
+import { CaptionCharacterCounterPage } from './components/pages/CaptionCharacterCounterPage';
+import { UrlSlugGeneratorPage } from './components/pages/UrlSlugGeneratorPage';
+import { ImageResizerPage } from './components/pages/ImageResizerPage';
+import { WebsiteStatusCheckerPage } from './components/pages/WebsiteStatusCheckerPage';
+import { EditPdfOnlinePage } from './components/pages/EditPdfOnlinePage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -696,6 +701,26 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'css-gradient-generator' ? (
         <main className="flex-1 w-full">
           <CssGradientPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'caption-character-counter' ? (
+        <main className="flex-1 w-full">
+          <CaptionCharacterCounterPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'url-slug-generator' ? (
+        <main className="flex-1 w-full">
+          <UrlSlugGeneratorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'image-resizer' ? (
+        <main className="flex-1 w-full">
+          <ImageResizerPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'website-status-checker' ? (
+        <main className="flex-1 w-full">
+          <WebsiteStatusCheckerPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'edit-pdf-online' ? (
+        <main className="flex-1 w-full">
+          <EditPdfOnlinePage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : isUniversalCalcPage ? (
         <main className="flex-1 w-full">

@@ -295,7 +295,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'edit-pdf-online',
         path: '/edit-pdf-online',
         description: 'Add text, signatures, highlights, and annotations directly in browser.',
-        status: 'coming-soon',
+        status: 'live',
         estimatedTime: 'Phase 3'
       },
       {
@@ -431,7 +431,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'utm-link-builder',
         path: '/utm-link-builder',
         description: 'Generate standardized tracking URLs with source, medium, and campaign parameters.',
-        status: 'coming-soon',
+        status: 'live',
         estimatedTime: 'Phase 4'
       },
       {
@@ -440,7 +440,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'website-status-checker',
         path: '/website-status-checker',
         description: 'Inspect redirect chains, HTTP status codes, and server response headers.',
-        status: 'coming-soon',
+        status: 'live',
         estimatedTime: 'Phase 4'
       }
     ]
@@ -472,7 +472,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'image-resizer',
         path: '/image-resizer',
         description: 'Resize images by pixel dimensions or percentages with aspect-ratio lock.',
-        status: 'coming-soon',
+        status: 'live',
         keywords: ['resize image', 'scale image', 'dimensions', 'crop photo'],
         estimatedTime: 'Phase 4'
       },
@@ -569,7 +569,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'unix-timestamp-converter',
         path: '/unix-timestamp-converter',
         description: 'Convert epoch seconds and milliseconds to human-readable dates in UTC and local.',
-        status: 'coming-soon',
+        status: 'live',
         estimatedTime: 'Phase 5'
       },
       {
@@ -644,7 +644,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'caption-character-counter',
         path: '/caption-character-counter',
         description: 'Count characters and preview cutoff limits for Instagram, TikTok, and X.',
-        status: 'coming-soon',
+        status: 'live',
         estimatedTime: 'Phase 5'
       },
       {
@@ -796,7 +796,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         slug: 'url-slug-generator',
         path: '/url-slug-generator',
         description: 'Convert headlines and titles into SEO-friendly, clean URL slugs.',
-        status: 'coming-soon',
+        status: 'live',
         estimatedTime: 'Phase 6'
       },
       {

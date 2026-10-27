@@ -3789,5 +3789,175 @@ export const ALL_ROUTES = [
       { question: "How do I use this gradient in Tailwind CSS?", answer: "You can copy the generated arbitrary background utility or use the standard linear-gradient string in your tailwind.config.js theme extension." },
       { question: "Are my color palettes stored or sent anywhere?", answer: "No. The entire visual canvas and CSS code compilation happens 100% locally in your browser memory." }
     ]
+  },
+
+  // 75. Caption Character Counter
+  {
+    slug: "caption-character-counter",
+    path: "/caption-character-counter",
+    title: "Caption Character Counter — Social Media Limits (Instagram, TikTok, X, LinkedIn)",
+    metaDescription: "Count caption characters, words, emojis, and hashtags with live cutoff preview alerts for Instagram, TikTok, X (Twitter), LinkedIn, and YouTube. Free and private.",
+    h1: "Caption Character Counter — Check Social Media Limits",
+    subtitle: "Real-time character counter and post preview for Instagram, TikTok, X, LinkedIn, and Threads. Detect truncated 'See More' cutoff points before you publish.",
+    targetKeyword: "caption character counter social media post limit instagram tiktok",
+    shortTitle: "Caption Counter",
+    badge: "Social Media • Cutoff Limits Preview • Emoji Byte Counter",
+    category: "social",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      productCost: 40,
+      adSpend: 30,
+      shippingCost: 5,
+      otherFees: 3,
+      unitsSold: 1
+    },
+    actionChecklist: [
+      { title: "Keep Instagram Feed Captions Under 125 Characters Before The Fold", metricImpact: "+35% Higher Full Read Rate", description: "Instagram truncates captions with a '...more' link after roughly 125 characters on mobile feeds; place your hook upfront." },
+      { title: "Optimize TikTok Descriptions for In-App SEO Search", metricImpact: "+2.4x Search Visibility", description: "TikTok allows up to 2,200 characters in descriptions; use relevant search keywords in natural sentences rather than hashtag stuffing." },
+      { title: "Limit LinkedIn Posts to 210 Characters Before Truncation", metricImpact: "Increases Click-Through on 'See More'", description: "The LinkedIn algorithm rewards posts that entice readers to click 'see more', signaling high reader interest." }
+    ],
+    faqs: [
+      { question: "What is the character limit for Instagram captions?", answer: "Instagram allows up to 2,200 characters per caption with a limit of 30 hashtags. However, captions are truncated after approximately 125 characters in the user feed." },
+      { question: "What is the character limit for TikTok captions?", answer: "TikTok allows up to 2,200 characters in post descriptions, allowing creators to write rich, searchable text." },
+      { question: "What is the character limit on X (formerly Twitter)?", answer: "Standard X accounts have a 280-character limit per post. Verified Premium subscribers can publish long-form posts up to 25,000 characters." },
+      { question: "Does an emoji count as one character or multiple characters?", answer: "In standard Unicode, emojis can occupy between 1 and 4 UTF-16 code units (or up to 7 characters for composite gender/skin tone combinations). Platforms like X and Instagram count most standard emojis as 2 characters." }
+    ]
+  },
+
+  // 76. URL Slug Generator
+  {
+    slug: "url-slug-generator",
+    path: "/url-slug-generator",
+    title: "URL Slug Generator — Clean, SEO-Friendly Permalinks from Text",
+    metaDescription: "Convert article titles, headlines, and strings into clean, SEO-friendly URL slugs. Automatically strip accents, special characters, and stop words. 100% private.",
+    h1: "URL Slug Generator — Convert Headlines to SEO Slugs",
+    subtitle: "Instantly transform titles into lowercase, hyphen-separated permalinks. Strip accents, remove stop words, and optimize URL structure for Google search crawlers.",
+    targetKeyword: "url slug generator free online seo permalink maker text to slug",
+    shortTitle: "URL Slug Generator",
+    badge: "SEO Tools • Accent Stripping • Stop Word Filter",
+    category: "seo",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      productCost: 40,
+      adSpend: 30,
+      shippingCost: 5,
+      otherFees: 3,
+      unitsSold: 1
+    },
+    actionChecklist: [
+      { title: "Keep URL Slugs Under 50 Characters for Clear SERP Snippets", metricImpact: "Prevents Mobile Truncation", description: "Shorter URLs are easier for users to read, remember, and share across social media and email." },
+      { title: "Remove Unnecessary Stop Words from Permalinks", metricImpact: "Concentrates Keyword Density", description: "Words like 'the', 'and', 'in', and 'of' dilute keyword focus; remove them to leave pure topical anchor terms." },
+      { title: "Always Use Hyphens (-) Instead of Underscores (_)", metricImpact: "Google Search Best Practice", description: "Google officially recommends hyphens to separate words in URL slugs, as underscores can be treated as compound words." }
+    ],
+    faqs: [
+      { question: "What is a URL slug?", answer: "A URL slug is the final, human-readable part of a URL that identifies a specific page or post (e.g., in swiftkithub.com/tools/case-converter, 'case-converter' is the slug)." },
+      { question: "Why are hyphens preferred over underscores in URL slugs?", answer: "Search engine algorithms like Google treat hyphens as natural word separators, whereas underscores concatenate terms (e.g. 'word_one' may be treated as 'wordone')." },
+      { question: "What are stop words in SEO?", answer: "Stop words are common grammatical connector words (a, the, in, of, on, at, with) that provide little search semantic value and can be safely omitted from URL slugs." },
+      { question: "Does this tool support international accented characters?", answer: "Yes! Accented characters (such as é, ü, ç, ñ) are normalized to their standard ASCII Latin equivalents (e, u, c, n)." }
+    ]
+  },
+
+  // 77. Batch Image Resizer
+  {
+    slug: "image-resizer",
+    path: "/image-resizer",
+    title: "Batch Image Resizer Online — Resize JPG, PNG & WebP Photos Free",
+    metaDescription: "Resize multiple images simultaneously in your browser. Set custom pixel widths/heights, lock aspect ratios, and export high-quality WebP, JPG, or PNG files with zero upload.",
+    h1: "Batch Image Resizer — Resize Photos Locally in Browser",
+    subtitle: "Scale individual or multiple photos by exact pixel dimensions or percentage ratios. Preserves aspect ratios with client-side HTML5 Canvas processing.",
+    targetKeyword: "batch image resizer online free photo scale aspect ratio lock client side",
+    shortTitle: "Image Resizer",
+    badge: "Image Suite • Multi-File Batch • 100% In-Browser Canvas",
+    category: "image",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      productCost: 40,
+      adSpend: 30,
+      shippingCost: 5,
+      otherFees: 3,
+      unitsSold: 1
+    },
+    actionChecklist: [
+      { title: "Lock Aspect Ratio When Resizing to Prevent Distortion", metricImpact: "Preserves Natural Geometry", description: "Scaling width and height independently causes unnatural image squishing; always preserve the original width-to-height ratio." },
+      { title: "Export Web Visuals at Max 1920px Width", metricImpact: "Speeds Up Page Load Times by 60%", description: "Standard modern screens display full-width banners at 1920px; larger raw camera images waste bandwidth." },
+      { title: "Convert to WebP Format on Download", metricImpact: "-30% Smaller File Size", description: "WebP provides superior lossy and lossless compression over legacy JPEG and PNG formats without noticeable quality degradation." }
+    ],
+    faqs: [
+      { question: "Are my photos uploaded to any remote server?", answer: "No. All resizing, aspect scaling, and format transcoding runs 100% inside your browser using the HTML5 Canvas 2D API. Your images never leave your device." },
+      { question: "Can I resize multiple images at the same time?", answer: "Yes! You can drop or select multiple JPG, PNG, or WebP images and scale them all uniformly in a single batch operation." },
+      { question: "What is aspect ratio locking?", answer: "Aspect ratio locking automatically calculates the corresponding height when you change the width (or vice versa), ensuring your image proportions remain natural without stretching." },
+      { question: "Does resizing decrease image quality?", answer: "Downscaling an image reduces pixel count to save file size. Our tool utilizes high-quality bicubic interpolation on HTML5 Canvas to retain sharpness." }
+    ]
+  },
+
+  // 78. Website HTTP Status Checker
+  {
+    slug: "website-status-checker",
+    path: "/website-status-checker",
+    title: "Website HTTP Status Checker & Response Inspector — Free Online Tool",
+    metaDescription: "Test website availability, HTTP status codes (200, 301, 302, 404, 500), response latency, and SSL connectivity directly in your browser. Free & instant.",
+    h1: "Website HTTP Status Checker — Check Server Response Codes",
+    subtitle: "Diagnose site reachability, latency times, and HTTP status code definitions. Understand redirect chains and server errors instantly.",
+    targetKeyword: "website status checker online http status code tester redirect checker",
+    shortTitle: "Status Checker",
+    badge: "Web Auditing • HTTP Status Codes • Latency Benchmarking",
+    category: "seo",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      productCost: 40,
+      adSpend: 30,
+      shippingCost: 5,
+      otherFees: 3,
+      unitsSold: 1
+    },
+    actionChecklist: [
+      { title: "Ensure All Canonical URLs Return HTTP 200 OK", metricImpact: "Eliminates Indexing Drop-Off", description: "Search engine crawlers require a direct 200 OK status to index and rank your landing pages without delay." },
+      { title: "Resolve 301 Redirect Chains to a Single Hop", metricImpact: "+18% Faster Crawl Speed", description: "Multiple cascading redirects waste crawler crawl budgets and add 200ms-600ms of unnecessary page load latency." },
+      { title: "Monitor 5xx Server Errors During Traffic Spikes", metricImpact: "Prevents Customer Churn", description: "HTTP 500/502/503 errors signal backend application crashes or proxy gateway timeouts that hurt SEO rankings." }
+    ],
+    faqs: [
+      { question: "What do HTTP status codes mean?", answer: "HTTP status codes are standard server response numbers: 2xx means success (e.g., 200 OK), 3xx means redirect (e.g., 301 Moved Permanently), 4xx means client error (e.g., 404 Not Found), and 5xx indicates a server error (e.g., 500 Internal Server Error)." },
+      { question: "What is the difference between a 301 and a 302 redirect?", answer: "A 301 redirect indicates that a page has moved permanently, transferring full SEO link equity (PageRank) to the target URL. A 302 redirect is temporary and does not pass permanent equity." },
+      { question: "Why does browser security block direct requests to some domains?", answer: "Modern browsers enforce CORS (Cross-Origin Resource Sharing) restrictions that prevent one website from inspecting private responses of another unless CORS headers are open." },
+      { question: "What is an acceptable server response time (TTFB)?", answer: "Google considers a Time to First Byte (TTFB) under 200 milliseconds to be good, while anything above 800 milliseconds is flagged as slow in Core Web Vitals audits." }
+    ]
+  },
+
+  // 79. Edit PDF Online
+  {
+    slug: "edit-pdf-online",
+    path: "/edit-pdf-online",
+    title: "Edit PDF Online Free — Add Text, Annotate & Draw Directly in Browser",
+    metaDescription: "Edit PDF documents online with zero file uploads. Add text, custom shapes, annotations, and page modifications 100% privately in your browser using client-side PDF engines.",
+    h1: "Edit PDF Online — Client-Side PDF Editor & Annotator",
+    subtitle: "Add custom text, annotations, watermarks, and page tweaks to your PDF documents. 100% private and processed locally in browser memory.",
+    targetKeyword: "edit pdf online free in browser add text annotate client side private",
+    shortTitle: "Edit PDF",
+    badge: "PDF Suite • 100% In-Browser Memory • Zero Uploads",
+    category: "pdf",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      productCost: 40,
+      adSpend: 30,
+      shippingCost: 5,
+      otherFees: 3,
+      unitsSold: 1
+    },
+    actionChecklist: [
+      { title: "Always Edit PDFs Client-Side for Complete Confidentiality", metricImpact: "Zero Data Leak Risk", description: "Uploading sensitive contracts, invoices, or identity documents to external cloud servers risks enterprise compliance violations." },
+      { title: "Standardize Font Sizes for Form Filling", metricImpact: "Clean Professional Layout", description: "Use 11pt-12pt Helvetica or Arial font sizing when overlaying text fields onto standardized PDF document forms." },
+      { title: "Export With Preserved Vector Quality", metricImpact: "Crisp Printing at 300 DPI", description: "Client-side PDF generators retain native vector font glyphs, ensuring text prints cleanly without pixelation." }
+    ],
+    faqs: [
+      { question: "Are my PDF files uploaded to a remote server?", answer: "No. All PDF reading, font overlaying, page rendering, and document saving happens 100% locally in your browser memory via pdf-lib. Your confidential data never leaves your computer." },
+      { question: "Can I add custom text to any page of my PDF?", answer: "Yes! You can specify page numbers, text content, font sizes, text colors, and exact (X, Y) pixel coordinates to overlay text anywhere on the document." },
+      { question: "Can I edit multi-page PDF documents?", answer: "Yes, our client-side editor loads multi-page documents and allows you to annotate or add overlays across any page." },
+      { question: "Is there a file size limit?", answer: "Since processing happens locally on your computer, there are no arbitrary upload limits. You can edit documents as large as your device memory allows." }
+    ]
   }
 ];
