@@ -3959,5 +3959,39 @@ export const ALL_ROUTES = [
       { question: "Can I edit multi-page PDF documents?", answer: "Yes, our client-side editor loads multi-page documents and allows you to annotate or add overlays across any page." },
       { question: "Is there a file size limit?", answer: "Since processing happens locally on your computer, there are no arbitrary upload limits. You can edit documents as large as your device memory allows." }
     ]
+  },
+
+  // 80. Steganography Image Vault
+  {
+    slug: "image-steganography",
+    path: "/image-steganography",
+    title: "Steganography Online — Hide Secret Text Invisibly Inside Images (AES-256)",
+    metaDescription: "Encode and conceal encrypted secret text invisibly inside PNG image pixels using LSB steganography and PBKDF2/AES-GCM WebCrypto. 100% private in-browser tool.",
+    h1: "Steganography Image Vault — Hide Secret Text in Images",
+    subtitle: "Conceal encrypted text messages and passwords invisibly inside PNG photos using Least Significant Bit (LSB) steganography and WebCrypto AES-GCM encryption.",
+    targetKeyword: "steganography online hide text in image secret message png lsb webcrypto aes",
+    shortTitle: "Steganography Vault",
+    badge: "Cybersecurity Suite • LSB Pixel Manipulation • AES-GCM WebCrypto",
+    category: "image",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      productCost: 40,
+      adSpend: 30,
+      shippingCost: 5,
+      otherFees: 3,
+      unitsSold: 1
+    },
+    actionChecklist: [
+      { title: "Always Export and Transmit Steganographic Images as PNG Format", metricImpact: "Guarantees 100% Data Integrity", description: "Lossy compression algorithms like JPEG alter pixel color values, destroying hidden LSB binary payloads; lossless PNG preserves exact RGB values." },
+      { title: "Enable AES-256 Encryption Passwords on Sensitive Secret Payloads", metricImpact: "Military-Grade Defense in Depth", description: "Even if an adversary suspects steganography and extracts the bitstream, the payload remains cryptographically unreadable without the PBKDF2 password." },
+      { title: "Use High-Resolution Cover Photos for Large Message Payloads", metricImpact: "Increases Concealment Capacity", description: "Each pixel holds 3 bits of data (1 bit per RGB channel); a 1920x1080 photo can invisibly store up to 777 Kilobytes of encrypted text." }
+    ],
+    faqs: [
+      { question: "What is Least Significant Bit (LSB) image steganography?", answer: "LSB steganography is a technique that replaces the least significant bit (the 8th bit) of color values (Red, Green, Blue) in image pixels with bits from your secret message. Because altering the lowest bit shifts color luminance by less than 0.4%, the visual change is imperceptible to the human eye." },
+      { question: "Why does JPEG compression ruin hidden messages?", answer: "JPEG uses lossy discrete cosine transform (DCT) compression and chroma subsampling, which deliberately approximates and alters raw pixel values to save file size. This alters pixel bit values and corrupts the hidden binary message. Always use PNG format." },
+      { question: "Is the hidden message encrypted?", answer: "Yes! If you supply a passphrase, this tool derives an AES-256-GCM key using PBKDF2 (100,000 iterations of SHA-256) and a cryptographically secure random salt directly via your browser's native WebCrypto API before embedding." },
+      { question: "Does this tool upload my photos or secret text to any server?", answer: "No. The entire pixel manipulation, WebCrypto encryption, and bit-level encoding happens 100% inside your browser's local memory. Zero bytes are ever transmitted over the network." }
+    ]
   }
 ];

@@ -83,6 +83,7 @@ import { UrlSlugGeneratorPage } from './components/pages/UrlSlugGeneratorPage';
 import { ImageResizerPage } from './components/pages/ImageResizerPage';
 import { WebsiteStatusCheckerPage } from './components/pages/WebsiteStatusCheckerPage';
 import { EditPdfOnlinePage } from './components/pages/EditPdfOnlinePage';
+import { ImageSteganographyPage } from './components/pages/ImageSteganographyPage';
 import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
@@ -721,6 +722,10 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'edit-pdf-online' ? (
         <main className="flex-1 w-full">
           <EditPdfOnlinePage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'image-steganography' ? (
+        <main className="flex-1 w-full">
+          <ImageSteganographyPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : isUniversalCalcPage ? (
         <main className="flex-1 w-full">

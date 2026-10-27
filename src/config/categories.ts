@@ -522,6 +522,16 @@ export const CATEGORIES: CategoryDefinition[] = [
           'crop image 16:9 online',
           'social media image crop no login'
         ]
+      },
+      {
+        id: 'image-steganography',
+        name: 'Steganography Image Vault',
+        slug: 'image-steganography',
+        path: '/image-steganography',
+        description: 'Hide encrypted secret messages and payloads invisibly inside PNG image pixels.',
+        status: 'live',
+        badge: 'Viral Security Tool',
+        category: 'image-media-tools'
       }
     ]
   },
