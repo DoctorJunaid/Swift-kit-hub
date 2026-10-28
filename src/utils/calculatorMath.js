@@ -1185,7 +1185,7 @@ export function calculateDateDifferenceMetrics({
 /**
  * 5. Universal Unit Converter Engine
  */
-const UNIT_FACTORS = {
+export const UNIT_FACTORS = {
   length: {
     base: 'm',
     rates: {

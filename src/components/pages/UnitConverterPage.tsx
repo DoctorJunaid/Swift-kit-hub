@@ -4,9 +4,10 @@ import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
-import { calculateUnitConversion } from '../../utils/calculatorMath';
+import { calculateUnitConversion, UNIT_FACTORS } from '../../utils/calculatorMath';
 import {
-  ArrowLeftRight,
+  ArrowUpDown,
+  ChevronsUpDown,
   Ruler,
   Scale,
   Thermometer,
@@ -19,7 +20,6 @@ import {
   Wind,
   Zap,
   FlaskConical,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -61,38 +61,38 @@ const CATEGORIES: CategoryConfig[] = [
     id: 'length',
     name: 'Length',
     icon: Ruler,
-    defaultFrom: 'km',
-    defaultTo: 'mile',
+    defaultFrom: 'm',
+    defaultTo: 'cm',
     units: [
-      { id: 'km',   label: 'Kilometers (km)',   symbol: 'km' },
-      { id: 'mile', label: 'Miles (mi)',        symbol: 'mi' },
-      { id: 'm',    label: 'Meters (m)',        symbol: 'm'  },
-      { id: 'cm',   label: 'Centimeters (cm)',  symbol: 'cm' },
-      { id: 'mm',   label: 'Millimeters (mm)',  symbol: 'mm' },
-      { id: 'inch', label: 'Inches (in)',       symbol: 'in' },
-      { id: 'foot', label: 'Feet (ft)',         symbol: 'ft' },
-      { id: 'yard', label: 'Yards (yd)',        symbol: 'yd' },
+      { id: 'm',    label: 'Metre (m)',         symbol: 'm'  },
+      { id: 'cm',   label: 'Centimetre (cm)',   symbol: 'cm' },
+      { id: 'mm',   label: 'Millimetre (mm)',   symbol: 'mm' },
+      { id: 'km',   label: 'Kilometre (km)',    symbol: 'km' },
+      { id: 'inch', label: 'Inch (in)',         symbol: 'in' },
+      { id: 'foot', label: 'Foot (ft)',         symbol: 'ft' },
+      { id: 'yard', label: 'Yard (yd)',         symbol: 'yd' },
+      { id: 'mile', label: 'Mile (mi)',         symbol: 'mi' },
     ],
   },
   {
     id: 'weight',
-    name: 'Weight',
+    name: 'Weight / Mass',
     icon: Scale,
     defaultFrom: 'kg',
     defaultTo: 'lb',
     units: [
-      { id: 'kg',    label: 'Kilograms (kg)',  symbol: 'kg' },
-      { id: 'lb',    label: 'Pounds (lb)',     symbol: 'lb' },
-      { id: 'g',     label: 'Grams (g)',       symbol: 'g'  },
-      { id: 'mg',    label: 'Milligrams (mg)', symbol: 'mg' },
-      { id: 'oz',    label: 'Ounces (oz)',     symbol: 'oz' },
-      { id: 'ton',   label: 'Metric Ton (t)',  symbol: 't'  },
-      { id: 'stone', label: 'Stone (st)',      symbol: 'st' },
+      { id: 'kg',    label: 'Kilogram (kg)',     symbol: 'kg' },
+      { id: 'lb',    label: 'Pound (lb)',        symbol: 'lb' },
+      { id: 'g',     label: 'Gram (g)',          symbol: 'g'  },
+      { id: 'mg',    label: 'Milligram (mg)',    symbol: 'mg' },
+      { id: 'oz',    label: 'Ounce (oz)',        symbol: 'oz' },
+      { id: 'ton',   label: 'Metric Ton (t)',    symbol: 't'  },
+      { id: 'stone', label: 'Stone (st)',        symbol: 'st' },
     ],
   },
   {
     id: 'temperature',
-    name: 'Temp',
+    name: 'Temperature',
     icon: Thermometer,
     defaultFrom: 'C',
     defaultTo: 'F',
@@ -109,16 +109,16 @@ const CATEGORIES: CategoryConfig[] = [
     defaultFrom: 'm2',
     defaultTo: 'ft2',
     units: [
-      { id: 'm2',      label: 'Sq. Meters (m²)',      symbol: 'm²'   },
-      { id: 'ft2',     label: 'Sq. Feet (ft²)',        symbol: 'ft²'  },
-      { id: 'km2',     label: 'Sq. Kilometers (km²)',  symbol: 'km²'  },
-      { id: 'mi2',     label: 'Sq. Miles (mi²)',       symbol: 'mi²'  },
-      { id: 'acre',    label: 'Acres (ac)',           symbol: 'ac'   },
-      { id: 'hectare', label: 'Hectares (ha)',        symbol: 'ha'   },
-      { id: 'yd2',     label: 'Sq. Yards (yd²)',       symbol: 'yd²'  },
-      { id: 'in2',     label: 'Sq. Inches (in²)',      symbol: 'in²'  },
-      { id: 'cm2',     label: 'Sq. Centimeters (cm²)', symbol: 'cm²'  },
-      { id: 'mm2',     label: 'Sq. Millimeters (mm²)', symbol: 'mm²'  },
+      { id: 'm2',      label: 'Square Metre (m²)',     symbol: 'm²'   },
+      { id: 'ft2',     label: 'Square Foot (ft²)',      symbol: 'ft²'  },
+      { id: 'km2',     label: 'Square Kilometre (km²)', symbol: 'km²'  },
+      { id: 'mi2',     label: 'Square Mile (mi²)',      symbol: 'mi²'  },
+      { id: 'acre',    label: 'Acre (ac)',             symbol: 'ac'   },
+      { id: 'hectare', label: 'Hectare (ha)',          symbol: 'ha'   },
+      { id: 'yd2',     label: 'Square Yard (yd²)',      symbol: 'yd²'  },
+      { id: 'in2',     label: 'Square Inch (in²)',      symbol: 'in²'  },
+      { id: 'cm2',     label: 'Square Centimetre (cm²)',symbol: 'cm²'  },
+      { id: 'mm2',     label: 'Square Millimetre (mm²)',symbol: 'mm²'  },
     ],
   },
   {
@@ -128,28 +128,28 @@ const CATEGORIES: CategoryConfig[] = [
     defaultFrom: 'l',
     defaultTo: 'gallon',
     units: [
-      { id: 'l',      label: 'Liters (L)',         symbol: 'L'    },
-      { id: 'gallon', label: 'Gallons US (gal)',   symbol: 'gal'  },
-      { id: 'ml',     label: 'Milliliters (ml)',    symbol: 'ml'   },
-      { id: 'floz',   label: 'Fl. Ounces (fl oz)', symbol: 'fl oz'},
-      { id: 'cup',    label: 'Cups (cup)',         symbol: 'cup'  },
-      { id: 'pint',   label: 'Pints (pt)',         symbol: 'pt'   },
-      { id: 'quart',  label: 'Quarts (qt)',        symbol: 'qt'   },
+      { id: 'l',      label: 'Litre (L)',           symbol: 'L'    },
+      { id: 'gallon', label: 'Gallon US (gal)',     symbol: 'gal'  },
+      { id: 'ml',     label: 'Millilitre (ml)',     symbol: 'ml'   },
+      { id: 'floz',   label: 'Fluid Ounce (fl oz)', symbol: 'fl oz'},
+      { id: 'cup',    label: 'Cup (cup)',           symbol: 'cup'  },
+      { id: 'pint',   label: 'Pint (pt)',           symbol: 'pt'   },
+      { id: 'quart',  label: 'Quart (qt)',          symbol: 'qt'   },
     ],
   },
   {
     id: 'digital',
-    name: 'Storage',
+    name: 'Digital Storage',
     icon: HardDrive,
     defaultFrom: 'GB',
-    defaultTo: 'TB',
+    defaultTo: 'MB',
     units: [
-      { id: 'GB', label: 'Gigabytes (GB)', symbol: 'GB' },
-      { id: 'TB', label: 'Terabytes (TB)', symbol: 'TB' },
-      { id: 'MB', label: 'Megabytes (MB)', symbol: 'MB' },
-      { id: 'KB', label: 'Kilobytes (KB)', symbol: 'KB' },
-      { id: 'B',  label: 'Bytes (B)',     symbol: 'B'  },
-      { id: 'PB', label: 'Petabytes (PB)', symbol: 'PB' },
+      { id: 'GB', label: 'Gigabyte (GB)', symbol: 'GB' },
+      { id: 'MB', label: 'Megabyte (MB)', symbol: 'MB' },
+      { id: 'TB', label: 'Terabyte (TB)', symbol: 'TB' },
+      { id: 'KB', label: 'Kilobyte (KB)', symbol: 'KB' },
+      { id: 'B',  label: 'Byte (B)',     symbol: 'B'  },
+      { id: 'PB', label: 'Petabyte (PB)', symbol: 'PB' },
     ],
   },
   {
@@ -159,10 +159,10 @@ const CATEGORIES: CategoryConfig[] = [
     defaultFrom: 'mph',
     defaultTo: 'km/h',
     units: [
-      { id: 'mph',   label: 'Miles per hr (mph)', symbol: 'mph'  },
-      { id: 'km/h',  label: 'km per hour (km/h)', symbol: 'km/h' },
-      { id: 'm/s',   label: 'Meters/sec (m/s)',   symbol: 'm/s'  },
-      { id: 'knots', label: 'Knots (kn)',         symbol: 'kn'   },
+      { id: 'mph',   label: 'Miles per hour (mph)',   symbol: 'mph'  },
+      { id: 'km/h',  label: 'Kilometres per hour (km/h)', symbol: 'km/h' },
+      { id: 'm/s',   label: 'Metres per second (m/s)',symbol: 'm/s'  },
+      { id: 'knots', label: 'Knot (kn)',              symbol: 'kn'   },
     ],
   },
   {
@@ -172,14 +172,14 @@ const CATEGORIES: CategoryConfig[] = [
     defaultFrom: 'hr',
     defaultTo: 'min',
     units: [
-      { id: 'hr',    label: 'Hours (hr)',        symbol: 'hr'  },
-      { id: 'min',   label: 'Minutes (min)',      symbol: 'min' },
-      { id: 's',     label: 'Seconds (s)',       symbol: 's'   },
-      { id: 'day',   label: 'Days (d)',          symbol: 'd'   },
-      { id: 'week',  label: 'Weeks (wk)',        symbol: 'wk'  },
-      { id: 'month', label: 'Months (mo)',       symbol: 'mo'  },
-      { id: 'year',  label: 'Years (yr)',        symbol: 'yr'  },
-      { id: 'ms',    label: 'Milliseconds (ms)', symbol: 'ms'  },
+      { id: 'hr',    label: 'Hour (hr)',        symbol: 'hr'  },
+      { id: 'min',   label: 'Minute (min)',      symbol: 'min' },
+      { id: 's',     label: 'Second (s)',       symbol: 's'   },
+      { id: 'day',   label: 'Day (d)',          symbol: 'd'   },
+      { id: 'week',  label: 'Week (wk)',        symbol: 'wk'  },
+      { id: 'month', label: 'Month (mo)',       symbol: 'mo'  },
+      { id: 'year',  label: 'Year (yr)',        symbol: 'yr'  },
+      { id: 'ms',    label: 'Millisecond (ms)', symbol: 'ms'  },
     ],
   },
   {
@@ -189,14 +189,14 @@ const CATEGORIES: CategoryConfig[] = [
     defaultFrom: 'psi',
     defaultTo: 'bar',
     units: [
-      { id: 'psi',  label: 'PSI (psi)',         symbol: 'psi'  },
-      { id: 'bar',  label: 'Bar (bar)',         symbol: 'bar'  },
-      { id: 'atm',  label: 'Atmosphere (atm)',  symbol: 'atm'  },
-      { id: 'kpa',  label: 'Kilopascal (kPa)',  symbol: 'kPa'  },
-      { id: 'pa',   label: 'Pascals (Pa)',      symbol: 'Pa'   },
-      { id: 'mpa',  label: 'Megapascal (MPa)',  symbol: 'MPa'  },
-      { id: 'mmhg', label: 'mmHg (mm Hg)',      symbol: 'mmHg' },
-      { id: 'inhg', label: 'inHg (in Hg)',      symbol: 'inHg' },
+      { id: 'psi',  label: 'Pound-force per sq in (psi)', symbol: 'psi'  },
+      { id: 'bar',  label: 'Bar (bar)',                   symbol: 'bar'  },
+      { id: 'atm',  label: 'Standard atmosphere (atm)',   symbol: 'atm'  },
+      { id: 'kpa',  label: 'Kilopascal (kPa)',            symbol: 'kPa'  },
+      { id: 'pa',   label: 'Pascal (Pa)',                 symbol: 'Pa'   },
+      { id: 'mpa',  label: 'Megapascal (MPa)',            symbol: 'MPa'  },
+      { id: 'mmhg', label: 'Millimetre of mercury (mmHg)',symbol: 'mmHg' },
+      { id: 'inhg', label: 'Inch of mercury (inHg)',      symbol: 'inHg' },
     ],
   },
   {
@@ -206,15 +206,15 @@ const CATEGORIES: CategoryConfig[] = [
     defaultFrom: 'kcal',
     defaultTo: 'kj',
     units: [
-      { id: 'kcal', label: 'Kilocalories (kcal)', symbol: 'kcal' },
-      { id: 'kj',   label: 'Kilojoules (kJ)',   symbol: 'kJ'   },
-      { id: 'j',    label: 'Joules (J)',        symbol: 'J'    },
-      { id: 'cal',  label: 'Calories (cal)',    symbol: 'cal'  },
-      { id: 'wh',   label: 'Watt-hours (Wh)',   symbol: 'Wh'   },
-      { id: 'kwh',  label: 'Kilowatt-hr (kWh)', symbol: 'kWh'  },
-      { id: 'btu',  label: 'BTU (BTU)',         symbol: 'BTU'  },
-      { id: 'ftlb', label: 'Foot-pounds (ft·lb)', symbol: 'ft·lb'},
-      { id: 'ev',   label: 'Electronvolts (eV)', symbol: 'eV'   },
+      { id: 'kcal', label: 'Kilocalorie (kcal)', symbol: 'kcal' },
+      { id: 'kj',   label: 'Kilojoule (kJ)',     symbol: 'kJ'   },
+      { id: 'j',    label: 'Joule (J)',          symbol: 'J'    },
+      { id: 'cal',  label: 'Calorie (cal)',      symbol: 'cal'  },
+      { id: 'wh',   label: 'Watt-hour (Wh)',     symbol: 'Wh'   },
+      { id: 'kwh',  label: 'Kilowatt-hour (kWh)',symbol: 'kWh'  },
+      { id: 'btu',  label: 'British thermal unit (BTU)', symbol: 'BTU' },
+      { id: 'ftlb', label: 'Foot-pound (ft·lb)', symbol: 'ft·lb'},
+      { id: 'ev',   label: 'Electronvolt (eV)',  symbol: 'eV'   },
     ],
   },
 ];
@@ -229,20 +229,21 @@ interface UnitPreset {
 }
 
 const UNIT_PRESETS: UnitPreset[] = [
-  { id: '5k-run',       name: '5K → mi',        category: 'length',      value: 5,    fromUnit: 'km',  toUnit: 'mile'   },
-  { id: 'highway-speed',name: '65 mph → km/h',   category: 'speed',       value: 65,   fromUnit: 'mph', toUnit: 'km/h'   },
-  { id: 'body-temp',    name: '98.6°F → °C',     category: 'temperature', value: 98.6, fromUnit: 'F',   toUnit: 'C'      },
-  { id: 'baking-flour', name: '500 g → lb',      category: 'weight',      value: 500,  fromUnit: 'g',   toUnit: 'lb'     },
-  { id: 'cloud-drive',  name: '1 TB → GB',       category: 'digital',     value: 1,    fromUnit: 'TB',  toUnit: 'GB'     },
+  { id: '1m-cm',        name: '1 m → cm',        category: 'length',      value: 1,    fromUnit: 'm',   toUnit: 'cm'   },
+  { id: '5k-run',       name: '5 km → mi',       category: 'length',      value: 5,    fromUnit: 'km',  toUnit: 'mile' },
+  { id: 'highway-speed',name: '65 mph → km/h',   category: 'speed',       value: 65,   fromUnit: 'mph', toUnit: 'km/h' },
+  { id: 'body-temp',    name: '98.6°F → °C',     category: 'temperature', value: 98.6, fromUnit: 'F',   toUnit: 'C'    },
+  { id: 'baking-flour', name: '500 g → lb',      category: 'weight',      value: 500,  fromUnit: 'g',   toUnit: 'lb'   },
+  { id: 'cloud-drive',  name: '1 TB → GB',       category: 'digital',     value: 1,    fromUnit: 'TB',  toUnit: 'GB'   },
 ];
 
 function formatUnitValue(val: number, precision: number): string {
   if (val === 0) return '0';
   const abs = Math.abs(val);
   if (abs >= 1e12 || (abs < 1e-4 && abs > 0)) {
-    return val.toExponential(3);
+    return val.toExponential(4);
   }
-  const maxDec = precision === 0 ? 6 : precision;
+  const maxDec = precision === 0 ? 8 : precision;
   return val.toLocaleString('en-US', {
     maximumFractionDigits: maxDec,
     minimumFractionDigits: 0,
@@ -254,10 +255,10 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
   currencySymbol = '$',
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<UnitCategory>('length');
-  const [fromValue, setFromValue]   = useState<string>('10');
-  const [toValue, setToValue]       = useState<string>('');
-  const [fromUnit, setFromUnit]     = useState<string>('km');
-  const [toUnit, setToUnit]         = useState<string>('mile');
+  const [fromValue, setFromValue]   = useState<string>('1');
+  const [toValue, setToValue]       = useState<string>('100');
+  const [fromUnit, setFromUnit]     = useState<string>('m');
+  const [toUnit, setToUnit]         = useState<string>('cm');
   const [precision, setPrecision]   = useState<number>(4);
   const [copiedValue, setCopiedValue]       = useState(false);
   const [copiedEquation, setCopiedEquation] = useState(false);
@@ -265,13 +266,12 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
   const lastEditedRef = useRef<'from' | 'to'>('from');
 
   const categoryScrollRef = useRef<HTMLDivElement>(null);
-  const presetScrollRef = useRef<HTMLDivElement>(null);
 
   const currentCatConfig = CATEGORIES.find((c) => c.id === selectedCategory) || CATEGORIES[0];
 
   const scrollContainer = (ref: React.RefObject<HTMLDivElement>, direction: 'left' | 'right') => {
     if (ref.current) {
-      const scrollAmount = direction === 'left' ? -130 : 130;
+      const scrollAmount = direction === 'left' ? -120 : 120;
       ref.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
   };
@@ -319,7 +319,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
     }
   }, [fromUnit, toUnit, selectedCategory, precision]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // When switching categories, ALWAYS set fromUnit to unit 0 and toUnit to unit 1
+  // When switching categories, cleanly initialize From & To defaults
   const handleCategoryChange = (cat: UnitCategory) => {
     const cfg = CATEGORIES.find((c) => c.id === cat) || CATEGORIES[0];
     setSelectedCategory(cat);
@@ -327,21 +327,25 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
     const secondaryUnit = cfg.units[1]?.id || cfg.defaultTo;
     setFromUnit(primaryUnit);
     setToUnit(secondaryUnit);
-    setFromValue('10');
+    setFromValue('1');
     lastEditedRef.current = 'from';
+
+    const res = calculateUnitConversion({ category: cat, value: 1, fromUnit: primaryUnit, toUnit: secondaryUnit });
+    const p = precision === 0 ? 8 : precision;
+    setToValue(String(Number(res.result.toFixed(p))));
   };
 
-  // Swap From and To units cleanly
+  // Swap From and To units with tactile feedback
   const handleSwapUnits = () => {
     const newFrom = toUnit;
     const newTo = fromUnit;
     setFromUnit(newFrom);
     setToUnit(newTo);
-    setFromValue(toValue || '0');
+    setFromValue(toValue || '1');
     lastEditedRef.current = 'from';
   };
 
-  // If user selects fromUnit that equals toUnit, automatically swap toUnit to previous fromUnit
+  // Auto-swap guard when user picks matching fromUnit
   const handleFromUnitChange = (newFrom: string) => {
     lastEditedRef.current = 'from';
     if (newFrom === toUnit) {
@@ -350,7 +354,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
     setFromUnit(newFrom);
   };
 
-  // If user selects toUnit that equals fromUnit, automatically swap fromUnit to previous toUnit
+  // Auto-swap guard when user picks matching toUnit
   const handleToUnitChange = (newTo: string) => {
     lastEditedRef.current = 'from';
     if (newTo === fromUnit) {
@@ -360,7 +364,6 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
   };
 
   const handleApplyPreset = (p: UnitPreset) => {
-    const cfg = CATEGORIES.find((c) => c.id === p.category) || CATEGORIES[0];
     setSelectedCategory(p.category);
     setFromUnit(p.fromUnit);
     setToUnit(p.toUnit);
@@ -378,11 +381,31 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
   const numFrom = parseFloat(fromValue) || 0;
   const liveMetrics = calculateUnitConversion({ category: selectedCategory, value: numFrom, fromUnit, toUnit });
   const displayResult = toValue !== '' ? toValue : '—';
-  const formulaStr = liveMetrics.formula;
 
   const fromSymbol = currentCatConfig.units.find((u) => u.id === fromUnit)?.symbol || fromUnit;
   const toSymbol   = currentCatConfig.units.find((u) => u.id === toUnit)?.symbol   || toUnit;
   const equationStr = `${fromValue || '0'} ${fromSymbol} = ${displayResult} ${toSymbol}`;
+
+  // Google-style natural formula description
+  const getFormulaDescription = () => {
+    if (selectedCategory === 'temperature') {
+      if (fromUnit === 'C' && toUnit === 'F') return '(°C × 9/5) + 32 = °F';
+      if (fromUnit === 'F' && toUnit === 'C') return '(°F − 32) × 5/9 = °C';
+      if (fromUnit === 'C' && toUnit === 'K') return '°C + 273.15 = K';
+      if (fromUnit === 'K' && toUnit === 'C') return 'K − 273.15 = °C';
+      return `${fromValue || '0'}°${fromSymbol} = ${displayResult}°${toSymbol}`;
+    }
+    const catFactors = UNIT_FACTORS[selectedCategory]?.rates;
+    if (!catFactors) return liveMetrics.formula;
+    const fromRate = catFactors[fromUnit] || 1;
+    const toRate = catFactors[toUnit] || 1;
+    const factor = fromRate / toRate;
+    if (factor === 1) return `1 ${fromSymbol} = 1 ${toSymbol}`;
+    const formattedFactor = formatUnitValue(factor, 6);
+    return `multiply the ${currentCatConfig.name.toLowerCase()} value by ${formattedFactor} (1 ${fromSymbol} = ${formattedFactor} ${toSymbol})`;
+  };
+
+  const formulaStr = getFormulaDescription();
 
   const copyText = (text: string, setter: (v: boolean) => void) => {
     navigator.clipboard?.writeText(text).catch(() => {});
@@ -390,54 +413,40 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
     setTimeout(() => setter(false), 2000);
   };
 
-  // ── DESKTOP QUICK PRESETS ROW (Hidden on Mobile) ──
-  const presetRow = (
-    <div className="hidden md:flex w-full items-center gap-2 pb-2.5 border-b border-slate-200">
-      <span className="text-xs font-sans font-bold uppercase tracking-[0.06em] text-slate-500 shrink-0">
-        Quick Presets:
-      </span>
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-0.5 flex-1 min-w-0">
-        {UNIT_PRESETS.map((p) => {
-          const isSelected =
-            p.category === selectedCategory &&
-            p.fromUnit === fromUnit &&
-            p.toUnit === toUnit &&
-            p.value === parseFloat(fromValue);
-
-          return (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => handleApplyPreset(p)}
-              className={`inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full font-sans text-xs font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap ${
-                isSelected
-                  ? 'bg-amber-400 text-slate-950 font-bold border border-amber-500 shadow-2xs'
-                  : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-300'
-              }`}
-            >
-              {p.name}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-
-  // ── LEFT PANEL: FAST BIDIRECTIONAL CONVERTER CARD ─────────────────────────
+  // ── LEFT PANEL: GOOGLE-INSPIRED UNIVERSAL CONVERTER CARD ─────────────────
   const inputsPanel = (
-    <div className="w-full h-full p-3.5 sm:p-5 md:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col gap-2.5 sm:gap-4 text-left">
-      {/* Category Selection: Mobile Carousel with tactile Left/Right arrows; 5x2 Grid on Desktop */}
-      <div>
-        {/* Mobile Horizontal Carousel (<768px) with Left/Right arrows */}
-        <div className="flex md:hidden items-center gap-1.5 w-full">
+    <div className="w-full h-full p-4 sm:p-5 md:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col gap-3.5 sm:gap-4 text-left">
+      {/* Category Selection: Google-style Selector Dropdown + Apple Micro-Pill Carousel */}
+      <div className="flex flex-col gap-2">
+        {/* Google-style full width Category Dropdown */}
+        <div className="relative w-full">
+          <select
+            value={selectedCategory}
+            onChange={(e) => handleCategoryChange(e.target.value as UnitCategory)}
+            aria-label="Measurement Category"
+            className="w-full h-11 pl-3.5 pr-10 rounded-xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200 hover:border-slate-300 focus:outline-none focus:border-amber-400 focus:ring-4 focus:ring-amber-400/15 font-sans text-sm font-semibold text-slate-800 transition-all appearance-none cursor-pointer truncate shadow-2xs"
+          >
+            {CATEGORIES.map((c) => (
+              <option key={c.id} value={c.id} className="bg-white text-slate-900 font-medium">
+                {c.name} ({c.units.length} units)
+              </option>
+            ))}
+          </select>
+          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
+            <ChevronsUpDown className="w-4 h-4 stroke-[2.2]" />
+          </div>
+        </div>
+
+        {/* Tactile Horizontal Category Pills with Smooth Scroll Arrows */}
+        <div className="flex items-center gap-1.5 w-full">
           <button
             type="button"
             onClick={() => scrollContainer(categoryScrollRef, 'left')}
-            className="w-7 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 border border-slate-300 shadow-2xs cursor-pointer transition-colors"
+            className="w-6 h-7 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center shrink-0 border border-slate-200 transition-colors cursor-pointer"
             title="Scroll categories left"
             aria-label="Previous categories"
           >
-            <ChevronLeft size={16} className="stroke-[2.5]" />
+            <ChevronLeft size={14} className="stroke-[2.5]" />
           </button>
 
           <div
@@ -452,13 +461,13 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
                   key={cat.id}
                   type="button"
                   onClick={() => handleCategoryChange(cat.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer transition-all ${
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer transition-all active:scale-95 ${
                     isCatSelected
-                      ? 'bg-amber-400 text-slate-950 font-bold border border-amber-500 shadow-xs'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
+                      ? 'bg-amber-400 text-slate-950 font-bold border border-amber-500 shadow-2xs'
+                      : 'bg-slate-100/80 hover:bg-slate-200/80 text-slate-600 border border-slate-200/80'
                   }`}
                 >
-                  <Icon size={13} className="shrink-0" />
+                  <Icon size={12} className="shrink-0" />
                   <span>{cat.name}</span>
                 </button>
               );
@@ -468,219 +477,174 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
           <button
             type="button"
             onClick={() => scrollContainer(categoryScrollRef, 'right')}
-            className="w-7 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 border border-slate-300 shadow-2xs cursor-pointer transition-colors"
+            className="w-6 h-7 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center shrink-0 border border-slate-200 transition-colors cursor-pointer"
             title="Scroll categories right"
             aria-label="Next categories"
           >
-            <ChevronRight size={16} className="stroke-[2.5]" />
+            <ChevronRight size={14} className="stroke-[2.5]" />
           </button>
-        </div>
-
-        {/* Desktop 5-Column Grid (>=768px) */}
-        <div className="hidden md:grid grid-cols-5 gap-1.5">
-          {CATEGORIES.map((cat) => {
-            const Icon = cat.icon;
-            const isCatSelected = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                title={cat.name}
-                onClick={() => handleCategoryChange(cat.id)}
-                className={`py-2 px-2 text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-                  isCatSelected
-                    ? 'bg-amber-400 text-slate-950 font-bold border border-amber-500 shadow-xs'
-                    : 'bg-slate-100 hover:bg-slate-200/70 text-slate-700 border border-slate-200'
-                }`}
-              >
-                <Icon size={14} className="shrink-0" />
-                <span className="font-sans text-[11px] leading-none">{cat.name}</span>
-              </button>
-            );
-          })}
         </div>
       </div>
 
-      {/* FROM Unit and Value (Enhanced dropdown with prominent arrow & yellow border) */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="from-value" className="font-sans text-[11px] sm:text-xs font-bold text-slate-700 uppercase tracking-wide">
-          From Unit &amp; Value
-        </label>
-        <div className="grid grid-cols-12 gap-2 items-center">
+      {/* Conversion Row 1: FROM Value & Unit */}
+      <div className="grid grid-cols-12 gap-2 sm:gap-2.5 items-center">
+        <div className="col-span-5 relative">
           <input
             id="from-value"
             type="number"
             inputMode="decimal"
             value={fromValue}
             onChange={(e) => handleFromChange(e.target.value)}
-            className="col-span-5 h-11 px-3.5 rounded-xl bg-white border-2 border-slate-300 hover:border-slate-400 font-sans tabular-nums text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-400/25 transition-all shadow-2xs"
+            className="w-full h-12 px-3.5 rounded-xl bg-white border border-slate-300 hover:border-slate-400 focus:outline-none focus:border-amber-400 focus:ring-4 focus:ring-amber-400/15 font-sans tabular-nums text-base sm:text-lg font-semibold text-slate-900 transition-all shadow-2xs"
             placeholder="0"
+            aria-label="Value to convert"
           />
-          <div className="relative col-span-7">
-            <select
-              value={fromUnit}
-              onChange={(e) => handleFromUnitChange(e.target.value)}
-              className="w-full h-11 pl-3.5 pr-11 rounded-xl bg-amber-100/80 hover:bg-amber-100 border-2 border-amber-400 hover:border-amber-500 font-sans text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-400/30 transition-all appearance-none cursor-pointer truncate shadow-2xs"
-            >
-              {currentCatConfig.units.map((u) => (
-                <option key={u.id} value={u.id} className="bg-white text-slate-900 font-medium">{u.label}</option>
-              ))}
-            </select>
-            <div className="pointer-events-none absolute inset-y-0 right-1.5 flex items-center pr-0.5">
-              <div className="w-7 h-7 rounded-lg bg-amber-200 border border-amber-300 flex items-center justify-center text-amber-950 shadow-2xs">
-                <ChevronDown className="w-4 h-4 stroke-[3]" />
-              </div>
-            </div>
+        </div>
+
+        <div className="relative col-span-7">
+          <select
+            value={fromUnit}
+            onChange={(e) => handleFromUnitChange(e.target.value)}
+            aria-label="Unit to convert from"
+            className="w-full h-12 pl-3.5 pr-10 rounded-xl bg-slate-50/80 hover:bg-slate-100/80 border border-slate-300 hover:border-slate-400 font-sans text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-400 focus:ring-4 focus:ring-amber-400/15 transition-all appearance-none cursor-pointer truncate shadow-2xs"
+          >
+            {currentCatConfig.units.map((u) => (
+              <option key={u.id} value={u.id} className="bg-white text-slate-900 font-medium">
+                {u.label}
+              </option>
+            ))}
+          </select>
+          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
+            <ChevronsUpDown className="w-4 h-4 stroke-[2.2]" />
           </div>
         </div>
       </div>
 
-      {/* Compact Tactile Swap Button with Horizontal Divider Lines */}
+      {/* Tactile Center Swap Divider */}
       <div className="flex items-center gap-2 my-0.5 sm:my-1">
         <hr className="flex-1 border-slate-200" />
         <button
           type="button"
           onClick={handleSwapUnits}
           title="Swap units [S]"
-          className="w-8 h-8 rounded-full bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-600 border border-slate-300 hover:border-amber-400 flex items-center justify-center shadow-2xs transition-all cursor-pointer shrink-0"
+          className="group w-8 h-8 rounded-full bg-white hover:bg-amber-50 text-slate-500 hover:text-amber-700 border border-slate-200 hover:border-amber-300 flex items-center justify-center shadow-2xs transition-all duration-200 cursor-pointer active:scale-95 shrink-0"
+          aria-label="Swap from and to units"
         >
-          <ArrowLeftRight size={13} />
+          <ArrowUpDown className="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-180" />
         </button>
         <hr className="flex-1 border-slate-200" />
       </div>
 
-      {/* TO Unit and Value (Enhanced dropdown with prominent arrow & yellow border) */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="to-value" className="font-sans text-[11px] sm:text-xs font-bold text-slate-700 uppercase tracking-wide">
-          To Unit (Reverse Editable)
-        </label>
-        <div className="grid grid-cols-12 gap-2 items-center">
+      {/* Conversion Row 2: TO Value & Unit (Reverse Editable) */}
+      <div className="grid grid-cols-12 gap-2 sm:gap-2.5 items-center">
+        <div className="col-span-5 relative">
           <input
             id="to-value"
             type="number"
             inputMode="decimal"
             value={toValue}
             onChange={(e) => handleToChange(e.target.value)}
-            className="col-span-5 h-11 px-3.5 rounded-xl bg-white border-2 border-slate-300 hover:border-slate-400 font-sans tabular-nums text-sm font-bold text-slate-900 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-400/25 transition-all shadow-2xs"
+            className="w-full h-12 px-3.5 rounded-xl bg-white border border-slate-300 hover:border-slate-400 focus:outline-none focus:border-amber-400 focus:ring-4 focus:ring-amber-400/15 font-sans tabular-nums text-base sm:text-lg font-bold text-slate-900 transition-all shadow-2xs"
             placeholder="Result"
+            aria-label="Converted value"
           />
-          <div className="relative col-span-7">
-            <select
-              value={toUnit}
-              onChange={(e) => handleToUnitChange(e.target.value)}
-              className="w-full h-11 pl-3.5 pr-11 rounded-xl bg-amber-100/80 hover:bg-amber-100 border-2 border-amber-400 hover:border-amber-500 font-sans text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-400/30 transition-all appearance-none cursor-pointer truncate shadow-2xs"
-            >
-              {currentCatConfig.units.map((u) => (
-                <option key={u.id} value={u.id} className="bg-white text-slate-900 font-medium">{u.label}</option>
-              ))}
-            </select>
-            <div className="pointer-events-none absolute inset-y-0 right-1.5 flex items-center pr-0.5">
-              <div className="w-7 h-7 rounded-lg bg-amber-200 border border-amber-300 flex items-center justify-center text-amber-950 shadow-2xs">
-                <ChevronDown className="w-4 h-4 stroke-[3]" />
-              </div>
-            </div>
+        </div>
+
+        <div className="relative col-span-7">
+          <select
+            value={toUnit}
+            onChange={(e) => handleToUnitChange(e.target.value)}
+            aria-label="Unit to convert to"
+            className="w-full h-12 pl-3.5 pr-10 rounded-xl bg-slate-50/80 hover:bg-slate-100/80 border border-slate-300 hover:border-slate-400 font-sans text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-400 focus:ring-4 focus:ring-amber-400/15 transition-all appearance-none cursor-pointer truncate shadow-2xs"
+          >
+            {currentCatConfig.units.map((u) => (
+              <option key={u.id} value={u.id} className="bg-white text-slate-900 font-medium">
+                {u.label}
+              </option>
+            ))}
+          </select>
+          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
+            <ChevronsUpDown className="w-4 h-4 stroke-[2.2]" />
           </div>
         </div>
       </div>
 
-      {/* MOBILE INLINE RESULT & COPY BAR (Visible only on <768px right under inputs) */}
-      <div className="md:hidden flex items-center justify-between gap-2 pt-1">
-        <div className="flex-1 min-w-0 bg-amber-50 text-amber-900 border border-amber-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold truncate">
-          {formulaStr}
+      {/* Google-Style Formula Bar & Quick ASMR Copy Button */}
+      <div className="flex items-center justify-between gap-2 pt-1">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
+          <span className="shrink-0 px-2 py-0.5 rounded-md bg-amber-100/90 text-amber-950 border border-amber-200/90 text-[11px] font-bold tracking-wide uppercase">
+            Formula
+          </span>
+          <span className="font-sans text-xs sm:text-sm font-medium text-slate-700 truncate" title={formulaStr}>
+            {formulaStr}
+          </span>
         </div>
+
         <button
           type="button"
           onClick={() => copyText(displayResult !== '—' ? displayResult : '0', setCopiedValue)}
-          className="bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-bold py-1.5 px-3 rounded-lg flex items-center gap-1.5 shadow-xs shrink-0 cursor-pointer transition-all border border-amber-500"
+          className="shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-amber-400 hover:bg-amber-500 active:scale-95 text-slate-950 font-sans text-xs font-bold transition-all shadow-2xs border border-amber-500 cursor-pointer"
+          title="Copy converted value"
         >
-          {copiedValue ? <Check size={13} className="text-slate-950" /> : <Copy size={13} />}
+          {copiedValue ? <Check size={13} className="stroke-[3]" /> : <Copy size={13} />}
           <span>{copiedValue ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
 
-      {/* MOBILE QUICK PRESETS CAROUSEL WITH ARROWS (<768px below inputs) */}
-      <div className="md:hidden flex items-center gap-1.5 w-full pt-1">
-        <span className="text-[10px] font-bold uppercase text-slate-400 shrink-0">Quick:</span>
-        <button
-          type="button"
-          onClick={() => scrollContainer(presetScrollRef, 'left')}
-          className="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 border border-slate-200 cursor-pointer"
-          aria-label="Previous presets"
-        >
-          <ChevronLeft size={13} className="stroke-[2.5]" />
-        </button>
-
-        <div
-          ref={presetScrollRef}
-          className="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-0.5"
-        >
-          {UNIT_PRESETS.map((p) => {
-            const isSelected =
-              p.category === selectedCategory &&
-              p.fromUnit === fromUnit &&
-              p.toUnit === toUnit &&
-              p.value === parseFloat(fromValue);
-
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => handleApplyPreset(p)}
-                className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-full font-sans text-[11px] font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap ${
-                  isSelected
-                    ? 'bg-amber-400 text-slate-950 font-bold border border-amber-500 shadow-2xs'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
-                }`}
-              >
-                {p.name}
-              </button>
-            );
-          })}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => scrollContainer(presetScrollRef, 'right')}
-          className="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 border border-slate-200 cursor-pointer"
-          aria-label="Next presets"
-        >
-          <ChevronRight size={13} className="stroke-[2.5]" />
-        </button>
+      {/* Subtle Quick Presets Chips */}
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth pt-0.5">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0">Presets:</span>
+        {UNIT_PRESETS.map((p) => {
+          const isSelected =
+            p.category === selectedCategory &&
+            p.fromUnit === fromUnit &&
+            p.toUnit === toUnit &&
+            p.value === parseFloat(fromValue);
+          return (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => handleApplyPreset(p)}
+              className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-full font-sans text-[11px] font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap active:scale-95 ${
+                isSelected
+                  ? 'bg-amber-400 text-slate-950 font-bold border border-amber-500 shadow-2xs'
+                  : 'bg-slate-50 hover:bg-amber-50/70 text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-amber-300'
+              }`}
+            >
+              {p.name}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Standard footer */}
-      <div className="mt-auto pt-2.5 border-t border-slate-200 flex items-center justify-between font-sans text-[11px] text-slate-500">
+      {/* Minimal Footer Note */}
+      <div className="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between font-sans text-[11px] text-slate-400">
         <span>
-          Standard:{' '}
-          <strong className="text-slate-800 font-semibold">
-            {selectedCategory === 'digital' ? 'Binary (1024)' : 'International SI'}
-          </strong>
+          Standard: <strong className="text-slate-700 font-semibold">{selectedCategory === 'digital' ? 'Binary (1024)' : 'International SI'}</strong>
         </span>
         <span>
-          Engine:{' '}
-          <strong className="text-amber-600 font-semibold">100% Client-Side</strong>
+          Engine: <strong className="text-amber-700 font-semibold">100% Client-Side Private</strong>
         </span>
       </div>
     </div>
   );
 
-  // ── RIGHT PANEL: RESULT CARD & ALL-UNITS COMPARISON ───────────────────────
+  // ── RIGHT PANEL: RESULT HERO & LIVE ALL-UNITS MATRIX ───────────────────────
   const resultPanel = (
-    <div className="w-full h-full p-3.5 sm:p-5 md:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col gap-3.5 text-left">
-
-      {/* Clean High-Contrast Light Result Card */}
-      <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
+    <div className="w-full h-full p-4 sm:p-5 md:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col gap-3.5 text-left">
+      {/* Clean Light Result Hero Card */}
+      <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-4 sm:p-5 shadow-2xs">
         <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="text-slate-600 font-sans text-xs font-bold tracking-[0.06em] uppercase">
+          <span className="text-slate-500 font-sans text-xs font-bold tracking-[0.06em] uppercase">
             CONVERTED RESULT
           </span>
-          <span className="text-slate-700 bg-amber-100/70 border border-amber-300 px-2.5 py-1 rounded-md text-[13px] font-semibold tabular-nums">
+          <span className="text-slate-700 bg-amber-100/70 border border-amber-200/80 px-2.5 py-0.5 rounded-md text-xs font-semibold tabular-nums">
             {fromValue || '0'} {fromSymbol}
           </span>
         </div>
 
         <div className="flex items-baseline gap-1 sm:gap-2 mb-1.5">
-          <span className="text-slate-900 text-3xl sm:text-[42px] font-extrabold leading-[1.1] tabular-nums tracking-tight truncate">
+          <span className="text-slate-900 text-3xl sm:text-[44px] font-extrabold leading-none tabular-nums tracking-tight truncate">
             {displayResult}
           </span>
           <span className="text-amber-600 text-xl sm:text-2xl font-bold ml-2 shrink-0">
@@ -688,7 +652,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
           </span>
         </div>
 
-        <div className="bg-amber-50 text-amber-900 border border-amber-200 px-3 py-1.5 rounded-lg text-xs font-semibold inline-block mt-1">
+        <div className="bg-amber-50/90 text-amber-950 border border-amber-200/80 px-2.5 py-1 rounded-md text-xs font-medium inline-block mt-1">
           {formulaStr}
         </div>
       </div>
@@ -698,34 +662,34 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
         <button
           type="button"
           onClick={() => copyText(displayResult !== '—' ? displayResult : '0', setCopiedValue)}
-          className="bg-amber-400 hover:bg-amber-500 text-slate-950 font-sans font-bold text-xs sm:text-sm py-2 px-3 sm:px-4 rounded-xl shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all border border-amber-500"
+          className="bg-amber-400 hover:bg-amber-500 text-slate-950 font-sans font-bold text-xs sm:text-sm py-2 px-3 sm:px-4 rounded-xl shadow-2xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 border border-amber-500"
         >
-          {copiedValue ? <Check size={15} className="text-slate-950" /> : <Copy size={15} />}
+          {copiedValue ? <Check size={15} className="text-slate-950 stroke-[3]" /> : <Copy size={15} />}
           <span>{copiedValue ? 'Copied!' : 'Copy Value'}</span>
         </button>
 
         <button
           type="button"
           onClick={() => copyText(equationStr, setCopiedEquation)}
-          className="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-sans font-semibold text-xs sm:text-sm py-2 px-3 sm:px-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all shadow-xs"
+          className="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-sans font-semibold text-xs sm:text-sm py-2 px-3 sm:px-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 shadow-2xs"
         >
-          {copiedEquation ? <Check size={15} className="text-amber-600" /> : <Copy size={15} />}
+          {copiedEquation ? <Check size={15} className="text-amber-600 stroke-[3]" /> : <Copy size={15} />}
           <span>{copiedEquation ? 'Copied!' : 'Copy Equation'}</span>
         </button>
       </div>
 
-      {/* Compact Horizontal Decimal Precision Row */}
-      <div className="flex items-center justify-between py-1 px-1 border-b border-slate-200">
-        <span className="font-sans text-xs font-semibold text-slate-600 uppercase tracking-wide">
+      {/* Decimal Precision Segmented Switcher */}
+      <div className="flex items-center justify-between py-1 px-1 border-b border-slate-100">
+        <span className="font-sans text-xs font-semibold text-slate-500 uppercase tracking-wide">
           Decimal Precision
         </span>
-        <div className="inline-flex rounded-lg border border-slate-300 p-0.5 bg-slate-100 gap-0.5">
+        <div className="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100 gap-0.5">
           {[2, 4, 6, 8, 0].map((p) => (
             <button
               key={p}
               type="button"
               onClick={() => setPrecision(p)}
-              className={`px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-md transition-all cursor-pointer active:scale-95 ${
                 precision === p
                   ? 'bg-amber-400 text-slate-950 font-bold shadow-2xs'
                   : 'text-slate-600 hover:bg-slate-200/70 font-medium'
@@ -737,13 +701,13 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
         </div>
       </div>
 
-      {/* All Equivalent Units Card (Directly in Right Column Above Fold) */}
+      {/* Live All-Units Equivalence Grid */}
       <div className="flex flex-col gap-1.5 pt-1 flex-1">
         <div className="flex items-center justify-between">
           <span className="font-sans text-xs font-bold uppercase tracking-wider text-slate-800">
             ALL {currentCatConfig.name.toUpperCase()} CONVERSIONS FOR {fromValue || '0'} {fromSymbol.toUpperCase()}
           </span>
-          <span className="font-sans text-[11px] text-slate-500 hidden sm:inline">
+          <span className="font-sans text-[11px] text-slate-400 hidden sm:inline">
             Click row to select target
           </span>
         </div>
@@ -770,7 +734,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
                 className={`flex items-center justify-between p-2 rounded-xl border transition-all cursor-pointer ${
                   isTarget
                     ? 'bg-amber-50 border-amber-300 shadow-2xs'
-                    : 'bg-slate-50 hover:bg-slate-100 border-slate-200'
+                    : 'bg-slate-50/70 hover:bg-amber-50/40 hover:border-amber-200 border-slate-200/80'
                 }`}
                 title={`Convert to ${u.label}`}
               >
@@ -797,7 +761,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
                     title={`Copy ${formatted}`}
                     aria-label={`Copy value in ${u.label}`}
                   >
-                    {isRowCopied ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
+                    {isRowCopied ? <Check size={12} className="text-emerald-600 stroke-[3]" /> : <Copy size={12} />}
                   </button>
                 </div>
               </div>
@@ -887,7 +851,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
       copiedLink={copiedValue}
       showModeToggle={false}
       stickyHud={undefined}
-      presetRow={presetRow}
+      presetRow={undefined}
       inputsPanel={inputsPanel}
       resultPanel={resultPanel}
       recommendedRail={<RecommendedToolsRail />}
