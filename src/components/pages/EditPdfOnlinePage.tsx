@@ -479,13 +479,13 @@ function assembleLineAdaptive(lineItems: any[], resolvedFontMap: Record<string, 
   };
 }
 
-// Automated 4-Point Canvas Eyedropper: Samples real background pixels around text
+// Automated Robust Canvas Eyedropper: Samples perimeter pixels and computes the median color
 function sampleCanvasBgColor(
   canvas: HTMLCanvasElement,
   pdfX: number,
-  pdfY: number,
+  pdfY: number, // baseline
   pdfW: number,
-  pdfH: number,
+  fontSize: number,
   pageW: number,
   pageH: number
 ): string {
@@ -494,16 +494,23 @@ function sampleCanvasBgColor(
     if (!ctx) return '#FFFFFF';
 
     const scale = canvas.width / pageW;
-    const canvasX = pdfX * scale;
-    const canvasY = (pageH - pdfY - pdfH) * scale;
-    const canvasW = pdfW * scale;
-    const canvasH = pdfH * scale;
+    const ascent = fontSize * 0.85;
+    const descent = fontSize * 0.25;
 
+    // Accurate bounding box on canvas
+    const canvasX = Math.round(pdfX * scale);
+    const canvasY = Math.round((pageH - (pdfY + ascent)) * scale);
+    const canvasW = Math.round(pdfW * scale);
+    const canvasH = Math.round((ascent + descent) * scale);
+
+    // Perimeter sample points safely outside the text bounding box (left, right, corners)
     const samplePoints = [
-      { x: canvasX + canvasW * 0.5, y: Math.max(1, canvasY - 3) },
-      { x: canvasX + canvasW * 0.5, y: Math.min(canvas.height - 2, canvasY + canvasH + 3) },
-      { x: Math.max(1, canvasX - 3), y: canvasY + canvasH * 0.5 },
-      { x: Math.min(canvas.width - 2, canvasX + canvasW + 3), y: canvasY + canvasH * 0.5 },
+      { x: Math.max(1, canvasX - 6), y: Math.max(1, canvasY - 4) }, // top-left
+      { x: Math.min(canvas.width - 2, canvasX + canvasW + 6), y: Math.max(1, canvasY - 4) }, // top-right
+      { x: Math.max(1, canvasX - 6), y: Math.min(canvas.height - 2, canvasY + canvasH + 4) }, // bottom-left
+      { x: Math.min(canvas.width - 2, canvasX + canvasW + 6), y: Math.min(canvas.height - 2, canvasY + canvasH + 4) }, // bottom-right
+      { x: Math.max(1, canvasX - 8), y: Math.min(canvas.height - 2, canvasY + canvasH * 0.5) }, // left side
+      { x: Math.min(canvas.width - 2, canvasX + canvasW + 8), y: Math.min(canvas.height - 2, canvasY + canvasH * 0.5) }, // right side
     ];
 
     const colors: { r: number; g: number; b: number }[] = [];
@@ -516,13 +523,23 @@ function sampleCanvasBgColor(
 
     if (colors.length === 0) return '#FFFFFF';
 
-    const avgR = Math.round(colors.reduce((acc, c) => acc + c.r, 0) / colors.length);
-    const avgG = Math.round(colors.reduce((acc, c) => acc + c.g, 0) / colors.length);
-    const avgB = Math.round(colors.reduce((acc, c) => acc + c.b, 0) / colors.length);
+    // Compute MEDIAN for R, G, and B to eliminate outlier ink pixels completely!
+    const sortedR = colors.map((c) => c.r).sort((a, b) => a - b);
+    const sortedG = colors.map((c) => c.g).sort((a, b) => a - b);
+    const sortedB = colors.map((c) => c.b).sort((a, b) => a - b);
+
+    const medR = sortedR[Math.floor(sortedR.length / 2)];
+    const medG = sortedG[Math.floor(sortedG.length / 2)];
+    const medB = sortedB[Math.floor(sortedB.length / 2)];
+
+    // If near pure white (> 242 on all channels), snap to pure #FFFFFF
+    if (medR >= 242 && medG >= 242 && medB >= 242) {
+      return '#FFFFFF';
+    }
 
     return (
       '#' +
-      [avgR, avgG, avgB]
+      [medR, medG, medB]
         .map((x) => x.toString(16).padStart(2, '0'))
         .join('')
         .toUpperCase()
@@ -536,9 +553,9 @@ function sampleCanvasBgColor(
 function sampleCanvasTextColor(
   canvas: HTMLCanvasElement,
   pdfX: number,
-  pdfY: number,
+  pdfY: number, // baseline
   pdfW: number,
-  pdfH: number,
+  fontSize: number,
   pageW: number,
   pageH: number,
   bgHex: string
@@ -548,10 +565,13 @@ function sampleCanvasTextColor(
     if (!ctx) return '#1D1D1F';
 
     const scale = canvas.width / pageW;
+    const ascent = fontSize * 0.85;
+    const descent = fontSize * 0.25;
+
     const canvasX = Math.round(pdfX * scale);
-    const canvasY = Math.round((pageH - pdfY - pdfH) * scale);
+    const canvasY = Math.round((pageH - (pdfY + ascent)) * scale);
     const canvasW = Math.round(pdfW * scale);
-    const canvasH = Math.round(pdfH * scale);
+    const canvasH = Math.round((ascent + descent) * scale);
 
     if (canvasW <= 0 || canvasH <= 0) return '#1D1D1F';
 
@@ -561,11 +581,11 @@ function sampleCanvasTextColor(
     const bgG = parseInt(cleanBg.substring(2, 4), 16) || 255;
     const bgB = parseInt(cleanBg.substring(4, 6), 16) || 255;
 
-    // Sample inside bounding box (sample inner region to avoid edge boundaries)
-    const innerX = Math.max(0, Math.round(canvasX + canvasW * 0.05));
-    const innerY = Math.max(0, Math.round(canvasY + canvasH * 0.05));
-    const innerW = Math.max(1, Math.min(canvas.width - innerX, Math.round(canvasW * 0.9)));
-    const innerH = Math.max(1, Math.min(canvas.height - innerY, Math.round(canvasH * 0.9)));
+    // Read inner region of the text line
+    const innerX = Math.max(0, canvasX);
+    const innerY = Math.max(0, canvasY);
+    const innerW = Math.max(1, Math.min(canvas.width - innerX, canvasW));
+    const innerH = Math.max(1, Math.min(canvas.height - innerY, canvasH));
 
     const imgData = ctx.getImageData(innerX, innerY, innerW, innerH).data;
 
@@ -721,6 +741,12 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       const thumbs: string[] = [];
       const allBlocks: DetectedTextBlock[] = [];
 
+      if (pdf.numPages > 0) {
+        const firstPage = await pdf.getPage(1);
+        const vp1 = firstPage.getViewport({ scale: 1.0 });
+        setPageDimensions({ width: vp1.width, height: vp1.height });
+      }
+
       for (let p = 1; p <= pdf.numPages; p++) {
         const page = await pdf.getPage(p);
         const viewport = page.getViewport({ scale: 1.5 });
@@ -793,13 +819,17 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
             const assembled = assembleLineAdaptive(lineItems, resolvedFontMap);
             if (!assembled.text) return;
 
+            const ascent = assembled.fontSize * 0.85;
+            const descent = assembled.fontSize * 0.25;
+            const lineBoxHeight = ascent + descent;
+
             // Sample underlying background color using the high-DPI rendered canvas
             const sampledBg = sampleCanvasBgColor(
               canvas,
               assembled.xPt,
               assembled.yPt,
               assembled.widthPt,
-              assembled.heightPt,
+              assembled.fontSize,
               unscaledViewport.width,
               unscaledViewport.height
             );
@@ -810,17 +840,17 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               assembled.xPt,
               assembled.yPt,
               assembled.widthPt,
-              assembled.heightPt,
+              assembled.fontSize,
               unscaledViewport.width,
               unscaledViewport.height,
               sampledBg
             );
 
             const xPercent = (assembled.xPt / unscaledViewport.width) * 100;
-            const topPt = unscaledViewport.height - assembled.yPt - assembled.heightPt * 0.85;
+            const topPt = unscaledViewport.height - (assembled.yPt + ascent);
             const yPercent = (topPt / unscaledViewport.height) * 100;
             const widthPercent = (assembled.widthPt / unscaledViewport.width) * 100;
-            const heightPercent = (assembled.heightPt / unscaledViewport.height) * 100;
+            const heightPercent = (lineBoxHeight / unscaledViewport.height) * 100;
 
             allBlocks.push({
               id: `block-${p - 1}-${lineIdx}-${Date.now()}`,
@@ -836,7 +866,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               xPt: assembled.xPt,
               yPt: assembled.yPt,
               widthPt: assembled.widthPt,
-              heightPt: assembled.heightPt,
+              heightPt: lineBoxHeight,
               isEdited: false,
               color: sampledTextColor,
               originalColor: sampledTextColor,
@@ -1149,12 +1179,14 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
           const safeText = sanitizeForPdf(block.currentText);
           const textWidth = font.widthOfTextAtSize(safeText, fontSize);
           const maskWidth = Math.max(block.widthPt + 4, textWidth + 6);
+          const ascent = fontSize * 0.85;
+          const descent = fontSize * 0.25;
 
           targetPage.drawRectangle({
             x: Math.max(0, block.xPt - 2),
-            y: Math.max(0, block.yPt - fontSize * 0.32),
+            y: Math.max(0, block.yPt - descent),
             width: maskWidth,
-            height: fontSize * 1.36,
+            height: ascent + descent,
             color: rgb(bgR, bgG, bgB),
           });
 
@@ -1940,7 +1972,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               }
             }}
             style={{
-              width: `${pageDimensions.width * zoom * 0.9}px`,
+              width: `${pageDimensions.width * zoom}px`,
               maxWidth: '100%',
               aspectRatio: `${pageDimensions.width} / ${pageDimensions.height}`,
             }}
@@ -2008,11 +2040,14 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                         backgroundColor: block.bgColor || '#FFFFFF',
                         fontWeight: block.isBold ? 700 : 400,
                         fontStyle: block.isItalic ? 'italic' : 'normal',
-                        lineHeight: 1.1,
+                        lineHeight: 1.15,
                         minWidth: '100%',
                         width: 'max-content',
+                        height: '100%',
+                        display: 'flex',
+                        alignItems: 'center',
                       }}
-                      className="h-full flex items-center whitespace-nowrap z-10"
+                      className="whitespace-nowrap z-10"
                     >
                       {block.currentText}
                     </div>
