@@ -5,6 +5,7 @@ import { GuideAccordion } from '../tool-template/GuideAccordion';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+import fontkit from '@pdf-lib/fontkit';
 import {
   FileText,
   Upload,
@@ -48,7 +49,8 @@ interface DetectedTextBlock {
   isEdited: boolean;
   color: string; // text ink color
   bgColor: string; // sampled underlying background color (e.g. #1B51FF for blue header)
-  fontFamily: 'Helvetica' | 'Times' | 'Courier';
+  fontFamily: string; // resolved font family (e.g. "Roboto", "Helvetica", "Times New Roman")
+  fontCategory: 'sans' | 'serif' | 'mono';
   isBold: boolean;
   isItalic: boolean;
 }
@@ -126,13 +128,147 @@ function sanitizeForPdf(text: string): string {
 interface AssembledLine {
   text: string;
   fontSize: number;
-  fontFamily: 'Helvetica' | 'Times' | 'Courier';
+  fontFamily: string;
+  fontCategory: 'sans' | 'serif' | 'mono';
   isBold: boolean;
   isItalic: boolean;
   xPt: number;
   yPt: number;
   widthPt: number;
   heightPt: number;
+}
+
+// Injected Google Fonts tracker to prevent duplicate downloads
+const loadedWebFonts = new Set<string>();
+
+export function loadGoogleFont(family: string) {
+  if (typeof document === 'undefined' || !family) return;
+  const clean = family.trim();
+  const standardSystemFonts = [
+    'helvetica',
+    'arial',
+    'times new roman',
+    'times',
+    'courier',
+    'courier new',
+    'georgia',
+    'verdana',
+    'system-ui',
+    'sans-serif',
+    'serif',
+    'monospace',
+  ];
+  if (standardSystemFonts.includes(clean.toLowerCase()) || loadedWebFonts.has(clean.toLowerCase())) {
+    return;
+  }
+  loadedWebFonts.add(clean.toLowerCase());
+  try {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(clean)}:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap`;
+    document.head.appendChild(link);
+  } catch (e) {
+    console.warn('Could not load web font:', clean);
+  }
+}
+
+// In-memory cache for downloaded TrueType font bytes for pdf-lib embedding
+const fontBytesCache = new Map<string, ArrayBuffer>();
+
+async function getFontBytes(family: string, isBold: boolean, isItalic: boolean): Promise<ArrayBuffer | null> {
+  const cacheKey = `${family}-${isBold ? 'b' : 'n'}-${isItalic ? 'i' : 'n'}`.toLowerCase();
+  if (fontBytesCache.has(cacheKey)) return fontBytesCache.get(cacheKey)!;
+
+  const standardSystemFonts = [
+    'helvetica',
+    'arial',
+    'times new roman',
+    'times',
+    'courier',
+    'courier new',
+    'georgia',
+    'verdana',
+  ];
+  if (standardSystemFonts.includes(family.toLowerCase())) {
+    return null;
+  }
+
+  try {
+    const weight = isBold ? '700' : '400';
+    const cssUrl = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}:ital,wght@${isItalic ? '1' : '0'},${weight}&display=swap`;
+    const res = await fetch(cssUrl);
+    if (!res.ok) return null;
+    const cssText = await res.text();
+    const urlMatch = cssText.match(/url\((https:\/\/[^)]+)\)/);
+    if (urlMatch && urlMatch[1]) {
+      const fontUrl = urlMatch[1].replace(/['"]/g, '');
+      const fontRes = await fetch(fontUrl);
+      if (fontRes.ok) {
+        const buffer = await fontRes.arrayBuffer();
+        fontBytesCache.set(cacheKey, buffer);
+        return buffer;
+      }
+    }
+  } catch (err) {
+    console.warn('Could not download font bytes for', family, err);
+  }
+  return null;
+}
+
+function parseFontInfo(rawName: string): {
+  family: string;
+  category: 'sans' | 'serif' | 'mono';
+  isBold: boolean;
+  isItalic: boolean;
+} {
+  const name = rawName.replace(/^[A-Z]{6}\+/i, '');
+  const isBold = /bold|black|heavy|w[789]|700|800|900|semibold|demi/i.test(name);
+  const isItalic = /italic|oblique/i.test(name);
+
+  let category: 'sans' | 'serif' | 'mono' = 'sans';
+  let family = 'Helvetica';
+
+  if (/times|roman|minion|georgia|cambria|garamond|baskerville|palatino/i.test(name)) {
+    category = 'serif';
+    family = 'Times New Roman';
+  } else if (/courier|mono|consolas|menlo|typewriter|source\s*code/i.test(name)) {
+    category = 'mono';
+    family = 'Courier New';
+  } else if (/roboto/i.test(name)) {
+    category = 'sans';
+    family = 'Roboto';
+  } else if (/open\s*sans/i.test(name)) {
+    category = 'sans';
+    family = 'Open Sans';
+  } else if (/montserrat/i.test(name)) {
+    category = 'sans';
+    family = 'Montserrat';
+  } else if (/lato/i.test(name)) {
+    category = 'sans';
+    family = 'Lato';
+  } else if (/inter/i.test(name)) {
+    category = 'sans';
+    family = 'Inter';
+  } else if (/poppins/i.test(name)) {
+    category = 'sans';
+    family = 'Poppins';
+  } else if (/arial/i.test(name)) {
+    category = 'sans';
+    family = 'Arial';
+  } else if (/calibri/i.test(name)) {
+    category = 'sans';
+    family = 'Calibri';
+  } else {
+    const cleaned = name
+      .replace(/[-_]?(bold|black|heavy|semibold|demi|italic|oblique|regular|light|medium|thin|psmt|mt|ps)$/gi, '')
+      .replace(/([a-z])([A-Z])/g, '$1 $2')
+      .trim();
+    if (cleaned.length > 2) {
+      family = cleaned;
+    }
+  }
+
+  return { family, category, isBold, isItalic };
 }
 
 // Collapses artificially spaced single letters (e.g. "S P A C E S H I P . C O M" -> "SPACESHIP.COM")
@@ -204,13 +340,14 @@ function clusterLinesAndColumns(validItems: any[]): any[][] {
   return lines;
 }
 
-// Adaptive Kerning Assembler: Eliminates spaced-letter glitches
-function assembleLineAdaptive(lineItems: any[]): AssembledLine {
+// Adaptive Kerning Assembler: Extracts exact font family, weight, and kerning
+function assembleLineAdaptive(lineItems: any[], styles: Record<string, any> = {}): AssembledLine {
   if (lineItems.length === 0) {
     return {
       text: '',
       fontSize: 12,
       fontFamily: 'Helvetica',
+      fontCategory: 'sans',
       isBold: false,
       isItalic: false,
       xPt: 0,
@@ -235,10 +372,12 @@ function assembleLineAdaptive(lineItems: any[]): AssembledLine {
 
   let text = '';
   let dominantFontSize = 12;
+  const fontVotes: Record<string, number> = {};
   let boldVotes = 0;
   let italicVotes = 0;
   let serifVotes = 0;
   let monoVotes = 0;
+  let sansVotes = 0;
 
   const firstItem = lineItems[0];
   const lastItem = lineItems[lineItems.length - 1];
@@ -250,38 +389,17 @@ function assembleLineAdaptive(lineItems: any[]): AssembledLine {
     const str = item.str || '';
     if (!str) continue;
 
-    const fn = (item.fontName || '').toLowerCase();
-    if (
-      fn.includes('bold') ||
-      fn.includes('black') ||
-      fn.includes('heavy') ||
-      fn.includes('w7') ||
-      fn.includes('w8') ||
-      fn.includes('700') ||
-      fn.includes('semibold')
-    ) {
-      boldVotes++;
-    }
-    if (fn.includes('italic') || fn.includes('oblique')) {
-      italicVotes++;
-    }
-    if (
-      fn.includes('times') ||
-      fn.includes('roman') ||
-      fn.includes('serif') ||
-      fn.includes('georgia') ||
-      fn.includes('minion') ||
-      fn.includes('cambria')
-    ) {
-      serifVotes++;
-    } else if (
-      fn.includes('courier') ||
-      fn.includes('mono') ||
-      fn.includes('consolas') ||
-      fn.includes('menlo')
-    ) {
-      monoVotes++;
-    }
+    // Resolve font info from PDF.js styles dictionary
+    const styleObj = styles[item.fontName] || {};
+    const rawFont = styleObj.fontFamily || item.fontName || '';
+    const parsed = parseFontInfo(rawFont);
+
+    fontVotes[parsed.family] = (fontVotes[parsed.family] || 0) + 1;
+    if (parsed.isBold) boldVotes++;
+    if (parsed.isItalic) italicVotes++;
+    if (parsed.category === 'serif') serifVotes++;
+    else if (parsed.category === 'mono') monoVotes++;
+    else sansVotes++;
 
     const itemFontSize = Math.round(Math.hypot(item.transform[0], item.transform[1])) || 12;
     if (itemFontSize > dominantFontSize) {
@@ -321,20 +439,34 @@ function assembleLineAdaptive(lineItems: any[]): AssembledLine {
   );
   const heightPt = Math.max(dominantFontSize * 1.3, firstItem.height || dominantFontSize);
 
-  let fontFamily: 'Helvetica' | 'Times' | 'Courier' = 'Helvetica';
-  if (serifVotes > monoVotes && serifVotes > lineItems.length * 0.3) {
-    fontFamily = 'Times';
-  } else if (monoVotes > serifVotes && monoVotes > lineItems.length * 0.3) {
-    fontFamily = 'Courier';
+  // Dominant font family from votes
+  let dominantFamily = 'Helvetica';
+  let maxVotes = 0;
+  for (const [fam, votes] of Object.entries(fontVotes)) {
+    if (votes > maxVotes) {
+      maxVotes = votes;
+      dominantFamily = fam;
+    }
   }
 
-  const isBold = boldVotes > lineItems.length * 0.3;
-  const isItalic = italicVotes > lineItems.length * 0.3;
+  let dominantCategory: 'sans' | 'serif' | 'mono' = 'sans';
+  if (serifVotes > sansVotes && serifVotes > monoVotes) {
+    dominantCategory = 'serif';
+  } else if (monoVotes > sansVotes && monoVotes > serifVotes) {
+    dominantCategory = 'mono';
+  }
+
+  const isBold = boldVotes > lineItems.length * 0.35;
+  const isItalic = italicVotes > lineItems.length * 0.35;
+
+  // Asynchronously trigger Google Web Font download for this detected family
+  loadGoogleFont(dominantFamily);
 
   return {
     text: cleanText,
     fontSize: dominantFontSize,
-    fontFamily,
+    fontFamily: dominantFamily,
+    fontCategory: dominantCategory,
     isBold,
     isItalic,
     xPt,
@@ -516,13 +648,14 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
         const unscaledViewport = page.getViewport({ scale: 1.0 });
         const textContent = await page.getTextContent();
         const items = textContent.items as any[];
+        const styles = (textContent.styles as Record<string, any>) || {};
 
         if (items && items.length > 0) {
           const validItems = items.filter((it) => it.str && it.str.trim().length > 0);
           const clusteredLines = clusterLinesAndColumns(validItems);
 
           clusteredLines.forEach((lineItems, lineIdx) => {
-            const assembled = assembleLineAdaptive(lineItems);
+            const assembled = assembleLineAdaptive(lineItems, styles);
             if (!assembled.text) return;
 
             // Sample underlying background color using the high-DPI rendered canvas
@@ -564,6 +697,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               color: defaultTextColor,
               bgColor: sampledBg,
               fontFamily: assembled.fontFamily,
+              fontCategory: assembled.fontCategory,
               isBold: assembled.isBold,
               isItalic: assembled.isItalic,
             });
@@ -659,8 +793,6 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               currentText: b.originalText,
               isEdited: false,
               color: getLuminance(b.bgColor) < 0.48 ? '#FFFFFF' : '#1D1D1F',
-              isBold: false,
-              isItalic: false,
             }
           : b
       )
@@ -790,16 +922,26 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       const pdfDoc = await PDFDocument.load(pdfBuffer.slice(0), { ignoreEncryption: false });
       const pages = pdfDoc.getPages();
 
+      pdfDoc.registerFontkit(fontkit);
+
+      // Embed Standard 14 PDF vector fonts
       const helvetica = await pdfDoc.embedFont(StandardFonts.Helvetica);
       const helveticaBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-      const timesRoman = await pdfDoc.embedFont(StandardFonts.TimesRoman);
-      const courier = await pdfDoc.embedFont(StandardFonts.Courier);
+      const helveticaOblique = await pdfDoc.embedFont(StandardFonts.HelveticaOblique);
+      const helveticaBoldOblique = await pdfDoc.embedFont(StandardFonts.HelveticaBoldOblique);
 
-      const fontMap = {
-        Helvetica: helvetica,
-        Times: timesRoman,
-        Courier: courier,
-      };
+      const timesRoman = await pdfDoc.embedFont(StandardFonts.TimesRoman);
+      const timesRomanBold = await pdfDoc.embedFont(StandardFonts.TimesRomanBold);
+      const timesRomanItalic = await pdfDoc.embedFont(StandardFonts.TimesRomanItalic);
+      const timesRomanBoldItalic = await pdfDoc.embedFont(StandardFonts.TimesRomanBoldItalic);
+
+      const courier = await pdfDoc.embedFont(StandardFonts.Courier);
+      const courierBold = await pdfDoc.embedFont(StandardFonts.CourierBold);
+      const courierOblique = await pdfDoc.embedFont(StandardFonts.CourierOblique);
+      const courierBoldOblique = await pdfDoc.embedFont(StandardFonts.CourierBoldOblique);
+
+      // Cache custom embedded fonts in this document instance
+      const embeddedCustomFonts = new Map<string, any>();
 
       // 1. Burn In-Place Edited Text Blocks using the sampled/custom Background Color
       for (const block of recognizedBlocks) {
@@ -813,7 +955,45 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
           const bgG = parseInt(bgHex.substring(2, 4), 16) / 255 || 1;
           const bgB = parseInt(bgHex.substring(4, 6), 16) / 255 || 1;
 
-          const font = block.isBold ? helveticaBold : fontMap[block.fontFamily] || helvetica;
+          // Resolve font: try downloading custom font if web font, else use standard 14 matrix
+          let font: any = null;
+          const fontCacheKey = `${block.fontFamily}-${block.isBold ? 'b' : 'n'}-${block.isItalic ? 'i' : 'n'}`;
+
+          if (embeddedCustomFonts.has(fontCacheKey)) {
+            font = embeddedCustomFonts.get(fontCacheKey);
+          } else {
+            const fontBytes = await getFontBytes(block.fontFamily, block.isBold, block.isItalic);
+            if (fontBytes) {
+              try {
+                const custom = await pdfDoc.embedFont(fontBytes);
+                embeddedCustomFonts.set(fontCacheKey, custom);
+                font = custom;
+              } catch (e) {
+                console.warn('Failed embedding custom font bytes, falling back to standard', e);
+              }
+            }
+          }
+
+          // Fallback to Standard 14 matrix if custom font wasn't embedded
+          if (!font) {
+            if (block.fontCategory === 'serif') {
+              if (block.isBold && block.isItalic) font = timesRomanBoldItalic;
+              else if (block.isBold) font = timesRomanBold;
+              else if (block.isItalic) font = timesRomanItalic;
+              else font = timesRoman;
+            } else if (block.fontCategory === 'mono') {
+              if (block.isBold && block.isItalic) font = courierBoldOblique;
+              else if (block.isBold) font = courierBold;
+              else if (block.isItalic) font = courierOblique;
+              else font = courier;
+            } else {
+              if (block.isBold && block.isItalic) font = helveticaBoldOblique;
+              else if (block.isBold) font = helveticaBold;
+              else if (block.isItalic) font = helveticaOblique;
+              else font = helvetica;
+            }
+          }
+
           const safeText = sanitizeForPdf(block.currentText);
           const textWidth = font.widthOfTextAtSize(safeText, fontSize);
           const maskWidth = Math.max(block.widthPt + 4, textWidth + 6);
@@ -1185,17 +1365,25 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                     />
                   </div>
 
-                  {/* Font Family Segmented Control */}
+                  {/* Font Family / Typeface Segmented Control */}
                   <div>
-                    <span className="text-[10px] text-[#6E6E73] block mb-1">Typeface</span>
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[10px] text-[#6E6E73]">Typeface</span>
+                      <span className="text-[10px] font-semibold text-[#0071E3] truncate max-w-[140px]" title={selectedBlock.fontFamily}>
+                        {selectedBlock.fontFamily}
+                      </span>
+                    </div>
                     <div className="grid grid-cols-3 gap-1 p-0.5 rounded-lg bg-slate-200/80 text-xs font-medium">
                       <button
                         type="button"
                         onClick={() =>
-                          updateTextBlock(selectedBlock.id, { fontFamily: 'Helvetica' })
+                          updateTextBlock(selectedBlock.id, {
+                            fontFamily: 'Helvetica',
+                            fontCategory: 'sans',
+                          })
                         }
                         className={`py-1 rounded-md transition-all ${
-                          selectedBlock.fontFamily === 'Helvetica'
+                          selectedBlock.fontCategory === 'sans'
                             ? 'bg-white text-[#1D1D1F] font-semibold shadow-xs'
                             : 'text-[#6E6E73] hover:text-[#1D1D1F]'
                         }`}
@@ -1205,10 +1393,13 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                       <button
                         type="button"
                         onClick={() =>
-                          updateTextBlock(selectedBlock.id, { fontFamily: 'Times' })
+                          updateTextBlock(selectedBlock.id, {
+                            fontFamily: 'Times New Roman',
+                            fontCategory: 'serif',
+                          })
                         }
                         className={`py-1 rounded-md transition-all ${
-                          selectedBlock.fontFamily === 'Times'
+                          selectedBlock.fontCategory === 'serif'
                             ? 'bg-white text-[#1D1D1F] font-semibold shadow-xs'
                             : 'text-[#6E6E73] hover:text-[#1D1D1F]'
                         }`}
@@ -1218,10 +1409,13 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                       <button
                         type="button"
                         onClick={() =>
-                          updateTextBlock(selectedBlock.id, { fontFamily: 'Courier' })
+                          updateTextBlock(selectedBlock.id, {
+                            fontFamily: 'Courier New',
+                            fontCategory: 'mono',
+                          })
                         }
                         className={`py-1 rounded-md transition-all ${
-                          selectedBlock.fontFamily === 'Courier'
+                          selectedBlock.fontCategory === 'mono'
                             ? 'bg-white text-[#1D1D1F] font-semibold shadow-xs'
                             : 'text-[#6E6E73] hover:text-[#1D1D1F]'
                         }`}
@@ -1231,8 +1425,8 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                     </div>
                   </div>
 
-                  {/* Font Size & Weight */}
-                  <div className="grid grid-cols-2 gap-2 items-center">
+                  {/* Font Size, Weight & Style */}
+                  <div className="grid grid-cols-3 gap-2 items-center">
                     <div>
                       <span className="text-[10px] text-[#6E6E73] block mb-0.5">Size</span>
                       <select
@@ -1266,6 +1460,23 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                         }`}
                       >
                         Bold
+                      </button>
+                    </div>
+
+                    <div>
+                      <span className="text-[10px] text-[#6E6E73] block mb-0.5">Style</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateTextBlock(selectedBlock.id, { isItalic: !selectedBlock.isItalic })
+                        }
+                        className={`w-full py-1.5 text-xs rounded-lg border italic transition-colors ${
+                          selectedBlock.isItalic
+                            ? 'bg-[#1D1D1F] font-semibold border-[#1D1D1F] text-white'
+                            : 'bg-white font-medium border-slate-300 text-[#1D1D1F]'
+                        }`}
+                      >
+                        Italic
                       </button>
                     </div>
                   </div>
@@ -1622,41 +1833,34 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                     width: `${block.width}%`,
                     height: `${block.height}%`,
                   }}
-                  className={`absolute transition-all cursor-text z-20 rounded-xs ${
+                  className={`absolute transition-all cursor-text z-20 ${
                     isSelected
-                      ? 'ring-2 ring-[#0071E3] bg-[#0071E3]/15 z-30'
-                      : block.isEdited
-                      ? 'ring-1 ring-emerald-500'
+                      ? 'ring-2 ring-[#0071E3] bg-[#0071E3]/10 z-30 rounded-xs'
                       : isHovered
-                      ? 'ring-1 ring-[#0071E3]/50 bg-[#0071E3]/5'
-                      : 'hover:ring-1 hover:ring-blue-300'
+                      ? 'ring-1 ring-[#0071E3]/40 bg-[#0071E3]/5 rounded-xs'
+                      : 'border-none ring-0'
                   }`}
                   title={
                     block.isEdited
-                      ? `Edited: "${block.currentText}" (Fill: ${block.bgColor})`
+                      ? `Edited: "${block.currentText}" (Font: ${block.fontFamily}${block.isBold ? ' Bold' : ''}${block.isItalic ? ' Italic' : ''})`
                       : `Click to edit: "${block.originalText}"`
                   }
                 >
-                  {/* Render replacement text ONLY if modified, using the EXACT sampled background color! */}
+                  {/* Render replacement text ONLY if modified, using the EXACT sampled background color and matching font! */}
                   {block.isEdited ? (
                     <div
                       style={{
                         fontSize: `${scaledFontSize}px`,
-                        fontFamily:
-                          block.fontFamily === 'Times'
-                            ? '"Times New Roman", Times, Georgia, serif'
-                            : block.fontFamily === 'Courier'
-                            ? '"SF Mono", Menlo, Monaco, Consolas, monospace'
-                            : 'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif',
+                        fontFamily: `"${block.fontFamily}", system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif`,
                         color: block.color,
                         backgroundColor: block.bgColor || '#FFFFFF',
                         fontWeight: block.isBold ? 700 : 400,
                         fontStyle: block.isItalic ? 'italic' : 'normal',
-                        lineHeight: 1.15,
+                        lineHeight: 1.1,
                         minWidth: '100%',
                         width: 'max-content',
                       }}
-                      className="h-full flex items-center px-1 whitespace-nowrap shadow-2xs z-10"
+                      className="h-full flex items-center whitespace-nowrap z-10"
                     >
                       {block.currentText}
                     </div>
