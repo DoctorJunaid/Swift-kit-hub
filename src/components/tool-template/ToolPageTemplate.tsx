@@ -70,7 +70,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               className="text-xs text-slate-500 mb-0.5 truncate"
             />
 
-            <h1 className="font-sans font-bold tracking-tight text-slate-900 text-xl sm:text-2xl md:text-3xl leading-tight truncate">
+            <h1 className="font-sans font-bold text-2xl sm:text-3xl text-[#1D1D1F] tracking-[-0.025em] leading-tight truncate">
               {toolDisplayName}
               <span className="sr-only">: {route.h1 || toolDisplayName}</span>
             </h1>
@@ -111,20 +111,20 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <button
                 type="button"
                 onClick={onReset}
-                className="inline-flex items-center gap-1.5 bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 font-sans text-sm font-medium px-3.5 py-2 rounded-lg shadow-xs transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-white text-[#1D1D1F] border border-slate-200/90 hover:bg-slate-50 font-sans text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full shadow-2xs transition-all cursor-pointer"
                 title="Reset to defaults"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
+                <RotateCcw className="w-3.5 h-3.5 text-[#6E6E73]" />
                 <span>Reset</span>
               </button>
 
               <button
                 type="button"
                 onClick={onShare}
-                className="inline-flex items-center gap-1.5 bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 font-sans text-sm font-medium px-3.5 py-2 rounded-lg shadow-xs transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-white text-[#1D1D1F] border border-slate-200/90 hover:bg-slate-50 font-sans text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full shadow-2xs transition-all cursor-pointer"
                 title="Copy shareable scenario link"
               >
-                {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5 text-slate-500" />}
+                {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5 text-[#6E6E73]" />}
                 <span>{copiedLink ? 'Link Copied!' : 'Share Scenario'}</span>
               </button>
             </div>

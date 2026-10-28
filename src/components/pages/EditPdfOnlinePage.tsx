@@ -11,7 +11,6 @@ import {
   Check,
   ShieldCheck,
   Type,
-  RotateCw,
   ZoomIn,
   ZoomOut,
   MousePointer,
@@ -20,10 +19,10 @@ import {
   FileCheck,
   Search,
   Edit3,
-  Lock,
   Layers,
-  ArrowRight,
   Download,
+  Pipette,
+  RotateCcw,
 } from 'lucide-react';
 
 interface EditPdfPageProps {
@@ -31,7 +30,7 @@ interface EditPdfPageProps {
   currencySymbol?: string;
 }
 
-// Recognized & Editable Text Block on PDF Page
+// Recognized & Editable Text Block on PDF Page with Dynamic Background Sampling
 interface DetectedTextBlock {
   id: string;
   pageIndex: number;
@@ -41,15 +40,17 @@ interface DetectedTextBlock {
   y: number; // percentage of viewport (0-100)
   width: number; // percentage of viewport (0-100)
   height: number; // percentage of viewport (0-100)
-  fontSize: number; // pt
+  fontSize: number; // accurate PDF point size
   xPt: number; // native PDF point x (from left)
   yPt: number; // native PDF point y (from bottom)
   widthPt: number; // native PDF point width
   heightPt: number; // native PDF point height
   isEdited: boolean;
-  color: string;
+  color: string; // text ink color
+  bgColor: string; // sampled underlying background color (e.g. #1B51FF for blue header)
   fontFamily: 'Helvetica' | 'Times' | 'Courier';
   isBold: boolean;
+  isItalic: boolean;
 }
 
 // Added Annotations / Stamps / Signatures
@@ -127,21 +128,63 @@ interface AssembledLine {
   fontSize: number;
   fontFamily: 'Helvetica' | 'Times' | 'Courier';
   isBold: boolean;
+  isItalic: boolean;
   xPt: number;
   yPt: number;
   widthPt: number;
   heightPt: number;
 }
 
-// High-Precision Word & Glyph Assembly Engine
-// Prevents character-spaced "alien text" and detects font styles directly from PDF streams
-function assembleLineItems(lineItems: any[]): AssembledLine {
+// Spatial Clustering: Groups items by Y-baseline AND splits separate horizontal columns
+function clusterLinesAndColumns(validItems: any[]): any[][] {
+  validItems.sort((a, b) => {
+    const yDiff = b.transform[5] - a.transform[5];
+    if (Math.abs(yDiff) > 3.5) return yDiff;
+    return a.transform[4] - b.transform[4];
+  });
+
+  const lines: any[][] = [];
+  let currentCluster: any[] = [];
+  let currentY: number | null = null;
+  let lastXRight: number | null = null;
+
+  for (const item of validItems) {
+    const itemY = item.transform[5];
+    const itemX = item.transform[4];
+    const itemWidth = item.width || 0;
+    const itemFontSize = Math.round(Math.hypot(item.transform[0], item.transform[1])) || 12;
+
+    const isSameY = currentY === null || Math.abs(itemY - currentY) <= 3.5;
+
+    // Split distinct columns on the same baseline (e.g. left date vs right invoice label)
+    const columnGapThreshold = Math.max(24, itemFontSize * 2.2);
+    const isColumnBreak = lastXRight !== null && itemX - lastXRight > columnGapThreshold;
+
+    if (isSameY && !isColumnBreak) {
+      currentCluster.push(item);
+      currentY = itemY;
+      lastXRight = Math.max(lastXRight || itemX, itemX + itemWidth);
+    } else {
+      if (currentCluster.length > 0) lines.push(currentCluster);
+      currentCluster = [item];
+      currentY = itemY;
+      lastXRight = itemX + itemWidth;
+    }
+  }
+  if (currentCluster.length > 0) lines.push(currentCluster);
+
+  return lines;
+}
+
+// Adaptive Kerning Assembler: Eliminates spaced-letter glitches like "S P A C E S H I P"
+function assembleLineAdaptive(lineItems: any[]): AssembledLine {
   if (lineItems.length === 0) {
     return {
       text: '',
       fontSize: 12,
       fontFamily: 'Helvetica',
       isBold: false,
+      isItalic: false,
       xPt: 0,
       yPt: 0,
       widthPt: 0,
@@ -149,12 +192,23 @@ function assembleLineItems(lineItems: any[]): AssembledLine {
     };
   }
 
-  // Sort horizontally from left to right
   lineItems.sort((a, b) => a.transform[4] - b.transform[4]);
+
+  // Compute inter-glyph gaps across the line
+  const gaps: number[] = [];
+  for (let i = 1; i < lineItems.length; i++) {
+    const prev = lineItems[i - 1];
+    const curr = lineItems[i];
+    const gap = curr.transform[4] - (prev.transform[4] + (prev.width || 0));
+    if (gap > 0) gaps.push(gap);
+  }
+  gaps.sort((a, b) => a - b);
+  const medianGap = gaps.length > 0 ? gaps[Math.floor(gaps.length / 2)] : 0;
 
   let text = '';
   let dominantFontSize = 12;
   let boldVotes = 0;
+  let italicVotes = 0;
   let serifVotes = 0;
   let monoVotes = 0;
 
@@ -180,6 +234,9 @@ function assembleLineItems(lineItems: any[]): AssembledLine {
     ) {
       boldVotes++;
     }
+    if (fn.includes('italic') || fn.includes('oblique')) {
+      italicVotes++;
+    }
     if (
       fn.includes('times') ||
       fn.includes('roman') ||
@@ -198,7 +255,8 @@ function assembleLineItems(lineItems: any[]): AssembledLine {
       monoVotes++;
     }
 
-    const itemFontSize = Math.abs(item.transform[0]) || Math.abs(item.transform[3]) || 12;
+    // Accurate true point size from transform matrix hypotenuse
+    const itemFontSize = Math.round(Math.hypot(item.transform[0], item.transform[1])) || 12;
     if (itemFontSize > dominantFontSize) {
       dominantFontSize = itemFontSize;
     }
@@ -212,8 +270,8 @@ function assembleLineItems(lineItems: any[]): AssembledLine {
       const currentX = item.transform[4];
       const gap = currentX - (prevX + prevWidth);
 
-      // Normal space threshold in typography is ~0.20 to 0.35 * fontSize
-      const spaceThreshold = itemFontSize * 0.20;
+      // Adaptive space threshold: avoids splitting wide-tracked words
+      const spaceThreshold = Math.max(dominantFontSize * 0.28, medianGap * 1.8);
 
       const prevEndsWithSpace = /\s$/.test(text);
       const currStartsWithSpace = /^\s/.test(str);
@@ -223,7 +281,6 @@ function assembleLineItems(lineItems: any[]): AssembledLine {
       } else if (gap > spaceThreshold) {
         text += ' ' + str;
       } else {
-        // Continuous characters belonging to the same word or kerning pair
         text += str;
       }
     }
@@ -245,12 +302,14 @@ function assembleLineItems(lineItems: any[]): AssembledLine {
   }
 
   const isBold = boldVotes > lineItems.length * 0.3;
+  const isItalic = italicVotes > lineItems.length * 0.3;
 
   return {
     text: cleanText,
-    fontSize: Math.round(dominantFontSize),
+    fontSize: dominantFontSize,
     fontFamily,
     isBold,
+    isItalic,
     xPt,
     yPt,
     widthPt: totalWidthPt,
@@ -258,12 +317,74 @@ function assembleLineItems(lineItems: any[]): AssembledLine {
   };
 }
 
+// Automated 4-Point Canvas Eyedropper: Samples real background pixels around text
+function sampleCanvasBgColor(
+  canvas: HTMLCanvasElement,
+  pdfX: number,
+  pdfY: number,
+  pdfW: number,
+  pdfH: number,
+  pageW: number,
+  pageH: number
+): string {
+  try {
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return '#FFFFFF';
+
+    const scale = canvas.width / pageW;
+    const canvasX = pdfX * scale;
+    const canvasY = (pageH - pdfY - pdfH) * scale;
+    const canvasW = pdfW * scale;
+    const canvasH = pdfH * scale;
+
+    const samplePoints = [
+      { x: canvasX + canvasW * 0.5, y: Math.max(1, canvasY - 3) },
+      { x: canvasX + canvasW * 0.5, y: Math.min(canvas.height - 2, canvasY + canvasH + 3) },
+      { x: Math.max(1, canvasX - 3), y: canvasY + canvasH * 0.5 },
+      { x: Math.min(canvas.width - 2, canvasX + canvasW + 3), y: canvasY + canvasH * 0.5 },
+    ];
+
+    const colors: { r: number; g: number; b: number }[] = [];
+    for (const pt of samplePoints) {
+      const pixel = ctx.getImageData(Math.round(pt.x), Math.round(pt.y), 1, 1).data;
+      if (pixel[3] > 10) {
+        colors.push({ r: pixel[0], g: pixel[1], b: pixel[2] });
+      }
+    }
+
+    if (colors.length === 0) return '#FFFFFF';
+
+    const avgR = Math.round(colors.reduce((acc, c) => acc + c.r, 0) / colors.length);
+    const avgG = Math.round(colors.reduce((acc, c) => acc + c.g, 0) / colors.length);
+    const avgB = Math.round(colors.reduce((acc, c) => acc + c.b, 0) / colors.length);
+
+    return (
+      '#' +
+      [avgR, avgG, avgB]
+        .map((x) => x.toString(16).padStart(2, '0'))
+        .join('')
+        .toUpperCase()
+    );
+  } catch (err) {
+    return '#FFFFFF';
+  }
+}
+
+// Compute luminance to determine contrast text color
+function getLuminance(hex: string): number {
+  const clean = hex.replace('#', '');
+  const r = parseInt(clean.substring(0, 2), 16) / 255 || 0;
+  const g = parseInt(clean.substring(2, 4), 16) / 255 || 0;
+  const b = parseInt(clean.substring(4, 6), 16) / 255 || 0;
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
 export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   // Document State
   const [pdfBuffer, setPdfBuffer] = useState<ArrayBuffer | null>(null);
   const [fileName, setFileName] = useState<string>('');
   const [pageCount, setPageCount] = useState<number>(0);
-  const [currentPage, setCurrentPage] = useState<number>(1); // 1-based
+  const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageDimensions, setPageDimensions] = useState<{ width: number; height: number }>({
     width: 595,
     height: 842,
@@ -301,7 +422,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [exportSuccess, setExportSuccess] = useState<boolean>(false);
 
-  // Container measurement for dynamic responsive font scaling
+  // Container measurement for 1:1 responsive on-screen font scale
   const [containerScale, setContainerScale] = useState<number>(1);
 
   // Refs
@@ -310,7 +431,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   const sigCanvasRef = useRef<HTMLCanvasElement>(null);
   const isDrawingRef = useRef<boolean>(false);
 
-  // Keep scale updated for 1:1 on-screen font rendering
+  // Sync on-screen scale with container width
   useEffect(() => {
     const updateScale = () => {
       if (pageContainerRef.current && pageDimensions.width > 0) {
@@ -323,95 +444,8 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
     return () => window.removeEventListener('resize', updateScale);
   }, [pageDimensions.width, zoom, pageThumbnails]);
 
-  // Extract real text blocks from PDF using PDF.js with natural line stitching
-  const extractTextBlocksFromPdf = async (buffer: ArrayBuffer) => {
-    try {
-      const pdfjs = await getPdfJs();
-      if (!pdfjs) return;
-
-      const loadingTask = pdfjs.getDocument({
-        data: new Uint8Array(buffer.slice(0)),
-        verbosity: 0,
-      });
-      const pdf = await loadingTask.promise;
-      const allBlocks: DetectedTextBlock[] = [];
-
-      for (let p = 1; p <= pdf.numPages; p++) {
-        const page = await pdf.getPage(p);
-        const viewport = page.getViewport({ scale: 1.0 });
-        const textContent = await page.getTextContent();
-        const items = textContent.items as any[];
-
-        if (!items || items.length === 0) continue;
-        const validItems = items.filter((it) => it.str && it.str.trim().length > 0);
-
-        // Sort items by vertical baseline (top to bottom), then horizontal (left to right)
-        validItems.sort((a, b) => {
-          const yDiff = b.transform[5] - a.transform[5];
-          if (Math.abs(yDiff) > 3) return yDiff;
-          return a.transform[4] - b.transform[4];
-        });
-
-        // Group into lines based on vertical baseline alignment
-        const lines: any[][] = [];
-        let currentLine: any[] = [];
-        let currentY: number | null = null;
-
-        for (const item of validItems) {
-          const itemY = item.transform[5];
-          if (currentY === null || Math.abs(itemY - currentY) <= 3) {
-            currentLine.push(item);
-            currentY = itemY;
-          } else {
-            if (currentLine.length > 0) lines.push(currentLine);
-            currentLine = [item];
-            currentY = itemY;
-          }
-        }
-        if (currentLine.length > 0) lines.push(currentLine);
-
-        // Assemble each line intelligently
-        lines.forEach((lineItems, lineIdx) => {
-          const assembled = assembleLineItems(lineItems);
-          if (!assembled.text) return;
-
-          // Convert to percentage of page viewport
-          const xPercent = (assembled.xPt / viewport.width) * 100;
-          const topPt = viewport.height - assembled.yPt - assembled.heightPt * 0.85;
-          const yPercent = (topPt / viewport.height) * 100;
-          const widthPercent = (assembled.widthPt / viewport.width) * 100;
-          const heightPercent = (assembled.heightPt / viewport.height) * 100;
-
-          allBlocks.push({
-            id: `block-${p - 1}-${lineIdx}-${Date.now()}`,
-            pageIndex: p - 1,
-            originalText: assembled.text,
-            currentText: assembled.text,
-            x: Math.max(0, Math.min(99, xPercent)),
-            y: Math.max(0, Math.min(99, yPercent)),
-            width: Math.max(2, Math.min(100 - xPercent, widthPercent)),
-            height: Math.max(1.5, Math.min(100 - yPercent, heightPercent)),
-            fontSize: assembled.fontSize,
-            xPt: assembled.xPt,
-            yPt: assembled.yPt,
-            widthPt: assembled.widthPt,
-            heightPt: assembled.heightPt,
-            isEdited: false,
-            color: '#1D1D1F',
-            fontFamily: assembled.fontFamily,
-            isBold: assembled.isBold,
-          });
-        });
-      }
-
-      setRecognizedBlocks(allBlocks);
-    } catch (err) {
-      console.warn('Text recognition fallback:', err);
-    }
-  };
-
-  // Render high-DPI page thumbnails
-  const renderPdfPages = async (buffer: ArrayBuffer) => {
+  // Combined Render & Eyedropper Parser
+  const processPdfDocument = async (buffer: ArrayBuffer) => {
     try {
       const pdfjs = await getPdfJs();
       if (!pdfjs) return;
@@ -422,28 +456,90 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       });
       const pdf = await loadingTask.promise;
       const thumbs: string[] = [];
+      const allBlocks: DetectedTextBlock[] = [];
 
-      for (let i = 1; i <= pdf.numPages; i++) {
-        const page = await pdf.getPage(i);
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
         const viewport = page.getViewport({ scale: 1.5 });
         const canvas = document.createElement('canvas');
         canvas.width = viewport.width;
         canvas.height = viewport.height;
         const ctx = canvas.getContext('2d');
+
         if (ctx) {
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           await page.render({ canvasContext: ctx, viewport }).promise;
           thumbs.push(canvas.toDataURL('image/png'));
         }
+
+        // Text parsing with eyedropper background sampling
+        const unscaledViewport = page.getViewport({ scale: 1.0 });
+        const textContent = await page.getTextContent();
+        const items = textContent.items as any[];
+
+        if (items && items.length > 0) {
+          const validItems = items.filter((it) => it.str && it.str.trim().length > 0);
+          const clusteredLines = clusterLinesAndColumns(validItems);
+
+          clusteredLines.forEach((lineItems, lineIdx) => {
+            const assembled = assembleLineAdaptive(lineItems);
+            if (!assembled.text) return;
+
+            // Sample underlying background color using the high-DPI rendered canvas
+            const sampledBg = sampleCanvasBgColor(
+              canvas,
+              assembled.xPt,
+              assembled.yPt,
+              assembled.widthPt,
+              assembled.heightPt,
+              unscaledViewport.width,
+              unscaledViewport.height
+            );
+
+            // Contrast check: if background is dark, default text to white
+            const bgLum = getLuminance(sampledBg);
+            const defaultTextColor = bgLum < 0.48 ? '#FFFFFF' : '#1D1D1F';
+
+            const xPercent = (assembled.xPt / unscaledViewport.width) * 100;
+            const topPt = unscaledViewport.height - assembled.yPt - assembled.heightPt * 0.85;
+            const yPercent = (topPt / unscaledViewport.height) * 100;
+            const widthPercent = (assembled.widthPt / unscaledViewport.width) * 100;
+            const heightPercent = (assembled.heightPt / unscaledViewport.height) * 100;
+
+            allBlocks.push({
+              id: `block-${p - 1}-${lineIdx}-${Date.now()}`,
+              pageIndex: p - 1,
+              originalText: assembled.text,
+              currentText: assembled.text,
+              x: Math.max(0, Math.min(99, xPercent)),
+              y: Math.max(0, Math.min(99, yPercent)),
+              width: Math.max(2, Math.min(100 - xPercent, widthPercent)),
+              height: Math.max(1.5, Math.min(100 - yPercent, heightPercent)),
+              fontSize: assembled.fontSize,
+              xPt: assembled.xPt,
+              yPt: assembled.yPt,
+              widthPt: assembled.widthPt,
+              heightPt: assembled.heightPt,
+              isEdited: false,
+              color: defaultTextColor,
+              bgColor: sampledBg,
+              fontFamily: assembled.fontFamily,
+              isBold: assembled.isBold,
+              isItalic: assembled.isItalic,
+            });
+          });
+        }
       }
+
       setPageThumbnails(thumbs);
+      setRecognizedBlocks(allBlocks);
     } catch (err) {
-      console.warn('Thumbnail rendering fallback:', err);
+      console.error('Error processing PDF:', err);
+      setError('Unable to parse document layers. Please ensure the PDF is not password protected.');
     }
   };
 
-  // Process uploaded user file
   const handleFileUpload = async (file: File) => {
     if (!file || file.type !== 'application/pdf') {
       setError('Please select a valid PDF file (.pdf).');
@@ -473,17 +569,16 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
         setPageDimensions({ width, height });
       }
 
-      // Parallelize rendering and text parsing
-      await Promise.all([renderPdfPages(buffer), extractTextBlocksFromPdf(buffer)]);
+      await processPdfDocument(buffer);
     } catch (err: any) {
       console.error('Failed to load PDF file:', err);
-      setError('Unable to parse this PDF. Please ensure the file is not password-protected.');
+      setError('Unable to load PDF file.');
     } finally {
       setIsLoadingPdf(false);
     }
   };
 
-  // Find & Replace across all recognized blocks
+  // Find & Replace
   const handleFindAndReplace = (replaceAll = false) => {
     if (!findQuery.trim()) return;
     let count = 0;
@@ -513,7 +608,9 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
             updated.currentText !== updated.originalText ||
             updated.fontSize !== b.fontSize ||
             updated.isBold !== b.isBold ||
+            updated.isItalic !== b.isItalic ||
             updated.color !== b.color ||
+            updated.bgColor !== b.bgColor ||
             updated.fontFamily !== b.fontFamily;
           return updated;
         }
@@ -530,8 +627,9 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               ...b,
               currentText: b.originalText,
               isEdited: false,
-              color: '#1D1D1F',
+              color: getLuminance(b.bgColor) < 0.48 ? '#FFFFFF' : '#1D1D1F',
               isBold: false,
+              isItalic: false,
             }
           : b
       )
@@ -651,7 +749,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
     setShowSigModal(false);
   };
 
-  // Robust Vector PDF Export Engine
+  // Robust Vector PDF Export Engine with Background-Matched Color Masking
   const exportModifiedPdf = async () => {
     if (!pdfBuffer) return;
     setIsExporting(true);
@@ -672,19 +770,24 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
         Courier: courier,
       };
 
-      // 1. Burn In-Place Edited Text Blocks with Descender Compensation
+      // 1. Burn In-Place Edited Text Blocks using the sampled/custom Background Color
       for (const block of recognizedBlocks) {
         if (block.isEdited && block.pageIndex < pages.length) {
           const targetPage = pages[block.pageIndex];
           const fontSize = block.fontSize || 12;
 
-          // Descender-aware whiteout covering previous text
+          // Decompose background color to RGB (prevents white hole cutouts on colored headers)
+          const bgHex = (block.bgColor || '#FFFFFF').replace('#', '');
+          const bgR = parseInt(bgHex.substring(0, 2), 16) / 255 || 1;
+          const bgG = parseInt(bgHex.substring(2, 4), 16) / 255 || 1;
+          const bgB = parseInt(bgHex.substring(4, 6), 16) / 255 || 1;
+
           targetPage.drawRectangle({
             x: Math.max(0, block.xPt - 2),
             y: Math.max(0, block.yPt - fontSize * 0.32),
             width: block.widthPt + 4,
             height: fontSize * 1.36,
-            color: rgb(1, 1, 1),
+            color: rgb(bgR, bgG, bgB),
           });
 
           const font = block.isBold ? helveticaBold : fontMap[block.fontFamily] || helvetica;
@@ -810,8 +913,8 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
             PDF Document Studio
           </h3>
           <p className="apple-subheadline text-[#6E6E73] max-w-sm mx-auto mb-6">
-            Detect existing PDF text lines, edit content in place, redact sensitive data, or sign
-            contracts with zero cloud uploads.
+            Detect existing PDF text lines, edit content in place with auto-matched background
+            fills, redact details, or sign contracts with zero cloud uploads.
           </p>
 
           <input
@@ -849,9 +952,9 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               <Check className="w-4 h-4 text-[#0071E3] mt-0.5 shrink-0" />
               <div>
                 <strong className="block text-xs font-semibold text-[#1D1D1F]">
-                  In-Place Text Edit
+                  Eyedropper Color Fill
                 </strong>
-                <span className="text-[11px] text-[#86868B]">True vector line detection</span>
+                <span className="text-[11px] text-[#86868B]">Zero white-box cutouts</span>
               </div>
             </div>
           </div>
@@ -992,7 +1095,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                 </div>
               )}
 
-              {/* Selected Block Inspector */}
+              {/* Selected Block Inspector (Apple macOS Format Inspector Style) */}
               {selectedBlock ? (
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                   <div className="flex items-center justify-between">
@@ -1004,9 +1107,10 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                       <button
                         type="button"
                         onClick={() => resetTextBlock(selectedBlock.id)}
-                        className="text-[11px] font-medium text-[#FF3B30] hover:underline"
+                        className="text-[11px] font-medium text-[#FF3B30] hover:underline flex items-center gap-1"
                       >
-                        Reset to Original
+                        <RotateCcw size={11} />
+                        <span>Reset Line</span>
                       </button>
                     )}
                   </div>
@@ -1026,6 +1130,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                   </div>
 
                   <div className="grid grid-cols-4 gap-2 items-center">
+                    {/* Font Size */}
                     <div>
                       <span className="text-[10px] text-[#6E6E73] block mb-0.5">Size</span>
                       <select
@@ -1035,7 +1140,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                         }
                         className="w-full text-xs p-1.5 rounded-lg bg-white border border-slate-300 text-[#1D1D1F]"
                       >
-                        {[8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 32].map((s) => (
+                        {[8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 28, 32, 36, 48].map((s) => (
                           <option key={s} value={s}>
                             {s} pt
                           </option>
@@ -1043,6 +1148,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                       </select>
                     </div>
 
+                    {/* Font Family */}
                     <div>
                       <span className="text-[10px] text-[#6E6E73] block mb-0.5">Font</span>
                       <select
@@ -1060,8 +1166,9 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                       </select>
                     </div>
 
+                    {/* Text Ink Color */}
                     <div>
-                      <span className="text-[10px] text-[#6E6E73] block mb-0.5">Color</span>
+                      <span className="text-[10px] text-[#6E6E73] block mb-0.5">Ink</span>
                       <input
                         type="color"
                         value={selectedBlock.color}
@@ -1069,9 +1176,11 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                           updateTextBlock(selectedBlock.id, { color: e.target.value })
                         }
                         className="w-full h-8 rounded-lg bg-transparent cursor-pointer"
+                        title="Text Color"
                       />
                     </div>
 
+                    {/* Bold Toggle */}
                     <div>
                       <span className="text-[10px] text-[#6E6E73] block mb-0.5">Weight</span>
                       <button
@@ -1087,6 +1196,33 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                       >
                         Bold
                       </button>
+                    </div>
+                  </div>
+
+                  {/* Background Fill Eyedropper Control */}
+                  <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+                    <span className="text-[11px] font-medium text-[#6E6E73] flex items-center gap-1">
+                      <Pipette size={12} className="text-[#0071E3]" />
+                      <span>Background Fill:</span>
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <div
+                        style={{ backgroundColor: selectedBlock.bgColor }}
+                        className="w-6 h-6 rounded-md border border-slate-300 shadow-2xs"
+                        title={`Sampled Background: ${selectedBlock.bgColor}`}
+                      />
+                      <input
+                        type="color"
+                        value={selectedBlock.bgColor}
+                        onChange={(e) =>
+                          updateTextBlock(selectedBlock.id, { bgColor: e.target.value })
+                        }
+                        className="w-7 h-7 rounded bg-transparent cursor-pointer"
+                        title="Override Background Color"
+                      />
+                      <span className="font-mono text-[10px] text-[#6E6E73]">
+                        {selectedBlock.bgColor}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -1105,9 +1241,9 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               {/* Detected Lines List */}
               <div className="space-y-1.5">
                 <span className="apple-caption-1 font-semibold uppercase tracking-wider text-[#6E6E73] block">
-                  Recognized Lines on Page {currentPage} ({currentPageBlocks.length})
+                  Recognized Blocks on Page {currentPage} ({currentPageBlocks.length})
                 </span>
-                <div className="max-h-48 overflow-y-auto space-y-1 pr-1 no-scrollbar">
+                <div className="max-h-52 overflow-y-auto space-y-1 pr-1 no-scrollbar">
                   {currentPageBlocks.map((b) => (
                     <div
                       key={b.id}
@@ -1122,7 +1258,14 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                           : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-[#1D1D1F]'
                       }`}
                     >
-                      <span className="truncate flex-1">{b.currentText}</span>
+                      <div className="flex items-center gap-1.5 truncate flex-1 min-w-0">
+                        <div
+                          style={{ backgroundColor: b.bgColor }}
+                          className="w-2.5 h-2.5 rounded-full border border-slate-300 shrink-0"
+                          title={`Background: ${b.bgColor}`}
+                        />
+                        <span className="truncate">{b.currentText}</span>
+                      </div>
                       {b.isEdited && (
                         <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
                           Edited
@@ -1342,18 +1485,18 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                     isSelected
                       ? 'ring-2 ring-[#0071E3] bg-[#0071E3]/10 z-30'
                       : block.isEdited
-                      ? 'bg-white ring-1 ring-emerald-500'
+                      ? 'ring-1 ring-emerald-500'
                       : isHovered
                       ? 'ring-1 ring-[#0071E3]/50 bg-[#0071E3]/5'
                       : 'hover:ring-1 hover:ring-blue-300'
                   }`}
                   title={
                     block.isEdited
-                      ? `Edited: ${block.currentText}`
+                      ? `Edited: ${block.currentText} (Fill: ${block.bgColor})`
                       : `Click to edit: "${block.originalText}"`
                   }
                 >
-                  {/* Render replacement text ONLY if modified */}
+                  {/* Render replacement text ONLY if modified, using the EXACT sampled background color! */}
                   {block.isEdited ? (
                     <div
                       style={{
@@ -1365,10 +1508,12 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                             ? '"SF Mono", Menlo, Monaco, monospace'
                             : '-apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif',
                         color: block.color,
+                        backgroundColor: block.bgColor || '#FFFFFF',
                         fontWeight: block.isBold ? 700 : 400,
+                        fontStyle: block.isItalic ? 'italic' : 'normal',
                         lineHeight: 1.15,
                       }}
-                      className="w-full h-full bg-white flex items-center px-0.5 overflow-hidden whitespace-nowrap"
+                      className="w-full h-full flex items-center px-0.5 overflow-hidden whitespace-nowrap shadow-2xs"
                     >
                       {block.currentText}
                     </div>
