@@ -31,7 +31,7 @@ interface EditPdfPageProps {
   currencySymbol?: string;
 }
 
-// Recognized & Editable Text Block on PDF Page with Dynamic Background Sampling
+// Recognized & Editable Text Block on PDF Page with Dynamic Background & Ink Sampling
 interface DetectedTextBlock {
   id: string;
   pageIndex: number;
@@ -42,17 +42,22 @@ interface DetectedTextBlock {
   width: number; // percentage of viewport (0-100)
   height: number; // percentage of viewport (0-100)
   fontSize: number; // accurate PDF point size
+  originalFontSize: number;
   xPt: number; // native PDF point x (from left)
   yPt: number; // native PDF point y (from bottom)
   widthPt: number; // native PDF point width
   heightPt: number; // native PDF point height
   isEdited: boolean;
   color: string; // text ink color
+  originalColor: string; // original sampled text ink color
   bgColor: string; // sampled underlying background color (e.g. #1B51FF for blue header)
   fontFamily: string; // resolved font family (e.g. "Roboto", "Helvetica", "Times New Roman")
+  originalFontFamily: string; // original detected font family
   fontCategory: 'sans' | 'serif' | 'mono';
   isBold: boolean;
+  originalIsBold: boolean; // original detected bold weight
   isItalic: boolean;
+  originalIsItalic: boolean; // original detected italic style
 }
 
 // Added Annotations / Stamps / Signatures
@@ -341,7 +346,7 @@ function clusterLinesAndColumns(validItems: any[]): any[][] {
 }
 
 // Adaptive Kerning Assembler: Extracts exact font family, weight, and kerning
-function assembleLineAdaptive(lineItems: any[], styles: Record<string, any> = {}): AssembledLine {
+function assembleLineAdaptive(lineItems: any[], resolvedFontMap: Record<string, any> = {}): AssembledLine {
   if (lineItems.length === 0) {
     return {
       text: '',
@@ -389,10 +394,8 @@ function assembleLineAdaptive(lineItems: any[], styles: Record<string, any> = {}
     const str = item.str || '';
     if (!str) continue;
 
-    // Resolve font info from PDF.js styles dictionary
-    const styleObj = styles[item.fontName] || {};
-    const rawFont = styleObj.fontFamily || item.fontName || '';
-    const parsed = parseFontInfo(rawFont);
+    // Resolve font info from commonObjs / styles resolved map
+    const parsed = resolvedFontMap[item.fontName] || parseFontInfo(item.fontName || '');
 
     fontVotes[parsed.family] = (fontVotes[parsed.family] || 0) + 1;
     if (parsed.isBold) boldVotes++;
@@ -529,6 +532,95 @@ function sampleCanvasBgColor(
   }
 }
 
+// Automated Canvas Text Ink Eyedropper: Samples real text ink color inside the bounding box
+function sampleCanvasTextColor(
+  canvas: HTMLCanvasElement,
+  pdfX: number,
+  pdfY: number,
+  pdfW: number,
+  pdfH: number,
+  pageW: number,
+  pageH: number,
+  bgHex: string
+): string {
+  try {
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return '#1D1D1F';
+
+    const scale = canvas.width / pageW;
+    const canvasX = Math.round(pdfX * scale);
+    const canvasY = Math.round((pageH - pdfY - pdfH) * scale);
+    const canvasW = Math.round(pdfW * scale);
+    const canvasH = Math.round(pdfH * scale);
+
+    if (canvasW <= 0 || canvasH <= 0) return '#1D1D1F';
+
+    // Parse background color to RGB
+    const cleanBg = bgHex.replace('#', '');
+    const bgR = parseInt(cleanBg.substring(0, 2), 16) || 255;
+    const bgG = parseInt(cleanBg.substring(2, 4), 16) || 255;
+    const bgB = parseInt(cleanBg.substring(4, 6), 16) || 255;
+
+    // Sample inside bounding box (sample inner region to avoid edge boundaries)
+    const innerX = Math.max(0, Math.round(canvasX + canvasW * 0.05));
+    const innerY = Math.max(0, Math.round(canvasY + canvasH * 0.05));
+    const innerW = Math.max(1, Math.min(canvas.width - innerX, Math.round(canvasW * 0.9)));
+    const innerH = Math.max(1, Math.min(canvas.height - innerY, Math.round(canvasH * 0.9)));
+
+    const imgData = ctx.getImageData(innerX, innerY, innerW, innerH).data;
+
+    const candidatePixels: { r: number; g: number; b: number; dist: number }[] = [];
+    const step = 2; // high density sampling
+    for (let y = 0; y < innerH; y += step) {
+      for (let x = 0; x < innerW; x += step) {
+        const idx = (y * innerW + x) * 4;
+        const r = imgData[idx];
+        const g = imgData[idx + 1];
+        const b = imgData[idx + 2];
+        const a = imgData[idx + 3];
+
+        if (a < 128) continue;
+
+        // Euclidean distance from background
+        const dist = Math.hypot(r - bgR, g - bgG, b - bgB);
+        if (dist > 35) {
+          candidatePixels.push({ r, g, b, dist });
+        }
+      }
+    }
+
+    if (candidatePixels.length === 0) {
+      return getLuminance(bgHex) < 0.48 ? '#FFFFFF' : '#1D1D1F';
+    }
+
+    // Sort by contrast distance descending (deepest ink first)
+    candidatePixels.sort((a, b) => b.dist - a.dist);
+
+    // Average top 25% deepest ink pixels to eliminate anti-aliasing noise
+    const topCount = Math.max(1, Math.floor(candidatePixels.length * 0.25));
+    let sumR = 0, sumG = 0, sumB = 0;
+    for (let i = 0; i < topCount; i++) {
+      sumR += candidatePixels[i].r;
+      sumG += candidatePixels[i].g;
+      sumB += candidatePixels[i].b;
+    }
+
+    const avgR = Math.round(sumR / topCount);
+    const avgG = Math.round(sumG / topCount);
+    const avgB = Math.round(sumB / topCount);
+
+    return (
+      '#' +
+      [avgR, avgG, avgB]
+        .map((x) => x.toString(16).padStart(2, '0'))
+        .join('')
+        .toUpperCase()
+    );
+  } catch (err) {
+    return '#1D1D1F';
+  }
+}
+
 // Compute luminance to determine contrast text color
 function getLuminance(hex: string): number {
   const clean = hex.replace('#', '');
@@ -644,6 +736,13 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
           thumbs.push(canvas.toDataURL('image/png'));
         }
 
+        // 1. MUST load operator list so page.commonObjs is populated with real font metadata
+        try {
+          await page.getOperatorList();
+        } catch (e) {
+          console.warn('Operator list retrieval skipped', e);
+        }
+
         // Text parsing with eyedropper background sampling
         const unscaledViewport = page.getViewport({ scale: 1.0 });
         const textContent = await page.getTextContent();
@@ -651,11 +750,47 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
         const styles = (textContent.styles as Record<string, any>) || {};
 
         if (items && items.length > 0) {
+          // 2. Resolve real font names and bold weights from page.commonObjs
+          const resolvedFontMap: Record<
+            string,
+            { family: string; category: 'sans' | 'serif' | 'mono'; isBold: boolean; isItalic: boolean }
+          > = {};
+
+          for (const item of items) {
+            const fn = item.fontName;
+            if (fn && !resolvedFontMap[fn]) {
+              let realFontName = '';
+              let objBold = false;
+              let objItalic = false;
+
+              if (page.commonObjs && typeof page.commonObjs.has === 'function' && page.commonObjs.has(fn)) {
+                try {
+                  const fontObj = page.commonObjs.get(fn);
+                  realFontName = fontObj?.name || fontObj?.loadedName || fontObj?.fallbackName || '';
+                  if (fontObj?.bold || fontObj?.black) objBold = true;
+                  if (fontObj?.italic) objItalic = true;
+                } catch (e) {
+                  // Ignore
+                }
+              }
+
+              if (!realFontName) {
+                realFontName = styles[fn]?.fontFamily || fn || '';
+              }
+
+              const parsed = parseFontInfo(realFontName);
+              if (objBold) parsed.isBold = true;
+              if (objItalic) parsed.isItalic = true;
+
+              resolvedFontMap[fn] = parsed;
+            }
+          }
+
           const validItems = items.filter((it) => it.str && it.str.trim().length > 0);
           const clusteredLines = clusterLinesAndColumns(validItems);
 
           clusteredLines.forEach((lineItems, lineIdx) => {
-            const assembled = assembleLineAdaptive(lineItems, styles);
+            const assembled = assembleLineAdaptive(lineItems, resolvedFontMap);
             if (!assembled.text) return;
 
             // Sample underlying background color using the high-DPI rendered canvas
@@ -669,9 +804,17 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               unscaledViewport.height
             );
 
-            // Contrast check: if background is dark, default text to white
-            const bgLum = getLuminance(sampledBg);
-            const defaultTextColor = bgLum < 0.48 ? '#FFFFFF' : '#1D1D1F';
+            // Sample true text ink color directly from the rendered canvas!
+            const sampledTextColor = sampleCanvasTextColor(
+              canvas,
+              assembled.xPt,
+              assembled.yPt,
+              assembled.widthPt,
+              assembled.heightPt,
+              unscaledViewport.width,
+              unscaledViewport.height,
+              sampledBg
+            );
 
             const xPercent = (assembled.xPt / unscaledViewport.width) * 100;
             const topPt = unscaledViewport.height - assembled.yPt - assembled.heightPt * 0.85;
@@ -689,17 +832,22 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               width: Math.max(2, Math.min(100 - xPercent, widthPercent)),
               height: Math.max(1.5, Math.min(100 - yPercent, heightPercent)),
               fontSize: assembled.fontSize,
+              originalFontSize: assembled.fontSize,
               xPt: assembled.xPt,
               yPt: assembled.yPt,
               widthPt: assembled.widthPt,
               heightPt: assembled.heightPt,
               isEdited: false,
-              color: defaultTextColor,
+              color: sampledTextColor,
+              originalColor: sampledTextColor,
               bgColor: sampledBg,
               fontFamily: assembled.fontFamily,
+              originalFontFamily: assembled.fontFamily,
               fontCategory: assembled.fontCategory,
               isBold: assembled.isBold,
+              originalIsBold: assembled.isBold,
               isItalic: assembled.isItalic,
+              originalIsItalic: assembled.isItalic,
             });
           });
         }
@@ -792,7 +940,11 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               ...b,
               currentText: b.originalText,
               isEdited: false,
-              color: getLuminance(b.bgColor) < 0.48 ? '#FFFFFF' : '#1D1D1F',
+              color: b.originalColor || (getLuminance(b.bgColor) < 0.48 ? '#FFFFFF' : '#1D1D1F'),
+              isBold: b.originalIsBold ?? false,
+              isItalic: b.originalIsItalic ?? false,
+              fontFamily: b.originalFontFamily || b.fontFamily,
+              fontSize: b.originalFontSize || b.fontSize,
             }
           : b
       )
