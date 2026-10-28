@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
@@ -24,6 +24,8 @@ import {
   Download,
   Pipette,
   RotateCcw,
+  Bold,
+  Italic,
 } from 'lucide-react';
 
 interface EditPdfPageProps {
@@ -376,8 +378,8 @@ function assembleLineAdaptive(lineItems: any[], resolvedFontMap: Record<string, 
   const medianGap = gaps.length > 0 ? gaps[Math.floor(gaps.length / 2)] : 0;
 
   let text = '';
-  let dominantFontSize = 12;
   const fontVotes: Record<string, number> = {};
+  const sizeWeights: Record<number, number> = {};
   let boldVotes = 0;
   let italicVotes = 0;
   let serifVotes = 0;
@@ -404,10 +406,11 @@ function assembleLineAdaptive(lineItems: any[], resolvedFontMap: Record<string, 
     else if (parsed.category === 'mono') monoVotes++;
     else sansVotes++;
 
-    const itemFontSize = Math.round(Math.hypot(item.transform[0], item.transform[1])) || 12;
-    if (itemFontSize > dominantFontSize) {
-      dominantFontSize = itemFontSize;
-    }
+    // Accurate font size weighted by non-space character count
+    const nonSpaceCount = str.replace(/\s+/g, '').length || 1;
+    const rawSize = Math.hypot(item.transform[0], item.transform[1]) || item.height || 12;
+    const cleanSize = Math.round(rawSize * 10) / 10;
+    sizeWeights[cleanSize] = (sizeWeights[cleanSize] || 0) + nonSpaceCount;
 
     if (i === 0) {
       text += str;
@@ -419,7 +422,8 @@ function assembleLineAdaptive(lineItems: any[], resolvedFontMap: Record<string, 
       const gap = currentX - (prevX + prevWidth);
 
       // Adaptive space threshold: avoids splitting wide-tracked words
-      const spaceThreshold = Math.max(dominantFontSize * 0.28, medianGap * 1.8);
+      const currentDominant = cleanSize || 12;
+      const spaceThreshold = Math.max(currentDominant * 0.28, medianGap * 1.8);
 
       const prevEndsWithSpace = /\s$/.test(text);
       const currStartsWithSpace = /^\s/.test(str);
@@ -432,6 +436,19 @@ function assembleLineAdaptive(lineItems: any[], resolvedFontMap: Record<string, 
         text += str;
       }
     }
+  }
+
+  // Calculate dominant font size by character-weighted consensus
+  let dominantFontSize = 12;
+  let maxWeight = 0;
+  for (const [sizeStr, weight] of Object.entries(sizeWeights)) {
+    if (weight > maxWeight) {
+      maxWeight = weight;
+      dominantFontSize = parseFloat(sizeStr);
+    }
+  }
+  if (maxWeight === 0 && lineItems[0]) {
+    dominantFontSize = Math.round((Math.hypot(lineItems[0].transform[0], lineItems[0].transform[1]) || lineItems[0].height || 12) * 10) / 10;
   }
 
   const cleanText = collapseSpacedLetters(text);
@@ -661,13 +678,15 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
     height: 842,
   });
   const [pageThumbnails, setPageThumbnails] = useState<string[]>([]);
+  const [pageDimensionsList, setPageDimensionsList] = useState<{ width: number; height: number }[]>([]);
   const [isLoadingPdf, setIsLoadingPdf] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [isDragOver, setIsDragOver] = useState<boolean>(false);
 
-  // Text Recognition State
+  // Text Recognition & In-Place Editing State
   const [recognizedBlocks, setRecognizedBlocks] = useState<DetectedTextBlock[]>([]);
   const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null);
+  const [activeEditingBlockId, setActiveEditingBlockId] = useState<string | null>(null);
   const [hoveredBlockId, setHoveredBlockId] = useState<string | null>(null);
 
   // Find & Replace State
@@ -699,13 +718,16 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   // Refs
   const fileInputRef = useRef<HTMLInputElement>(null);
   const pageContainerRef = useRef<HTMLDivElement>(null);
+  const activeCanvasRef = useRef<HTMLCanvasElement>(null);
+  const basePageCanvasesRef = useRef<HTMLCanvasElement[]>([]);
   const sigCanvasRef = useRef<HTMLCanvasElement>(null);
   const isDrawingRef = useRef<boolean>(false);
 
-  // Keyboard Escape Handler: Allows immediate unhighlighting
+  // Keyboard Escape Handler: Allows immediate unhighlighting & exiting edit mode
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        setActiveEditingBlockId(null);
         setSelectedBlockId(null);
         setSelectedAnnotationId(null);
       }
@@ -714,18 +736,72 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Sync on-screen scale with container width
+  // Sync on-screen scale with container width using high-precision ResizeObserver
   useEffect(() => {
+    const el = pageContainerRef.current;
+    if (!el) return;
+
     const updateScale = () => {
-      if (pageContainerRef.current && pageDimensions.width > 0) {
-        const clientW = pageContainerRef.current.clientWidth;
-        setContainerScale(clientW / pageDimensions.width);
+      const currentDim = pageDimensionsList[currentPage - 1] || pageDimensions;
+      if (currentDim.width > 0) {
+        setContainerScale(el.clientWidth / currentDim.width);
       }
     };
+
     updateScale();
+    const ro = new ResizeObserver(updateScale);
+    ro.observe(el);
     window.addEventListener('resize', updateScale);
-    return () => window.removeEventListener('resize', updateScale);
-  }, [pageDimensions.width, zoom, pageThumbnails]);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateScale);
+    };
+  }, [pageDimensions, pageDimensionsList, currentPage, zoom, pageThumbnails]);
+
+  // Live Vector Canvas Masker: Erases original text directly from the canvas for any edited block
+  const redrawActiveCanvas = useCallback(() => {
+    const targetCanvas = activeCanvasRef.current;
+    const baseCanvas = basePageCanvasesRef.current[currentPage - 1];
+    if (!targetCanvas || !baseCanvas) return;
+
+    if (targetCanvas.width !== baseCanvas.width || targetCanvas.height !== baseCanvas.height) {
+      targetCanvas.width = baseCanvas.width;
+      targetCanvas.height = baseCanvas.height;
+    }
+
+    const ctx = targetCanvas.getContext('2d');
+    if (!ctx) return;
+
+    // 1. Draw pristine original high-DPI render
+    ctx.drawImage(baseCanvas, 0, 0);
+
+    // 2. Erase the original text for any block that is edited or currently being edited
+    const currentBlocks = recognizedBlocks.filter((b) => b.pageIndex === currentPage - 1);
+    const currentPageDim = pageDimensionsList[currentPage - 1] || pageDimensions;
+    const scale = targetCanvas.width / currentPageDim.width;
+
+    for (const block of currentBlocks) {
+      if (block.isEdited || block.id === activeEditingBlockId) {
+        const ascent = block.fontSize * 0.85;
+        const descent = block.fontSize * 0.25;
+        const x = Math.max(0, (block.xPt - 2) * scale);
+        const y = Math.max(0, (currentPageDim.height - (block.yPt + ascent)) * scale);
+
+        const estimatedWidthPt = (block.currentText.length * block.fontSize * 0.58) + 6;
+        const maskWidthPt = Math.max(block.widthPt + 4, estimatedWidthPt);
+        const w = maskWidthPt * scale;
+        const h = (ascent + descent) * scale;
+
+        ctx.fillStyle = block.bgColor || '#FFFFFF';
+        ctx.fillRect(x, y, w, h);
+      }
+    }
+  }, [currentPage, recognizedBlocks, activeEditingBlockId, pageDimensions, pageDimensionsList]);
+
+  // Redraw canvas whenever blocks, active page, or editing status changes
+  useEffect(() => {
+    redrawActiveCanvas();
+  }, [redrawActiveCanvas]);
 
   // Combined Render & Eyedropper Parser
   const processPdfDocument = async (buffer: ArrayBuffer) => {
@@ -739,6 +815,8 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       });
       const pdf = await loadingTask.promise;
       const thumbs: string[] = [];
+      const dimsList: { width: number; height: number }[] = [];
+      basePageCanvasesRef.current = [];
       const allBlocks: DetectedTextBlock[] = [];
 
       if (pdf.numPages > 0) {
@@ -749,16 +827,21 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
 
       for (let p = 1; p <= pdf.numPages; p++) {
         const page = await pdf.getPage(p);
-        const viewport = page.getViewport({ scale: 1.5 });
+        const unscaledViewport = page.getViewport({ scale: 1.0 });
+        dimsList.push({ width: unscaledViewport.width, height: unscaledViewport.height });
+
+        // Ultra crisp 2.0x DPI canvas render
+        const viewport = page.getViewport({ scale: 2.0 });
         const canvas = document.createElement('canvas');
         canvas.width = viewport.width;
         canvas.height = viewport.height;
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
         if (ctx) {
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           await page.render({ canvasContext: ctx, viewport }).promise;
+          basePageCanvasesRef.current.push(canvas);
           thumbs.push(canvas.toDataURL('image/png'));
         }
 
@@ -770,7 +853,6 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
         }
 
         // Text parsing with eyedropper background sampling
-        const unscaledViewport = page.getViewport({ scale: 1.0 });
         const textContent = await page.getTextContent();
         const items = textContent.items as any[];
         const styles = (textContent.styles as Record<string, any>) || {};
@@ -883,6 +965,8 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
         }
       }
 
+      setPageDimensionsList(dimsList);
+      if (dimsList[0]) setPageDimensions(dimsList[0]);
       setPageThumbnails(thumbs);
       setRecognizedBlocks(allBlocks);
     } catch (err) {
@@ -955,7 +1039,11 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
     setRecognizedBlocks((prev) =>
       prev.map((b) => {
         if (b.id === id) {
-          return { ...b, ...updates, isEdited: true };
+          const isChanged =
+            updates.currentText !== undefined
+              ? updates.currentText !== b.originalText
+              : true;
+          return { ...b, ...updates, isEdited: isChanged };
         }
         return b;
       })
@@ -1447,318 +1535,38 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
           {/* EDIT EXISTING TEXT CONTROLS */}
           {editorMode === 'editText' && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="apple-caption-1 font-semibold uppercase tracking-wider text-[#6E6E73]">
-                  In-Place Text Editor
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setShowFindReplace(!showFindReplace)}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#0071E3] hover:underline"
-                >
-                  <Search size={13} />
-                  <span>{showFindReplace ? 'Hide Search' : 'Find & Replace'}</span>
-                </button>
+              {/* Quick Guidance Card */}
+              <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs space-y-1">
+                <div className="flex items-center gap-1.5 font-semibold text-[#0071E3]">
+                  <Edit3 size={13} />
+                  <span>Interactive In-Place Typing</span>
+                </div>
+                <p className="text-[#1D1D1F] text-[11px] leading-relaxed">
+                  Click any text line on the PDF page to edit directly in place. All changes blend natively with 100% transparency.
+                </p>
               </div>
 
-              {/* Expandable Find & Replace */}
-              {showFindReplace && (
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="text"
-                      value={findQuery}
-                      onChange={(e) => setFindQuery(e.target.value)}
-                      placeholder="Find text in PDF..."
-                      className="flex-1 h-8 px-2.5 rounded-lg bg-white border border-slate-300 text-xs font-medium text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
-                    />
-                    <input
-                      type="text"
-                      value={replaceQuery}
-                      onChange={(e) => setReplaceQuery(e.target.value)}
-                      placeholder="Replace with..."
-                      className="flex-1 h-8 px-2.5 rounded-lg bg-white border border-slate-300 text-xs font-medium text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-[11px] text-[#6E6E73]">
-                      {replaceCount > 0 ? `Replaced ${replaceCount} matches` : 'Matches all pages'}
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => handleFindAndReplace(false)}
-                        className="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 font-medium text-[#1D1D1F]"
-                      >
-                        Next
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleFindAndReplace(true)}
-                        className="px-2.5 py-1 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] font-semibold text-white"
-                      >
-                        Replace All
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Selected Block Inspector (Apple macOS Format Inspector Style) */}
-              {selectedBlock ? (
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3.5 shadow-2xs">
-                  <div className="flex items-center justify-between">
-                    <span className="apple-caption-1 font-semibold text-[#1D1D1F] flex items-center gap-1.5">
-                      <Edit3 size={13} className="text-[#0071E3]" />
-                      <span>Edit Selected Line</span>
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      {selectedBlock.isEdited && (
-                        <button
-                          type="button"
-                          onClick={() => resetTextBlock(selectedBlock.id)}
-                          className="text-[11px] font-medium text-[#FF3B30] hover:underline flex items-center gap-1 mr-1"
-                        >
-                          <RotateCcw size={11} />
-                          <span>Reset</span>
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => setSelectedBlockId(null)}
-                        className="p-1 rounded-md hover:bg-slate-200 text-[#6E6E73] hover:text-[#1D1D1F] transition-colors"
-                        title="Deselect line (Esc)"
-                      >
-                        <X size={14} />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="text-[11px] font-medium text-[#6E6E73] block mb-1">
-                      Text Content:
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={selectedBlock.currentText}
-                      onChange={(e) =>
-                        updateTextBlock(selectedBlock.id, { currentText: e.target.value })
-                      }
-                      className="w-full p-2.5 rounded-xl bg-white border border-slate-300 text-xs font-medium text-[#1D1D1F] focus:outline-none focus:border-[#0071E3] focus:ring-2 focus:ring-blue-500/15"
-                    />
-                  </div>
-
-                  {/* Font Family / Typeface Segmented Control */}
-                  <div>
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] text-[#6E6E73]">Typeface</span>
-                      <span className="text-[10px] font-semibold text-[#0071E3] truncate max-w-[140px]" title={selectedBlock.fontFamily}>
-                        {selectedBlock.fontFamily}
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-3 gap-1 p-0.5 rounded-lg bg-slate-200/80 text-xs font-medium">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateTextBlock(selectedBlock.id, {
-                            fontFamily: 'Helvetica',
-                            fontCategory: 'sans',
-                          })
-                        }
-                        className={`py-1 rounded-md transition-all ${
-                          selectedBlock.fontCategory === 'sans'
-                            ? 'bg-white text-[#1D1D1F] font-semibold shadow-xs'
-                            : 'text-[#6E6E73] hover:text-[#1D1D1F]'
-                        }`}
-                      >
-                        Sans
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateTextBlock(selectedBlock.id, {
-                            fontFamily: 'Times New Roman',
-                            fontCategory: 'serif',
-                          })
-                        }
-                        className={`py-1 rounded-md transition-all ${
-                          selectedBlock.fontCategory === 'serif'
-                            ? 'bg-white text-[#1D1D1F] font-semibold shadow-xs'
-                            : 'text-[#6E6E73] hover:text-[#1D1D1F]'
-                        }`}
-                      >
-                        Serif
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateTextBlock(selectedBlock.id, {
-                            fontFamily: 'Courier New',
-                            fontCategory: 'mono',
-                          })
-                        }
-                        className={`py-1 rounded-md transition-all ${
-                          selectedBlock.fontCategory === 'mono'
-                            ? 'bg-white text-[#1D1D1F] font-semibold shadow-xs'
-                            : 'text-[#6E6E73] hover:text-[#1D1D1F]'
-                        }`}
-                      >
-                        Mono
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Font Size, Weight & Style */}
-                  <div className="grid grid-cols-3 gap-2 items-center">
-                    <div>
-                      <span className="text-[10px] text-[#6E6E73] block mb-0.5">Size</span>
-                      <select
-                        value={selectedBlock.fontSize}
-                        onChange={(e) =>
-                          updateTextBlock(selectedBlock.id, { fontSize: Number(e.target.value) })
-                        }
-                        className="w-full text-xs p-1.5 rounded-lg bg-white border border-slate-300 text-[#1D1D1F]"
-                      >
-                        {[8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 28, 32, 36, 48].map(
-                          (s) => (
-                            <option key={s} value={s}>
-                              {s} pt
-                            </option>
-                          )
-                        )}
-                      </select>
-                    </div>
-
-                    <div>
-                      <span className="text-[10px] text-[#6E6E73] block mb-0.5">Weight</span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateTextBlock(selectedBlock.id, { isBold: !selectedBlock.isBold })
-                        }
-                        className={`w-full py-1.5 text-xs rounded-lg border transition-colors ${
-                          selectedBlock.isBold
-                            ? 'bg-[#1D1D1F] font-bold border-[#1D1D1F] text-white'
-                            : 'bg-white font-medium border-slate-300 text-[#1D1D1F]'
-                        }`}
-                      >
-                        Bold
-                      </button>
-                    </div>
-
-                    <div>
-                      <span className="text-[10px] text-[#6E6E73] block mb-0.5">Style</span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateTextBlock(selectedBlock.id, { isItalic: !selectedBlock.isItalic })
-                        }
-                        className={`w-full py-1.5 text-xs rounded-lg border italic transition-colors ${
-                          selectedBlock.isItalic
-                            ? 'bg-[#1D1D1F] font-semibold border-[#1D1D1F] text-white'
-                            : 'bg-white font-medium border-slate-300 text-[#1D1D1F]'
-                        }`}
-                      >
-                        Italic
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* 1-Tap Text Ink Color Swatches */}
-                  <div>
-                    <span className="text-[10px] text-[#6E6E73] block mb-1.5">Text Ink Color</span>
-                    <div className="flex items-center gap-2">
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        {['#1D1D1F', '#0071E3', '#FF3B30', '#34C759', '#FF9500', '#FFFFFF'].map(
-                          (c) => (
-                            <button
-                              key={c}
-                              type="button"
-                              onClick={() => updateTextBlock(selectedBlock.id, { color: c })}
-                              style={{ backgroundColor: c }}
-                              className={`w-6 h-6 rounded-full border transition-transform cursor-pointer ${
-                                selectedBlock.color.toUpperCase() === c.toUpperCase()
-                                  ? 'scale-110 ring-2 ring-[#0071E3] ring-offset-1 border-slate-400'
-                                  : 'border-slate-300 hover:scale-105'
-                              }`}
-                              title={c}
-                            />
-                          )
-                        )}
-                      </div>
-                      <input
-                        type="color"
-                        value={
-                          selectedBlock.color.startsWith('#') && selectedBlock.color.length === 7
-                            ? selectedBlock.color
-                            : '#1D1D1F'
-                        }
-                        onChange={(e) =>
-                          updateTextBlock(selectedBlock.id, { color: e.target.value })
-                        }
-                        className="w-7 h-7 rounded-md cursor-pointer border border-slate-300"
-                        title="Custom Color"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Background Fill Eyedropper Control */}
-                  <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs">
-                    <span className="text-[11px] font-medium text-[#6E6E73] flex items-center gap-1">
-                      <Pipette size={12} className="text-[#0071E3]" />
-                      <span>Background Fill:</span>
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <div
-                        style={{ backgroundColor: selectedBlock.bgColor }}
-                        className="w-6 h-6 rounded-md border border-slate-300 shadow-2xs"
-                        title={`Sampled Background: ${selectedBlock.bgColor}`}
-                      />
-                      <input
-                        type="color"
-                        value={
-                          selectedBlock.bgColor.startsWith('#') &&
-                          selectedBlock.bgColor.length === 7
-                            ? selectedBlock.bgColor
-                            : '#FFFFFF'
-                        }
-                        onChange={(e) =>
-                          updateTextBlock(selectedBlock.id, { bgColor: e.target.value })
-                        }
-                        className="w-7 h-7 rounded bg-transparent cursor-pointer"
-                        title="Override Background Color"
-                      />
-                      <span className="font-mono text-[10px] text-[#6E6E73]">
-                        {selectedBlock.bgColor}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs text-[#6E6E73]">
-                  <MousePointer className="w-5 h-5 mx-auto mb-1 text-[#0071E3]" />
-                  <strong className="text-[#1D1D1F] block font-semibold mb-0.5">
-                    Click any text line on the PDF
-                  </strong>
-                  <span>
-                    Select any word or date on the right page to modify it directly in place.
-                  </span>
-                </div>
-              )}
-
-              {/* Detected Lines List */}
+              {/* Detected Lines on Current Page */}
               <div className="space-y-1.5">
-                <span className="apple-caption-1 font-semibold uppercase tracking-wider text-[#6E6E73] block">
-                  Recognized Blocks on Page {currentPage} ({currentPageBlocks.length})
-                </span>
-                <div className="max-h-52 overflow-y-auto space-y-1 pr-1 no-scrollbar">
+                <div className="flex items-center justify-between">
+                  <span className="apple-caption-1 font-semibold uppercase tracking-wider text-[#6E6E73] block">
+                    Page {currentPage} Lines ({currentPageBlocks.length})
+                  </span>
+                  {editedBlocksCount > 0 && (
+                    <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                      {editedBlocksCount} edited
+                    </span>
+                  )}
+                </div>
+
+                <div className="max-h-64 overflow-y-auto space-y-1 pr-1 no-scrollbar">
                   {currentPageBlocks.map((b) => (
                     <div
                       key={b.id}
-                      onClick={() =>
-                        setSelectedBlockId(selectedBlockId === b.id ? null : b.id)
-                      }
+                      onClick={() => {
+                        setSelectedBlockId(b.id);
+                        setActiveEditingBlockId(b.id);
+                      }}
                       onMouseEnter={() => setHoveredBlockId(b.id)}
                       onMouseLeave={() => setHoveredBlockId(null)}
                       className={`p-2 rounded-lg border text-xs cursor-pointer transition-all flex items-center justify-between gap-2 ${
@@ -1770,22 +1578,72 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                       }`}
                     >
                       <div className="flex items-center gap-1.5 truncate flex-1 min-w-0">
-                        <div
-                          style={{ backgroundColor: b.bgColor }}
-                          className="w-2.5 h-2.5 rounded-full border border-slate-300 shrink-0"
-                          title={`Background: ${b.bgColor}`}
-                        />
-                        <span className="truncate">{b.currentText}</span>
-                      </div>
-                      {b.isEdited && (
-                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
-                          Edited
+                        <span
+                          style={{ color: b.color }}
+                          className="font-mono text-[10px] font-bold shrink-0"
+                        >
+                          Aa
                         </span>
-                      )}
+                        <div className="truncate">
+                          <span className="truncate block font-medium">{b.currentText}</span>
+                          <span className="text-[10px] text-[#86868B] block truncate">
+                            {b.fontFamily} • {b.fontSize} pt
+                          </span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0">
+                        {b.isEdited && (
+                          <>
+                            <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                              Edited
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                resetTextBlock(b.id);
+                              }}
+                              className="p-1 rounded hover:bg-rose-100 text-rose-600 transition-colors"
+                              title="Reset text"
+                            >
+                              <RotateCcw size={11} />
+                            </button>
+                          </>
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>
               </div>
+
+              {/* Pages Quick Selector */}
+              {pageCount > 1 && (
+                <div className="pt-2 border-t border-slate-200 space-y-1.5">
+                  <span className="apple-caption-1 font-semibold uppercase tracking-wider text-[#6E6E73] block">
+                    Jump to Page
+                  </span>
+                  <div className="grid grid-cols-4 gap-1.5">
+                    {Array.from({ length: pageCount }).map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => {
+                          setActiveEditingBlockId(null);
+                          setSelectedBlockId(null);
+                          setCurrentPage(idx + 1);
+                        }}
+                        className={`p-1.5 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
+                          currentPage === idx + 1
+                            ? 'bg-[#0071E3] text-white border-[#0071E3] shadow-2xs'
+                            : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-[#1D1D1F]'
+                        }`}
+                      >
+                        P. {idx + 1}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -1889,66 +1747,281 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans"
     >
       {pdfBuffer && (
-        /* Document Control Bar */
         <div
           onClick={(e) => e.stopPropagation()}
-          className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200"
+          className="flex flex-wrap items-center justify-between gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/90 shadow-2xs"
         >
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              disabled={currentPage <= 1}
-              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-[#1D1D1F] hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
-            >
-              Prev
-            </button>
-            <span className="apple-footnote font-semibold text-[#1D1D1F] px-2 tabular-nums">
-              Page {currentPage} of {pageCount || 1}
-            </span>
-            <button
-              type="button"
-              disabled={currentPage >= pageCount}
-              onClick={() => setCurrentPage((p) => Math.min(pageCount, p + 1))}
-              className="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-[#1D1D1F] hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
-            >
-              Next
-            </button>
-          </div>
-
+          {/* Left: Page Navigation & Zoom */}
           <div className="flex items-center gap-2">
-            <div className="flex items-center rounded-lg bg-white border border-slate-300 p-0.5">
+            <div className="flex items-center gap-1 bg-white rounded-lg p-0.5 border border-slate-300">
               <button
                 type="button"
-                onClick={() => setZoom((z) => Math.max(0.75, z - 0.1))}
+                disabled={currentPage <= 1}
+                onClick={() => {
+                  setActiveEditingBlockId(null);
+                  setSelectedBlockId(null);
+                  setCurrentPage((p) => Math.max(1, p - 1));
+                }}
+                className="px-2 py-1 rounded text-xs font-semibold text-[#1D1D1F] hover:bg-slate-100 disabled:opacity-30 transition-all cursor-pointer"
+              >
+                Prev
+              </button>
+              <span className="text-xs font-semibold text-[#1D1D1F] px-2 tabular-nums">
+                {currentPage} / {pageCount || 1}
+              </span>
+              <button
+                type="button"
+                disabled={currentPage >= pageCount}
+                onClick={() => {
+                  setActiveEditingBlockId(null);
+                  setSelectedBlockId(null);
+                  setCurrentPage((p) => Math.min(pageCount, p + 1));
+                }}
+                className="px-2 py-1 rounded text-xs font-semibold text-[#1D1D1F] hover:bg-slate-100 disabled:opacity-30 transition-all cursor-pointer"
+              >
+                Next
+              </button>
+            </div>
+
+            {/* Zoom Stepper */}
+            <div className="flex items-center bg-white rounded-lg p-0.5 border border-slate-300">
+              <button
+                type="button"
+                onClick={() => setZoom((z) => Math.max(0.75, Math.round((z - 0.1) * 10) / 10))}
                 className="p-1 rounded text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-slate-100 cursor-pointer"
                 title="Zoom Out"
               >
-                <ZoomOut size={14} />
+                <ZoomOut size={13} />
               </button>
-              <span className="text-[11px] font-semibold text-[#1D1D1F] px-2 tabular-nums">
+              <span className="text-[11px] font-semibold text-[#1D1D1F] px-1.5 tabular-nums">
                 {Math.round(zoom * 100)}%
               </span>
               <button
                 type="button"
-                onClick={() => setZoom((z) => Math.min(1.75, z + 0.1))}
+                onClick={() => setZoom((z) => Math.min(2.0, Math.round((z + 0.1) * 10) / 10))}
                 className="p-1 rounded text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-slate-100 cursor-pointer"
                 title="Zoom In"
               >
-                <ZoomIn size={14} />
+                <ZoomIn size={13} />
               </button>
             </div>
+          </div>
 
+          {/* Center: Contextual Word-Style Text Formatting Ribbon */}
+          <div className="flex items-center gap-2">
+            {selectedBlock ? (
+              <div className="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg p-1 shadow-2xs">
+                {/* Font Family Selector */}
+                <select
+                  value={selectedBlock.fontFamily}
+                  onChange={(e) => {
+                    const newFam = e.target.value;
+                    loadGoogleFont(newFam);
+                    updateTextBlock(selectedBlock.id, { fontFamily: newFam });
+                  }}
+                  className="h-7 px-2 bg-slate-50 border border-slate-200 rounded-md text-xs font-medium text-[#1D1D1F] focus:outline-none focus:border-[#0071E3] cursor-pointer max-w-[130px]"
+                >
+                  <optgroup label="Detected">
+                    <option value={selectedBlock.fontFamily}>{selectedBlock.fontFamily}</option>
+                  </optgroup>
+                  <optgroup label="Standard Fonts">
+                    <option value="Helvetica">Helvetica / Arial</option>
+                    <option value="Times New Roman">Times New Roman</option>
+                    <option value="Courier New">Courier New</option>
+                    <option value="Georgia">Georgia</option>
+                  </optgroup>
+                  <optgroup label="Google Fonts">
+                    <option value="Roboto">Roboto</option>
+                    <option value="Open Sans">Open Sans</option>
+                    <option value="Inter">Inter</option>
+                    <option value="Montserrat">Montserrat</option>
+                    <option value="Lato">Lato</option>
+                    <option value="Poppins">Poppins</option>
+                  </optgroup>
+                </select>
+
+                {/* Font Size Stepper */}
+                <div className="flex items-center bg-slate-50 border border-slate-200 rounded-md h-7">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateTextBlock(selectedBlock.id, {
+                        fontSize: Math.max(6, Math.round((selectedBlock.fontSize - 1) * 10) / 10),
+                      })
+                    }
+                    className="w-6 h-full flex items-center justify-center text-slate-500 hover:text-black hover:bg-slate-200 rounded-l-md cursor-pointer font-bold"
+                    title="Decrease Font Size"
+                  >
+                    -
+                  </button>
+                  <span className="px-1.5 text-xs font-semibold text-[#1D1D1F] tabular-nums min-w-[36px] text-center">
+                    {selectedBlock.fontSize} pt
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateTextBlock(selectedBlock.id, {
+                        fontSize: Math.min(96, Math.round((selectedBlock.fontSize + 1) * 10) / 10),
+                      })
+                    }
+                    className="w-6 h-full flex items-center justify-center text-slate-500 hover:text-black hover:bg-slate-200 rounded-r-md cursor-pointer font-bold"
+                    title="Increase Font Size"
+                  >
+                    +
+                  </button>
+                </div>
+
+                {/* Bold & Italic Toggles */}
+                <div className="flex items-center bg-slate-50 border border-slate-200 rounded-md p-0.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateTextBlock(selectedBlock.id, { isBold: !selectedBlock.isBold })
+                    }
+                    className={`w-6 h-6 rounded flex items-center justify-center text-xs font-bold transition-colors cursor-pointer ${
+                      selectedBlock.isBold
+                        ? 'bg-[#1D1D1F] text-white'
+                        : 'text-slate-600 hover:bg-slate-200'
+                    }`}
+                    title="Toggle Bold"
+                  >
+                    <Bold size={12} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateTextBlock(selectedBlock.id, { isItalic: !selectedBlock.isItalic })
+                    }
+                    className={`w-6 h-6 rounded flex items-center justify-center text-xs italic transition-colors cursor-pointer ${
+                      selectedBlock.isItalic
+                        ? 'bg-[#1D1D1F] text-white'
+                        : 'text-slate-600 hover:bg-slate-200'
+                    }`}
+                    title="Toggle Italic"
+                  >
+                    <Italic size={12} />
+                  </button>
+                </div>
+
+                {/* Text Ink Color Quick Picker */}
+                <div className="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-md px-1.5 h-7">
+                  {['#1D1D1F', '#0071E3', '#FF3B30', '#34C759'].map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => updateTextBlock(selectedBlock.id, { color: c })}
+                      style={{ backgroundColor: c }}
+                      className={`w-4 h-4 rounded-full border cursor-pointer ${
+                        selectedBlock.color.toUpperCase() === c.toUpperCase()
+                          ? 'ring-1.5 ring-[#0071E3] scale-110 border-white'
+                          : 'border-slate-300'
+                      }`}
+                    />
+                  ))}
+                  <input
+                    type="color"
+                    value={
+                      selectedBlock.color.startsWith('#') && selectedBlock.color.length === 7
+                        ? selectedBlock.color
+                        : '#1D1D1F'
+                    }
+                    onChange={(e) => updateTextBlock(selectedBlock.id, { color: e.target.value })}
+                    className="w-5 h-5 rounded cursor-pointer border-0 bg-transparent p-0"
+                    title="Custom Text Color"
+                  />
+                </div>
+
+                {/* Reset to Original Button */}
+                {selectedBlock.isEdited && (
+                  <button
+                    type="button"
+                    onClick={() => resetTextBlock(selectedBlock.id)}
+                    className="inline-flex items-center gap-1 px-2 h-7 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold border border-rose-200 transition-colors cursor-pointer"
+                    title="Revert back to original PDF text"
+                  >
+                    <RotateCcw size={11} />
+                    <span>Reset</span>
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="flex items-center gap-1.5 text-xs text-[#6E6E73] py-1.5 px-3 bg-white border border-slate-200 rounded-lg">
+                <MousePointer size={13} className="text-[#0071E3]" />
+                <span>Click any text to type &amp; edit directly</span>
+              </div>
+            )}
+
+            {/* Find & Replace Toggle */}
+            <button
+              type="button"
+              onClick={() => setShowFindReplace(!showFindReplace)}
+              className={`inline-flex items-center gap-1 px-2.5 h-8 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                showFindReplace
+                  ? 'bg-[#0071E3] text-white border-[#0071E3]'
+                  : 'bg-white hover:bg-slate-100 text-[#1D1D1F] border-slate-300'
+              }`}
+            >
+              <Search size={13} />
+              <span>Find &amp; Replace</span>
+            </button>
+          </div>
+
+          {/* Right: Direct Download */}
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={exportModifiedPdf}
               disabled={isExporting}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-semibold shadow-xs transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 h-8 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-semibold shadow-xs transition-all active:scale-95 cursor-pointer disabled:opacity-50"
             >
-              <Download size={14} />
-              <span>{isExporting ? 'Compiling & Downloading PDF...' : 'Download Edited PDF'}</span>
+              <Download size={13} />
+              <span>{isExporting ? 'Compiling PDF...' : 'Download Edited PDF'}</span>
             </button>
           </div>
+        </div>
+      )}
+
+      {/* Find & Replace Bar (when opened) */}
+      {pdfBuffer && showFindReplace && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs"
+        >
+          <div className="flex items-center gap-2">
+            <input
+              type="text"
+              value={findQuery}
+              onChange={(e) => setFindQuery(e.target.value)}
+              placeholder="Find text in document..."
+              className="flex-1 h-8 px-2.5 rounded-lg bg-white border border-slate-300 text-xs font-medium text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
+            />
+            <input
+              type="text"
+              value={replaceQuery}
+              onChange={(e) => setReplaceQuery(e.target.value)}
+              placeholder="Replace with..."
+              className="flex-1 h-8 px-2.5 rounded-lg bg-white border border-slate-300 text-xs font-medium text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
+            />
+            <button
+              type="button"
+              onClick={() => handleFindAndReplace(false)}
+              className="px-3 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 font-semibold text-[#1D1D1F]"
+            >
+              Next
+            </button>
+            <button
+              type="button"
+              onClick={() => handleFindAndReplace(true)}
+              className="px-3 h-8 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] font-semibold text-white"
+            >
+              Replace All
+            </button>
+          </div>
+          {replaceCount > 0 && (
+            <span className="text-[11px] font-medium text-emerald-700 block">
+              Successfully replaced {replaceCount} occurrence{replaceCount > 1 ? 's' : ''}!
+            </span>
+          )}
         </div>
       )}
 
@@ -1957,6 +2030,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
         <div
           onClick={() => {
             // Deselect on blank background click
+            setActiveEditingBlockId(null);
             setSelectedBlockId(null);
             setSelectedAnnotationId(null);
           }}
@@ -1967,46 +2041,38 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
             onClick={(e) => {
               // Deselect if clicking on white page background directly
               if (e.target === e.currentTarget) {
+                setActiveEditingBlockId(null);
                 setSelectedBlockId(null);
                 setSelectedAnnotationId(null);
               }
             }}
             style={{
-              width: `${pageDimensions.width * zoom}px`,
+              width: `${(pageDimensionsList[currentPage - 1]?.width || pageDimensions.width) * zoom}px`,
               maxWidth: '100%',
-              aspectRatio: `${pageDimensions.width} / ${pageDimensions.height}`,
+              aspectRatio: `${pageDimensionsList[currentPage - 1]?.width || pageDimensions.width} / ${pageDimensionsList[currentPage - 1]?.height || pageDimensions.height}`,
             }}
             className="relative bg-white shadow-md border border-slate-300 rounded-sm select-none"
           >
-            {/* Background Rendered PDF Page */}
-            {pageThumbnails[currentPage - 1] ? (
-              <img
-                src={pageThumbnails[currentPage - 1]}
-                alt={`PDF Page ${currentPage}`}
-                className="w-full h-full object-contain pointer-events-none select-none"
-              />
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
-                <FileText className="w-12 h-12 mb-2 text-slate-300" />
-                <span className="text-xs font-medium">Page {currentPage}</span>
-              </div>
-            )}
+            {/* Live High-DPI Vector Canvas with In-Place Erasure */}
+            <canvas
+              ref={activeCanvasRef}
+              className="w-full h-full object-contain pointer-events-none select-none block"
+            />
 
             {/* IN-PLACE RECOGNIZED TEXT LAYER */}
             {currentPageBlocks.map((block) => {
               const isSelected = selectedBlockId === block.id;
+              const isEditing = activeEditingBlockId === block.id;
               const isHovered = hoveredBlockId === block.id;
-
-              // Compute dynamic scale-adjusted pixel size matching native PDF coordinates
-              const scaledFontSize = Math.max(9, Math.round(block.fontSize * containerScale));
+              const onScreenFontSize = block.fontSize * containerScale;
 
               return (
                 <div
                   key={block.id}
                   onClick={(e) => {
                     e.stopPropagation();
-                    // Toggle selection: clicking selected block unhighlights it!
-                    setSelectedBlockId(selectedBlockId === block.id ? null : block.id);
+                    setSelectedBlockId(block.id);
+                    setActiveEditingBlockId(block.id);
                     setSelectedAnnotationId(null);
                   }}
                   onMouseEnter={() => setHoveredBlockId(block.id)}
@@ -2017,37 +2083,82 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                     width: `${block.width}%`,
                     height: `${block.height}%`,
                   }}
-                  className={`absolute transition-all cursor-text z-20 ${
-                    isSelected
-                      ? 'ring-2 ring-[#0071E3] bg-[#0071E3]/10 z-30 rounded-xs'
-                      : isHovered
-                      ? 'ring-1 ring-[#0071E3]/40 bg-[#0071E3]/5 rounded-xs'
-                      : 'border-none ring-0'
+                  className={`absolute cursor-text transition-all select-none ${
+                    isSelected && !isEditing
+                      ? 'outline outline-1 outline-[#0071E3] z-30'
+                      : isHovered && !isEditing
+                      ? 'outline outline-1 outline-dashed outline-[#0071E3]/50 z-20'
+                      : 'outline-none z-10'
                   }`}
                   title={
                     block.isEdited
-                      ? `Edited: "${block.currentText}" (Font: ${block.fontFamily}${block.isBold ? ' Bold' : ''}${block.isItalic ? ' Italic' : ''})`
+                      ? `Edited: "${block.currentText}" (Font: ${block.fontFamily} ${block.fontSize}pt)`
                       : `Click to edit: "${block.originalText}"`
                   }
                 >
-                  {/* Render replacement text ONLY if modified, using the EXACT sampled background color and matching font! */}
-                  {block.isEdited ? (
-                    <div
+                  {isEditing ? (
+                    <input
+                      autoFocus
+                      type="text"
+                      value={block.currentText}
+                      onChange={(e) => {
+                        updateTextBlock(block.id, { currentText: e.target.value });
+                      }}
+                      onBlur={() => {
+                        setActiveEditingBlockId(null);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          setActiveEditingBlockId(null);
+                        } else if (e.key === 'Escape') {
+                          setActiveEditingBlockId(null);
+                          setSelectedBlockId(null);
+                        }
+                      }}
                       style={{
-                        fontSize: `${scaledFontSize}px`,
+                        position: 'absolute',
+                        left: 0,
+                        top: 0,
+                        width: 'max-content',
+                        minWidth: '100%',
+                        height: '100%',
+                        fontSize: `${onScreenFontSize}px`,
                         fontFamily: `"${block.fontFamily}", system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif`,
-                        color: block.color,
-                        backgroundColor: block.bgColor || '#FFFFFF',
                         fontWeight: block.isBold ? 700 : 400,
                         fontStyle: block.isItalic ? 'italic' : 'normal',
-                        lineHeight: 1.15,
+                        color: block.color,
+                        backgroundColor: 'transparent',
+                        border: 'none',
+                        outline: '1.5px solid #0071E3',
+                        borderRadius: '2px',
+                        padding: '0 2px',
+                        margin: 0,
+                        lineHeight: 1,
+                        zIndex: 50,
+                        boxSizing: 'border-box',
+                      }}
+                    />
+                  ) : block.isEdited ? (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        left: 0,
+                        top: 0,
+                        fontSize: `${onScreenFontSize}px`,
+                        fontFamily: `"${block.fontFamily}", system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif`,
+                        fontWeight: block.isBold ? 700 : 400,
+                        fontStyle: block.isItalic ? 'italic' : 'normal',
+                        color: block.color,
+                        backgroundColor: 'transparent',
+                        lineHeight: 1,
                         minWidth: '100%',
                         width: 'max-content',
                         height: '100%',
                         display: 'flex',
-                        alignItems: 'center',
+                        alignItems: 'baseline',
+                        userSelect: 'none',
+                        padding: '0 2px',
                       }}
-                      className="whitespace-nowrap z-10"
                     >
                       {block.currentText}
                     </div>
