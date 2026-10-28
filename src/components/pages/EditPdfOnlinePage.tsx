@@ -135,6 +135,34 @@ interface AssembledLine {
   heightPt: number;
 }
 
+// Collapses artificially spaced single letters (e.g. "S P A C E S H I P . C O M" -> "SPACESHIP.COM")
+function collapseSpacedLetters(text: string): string {
+  const tokens = text.trim().split(/\s+/);
+  if (tokens.length >= 3) {
+    const singleCharCount = tokens.filter((t) => t.length === 1).length;
+    if (singleCharCount / tokens.length > 0.6) {
+      let collapsed = '';
+      for (let i = 0; i < tokens.length; i++) {
+        const token = tokens[i];
+        if (
+          token.length === 1 &&
+          collapsed.length > 0 &&
+          !collapsed.endsWith(' ') &&
+          !/^[.,/#!$%^&*;:{}=\-_`~()]/.test(token)
+        ) {
+          collapsed += token;
+        } else if (/^[.,/#!$%^&*;:{}=\-_`~()]/.test(token) && collapsed.length > 0) {
+          collapsed += token;
+        } else {
+          collapsed += (collapsed.length > 0 ? ' ' : '') + token;
+        }
+      }
+      return collapsed.replace(/\s+\./g, '.').trim();
+    }
+  }
+  return text.trim();
+}
+
 // Spatial Clustering: Groups items by Y-baseline AND splits separate horizontal columns
 function clusterLinesAndColumns(validItems: any[]): any[][] {
   validItems.sort((a, b) => {
@@ -176,7 +204,7 @@ function clusterLinesAndColumns(validItems: any[]): any[][] {
   return lines;
 }
 
-// Adaptive Kerning Assembler: Eliminates spaced-letter glitches like "S P A C E S H I P"
+// Adaptive Kerning Assembler: Eliminates spaced-letter glitches
 function assembleLineAdaptive(lineItems: any[]): AssembledLine {
   if (lineItems.length === 0) {
     return {
@@ -255,7 +283,6 @@ function assembleLineAdaptive(lineItems: any[]): AssembledLine {
       monoVotes++;
     }
 
-    // Accurate true point size from transform matrix hypotenuse
     const itemFontSize = Math.round(Math.hypot(item.transform[0], item.transform[1])) || 12;
     if (itemFontSize > dominantFontSize) {
       dominantFontSize = itemFontSize;
@@ -286,7 +313,7 @@ function assembleLineAdaptive(lineItems: any[]): AssembledLine {
     }
   }
 
-  const cleanText = text.trim().replace(/\s{2,}/g, ' ');
+  const cleanText = collapseSpacedLetters(text);
 
   const totalWidthPt = Math.max(
     lineItems.reduce((acc, it) => acc + (it.width || 0), 0),
@@ -430,6 +457,18 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   const pageContainerRef = useRef<HTMLDivElement>(null);
   const sigCanvasRef = useRef<HTMLCanvasElement>(null);
   const isDrawingRef = useRef<boolean>(false);
+
+  // Keyboard Escape Handler: Allows immediate unhighlighting
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedBlockId(null);
+        setSelectedAnnotationId(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   // Sync on-screen scale with container width
   useEffect(() => {
@@ -599,20 +638,12 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
     setReplaceCount(count);
   };
 
+  // Immediate State Update: Marks block as edited so font and color changes apply live
   const updateTextBlock = (id: string, updates: Partial<DetectedTextBlock>) => {
     setRecognizedBlocks((prev) =>
       prev.map((b) => {
         if (b.id === id) {
-          const updated = { ...b, ...updates };
-          updated.isEdited =
-            updated.currentText !== updated.originalText ||
-            updated.fontSize !== b.fontSize ||
-            updated.isBold !== b.isBold ||
-            updated.isItalic !== b.isItalic ||
-            updated.color !== b.color ||
-            updated.bgColor !== b.bgColor ||
-            updated.fontFamily !== b.fontFamily;
-          return updated;
+          return { ...b, ...updates, isEdited: true };
         }
         return b;
       })
@@ -749,7 +780,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
     setShowSigModal(false);
   };
 
-  // Robust Vector PDF Export Engine with Background-Matched Color Masking
+  // Robust Vector PDF Export Engine with Automatic Direct Browser Download
   const exportModifiedPdf = async () => {
     if (!pdfBuffer) return;
     setIsExporting(true);
@@ -776,27 +807,30 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
           const targetPage = pages[block.pageIndex];
           const fontSize = block.fontSize || 12;
 
-          // Decompose background color to RGB (prevents white hole cutouts on colored headers)
+          // Decompose background color to RGB
           const bgHex = (block.bgColor || '#FFFFFF').replace('#', '');
           const bgR = parseInt(bgHex.substring(0, 2), 16) / 255 || 1;
           const bgG = parseInt(bgHex.substring(2, 4), 16) / 255 || 1;
           const bgB = parseInt(bgHex.substring(4, 6), 16) / 255 || 1;
 
+          const font = block.isBold ? helveticaBold : fontMap[block.fontFamily] || helvetica;
+          const safeText = sanitizeForPdf(block.currentText);
+          const textWidth = font.widthOfTextAtSize(safeText, fontSize);
+          const maskWidth = Math.max(block.widthPt + 4, textWidth + 6);
+
           targetPage.drawRectangle({
             x: Math.max(0, block.xPt - 2),
             y: Math.max(0, block.yPt - fontSize * 0.32),
-            width: block.widthPt + 4,
+            width: maskWidth,
             height: fontSize * 1.36,
             color: rgb(bgR, bgG, bgB),
           });
 
-          const font = block.isBold ? helveticaBold : fontMap[block.fontFamily] || helvetica;
           const hex = (block.color || '#000000').replace('#', '');
           const r = parseInt(hex.substring(0, 2), 16) / 255 || 0;
           const g = parseInt(hex.substring(2, 4), 16) / 255 || 0;
           const b = parseInt(hex.substring(4, 6), 16) / 255 || 0;
 
-          const safeText = sanitizeForPdf(block.currentText);
           targetPage.drawText(safeText, {
             x: block.xPt,
             y: block.yPt,
@@ -869,6 +903,18 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       const url = URL.createObjectURL(blob);
       setDownloadUrl(url);
       setExportSuccess(true);
+
+      // AUTOMATIC DIRECT FILE DOWNLOAD TRIGGER: Downloads file straight to user's device
+      const downloadLink = document.createElement('a');
+      downloadLink.href = url;
+      downloadLink.download = `edited-${fileName || 'document.pdf'}`;
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      setTimeout(() => {
+        if (document.body.contains(downloadLink)) {
+          document.body.removeChild(downloadLink);
+        }
+      }, 250);
     } catch (err: any) {
       console.error('Failed to export PDF:', err);
       setError('PDF export failed. Please check your text modifications.');
@@ -1097,22 +1143,32 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
 
               {/* Selected Block Inspector (Apple macOS Format Inspector Style) */}
               {selectedBlock ? (
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3.5 shadow-2xs">
                   <div className="flex items-center justify-between">
                     <span className="apple-caption-1 font-semibold text-[#1D1D1F] flex items-center gap-1.5">
                       <Edit3 size={13} className="text-[#0071E3]" />
                       <span>Edit Selected Line</span>
                     </span>
-                    {selectedBlock.isEdited && (
+                    <div className="flex items-center gap-1.5">
+                      {selectedBlock.isEdited && (
+                        <button
+                          type="button"
+                          onClick={() => resetTextBlock(selectedBlock.id)}
+                          className="text-[11px] font-medium text-[#FF3B30] hover:underline flex items-center gap-1 mr-1"
+                        >
+                          <RotateCcw size={11} />
+                          <span>Reset</span>
+                        </button>
+                      )}
                       <button
                         type="button"
-                        onClick={() => resetTextBlock(selectedBlock.id)}
-                        className="text-[11px] font-medium text-[#FF3B30] hover:underline flex items-center gap-1"
+                        onClick={() => setSelectedBlockId(null)}
+                        className="p-1 rounded-md hover:bg-slate-200 text-[#6E6E73] hover:text-[#1D1D1F] transition-colors"
+                        title="Deselect line (Esc)"
                       >
-                        <RotateCcw size={11} />
-                        <span>Reset Line</span>
+                        <X size={14} />
                       </button>
-                    )}
+                    </div>
                   </div>
 
                   <div>
@@ -1129,8 +1185,54 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                     />
                   </div>
 
-                  <div className="grid grid-cols-4 gap-2 items-center">
-                    {/* Font Size */}
+                  {/* Font Family Segmented Control */}
+                  <div>
+                    <span className="text-[10px] text-[#6E6E73] block mb-1">Typeface</span>
+                    <div className="grid grid-cols-3 gap-1 p-0.5 rounded-lg bg-slate-200/80 text-xs font-medium">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateTextBlock(selectedBlock.id, { fontFamily: 'Helvetica' })
+                        }
+                        className={`py-1 rounded-md transition-all ${
+                          selectedBlock.fontFamily === 'Helvetica'
+                            ? 'bg-white text-[#1D1D1F] font-semibold shadow-xs'
+                            : 'text-[#6E6E73] hover:text-[#1D1D1F]'
+                        }`}
+                      >
+                        Sans
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateTextBlock(selectedBlock.id, { fontFamily: 'Times' })
+                        }
+                        className={`py-1 rounded-md transition-all ${
+                          selectedBlock.fontFamily === 'Times'
+                            ? 'bg-white text-[#1D1D1F] font-semibold shadow-xs'
+                            : 'text-[#6E6E73] hover:text-[#1D1D1F]'
+                        }`}
+                      >
+                        Serif
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateTextBlock(selectedBlock.id, { fontFamily: 'Courier' })
+                        }
+                        className={`py-1 rounded-md transition-all ${
+                          selectedBlock.fontFamily === 'Courier'
+                            ? 'bg-white text-[#1D1D1F] font-semibold shadow-xs'
+                            : 'text-[#6E6E73] hover:text-[#1D1D1F]'
+                        }`}
+                      >
+                        Mono
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Font Size & Weight */}
+                  <div className="grid grid-cols-2 gap-2 items-center">
                     <div>
                       <span className="text-[10px] text-[#6E6E73] block mb-0.5">Size</span>
                       <select
@@ -1140,47 +1242,16 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                         }
                         className="w-full text-xs p-1.5 rounded-lg bg-white border border-slate-300 text-[#1D1D1F]"
                       >
-                        {[8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 28, 32, 36, 48].map((s) => (
-                          <option key={s} value={s}>
-                            {s} pt
-                          </option>
-                        ))}
+                        {[8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 28, 32, 36, 48].map(
+                          (s) => (
+                            <option key={s} value={s}>
+                              {s} pt
+                            </option>
+                          )
+                        )}
                       </select>
                     </div>
 
-                    {/* Font Family */}
-                    <div>
-                      <span className="text-[10px] text-[#6E6E73] block mb-0.5">Font</span>
-                      <select
-                        value={selectedBlock.fontFamily}
-                        onChange={(e) =>
-                          updateTextBlock(selectedBlock.id, {
-                            fontFamily: e.target.value as 'Helvetica' | 'Times' | 'Courier',
-                          })
-                        }
-                        className="w-full text-xs p-1.5 rounded-lg bg-white border border-slate-300 text-[#1D1D1F]"
-                      >
-                        <option value="Helvetica">Sans</option>
-                        <option value="Times">Serif</option>
-                        <option value="Courier">Mono</option>
-                      </select>
-                    </div>
-
-                    {/* Text Ink Color */}
-                    <div>
-                      <span className="text-[10px] text-[#6E6E73] block mb-0.5">Ink</span>
-                      <input
-                        type="color"
-                        value={selectedBlock.color}
-                        onChange={(e) =>
-                          updateTextBlock(selectedBlock.id, { color: e.target.value })
-                        }
-                        className="w-full h-8 rounded-lg bg-transparent cursor-pointer"
-                        title="Text Color"
-                      />
-                    </div>
-
-                    {/* Bold Toggle */}
                     <div>
                       <span className="text-[10px] text-[#6E6E73] block mb-0.5">Weight</span>
                       <button
@@ -1199,6 +1270,44 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                     </div>
                   </div>
 
+                  {/* 1-Tap Text Ink Color Swatches */}
+                  <div>
+                    <span className="text-[10px] text-[#6E6E73] block mb-1.5">Text Ink Color</span>
+                    <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        {['#1D1D1F', '#0071E3', '#FF3B30', '#34C759', '#FF9500', '#FFFFFF'].map(
+                          (c) => (
+                            <button
+                              key={c}
+                              type="button"
+                              onClick={() => updateTextBlock(selectedBlock.id, { color: c })}
+                              style={{ backgroundColor: c }}
+                              className={`w-6 h-6 rounded-full border transition-transform cursor-pointer ${
+                                selectedBlock.color.toUpperCase() === c.toUpperCase()
+                                  ? 'scale-110 ring-2 ring-[#0071E3] ring-offset-1 border-slate-400'
+                                  : 'border-slate-300 hover:scale-105'
+                              }`}
+                              title={c}
+                            />
+                          )
+                        )}
+                      </div>
+                      <input
+                        type="color"
+                        value={
+                          selectedBlock.color.startsWith('#') && selectedBlock.color.length === 7
+                            ? selectedBlock.color
+                            : '#1D1D1F'
+                        }
+                        onChange={(e) =>
+                          updateTextBlock(selectedBlock.id, { color: e.target.value })
+                        }
+                        className="w-7 h-7 rounded-md cursor-pointer border border-slate-300"
+                        title="Custom Color"
+                      />
+                    </div>
+                  </div>
+
                   {/* Background Fill Eyedropper Control */}
                   <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs">
                     <span className="text-[11px] font-medium text-[#6E6E73] flex items-center gap-1">
@@ -1213,7 +1322,12 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                       />
                       <input
                         type="color"
-                        value={selectedBlock.bgColor}
+                        value={
+                          selectedBlock.bgColor.startsWith('#') &&
+                          selectedBlock.bgColor.length === 7
+                            ? selectedBlock.bgColor
+                            : '#FFFFFF'
+                        }
                         onChange={(e) =>
                           updateTextBlock(selectedBlock.id, { bgColor: e.target.value })
                         }
@@ -1247,7 +1361,9 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                   {currentPageBlocks.map((b) => (
                     <div
                       key={b.id}
-                      onClick={() => setSelectedBlockId(b.id)}
+                      onClick={() =>
+                        setSelectedBlockId(selectedBlockId === b.id ? null : b.id)
+                      }
                       onMouseEnter={() => setHoveredBlockId(b.id)}
                       onMouseLeave={() => setHoveredBlockId(null)}
                       className={`p-2 rounded-lg border text-xs cursor-pointer transition-all flex items-center justify-between gap-2 ${
@@ -1369,10 +1485,20 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
 
   // ── RIGHT RESULT PANEL (INTERACTIVE PDF DOCUMENT STUDIO) ───────────────────
   const resultPanel = (
-    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
+    <div
+      onClick={() => {
+        // Clicking outer canvas wrapper deselects text block
+        setSelectedBlockId(null);
+        setSelectedAnnotationId(null);
+      }}
+      className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans"
+    >
       {pdfBuffer && (
         /* Document Control Bar */
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200"
+        >
           <div className="flex items-center gap-1.5">
             <button
               type="button"
@@ -1425,7 +1551,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-semibold shadow-xs transition-all active:scale-95 cursor-pointer disabled:opacity-50"
             >
               <Download size={14} />
-              <span>{isExporting ? 'Compiling PDF...' : 'Download Edited PDF'}</span>
+              <span>{isExporting ? 'Compiling & Downloading PDF...' : 'Download Edited PDF'}</span>
             </button>
           </div>
         </div>
@@ -1433,9 +1559,23 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
 
       {/* Main Document Canvas Viewport */}
       {pdfBuffer ? (
-        <div className="flex-1 min-h-[480px] sm:min-h-[640px] bg-slate-100/70 rounded-xl p-3 sm:p-5 overflow-auto flex items-center justify-center border border-slate-200">
+        <div
+          onClick={() => {
+            // Deselect on blank background click
+            setSelectedBlockId(null);
+            setSelectedAnnotationId(null);
+          }}
+          className="flex-1 min-h-[480px] sm:min-h-[640px] bg-slate-100/70 rounded-xl p-3 sm:p-5 overflow-auto flex items-center justify-center border border-slate-200 cursor-default"
+        >
           <div
             ref={pageContainerRef}
+            onClick={(e) => {
+              // Deselect if clicking on white page background directly
+              if (e.target === e.currentTarget) {
+                setSelectedBlockId(null);
+                setSelectedAnnotationId(null);
+              }
+            }}
             style={{
               width: `${pageDimensions.width * zoom * 0.9}px`,
               maxWidth: '100%',
@@ -1470,7 +1610,8 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                   key={block.id}
                   onClick={(e) => {
                     e.stopPropagation();
-                    setSelectedBlockId(block.id);
+                    // Toggle selection: clicking selected block unhighlights it!
+                    setSelectedBlockId(selectedBlockId === block.id ? null : block.id);
                     setSelectedAnnotationId(null);
                   }}
                   onMouseEnter={() => setHoveredBlockId(block.id)}
@@ -1483,7 +1624,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                   }}
                   className={`absolute transition-all cursor-text z-20 rounded-xs ${
                     isSelected
-                      ? 'ring-2 ring-[#0071E3] bg-[#0071E3]/10 z-30'
+                      ? 'ring-2 ring-[#0071E3] bg-[#0071E3]/15 z-30'
                       : block.isEdited
                       ? 'ring-1 ring-emerald-500'
                       : isHovered
@@ -1492,7 +1633,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                   }`}
                   title={
                     block.isEdited
-                      ? `Edited: ${block.currentText} (Fill: ${block.bgColor})`
+                      ? `Edited: "${block.currentText}" (Fill: ${block.bgColor})`
                       : `Click to edit: "${block.originalText}"`
                   }
                 >
@@ -1503,17 +1644,19 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                         fontSize: `${scaledFontSize}px`,
                         fontFamily:
                           block.fontFamily === 'Times'
-                            ? 'Georgia, "Times New Roman", serif'
+                            ? '"Times New Roman", Times, Georgia, serif'
                             : block.fontFamily === 'Courier'
-                            ? '"SF Mono", Menlo, Monaco, monospace'
-                            : '-apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif',
+                            ? '"SF Mono", Menlo, Monaco, Consolas, monospace'
+                            : 'system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif',
                         color: block.color,
                         backgroundColor: block.bgColor || '#FFFFFF',
                         fontWeight: block.isBold ? 700 : 400,
                         fontStyle: block.isItalic ? 'italic' : 'normal',
                         lineHeight: 1.15,
+                        minWidth: '100%',
+                        width: 'max-content',
                       }}
-                      className="w-full h-full flex items-center px-0.5 overflow-hidden whitespace-nowrap shadow-2xs"
+                      className="h-full flex items-center px-1 whitespace-nowrap shadow-2xs z-10"
                     >
                       {block.currentText}
                     </div>
@@ -1529,8 +1672,9 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               return (
                 <div
                   key={ann.id}
-                  onClick={() => {
-                    setSelectedAnnotationId(ann.id);
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedAnnotationId(selectedAnnotationId === ann.id ? null : ann.id);
                     setSelectedBlockId(null);
                   }}
                   style={{
@@ -1610,7 +1754,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
         <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-emerald-800 font-semibold">
             <Check size={16} className="text-emerald-600 stroke-[3]" />
-            <span>PDF successfully compiled with all text edits!</span>
+            <span>PDF successfully compiled and downloaded to your device!</span>
           </div>
           <a
             href={downloadUrl}
