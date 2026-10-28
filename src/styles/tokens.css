@@ -42,22 +42,22 @@
   --header-h: 56px;
   --header-offset: 56px;
 
-  /* Neutrals (Light Theme Default — Clean Pure White) */
-  --bg:            #FFFFFF;
+  /* Neutrals (Apple Human Interface Guidelines Light Standards) */
+  --bg:            #F5F5F7;
   --bg-dotted:     transparent;
   --surface:       #FFFFFF;
   --surface-2:     #FFFFFF;
   --card-bg:       #FFFFFF;
-  --card-border:   #E5E7EB;
-  --card-border-hover: #D1D5DB;
+  --card-border:   #E5E5EA;
+  --card-border-hover: #D1D1D6;
   --chip-bg:       #FFFFFF;
 
-  /* Ink */
-  --ink:           #0E0E10;
-  --ink-2:         #4B5563;
-  --ink-3:         #9CA3AF;
-  --line:          #E5E7EB;
-  --line-strong:   #D1D5DB;
+  /* Apple System Ink */
+  --ink:           #1D1D1F;
+  --ink-2:         #6E6E73;
+  --ink-3:         #86868B;
+  --line:          #E5E5EA;
+  --line-strong:   #D1D1D6;
 
   /* Brand Accent (SwiftKit Yellow) */
   --yellow:        #FFC21A;

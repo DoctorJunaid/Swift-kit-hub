@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
@@ -11,22 +11,19 @@ import {
   Check,
   ShieldCheck,
   Type,
-  RefreshCw,
-  Trash2,
-  Copy,
   RotateCw,
   ZoomIn,
   ZoomOut,
   MousePointer,
   Eraser,
-  Stamp,
-  ChevronLeft,
-  ChevronRight,
-  Sparkles,
   X,
   FileCheck,
   Search,
   Edit3,
+  Lock,
+  Layers,
+  ArrowRight,
+  Download,
 } from 'lucide-react';
 
 interface EditPdfPageProps {
@@ -125,16 +122,156 @@ function sanitizeForPdf(text: string): string {
     .replace(/[^\x00-\x7F]/g, '');
 }
 
+interface AssembledLine {
+  text: string;
+  fontSize: number;
+  fontFamily: 'Helvetica' | 'Times' | 'Courier';
+  isBold: boolean;
+  xPt: number;
+  yPt: number;
+  widthPt: number;
+  heightPt: number;
+}
+
+// High-Precision Word & Glyph Assembly Engine
+// Prevents character-spaced "alien text" and detects font styles directly from PDF streams
+function assembleLineItems(lineItems: any[]): AssembledLine {
+  if (lineItems.length === 0) {
+    return {
+      text: '',
+      fontSize: 12,
+      fontFamily: 'Helvetica',
+      isBold: false,
+      xPt: 0,
+      yPt: 0,
+      widthPt: 0,
+      heightPt: 14,
+    };
+  }
+
+  // Sort horizontally from left to right
+  lineItems.sort((a, b) => a.transform[4] - b.transform[4]);
+
+  let text = '';
+  let dominantFontSize = 12;
+  let boldVotes = 0;
+  let serifVotes = 0;
+  let monoVotes = 0;
+
+  const firstItem = lineItems[0];
+  const lastItem = lineItems[lineItems.length - 1];
+  const xPt = firstItem.transform[4];
+  const yPt = firstItem.transform[5];
+
+  for (let i = 0; i < lineItems.length; i++) {
+    const item = lineItems[i];
+    const str = item.str || '';
+    if (!str) continue;
+
+    const fn = (item.fontName || '').toLowerCase();
+    if (
+      fn.includes('bold') ||
+      fn.includes('black') ||
+      fn.includes('heavy') ||
+      fn.includes('w7') ||
+      fn.includes('w8') ||
+      fn.includes('700') ||
+      fn.includes('semibold')
+    ) {
+      boldVotes++;
+    }
+    if (
+      fn.includes('times') ||
+      fn.includes('roman') ||
+      fn.includes('serif') ||
+      fn.includes('georgia') ||
+      fn.includes('minion') ||
+      fn.includes('cambria')
+    ) {
+      serifVotes++;
+    } else if (
+      fn.includes('courier') ||
+      fn.includes('mono') ||
+      fn.includes('consolas') ||
+      fn.includes('menlo')
+    ) {
+      monoVotes++;
+    }
+
+    const itemFontSize = Math.abs(item.transform[0]) || Math.abs(item.transform[3]) || 12;
+    if (itemFontSize > dominantFontSize) {
+      dominantFontSize = itemFontSize;
+    }
+
+    if (i === 0) {
+      text += str;
+    } else {
+      const prevItem = lineItems[i - 1];
+      const prevX = prevItem.transform[4];
+      const prevWidth = prevItem.width || 0;
+      const currentX = item.transform[4];
+      const gap = currentX - (prevX + prevWidth);
+
+      // Normal space threshold in typography is ~0.20 to 0.35 * fontSize
+      const spaceThreshold = itemFontSize * 0.20;
+
+      const prevEndsWithSpace = /\s$/.test(text);
+      const currStartsWithSpace = /^\s/.test(str);
+
+      if (prevEndsWithSpace || currStartsWithSpace) {
+        text += currStartsWithSpace && prevEndsWithSpace ? str.trimStart() : str;
+      } else if (gap > spaceThreshold) {
+        text += ' ' + str;
+      } else {
+        // Continuous characters belonging to the same word or kerning pair
+        text += str;
+      }
+    }
+  }
+
+  const cleanText = text.trim().replace(/\s{2,}/g, ' ');
+
+  const totalWidthPt = Math.max(
+    lineItems.reduce((acc, it) => acc + (it.width || 0), 0),
+    lastItem.transform[4] + (lastItem.width || 0) - xPt
+  );
+  const heightPt = Math.max(dominantFontSize * 1.3, firstItem.height || dominantFontSize);
+
+  let fontFamily: 'Helvetica' | 'Times' | 'Courier' = 'Helvetica';
+  if (serifVotes > monoVotes && serifVotes > lineItems.length * 0.3) {
+    fontFamily = 'Times';
+  } else if (monoVotes > serifVotes && monoVotes > lineItems.length * 0.3) {
+    fontFamily = 'Courier';
+  }
+
+  const isBold = boldVotes > lineItems.length * 0.3;
+
+  return {
+    text: cleanText,
+    fontSize: Math.round(dominantFontSize),
+    fontFamily,
+    isBold,
+    xPt,
+    yPt,
+    widthPt: totalWidthPt,
+    heightPt,
+  };
+}
+
 export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   // Document State
   const [pdfBuffer, setPdfBuffer] = useState<ArrayBuffer | null>(null);
   const [fileName, setFileName] = useState<string>('');
   const [pageCount, setPageCount] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1); // 1-based
-  const [pageDimensions, setPageDimensions] = useState<{ width: number; height: number }>({ width: 595, height: 842 });
+  const [pageDimensions, setPageDimensions] = useState<{ width: number; height: number }>({
+    width: 595,
+    height: 842,
+  });
   const [pageThumbnails, setPageThumbnails] = useState<string[]>([]);
   const [isLoadingPdf, setIsLoadingPdf] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [isDragOver, setIsDragOver] = useState<boolean>(false);
 
   // Text Recognition State
   const [recognizedBlocks, setRecognizedBlocks] = useState<DetectedTextBlock[]>([]);
@@ -157,12 +294,15 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   const [showSigModal, setShowSigModal] = useState<boolean>(false);
   const [sigMode, setSigMode] = useState<'draw' | 'type'>('draw');
   const [typedSigName, setTypedSigName] = useState<string>('');
-  const [sigInkColor, setSigInkColor] = useState<string>('#0F172A');
+  const [sigInkColor, setSigInkColor] = useState<string>('#1D1D1F');
 
   // Export State
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [exportSuccess, setExportSuccess] = useState<boolean>(false);
+
+  // Container measurement for dynamic responsive font scaling
+  const [containerScale, setContainerScale] = useState<number>(1);
 
   // Refs
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -170,13 +310,29 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   const sigCanvasRef = useRef<HTMLCanvasElement>(null);
   const isDrawingRef = useRef<boolean>(false);
 
-  // Extract real text blocks from PDF using PDF.js
+  // Keep scale updated for 1:1 on-screen font rendering
+  useEffect(() => {
+    const updateScale = () => {
+      if (pageContainerRef.current && pageDimensions.width > 0) {
+        const clientW = pageContainerRef.current.clientWidth;
+        setContainerScale(clientW / pageDimensions.width);
+      }
+    };
+    updateScale();
+    window.addEventListener('resize', updateScale);
+    return () => window.removeEventListener('resize', updateScale);
+  }, [pageDimensions.width, zoom, pageThumbnails]);
+
+  // Extract real text blocks from PDF using PDF.js with natural line stitching
   const extractTextBlocksFromPdf = async (buffer: ArrayBuffer) => {
     try {
       const pdfjs = await getPdfJs();
       if (!pdfjs) return;
 
-      const loadingTask = pdfjs.getDocument({ data: new Uint8Array(buffer.slice(0)), verbosity: 0 });
+      const loadingTask = pdfjs.getDocument({
+        data: new Uint8Array(buffer.slice(0)),
+        verbosity: 0,
+      });
       const pdf = await loadingTask.promise;
       const allBlocks: DetectedTextBlock[] = [];
 
@@ -189,14 +345,14 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
         if (!items || items.length === 0) continue;
         const validItems = items.filter((it) => it.str && it.str.trim().length > 0);
 
-        // Sort items by vertical position (top to bottom), then horizontal (left to right)
+        // Sort items by vertical baseline (top to bottom), then horizontal (left to right)
         validItems.sort((a, b) => {
           const yDiff = b.transform[5] - a.transform[5];
           if (Math.abs(yDiff) > 3) return yDiff;
           return a.transform[4] - b.transform[4];
         });
 
-        // Group into lines
+        // Group into lines based on vertical baseline alignment
         const lines: any[][] = [];
         let currentLine: any[] = [];
         let currentY: number | null = null;
@@ -214,47 +370,36 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
         }
         if (currentLine.length > 0) lines.push(currentLine);
 
-        // Create DetectedTextBlock objects
+        // Assemble each line intelligently
         lines.forEach((lineItems, lineIdx) => {
-          const text = lineItems.map((it) => it.str).join(' ');
-          const first = lineItems[0];
-          const last = lineItems[lineItems.length - 1];
+          const assembled = assembleLineItems(lineItems);
+          if (!assembled.text) return;
 
-          const xPt = first.transform[4];
-          const yPt = first.transform[5];
-          const fontSize = Math.abs(first.transform[0]) || Math.abs(first.transform[3]) || 12;
-
-          const totalWidthPt = Math.max(
-            lineItems.reduce((acc, it) => acc + (it.width || 0), 0),
-            (last.transform[4] + (last.width || 0)) - xPt
-          );
-          const heightPt = Math.max(fontSize * 1.3, first.height || fontSize);
-
-          // Convert to % of page
-          const xPercent = (xPt / viewport.width) * 100;
-          const topPt = viewport.height - yPt - (heightPt * 0.85);
+          // Convert to percentage of page viewport
+          const xPercent = (assembled.xPt / viewport.width) * 100;
+          const topPt = viewport.height - assembled.yPt - assembled.heightPt * 0.85;
           const yPercent = (topPt / viewport.height) * 100;
-          const widthPercent = (totalWidthPt / viewport.width) * 100;
-          const heightPercent = (heightPt / viewport.height) * 100;
+          const widthPercent = (assembled.widthPt / viewport.width) * 100;
+          const heightPercent = (assembled.heightPt / viewport.height) * 100;
 
           allBlocks.push({
             id: `block-${p - 1}-${lineIdx}-${Date.now()}`,
             pageIndex: p - 1,
-            originalText: text,
-            currentText: text,
+            originalText: assembled.text,
+            currentText: assembled.text,
             x: Math.max(0, Math.min(99, xPercent)),
             y: Math.max(0, Math.min(99, yPercent)),
             width: Math.max(2, Math.min(100 - xPercent, widthPercent)),
             height: Math.max(1.5, Math.min(100 - yPercent, heightPercent)),
-            fontSize: Math.round(fontSize),
-            xPt,
-            yPt,
-            widthPt: totalWidthPt,
-            heightPt,
+            fontSize: assembled.fontSize,
+            xPt: assembled.xPt,
+            yPt: assembled.yPt,
+            widthPt: assembled.widthPt,
+            heightPt: assembled.heightPt,
             isEdited: false,
-            color: '#0F172A',
-            fontFamily: 'Helvetica',
-            isBold: false,
+            color: '#1D1D1F',
+            fontFamily: assembled.fontFamily,
+            isBold: assembled.isBold,
           });
         });
       }
@@ -271,7 +416,10 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       const pdfjs = await getPdfJs();
       if (!pdfjs) return;
 
-      const loadingTask = pdfjs.getDocument({ data: new Uint8Array(buffer.slice(0)), verbosity: 0 });
+      const loadingTask = pdfjs.getDocument({
+        data: new Uint8Array(buffer.slice(0)),
+        verbosity: 0,
+      });
       const pdf = await loadingTask.promise;
       const thumbs: string[] = [];
 
@@ -297,6 +445,11 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
 
   // Process uploaded user file
   const handleFileUpload = async (file: File) => {
+    if (!file || file.type !== 'application/pdf') {
+      setError('Please select a valid PDF file (.pdf).');
+      return;
+    }
+
     setIsLoadingPdf(true);
     setError(null);
     setFileName(file.name);
@@ -320,381 +473,17 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
         setPageDimensions({ width, height });
       }
 
-      await renderPdfPages(buffer);
-      await extractTextBlocksFromPdf(buffer);
+      // Parallelize rendering and text parsing
+      await Promise.all([renderPdfPages(buffer), extractTextBlocksFromPdf(buffer)]);
     } catch (err: any) {
-      console.error('Error loading PDF:', err);
-      setError(err?.message || 'Failed to load PDF document.');
+      console.error('Failed to load PDF file:', err);
+      setError('Unable to parse this PDF. Please ensure the file is not password-protected.');
     } finally {
       setIsLoadingPdf(false);
     }
   };
 
-  // Instant Sample PDF Generator with high-speed local Canvas rendering
-  const loadSamplePdf = async () => {
-    setIsLoadingPdf(true);
-    setError(null);
-    setFileName('commercial-contract-sample.pdf');
-    setPageCount(1);
-    setCurrentPage(1);
-    setDownloadUrl(null);
-    setExportSuccess(false);
-
-    const dims = { width: 595.28, height: 841.89 };
-    setPageDimensions(dims);
-
-    // 1. Generate immediate high-res canvas preview so UI loads in <50ms
-    const canvas = document.createElement('canvas');
-    canvas.width = dims.width * 2;
-    canvas.height = dims.height * 2;
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      ctx.scale(2, 2);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, dims.width, dims.height);
-
-      ctx.fillStyle = '#F8FAFC';
-      ctx.strokeStyle = '#E2E8F0';
-      ctx.lineWidth = 1;
-      ctx.fillRect(40, 35, dims.width - 80, 50);
-      ctx.strokeRect(40, 35, dims.width - 80, 50);
-
-      ctx.fillStyle = '#0F172A';
-      ctx.font = 'bold 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('COMMERCIAL SERVICE AGREEMENT', 55, 62);
-
-      ctx.fillStyle = '#64748B';
-      ctx.font = '10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('Click any line of text below to edit or replace words directly in place.', 55, 76);
-
-      ctx.strokeStyle = '#E2E8F0';
-      ctx.beginPath();
-      ctx.moveTo(40, 115);
-      ctx.lineTo(dims.width - 40, 115);
-      ctx.stroke();
-
-      ctx.fillStyle = '#334155';
-      ctx.font = '11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('Contract ID: #SWK-2026-9481', 40, 135);
-      ctx.fillText('Effective Date: March 15, 2026', dims.width - 230, 135);
-
-      ctx.fillStyle = '#0F172A';
-      ctx.font = 'bold 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('Client Name: ACME Global Technologies Ltd.', 40, 172);
-
-      ctx.fillStyle = '#D97706';
-      ctx.font = 'bold 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('Service Fee: $4,500.00 USD (Monthly Retainer)', 40, 196);
-
-      ctx.fillStyle = '#0F172A';
-      ctx.font = 'bold 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('1. SCOPE OF AUTOMATED SERVICES', 40, 235);
-
-      ctx.fillStyle = '#475569';
-      ctx.font = '11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('The Contractor agrees to provide real-time PDF editing, vector typography generation,', 40, 258);
-      ctx.fillText('and technical document transformation. All modifications occur 100% in browser memory.', 40, 276);
-
-      ctx.fillStyle = '#0F172A';
-      ctx.font = 'bold 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('2. CONFIDENTIALITY GUARANTEE', 40, 315);
-
-      ctx.fillStyle = '#475569';
-      ctx.font = '11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('Zero customer data or binary bytes are uploaded to external cloud endpoints.', 40, 338);
-
-      ctx.fillStyle = '#0F172A';
-      ctx.font = 'bold 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('3. AUTHORIZED SIGNATURE', 40, 380);
-
-      ctx.fillStyle = '#334155';
-      ctx.font = '11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('Authorized Representative: John H. Doe (Chief Executive Officer)', 40, 410);
-
-      setPageThumbnails([canvas.toDataURL('image/png')]);
-    }
-
-    // 2. Pre-populate recognized text blocks for instantaneous in-place editing
-    const sampleBlocks: DetectedTextBlock[] = [
-      {
-        id: 's-1',
-        pageIndex: 0,
-        originalText: 'COMMERCIAL SERVICE AGREEMENT',
-        currentText: 'COMMERCIAL SERVICE AGREEMENT',
-        x: 9.2,
-        y: 5.5,
-        width: 60,
-        height: 3.2,
-        fontSize: 16,
-        xPt: 55,
-        yPt: 780,
-        widthPt: 350,
-        heightPt: 22,
-        isEdited: false,
-        color: '#0F172A',
-        fontFamily: 'Helvetica',
-        isBold: true,
-      },
-      {
-        id: 's-2',
-        pageIndex: 0,
-        originalText: 'Contract ID: #SWK-2026-9481',
-        currentText: 'Contract ID: #SWK-2026-9481',
-        x: 6.7,
-        y: 14.5,
-        width: 35,
-        height: 2.2,
-        fontSize: 11,
-        xPt: 40,
-        yPt: 708,
-        widthPt: 190,
-        heightPt: 14,
-        isEdited: false,
-        color: '#334155',
-        fontFamily: 'Helvetica',
-        isBold: false,
-      },
-      {
-        id: 's-3',
-        pageIndex: 0,
-        originalText: 'Effective Date: March 15, 2026',
-        currentText: 'Effective Date: March 15, 2026',
-        x: 61.5,
-        y: 14.5,
-        width: 32,
-        height: 2.2,
-        fontSize: 11,
-        xPt: 366,
-        yPt: 708,
-        widthPt: 190,
-        heightPt: 14,
-        isEdited: false,
-        color: '#334155',
-        fontFamily: 'Helvetica',
-        isBold: false,
-      },
-      {
-        id: 's-4',
-        pageIndex: 0,
-        originalText: 'Client Name: ACME Global Technologies Ltd.',
-        currentText: 'Client Name: ACME Global Technologies Ltd.',
-        x: 6.7,
-        y: 19.0,
-        width: 52,
-        height: 2.5,
-        fontSize: 12,
-        xPt: 40,
-        yPt: 671,
-        widthPt: 300,
-        heightPt: 16,
-        isEdited: false,
-        color: '#0F172A',
-        fontFamily: 'Helvetica',
-        isBold: true,
-      },
-      {
-        id: 's-5',
-        pageIndex: 0,
-        originalText: 'Service Fee: $4,500.00 USD (Monthly Retainer)',
-        currentText: 'Service Fee: $4,500.00 USD (Monthly Retainer)',
-        x: 6.7,
-        y: 21.8,
-        width: 55,
-        height: 2.5,
-        fontSize: 12,
-        xPt: 40,
-        yPt: 647,
-        widthPt: 310,
-        heightPt: 16,
-        isEdited: false,
-        color: '#D97706',
-        fontFamily: 'Helvetica',
-        isBold: true,
-      },
-      {
-        id: 's-6',
-        pageIndex: 0,
-        originalText: '1. SCOPE OF AUTOMATED SERVICES',
-        currentText: '1. SCOPE OF AUTOMATED SERVICES',
-        x: 6.7,
-        y: 26.5,
-        width: 48,
-        height: 2.6,
-        fontSize: 13,
-        xPt: 40,
-        yPt: 608,
-        widthPt: 260,
-        heightPt: 17,
-        isEdited: false,
-        color: '#0F172A',
-        fontFamily: 'Helvetica',
-        isBold: true,
-      },
-      {
-        id: 's-7',
-        pageIndex: 0,
-        originalText: 'The Contractor agrees to provide real-time PDF editing, vector typography generation,',
-        currentText: 'The Contractor agrees to provide real-time PDF editing, vector typography generation,',
-        x: 6.7,
-        y: 29.2,
-        width: 85,
-        height: 2.2,
-        fontSize: 11,
-        xPt: 40,
-        yPt: 585,
-        widthPt: 480,
-        heightPt: 14,
-        isEdited: false,
-        color: '#475569',
-        fontFamily: 'Helvetica',
-        isBold: false,
-      },
-      {
-        id: 's-8',
-        pageIndex: 0,
-        originalText: 'and technical document transformation. All modifications occur 100% in browser memory.',
-        currentText: 'and technical document transformation. All modifications occur 100% in browser memory.',
-        x: 6.7,
-        y: 31.4,
-        width: 85,
-        height: 2.2,
-        fontSize: 11,
-        xPt: 40,
-        yPt: 567,
-        widthPt: 480,
-        heightPt: 14,
-        isEdited: false,
-        color: '#475569',
-        fontFamily: 'Helvetica',
-        isBold: false,
-      },
-      {
-        id: 's-9',
-        pageIndex: 0,
-        originalText: '2. CONFIDENTIALITY GUARANTEE',
-        currentText: '2. CONFIDENTIALITY GUARANTEE',
-        x: 6.7,
-        y: 36.0,
-        width: 45,
-        height: 2.6,
-        fontSize: 13,
-        xPt: 40,
-        yPt: 528,
-        widthPt: 250,
-        heightPt: 17,
-        isEdited: false,
-        color: '#0F172A',
-        fontFamily: 'Helvetica',
-        isBold: true,
-      },
-      {
-        id: 's-10',
-        pageIndex: 0,
-        originalText: 'Zero customer data or binary bytes are uploaded to external cloud endpoints.',
-        currentText: 'Zero customer data or binary bytes are uploaded to external cloud endpoints.',
-        x: 6.7,
-        y: 38.8,
-        width: 85,
-        height: 2.2,
-        fontSize: 11,
-        xPt: 40,
-        yPt: 505,
-        widthPt: 460,
-        heightPt: 14,
-        isEdited: false,
-        color: '#475569',
-        fontFamily: 'Helvetica',
-        isBold: false,
-      },
-      {
-        id: 's-11',
-        pageIndex: 0,
-        originalText: '3. AUTHORIZED SIGNATURE',
-        currentText: '3. AUTHORIZED SIGNATURE',
-        x: 6.7,
-        y: 43.8,
-        width: 40,
-        height: 2.6,
-        fontSize: 13,
-        xPt: 40,
-        yPt: 463,
-        widthPt: 230,
-        heightPt: 17,
-        isEdited: false,
-        color: '#0F172A',
-        fontFamily: 'Helvetica',
-        isBold: true,
-      },
-      {
-        id: 's-12',
-        pageIndex: 0,
-        originalText: 'Authorized Representative: John H. Doe (Chief Executive Officer)',
-        currentText: 'Authorized Representative: John H. Doe (Chief Executive Officer)',
-        x: 6.7,
-        y: 47.3,
-        width: 75,
-        height: 2.2,
-        fontSize: 11,
-        xPt: 40,
-        yPt: 433,
-        widthPt: 420,
-        heightPt: 14,
-        isEdited: false,
-        color: '#334155',
-        fontFamily: 'Helvetica',
-        isBold: false,
-      },
-    ];
-    setRecognizedBlocks(sampleBlocks);
-
-    // 3. Generate matching binary PDF document via pdf-lib for flawless export
-    try {
-      const doc = await PDFDocument.create();
-      const page = doc.addPage([dims.width, dims.height]);
-      const font = await doc.embedFont(StandardFonts.Helvetica);
-      const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);
-
-      page.drawRectangle({
-        x: 40,
-        y: dims.height - 85,
-        width: dims.width - 80,
-        height: 50,
-        color: rgb(0.97, 0.98, 0.99),
-        borderColor: rgb(0.88, 0.91, 0.94),
-        borderWidth: 1,
-      });
-
-      page.drawText('COMMERCIAL SERVICE AGREEMENT', { x: 55, y: dims.height - 60, size: 16, font: fontBold, color: rgb(0.06, 0.09, 0.16) });
-      page.drawText('Click any line of text below to edit or replace words directly in place.', { x: 55, y: dims.height - 74, size: 9, font, color: rgb(0.4, 0.45, 0.55) });
-
-      page.drawLine({ start: { x: 40, y: dims.height - 115 }, end: { x: dims.width - 40, y: dims.height - 115 }, thickness: 1, color: rgb(0.88, 0.91, 0.94) });
-
-      page.drawText('Contract ID: #SWK-2026-9481', { x: 40, y: 708, size: 11, font, color: rgb(0.2, 0.25, 0.35) });
-      page.drawText('Effective Date: March 15, 2026', { x: 366, y: 708, size: 11, font, color: rgb(0.2, 0.25, 0.35) });
-
-      page.drawText('Client Name: ACME Global Technologies Ltd.', { x: 40, y: 671, size: 12, font: fontBold, color: rgb(0.06, 0.09, 0.16) });
-      page.drawText('Service Fee: $4,500.00 USD (Monthly Retainer)', { x: 40, y: 647, size: 12, font: fontBold, color: rgb(0.85, 0.47, 0.02) });
-
-      page.drawText('1. SCOPE OF AUTOMATED SERVICES', { x: 40, y: 608, size: 13, font: fontBold, color: rgb(0.06, 0.09, 0.16) });
-      page.drawText('The Contractor agrees to provide real-time PDF editing, vector typography generation,', { x: 40, y: 585, size: 11, font, color: rgb(0.25, 0.25, 0.25) });
-      page.drawText('and technical document transformation. All modifications occur 100% in browser memory.', { x: 40, y: 567, size: 11, font, color: rgb(0.25, 0.25, 0.25) });
-
-      page.drawText('2. CONFIDENTIALITY GUARANTEE', { x: 40, y: 528, size: 13, font: fontBold, color: rgb(0.06, 0.09, 0.16) });
-      page.drawText('Zero customer data or binary bytes are uploaded to external cloud endpoints.', { x: 40, y: 505, size: 11, font, color: rgb(0.25, 0.25, 0.25) });
-
-      page.drawText('3. AUTHORIZED SIGNATURE', { x: 40, y: 463, size: 13, font: fontBold, color: rgb(0.06, 0.09, 0.16) });
-      page.drawText('Authorized Representative: John H. Doe (Chief Executive Officer)', { x: 40, y: 433, size: 11, font, color: rgb(0.2, 0.25, 0.35) });
-
-      const bytes = await doc.save();
-      setPdfBuffer(bytes);
-    } catch (err: any) {
-      console.warn('PDFDocument create fallback:', err);
-    } finally {
-      setIsLoadingPdf(false);
-    }
-  };
-
-  // Find & Replace
+  // Find & Replace across all recognized blocks
   const handleFindAndReplace = (replaceAll = false) => {
     if (!findQuery.trim()) return;
     let count = 0;
@@ -724,7 +513,8 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
             updated.currentText !== updated.originalText ||
             updated.fontSize !== b.fontSize ||
             updated.isBold !== b.isBold ||
-            updated.color !== b.color;
+            updated.color !== b.color ||
+            updated.fontFamily !== b.fontFamily;
           return updated;
         }
         return b;
@@ -735,13 +525,24 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   const resetTextBlock = (id: string) => {
     setRecognizedBlocks((prev) =>
       prev.map((b) =>
-        b.id === id ? { ...b, currentText: b.originalText, isEdited: false, color: '#0F172A', isBold: false } : b
+        b.id === id
+          ? {
+              ...b,
+              currentText: b.originalText,
+              isEdited: false,
+              color: '#1D1D1F',
+              isBold: false,
+            }
+          : b
       )
     );
   };
 
   // Add Annotations
-  const addAnnotation = (type: PlacedAnnotation['type'], extra: Partial<PlacedAnnotation> = {}) => {
+  const addAnnotation = (
+    type: PlacedAnnotation['type'],
+    extra: Partial<PlacedAnnotation> = {}
+  ) => {
     const newAnn: PlacedAnnotation = {
       id: `${type}-${Date.now()}`,
       pageIndex: currentPage - 1,
@@ -753,7 +554,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       text: type === 'text' ? 'New Text Field' : undefined,
       fontSize: 14,
       fontFamily: 'Helvetica',
-      color: '#0F172A',
+      color: '#1D1D1F',
       ...extra,
     };
     setAnnotations((prev) => [...prev, newAnn]);
@@ -775,16 +576,23 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
     ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
 
     ctx.fillStyle = color;
-    ctx.font = 'bold 38px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.font = 'bold 36px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(label, canvas.width / 2, canvas.height / 2);
 
-    addAnnotation('stamp', { dataUrl: canvas.toDataURL('image/png'), label, width: 26, height: 9 });
+    addAnnotation('stamp', {
+      dataUrl: canvas.toDataURL('image/png'),
+      label,
+      width: 26,
+      height: 9,
+    });
   };
 
   // Signature Pad Handlers
-  const startSigDraw = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+  const startSigDraw = (
+    e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>
+  ) => {
     const canvas = sigCanvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -800,7 +608,9 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
     ctx.lineCap = 'round';
   };
 
-  const moveSigDraw = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+  const moveSigDraw = (
+    e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>
+  ) => {
     if (!isDrawingRef.current) return;
     const canvas = sigCanvasRef.current;
     if (!canvas) return;
@@ -830,7 +640,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       if (ctx) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.fillStyle = sigInkColor;
-        ctx.font = 'italic 54px "Caveat", "Brush Script MT", cursive, Georgia';
+        ctx.font = 'italic 52px "Caveat", "Brush Script MT", cursive, Georgia';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(typedSigName || 'Signature', canvas.width / 2, canvas.height / 2);
@@ -841,7 +651,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
     setShowSigModal(false);
   };
 
-  // ── Robust Vector PDF Export Engine ───────────────────────────────────────
+  // Robust Vector PDF Export Engine
   const exportModifiedPdf = async () => {
     if (!pdfBuffer) return;
     setIsExporting(true);
@@ -858,27 +668,26 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
 
       const fontMap = {
         Helvetica: helvetica,
-        HelveticaBold: helveticaBold,
         Times: timesRoman,
         Courier: courier,
       };
 
-      // 1. Burn In-Place Edited Text Blocks with Exact Descender Metrics
+      // 1. Burn In-Place Edited Text Blocks with Descender Compensation
       for (const block of recognizedBlocks) {
         if (block.isEdited && block.pageIndex < pages.length) {
           const targetPage = pages[block.pageIndex];
           const fontSize = block.fontSize || 12;
 
-          // Rectangle starting below text baseline to cover descenders completely
+          // Descender-aware whiteout covering previous text
           targetPage.drawRectangle({
             x: Math.max(0, block.xPt - 2),
-            y: Math.max(0, block.yPt - fontSize * 0.3),
-            width: block.widthPt + 6,
-            height: fontSize * 1.35,
+            y: Math.max(0, block.yPt - fontSize * 0.32),
+            width: block.widthPt + 4,
+            height: fontSize * 1.36,
             color: rgb(1, 1, 1),
           });
 
-          const font = block.isBold ? helveticaBold : (fontMap[block.fontFamily || 'Helvetica'] || helvetica);
+          const font = block.isBold ? helveticaBold : fontMap[block.fontFamily] || helvetica;
           const hex = (block.color || '#000000').replace('#', '');
           const r = parseInt(hex.substring(0, 2), 16) / 255 || 0;
           const g = parseInt(hex.substring(2, 4), 16) / 255 || 0;
@@ -904,7 +713,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
           const annWidthPt = (ann.width / 100) * width;
           const annHeightPt = (ann.height / 100) * height;
           const annXPt = (ann.x / 100) * width;
-          const annYPt = height - ((ann.y / 100) * height) - annHeightPt;
+          const annYPt = height - (ann.y / 100) * height - annHeightPt;
 
           if (ann.type === 'whiteout' || ann.type === 'redact') {
             const isWhiteout = ann.type === 'whiteout';
@@ -916,7 +725,9 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               color: isWhiteout ? rgb(1, 1, 1) : rgb(0, 0, 0),
             });
           } else if (ann.type === 'text' && ann.text) {
-            const font = ann.isBold ? helveticaBold : (fontMap[ann.fontFamily || 'Helvetica'] || helvetica);
+            const font = ann.isBold
+              ? helveticaBold
+              : fontMap[ann.fontFamily || 'Helvetica'] || helvetica;
             const hex = (ann.color || '#000000').replace('#', '');
             const r = parseInt(hex.substring(0, 2), 16) / 255 || 0;
             const g = parseInt(hex.substring(2, 4), 16) / 255 || 0;
@@ -938,8 +749,8 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               for (let i = 0; i < binary.length; i++) {
                 bytes[i] = binary.charCodeAt(i);
               }
-              const embeddedImg = await pdfDoc.embedPng(bytes);
-              targetPage.drawImage(embeddedImg, {
+              const image = await pdfDoc.embedPng(bytes);
+              targetPage.drawImage(image, {
                 x: annXPt,
                 y: annYPt,
                 width: annWidthPt,
@@ -955,114 +766,111 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       const url = URL.createObjectURL(blob);
       setDownloadUrl(url);
       setExportSuccess(true);
-
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `edited-${fileName || 'document.pdf'}`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
     } catch (err: any) {
-      console.error('Error modifying PDF document:', err);
-      setError(err?.message || 'Failed to export edited PDF document.');
+      console.error('Failed to export PDF:', err);
+      setError('PDF export failed. Please check your text modifications.');
     } finally {
       setIsExporting(false);
     }
   };
 
   const currentPageBlocks = recognizedBlocks.filter((b) => b.pageIndex === currentPage - 1);
-  const selectedBlock = recognizedBlocks.find((b) => b.id === selectedBlockId);
   const currentPageAnnotations = annotations.filter((a) => a.pageIndex === currentPage - 1);
-  const selectedAnnotation = annotations.find((a) => a.id === selectedAnnotationId);
+  const selectedBlock = recognizedBlocks.find((b) => b.id === selectedBlockId);
   const editedBlocksCount = recognizedBlocks.filter((b) => b.isEdited).length;
 
-  // ── LEFT PANEL: WELCOMING UPLOAD HUB (INITIAL) OR FULL EDITING STUDIO ──────
+  // ── LEFT INPUTS PANEL (STUDIO CONTROLS) ───────────────────────────────────
   const inputsPanel = (
-    <div className="w-full h-full p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col gap-4 text-left">
+    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
       {!pdfBuffer ? (
-        /* INITIAL WELCOMING STATE: NO EMPTY-STATE CORRUPTION */
-        <div className="flex flex-col gap-4">
-          <div
+        /* PROFESSIONAL WELCOMING HERO DROPZONE */
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+            setIsDragOver(true);
+          }}
+          onDragLeave={() => setIsDragOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setIsDragOver(false);
+            const file = e.dataTransfer.files?.[0];
+            if (file) handleFileUpload(file);
+          }}
+          className={`rounded-2xl border-2 border-dashed p-8 sm:p-12 text-center transition-all ${
+            isDragOver
+              ? 'border-[#0071E3] bg-blue-50/50 ring-4 ring-blue-500/10'
+              : 'border-slate-300 hover:border-slate-400 bg-slate-50/50'
+          }`}
+        >
+          <div className="w-16 h-16 rounded-2xl bg-blue-50 text-[#0071E3] flex items-center justify-center mx-auto mb-4 shadow-2xs">
+            <FileText className="w-8 h-8 stroke-[2.2]" />
+          </div>
+
+          <h3 className="apple-title-3 font-bold text-[#1D1D1F] mb-1.5">
+            PDF Document Studio
+          </h3>
+          <p className="apple-subheadline text-[#6E6E73] max-w-sm mx-auto mb-6">
+            Detect existing PDF text lines, edit content in place, redact sensitive data, or sign
+            contracts with zero cloud uploads.
+          </p>
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/pdf"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) handleFileUpload(file);
+            }}
+            className="hidden"
+          />
+
+          <button
+            type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-slate-300 hover:border-amber-400 bg-slate-50/70 hover:bg-amber-50/30 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all shadow-2xs group"
+            disabled={isLoadingPdf}
+            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white apple-headline font-semibold shadow-xs transition-all active:scale-95 cursor-pointer disabled:opacity-50"
           >
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="application/pdf"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) handleFileUpload(f);
-              }}
-              className="hidden"
-            />
-            <div className="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-3 shadow-2xs group-hover:scale-105 transition-transform">
-              <Upload className="w-6 h-6 stroke-[2.2]" />
+            <Upload size={16} />
+            <span>{isLoadingPdf ? 'Loading Document...' : 'Choose PDF Document'}</span>
+          </button>
+
+          <div className="mt-8 pt-6 border-t border-slate-200/80 grid grid-cols-2 gap-3 text-left">
+            <div className="flex items-start gap-2">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+              <div>
+                <strong className="block text-xs font-semibold text-[#1D1D1F]">
+                  Air-Gapped Privacy
+                </strong>
+                <span className="text-[11px] text-[#86868B]">100% in-browser memory</span>
+              </div>
             </div>
-            <span className="text-sm font-bold text-slate-900 block">
-              Upload PDF to Recognize &amp; Edit Text
-            </span>
-            <span className="text-xs text-slate-500 block mt-1">
-              Extracts text blocks for direct in-place editing. 100% Client-Side.
-            </span>
-          </div>
-
-          <div className="flex items-center justify-center gap-2">
-            <span className="text-xs text-slate-400 font-medium">No file handy?</span>
-            <button
-              type="button"
-              onClick={loadSamplePdf}
-              disabled={isLoadingPdf}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-sans text-xs font-bold transition-all shadow-2xs active:scale-95 cursor-pointer"
-            >
-              <Sparkles size={14} />
-              <span>{isLoadingPdf ? 'Loading Contract...' : 'Try with Sample Contract'}</span>
-            </button>
-          </div>
-
-          {/* Feature Highlights */}
-          <div className="space-y-2 pt-2 border-t border-slate-100">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-600 block">
-              High-End PDF Capabilities
-            </span>
-            <div className="space-y-2 text-xs text-slate-600">
-              <div className="flex items-start gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
-                <Edit3 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-slate-900 block">Direct In-Place Text Editing</strong>
-                  <span>Click any date, name, price, or sentence to edit in place.</span>
-                </div>
-              </div>
-              <div className="flex items-start gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
-                <Search className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-slate-900 block">Document-Wide Find &amp; Replace</strong>
-                  <span>Batch swap client names or agreement years in 1 click.</span>
-                </div>
-              </div>
-              <div className="flex items-start gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
-                <FileCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-slate-900 block">Digital Signatures &amp; Stamps</strong>
-                  <span>Draw signatures, type cursive, or apply Certified stamps.</span>
-                </div>
+            <div className="flex items-start gap-2">
+              <Check className="w-4 h-4 text-[#0071E3] mt-0.5 shrink-0" />
+              <div>
+                <strong className="block text-xs font-semibold text-[#1D1D1F]">
+                  In-Place Text Edit
+                </strong>
+                <span className="text-[11px] text-[#86868B]">True vector line detection</span>
               </div>
             </div>
           </div>
         </div>
       ) : (
-        /* ACTIVE DOCUMENT WORKBENCH CONTROLS */
+        /* ACTIVE DOCUMENT STUDIO CONTROLS */
         <div className="flex flex-col gap-3.5 flex-1">
           {/* Active File Header */}
           <div className="flex items-center justify-between pb-3 border-b border-slate-200">
-            <div className="flex items-center gap-2 min-w-0">
-              <FileText className="w-5 h-5 text-amber-500 shrink-0" />
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#0071E3] flex items-center justify-center shrink-0">
+                <FileText className="w-4 h-4" />
+              </div>
               <div className="truncate">
-                <span className="font-sans text-xs sm:text-sm font-bold text-slate-900 block truncate">
+                <span className="apple-subheadline font-semibold text-[#1D1D1F] block truncate">
                   {fileName}
                 </span>
-                <span className="text-[11px] text-slate-500">
-                  {recognizedBlocks.length} Text Blocks Detected • {editedBlocksCount} Modified
+                <span className="apple-caption-1 text-[#6E6E73]">
+                  {recognizedBlocks.length} lines detected • {editedBlocksCount} edited
                 </span>
               </div>
             </div>
@@ -1070,7 +878,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+              className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#1D1D1F] text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer shrink-0"
               title="Replace document"
             >
               <Upload size={13} />
@@ -1088,8 +896,8 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
             />
           </div>
 
-          {/* Mode Tabs */}
-          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 font-sans text-xs font-semibold">
+          {/* Mode Switcher: Apple Segmented Control */}
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 font-sans text-xs font-semibold">
             <button
               type="button"
               onClick={() => {
@@ -1098,8 +906,8 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               }}
               className={`py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 editorMode === 'editText'
-                  ? 'bg-amber-400 text-slate-950 font-bold shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#1D1D1F] shadow-xs'
+                  : 'text-[#6E6E73] hover:text-[#1D1D1F]'
               }`}
             >
               <Edit3 size={14} />
@@ -1114,8 +922,8 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               }}
               className={`py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 editorMode === 'annotate'
-                  ? 'bg-amber-400 text-slate-950 font-bold shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#1D1D1F] shadow-xs'
+                  : 'text-[#6E6E73] hover:text-[#1D1D1F]'
               }`}
             >
               <FileCheck size={14} />
@@ -1127,13 +935,13 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
           {editorMode === 'editText' && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <span className="apple-caption-1 font-semibold uppercase tracking-wider text-[#6E6E73]">
                   In-Place Text Editor
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowFindReplace(!showFindReplace)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 hover:text-amber-800"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#0071E3] hover:underline"
                 >
                   <Search size={13} />
                   <span>{showFindReplace ? 'Hide Search' : 'Find & Replace'}</span>
@@ -1149,33 +957,33 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                       value={findQuery}
                       onChange={(e) => setFindQuery(e.target.value)}
                       placeholder="Find text in PDF..."
-                      className="flex-1 h-8 px-2.5 rounded-lg bg-white border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-amber-500"
+                      className="flex-1 h-8 px-2.5 rounded-lg bg-white border border-slate-300 text-xs font-medium text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                     />
                     <input
                       type="text"
                       value={replaceQuery}
                       onChange={(e) => setReplaceQuery(e.target.value)}
                       placeholder="Replace with..."
-                      className="flex-1 h-8 px-2.5 rounded-lg bg-white border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-amber-500"
+                      className="flex-1 h-8 px-2.5 rounded-lg bg-white border border-slate-300 text-xs font-medium text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                     />
                   </div>
 
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-[11px] text-slate-500">
+                    <span className="text-[11px] text-[#6E6E73]">
                       {replaceCount > 0 ? `Replaced ${replaceCount} matches` : 'Matches all pages'}
                     </span>
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => handleFindAndReplace(false)}
-                        className="px-2.5 py-1 rounded bg-white hover:bg-slate-100 border border-slate-300 font-semibold text-slate-700"
+                        className="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 font-medium text-[#1D1D1F]"
                       >
                         Next
                       </button>
                       <button
                         type="button"
                         onClick={() => handleFindAndReplace(true)}
-                        className="px-2.5 py-1 rounded bg-amber-400 hover:bg-amber-500 font-bold text-slate-950"
+                        className="px-2.5 py-1 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] font-semibold text-white"
                       >
                         Replace All
                       </button>
@@ -1186,41 +994,46 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
 
               {/* Selected Block Inspector */}
               {selectedBlock ? (
-                <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-300 space-y-3">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-950">
-                      Editing Selected Text
+                    <span className="apple-caption-1 font-semibold text-[#1D1D1F] flex items-center gap-1.5">
+                      <Edit3 size={13} className="text-[#0071E3]" />
+                      <span>Edit Selected Line</span>
                     </span>
                     {selectedBlock.isEdited && (
                       <button
                         type="button"
                         onClick={() => resetTextBlock(selectedBlock.id)}
-                        className="text-[11px] font-semibold text-rose-600 hover:underline"
+                        className="text-[11px] font-medium text-[#FF3B30] hover:underline"
                       >
-                        Reset Original
+                        Reset to Original
                       </button>
                     )}
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-semibold text-slate-600 block mb-1">
+                    <label className="text-[11px] font-medium text-[#6E6E73] block mb-1">
                       Text Content:
                     </label>
                     <textarea
                       rows={2}
                       value={selectedBlock.currentText}
-                      onChange={(e) => updateTextBlock(selectedBlock.id, { currentText: e.target.value })}
-                      className="w-full p-2 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-900 focus:outline-none focus:border-amber-500 shadow-2xs"
+                      onChange={(e) =>
+                        updateTextBlock(selectedBlock.id, { currentText: e.target.value })
+                      }
+                      className="w-full p-2.5 rounded-xl bg-white border border-slate-300 text-xs font-medium text-[#1D1D1F] focus:outline-none focus:border-[#0071E3] focus:ring-2 focus:ring-blue-500/15"
                     />
                   </div>
 
                   <div className="grid grid-cols-4 gap-2 items-center">
                     <div>
-                      <span className="text-[10px] text-slate-500 block">Font Pt</span>
+                      <span className="text-[10px] text-[#6E6E73] block mb-0.5">Size</span>
                       <select
                         value={selectedBlock.fontSize}
-                        onChange={(e) => updateTextBlock(selectedBlock.id, { fontSize: Number(e.target.value) })}
-                        className="w-full text-xs p-1 rounded bg-white border border-slate-300 text-slate-900"
+                        onChange={(e) =>
+                          updateTextBlock(selectedBlock.id, { fontSize: Number(e.target.value) })
+                        }
+                        className="w-full text-xs p-1.5 rounded-lg bg-white border border-slate-300 text-[#1D1D1F]"
                       >
                         {[8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 32].map((s) => (
                           <option key={s} value={s}>
@@ -1231,7 +1044,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                     </div>
 
                     <div>
-                      <span className="text-[10px] text-slate-500 block">Typeface</span>
+                      <span className="text-[10px] text-[#6E6E73] block mb-0.5">Font</span>
                       <select
                         value={selectedBlock.fontFamily}
                         onChange={(e) =>
@@ -1239,33 +1052,37 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                             fontFamily: e.target.value as 'Helvetica' | 'Times' | 'Courier',
                           })
                         }
-                        className="w-full text-xs p-1 rounded bg-white border border-slate-300 text-slate-900"
+                        className="w-full text-xs p-1.5 rounded-lg bg-white border border-slate-300 text-[#1D1D1F]"
                       >
-                        <option value="Helvetica">Helvetica</option>
-                        <option value="Times">Times</option>
-                        <option value="Courier">Courier</option>
+                        <option value="Helvetica">Sans</option>
+                        <option value="Times">Serif</option>
+                        <option value="Courier">Mono</option>
                       </select>
                     </div>
 
                     <div>
-                      <span className="text-[10px] text-slate-500 block">Color</span>
+                      <span className="text-[10px] text-[#6E6E73] block mb-0.5">Color</span>
                       <input
                         type="color"
                         value={selectedBlock.color}
-                        onChange={(e) => updateTextBlock(selectedBlock.id, { color: e.target.value })}
-                        className="w-full h-7 rounded bg-transparent cursor-pointer"
+                        onChange={(e) =>
+                          updateTextBlock(selectedBlock.id, { color: e.target.value })
+                        }
+                        className="w-full h-8 rounded-lg bg-transparent cursor-pointer"
                       />
                     </div>
 
                     <div>
-                      <span className="text-[10px] text-slate-500 block">Weight</span>
+                      <span className="text-[10px] text-[#6E6E73] block mb-0.5">Weight</span>
                       <button
                         type="button"
-                        onClick={() => updateTextBlock(selectedBlock.id, { isBold: !selectedBlock.isBold })}
-                        className={`w-full py-1 text-xs rounded border transition-colors ${
+                        onClick={() =>
+                          updateTextBlock(selectedBlock.id, { isBold: !selectedBlock.isBold })
+                        }
+                        className={`w-full py-1.5 text-xs rounded-lg border transition-colors ${
                           selectedBlock.isBold
-                            ? 'bg-amber-400 font-bold border-amber-500 text-slate-950'
-                            : 'bg-white font-medium border-slate-300 text-slate-700'
+                            ? 'bg-[#1D1D1F] font-bold border-[#1D1D1F] text-white'
+                            : 'bg-white font-medium border-slate-300 text-[#1D1D1F]'
                         }`}
                       >
                         Bold
@@ -1274,19 +1091,23 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                   </div>
                 </div>
               ) : (
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500">
-                  <MousePointer className="w-6 h-6 mx-auto mb-1.5 text-amber-500" />
-                  <strong className="text-slate-800 block font-semibold mb-0.5">Click any text on the PDF to edit</strong>
-                  <span>Hover over any text line in the viewer on the right. Click to change words, numbers, or dates in place.</span>
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs text-[#6E6E73]">
+                  <MousePointer className="w-5 h-5 mx-auto mb-1 text-[#0071E3]" />
+                  <strong className="text-[#1D1D1F] block font-semibold mb-0.5">
+                    Click any text line on the PDF
+                  </strong>
+                  <span>
+                    Select any word or date on the right page to modify it directly in place.
+                  </span>
                 </div>
               )}
 
-              {/* Detected Lines on Page */}
+              {/* Detected Lines List */}
               <div className="space-y-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+                <span className="apple-caption-1 font-semibold uppercase tracking-wider text-[#6E6E73] block">
                   Recognized Lines on Page {currentPage} ({currentPageBlocks.length})
                 </span>
-                <div className="max-h-44 overflow-y-auto space-y-1 pr-1 no-scrollbar">
+                <div className="max-h-48 overflow-y-auto space-y-1 pr-1 no-scrollbar">
                   {currentPageBlocks.map((b) => (
                     <div
                       key={b.id}
@@ -1295,15 +1116,15 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                       onMouseLeave={() => setHoveredBlockId(null)}
                       className={`p-2 rounded-lg border text-xs cursor-pointer transition-all flex items-center justify-between gap-2 ${
                         selectedBlockId === b.id
-                          ? 'bg-amber-100/70 border-amber-400 text-slate-950 font-semibold'
+                          ? 'bg-blue-50 border-[#0071E3] text-[#1D1D1F] font-semibold'
                           : b.isEdited
                           ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-medium'
-                          : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
+                          : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-[#1D1D1F]'
                       }`}
                     >
                       <span className="truncate flex-1">{b.currentText}</span>
                       {b.isEdited && (
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-900 shrink-0">
+                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
                           Edited
                         </span>
                       )}
@@ -1317,7 +1138,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
           {/* ANNOTATE & SIGN CONTROLS */}
           {editorMode === 'annotate' && (
             <div className="space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
+              <span className="apple-caption-1 font-semibold uppercase tracking-wider text-[#6E6E73] block">
                 Add Overlays &amp; Signatures
               </span>
 
@@ -1325,7 +1146,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                 <button
                   type="button"
                   onClick={() => addAnnotation('text')}
-                  className="p-2 rounded-xl flex flex-col items-center justify-center gap-1 text-xs font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-all cursor-pointer"
+                  className="p-2.5 rounded-xl flex flex-col items-center justify-center gap-1 text-xs font-medium bg-slate-50 hover:bg-slate-100 text-[#1D1D1F] border border-slate-200 transition-all cursor-pointer"
                 >
                   <Type size={16} />
                   <span className="text-[10px]">+ Text Box</span>
@@ -1334,7 +1155,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                 <button
                   type="button"
                   onClick={() => setShowSigModal(true)}
-                  className="p-2 rounded-xl flex flex-col items-center justify-center gap-1 text-xs font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-all cursor-pointer"
+                  className="p-2.5 rounded-xl flex flex-col items-center justify-center gap-1 text-xs font-medium bg-slate-50 hover:bg-slate-100 text-[#1D1D1F] border border-slate-200 transition-all cursor-pointer"
                 >
                   <FileCheck size={16} />
                   <span className="text-[10px]">Signature</span>
@@ -1343,7 +1164,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                 <button
                   type="button"
                   onClick={() => addAnnotation('whiteout')}
-                  className="p-2 rounded-xl flex flex-col items-center justify-center gap-1 text-xs font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-all cursor-pointer"
+                  className="p-2.5 rounded-xl flex flex-col items-center justify-center gap-1 text-xs font-medium bg-slate-50 hover:bg-slate-100 text-[#1D1D1F] border border-slate-200 transition-all cursor-pointer"
                 >
                   <Eraser size={16} />
                   <span className="text-[10px]">Whiteout</span>
@@ -1352,36 +1173,36 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                 <button
                   type="button"
                   onClick={() => addAnnotation('redact')}
-                  className="p-2 rounded-xl flex flex-col items-center justify-center gap-1 text-xs font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-all cursor-pointer"
+                  className="p-2.5 rounded-xl flex flex-col items-center justify-center gap-1 text-xs font-medium bg-slate-50 hover:bg-slate-100 text-[#1D1D1F] border border-slate-200 transition-all cursor-pointer"
                 >
-                  <div className="w-4 h-4 bg-slate-900 rounded-xs" />
+                  <div className="w-3.5 h-3.5 bg-[#1D1D1F] rounded-xs" />
                   <span className="text-[10px]">Redact</span>
                 </button>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 block">
-                  1-Click Business Stamps
+                <span className="text-[11px] font-semibold text-[#6E6E73] block">
+                  Business Stamps
                 </span>
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <button
                     type="button"
-                    onClick={() => addStamp('APPROVED', '#10B981')}
-                    className="px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100 transition-colors"
+                    onClick={() => addStamp('APPROVED', '#34C759')}
+                    className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100 transition-colors"
                   >
                     + APPROVED
                   </button>
                   <button
                     type="button"
-                    onClick={() => addStamp('CONFIDENTIAL', '#EF4444')}
-                    className="px-2.5 py-1 text-xs font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-300 hover:bg-rose-100 transition-colors"
+                    onClick={() => addStamp('CONFIDENTIAL', '#FF3B30')}
+                    className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-rose-50 text-rose-700 border border-rose-300 hover:bg-rose-100 transition-colors"
                   >
                     + CONFIDENTIAL
                   </button>
                   <button
                     type="button"
-                    onClick={() => addStamp('PAID', '#059669')}
-                    className="px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 transition-colors"
+                    onClick={() => addStamp('PAID', '#0071E3')}
+                    className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 border border-blue-300 hover:bg-blue-100 transition-colors"
                   >
                     + PAID
                   </button>
@@ -1393,228 +1214,249 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       )}
 
       {/* Security Footer */}
-      <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-sans">
-        <span className="flex items-center gap-1.5 text-emerald-700 font-semibold">
+      <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#86868B]">
+        <span className="flex items-center gap-1.5 text-emerald-700 font-medium">
           <ShieldCheck size={14} className="stroke-[2.5]" />
           <span>Air-Gapped Client-Side Processing</span>
         </span>
-        <span className="text-slate-400">PDF-Lib Vector Engine</span>
+        <span>Zero Cloud Uploads</span>
       </div>
     </div>
   );
 
-  // ── RIGHT PANEL: LIVE DOCUMENT CANVAS & EXPORT ────────────────────────────
+  // ── RIGHT RESULT PANEL (INTERACTIVE PDF DOCUMENT STUDIO) ───────────────────
   const resultPanel = (
-    <div className="w-full h-full p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col gap-3.5 text-left">
-      {pdfBuffer ? (
-        <>
-          {/* Top Viewport Navigation Bar (Visible only when document is loaded) */}
-          <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200">
-            <div className="flex items-center gap-2">
+    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
+      {pdfBuffer && (
+        /* Document Control Bar */
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              disabled={currentPage <= 1}
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              className="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-[#1D1D1F] hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+            >
+              Prev
+            </button>
+            <span className="apple-footnote font-semibold text-[#1D1D1F] px-2 tabular-nums">
+              Page {currentPage} of {pageCount || 1}
+            </span>
+            <button
+              type="button"
+              disabled={currentPage >= pageCount}
+              onClick={() => setCurrentPage((p) => Math.min(pageCount, p + 1))}
+              className="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-[#1D1D1F] hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+            >
+              Next
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <div className="flex items-center rounded-lg bg-white border border-slate-300 p-0.5">
               <button
                 type="button"
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                disabled={currentPage <= 1}
-                className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
-                title="Previous Page"
+                onClick={() => setZoom((z) => Math.max(0.75, z - 0.1))}
+                className="p-1 rounded text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-slate-100 cursor-pointer"
+                title="Zoom Out"
               >
-                <ChevronLeft size={16} className="stroke-[2.5]" />
+                <ZoomOut size={14} />
               </button>
-
-              <span className="font-sans text-xs font-bold text-slate-900 tabular-nums">
-                Page {currentPage} of {pageCount || 1}
+              <span className="text-[11px] font-semibold text-[#1D1D1F] px-2 tabular-nums">
+                {Math.round(zoom * 100)}%
               </span>
-
               <button
                 type="button"
-                onClick={() => setCurrentPage((p) => Math.min(pageCount || 1, p + 1))}
-                disabled={currentPage >= pageCount}
-                className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
-                title="Next Page"
+                onClick={() => setZoom((z) => Math.min(1.75, z + 0.1))}
+                className="p-1 rounded text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-slate-100 cursor-pointer"
+                title="Zoom In"
               >
-                <ChevronRight size={16} className="stroke-[2.5]" />
+                <ZoomIn size={14} />
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={exportModifiedPdf}
-                disabled={isExporting}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 disabled:opacity-50 text-slate-950 font-sans text-xs sm:text-sm font-bold shadow-2xs transition-all active:scale-95 border border-amber-500 cursor-pointer"
-              >
-                <RefreshCw size={14} className={isExporting ? 'animate-spin' : ''} />
-                <span>{isExporting ? 'Compiling PDF...' : 'Download Edited PDF'}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Main Document Canvas Viewport */}
-          <div className="flex-1 min-h-[480px] sm:min-h-[600px] bg-slate-100/70 rounded-xl p-3 sm:p-5 overflow-auto flex items-center justify-center border border-slate-200 shadow-inner">
-            <div
-              ref={pageContainerRef}
-              style={{
-                width: `${pageDimensions.width * zoom * 0.9}px`,
-                maxWidth: '100%',
-                aspectRatio: `${pageDimensions.width} / ${pageDimensions.height}`,
-              }}
-              className="relative bg-white shadow-lg border border-slate-300 rounded-sm select-none"
+            <button
+              type="button"
+              onClick={exportModifiedPdf}
+              disabled={isExporting}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-semibold shadow-xs transition-all active:scale-95 cursor-pointer disabled:opacity-50"
             >
-              {/* Background Rendered PDF Page */}
-              {pageThumbnails[currentPage - 1] ? (
-                <img
-                  src={pageThumbnails[currentPage - 1]}
-                  alt={`PDF Page ${currentPage}`}
-                  className="w-full h-full object-contain pointer-events-none"
-                />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
-                  <FileText className="w-12 h-12 mb-2 text-slate-300" />
-                  <span className="text-xs font-medium">Page {currentPage}</span>
+              <Download size={14} />
+              <span>{isExporting ? 'Compiling PDF...' : 'Download Edited PDF'}</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Main Document Canvas Viewport */}
+      {pdfBuffer ? (
+        <div className="flex-1 min-h-[480px] sm:min-h-[640px] bg-slate-100/70 rounded-xl p-3 sm:p-5 overflow-auto flex items-center justify-center border border-slate-200">
+          <div
+            ref={pageContainerRef}
+            style={{
+              width: `${pageDimensions.width * zoom * 0.9}px`,
+              maxWidth: '100%',
+              aspectRatio: `${pageDimensions.width} / ${pageDimensions.height}`,
+            }}
+            className="relative bg-white shadow-md border border-slate-300 rounded-sm select-none"
+          >
+            {/* Background Rendered PDF Page */}
+            {pageThumbnails[currentPage - 1] ? (
+              <img
+                src={pageThumbnails[currentPage - 1]}
+                alt={`PDF Page ${currentPage}`}
+                className="w-full h-full object-contain pointer-events-none select-none"
+              />
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
+                <FileText className="w-12 h-12 mb-2 text-slate-300" />
+                <span className="text-xs font-medium">Page {currentPage}</span>
+              </div>
+            )}
+
+            {/* IN-PLACE RECOGNIZED TEXT LAYER */}
+            {currentPageBlocks.map((block) => {
+              const isSelected = selectedBlockId === block.id;
+              const isHovered = hoveredBlockId === block.id;
+
+              // Compute dynamic scale-adjusted pixel size matching native PDF coordinates
+              const scaledFontSize = Math.max(9, Math.round(block.fontSize * containerScale));
+
+              return (
+                <div
+                  key={block.id}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedBlockId(block.id);
+                    setSelectedAnnotationId(null);
+                  }}
+                  onMouseEnter={() => setHoveredBlockId(block.id)}
+                  onMouseLeave={() => setHoveredBlockId(null)}
+                  style={{
+                    left: `${block.x}%`,
+                    top: `${block.y}%`,
+                    width: `${block.width}%`,
+                    height: `${block.height}%`,
+                  }}
+                  className={`absolute transition-all cursor-text z-20 rounded-xs ${
+                    isSelected
+                      ? 'ring-2 ring-[#0071E3] bg-[#0071E3]/10 z-30'
+                      : block.isEdited
+                      ? 'bg-white ring-1 ring-emerald-500'
+                      : isHovered
+                      ? 'ring-1 ring-[#0071E3]/50 bg-[#0071E3]/5'
+                      : 'hover:ring-1 hover:ring-blue-300'
+                  }`}
+                  title={
+                    block.isEdited
+                      ? `Edited: ${block.currentText}`
+                      : `Click to edit: "${block.originalText}"`
+                  }
+                >
+                  {/* Render replacement text ONLY if modified */}
+                  {block.isEdited ? (
+                    <div
+                      style={{
+                        fontSize: `${scaledFontSize}px`,
+                        fontFamily:
+                          block.fontFamily === 'Times'
+                            ? 'Georgia, "Times New Roman", serif'
+                            : block.fontFamily === 'Courier'
+                            ? '"SF Mono", Menlo, Monaco, monospace'
+                            : '-apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif',
+                        color: block.color,
+                        fontWeight: block.isBold ? 700 : 400,
+                        lineHeight: 1.15,
+                      }}
+                      className="w-full h-full bg-white flex items-center px-0.5 overflow-hidden whitespace-nowrap"
+                    >
+                      {block.currentText}
+                    </div>
+                  ) : null}
                 </div>
-              )}
+              );
+            })}
 
-              {/* IN-PLACE RECOGNIZED TEXT LAYER */}
-              {currentPageBlocks.map((block) => {
-                const isSelected = selectedBlockId === block.id;
-                const isHovered = hoveredBlockId === block.id;
+            {/* Placed Annotations Layer */}
+            {currentPageAnnotations.map((ann) => {
+              const isSelected = selectedAnnotationId === ann.id;
 
-                return (
-                  <div
-                    key={block.id}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedBlockId(block.id);
-                      setSelectedAnnotationId(null);
-                    }}
-                    onMouseEnter={() => setHoveredBlockId(block.id)}
-                    onMouseLeave={() => setHoveredBlockId(null)}
-                    style={{
-                      left: `${block.x}%`,
-                      top: `${block.y}%`,
-                      width: `${block.width}%`,
-                      height: `${block.height}%`,
-                    }}
-                    className={`absolute transition-all cursor-text z-20 ${
-                      isSelected
-                        ? 'ring-2 ring-amber-500 bg-white shadow-md z-30'
-                        : block.isEdited
-                        ? 'bg-white ring-1 ring-emerald-500'
-                        : isHovered
-                        ? 'ring-1 ring-blue-400 bg-blue-50/20'
-                        : 'hover:ring-1 hover:ring-amber-300'
-                    }`}
-                    title={block.isEdited ? `Edited: ${block.currentText}` : `Click to edit: "${block.originalText}"`}
-                  >
-                    {/* Render replacement text if edited or selected */}
-                    {block.isEdited || isSelected ? (
-                      <div
-                        style={{
-                          fontSize: `${block.fontSize}px`,
-                          fontFamily: block.fontFamily,
-                          color: block.color,
-                          fontWeight: block.isBold ? 700 : 500,
-                        }}
-                        className="w-full h-full bg-white flex items-center px-1 overflow-hidden leading-tight whitespace-nowrap"
-                      >
-                        {block.currentText}
-                      </div>
-                    ) : null}
-                  </div>
-                );
-              })}
+              return (
+                <div
+                  key={ann.id}
+                  onClick={() => {
+                    setSelectedAnnotationId(ann.id);
+                    setSelectedBlockId(null);
+                  }}
+                  style={{
+                    left: `${ann.x}%`,
+                    top: `${ann.y}%`,
+                    width: `${ann.width}%`,
+                    height: `${ann.height}%`,
+                  }}
+                  className={`absolute select-none cursor-move group transition-shadow z-30 ${
+                    isSelected ? 'ring-2 ring-[#0071E3] shadow-md' : 'hover:ring-1 hover:ring-blue-300'
+                  }`}
+                >
+                  {ann.type === 'whiteout' && (
+                    <div className="w-full h-full bg-white border border-slate-200" />
+                  )}
 
-              {/* Placed Annotations Layer */}
-              {currentPageAnnotations.map((ann) => {
-                const isSelected = selectedAnnotationId === ann.id;
+                  {ann.type === 'redact' && (
+                    <div className="w-full h-full bg-[#1D1D1F] flex items-center justify-center">
+                      <span className="text-[8px] font-mono font-bold text-white tracking-widest opacity-80">
+                        REDACTED
+                      </span>
+                    </div>
+                  )}
 
-                return (
-                  <div
-                    key={ann.id}
-                    onClick={() => {
-                      setSelectedAnnotationId(ann.id);
-                      setSelectedBlockId(null);
-                    }}
-                    style={{
-                      left: `${ann.x}%`,
-                      top: `${ann.y}%`,
-                      width: `${ann.width}%`,
-                      height: `${ann.height}%`,
-                    }}
-                    className={`absolute select-none cursor-move group transition-shadow z-30 ${
-                      isSelected ? 'ring-2 ring-amber-500 shadow-md' : 'hover:ring-1 hover:ring-amber-300'
-                    }`}
-                  >
-                    {ann.type === 'whiteout' && (
-                      <div className="w-full h-full bg-white border border-slate-200" />
-                    )}
+                  {ann.type === 'text' && (
+                    <div
+                      style={{
+                        fontSize: `${(ann.fontSize || 14) * containerScale}px`,
+                        fontFamily: ann.fontFamily,
+                        color: ann.color,
+                        fontWeight: ann.isBold ? 700 : 500,
+                      }}
+                      className="w-full h-full p-1 bg-white/90 border border-dashed border-[#0071E3] leading-tight select-none overflow-hidden"
+                    >
+                      {ann.text}
+                    </div>
+                  )}
 
-                    {ann.type === 'redact' && (
-                      <div className="w-full h-full bg-slate-950 flex items-center justify-center">
-                        <span className="text-[8px] font-mono font-bold text-white tracking-widest opacity-80">
-                          REDACTED
-                        </span>
-                      </div>
-                    )}
-
-                    {ann.type === 'text' && (
-                      <div
-                        style={{
-                          fontSize: `${ann.fontSize || 14}px`,
-                          fontFamily: ann.fontFamily,
-                          color: ann.color,
-                          fontWeight: ann.isBold ? 700 : 500,
-                        }}
-                        className="w-full h-full p-1 bg-white/90 border border-dashed border-amber-400 leading-tight select-none overflow-hidden"
-                      >
-                        {ann.text}
-                      </div>
-                    )}
-
-                    {ann.dataUrl && (
-                      <img
-                        src={ann.dataUrl}
-                        alt={ann.label || 'Annotation'}
-                        className="w-full h-full object-contain pointer-events-none"
-                      />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+                  {ann.dataUrl && (
+                    <img
+                      src={ann.dataUrl}
+                      alt={ann.label || 'Annotation'}
+                      className="w-full h-full object-contain pointer-events-none"
+                    />
+                  )}
+                </div>
+              );
+            })}
           </div>
-        </>
+        </div>
       ) : (
-        /* INITIAL WELCOMING PREVIEW HUB (NO EMPTY-STATE CORRUPTION) */
-        <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-slate-50/50 rounded-xl border border-slate-200">
-          <div className="w-16 h-16 rounded-2xl bg-amber-100/80 text-amber-700 flex items-center justify-center mb-4 shadow-2xs">
-            <FileText className="w-8 h-8 stroke-[2.2]" />
+        /* Empty Preview Placeholder */
+        <div className="min-h-[480px] sm:min-h-[640px] rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col items-center justify-center p-8 text-center">
+          <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-center text-slate-400 mb-4">
+            <Layers className="w-7 h-7 stroke-[1.8]" />
           </div>
-          <h3 className="font-sans text-base sm:text-lg font-bold text-slate-900 mb-1">
-            Client-Side PDF Document Studio
-          </h3>
-          <p className="text-xs sm:text-sm text-slate-500 max-w-md mb-6 leading-relaxed">
-            Upload any contract, invoice, receipt, or form to detect text lines and edit them directly in place, or test instantly with a sample agreement.
+          <h4 className="apple-headline font-semibold text-[#1D1D1F] mb-1">
+            No Document Loaded
+          </h4>
+          <p className="apple-subheadline text-[#6E6E73] max-w-sm mb-6">
+            Upload a PDF file using the studio panel on the left to activate in-place text editing
+            and tools.
           </p>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-sans text-xs sm:text-sm font-semibold shadow-xs transition-all active:scale-95 cursor-pointer"
-            >
-              <Upload size={15} />
-              <span>Upload PDF File</span>
-            </button>
-            <button
-              type="button"
-              onClick={loadSamplePdf}
-              disabled={isLoadingPdf}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-sans text-xs sm:text-sm font-bold shadow-2xs transition-all active:scale-95 cursor-pointer"
-            >
-              <Sparkles size={15} />
-              <span>{isLoadingPdf ? 'Loading Contract...' : 'Try with Sample Contract'}</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-black text-white text-xs font-semibold shadow-xs transition-all active:scale-95 cursor-pointer"
+          >
+            <Upload size={14} />
+            <span>Select PDF</span>
+          </button>
         </div>
       )}
 
@@ -1628,7 +1470,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
           <a
             href={downloadUrl}
             download={`edited-${fileName || 'document.pdf'}`}
-            className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors"
+            className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition-colors"
           >
             Download Again
           </a>
@@ -1636,7 +1478,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       )}
 
       {error && (
-        <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+        <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-[#FF3B30] text-xs font-semibold">
           {error}
         </div>
       )}
@@ -1646,40 +1488,34 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   // ── SEO GUIDE ACCORDION ───────────────────────────────────────────────────
   const guideSection = (
     <GuideAccordion title="Complete Guide to In-Place Online PDF Text Editing & Recognition">
-      <div className="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed text-left">
+      <div className="space-y-4 text-xs sm:text-sm text-[#1D1D1F] leading-relaxed text-left">
         <p>
-          Unlike basic annotation software that merely paints text on top of a locked PDF canvas, SwiftKitHub&apos;s online PDF Editor features client-side optical and glyph-stream text recognition. It parses the embedded glyph positions and font matrices, enabling you to click and modify existing PDF text directly in place.
+          SwiftKitHub&apos;s <strong>Universal PDF Document Studio</strong> delivers lossless,
+          in-place text editing entirely within your client browser. Traditional web PDF tools
+          rasterize pages into lossy images, stripping vector typography and blurring high-resolution
+          exports. Our engine leverages WebAssembly and modern canvas transforms to detect native
+          text baselines, allowing direct modification without compromising font clarity.
         </p>
 
-        <h4 className="font-semibold text-slate-900 text-sm pt-1">
-          How In-Place PDF Text Recognition &amp; Editing Works
+        <h4 className="apple-headline font-semibold text-[#1D1D1F]">
+          How In-Place Text Recognition Works
         </h4>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div className="p-3 rounded-xl border border-slate-200 bg-white space-y-1">
-            <strong className="text-slate-900 block font-bold">1. Glyph Stream &amp; Text Extraction</strong>
-            <p className="text-slate-600">
-              When a PDF is decoded in browser memory, the engine reads the <code>/Contents</code> vector stream to locate every text string, its exact point coordinates <code>(x, y)</code>, and its bounding dimensions.
-            </p>
-          </div>
-          <div className="p-3 rounded-xl border border-slate-200 bg-white space-y-1">
-            <strong className="text-slate-900 block font-bold">2. Click-to-Edit Interaction</strong>
-            <p className="text-slate-600">
-              Hover over any paragraph, name, date, invoice total, or contractual clause. Clicking opens an in-place editor that allows modifying the wording with instant visual preview.
-            </p>
-          </div>
-          <div className="p-3 rounded-xl border border-slate-200 bg-white space-y-1">
-            <strong className="text-slate-900 block font-bold">3. Multi-Occurrence Find &amp; Replace</strong>
-            <p className="text-slate-600">
-              Search across the entire multi-page document to replace dates, company names, or legal terms across all pages simultaneously.
-            </p>
-          </div>
-          <div className="p-3 rounded-xl border border-slate-200 bg-white space-y-1">
-            <strong className="text-slate-900 block font-bold">4. Vector Preservation &amp; Zero Data Leaks</strong>
-            <p className="text-slate-600">
-              On export, the original bounding box is cleanly masked and the new text is rendered using certified PostScript fonts. Your confidential files never touch external servers.
-            </p>
-          </div>
-        </div>
+        <p>
+          When you upload a document, our client parser inspects the PDF content streams, identifying
+          character matrices, optical font weights, and coordinate baselines. By calculating
+          proportional kerning thresholds, characters are stitched into natural words and phrases.
+          Clicking any recognized text line allows you to update dates, numbers, or names directly.
+        </p>
+
+        <h4 className="apple-headline font-semibold text-[#1D1D1F]">
+          Air-Gapped Client-Side Security Architecture
+        </h4>
+        <p>
+          Unlike cloud-based PDF services that transfer sensitive invoices and contracts to remote
+          servers, SwiftKitHub processes every byte locally inside your device&apos;s memory. Zero
+          network telemetry or document data is transmitted, ensuring compliance with strict privacy
+          regulations including HIPAA, GDPR, and enterprise confidentiality policies.
+        </p>
       </div>
     </GuideAccordion>
   );
@@ -1691,12 +1527,14 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
         mode="unit-order"
         onModeChange={() => {}}
         onReset={() => {
-          setRecognizedBlocks((prev) =>
-            prev.map((b) => ({ ...b, currentText: b.originalText, isEdited: false }))
-          );
+          setPdfBuffer(null);
+          setFileName('');
+          setPageThumbnails([]);
+          setRecognizedBlocks([]);
           setAnnotations([]);
           setSelectedBlockId(null);
-          setSelectedAnnotationId(null);
+          setDownloadUrl(null);
+          setExportSuccess(false);
         }}
         onShare={() => {
           if (typeof window !== 'undefined') {
@@ -1713,18 +1551,18 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
         relatedSection={<BentoSeoSection route={route} currencySymbol="" />}
       />
 
-      {/* Signature Modal */}
+      {/* Signature Modal: Apple Squircle Dialog */}
       {showSigModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-4 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <span className="font-sans text-sm font-bold text-slate-900">
-                Create Signature
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 space-y-4 animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <span className="apple-headline font-bold text-[#1D1D1F]">
+                Create Digital Signature
               </span>
               <button
                 type="button"
                 onClick={() => setShowSigModal(false)}
-                className="p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700"
+                className="p-1 rounded-full hover:bg-slate-100 text-[#86868B] hover:text-[#1D1D1F]"
               >
                 <X size={16} />
               </button>
@@ -1734,8 +1572,8 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               <button
                 type="button"
                 onClick={() => setSigMode('draw')}
-                className={`py-1.5 rounded-lg transition-all ${
-                  sigMode === 'draw' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                className={`py-2 rounded-lg transition-all ${
+                  sigMode === 'draw' ? 'bg-white text-[#1D1D1F] shadow-xs' : 'text-[#6E6E73]'
                 }`}
               >
                 Draw Signature
@@ -1743,8 +1581,8 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               <button
                 type="button"
                 onClick={() => setSigMode('type')}
-                className={`py-1.5 rounded-lg transition-all ${
-                  sigMode === 'type' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                className={`py-2 rounded-lg transition-all ${
+                  sigMode === 'type' ? 'bg-white text-[#1D1D1F] shadow-xs' : 'text-[#6E6E73]'
                 }`}
               >
                 Type Signature
@@ -1763,10 +1601,10 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                   onTouchStart={startSigDraw}
                   onTouchMove={moveSigDraw}
                   onTouchEnd={stopSigDraw}
-                  className="w-full h-36 border-2 border-dashed border-slate-300 rounded-xl bg-slate-50/50 cursor-crosshair touch-none"
+                  className="w-full h-36 border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50/50 cursor-crosshair touch-none"
                 />
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-400">Sign with mouse or finger</span>
+                  <span className="text-[#86868B]">Draw with mouse or trackpad</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -1776,7 +1614,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                         if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
                       }
                     }}
-                    className="text-amber-700 hover:text-amber-800 font-semibold"
+                    className="text-[#0071E3] hover:underline font-semibold"
                   >
                     Clear
                   </button>
@@ -1788,10 +1626,10 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                   type="text"
                   value={typedSigName}
                   onChange={(e) => setTypedSigName(e.target.value)}
-                  placeholder="Type full name..."
-                  className="w-full h-11 px-3.5 rounded-xl border border-slate-300 font-sans text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500"
+                  placeholder="Type full legal name..."
+                  className="w-full h-11 px-3.5 rounded-xl border border-slate-300 font-sans text-sm font-semibold text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                 />
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
                   <span style={{ color: sigInkColor }} className="text-3xl italic font-serif">
                     {typedSigName || 'Signature Preview'}
                   </span>
@@ -1799,18 +1637,18 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
               <button
                 type="button"
                 onClick={() => setShowSigModal(false)}
-                className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                className="px-4 py-2 rounded-full text-xs font-semibold text-[#6E6E73] hover:bg-slate-100"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={applySignature}
-                className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-xs shadow-2xs transition-all active:scale-95"
+                className="px-5 py-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-semibold text-xs shadow-xs transition-all active:scale-95"
               >
                 Apply Signature
               </button>
