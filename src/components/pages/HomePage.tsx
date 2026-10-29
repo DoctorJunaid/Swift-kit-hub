@@ -77,7 +77,7 @@ const WORKBENCH_FAQS = [
   },
   {
     q: 'How many calculators and utilities are fully live on SwiftKitHub?',
-    a: 'All 73 specialized instruments across all 10 suites—from Break-Even ROAS, Meta Ads, and LTV:CAC to Client-Side PDF Tools, Image Processing, and Developer Utilities—are 100% live, fully functional, and verified by our automated math and privacy test suites.',
+    a: 'All 74 specialized instruments across all 10 suites—from Break-Even ROAS, Meta Ads, and LTV:CAC to AOV & Cart Lift, Client-Side PDF Tools, Image Processing, and Developer Utilities—are 100% live, fully functional, and verified by our automated math and privacy test suites.',
   },
 ];
 

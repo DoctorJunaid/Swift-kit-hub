@@ -289,6 +289,11 @@ export const TOOL_CURATED_META: Record<
     shortTag: 'LTV : CAC',
     formula: 'LTV:CAC = (Revenue LTV × Gross Margin %) ÷ CAC',
   },
+  'average-order-value-calculator': {
+    rank: 16,
+    shortTag: 'AOV & Cart Lift',
+    formula: 'AOV = Total Revenue ÷ Total Orders; Allowable CAC Lift = ΔAOV × Gross Margin %',
+  },
   'ad-budget-forecast': {
     rank: 16,
     shortTag: 'Media Plan',

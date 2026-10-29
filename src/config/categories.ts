@@ -969,6 +969,49 @@ export const CATEGORIES: CategoryDefinition[] = [
         ],
         "badge": "Live Tool",
         "description": "Calculate promotional sale prices, stacked coupon codes, and the sales volume lift needed to maintain profits."
+      },
+      {
+        "id": "average-order-value-calculator",
+        "name": "Average Order Value & Cart Lift Calculator",
+        "slug": "average-order-value-calculator",
+        "path": "/average-order-value-calculator",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "Model baseline AOV, free shipping threshold lift, upsell conversion impact, and allowable CAC expansion.",
+        "metaDescription": "Calculate Average Order Value (AOV), optimal free shipping thresholds, post-purchase upsell lift, and allowable CAC expansion free online with zero login or signup.",
+        "formulaOrSpecs": "AOV = Total Revenue ÷ Total Orders; Allowable CAC Lift = ΔAOV × Gross Margin %",
+        "faqs": [
+          {
+            "question": "What is the formula for Average Order Value (AOV)?",
+            "answer": "Average Order Value equals Total Revenue divided by Total Orders (AOV = Total Revenue ÷ Total Orders). It measures the average dollar amount spent by a customer per discrete checkout."
+          },
+          {
+            "question": "Where should an e-commerce store set its free shipping threshold?",
+            "answer": "The proven mathematical sweet spot for free shipping thresholds is 20% to 30% above your baseline AOV. If your current AOV is $50, set the threshold between $60 and $65 so customers only need to add one affordable accessory or refill to qualify."
+          },
+          {
+            "question": "How does higher AOV increase allowable Customer Acquisition Cost (CAC)?",
+            "answer": "Higher AOV generates additional gross profit cash per order. Because fixed ad spend has already been paid for the customer visit, that incremental gross profit directly increases your allowable acquisition ceiling (Allowable CAC = Baseline CAC + Incremental Gross Profit), allowing you to outbid competitors in Meta and Google ad auctions."
+          },
+          {
+            "question": "Why do 1-click post-purchase upsells convert better than in-cart upsells?",
+            "answer": "In-cart upsells introduce checkout friction and risk cart abandonment. Post-purchase 1-click upsells appear on the thank-you/confirmation screen after the primary order is already authorized and charged, resulting in 15%–25% take rates with zero cart bounce risk."
+          },
+          {
+            "question": "Does increasing AOV lower break-even ROAS?",
+            "answer": "Yes. When AOV rises faster than incremental product fulfillment costs, gross margin cash expands per order, which lowers your break-even ROAS requirement and provides a safety buffer against volatile ad platform CPM spikes."
+          }
+        ],
+        "relatedToolSlugs": [
+          "break-even-roas-calculator",
+          "product-margin-calculator",
+          "shipping-cost-fee-calculator",
+          "discount-sale-price-calculator",
+          "ltv-cac-ratio-calculator"
+        ],
+        "badge": "Popular",
+        "description": "Model baseline AOV, free shipping threshold lift, upsell conversion impact, and allowable CAC expansion."
       }
     ]
   },

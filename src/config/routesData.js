@@ -7,11 +7,11 @@ export const ALL_ROUTES = [
     slug: "",
     path: "/",
     title: "SwiftKitHub — Free Online Calculators, No Ads, No Signup (2026)",
-    metaDescription: "73 free online calculators — no ads, no signup. Calculate ROAS, break-even ROAS, CPM, Meta ads profit, and platform fees instantly. 100% private, client-side.",
+    metaDescription: "74 free online calculators — no ads, no signup. Calculate ROAS, break-even ROAS, CPM, Meta ads profit, and platform fees instantly. 100% private, client-side.",
     h1: "Free Online Calculators. No Ads. No Signup.",
     subtitle: "Free, fast, and private online calculators. ROAS profit tools, CPM simulators, ecommerce fee calculators, and 60+ more — instant results, zero data collection, no ads.",
     targetKeyword: "Free Online Calculators No Ads No Signup",
-    badge: "10 Specialized Suites • 73 Free Tools • Zero Ads • No Signup Required",
+    badge: "10 Specialized Suites • 74 Free Tools • Zero Ads • No Signup Required",
     category: "core",
     defaultInputs: {
       price: 49.99,
@@ -1144,11 +1144,11 @@ export const ALL_ROUTES = [
     slug: "tools",
     path: "/tools",
     title: "All Free Online Tools — No Ads, No Signup | SwiftKitHub",
-    metaDescription: "Browse 73+ free online tools: ROAS calculators, CPM simulators, ecommerce fee tools, PDF converters, and developer utilities. Free, fast, no ads, no signup.",
+    metaDescription: "Browse 74+ free online tools: ROAS calculators, CPM simulators, ecommerce fee tools, PDF converters, and developer utilities. Free, fast, no ads, no signup.",
     h1: "All Free Online Tools & Calculators — No Ads, No Signup",
-    subtitle: "73+ free online tools across 10 specialized suites. ROAS calculators, CPM tools, fee calculators, PDF tools & developer utilities. No ads, no signup, instant results.",
+    subtitle: "74+ free online tools across 10 specialized suites. ROAS calculators, CPM tools, fee calculators, PDF tools & developer utilities. No ads, no signup, instant results.",
     targetKeyword: "Free Online Tools No Ads No Signup",
-    badge: "73 Free Tools • No Ads • No Signup • 100% Client-Side",
+    badge: "74 Free Tools • No Ads • No Signup • 100% Client-Side",
     category: "guide",
     faqs: [
       { question: "How many tools are available in the directory?", answer: "The directory catalogs tools across 10 specialized suites: Marketing, E-Commerce, PDF, SEO, Image & Media, Development, Social Media, Everyday Math, Text, and Converters." },
@@ -1281,6 +1281,67 @@ export const ALL_ROUTES = [
       { question: "How do you calculate LTV for E-Commerce vs. Subscription SaaS businesses?", answer: "For E-Commerce and DTC, LTV = Average Order Value (AOV) × Annual Purchase Frequency × Average Retention Lifespan in Years × Gross Margin %. For Subscription and SaaS businesses, LTV = (Average Revenue Per User ÷ Monthly Churn Rate) × Gross Margin %." },
       { question: "Should I calculate Blended CAC or Paid Ad CAC?", answer: "Both are vital for different decisions. Use Paid Ad CAC (Ad Spend ÷ New Customers from Paid Channels) to measure paid campaign viability and set ad account bidding ceilings. Use Blended CAC (Total Sales & Marketing Spend ÷ Total New Customers Acquired) to evaluate overall business health and board-level unit economics." },
       { question: "How can an e-commerce brand quickly improve its LTV:CAC ratio?", answer: "The three highest-leverage actions are: (1) Introducing automated post-purchase email and SMS replenishment flows to increase repeat purchase frequency; (2) Bundling high-margin accessories at checkout to raise initial AOV; and (3) Refactoring landing page conversion rates to reduce front-end CAC." }
+    ]
+  },
+
+  // 20c. Average Order Value (AOV) & Cart Lift Calculator
+  {
+    slug: "average-order-value-calculator",
+    path: "/average-order-value-calculator",
+    title: "Average Order Value Calculator — Free Online, No Ads, No Signup | SwiftKitHub",
+    metaDescription: "Free Average Order Value (AOV) calculator online. Model baseline AOV, optimal free shipping thresholds, post-purchase upsell conversion, and allowable CAC expansion.",
+    h1: "Average Order Value (AOV) & Cart Lift Calculator",
+    subtitle: "Free e-commerce basket size and cart expansion simulator. Model free shipping thresholds, 1-click post-purchase upsells, bundles, and allowable ad CPA headroom with zero signup.",
+    targetKeyword: "Average Order Value Calculator Online Free",
+    shortTitle: "AOV & Cart Lift",
+    badge: "Threshold Optimization • Upsell Matrix • 100% In-Browser",
+    category: "core",
+    defaultInputs: {
+      price: 50.00,
+      cogs: 17.50,
+      shippingCost: 4.50,
+      adSpendCpa: 22.00,
+      processingFeePercent: 2.9,
+      processingFeeFixed: 0.30,
+      refundRatePercent: 1.5,
+      targetMarginPercent: 20.0,
+    },
+    workedExample: {
+      sellingPrice: 50.00,
+      cogs: 17.50,
+      shipping: 4.50,
+      platformFeeLabel: "Gross Margin (65%) Baseline",
+      platformFeeAmount: 32.50,
+      adSpend: 22.00,
+      grossProfitBeforeAds: 32.50,
+      breakEvenRoas: 1.54,
+      netProfit: 10.50,
+      netMargin: 21.00,
+      narrativeSteps: [
+        { step: "Step 1: Calculate Baseline AOV", math: "$50,000 Monthly Revenue ÷ 1,000 Orders = $50.00 AOV", explanation: "Current average basket checkout value across all customers." },
+        { step: "Step 2: Free Shipping Threshold Top-Up", math: "$65.00 Threshold (15% Adoption) = +$1.69 / Order", explanation: "Shoppers add small complementary items to qualify for free shipping." },
+        { step: "Step 3: 1-Click Post-Purchase Upsell", math: "$18.00 Offer @ 20% Take Rate = +$3.60 / Order", explanation: "Zero-friction post-checkout add-on delivering pure incremental gross margin." },
+        { step: "Step 4: Allowable CAC Expansion", math: "$22.00 Baseline CPA + $6.63 Incremental Margin = $28.63 Max CPA", explanation: "+30.1% higher bidding tolerance to outbid competitors in ad auctions." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Sub-$35 AOV", rate2026: "High Friction", condition: "Fixed payment processing fees ($0.30–$0.49) consume large percentage of gross margin. Free shipping is difficult to offer profitably." },
+      { feeType: "$35 – $75 AOV", rate2026: "Standard DTC", condition: "Viable unit economics for paid advertising. Optimal free shipping thresholds range between $50 and $85." },
+      { feeType: "$75 – $150 AOV", rate2026: "High Efficiency", condition: "Ample gross contribution to support aggressive Meta and Google ad acquisition with healthy cash take-home." },
+      { feeType: "$150+ AOV", rate2026: "Enterprise Scale", condition: "High-ticket or multi-item basket dynamics allowing premium CAC bids exceeding $60+ while maintaining 25%+ net margin." }
+    ],
+    tacticsList: [
+      { title: "Anchor Free Shipping 20%–30% Above AOV", metricImpact: "+12% to +18% Basket Lift", description: "Set your free shipping qualification bar just out of reach of single-item purchases ($50 AOV -> $65 threshold)." },
+      { title: "Implement 1-Click Post-Purchase Upsells", metricImpact: "+$3.50+ Immediate Cash / Order", description: "Display high-margin, relevant accessories after payment authorization to prevent any cart abandonment risk." },
+      { title: "Create Pre-Discounted Routine Bundles", metricImpact: "+25% Higher Basket Value", description: "Package complementary products into 3-step sets with a 15% built-in bundle discount." },
+      { title: "Reinvest Margin into Allowable CAC", metricImpact: "Win Meta & Google Auctions", description: "Use incremental cart profit to increase target CPA bids, capturing higher ad auction impression share." }
+    ],
+    faqs: [
+      { question: "What is the formula for Average Order Value (AOV)?", answer: "Average Order Value equals Total Revenue divided by Total Orders (AOV = Total Revenue ÷ Total Orders). It measures the average dollar amount spent by a customer per discrete checkout transaction." },
+      { question: "Where should an e-commerce store set its free shipping threshold?", answer: "The proven mathematical sweet spot for free shipping thresholds is 20% to 30% above your baseline AOV. If your current AOV is $50, set the threshold between $60 and $65 so customers only need to add one affordable accessory or refill to qualify." },
+      { question: "How does higher AOV increase allowable Customer Acquisition Cost (CAC)?", answer: "Higher AOV generates additional gross profit cash per order. Because fixed ad spend has already been paid for the customer visit, that incremental gross profit directly increases your allowable acquisition ceiling (Allowable CAC = Baseline CAC + Incremental Gross Profit), allowing you to outbid competitors in Meta and Google ad auctions." },
+      { question: "Why do 1-click post-purchase upsells convert better than in-cart upsells?", answer: "In-cart upsells introduce checkout friction and risk cart abandonment. Post-purchase 1-click upsells appear on the thank-you/confirmation screen after the primary order is already authorized and charged, resulting in 15%–25% take rates with zero cart bounce risk." },
+      { question: "Does increasing AOV lower break-even ROAS?", answer: "Yes. When AOV rises faster than incremental product fulfillment costs, gross margin cash expands per order, which lowers your break-even ROAS requirement and provides a safety buffer against volatile ad platform CPM spikes." }
     ]
   },
 
@@ -1874,7 +1935,7 @@ export const ALL_ROUTES = [
     category: "core",
     defaultInputs: {
       title: "SwiftKitHub — Free Online Calculators, No Ads, No Signup",
-      description: "73 free online calculators for ecommerce, marketing ROAS, margins, unit conversion, and SEO. 100% private and client-side.",
+      description: "74 free online calculators for ecommerce, marketing ROAS, margins, unit conversion, and SEO. 100% private and client-side.",
       image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
       url: "https://swiftkithub.com/open-graph-preview"
     },
@@ -1930,7 +1991,7 @@ export const ALL_ROUTES = [
     category: "core",
     defaultInputs: {
       title: "SwiftKitHub — Free Online Calculators, No Ads, No Signup",
-      description: "73 free online calculators for ecommerce, marketing ROAS, margins, unit conversion, and SEO. 100% private and client-side.",
+      description: "74 free online calculators for ecommerce, marketing ROAS, margins, unit conversion, and SEO. 100% private and client-side.",
       author: "SwiftKitHub",
       canonical: "https://swiftkithub.com/meta-tag-checker",
       charset: "utf-8",

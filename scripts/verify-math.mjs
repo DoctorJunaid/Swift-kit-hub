@@ -27,6 +27,7 @@ import {
   calculateShippingCostMetrics,
   calculateDiscountSalePriceMetrics,
   simulateTargetProfitScale,
+  calculateAovMetrics,
 } from '../src/utils/calculatorMath.js';
 
 
@@ -877,6 +878,38 @@ assert(targetProfitSim.projectedNetProfit === 5015.09, 'Target Profit: Projected
 const targetProfitLoss = simulateTargetProfitScale(5000, 55, 33.605, 38.00);
 assert(targetProfitLoss.isAchievable === false, 'Target Profit: Unachievable with negative unit net profit', false, targetProfitLoss.isAchievable);
 assert(targetProfitLoss.requiredOrders === 0, 'Target Profit: Zero orders for loss scenario', 0, targetProfitLoss.requiredOrders);
+
+// Test 38: Average Order Value (AOV) & Cart Lift Engine
+const aovTest = calculateAovMetrics({
+  totalRevenue: 50000,
+  totalOrders: 1000,
+  grossMarginPercent: 65,
+  targetAdSpendCpa: 22,
+  freeShippingThreshold: 65,
+  thresholdAdoptionPercent: 15,
+  upsellPrice: 18,
+  upsellTakeRatePercent: 20,
+  upsellCogs: 4,
+  bundlePrice: 85,
+  bundleTakeRatePercent: 12,
+});
+assert(aovTest.baselineAov === 50.00, 'AOV: Baseline AOV == $50.00', 50.00, aovTest.baselineAov);
+assert(aovTest.baselineGrossProfit === 32.50, 'AOV: Baseline Gross Profit == $32.50', 32.50, aovTest.baselineGrossProfit);
+assert(aovTest.baselineNetContribution === 10.50, 'AOV: Baseline Net Contribution == $10.50', 10.50, aovTest.baselineNetContribution);
+assert(aovTest.baselineBreakEvenRoas === 1.54, 'AOV: Baseline Break-Even ROAS == 1.54x', 1.54, aovTest.baselineBreakEvenRoas);
+assert(aovTest.recommendedThreshold === 65.00, 'AOV: Recommended Threshold == $65.00', 65.00, aovTest.recommendedThreshold);
+assert(aovTest.thresholdLiftPerOrder === 1.69, 'AOV: Threshold Lift Per Order == $1.69', 1.69, aovTest.thresholdLiftPerOrder);
+assert(aovTest.upsellRevenuePerOrder === 3.60, 'AOV: Upsell Revenue Per Order == $3.60', 3.60, aovTest.upsellRevenuePerOrder);
+assert(aovTest.upsellProfitPerOrder === 2.80, 'AOV: Upsell Profit Per Order == $2.80', 2.80, aovTest.upsellProfitPerOrder);
+assert(aovTest.bundleIncrementalPerOrder === 4.20, 'AOV: Bundle Incremental Per Order == $4.20', 4.20, aovTest.bundleIncrementalPerOrder);
+assert(aovTest.projectedAov === 59.49, 'AOV: Projected AOV == $59.49', 59.49, aovTest.projectedAov);
+assert(aovTest.aovDollarLift === 9.49, 'AOV: AOV Dollar Lift == +$9.49', 9.49, aovTest.aovDollarLift);
+assert(aovTest.aovPercentLift === 18.98, 'AOV: AOV Percent Lift == +18.98%', 18.98, aovTest.aovPercentLift);
+assert(aovTest.projectedGrossRevenue === 59490.00, 'AOV: Projected Gross Revenue == $59,490.00', 59490.00, aovTest.projectedGrossRevenue);
+assert(aovTest.incrementalRevenue === 9490.00, 'AOV: Incremental Revenue == +$9,490.00', 9490.00, aovTest.incrementalRevenue);
+assert(aovTest.allowableCac === 28.63, 'AOV: Allowable CAC Expands to $28.63', 28.63, aovTest.allowableCac);
+assert(aovTest.allowableCacExpansion === 6.63, 'AOV: Allowable CAC Expansion == +$6.63', 6.63, aovTest.allowableCacExpansion);
+assert(aovTest.allowableCacLiftPercent === 30.14, 'AOV: Allowable CAC Lift Percent == +30.14%', 30.14, aovTest.allowableCacLiftPercent);
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {

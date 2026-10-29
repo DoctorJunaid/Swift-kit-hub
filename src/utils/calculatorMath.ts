@@ -1974,3 +1974,145 @@ export function calculateCompoundInterestMetrics({
     schedule,
   };
 }
+
+export interface AovCalculatorInputs {
+  totalRevenue?: number;
+  totalOrders?: number;
+  grossMarginPercent?: number;
+  targetAdSpendCpa?: number;
+  freeShippingThreshold?: number;
+  thresholdAdoptionPercent?: number;
+  upsellPrice?: number;
+  upsellTakeRatePercent?: number;
+  upsellCogs?: number;
+  bundlePrice?: number;
+  bundleTakeRatePercent?: number;
+}
+
+export interface AovCalculatorOutputs {
+  baselineAov: number;
+  baselineGrossProfit: number;
+  baselineNetContribution: number;
+  baselineBreakEvenRoas: number | null;
+  recommendedThreshold: number;
+  thresholdLiftPerOrder: number;
+  upsellRevenuePerOrder: number;
+  upsellProfitPerOrder: number;
+  bundleIncrementalPerOrder: number;
+  projectedAov: number;
+  aovDollarLift: number;
+  aovPercentLift: number;
+  projectedGrossRevenue: number;
+  incrementalRevenue: number;
+  projectedGrossProfit: number;
+  incrementalGrossProfit: number;
+  allowableCac: number;
+  allowableCacExpansion: number;
+  allowableCacLiftPercent: number;
+  projectedBreakEvenRoas: number | null;
+  roasBufferImprovement: number;
+}
+
+export function calculateAovMetrics({
+  totalRevenue = 50000,
+  totalOrders = 1000,
+  grossMarginPercent = 65,
+  targetAdSpendCpa = 22,
+  freeShippingThreshold = 65,
+  thresholdAdoptionPercent = 15,
+  upsellPrice = 18,
+  upsellTakeRatePercent = 20,
+  upsellCogs = 4,
+  bundlePrice = 85,
+  bundleTakeRatePercent = 12,
+}: AovCalculatorInputs): AovCalculatorOutputs {
+  const safeRevenue = Math.max(0, totalRevenue);
+  const safeOrders = Math.max(1, totalOrders);
+  const safeMargin = Math.min(100, Math.max(0, grossMarginPercent)) / 100;
+  const safeCpa = Math.max(0, targetAdSpendCpa);
+
+  // 1. Baseline Metrics
+  const baselineAov = round2(safeRevenue / safeOrders);
+  const baselineGrossProfit = round2(baselineAov * safeMargin);
+  const baselineNetContribution = round2(baselineGrossProfit - safeCpa);
+  const baselineBreakEvenRoas = baselineGrossProfit > 0 ? round2(baselineAov / baselineGrossProfit) : null;
+
+  // 2. Recommended Threshold (typically 20-30% above baseline AOV, rounded to nearest $5)
+  const recommendedThreshold = Math.max(5, Math.ceil((baselineAov * 1.25) / 5) * 5);
+
+  // 3. Free Shipping Threshold Cart Lift
+  let thresholdLiftPerOrder = 0;
+  if (freeShippingThreshold > baselineAov) {
+    const gap = freeShippingThreshold - baselineAov;
+    const qualifyingBasketLift = gap * 0.75;
+    thresholdLiftPerOrder = round2(qualifyingBasketLift * (Math.max(0, thresholdAdoptionPercent) / 100));
+  }
+
+  // 4. In-Cart / Post-Purchase Upsell Lift
+  const safeUpsellPrice = Math.max(0, upsellPrice);
+  const safeUpsellTakeRate = Math.min(100, Math.max(0, upsellTakeRatePercent)) / 100;
+  const safeUpsellCogs = Math.max(0, upsellCogs);
+  const upsellRevenuePerOrder = round2(safeUpsellPrice * safeUpsellTakeRate);
+  const upsellProfitPerOrder = round2(Math.max(0, safeUpsellPrice - safeUpsellCogs) * safeUpsellTakeRate);
+
+  // 5. Product Bundle / Multi-Pack Lift
+  const safeBundlePrice = Math.max(0, bundlePrice);
+  const safeBundleTakeRate = Math.min(100, Math.max(0, bundleTakeRatePercent)) / 100;
+  let bundleIncrementalPerOrder = 0;
+  if (safeBundlePrice > baselineAov) {
+    bundleIncrementalPerOrder = round2((safeBundlePrice - baselineAov) * safeBundleTakeRate);
+  }
+
+  // 6. Projected Outputs
+  const projectedAov = round2(baselineAov + thresholdLiftPerOrder + upsellRevenuePerOrder + bundleIncrementalPerOrder);
+  const aovDollarLift = round2(projectedAov - baselineAov);
+  const aovPercentLift = baselineAov > 0 ? round2((aovDollarLift / baselineAov) * 100) : 0;
+
+  const projectedGrossRevenue = round2(projectedAov * safeOrders);
+  const incrementalRevenue = round2(projectedGrossRevenue - safeRevenue);
+
+  const incrementalGrossProfitPerOrder = Number(
+    (
+      thresholdLiftPerOrder * safeMargin +
+      upsellProfitPerOrder +
+      bundleIncrementalPerOrder * safeMargin
+    ).toFixed(4)
+  );
+
+  const projectedGrossProfitPerOrder = round2(baselineGrossProfit + incrementalGrossProfitPerOrder);
+  const incrementalGrossProfit = round2(incrementalGrossProfitPerOrder * safeOrders);
+  const projectedGrossProfit = round2(baselineGrossProfit * safeOrders + incrementalGrossProfit);
+
+  // 7. Allowable CAC Expansion
+  const allowableCac = round2(safeCpa + incrementalGrossProfitPerOrder);
+  const allowableCacExpansion = round2(incrementalGrossProfitPerOrder);
+  const allowableCacLiftPercent = safeCpa > 0 ? round2((allowableCacExpansion / safeCpa) * 100) : 0;
+
+  // 8. Projected Break-Even ROAS
+  const projectedBreakEvenRoas = projectedGrossProfitPerOrder > 0 ? round2(projectedAov / projectedGrossProfitPerOrder) : null;
+  const roasBufferImprovement = baselineBreakEvenRoas && projectedBreakEvenRoas ? round2(baselineBreakEvenRoas - projectedBreakEvenRoas) : 0;
+
+  return {
+    baselineAov,
+    baselineGrossProfit,
+    baselineNetContribution,
+    baselineBreakEvenRoas,
+    recommendedThreshold,
+    thresholdLiftPerOrder,
+    upsellRevenuePerOrder,
+    upsellProfitPerOrder,
+    bundleIncrementalPerOrder,
+    projectedAov,
+    aovDollarLift,
+    aovPercentLift,
+    projectedGrossRevenue,
+    incrementalRevenue,
+    projectedGrossProfit,
+    incrementalGrossProfit,
+    allowableCac,
+    allowableCacExpansion,
+    allowableCacLiftPercent,
+    projectedBreakEvenRoas,
+    roasBufferImprovement,
+  };
+}
