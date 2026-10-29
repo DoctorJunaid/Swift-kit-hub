@@ -80,7 +80,7 @@ export const CssGradientPage: React.FC<CssGradientPageProps> = ({ route }) => {
 
   const tailwindClass = useMemo(() => {
     const raw = gradientCssValue.replace(/\s+/g, '_');
-    return `bg-[${raw}]`;
+    return 'bg-[' + raw + ']';
   }, [gradientCssValue]);
 
   const updateStop = (id: string, updates: Partial<ColorStop>) => {

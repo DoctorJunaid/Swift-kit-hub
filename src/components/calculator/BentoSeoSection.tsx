@@ -32,12 +32,12 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route }) => {
   const isPdfTool =
     categorySlug === 'pdf-document-tools' ||
     route.slug.includes('pdf') ||
-    route.category === 'pdf';
+    (route.category as string) === 'pdf';
 
   const isImageTool =
     categorySlug === 'image-media-tools' ||
     route.slug.includes('image') ||
-    route.category === 'image-media-tools';
+    (route.category as string) === 'image-media-tools';
 
   const isMediaOrDocTool = isPdfTool || isImageTool;
 

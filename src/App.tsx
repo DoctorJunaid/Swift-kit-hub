@@ -304,7 +304,9 @@ export const App: React.FC = () => {
 
   let comingSoonMatch: { tool: ToolItem; categorySlug: string } | null = null;
   for (const cat of CATEGORIES) {
-    const t = cat.tools.find((tool) => tool.path === currentPath && tool.status === 'coming-soon');
+    const t = cat.tools.find(
+      (tool) => tool.path === currentPath && (tool.status === 'coming_soon' || (tool.status as string) === 'coming-soon')
+    );
     if (t) {
       comingSoonMatch = { tool: t, categorySlug: cat.slug };
       break;

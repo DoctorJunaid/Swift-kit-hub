@@ -27,6 +27,7 @@ interface HeaderProps {
   onCurrencyChange: (currency: string) => void;
   onOpenProModal: () => void;
   onOpenCommandPalette?: (initialQuery?: string) => void;
+  onOpenCategorySheet?: (categoryId?: string | null) => void;
   theme?: 'light' | 'dark';
   onToggleTheme?: () => void;
 }

@@ -87,7 +87,7 @@ export const CssBoxShadowPage: React.FC<CssBoxShadowPageProps> = ({ route }) => 
 
   const tailwindClass = useMemo(() => {
     const raw = shadowCssString.replace(/\s+/g, '_');
-    return `shadow-[${raw}]`;
+    return 'shadow-[' + raw + ']';
   }, [shadowCssString]);
 
   const updateActiveLayer = (updates: Partial<ShadowLayer>) => {
