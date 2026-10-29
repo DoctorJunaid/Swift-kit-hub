@@ -257,7 +257,11 @@ const criticalIcons = [
   'icon.svg',
   'icon-192.png',
   'icon-512.png',
-  'icon-maskable-512.png'
+  'icon-maskable-512.png',
+  'favicon.ico',
+  'favicon-32x32.png',
+  'favicon-16x16.png',
+  'apple-touch-icon.png',
 ];
 
 for (const iconName of criticalIcons) {

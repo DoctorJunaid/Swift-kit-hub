@@ -1,7 +1,7 @@
 {
   "name": "SwiftKitHub — Free Online Calculators & Tools",
   "short_name": "SwiftKitHub",
-  "description": "72+ offline-ready online calculators, PDF document studio, image compressors, and developer utilities. 100% private, client-side, zero cloud telemetry.",
+  "description": "74+ offline-ready online calculators, PDF document studio, image compressors, and developer utilities. 100% private, client-side, zero cloud telemetry.",
   "start_url": "/",
   "id": "/",
   "display": "standalone",
