@@ -4,6 +4,12 @@ import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { NumberField } from '../tool-template/NumberField';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const SHIPPING_COST_TAKEAWAYS = [
+  'Dimensional Weight (DIM) Analysis: Evaluates whether volumetric cubic size or actual scale weight determines billable freight charges.',
+  'Landed Fulfillment Unit Economics: Reconciles box packaging, pick-and-pack labor, and carrier fuel surcharges into total landed cost.',
+  'Free Shipping Threshold Optimization: Calculates the minimum average order value (AOV) needed to subsidize free customer shipping safely.',
+];
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -640,6 +646,8 @@ export const ShippingCostFeeCalculatorPage: React.FC<ShippingCostFeeCalculatorPa
       guideSection={
         <div className="space-y-4">
           <GuideAccordion
+            title="E-Commerce Shipping Cost & Carrier DIM Weight Guide"
+            takeaways={SHIPPING_COST_TAKEAWAYS}
             items={[
               {
                 id: 'how-dim-weight-works',

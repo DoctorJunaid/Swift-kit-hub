@@ -6,6 +6,12 @@ import { NumberField } from '../tool-template/NumberField';
 import { KpiTile } from '../tool-template/KpiTile';
 import { InsightBanner } from '../tool-template/InsightBanner';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const CPM_CPC_CTR_TAKEAWAYS = [
+  'Funnel Metric Interdependence: Dynamically links CPM, CPC, and CTR so adjusting one variable instantly recalculates traffic costs.',
+  'Traffic Efficiency Diagnostic: Pinpoints whether high customer acquisition cost stems from weak creative CTR or elevated auction CPMs.',
+  'Target Conversion Feasibility: Identifies required landing page conversion rates needed to hit target CPA thresholds.',
+];
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import {
@@ -1089,7 +1095,10 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
       analysisTabs={analysisTabsContent}
       recommendedRail={<RecommendedToolsRail currentSlug={route.slug} />}
       guideSection={
-        <GuideAccordion title="The 2026 Media Buying Funnel Guide: CPM, CPC, CTR & CPA Diagnostics">
+        <GuideAccordion
+          title="The 2026 Media Buying Funnel Guide: CPM, CPC, CTR & CPA Diagnostics"
+          takeaways={CPM_CPC_CTR_TAKEAWAYS}
+        >
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed">
             <div>
               <h3 className="text-base font-bold text-[var(--ink)] mb-2">1. The Mathematical Funnel Cascade</h3>

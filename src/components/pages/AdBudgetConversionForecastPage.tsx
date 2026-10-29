@@ -4,6 +4,12 @@ import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { NumberField } from '../tool-template/NumberField';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const AD_BUDGET_TAKEAWAYS = [
+  'Full-Funnel Ad Budget Forecasting: Projects required impressions, traffic clicks, orders, and revenue to reach milestone targets.',
+  'Multi-Scenario Stress Testing: Models conservative, base-case, and aggressive conversion rate assumptions before deploying capital.',
+  'Unit Contribution Verification: Confirms that scaling ad spend generates incremental net cash contribution rather than scaling losses.',
+];
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -768,7 +774,10 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
       analysisTabs={analysisTabs}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="The 2026 Paid Media Budgeting & Funnel Conversion Guide">
+        <GuideAccordion
+          title="The 2026 Paid Media Budgeting & Funnel Conversion Guide"
+          takeaways={AD_BUDGET_TAKEAWAYS}
+        >
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <div>
               <h3 className="text-base font-bold text-[var(--ink)] mb-2">1. The Full-Funnel Mathematical Cascade</h3>

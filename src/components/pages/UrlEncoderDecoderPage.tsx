@@ -3,6 +3,12 @@ import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const URL_ENCODER_TAKEAWAYS = [
+  'RFC 3986 Percent-Encoding: Converts reserved ASCII characters into safe percent-encoded triplets for reliable HTTP query parameters.',
+  'Query String Dissection: Automatically splits complex URL query parameters into clean, editable key-value inspector tables.',
+  'Robust Malformed Sequence Handling: Detects invalid percent-escapes gracefully without throwing unhandled JavaScript runtime exceptions.',
+];
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -1183,7 +1189,10 @@ export const UrlEncoderDecoderPage: React.FC<UrlEncoderDecoderPageProps> = ({
       analysisTabs={analysisTabs}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="The Complete Guide to RFC 3986 URL Encoding & Parameter Sanitization">
+        <GuideAccordion
+          title="The Complete Guide to RFC 3986 URL Encoding & Parameter Sanitization"
+          takeaways={URL_ENCODER_TAKEAWAYS}
+        >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <p>
               Uniform Resource Identifiers (URIs) depend on a restricted set of ASCII characters defined by the IETF RFC 3986 standard. When transmitting data such as query strings, API filter payloads, or authentication redirects, reserved delimiters (such as <code className="bg-slate-100 px-1 py-0.5 rounded text-[var(--ink)] font-bold">?</code>, <code className="bg-slate-100 px-1 py-0.5 rounded text-[var(--ink)] font-bold">&amp;</code>, <code className="bg-slate-100 px-1 py-0.5 rounded text-[var(--ink)] font-bold">=</code>, and <code className="bg-slate-100 px-1 py-0.5 rounded text-[var(--ink)] font-bold">/</code>) and non-ASCII Unicode glyphs must be converted into percent-encoded octets (<code className="bg-slate-100 px-1 py-0.5 rounded text-[var(--ink)] font-bold">%XX</code>).

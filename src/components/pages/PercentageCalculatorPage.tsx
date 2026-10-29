@@ -4,6 +4,12 @@ import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { NumberField } from '../tool-template/NumberField';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const PERCENTAGE_CALCULATOR_TAKEAWAYS = [
+  'Quad-Mode Percentage Engine: Solve percentage of values, percentage differences, percentage increases, and base values.',
+  'Decimal Multipliers: Converts percentage swings into exact decimal multipliers for fast mental math and spreadsheet formulas.',
+  'Step-by-Step Mathematical Proofs: Inspect exact algebraic steps to verify schoolwork or business pricing calculations.',
+];
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -563,7 +569,10 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
       analysisTabs={analysisTabs}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="The Complete 2026 Percentage Math & Decimal Multiplier Guide">
+        <GuideAccordion
+          title="The Complete 2026 Percentage Math & Decimal Multiplier Guide"
+          takeaways={PERCENTAGE_CALCULATOR_TAKEAWAYS}
+        >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <p>
               Percentages are fractions of 100 used across everyday consumer finance, retail markdowns, statistical analysis, and personal budgeting. Mastering the relationship between percentage points, fractions, and decimal multipliers eliminates costly mental math mistakes when calculating sales discounts, sales tax, or investment growth.

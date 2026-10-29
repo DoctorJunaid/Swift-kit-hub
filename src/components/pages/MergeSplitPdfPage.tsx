@@ -3,6 +3,12 @@ import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const MERGE_SPLIT_PDF_TAKEAWAYS = [
+  'Zero-Latency Client-Side Assembly: Merge multiple PDF documents or extract custom page intervals directly in browser memory.',
+  'Air-Gapped Confidentiality: Sensitive legal contracts, invoices, and bank statements remain strictly private on your device.',
+  'Lossless Catalog Rebinding: Reorganizes document catalogs and page tree dictionaries without rasterizing or degrading original vector text.',
+];
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -615,7 +621,10 @@ export const MergeSplitPdfPage: React.FC<MergeSplitPdfPageProps> = ({
         }
         analysisTabs={
           <div className="space-y-8">
-            <GuideAccordion title="Browser-Based PDF Merging & Splitting Guide">
+            <GuideAccordion
+              title="Browser-Based PDF Merging & Splitting Guide"
+              takeaways={MERGE_SPLIT_PDF_TAKEAWAYS}
+            >
               <div className="space-y-4 text-xs text-[var(--ink-2)] leading-relaxed">
                 <h4 className="text-sm font-bold text-[var(--ink)]">How Client-Side PDF Processing Works</h4>
                 <p>

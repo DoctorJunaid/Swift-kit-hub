@@ -3,6 +3,12 @@ import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const SITEMAP_XML_TAKEAWAYS = [
+  'Sitemaps.org Schema Compliance: Validates XML structure, namespace declarations, canonical loc tags, and ISO 8601 lastmod dates.',
+  'Clean Indexing Health: Confirms sitemaps exclude 301 redirects, 404 broken URLs, and noindexed pages to conserve crawl budget.',
+  'Capacity & Index Sizing: Checks file size (under 50MB) and URL limits (under 50,000 URLs) for proper sitemap index pagination.',
+];
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -405,7 +411,10 @@ https://swiftkithub.com/percentage-calculator`);
       recommendedRail={<RecommendedToolsRail />}
       showModeToggle={false}
       guideSection={
-        <GuideAccordion title="Official XML Sitemap Guidelines & Best Practices">
+        <GuideAccordion
+          title="Official XML Sitemap Guidelines & Best Practices"
+          takeaways={SITEMAP_XML_TAKEAWAYS}
+        >
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <div>
               <h3 className="text-base font-bold text-[var(--ink)] mb-2">1. Protocol Standards (sitemaps.org 0.9)</h3>

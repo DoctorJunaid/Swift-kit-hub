@@ -3,6 +3,12 @@ import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const BASE64_TAKEAWAYS = [
+  'RFC 4648 Compliant Encoding: High-throughput encoding and decoding for UTF-8 strings, binary payloads, and Data URI assets.',
+  'URL-Safe Base64 Variant: Automatically supports standard `+ /` and URL-safe `- _` alphabets with optional padding.',
+  'Secure In-Memory Execution: All encoding routines run strictly in your browser runtime without network transmission or logging.',
+];
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -958,7 +964,10 @@ export const Base64EncoderDecoderPage: React.FC<Base64EncoderDecoderPageProps> =
       analysisTabs={analysisTabs}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="The Complete Base64 Encoding & Decoding Reference Guide">
+        <GuideAccordion
+          title="The Complete Base64 Encoding & Decoding Reference Guide"
+          takeaways={BASE64_TAKEAWAYS}
+        >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <p>
               Base64 is essential for embedding media assets directly within HTML, CSS, and JSON APIs without requiring secondary HTTP network round-trips. When building web apps, sending binary avatars or digital signatures over JSON requires translating raw bytes into safe ASCII characters.

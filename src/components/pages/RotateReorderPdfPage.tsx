@@ -3,6 +3,12 @@ import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const ROTATE_REORDER_PDF_TAKEAWAYS = [
+  'Non-Destructive Page Transformation: Rotate individual or all pages by 90°, 180°, or 270° and reorder pages with instant visual drag feedback.',
+  'Local In-Memory Processing: Byte manipulation and PDF dictionary reindexing happen entirely on your local machine with zero upload wait.',
+  'Clean Serialization: Emits standards-compliant PDF binaries without duplicating font descriptors or image streams.',
+];
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -841,7 +847,10 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
         }
         analysisTabs={
           <div className="space-y-8">
-            <GuideAccordion title="PDF Page Management & Rotation Technical Guide">
+            <GuideAccordion
+              title="PDF Page Management & Rotation Technical Guide"
+              takeaways={ROTATE_REORDER_PDF_TAKEAWAYS}
+            >
               <div className="space-y-4 text-xs text-[var(--ink-2)] leading-relaxed">
                 <h4 className="text-sm font-bold text-[var(--ink)]">How Real-Time PDF Reordering &amp; Rotation Works</h4>
                 <p>

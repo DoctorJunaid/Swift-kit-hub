@@ -4,6 +4,12 @@ import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { NumberField } from '../tool-template/NumberField';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const COMPOUND_INTEREST_TAKEAWAYS = [
+  'Exponential Growth Visualizer: Models compound returns across daily, monthly, quarterly, and annual compounding intervals.',
+  'Periodic Contribution DCA: Evaluates ongoing monthly deposits to project true wealth accumulation alongside initial principal.',
+  'Inflation-Adjusted Purchasing Power: Factors in customizable annual inflation estimates to project real purchasing power over time.',
+];
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -550,7 +556,10 @@ export const CompoundInterestCalculatorPage: React.FC<CompoundInterestCalculator
       analysisTabs={analysisTabs}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="The 2026 Compound Interest & Dollar-Cost Averaging Guide">
+        <GuideAccordion
+          title="The 2026 Compound Interest & Dollar-Cost Averaging Guide"
+          takeaways={COMPOUND_INTEREST_TAKEAWAYS}
+        >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <p>
               Compound interest represents the mathematical exponential growth of money where interest earned is reinvested to generate its own interest in subsequent periods. Combined with consistent monthly dollar-cost averaging (DCA), geometric compounding is the most reliable vehicle for building generational wealth.

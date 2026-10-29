@@ -2,6 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const META_TAG_TAKEAWAYS = [
+  'Multi-Network Tag Generation: Generates standard HTML meta, Open Graph (Facebook/LinkedIn), and Twitter Cards simultaneously.',
+  'Modern Search Standards: Emits canonical URLs, responsive viewport directives, and search crawler robots instructions.',
+  'Instant Copy-Ready Export: One-click copy provides clean, pre-formatted head tags ready for production deployment.',
+];
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -407,7 +413,10 @@ export const MetaTagGeneratorPage: React.FC<MetaTagGeneratorPageProps> = ({
       recommendedRail={<RecommendedToolsRail />}
       showModeToggle={false}
       guideSection={
-        <GuideAccordion title="SEO Meta Tags Best Practices (2026 Edition)">
+        <GuideAccordion
+          title="SEO Meta Tags Best Practices (2026 Edition)"
+          takeaways={META_TAG_TAKEAWAYS}
+        >
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <div>
               <h3 className="text-base font-bold text-[var(--ink)] mb-2">1. Title Tag Optimization</h3>

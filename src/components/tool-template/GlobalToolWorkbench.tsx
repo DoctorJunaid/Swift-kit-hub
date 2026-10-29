@@ -42,6 +42,12 @@ export interface GlobalToolWorkbenchProps {
   }) => React.ReactNode);
 }
 
+const ROAS_WORKBENCH_TAKEAWAYS = [
+  'Break-even ROAS is an operational floor, never a scaling target. Scaling at 1.0x net margin leaves zero buffer for inventory write-offs.',
+  'Gateway fixed fees ($0.30–$0.49) and return drag compound exponentially on low-AOV checkouts, shrinking gross contribution.',
+  'True POAS (Profit On Ad Spend) reconciles landed COGS and processing cuts to reveal whether ad spend is cash accretive or dilutive.',
+];
+
 export const GlobalToolWorkbench: React.FC<GlobalToolWorkbenchProps> = ({
   route,
   currencySymbol = '$',
@@ -502,7 +508,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path || '/roas-calcula
       }
       recommendedRail={<RecommendedToolsRail currentSlug={route.slug} />}
       guideSection={
-        <GuideAccordion title={guideTitle}>
+        <GuideAccordion title={guideTitle} takeaways={ROAS_WORKBENCH_TAKEAWAYS}>
           {typeof guideContent === 'function'
             ? guideContent({ inputs, derived, currencySymbol })
             : guideContent}

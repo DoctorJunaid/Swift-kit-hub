@@ -3,6 +3,12 @@ import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const PDF_TO_IMAGES_TAKEAWAYS = [
+  'High-Resolution Canvas Rasterization: Extract PDF pages into crisp, standalone PNG or JPG graphics directly in-browser.',
+  'Configurable Rendering DPI: Toggle between standard web resolution and high-DPI archival quality for presentations and print.',
+  'Single Page or Bulk ZIP Export: Download individual page images or package all extracted pages into a single ZIP archive without server delays.',
+];
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -478,7 +484,10 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
         }
         analysisTabs={
           <div className="space-y-8">
-            <GuideAccordion title="PDF Page Rasterization Technical Guide">
+            <GuideAccordion
+              title="PDF Page Rasterization Technical Guide"
+              takeaways={PDF_TO_IMAGES_TAKEAWAYS}
+            >
               <div className="space-y-4 text-xs text-[var(--ink-2)] leading-relaxed">
                 <h4 className="text-sm font-bold text-[var(--ink)]">Resolution Scaling (DPI Multipliers)</h4>
                 <p>

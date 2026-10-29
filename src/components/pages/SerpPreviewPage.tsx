@@ -4,6 +4,12 @@ import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const SERP_PREVIEW_TAKEAWAYS = [
+  'Exact Pixel-Based Truncation: Previews search snippets using Google desktop (600px) and mobile (960px) pixel limits rather than raw character counts.',
+  'Search CTR Optimization: Crafts compelling title hooks and meta descriptions that maximize organic click-through rates from search engine results.',
+  'Rich Snippet Inspection: Simulates how published dates, breadcrumb hierarchies, and sitelinks appear in modern search results.',
+];
 import { CalculationMode } from '../../stores/roasStore';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
 import { Monitor, Smartphone, Type, Link as LinkIcon, AlignLeft, Hash } from 'lucide-react';
@@ -376,7 +382,10 @@ export const SerpPreviewPage: React.FC<SerpPreviewPageProps> = ({
       showModeToggle={false}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="Understanding Google SERP Truncation & Optimization">
+        <GuideAccordion
+          title="Understanding Google SERP Truncation & Optimization"
+          takeaways={SERP_PREVIEW_TAKEAWAYS}
+        >
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <div>
               <h3 className="text-base font-bold text-[var(--ink)] mb-2">1. Title Length & Pixel Widths</h3>

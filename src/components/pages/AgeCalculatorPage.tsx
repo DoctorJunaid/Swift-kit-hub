@@ -3,6 +3,12 @@ import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const AGE_CALCULATOR_TAKEAWAYS = [
+  'Exact Chronological Math: Calculates precise age in completed years, months, days, total hours, and upcoming birthday countdowns.',
+  'Gregorian Leap Year Precision: Perfectly accounts for 29-day February leap years and varying monthly day lengths.',
+  'Historical Milestone Insights: Reveals total elapsed days lived, day of the week of birth, and next golden milestone projections.',
+];
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -395,7 +401,10 @@ export const AgeCalculatorPage: React.FC<AgeCalculatorPageProps> = ({
       analysisTabs={analysisTabs}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="The Complete Chronological Age & Leap Year Calculation Guide">
+        <GuideAccordion
+          title="The Complete Chronological Age & Leap Year Calculation Guide"
+          takeaways={AGE_CALCULATOR_TAKEAWAYS}
+        >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <p>
               Chronological age measures the exact amount of time that has elapsed from a person's birth date to a specific reference date. While straightforward in casual conversation, calendar math involves irregular month lengths (28, 29, 30, and 31 days) and quadrennial leap years that require precision borrow algorithms.

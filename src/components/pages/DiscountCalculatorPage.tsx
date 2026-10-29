@@ -4,6 +4,12 @@ import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { NumberField } from '../tool-template/NumberField';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const DISCOUNT_CALCULATOR_TAKEAWAYS = [
+  'Net Savings & Checkout Price: Calculates exact dollar savings from percentage markdowns, dollar-off coupons, and regional sales tax.',
+  'Sequential Stacked Discounts: Applies tiered promotional cuts sequentially rather than incorrectly adding percentages together.',
+  'Reverse Original Price Solver: Reconstructs original pre-sale retail price given a final discounted checkout total.',
+];
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -611,7 +617,10 @@ export const DiscountCalculatorPage: React.FC<DiscountCalculatorPageProps> = ({
       analysisTabs={analysisTabs}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="The 2026 Retail Discount & Sales Tax Stacking Guide">
+        <GuideAccordion
+          title="The 2026 Retail Discount & Sales Tax Stacking Guide"
+          takeaways={DISCOUNT_CALCULATOR_TAKEAWAYS}
+        >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <p>
               Retailers and e-commerce platforms frequently advertise multi-tier promotional campaigns, such as "Take 40% off sitewide, plus an extra 20% at checkout with code VIP20." Understanding the mathematical difference between additive and successive discounts prevents checkout surprises.

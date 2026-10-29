@@ -2,6 +2,12 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const EDIT_PDF_TAKEAWAYS = [
+  'Direct In-Browser Vector & Text Editing: Modify text strings, typography styles, and element alignments directly in your browser without cloud uploads.',
+  'Zero-Server Document Privacy: High-security air-gapped architecture ensures contracts, financial records, and NDAs never touch remote servers.',
+  'Instant Real-Time Typography Controls: Customize font size, color, leading, and positioning with instant live canvas preview and vector-clean PDF export.',
+];
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
@@ -2845,7 +2851,10 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
 
   // ── SEO GUIDE ACCORDION ───────────────────────────────────────────────────
   const guideSection = (
-    <GuideAccordion title="Complete Guide to In-Place Online PDF Text Editing & Recognition">
+    <GuideAccordion
+      title="Complete Guide to In-Place Online PDF Text Editing & Recognition"
+      takeaways={EDIT_PDF_TAKEAWAYS}
+    >
       <div className="space-y-4 text-xs sm:text-sm text-[#1D1D1F] leading-relaxed text-left">
         <p>
           SwiftKitHub&apos;s <strong>Universal PDF Document Studio</strong> delivers lossless,

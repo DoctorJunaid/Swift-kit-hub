@@ -4,6 +4,12 @@ import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { NumberField } from '../tool-template/NumberField';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const TIKTOK_ADS_TAKEAWAYS = [
+  'Hook Rate Diagnostics: Measures 2-second and 6-second video view rates to benchmark top-of-funnel creative retention.',
+  'Attribution Haircut Modeling: Applies realistic discount adjustments to ad manager reported conversions to reflect true bank receipts.',
+  'Net Cash Contribution: Reconciles TikTok Shop platform commission tiers and creative asset costs to measure true profit.',
+];
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -822,7 +828,10 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
       analysisTabs={analysisTabs}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="The 2026 TikTok Ads Performance & Creative Hook Rate Guide">
+        <GuideAccordion
+          title="The 2026 TikTok Ads Performance & Creative Hook Rate Guide"
+          takeaways={TIKTOK_ADS_TAKEAWAYS}
+        >
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <div>
               <h3 className="text-base font-bold text-[var(--ink)] mb-2">1. The 2-Second Hook Rate: The Auction Arbiter</h3>

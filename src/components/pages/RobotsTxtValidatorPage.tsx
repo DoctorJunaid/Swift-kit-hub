@@ -3,6 +3,12 @@ import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const ROBOTS_TXT_TAKEAWAYS = [
+  'RFC 9309 Protocol Conformance: Verifies syntax rules for User-agent, Allow, Disallow, Crawl-delay, and Sitemap directives.',
+  'Crawl Budget Preservation: Detects accidental site-wide disallow rules that unintentionally block search engine crawlers.',
+  'Wildcard & Prefix Logic: Validates pattern matching rules to ensure sensitive admin paths are isolated without indexing issues.',
+];
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -482,7 +488,10 @@ export const RobotsTxtValidatorPage: React.FC<RobotsTxtValidatorPageProps> = ({
       recommendedRail={<RecommendedToolsRail />}
       showModeToggle={false}
       guideSection={
-        <GuideAccordion title="Robots Exclusion Protocol (REP / RFC 9309) Guide">
+        <GuideAccordion
+          title="Robots Exclusion Protocol (REP / RFC 9309) Guide"
+          takeaways={ROBOTS_TXT_TAKEAWAYS}
+        >
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <div>
               <h3 className="text-base font-bold text-[var(--ink)] mb-2">1. The Longest Match Rule</h3>

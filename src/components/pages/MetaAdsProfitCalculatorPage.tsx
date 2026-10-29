@@ -6,6 +6,12 @@ import { NumberField } from '../tool-template/NumberField';
 import { KpiTile } from '../tool-template/KpiTile';
 import { InsightBanner } from '../tool-template/InsightBanner';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const META_ADS_TAKEAWAYS = [
+  'Blended POAS over Platform ROAS: Reconciles landed COGS and processing cuts to determine if ad spend is truly cash accretive.',
+  'Break-Even CPA Floor: Computes the exact maximum acquisition cost permitted before paid advertising incurs net losses.',
+  'Attribution Lag Accommodation: Accounts for 7-day click and 1-day view attribution delays when pacing campaign ad budgets.',
+];
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { MetaAdsSeoSection } from '../calculator/MetaAdsSeoSection';
@@ -1014,7 +1020,10 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
       analysisTabs={analysisTabs}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="Meta Ads Profitability in 2026: Attribution, ROAS & POAS Guide">
+        <GuideAccordion
+          title="Meta Ads Profitability in 2026: Attribution, ROAS & POAS Guide"
+          takeaways={META_ADS_TAKEAWAYS}
+        >
           <MetaAdsSeoSection
             adSpend={adSpend}
             cpm={cpm}

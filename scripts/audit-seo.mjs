@@ -147,6 +147,9 @@ for (const route of ALL_ROUTES) {
     assert(!html.includes('ROAS Optimization'), `Non-marketing route ${route.path} has ZERO ROAS Optimization boilerplate leaks`);
     assert(!html.includes('Meta Ads Profit Calculator'), `Non-marketing route ${route.path} has ZERO Meta Ads Profit Calculator leaks`);
     assert(!html.includes('2026 Platform Fee Ledger'), `Non-marketing route ${route.path} has ZERO Platform Fee Ledger leaks`);
+    assert(!html.includes('Break-even ROAS is an operational floor'), `Non-marketing route ${route.path} has ZERO ROAS TL;DR leaks`);
+    assert(!html.includes('True POAS (Profit On Ad Spend)'), `Non-marketing route ${route.path} has ZERO POAS leaks`);
+    assert(!html.includes('Gateway fixed fees ($0.30–$0.49)'), `Non-marketing route ${route.path} has ZERO Gateway fee leaks`);
   }
 
   // Breadcrumb structure check on non-home pages

@@ -4,6 +4,12 @@ import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const JSON_FORMATTER_TAKEAWAYS = [
+  'RFC 8259 Standard Syntax Validation: Instant linting and error detection pinpointing exact line and character positions of syntax breaks.',
+  'Configurable Code Indentation: Switch effortlessly between 2-space, 4-space, tab indentation, or compact single-line production minification.',
+  'Air-Gapped Confidentiality: Sensitive API tokens, credentials, and production payloads are validated 100% offline without remote network calls.',
+];
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
 import {
   Code2,
@@ -1527,7 +1533,10 @@ export const JsonFormatterValidatorPage: React.FC<JsonFormatterValidatorPageProp
       analysisTabs={analysisTabs}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="The 2026 Developer Guide to JSON Formatting, Validation, and Tree Parsing">
+        <GuideAccordion
+          title="The 2026 Developer Guide to JSON Formatting, Validation, and Tree Parsing"
+          takeaways={JSON_FORMATTER_TAKEAWAYS}
+        >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <p>
               JavaScript Object Notation (JSON) is the universal lingua franca of modern web architecture, powering RESTful APIs, GraphQL payloads, serverless event queues, and state serialization. Standardized under <strong>RFC 8259</strong> and <strong>ECMA-404</strong>, JSON provides a lightweight, text-based interchangeable data format that remains language-independent while maintaining strict syntax rules.

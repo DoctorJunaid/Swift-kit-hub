@@ -5,6 +5,12 @@ import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
 import { NumberField } from '../tool-template/NumberField';
 import { KpiTile } from '../tool-template/KpiTile';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const PRODUCT_MARGIN_TAKEAWAYS = [
+  'Gross Margin vs Markup Distinction: Clarifies the difference between margin (profit / revenue) and markup (profit / cost).',
+  'True Landed Unit Profit: Subtracts merchant payment fees, return rates, and order fulfillment costs to reveal net take-home margin.',
+  'Wholesale & Retail Keystone Pricing: Models multi-tier pricing structures to safeguard profitability across direct and wholesale channels.',
+];
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { ProductMarginSeoSection } from '../calculator/ProductMarginSeoSection';
@@ -1315,7 +1321,10 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
       analysisTabs={analysisTabsContent}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="The 2026 E-Commerce Product Margin & Pricing Guide: Gross Margin, Markup & Keystone Math">
+        <GuideAccordion
+          title="The 2026 E-Commerce Product Margin & Pricing Guide: Gross Margin, Markup & Keystone Math"
+          takeaways={PRODUCT_MARGIN_TAKEAWAYS}
+        >
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <div>
               <h3 className="text-base font-bold text-[var(--ink)] mb-2">1. The Mathematical Difference Between Margin and Markup</h3>

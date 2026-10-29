@@ -4,6 +4,12 @@ import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { NumberField } from '../tool-template/NumberField';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const CPA_CPL_TAKEAWAYS = [
+  'Lead Generation Unit Economics: Translates click volume and landing page conversion rates into exact Cost Per Lead (CPL).',
+  'Pipeline Win-Rate Alignment: Connects marketing qualified leads to sales close rates to compute maximum allowable lead costs.',
+  'Payback Period Analysis: Ensures lead acquisition spending remains cash-positive before customer lifetime value (LTV) fully matures.',
+];
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -751,7 +757,10 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
       analysisTabs={analysisTabs}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="The 2026 CPA & Cost-Per-Lead Guide: Lead Gen Unit Economics & Pipeline Math">
+        <GuideAccordion
+          title="The 2026 CPA & Cost-Per-Lead Guide: Lead Gen Unit Economics & Pipeline Math"
+          takeaways={CPA_CPL_TAKEAWAYS}
+        >
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <div>
               <h3 className="text-base font-bold text-[var(--ink)] mb-2">1. The Mathematical Relationship Between CPL and CPA</h3>

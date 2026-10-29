@@ -279,6 +279,16 @@ export const TOOL_CURATED_META: Record<
     shortTag: 'Lead Gen',
     formula: 'CPA = CPL ÷ Sales Close Rate %',
   },
+  'ltv-cac-ratio-calculator': {
+    rank: 15,
+    shortTag: 'LTV : CAC',
+    formula: 'LTV:CAC = (Revenue LTV × Gross Margin %) ÷ CAC',
+  },
+  'ltv-cac-ratio': {
+    rank: 15,
+    shortTag: 'LTV : CAC',
+    formula: 'LTV:CAC = (Revenue LTV × Gross Margin %) ÷ CAC',
+  },
   'ad-budget-forecast': {
     rank: 16,
     shortTag: 'Media Plan',
@@ -422,8 +432,8 @@ export function countLiveTools(categoryId?: string): number {
   return cat ? cat.tools.filter((t) => t.status === 'live').length : 0;
 }
 
-export const TOTAL_TOOLS_COUNT = countTools('all'); // 72
-export const LIVE_TOOLS_COUNT = countLiveTools('all'); // 15
+export const TOTAL_TOOLS_COUNT = countTools('all'); // 73
+export const LIVE_TOOLS_COUNT = countLiveTools('all'); // 73
 
 /**
  * Returns top `n` tools for a category, ordered by:

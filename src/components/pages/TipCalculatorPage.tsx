@@ -4,6 +4,12 @@ import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { NumberField } from '../tool-template/NumberField';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const TIP_CALCULATOR_TAKEAWAYS = [
+  'Pre-Tax vs Post-Tax Gratuity: Accurately calculate fair gratuity on the meal subtotal to avoid paying tips on sales taxes.',
+  'Multi-Diner Bill Splitting: Divides food and tip subtotals evenly across dining parties with transparent per-person payment breakdowns.',
+  'Custom Rounding Options: Easily round total bills or per-person shares up or down to eliminate small change during cash or card settlement.',
+];
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -543,7 +549,10 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
       analysisTabs={analysisTabs}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="The 2026 Dining Gratuity & Bill Splitting Guide">
+        <GuideAccordion
+          title="The 2026 Dining Gratuity & Bill Splitting Guide"
+          takeaways={TIP_CALCULATOR_TAKEAWAYS}
+        >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <p>
               Tipping etiquette in North America has evolved into a digital standard where 18% to 20% represents the baseline for quality table service. Using an exact bill splitter eliminates payment ambiguity and ensures restaurant staff are fairly compensated.

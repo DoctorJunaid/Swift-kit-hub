@@ -33,6 +33,7 @@ const RoasCalculatorPage = React.lazy(() => import('./components/pages/RoasCalcu
 const CpaCostPerLeadCalculatorPage = React.lazy(() => import('./components/pages/CpaCostPerLeadCalculatorPage').then(m => ({ default: m.CpaCostPerLeadCalculatorPage })));
 const AdBudgetConversionForecastPage = React.lazy(() => import('./components/pages/AdBudgetConversionForecastPage').then(m => ({ default: m.AdBudgetConversionForecastPage })));
 const TikTokAdsPerformanceCalculatorPage = React.lazy(() => import('./components/pages/TikTokAdsPerformanceCalculatorPage').then(m => ({ default: m.TikTokAdsPerformanceCalculatorPage })));
+const LtvCacRatioCalculatorPage = React.lazy(() => import('./components/pages/LtvCacRatioCalculatorPage').then(m => ({ default: m.LtvCacRatioCalculatorPage })));
 const PercentageCalculatorPage = React.lazy(() => import('./components/pages/PercentageCalculatorPage').then(m => ({ default: m.PercentageCalculatorPage })));
 const DiscountCalculatorPage = React.lazy(() => import('./components/pages/DiscountCalculatorPage').then(m => ({ default: m.DiscountCalculatorPage })));
 const AgeCalculatorPage = React.lazy(() => import('./components/pages/AgeCalculatorPage').then(m => ({ default: m.AgeCalculatorPage })));
@@ -376,6 +377,7 @@ export const App: React.FC = () => {
       'roas-calculator',
       'product-margin-calculator',
       'cpa-cost-per-lead-calculator',
+      'ltv-cac-ratio-calculator',
       'ad-budget-conversion-forecast',
       'tiktok-ads-performance-calculator',
       'percentage-calculator',
@@ -532,6 +534,10 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'cpa-cost-per-lead-calculator' ? (
         <main className="flex-1 w-full">
           <CpaCostPerLeadCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'ltv-cac-ratio-calculator' ? (
+        <main className="flex-1 w-full">
+          <LtvCacRatioCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : activeRoute.slug === 'ad-budget-conversion-forecast' ? (
         <main className="flex-1 w-full">

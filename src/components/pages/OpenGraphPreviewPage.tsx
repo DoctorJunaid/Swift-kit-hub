@@ -3,6 +3,12 @@ import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const OPEN_GRAPH_TAKEAWAYS = [
+  'Multi-Platform Social Cards: Live visual previews for Facebook, Twitter/X, LinkedIn, and Discord link shares.',
+  'Image Aspect Ratio Verification: Ensures social preview images match the recommended 1200x630px 1.91:1 standard.',
+  'Cache Invalidation Best Practices: Guidance on debugging Open Graph tags using platform crawler debugging tools.',
+];
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { OpenGraphPreviewSeoSection } from '../calculator/OpenGraphPreviewSeoSection';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -397,7 +403,10 @@ export const OpenGraphPreviewPage: React.FC<OpenGraphPreviewPageProps> = ({
       analysisTabs={<div />}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="The Complete Guide to Open Graph Meta Tags">
+        <GuideAccordion
+          title="The Complete Guide to Open Graph Meta Tags"
+          takeaways={OPEN_GRAPH_TAKEAWAYS}
+        >
           <OpenGraphPreviewSeoSection />
         </GuideAccordion>
       }

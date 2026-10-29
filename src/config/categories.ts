@@ -438,6 +438,53 @@ export const CATEGORIES: CategoryDefinition[] = [
         ],
         "badge": "Live Tool",
         "description": "Simulate Facebook & Instagram net profit, ROAS vs POAS, and Kill Point CPA."
+      },
+      {
+        "id": "ltv-cac-ratio-calculator",
+        "name": "LTV to CAC Ratio Calculator",
+        "slug": "ltv-cac-ratio-calculator",
+        "path": "/ltv-cac-ratio-calculator",
+        "categorySlug": "marketing-advertising-calculators",
+        "categoryName": "Marketing & Advertising Calculators",
+        "status": "live",
+        "shortDescription": "Calculate customer lifetime value, CAC payback period in months, and sustainable unit economics.",
+        "metaDescription": "Free LTV to CAC ratio calculator online. No ads, no signup. Calculate customer lifetime value, CAC payback period in months, gross margin adjusted LTV, and benchmark unit economics.",
+        "formulaOrSpecs": "LTV:CAC = (Revenue LTV × Gross Margin %) ÷ CAC | Payback Months = CAC ÷ Monthly Gross Margin",
+        "faqs": [
+          {
+            "question": "What is considered a healthy LTV to CAC ratio in 2026?",
+            "answer": "A 3.0x to 5.0x LTV:CAC ratio is the universally recognized gold standard for sustainable growth. An LTV:CAC below 2.0x leaves insufficient gross cash flow to cover company operating expenses, salaries, and customer support. Ratios exceeding 5.0x indicate you are under-investing in paid media and under-bidding relative to the enterprise value of your customer cohorts."
+          },
+          {
+            "question": "Why must LTV be adjusted for Gross Margin before dividing by CAC?",
+            "answer": "Dividing top-line revenue LTV by CAC is a dangerous vanity mistake. Top-line revenue does not pay for marketing bills—gross profit cash pays for marketing bills. If your customer spends $300 across their lifetime but cost of goods and processing fees consume 50%, your true margin-adjusted LTV is only $150. Dividing $150 by a $75 CAC reveals your real 2.0x ratio."
+          },
+          {
+            "question": "What is CAC Payback Period and why does it matter as much as LTV:CAC?",
+            "answer": "CAC payback period measures how many months of customer gross profit it takes to recoup the upfront ad spend required to acquire that customer. Even with an outstanding 4:1 LTV:CAC ratio, a payback period longer than 12–14 months creates acute working capital starvation unless you have extensive debt or venture financing."
+          },
+          {
+            "question": "How do you calculate LTV for E-Commerce vs. Subscription SaaS businesses?",
+            "answer": "For E-Commerce and DTC, LTV = Average Order Value (AOV) × Annual Purchase Frequency × Average Retention Lifespan in Years × Gross Margin %. For Subscription and SaaS businesses, LTV = (Average Revenue Per User ÷ Monthly Churn Rate) × Gross Margin %."
+          },
+          {
+            "question": "Should I calculate Blended CAC or Paid Ad CAC?",
+            "answer": "Both are vital for different decisions. Use Paid Ad CAC (Ad Spend ÷ New Customers from Paid Channels) to measure paid campaign viability and set ad account bidding ceilings. Use Blended CAC (Total Sales & Marketing Spend ÷ Total New Customers Acquired) to evaluate overall business health and board-level unit economics."
+          },
+          {
+            "question": "How can an e-commerce brand quickly improve its LTV:CAC ratio?",
+            "answer": "The three highest-leverage actions are: (1) Introducing automated post-purchase email and SMS replenishment flows to increase repeat purchase frequency; (2) Bundling high-margin accessories at checkout to raise initial AOV; and (3) Refactoring landing page conversion rates to reduce front-end CAC."
+          }
+        ],
+        "relatedToolSlugs": [
+          "roas-calculator",
+          "break-even-roas-calculator",
+          "cpa-cost-per-lead-calculator",
+          "ad-budget-conversion-forecast",
+          "meta-ads-profit-calculator"
+        ],
+        "badge": "Live Tool",
+        "description": "Calculate customer lifetime value (LTV), acquisition cost (CAC), payback period, and scaling headroom."
       }
     ]
   },

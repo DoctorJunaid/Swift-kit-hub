@@ -4,6 +4,12 @@ import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { NumberField } from '../tool-template/NumberField';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const DATE_DIFF_TAKEAWAYS = [
+  'Comprehensive Interval Calculations: Computes exact days, weeks, months, and full calendar breakdowns between any two dates.',
+  'Business Days & Weekend Exclusion: Accurately isolates Monday–Friday working schedules from Saturday and Sunday non-work periods.',
+  'Boundary Control: Supports both inclusive (counting both endpoints) and exclusive day calculation for contract SLA tracking.',
+];
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -430,7 +436,10 @@ export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPage
       analysisTabs={analysisTabs}
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
-        <GuideAccordion title="The 2026 Calendar Duration & Business Days Guide">
+        <GuideAccordion
+          title="The 2026 Calendar Duration & Business Days Guide"
+          takeaways={DATE_DIFF_TAKEAWAYS}
+        >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed text-left">
             <p>
               Accurately calculating the number of days between two dates is essential for project management, legal contracts, interest accrual, and sprint velocity tracking.

@@ -4,6 +4,12 @@ import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { NumberField } from '../tool-template/NumberField';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const DISCOUNT_SALE_PRICE_TAKEAWAYS = [
+  'Gross Margin Protection: Analyzes how retail price markdowns erode gross profit dollars and net profit margins.',
+  'Required Volume Lift: Calculates the exact unit sales multiplier required to break even on promotional markdown volume.',
+  'Clearance Strategy: Identifies optimal clearance discounts that maximize cash recovery while protecting contribution dollars.',
+];
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -576,6 +582,8 @@ export const DiscountSalePriceCalculatorPage: React.FC<DiscountSalePriceCalculat
       guideSection={
         <div className="space-y-4">
           <GuideAccordion
+            title="Retail Markdown Strategy & Unit Volume Lift Guide"
+            takeaways={DISCOUNT_SALE_PRICE_TAKEAWAYS}
             items={[
               {
                 id: 'why-volume-lift-matters',

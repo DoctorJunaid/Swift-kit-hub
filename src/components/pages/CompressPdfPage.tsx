@@ -38,6 +38,12 @@ interface ProcessedFile {
   methodUsed: 'stream' | 'resample';
 }
 
+const COMPRESS_PDF_TAKEAWAYS = [
+  '100% Client-Side In-Browser Compression: WebAssembly and Flate stream re-encoding shrink PDF file sizes without uploading files to remote servers.',
+  'Lossless Vector & Font Retention: Text vectors, outlines, and TrueType/OpenType fonts remain crisp at 100% fidelity while non-stream overhead is stripped.',
+  'Hardware-Accelerated Raster Resampling: Embedded photographic scans and raster layers are downsampled to optimal DPI with an automated anti-bloat safeguard.',
+];
+
 export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
   route,
   currencySymbol = '$'
@@ -653,7 +659,10 @@ export const CompressPdfPage: React.FC<CompressPdfPageProps> = ({
         }
         analysisTabs={
           <div className="space-y-8">
-            <GuideAccordion title="PDF Compression Technical Guide & Benchmarks">
+            <GuideAccordion
+              title="PDF Compression Technical Guide & Benchmarks"
+              takeaways={COMPRESS_PDF_TAKEAWAYS}
+            >
               <div className="space-y-4 text-xs text-[var(--ink-2)] leading-relaxed">
                 <h4 className="text-sm font-bold text-[var(--ink)]">Understanding PDF Object Streams</h4>
                 <p>

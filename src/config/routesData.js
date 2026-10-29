@@ -7,11 +7,11 @@ export const ALL_ROUTES = [
     slug: "",
     path: "/",
     title: "SwiftKitHub — Free Online Calculators, No Ads, No Signup (2026)",
-    metaDescription: "72 free online calculators — no ads, no signup. Calculate ROAS, break-even ROAS, CPM, Meta ads profit, and platform fees instantly. 100% private, client-side.",
+    metaDescription: "73 free online calculators — no ads, no signup. Calculate ROAS, break-even ROAS, CPM, Meta ads profit, and platform fees instantly. 100% private, client-side.",
     h1: "Free Online Calculators. No Ads. No Signup.",
     subtitle: "Free, fast, and private online calculators. ROAS profit tools, CPM simulators, ecommerce fee calculators, and 60+ more — instant results, zero data collection, no ads.",
     targetKeyword: "Free Online Calculators No Ads No Signup",
-    badge: "10 Specialized Suites • 72 Free Tools • Zero Ads • No Signup Required",
+    badge: "10 Specialized Suites • 73 Free Tools • Zero Ads • No Signup Required",
     category: "core",
     defaultInputs: {
       price: 49.99,
@@ -1144,11 +1144,11 @@ export const ALL_ROUTES = [
     slug: "tools",
     path: "/tools",
     title: "All Free Online Tools — No Ads, No Signup | SwiftKitHub",
-    metaDescription: "Browse 72+ free online tools: ROAS calculators, CPM simulators, ecommerce fee tools, PDF converters, and developer utilities. Free, fast, no ads, no signup.",
+    metaDescription: "Browse 73+ free online tools: ROAS calculators, CPM simulators, ecommerce fee tools, PDF converters, and developer utilities. Free, fast, no ads, no signup.",
     h1: "All Free Online Tools & Calculators — No Ads, No Signup",
-    subtitle: "72+ free online tools across 10 specialized suites. ROAS calculators, CPM tools, fee calculators, PDF tools & developer utilities. No ads, no signup, instant results.",
+    subtitle: "73+ free online tools across 10 specialized suites. ROAS calculators, CPM tools, fee calculators, PDF tools & developer utilities. No ads, no signup, instant results.",
     targetKeyword: "Free Online Tools No Ads No Signup",
-    badge: "72 Free Tools • No Ads • No Signup • 100% Client-Side",
+    badge: "73 Free Tools • No Ads • No Signup • 100% Client-Side",
     category: "guide",
     faqs: [
       { question: "How many tools are available in the directory?", answer: "The directory catalogs tools across 10 specialized suites: Marketing, E-Commerce, PDF, SEO, Image & Media, Development, Social Media, Everyday Math, Text, and Converters." },
@@ -1217,6 +1217,70 @@ export const ALL_ROUTES = [
       { question: "Why does my Meta Ads Manager show a low CPL but sales team says leads are poor?", answer: "Low-friction lead forms (instant forms with auto-filled contact details) produce cheap leads with low commercial intent. Introducing 2 custom qualifying dropdowns or sending traffic to an interactive quiz filters out tire-kickers and increases sales velocity." },
       { question: "How does sales cycle length impact lead generation cash flow?", answer: "If your sales cycle takes 45 days from inquiry to signature, ad spend must be financed 6 weeks before cash collections arrive. Model your working capital cushion accordingly." },
       { question: "How do I calculate Break-Even CPL?", answer: "Break-Even CPL = (Gross Revenue per Customer − COGS − Transaction Fees) × Sales Close Rate %. Bidding at your Break-Even CPL results in exactly $0 profit and represents your absolute survival ceiling." }
+    ]
+  },
+
+  // 20b. LTV to CAC Ratio Calculator
+  {
+    slug: "ltv-cac-ratio-calculator",
+    path: "/ltv-cac-ratio-calculator",
+    title: "LTV to CAC Ratio Calculator — Free Online, No Ads, No Signup | SwiftKitHub",
+    metaDescription: "Free LTV to CAC ratio calculator online. No ads, no signup. Calculate customer lifetime value, CAC payback period in months, gross margin adjusted LTV, and benchmark unit economics.",
+    h1: "LTV to CAC Ratio & Payback Period Calculator",
+    subtitle: "Free customer lifetime value and acquisition efficiency simulator. Model cohort lifespan, gross margins, payback months, and optimal ad scaling thresholds with zero signup.",
+    targetKeyword: "LTV to CAC Ratio Calculator Online Free",
+    shortTitle: "LTV : CAC Ratio",
+    badge: "Dual Model: DTC & SaaS • Payback Months • 100% In-Browser",
+    category: "core",
+    defaultInputs: {
+      price: 65.00,
+      cogs: 22.75,
+      shippingCost: 5.00,
+      adSpendCpa: 38.00,
+      processingFeePercent: 2.9,
+      processingFeeFixed: 0.30,
+      refundRatePercent: 2.0,
+      targetMarginPercent: 25.0,
+    },
+    workedExample: {
+      sellingPrice: 65.00,
+      cogs: 22.75,
+      shipping: 5.00,
+      platformFeeLabel: "Gross Margin (65%) Adjusted LTV",
+      platformFeeAmount: 42.25,
+      adSpend: 38.00,
+      grossProfitBeforeAds: 202.80,
+      breakEvenRoas: 1.54,
+      netProfit: 164.80,
+      netMargin: 52.82,
+      narrativeSteps: [
+        { step: "Step 1: Calculate Revenue LTV", math: "$65.00 AOV × 2.4 Orders/Year × 2.0 Years = $312.00", explanation: "Gross revenue generated across customer relationship lifecycle." },
+        { step: "Step 2: Margin-Adjusted Gross Profit LTV", math: "$312.00 × 65.0% Gross Margin = $202.80 Cash LTV", explanation: "Actual gross profit retained after deducting manufacturing and processing fees." },
+        { step: "Step 3: LTV:CAC Multiplier", math: "$202.80 Gross Profit LTV ÷ $38.00 CAC = 5.34x LTV:CAC", explanation: "Superior unit economics ratio well above the 3.0x industry benchmark." },
+        { step: "Step 4: Payback Period & Net Take-Home", math: "$38.00 CAC ÷ ($42.25 Margin/Order × 0.2 Orders/Mo) = 4.5 Months Payback", explanation: "Fast cash recovery recycling advertising capital within under 5 months." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Sub-1.0x Ratio", rate2026: "Critical Loss", condition: "Losing cash on every customer acquired. Paid acquisition must be paused immediately." },
+      { feeType: "1.0x – 2.0x Ratio", rate2026: "Danger Zone", condition: "Cash-strained unit economics leaving zero headroom for operating overhead or payroll." },
+      { feeType: "2.0x – 2.9x Ratio", rate2026: "Viable / Mediocre", condition: "Modest profitability vulnerable to rising ad network CPMs or seasonal return spikes." },
+      { feeType: "3.0x – 5.0x Ratio", rate2026: "Optimal Scaling Tier", condition: "The proven venture and bootstrapped benchmark for aggressive growth capital deployment." },
+      { feeType: "5.0x+ Ratio", rate2026: "Underinvesting", condition: "Extremely high cohort profitability; brand has massive headroom to bid more aggressively." }
+    ],
+    tacticsList: [
+      { title: "Implement Automated Post-Purchase Retention", metricImpact: "+35% Repeat Frequency", description: "Deploy automated SMS and email replenishment sequences timed to average SKU exhaustion rates." },
+      { title: "Bundle High-Margin Add-Ons at Checkout", metricImpact: "+$14 Initial AOV", description: "Offer one-click post-purchase upsells that dilute fixed gateway fees and immediately lift Day 1 cash contribution." },
+      { title: "Enforce a 3:1 LTV:CAC Bidding Cap", metricImpact: "Never Overpay for Media", description: "Cap maximum target CPA in Meta and Google ad managers at one-third of gross profit LTV." },
+      { title: "Accelerate Payback Velocity Under 6 Months", metricImpact: "2x Capital Recycling", description: "Shorten cohort cash recovery cycles so the same ad budget can be reinvested multiple times within a fiscal quarter." },
+      { title: "Segment Paid CAC from Blended CAC", metricImpact: "Eliminate Attribution Illusion", description: "Ensure paid media campaigns stand profitably on their own Paid CAC without being masked by organic word-of-mouth." }
+    ],
+    faqs: [
+      { question: "What is considered a healthy LTV to CAC ratio in 2026?", answer: "A 3.0x to 5.0x LTV:CAC ratio is the universally recognized gold standard for sustainable growth. An LTV:CAC below 2.0x leaves insufficient gross cash flow to cover company operating expenses, salaries, and customer support. Ratios exceeding 5.0x indicate you are under-investing in paid media and under-bidding relative to the enterprise value of your customer cohorts." },
+      { question: "Why must LTV be adjusted for Gross Margin before dividing by CAC?", answer: "Dividing top-line revenue LTV by CAC is a dangerous vanity mistake. Top-line revenue does not pay for marketing bills—gross profit cash pays for marketing bills. If your customer spends $300 across their lifetime but cost of goods and processing fees consume 50%, your true margin-adjusted LTV is only $150. Dividing $150 by a $75 CAC reveals your real 2.0x ratio." },
+      { question: "What is CAC Payback Period and why does it matter as much as LTV:CAC?", answer: "CAC payback period measures how many months of customer gross profit it takes to recoup the upfront ad spend required to acquire that customer. Even with an outstanding 4:1 LTV:CAC ratio, a payback period longer than 12–14 months creates acute working capital starvation unless you have extensive debt or venture financing." },
+      { question: "How do you calculate LTV for E-Commerce vs. Subscription SaaS businesses?", answer: "For E-Commerce and DTC, LTV = Average Order Value (AOV) × Annual Purchase Frequency × Average Retention Lifespan in Years × Gross Margin %. For Subscription and SaaS businesses, LTV = (Average Revenue Per User ÷ Monthly Churn Rate) × Gross Margin %." },
+      { question: "Should I calculate Blended CAC or Paid Ad CAC?", answer: "Both are vital for different decisions. Use Paid Ad CAC (Ad Spend ÷ New Customers from Paid Channels) to measure paid campaign viability and set ad account bidding ceilings. Use Blended CAC (Total Sales & Marketing Spend ÷ Total New Customers Acquired) to evaluate overall business health and board-level unit economics." },
+      { question: "How can an e-commerce brand quickly improve its LTV:CAC ratio?", answer: "The three highest-leverage actions are: (1) Introducing automated post-purchase email and SMS replenishment flows to increase repeat purchase frequency; (2) Bundling high-margin accessories at checkout to raise initial AOV; and (3) Refactoring landing page conversion rates to reduce front-end CAC." }
     ]
   },
 

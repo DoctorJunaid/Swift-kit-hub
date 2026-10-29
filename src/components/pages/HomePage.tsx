@@ -76,8 +76,8 @@ const WORKBENCH_FAQS = [
     a: 'Yes. Live calculators encode your scenario parameters into stateless URL query strings so you can copy a permalink and send an exact profit audit or fee comparison to a client or teammate in one click.',
   },
   {
-    q: 'Why are 15 tools marked "Live" while 57 are in the catalog pipeline?',
-    a: 'We refuse to ship thin wrapper tools. Each calculator only graduates to Live status after passing our deterministic math verification suite (199/199 unit tests) and full 2026 fee schedule audit.',
+    q: 'How many calculators and utilities are fully live on SwiftKitHub?',
+    a: 'All 73 specialized instruments across all 10 suites—from Break-Even ROAS, Meta Ads, and LTV:CAC to Client-Side PDF Tools, Image Processing, and Developer Utilities—are 100% live, fully functional, and verified by our automated math and privacy test suites.',
   },
 ];
 

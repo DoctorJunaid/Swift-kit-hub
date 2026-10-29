@@ -3,6 +3,12 @@ import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
 import { GuideAccordion } from '../tool-template/GuideAccordion';
+
+const IMAGE_TO_PDF_TAKEAWAYS = [
+  'Multi-Image PDF Compilation: Convert JPG, PNG, and WebP graphics into clean, multipage PDF documents in seconds.',
+  'Responsive Page Geometry: Choose between original dimensions, standard A4, or US Letter page formats with automatic DPI scaling.',
+  'Private & Offline Ready: All image raster decoding and PDF wrapping execute entirely within your local browser sandbox.',
+];
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
@@ -531,7 +537,10 @@ export const ImageToPdfConverterPage: React.FC<ImageToPdfConverterPageProps> = (
         }
         analysisTabs={
           <div className="space-y-8">
-            <GuideAccordion title="Image to PDF Conversion Technical Guide">
+            <GuideAccordion
+              title="Image to PDF Conversion Technical Guide"
+              takeaways={IMAGE_TO_PDF_TAKEAWAYS}
+            >
               <div className="space-y-4 text-xs text-[var(--ink-2)] leading-relaxed">
                 <h4 className="text-sm font-bold text-[var(--ink)]">Lossless Image Embedding</h4>
                 <p>
