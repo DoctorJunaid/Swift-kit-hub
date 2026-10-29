@@ -24,8 +24,17 @@ import {
   Download,
   Pipette,
   RotateCcw,
+  RotateCw,
   Bold,
   Italic,
+  Underline,
+  Strikethrough,
+  AlignLeft,
+  AlignCenter,
+  AlignRight,
+  Highlighter,
+  Trash2,
+  Plus,
 } from 'lucide-react';
 
 interface EditPdfPageProps {
@@ -60,6 +69,12 @@ interface DetectedTextBlock {
   originalIsBold: boolean; // original detected bold weight
   isItalic: boolean;
   originalIsItalic: boolean; // original detected italic style
+  isUnderline?: boolean;
+  isStrikethrough?: boolean;
+  textAlign?: 'left' | 'center' | 'right';
+  highlightColor?: string; // custom highlight if selected
+  isDeleted?: boolean; // if erased/deleted by user
+  isCustomInserted?: boolean; // if added via "+ Add Text Box"
 }
 
 // Added Annotations / Stamps / Signatures
@@ -688,6 +703,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null);
   const [activeEditingBlockId, setActiveEditingBlockId] = useState<string | null>(null);
   const [hoveredBlockId, setHoveredBlockId] = useState<string | null>(null);
+  const [sidebarSearch, setSidebarSearch] = useState<string>('');
 
   // Find & Replace State
   const [showFindReplace, setShowFindReplace] = useState<boolean>(false);
@@ -723,18 +739,74 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   const sigCanvasRef = useRef<HTMLCanvasElement>(null);
   const isDrawingRef = useRef<boolean>(false);
 
-  // Keyboard Escape Handler: Allows immediate unhighlighting & exiting edit mode
+  // Undo / Redo History Stack (Desktop-Grade History Tracking)
+  const [history, setHistory] = useState<DetectedTextBlock[][]>([]);
+  const [historyIndex, setHistoryIndex] = useState<number>(-1);
+
+  const pushHistory = useCallback(
+    (blocks: DetectedTextBlock[]) => {
+      setHistory((prev) => {
+        const next = prev.slice(0, historyIndex + 1);
+        next.push(JSON.parse(JSON.stringify(blocks)));
+        if (next.length > 35) next.shift();
+        return next;
+      });
+      setHistoryIndex((prev) => Math.min(prev + 1, 34));
+    },
+    [historyIndex]
+  );
+
+  const handleUndo = useCallback(() => {
+    if (historyIndex > 0) {
+      const nextIndex = historyIndex - 1;
+      setHistoryIndex(nextIndex);
+      setRecognizedBlocks(JSON.parse(JSON.stringify(history[nextIndex])));
+    }
+  }, [history, historyIndex]);
+
+  const handleRedo = useCallback(() => {
+    if (historyIndex < history.length - 1) {
+      const nextIndex = historyIndex + 1;
+      setHistoryIndex(nextIndex);
+      setRecognizedBlocks(JSON.parse(JSON.stringify(history[nextIndex])));
+    }
+  }, [history, historyIndex]);
+
+  // Global Keyboard Shortcuts (Undo, Redo, Delete, Escape)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setActiveEditingBlockId(null);
         setSelectedBlockId(null);
         setSelectedAnnotationId(null);
+        return;
+      }
+
+      const isInput =
+        e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
+
+      // Undo: Ctrl+Z or Cmd+Z (without Shift)
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+        if (!isInput) {
+          e.preventDefault();
+          handleUndo();
+        }
+      }
+
+      // Redo: Ctrl+Y / Cmd+Y / Ctrl+Shift+Z / Cmd+Shift+Z
+      if (
+        ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'z')
+      ) {
+        if (!isInput) {
+          e.preventDefault();
+          handleRedo();
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [handleUndo, handleRedo]);
 
   // Sync on-screen scale with container width using high-precision ResizeObserver
   useEffect(() => {
@@ -758,7 +830,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
     };
   }, [pageDimensions, pageDimensionsList, currentPage, zoom, pageThumbnails]);
 
-  // Live Vector Canvas Masker: Erases original text directly from the canvas for any edited block
+  // Live Vector Canvas Masker: Erases original text directly from the canvas for any edited/deleted block
   const redrawActiveCanvas = useCallback(() => {
     const targetCanvas = activeCanvasRef.current;
     const baseCanvas = basePageCanvasesRef.current[currentPage - 1];
@@ -775,13 +847,13 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
     // 1. Draw pristine original high-DPI render
     ctx.drawImage(baseCanvas, 0, 0);
 
-    // 2. Erase the original text for any block that is edited or currently being edited
+    // 2. Erase the original text for any block that is edited, actively being edited, or deleted
     const currentBlocks = recognizedBlocks.filter((b) => b.pageIndex === currentPage - 1);
     const currentPageDim = pageDimensionsList[currentPage - 1] || pageDimensions;
     const scale = targetCanvas.width / currentPageDim.width;
 
     for (const block of currentBlocks) {
-      if (block.isEdited || block.id === activeEditingBlockId) {
+      if (block.isEdited || block.id === activeEditingBlockId || block.isDeleted) {
         const ascent = block.fontSize * 0.85;
         const descent = block.fontSize * 0.25;
         const x = Math.max(0, (block.xPt - 2) * scale);
@@ -969,6 +1041,8 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       if (dimsList[0]) setPageDimensions(dimsList[0]);
       setPageThumbnails(thumbs);
       setRecognizedBlocks(allBlocks);
+      setHistory([JSON.parse(JSON.stringify(allBlocks))]);
+      setHistoryIndex(0);
     } catch (err) {
       console.error('Error processing PDF:', err);
       setError('Unable to parse document layers. Please ensure the PDF is not password protected.');
@@ -1035,9 +1109,13 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   };
 
   // Immediate State Update: Marks block as edited so font and color changes apply live
-  const updateTextBlock = (id: string, updates: Partial<DetectedTextBlock>) => {
-    setRecognizedBlocks((prev) =>
-      prev.map((b) => {
+  const updateTextBlock = (
+    id: string,
+    updates: Partial<DetectedTextBlock>,
+    saveToHistory: boolean = false
+  ) => {
+    setRecognizedBlocks((prev) => {
+      const updated = prev.map((b) => {
         if (b.id === id) {
           const isChanged =
             updates.currentText !== undefined
@@ -1046,27 +1124,110 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
           return { ...b, ...updates, isEdited: isChanged };
         }
         return b;
-      })
-    );
+      });
+      if (saveToHistory) {
+        pushHistory(updated);
+      }
+      return updated;
+    });
   };
 
+  // Erase / Delete Selected Text Block
+  const deleteTextBlock = (id: string) => {
+    setRecognizedBlocks((prev) => {
+      const updated = prev.map((b) => {
+        if (b.id === id) {
+          return { ...b, isDeleted: true, isEdited: true };
+        }
+        return b;
+      });
+      pushHistory(updated);
+      return updated;
+    });
+    if (selectedBlockId === id) setSelectedBlockId(null);
+    if (activeEditingBlockId === id) setActiveEditingBlockId(null);
+  };
+
+  // Reset text block to pristine original PDF state
   const resetTextBlock = (id: string) => {
-    setRecognizedBlocks((prev) =>
-      prev.map((b) =>
+    setRecognizedBlocks((prev) => {
+      const updated = prev.map((b) =>
         b.id === id
           ? {
               ...b,
               currentText: b.originalText,
               isEdited: false,
+              isDeleted: false,
               color: b.originalColor || (getLuminance(b.bgColor) < 0.48 ? '#FFFFFF' : '#1D1D1F'),
               isBold: b.originalIsBold ?? false,
               isItalic: b.originalIsItalic ?? false,
+              isUnderline: false,
+              isStrikethrough: false,
+              textAlign: 'left' as const,
+              highlightColor: undefined,
               fontFamily: b.originalFontFamily || b.fontFamily,
               fontSize: b.originalFontSize || b.fontSize,
             }
           : b
-      )
-    );
+      );
+      pushHistory(updated);
+      return updated;
+    });
+  };
+
+  // Add New Custom Text Box Anywhere on Document
+  const addNewTextBlock = () => {
+    const currentDim = pageDimensionsList[currentPage - 1] || pageDimensions;
+    const newId = `custom-text-${Date.now()}`;
+    const fontSize = 14;
+    const ascent = fontSize * 0.85;
+    const descent = fontSize * 0.25;
+    const lineBoxHeight = ascent + descent;
+
+    const xPt = currentDim.width * 0.25;
+    const yPt = currentDim.height * 0.55;
+    const widthPt = currentDim.width * 0.5;
+
+    const xPercent = (xPt / currentDim.width) * 100;
+    const topPt = currentDim.height - (yPt + ascent);
+    const yPercent = (topPt / currentDim.height) * 100;
+    const widthPercent = (widthPt / currentDim.width) * 100;
+    const heightPercent = (lineBoxHeight / currentDim.height) * 100;
+
+    const newBlock: DetectedTextBlock = {
+      id: newId,
+      pageIndex: currentPage - 1,
+      originalText: '',
+      currentText: 'Double click to edit text',
+      x: Math.max(0, Math.min(95, xPercent)),
+      y: Math.max(0, Math.min(95, yPercent)),
+      width: Math.max(10, Math.min(90, widthPercent)),
+      height: Math.max(2, Math.min(20, heightPercent)),
+      fontSize,
+      originalFontSize: fontSize,
+      xPt,
+      yPt,
+      widthPt,
+      heightPt: lineBoxHeight,
+      isEdited: true,
+      color: '#1D1D1F',
+      originalColor: '#1D1D1F',
+      bgColor: '#FFFFFF',
+      fontFamily: 'Helvetica',
+      originalFontFamily: 'Helvetica',
+      fontCategory: 'sans',
+      isBold: false,
+      originalIsBold: false,
+      isItalic: false,
+      originalIsItalic: false,
+      isCustomInserted: true,
+    };
+
+    const nextBlocks = [...recognizedBlocks, newBlock];
+    setRecognizedBlocks(nextBlocks);
+    setSelectedBlockId(newId);
+    setActiveEditingBlockId(newId);
+    pushHistory(nextBlocks);
   };
 
   // Add Annotations
@@ -1215,7 +1376,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
 
       // 1. Burn In-Place Edited Text Blocks using the sampled/custom Background Color
       for (const block of recognizedBlocks) {
-        if (block.isEdited && block.pageIndex < pages.length) {
+        if ((block.isEdited || block.isDeleted) && block.pageIndex < pages.length) {
           const targetPage = pages[block.pageIndex];
           const fontSize = block.fontSize || 12;
 
@@ -1265,18 +1426,52 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
           }
 
           const safeText = sanitizeForPdf(block.currentText);
-          const textWidth = font.widthOfTextAtSize(safeText, fontSize);
+          const textWidth = font.widthOfTextAtSize(safeText || ' ', fontSize);
           const maskWidth = Math.max(block.widthPt + 4, textWidth + 6);
           const ascent = fontSize * 0.85;
           const descent = fontSize * 0.25;
 
-          targetPage.drawRectangle({
-            x: Math.max(0, block.xPt - 2),
-            y: Math.max(0, block.yPt - descent),
-            width: maskWidth,
-            height: ascent + descent,
-            color: rgb(bgR, bgG, bgB),
-          });
+          // Always draw background erasure mask unless it's a freshly inserted text box
+          if (!block.isCustomInserted) {
+            targetPage.drawRectangle({
+              x: Math.max(0, block.xPt - 2),
+              y: Math.max(0, block.yPt - descent),
+              width: maskWidth,
+              height: ascent + descent,
+              color: rgb(bgR, bgG, bgB),
+            });
+          }
+
+          // If block is deleted or has no text, skip drawing replacement text
+          if (block.isDeleted || !safeText) {
+            continue;
+          }
+
+          // Compute horizontal alignment offset
+          let drawX = block.xPt;
+          if (block.textAlign === 'center') {
+            drawX = block.xPt + Math.max(0, (block.widthPt - textWidth) / 2);
+          } else if (block.textAlign === 'right') {
+            drawX = block.xPt + Math.max(0, block.widthPt - textWidth);
+          }
+
+          // Background / text highlighter
+          if (block.highlightColor && block.highlightColor !== 'transparent') {
+            const hlHex = block.highlightColor.replace('#', '');
+            if (hlHex.length === 6) {
+              const hlR = parseInt(hlHex.substring(0, 2), 16) / 255 || 1;
+              const hlG = parseInt(hlHex.substring(2, 4), 16) / 255 || 1;
+              const hlB = parseInt(hlHex.substring(4, 6), 16) / 255 || 0;
+              targetPage.drawRectangle({
+                x: drawX - 1,
+                y: Math.max(0, block.yPt - descent),
+                width: textWidth + 2,
+                height: ascent + descent,
+                color: rgb(hlR, hlG, hlB),
+                opacity: 0.45,
+              });
+            }
+          }
 
           const hex = (block.color || '#000000').replace('#', '');
           const r = parseInt(hex.substring(0, 2), 16) / 255 || 0;
@@ -1284,12 +1479,36 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
           const b = parseInt(hex.substring(4, 6), 16) / 255 || 0;
 
           targetPage.drawText(safeText, {
-            x: block.xPt,
+            x: drawX,
             y: block.yPt,
             size: fontSize,
             font,
             color: rgb(r, g, b),
           });
+
+          // Underline vector stroke
+          if (block.isUnderline) {
+            const lineThickness = Math.max(0.75, fontSize * 0.05);
+            const lineY = block.yPt - Math.max(1, fontSize * 0.12);
+            targetPage.drawLine({
+              start: { x: drawX, y: lineY },
+              end: { x: drawX + textWidth, y: lineY },
+              thickness: lineThickness,
+              color: rgb(r, g, b),
+            });
+          }
+
+          // Strikethrough vector stroke
+          if (block.isStrikethrough) {
+            const lineThickness = Math.max(0.75, fontSize * 0.05);
+            const lineY = block.yPt + ascent * 0.38;
+            targetPage.drawLine({
+              start: { x: drawX, y: lineY },
+              end: { x: drawX + textWidth, y: lineY },
+              thickness: lineThickness,
+              color: rgb(r, g, b),
+            });
+          }
         }
       }
 
@@ -1379,6 +1598,12 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   const currentPageAnnotations = annotations.filter((a) => a.pageIndex === currentPage - 1);
   const selectedBlock = recognizedBlocks.find((b) => b.id === selectedBlockId);
   const editedBlocksCount = recognizedBlocks.filter((b) => b.isEdited).length;
+  const filteredSidebarBlocks = currentPageBlocks.filter(
+    (b) =>
+      !sidebarSearch.trim() ||
+      b.currentText.toLowerCase().includes(sidebarSearch.toLowerCase()) ||
+      b.originalText.toLowerCase().includes(sidebarSearch.toLowerCase())
+  );
 
   // ── LEFT INPUTS PANEL (STUDIO CONTROLS) ───────────────────────────────────
   const inputsPanel = (
@@ -1546,8 +1771,18 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                 </p>
               </div>
 
+              {/* Action: Insert New Text Box */}
+              <button
+                type="button"
+                onClick={addNewTextBlock}
+                className="w-full py-2 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-[#1D1D1F] border border-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <Plus size={14} className="text-[#0071E3]" />
+                <span>Insert New Text Box</span>
+              </button>
+
               {/* Detected Lines on Current Page */}
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="apple-caption-1 font-semibold uppercase tracking-wider text-[#6E6E73] block">
                     Page {currentPage} Lines ({currentPageBlocks.length})
@@ -1559,60 +1794,153 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                   )}
                 </div>
 
-                <div className="max-h-64 overflow-y-auto space-y-1 pr-1 no-scrollbar">
-                  {currentPageBlocks.map((b) => (
-                    <div
-                      key={b.id}
-                      onClick={() => {
-                        setSelectedBlockId(b.id);
-                        setActiveEditingBlockId(b.id);
-                      }}
-                      onMouseEnter={() => setHoveredBlockId(b.id)}
-                      onMouseLeave={() => setHoveredBlockId(null)}
-                      className={`p-2 rounded-lg border text-xs cursor-pointer transition-all flex items-center justify-between gap-2 ${
-                        selectedBlockId === b.id
-                          ? 'bg-blue-50 border-[#0071E3] text-[#1D1D1F] font-semibold'
-                          : b.isEdited
-                          ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-medium'
-                          : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-[#1D1D1F]'
-                      }`}
+                {/* Search Filter for Lines */}
+                <div className="relative">
+                  <Search size={12} className="absolute left-2.5 top-2.5 text-slate-400" />
+                  <input
+                    type="text"
+                    value={sidebarSearch}
+                    onChange={(e) => setSidebarSearch(e.target.value)}
+                    placeholder="Filter lines on this page..."
+                    className="w-full h-8 pl-7 pr-7 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
+                  />
+                  {sidebarSearch && (
+                    <button
+                      type="button"
+                      onClick={() => setSidebarSearch('')}
+                      className="absolute right-2 top-2 text-slate-400 hover:text-slate-600"
                     >
-                      <div className="flex items-center gap-1.5 truncate flex-1 min-w-0">
-                        <span
-                          style={{ color: b.color }}
-                          className="font-mono text-[10px] font-bold shrink-0"
-                        >
-                          Aa
-                        </span>
-                        <div className="truncate">
-                          <span className="truncate block font-medium">{b.currentText}</span>
-                          <span className="text-[10px] text-[#86868B] block truncate">
-                            {b.fontFamily} • {b.fontSize} pt
+                      <X size={12} />
+                    </button>
+                  )}
+                </div>
+
+                <div className="max-h-64 overflow-y-auto space-y-1 pr-1 no-scrollbar">
+                  {filteredSidebarBlocks.length === 0 ? (
+                    <div className="text-center py-6 text-xs text-slate-400">
+                      No matching lines found.
+                    </div>
+                  ) : (
+                    filteredSidebarBlocks.map((b) => (
+                      <div
+                        key={b.id}
+                        onClick={() => {
+                          if (b.isDeleted) return;
+                          setSelectedBlockId(b.id);
+                          setActiveEditingBlockId(b.id);
+                        }}
+                        onMouseEnter={() => setHoveredBlockId(b.id)}
+                        onMouseLeave={() => setHoveredBlockId(null)}
+                        className={`p-2 rounded-lg border text-xs cursor-pointer transition-all flex items-center justify-between gap-2 ${
+                          b.isDeleted
+                            ? 'bg-rose-50/50 border-rose-200 text-slate-400 opacity-75'
+                            : selectedBlockId === b.id
+                            ? 'bg-blue-50 border-[#0071E3] text-[#1D1D1F] font-semibold'
+                            : b.isEdited
+                            ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-medium'
+                            : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-[#1D1D1F]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-1.5 truncate flex-1 min-w-0">
+                          <span
+                            style={{ color: b.isDeleted ? '#94A3B8' : b.color }}
+                            className="font-mono text-[10px] font-bold shrink-0"
+                          >
+                            Aa
                           </span>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1 shrink-0">
-                        {b.isEdited && (
-                          <>
-                            <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                              Edited
+                          <div className="truncate">
+                            <span
+                              className={`truncate block font-medium ${
+                                b.isDeleted ? 'line-through text-slate-400' : ''
+                              }`}
+                            >
+                              {b.currentText || '(empty)'}
                             </span>
+                            <span className="text-[10px] text-[#86868B] block truncate">
+                              {b.fontFamily} • {b.fontSize} pt
+                            </span>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0">
+                          {b.isDeleted ? (
+                            <>
+                              <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-800">
+                                Deleted
+                              </span>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  updateTextBlock(b.id, { isDeleted: false });
+                                }}
+                                className="p-1 rounded hover:bg-emerald-100 text-emerald-700 transition-colors"
+                                title="Restore this line"
+                              >
+                                <RotateCcw size={11} />
+                              </button>
+                            </>
+                          ) : b.isCustomInserted ? (
+                            <>
+                              <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-800">
+                                New
+                              </span>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  deleteTextBlock(b.id);
+                                }}
+                                className="p-1 rounded hover:bg-rose-100 text-rose-600 transition-colors"
+                                title="Remove text box"
+                              >
+                                <Trash2 size={11} />
+                              </button>
+                            </>
+                          ) : b.isEdited ? (
+                            <>
+                              <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                Edited
+                              </span>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  resetTextBlock(b.id);
+                                }}
+                                className="p-1 rounded hover:bg-slate-200 text-slate-600 transition-colors"
+                                title="Reset to original text"
+                              >
+                                <RotateCcw size={11} />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  deleteTextBlock(b.id);
+                                }}
+                                className="p-1 rounded hover:bg-rose-100 text-rose-600 transition-colors"
+                                title="Delete line"
+                              >
+                                <Trash2 size={11} />
+                              </button>
+                            </>
+                          ) : (
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                resetTextBlock(b.id);
+                                deleteTextBlock(b.id);
                               }}
-                              className="p-1 rounded hover:bg-rose-100 text-rose-600 transition-colors"
-                              title="Reset text"
+                              className="p-1 rounded hover:bg-rose-100 text-slate-400 hover:text-rose-600 transition-colors"
+                              title="Delete line"
                             >
-                              <RotateCcw size={11} />
+                              <Trash2 size={11} />
                             </button>
-                          </>
-                        )}
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))
+                  )}
                 </div>
               </div>
 
@@ -1749,11 +2077,355 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       {pdfBuffer && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="flex flex-wrap items-center justify-between gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/90 shadow-2xs"
+          className="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-white border border-slate-200/90 shadow-2xs text-xs"
         >
-          {/* Left: Page Navigation & Zoom */}
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1 bg-white rounded-lg p-0.5 border border-slate-300">
+          {/* Left clusters */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {/* 1. History Group: Undo & Redo */}
+            <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg p-0.5">
+              <button
+                type="button"
+                onClick={handleUndo}
+                disabled={historyIndex <= 0}
+                className="w-7 h-7 rounded flex items-center justify-center text-slate-700 hover:text-black hover:bg-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                title="Undo (Ctrl+Z)"
+              >
+                <RotateCcw size={13} />
+              </button>
+              <button
+                type="button"
+                onClick={handleRedo}
+                disabled={historyIndex >= history.length - 1}
+                className="w-7 h-7 rounded flex items-center justify-center text-slate-700 hover:text-black hover:bg-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                title="Redo (Ctrl+Y)"
+              >
+                <RotateCw size={13} />
+              </button>
+            </div>
+
+            <div className="h-5 w-px bg-slate-200 mx-0.5 hidden sm:block" />
+
+            {/* 2. Font Family & Size Group */}
+            <div className="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg p-0.5">
+              <select
+                disabled={!selectedBlock}
+                value={selectedBlock?.fontFamily || 'Helvetica'}
+                onChange={(e) => {
+                  if (!selectedBlock) return;
+                  const newFam = e.target.value;
+                  loadGoogleFont(newFam);
+                  updateTextBlock(selectedBlock.id, { fontFamily: newFam });
+                }}
+                className="h-7 px-2 bg-white border border-slate-200 rounded-md text-xs font-medium text-[#1D1D1F] focus:outline-none focus:border-[#0071E3] disabled:opacity-40 cursor-pointer max-w-[125px]"
+                title="Font Family"
+              >
+                {selectedBlock && (
+                  <optgroup label="Detected">
+                    <option value={selectedBlock.fontFamily}>{selectedBlock.fontFamily}</option>
+                  </optgroup>
+                )}
+                <optgroup label="Standard Fonts">
+                  <option value="Helvetica">Helvetica / Arial</option>
+                  <option value="Times New Roman">Times New Roman</option>
+                  <option value="Courier New">Courier New</option>
+                  <option value="Georgia">Georgia</option>
+                </optgroup>
+                <optgroup label="Google Web Fonts">
+                  <option value="Roboto">Roboto</option>
+                  <option value="Open Sans">Open Sans</option>
+                  <option value="Inter">Inter</option>
+                  <option value="Montserrat">Montserrat</option>
+                  <option value="Lato">Lato</option>
+                  <option value="Poppins">Poppins</option>
+                  <option value="Merriweather">Merriweather</option>
+                  <option value="Playfair Display">Playfair Display</option>
+                </optgroup>
+              </select>
+
+              {/* Font Size Stepper */}
+              <div className="flex items-center bg-white border border-slate-200 rounded-md h-7">
+                <button
+                  type="button"
+                  disabled={!selectedBlock}
+                  onClick={() => {
+                    if (!selectedBlock) return;
+                    updateTextBlock(selectedBlock.id, {
+                      fontSize: Math.max(6, Math.round((selectedBlock.fontSize - 1) * 10) / 10),
+                    });
+                  }}
+                  className="w-5 h-full flex items-center justify-center text-slate-500 hover:text-black hover:bg-slate-100 rounded-l-md disabled:opacity-40 cursor-pointer font-bold"
+                  title="Decrease Font Size"
+                >
+                  -
+                </button>
+                <input
+                  type="number"
+                  disabled={!selectedBlock}
+                  value={selectedBlock ? Math.round(selectedBlock.fontSize) : 12}
+                  onChange={(e) => {
+                    if (!selectedBlock) return;
+                    const val = parseFloat(e.target.value);
+                    if (!isNaN(val) && val >= 4 && val <= 144) {
+                      updateTextBlock(selectedBlock.id, { fontSize: val });
+                    }
+                  }}
+                  className="w-10 text-center text-xs font-semibold text-[#1D1D1F] tabular-nums bg-transparent border-0 focus:outline-none p-0 disabled:opacity-40"
+                  title="Font Size (pt)"
+                />
+                <button
+                  type="button"
+                  disabled={!selectedBlock}
+                  onClick={() => {
+                    if (!selectedBlock) return;
+                    updateTextBlock(selectedBlock.id, {
+                      fontSize: Math.min(144, Math.round((selectedBlock.fontSize + 1) * 10) / 10),
+                    });
+                  }}
+                  className="w-5 h-full flex items-center justify-center text-slate-500 hover:text-black hover:bg-slate-100 rounded-r-md disabled:opacity-40 cursor-pointer font-bold"
+                  title="Increase Font Size"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <div className="h-5 w-px bg-slate-200 mx-0.5 hidden sm:block" />
+
+            {/* 3. Character Formatting: Bold, Italic, Underline, Strikethrough */}
+            <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg p-0.5">
+              <button
+                type="button"
+                disabled={!selectedBlock}
+                onClick={() => {
+                  if (!selectedBlock) return;
+                  updateTextBlock(selectedBlock.id, { isBold: !selectedBlock.isBold });
+                }}
+                className={`w-7 h-7 rounded flex items-center justify-center text-xs transition-colors cursor-pointer disabled:opacity-40 ${
+                  selectedBlock?.isBold
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'text-slate-700 hover:bg-white hover:text-black'
+                }`}
+                title="Bold (Ctrl+B)"
+              >
+                <Bold size={13} />
+              </button>
+              <button
+                type="button"
+                disabled={!selectedBlock}
+                onClick={() => {
+                  if (!selectedBlock) return;
+                  updateTextBlock(selectedBlock.id, { isItalic: !selectedBlock.isItalic });
+                }}
+                className={`w-7 h-7 rounded flex items-center justify-center text-xs transition-colors cursor-pointer disabled:opacity-40 ${
+                  selectedBlock?.isItalic
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'text-slate-700 hover:bg-white hover:text-black'
+                }`}
+                title="Italic (Ctrl+I)"
+              >
+                <Italic size={13} />
+              </button>
+              <button
+                type="button"
+                disabled={!selectedBlock}
+                onClick={() => {
+                  if (!selectedBlock) return;
+                  updateTextBlock(selectedBlock.id, { isUnderline: !selectedBlock.isUnderline });
+                }}
+                className={`w-7 h-7 rounded flex items-center justify-center text-xs transition-colors cursor-pointer disabled:opacity-40 ${
+                  selectedBlock?.isUnderline
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'text-slate-700 hover:bg-white hover:text-black'
+                }`}
+                title="Underline (Ctrl+U)"
+              >
+                <Underline size={13} />
+              </button>
+              <button
+                type="button"
+                disabled={!selectedBlock}
+                onClick={() => {
+                  if (!selectedBlock) return;
+                  updateTextBlock(selectedBlock.id, { isStrikethrough: !selectedBlock.isStrikethrough });
+                }}
+                className={`w-7 h-7 rounded flex items-center justify-center text-xs transition-colors cursor-pointer disabled:opacity-40 ${
+                  selectedBlock?.isStrikethrough
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'text-slate-700 hover:bg-white hover:text-black'
+                }`}
+                title="Strikethrough"
+              >
+                <Strikethrough size={13} />
+              </button>
+            </div>
+
+            <div className="h-5 w-px bg-slate-200 mx-0.5 hidden sm:block" />
+
+            {/* 4. Color & Highlighter Marker */}
+            <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2 h-8">
+              {/* Text Ink Color */}
+              <label className="flex items-center gap-1 cursor-pointer" title="Font Text Color">
+                <span className="text-[11px] font-bold text-slate-700">A</span>
+                <span
+                  style={{ backgroundColor: selectedBlock?.color || '#1D1D1F' }}
+                  className="w-3.5 h-3.5 rounded-full border border-slate-300 block"
+                />
+                <input
+                  type="color"
+                  disabled={!selectedBlock}
+                  value={
+                    selectedBlock?.color?.startsWith('#') && selectedBlock.color.length === 7
+                      ? selectedBlock.color
+                      : '#1D1D1F'
+                  }
+                  onChange={(e) => {
+                    if (!selectedBlock) return;
+                    updateTextBlock(selectedBlock.id, { color: e.target.value });
+                  }}
+                  className="sr-only"
+                />
+              </label>
+
+              <div className="h-4 w-px bg-slate-200" />
+
+              {/* Text Highlighter Marker */}
+              <div className="flex items-center gap-0.5" title="Text Highlighter Color">
+                <Highlighter size={12} className="text-slate-500 mr-0.5" />
+                {[
+                  { name: 'None', color: 'transparent' },
+                  { name: 'Yellow', color: '#FEF08A' },
+                  { name: 'Green', color: '#BBF7D0' },
+                  { name: 'Cyan', color: '#BAE6FD' },
+                  { name: 'Pink', color: '#FBCFE8' },
+                  { name: 'Orange', color: '#FED7AA' },
+                ].map((hl) => {
+                  const isCurrent =
+                    (!selectedBlock?.highlightColor && hl.color === 'transparent') ||
+                    selectedBlock?.highlightColor === hl.color;
+                  return (
+                    <button
+                      key={hl.name}
+                      type="button"
+                      disabled={!selectedBlock}
+                      onClick={() => {
+                        if (!selectedBlock) return;
+                        updateTextBlock(selectedBlock.id, { highlightColor: hl.color });
+                      }}
+                      title={`Highlight: ${hl.name}`}
+                      style={{ backgroundColor: hl.color === 'transparent' ? '#F1F5F9' : hl.color }}
+                      className={`w-4 h-4 rounded-full border transition-all cursor-pointer disabled:opacity-30 ${
+                        isCurrent
+                          ? 'ring-1.5 ring-[#0071E3] scale-110 border-slate-500'
+                          : 'border-slate-300 hover:scale-105'
+                      }`}
+                    >
+                      {hl.color === 'transparent' && (
+                        <span className="block text-[8px] text-slate-400 font-bold leading-none">/</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="h-5 w-px bg-slate-200 mx-0.5 hidden sm:block" />
+
+            {/* 5. Text Alignment Group */}
+            <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg p-0.5">
+              <button
+                type="button"
+                disabled={!selectedBlock}
+                onClick={() => {
+                  if (!selectedBlock) return;
+                  updateTextBlock(selectedBlock.id, { textAlign: 'left' });
+                }}
+                className={`w-7 h-7 rounded flex items-center justify-center text-xs transition-colors cursor-pointer disabled:opacity-40 ${
+                  !selectedBlock?.textAlign || selectedBlock?.textAlign === 'left'
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'text-slate-700 hover:bg-white hover:text-black'
+                }`}
+                title="Align Left"
+              >
+                <AlignLeft size={13} />
+              </button>
+              <button
+                type="button"
+                disabled={!selectedBlock}
+                onClick={() => {
+                  if (!selectedBlock) return;
+                  updateTextBlock(selectedBlock.id, { textAlign: 'center' });
+                }}
+                className={`w-7 h-7 rounded flex items-center justify-center text-xs transition-colors cursor-pointer disabled:opacity-40 ${
+                  selectedBlock?.textAlign === 'center'
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'text-slate-700 hover:bg-white hover:text-black'
+                }`}
+                title="Align Center"
+              >
+                <AlignCenter size={13} />
+              </button>
+              <button
+                type="button"
+                disabled={!selectedBlock}
+                onClick={() => {
+                  if (!selectedBlock) return;
+                  updateTextBlock(selectedBlock.id, { textAlign: 'right' });
+                }}
+                className={`w-7 h-7 rounded flex items-center justify-center text-xs transition-colors cursor-pointer disabled:opacity-40 ${
+                  selectedBlock?.textAlign === 'right'
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'text-slate-700 hover:bg-white hover:text-black'
+                }`}
+                title="Align Right"
+              >
+                <AlignRight size={13} />
+              </button>
+            </div>
+
+            <div className="h-5 w-px bg-slate-200 mx-0.5 hidden sm:block" />
+
+            {/* 6. Document Block Management: + Add Text Box, Delete & Revert */}
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={addNewTextBlock}
+                className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#1D1D1F] font-semibold border border-slate-200 transition-colors cursor-pointer"
+                title="Insert New Text Box on this page"
+              >
+                <Plus size={13} className="text-[#0071E3]" />
+                <span>Add Text</span>
+              </button>
+
+              {selectedBlock && (
+                <button
+                  type="button"
+                  onClick={() => deleteTextBlock(selectedBlock.id)}
+                  className="inline-flex items-center gap-1 px-2 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold border border-rose-200 transition-colors cursor-pointer"
+                  title="Delete this text line"
+                >
+                  <Trash2 size={13} />
+                  <span>Delete</span>
+                </button>
+              )}
+
+              {selectedBlock?.isEdited && !selectedBlock.isCustomInserted && (
+                <button
+                  type="button"
+                  onClick={() => resetTextBlock(selectedBlock.id)}
+                  className="inline-flex items-center gap-1 px-2 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium border border-slate-200 transition-colors cursor-pointer"
+                  title="Revert back to original PDF text"
+                >
+                  <RotateCcw size={12} />
+                  <span>Revert</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Right clusters: Navigation, Zoom, Find, Download */}
+          <div className="flex flex-wrap items-center gap-1.5 ml-auto">
+            {/* Page Navigation */}
+            <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg p-0.5">
               <button
                 type="button"
                 disabled={currentPage <= 1}
@@ -1762,7 +2434,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                   setSelectedBlockId(null);
                   setCurrentPage((p) => Math.max(1, p - 1));
                 }}
-                className="px-2 py-1 rounded text-xs font-semibold text-[#1D1D1F] hover:bg-slate-100 disabled:opacity-30 transition-all cursor-pointer"
+                className="px-2 py-1 rounded text-xs font-semibold text-[#1D1D1F] hover:bg-white disabled:opacity-30 transition-all cursor-pointer"
               >
                 Prev
               </button>
@@ -1777,18 +2449,18 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                   setSelectedBlockId(null);
                   setCurrentPage((p) => Math.min(pageCount, p + 1));
                 }}
-                className="px-2 py-1 rounded text-xs font-semibold text-[#1D1D1F] hover:bg-slate-100 disabled:opacity-30 transition-all cursor-pointer"
+                className="px-2 py-1 rounded text-xs font-semibold text-[#1D1D1F] hover:bg-white disabled:opacity-30 transition-all cursor-pointer"
               >
                 Next
               </button>
             </div>
 
             {/* Zoom Stepper */}
-            <div className="flex items-center bg-white rounded-lg p-0.5 border border-slate-300">
+            <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg p-0.5">
               <button
                 type="button"
                 onClick={() => setZoom((z) => Math.max(0.75, Math.round((z - 0.1) * 10) / 10))}
-                className="p-1 rounded text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-slate-100 cursor-pointer"
+                className="p-1 rounded text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-white cursor-pointer"
                 title="Zoom Out"
               >
                 <ZoomOut size={13} />
@@ -1799,157 +2471,12 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               <button
                 type="button"
                 onClick={() => setZoom((z) => Math.min(2.0, Math.round((z + 0.1) * 10) / 10))}
-                className="p-1 rounded text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-slate-100 cursor-pointer"
+                className="p-1 rounded text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-white cursor-pointer"
                 title="Zoom In"
               >
                 <ZoomIn size={13} />
               </button>
             </div>
-          </div>
-
-          {/* Center: Contextual Word-Style Text Formatting Ribbon */}
-          <div className="flex items-center gap-2">
-            {selectedBlock ? (
-              <div className="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg p-1 shadow-2xs">
-                {/* Font Family Selector */}
-                <select
-                  value={selectedBlock.fontFamily}
-                  onChange={(e) => {
-                    const newFam = e.target.value;
-                    loadGoogleFont(newFam);
-                    updateTextBlock(selectedBlock.id, { fontFamily: newFam });
-                  }}
-                  className="h-7 px-2 bg-slate-50 border border-slate-200 rounded-md text-xs font-medium text-[#1D1D1F] focus:outline-none focus:border-[#0071E3] cursor-pointer max-w-[130px]"
-                >
-                  <optgroup label="Detected">
-                    <option value={selectedBlock.fontFamily}>{selectedBlock.fontFamily}</option>
-                  </optgroup>
-                  <optgroup label="Standard Fonts">
-                    <option value="Helvetica">Helvetica / Arial</option>
-                    <option value="Times New Roman">Times New Roman</option>
-                    <option value="Courier New">Courier New</option>
-                    <option value="Georgia">Georgia</option>
-                  </optgroup>
-                  <optgroup label="Google Fonts">
-                    <option value="Roboto">Roboto</option>
-                    <option value="Open Sans">Open Sans</option>
-                    <option value="Inter">Inter</option>
-                    <option value="Montserrat">Montserrat</option>
-                    <option value="Lato">Lato</option>
-                    <option value="Poppins">Poppins</option>
-                  </optgroup>
-                </select>
-
-                {/* Font Size Stepper */}
-                <div className="flex items-center bg-slate-50 border border-slate-200 rounded-md h-7">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      updateTextBlock(selectedBlock.id, {
-                        fontSize: Math.max(6, Math.round((selectedBlock.fontSize - 1) * 10) / 10),
-                      })
-                    }
-                    className="w-6 h-full flex items-center justify-center text-slate-500 hover:text-black hover:bg-slate-200 rounded-l-md cursor-pointer font-bold"
-                    title="Decrease Font Size"
-                  >
-                    -
-                  </button>
-                  <span className="px-1.5 text-xs font-semibold text-[#1D1D1F] tabular-nums min-w-[36px] text-center">
-                    {selectedBlock.fontSize} pt
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      updateTextBlock(selectedBlock.id, {
-                        fontSize: Math.min(96, Math.round((selectedBlock.fontSize + 1) * 10) / 10),
-                      })
-                    }
-                    className="w-6 h-full flex items-center justify-center text-slate-500 hover:text-black hover:bg-slate-200 rounded-r-md cursor-pointer font-bold"
-                    title="Increase Font Size"
-                  >
-                    +
-                  </button>
-                </div>
-
-                {/* Bold & Italic Toggles */}
-                <div className="flex items-center bg-slate-50 border border-slate-200 rounded-md p-0.5">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      updateTextBlock(selectedBlock.id, { isBold: !selectedBlock.isBold })
-                    }
-                    className={`w-6 h-6 rounded flex items-center justify-center text-xs font-bold transition-colors cursor-pointer ${
-                      selectedBlock.isBold
-                        ? 'bg-[#1D1D1F] text-white'
-                        : 'text-slate-600 hover:bg-slate-200'
-                    }`}
-                    title="Toggle Bold"
-                  >
-                    <Bold size={12} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      updateTextBlock(selectedBlock.id, { isItalic: !selectedBlock.isItalic })
-                    }
-                    className={`w-6 h-6 rounded flex items-center justify-center text-xs italic transition-colors cursor-pointer ${
-                      selectedBlock.isItalic
-                        ? 'bg-[#1D1D1F] text-white'
-                        : 'text-slate-600 hover:bg-slate-200'
-                    }`}
-                    title="Toggle Italic"
-                  >
-                    <Italic size={12} />
-                  </button>
-                </div>
-
-                {/* Text Ink Color Quick Picker */}
-                <div className="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-md px-1.5 h-7">
-                  {['#1D1D1F', '#0071E3', '#FF3B30', '#34C759'].map((c) => (
-                    <button
-                      key={c}
-                      type="button"
-                      onClick={() => updateTextBlock(selectedBlock.id, { color: c })}
-                      style={{ backgroundColor: c }}
-                      className={`w-4 h-4 rounded-full border cursor-pointer ${
-                        selectedBlock.color.toUpperCase() === c.toUpperCase()
-                          ? 'ring-1.5 ring-[#0071E3] scale-110 border-white'
-                          : 'border-slate-300'
-                      }`}
-                    />
-                  ))}
-                  <input
-                    type="color"
-                    value={
-                      selectedBlock.color.startsWith('#') && selectedBlock.color.length === 7
-                        ? selectedBlock.color
-                        : '#1D1D1F'
-                    }
-                    onChange={(e) => updateTextBlock(selectedBlock.id, { color: e.target.value })}
-                    className="w-5 h-5 rounded cursor-pointer border-0 bg-transparent p-0"
-                    title="Custom Text Color"
-                  />
-                </div>
-
-                {/* Reset to Original Button */}
-                {selectedBlock.isEdited && (
-                  <button
-                    type="button"
-                    onClick={() => resetTextBlock(selectedBlock.id)}
-                    className="inline-flex items-center gap-1 px-2 h-7 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold border border-rose-200 transition-colors cursor-pointer"
-                    title="Revert back to original PDF text"
-                  >
-                    <RotateCcw size={11} />
-                    <span>Reset</span>
-                  </button>
-                )}
-              </div>
-            ) : (
-              <div className="flex items-center gap-1.5 text-xs text-[#6E6E73] py-1.5 px-3 bg-white border border-slate-200 rounded-lg">
-                <MousePointer size={13} className="text-[#0071E3]" />
-                <span>Click any text to type &amp; edit directly</span>
-              </div>
-            )}
 
             {/* Find & Replace Toggle */}
             <button
@@ -1958,24 +2485,23 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               className={`inline-flex items-center gap-1 px-2.5 h-8 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                 showFindReplace
                   ? 'bg-[#0071E3] text-white border-[#0071E3]'
-                  : 'bg-white hover:bg-slate-100 text-[#1D1D1F] border-slate-300'
+                  : 'bg-white hover:bg-slate-100 text-[#1D1D1F] border-slate-200'
               }`}
+              title="Find and replace text in document"
             >
               <Search size={13} />
-              <span>Find &amp; Replace</span>
+              <span className="hidden md:inline">Find</span>
             </button>
-          </div>
 
-          {/* Right: Direct Download */}
-          <div className="flex items-center gap-2">
+            {/* Direct Download Button */}
             <button
               type="button"
               onClick={exportModifiedPdf}
               disabled={isExporting}
-              className="inline-flex items-center gap-1.5 px-3.5 h-8 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-semibold shadow-xs transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 h-8 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-semibold shadow-xs transition-all active:scale-95 cursor-pointer disabled:opacity-50"
             >
               <Download size={13} />
-              <span>{isExporting ? 'Compiling PDF...' : 'Download Edited PDF'}</span>
+              <span>{isExporting ? 'Exporting...' : 'Download PDF'}</span>
             </button>
           </div>
         </div>
@@ -2061,10 +2587,16 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
 
             {/* IN-PLACE RECOGNIZED TEXT LAYER */}
             {currentPageBlocks.map((block) => {
+              if (block.isDeleted) return null;
+
               const isSelected = selectedBlockId === block.id;
               const isEditing = activeEditingBlockId === block.id;
               const isHovered = hoveredBlockId === block.id;
               const onScreenFontSize = block.fontSize * containerScale;
+              const textDecorationStyle =
+                [block.isUnderline && 'underline', block.isStrikethrough && 'line-through']
+                  .filter(Boolean)
+                  .join(' ') || 'none';
 
               return (
                 <div
@@ -2113,6 +2645,15 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                         } else if (e.key === 'Escape') {
                           setActiveEditingBlockId(null);
                           setSelectedBlockId(null);
+                        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+                          e.preventDefault();
+                          updateTextBlock(block.id, { isBold: !block.isBold });
+                        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'i') {
+                          e.preventDefault();
+                          updateTextBlock(block.id, { isItalic: !block.isItalic });
+                        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'u') {
+                          e.preventDefault();
+                          updateTextBlock(block.id, { isUnderline: !block.isUnderline });
                         }
                       }}
                       style={{
@@ -2126,8 +2667,10 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                         fontFamily: `"${block.fontFamily}", system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif`,
                         fontWeight: block.isBold ? 700 : 400,
                         fontStyle: block.isItalic ? 'italic' : 'normal',
+                        textAlign: block.textAlign || 'left',
+                        textDecoration: textDecorationStyle,
                         color: block.color,
-                        backgroundColor: 'transparent',
+                        backgroundColor: block.highlightColor || 'transparent',
                         border: 'none',
                         outline: '1.5px solid #0071E3',
                         borderRadius: '2px',
@@ -2148,14 +2691,22 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                         fontFamily: `"${block.fontFamily}", system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif`,
                         fontWeight: block.isBold ? 700 : 400,
                         fontStyle: block.isItalic ? 'italic' : 'normal',
+                        textAlign: block.textAlign || 'left',
+                        textDecoration: textDecorationStyle,
                         color: block.color,
-                        backgroundColor: 'transparent',
+                        backgroundColor: block.highlightColor || 'transparent',
                         lineHeight: 1,
                         minWidth: '100%',
                         width: 'max-content',
                         height: '100%',
                         display: 'flex',
                         alignItems: 'baseline',
+                        justifyContent:
+                          block.textAlign === 'center'
+                            ? 'center'
+                            : block.textAlign === 'right'
+                            ? 'flex-end'
+                            : 'flex-start',
                         userSelect: 'none',
                         padding: '0 2px',
                       }}
