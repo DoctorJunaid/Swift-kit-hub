@@ -15,6 +15,7 @@
     "test:vault": "node scripts/verify-scenario-vault.mjs",
     "test:deeplinks": "node scripts/verify-scenario-deeplinks.mjs",
     "test:zero-input": "node scripts/verify-zero-input-ux.mjs",
+    "test:resilience": "node scripts/verify-resilience-and-404.mjs",
     "audit:seo": "node scripts/audit-seo.mjs"
   },
   "dependencies": {

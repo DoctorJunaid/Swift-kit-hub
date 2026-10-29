@@ -2342,6 +2342,139 @@ async function runPrerender() {
     console.log(`✓ Rendered /${extra} (Secondary Filter Route)`);
   }
 
+  // Pre-render Standalone 404.html (for dist/404.html and public/404.html)
+  // Ensures <meta name="robots" content="noindex, nofollow" />, 404 title, and semantic fallback markup
+  let notFoundHtml = baseHtml;
+
+  // Replace Title
+  notFoundHtml = notFoundHtml.replace(/<title>[\s\S]*?<\/title>/i, '<title>404: Page Not Found | SwiftKitHub</title>');
+
+  // Ensure <meta name="robots" content="noindex, nofollow" />
+  if (notFoundHtml.includes('<meta name="robots"')) {
+    notFoundHtml = notFoundHtml.replace(/<meta name="robots" content="[\s\S]*?" \/>/i, '<meta name="robots" content="noindex, nofollow" />');
+  } else {
+    notFoundHtml = notFoundHtml.replace('</head>', '  <meta name="robots" content="noindex, nofollow" />\n</head>');
+  }
+
+  // Update Description
+  if (notFoundHtml.includes('<meta name="description"')) {
+    notFoundHtml = notFoundHtml.replace(
+      /<meta name="description" content="[\s\S]*?" \/>/i,
+      '<meta name="description" content="The page or tool you requested does not exist or has been moved on SwiftKitHub. Explore 72 free client-side calculators and utilities." />'
+    );
+  }
+
+  // Set canonical to 404
+  if (notFoundHtml.includes('<link rel="canonical"')) {
+    notFoundHtml = notFoundHtml.replace(/<link rel="canonical" href="[\s\S]*?" \/>/i, '<link rel="canonical" href="https://swiftkithub.com/404" />');
+  }
+
+  // Clean JSON-LD schemas
+  notFoundHtml = notFoundHtml.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, '');
+
+  const notFoundMarkup = `
+    <div class="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased">
+      <header class="border-b border-slate-200 bg-white/80 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <a href="/" class="flex items-center gap-2.5 font-black text-slate-900 tracking-tight text-lg" aria-label="SwiftKitHub Home">
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#FFC21A] to-[#E5AE17] flex items-center justify-center text-slate-950 font-black text-base shadow-sm">S</span>
+            <span>SwiftKitHub</span>
+          </a>
+          <nav class="flex items-center gap-4 text-sm font-semibold text-slate-700">
+            <a href="/" class="hover:text-slate-900">Home</a>
+            <a href="/tools" class="hover:text-slate-900">All 72 Tools</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center" role="main" aria-labelledby="fallback-404-title">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-800 border border-amber-500/20 mb-4">
+          <span>Error 404</span>
+        </div>
+        <h1 id="fallback-404-title" class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 mb-4">
+          404: Page Not Found
+        </h1>
+        <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto mb-8 leading-relaxed">
+          The requested page or calculator could not be found. It may have been moved, renamed, or does not exist. Browse our most popular client-side tools below or return to the homepage.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-14">
+          <a href="/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-all shadow-sm">
+            Return to Home
+          </a>
+          <a href="/tools" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFC21A] hover:bg-[#E5AE17] text-slate-950 text-sm font-bold transition-all shadow-sm">
+            Explore All 72 Tools
+          </a>
+        </div>
+
+        <section aria-label="Popular Tools Fallback" class="text-left pt-10 border-t border-slate-200">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Popular Tools & Calculators</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="/break-even-roas-calculator" class="p-4 rounded-xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all bg-white block">
+              <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider block mb-1">Marketing</span>
+              <span class="text-sm font-bold text-slate-900 block mb-1">Break-Even ROAS Calculator</span>
+              <span class="text-xs text-slate-500 block">Calculate required ROAS floor before launching ad spend.</span>
+            </a>
+            <a href="/product-margin-calculator" class="p-4 rounded-xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all bg-white block">
+              <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider block mb-1">E-Commerce</span>
+              <span class="text-sm font-bold text-slate-900 block mb-1">Product Margin Calculator</span>
+              <span class="text-xs text-slate-500 block">Compute gross and net profit margins across cost tiers.</span>
+            </a>
+            <a href="/cpm-cpc-ctr-calculator" class="p-4 rounded-xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all bg-white block">
+              <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider block mb-1">Marketing</span>
+              <span class="text-sm font-bold text-slate-900 block mb-1">CPM / CPC / CTR Calculator</span>
+              <span class="text-xs text-slate-500 block">Reconcile impressions, clicks, CTR, and ad costs.</span>
+            </a>
+            <a href="/meta-ads-profit-calculator" class="p-4 rounded-xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all bg-white block">
+              <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider block mb-1">Marketing</span>
+              <span class="text-sm font-bold text-slate-900 block mb-1">Meta Ads Profit Calculator</span>
+              <span class="text-xs text-slate-500 block">Model Facebook & Instagram campaign profitability.</span>
+            </a>
+            <a href="/merge-split-pdf" class="p-4 rounded-xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all bg-white block">
+              <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider block mb-1">PDF & Documents</span>
+              <span class="text-sm font-bold text-slate-900 block mb-1">Merge & Split PDF</span>
+              <span class="text-xs text-slate-500 block">Merge or split documents locally in browser RAM.</span>
+            </a>
+            <a href="/compress-pdf" class="p-4 rounded-xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all bg-white block">
+              <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider block mb-1">PDF & Documents</span>
+              <span class="text-sm font-bold text-slate-900 block mb-1">Compress PDF</span>
+              <span class="text-xs text-slate-500 block">Shrink PDF size client-side with zero cloud uploads.</span>
+            </a>
+            <a href="/image-compressor" class="p-4 rounded-xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all bg-white block">
+              <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider block mb-1">Images</span>
+              <span class="text-sm font-bold text-slate-900 block mb-1">Image Compressor</span>
+              <span class="text-xs text-slate-500 block">Compress PNG, JPG, and WebP images with live preview.</span>
+            </a>
+            <a href="/qr-code-generator" class="p-4 rounded-xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all bg-white block">
+              <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider block mb-1">Utilities</span>
+              <span class="text-sm font-bold text-slate-900 block mb-1">QR Code Generator</span>
+              <span class="text-xs text-slate-500 block">Generate high-resolution styled QR codes instantly.</span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="border-t border-slate-200 py-8 bg-slate-50 text-center text-xs text-slate-500">
+        <p>© 2026 SwiftKitHub. 100% Client-Side In-Browser Utilities. Zero Server Storage.</p>
+      </footer>
+    </div>
+  `;
+
+  if (notFoundHtml.includes('<div id="root"></div>')) {
+    notFoundHtml = notFoundHtml.replace('<div id="root"></div>', `<div id="root">${notFoundMarkup}</div>`);
+  } else if (notFoundHtml.includes('<div id="root">')) {
+    const rootOpen = '<div id="root">';
+    const rootIdx = notFoundHtml.indexOf(rootOpen);
+    const bodyCloseIdx = notFoundHtml.indexOf('</body>', rootIdx);
+    if (rootIdx !== -1 && bodyCloseIdx !== -1) {
+      notFoundHtml = notFoundHtml.substring(0, rootIdx) + `<div id="root">${notFoundMarkup}</div>\n  ` + notFoundHtml.substring(bodyCloseIdx);
+    }
+  }
+
+  fs.writeFileSync(path.resolve(distDir, '404.html'), notFoundHtml, 'utf-8');
+  fs.writeFileSync(path.resolve(rootDir, 'public/404.html'), notFoundHtml, 'utf-8');
+  console.log('✓ Generated dist/404.html and public/404.html (Standalone 404 Shell with noindex and popular tools)');
+
   // Generate Canonical XML Sitemap with strict hierarchy & lastmod
   const today = new Date().toISOString().split('T')[0];
   const sitemapEntries = [];

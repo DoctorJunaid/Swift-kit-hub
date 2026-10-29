@@ -146,7 +146,14 @@ export function syncDocumentHeadForPath(currentPath: string) {
   let keywords =
     'SwiftKitHub, Swift Kit Hub, free online calculators no ads, free online calculators no signup, ROAS calculator online free, ROAS calculator online free no ads, ROAS calculator online free no signup, break even ROAS calculator free, break even ROAS calculator online, target ROAS calculator, CPM calculator online free, CPC calculator online free no signup, CTR calculator online, cpm cpc ctr calculator free, meta ads profit calculator online free, facebook ads profit calculator free, facebook ROAS calculator free, meta ads CPA calculator, ecommerce profit calculator online free, ad profit calculator free no ads, TikTok Shop fee calculator 2026, Shopify fee calculator, Etsy fee calculator, Stripe fee calculator';
 
-  if (matchedRoute) {
+  const isSpecialNav = cleanPath === '/tools' || cleanPath === '/popular' || cleanPath === '/new';
+  const is404 = !isHome && !isSpecialNav && !matchedRoute && !matchedCategory && !matchedTool;
+
+  if (is404) {
+    title = '404: Page Not Found | SwiftKitHub';
+    description = 'The tool or resource you are looking for does not exist on SwiftKitHub. Explore 72 client-side calculators and utilities.';
+    keywords = '404, page not found, swiftkithub, calculators, tools';
+  } else if (matchedRoute) {
     title = isHome
       ? 'SwiftKitHub — Free Online Calculators, No Ads, No Signup (2026)'
       : matchedRoute.title;
@@ -185,9 +192,9 @@ export function syncDocumentHeadForPath(currentPath: string) {
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', description);
 
-  // Set robots meta: noindex, nofollow for any unreleased/coming-soon tool placeholder
+  // Set robots meta: noindex, nofollow for any unreleased/coming-soon tool placeholder or 404
   const isComingSoon = matchedTool ? matchedTool.status !== 'live' : false;
-  if (isComingSoon) {
+  if (isComingSoon || is404) {
     setMeta('name', 'robots', 'noindex, nofollow');
   } else {
     setMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');

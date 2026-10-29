@@ -21,6 +21,8 @@ import { BentoSeoSection } from './components/calculator/BentoSeoSection';
 import { HomePage } from './components/pages/HomePage';
 import { CategoryHubPage } from './components/pages/CategoryHubPage';
 import { ComingSoonToolPage } from './components/common/ComingSoonToolPage';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { NotFoundPage } from './components/pages/NotFoundPage';
 // Dynamic Route-Based Code Splitting: Isolates each tool page into its own on-demand chunk
 const ComparePlatformFeesPage = React.lazy(() => import('./components/pages/ComparePlatformFeesPage').then(m => ({ default: m.ComparePlatformFeesPage })));
 const ProductMarginCalculatorPage = React.lazy(() => import('./components/pages/ProductMarginCalculatorPage').then(m => ({ default: m.ProductMarginCalculatorPage })));
@@ -148,6 +150,37 @@ export const App: React.FC = () => {
 
   const activeSymbol = CURRENCY_MAP[currency]?.symbol || '$';
 
+  const matchedCategory = CATEGORIES.find((c) => c.path === currentPath);
+
+  let comingSoonMatch: { tool: ToolItem; categorySlug: string } | null = null;
+  for (const cat of CATEGORIES) {
+    const t = cat.tools.find(
+      (tool) => tool.path === currentPath && (tool.status === 'coming_soon' || (tool.status as string) === 'coming-soon')
+    );
+    if (t) {
+      comingSoonMatch = { tool: t, categorySlug: cat.slug };
+      break;
+    }
+  }
+
+  const matchedRoute = ALL_ROUTES.find((r) => {
+    if (r.path === '/' && (currentPath === '/' || currentPath === '')) return true;
+    return r.path === currentPath;
+  });
+
+  const isSpecialPath =
+    currentPath === '/' ||
+    currentPath === '/tools' ||
+    currentPath === '/popular' ||
+    currentPath === '/new' ||
+    Boolean(matchedCategory) ||
+    Boolean(comingSoonMatch);
+
+  const isNotFound = !matchedRoute && !isSpecialPath;
+  const activeRoute: RouteDefinition = matchedRoute || ALL_ROUTES[0];
+
+
+
   // Sync pinned tools for mobile bottom tab bar badge & pinned sheet
   useEffect(() => {
     const syncPins = () => {
@@ -235,12 +268,14 @@ export const App: React.FC = () => {
 
   // Record recent tool visits automatically when navigating to a tool route & sync SEO Head + JSON-LD Schema
   useEffect(() => {
-    syncDocumentHeadForPath(currentPath);
-    if (currentPath && currentPath !== '/' && currentPath !== '/tools') {
-      const slug = currentPath.replace(/^\//, '');
-      recordRecentTool(slug);
+    if (!isNotFound) {
+      syncDocumentHeadForPath(currentPath);
+      if (currentPath && currentPath !== '/' && currentPath !== '/tools') {
+        const slug = currentPath.replace(/^\//, '');
+        recordRecentTool(slug);
+      }
     }
-  }, [currentPath]);
+  }, [currentPath, isNotFound]);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -312,24 +347,7 @@ export const App: React.FC = () => {
     }
   }, []);
 
-  const matchedCategory = CATEGORIES.find((c) => c.path === currentPath);
 
-  let comingSoonMatch: { tool: ToolItem; categorySlug: string } | null = null;
-  for (const cat of CATEGORIES) {
-    const t = cat.tools.find(
-      (tool) => tool.path === currentPath && (tool.status === 'coming_soon' || (tool.status as string) === 'coming-soon')
-    );
-    if (t) {
-      comingSoonMatch = { tool: t, categorySlug: cat.slug };
-      break;
-    }
-  }
-
-  const activeRoute: RouteDefinition =
-    ALL_ROUTES.find((r) => {
-      if (r.path === '/' && (currentPath === '/' || currentPath === '')) return true;
-      return r.path === currentPath;
-    }) || ALL_ROUTES[0];
 
   const parentCategory =
     CATEGORIES.find((c) =>
@@ -346,6 +364,7 @@ export const App: React.FC = () => {
 
   // Hide the bottom tab bar on UniversalCalculator tool pages where StickyResultBar is shown
   const isUniversalCalcPage =
+    !isNotFound &&
     currentPath !== '/' &&
     currentPath !== '/tools' &&
     !matchedCategory &&
@@ -462,26 +481,34 @@ export const App: React.FC = () => {
         )}
       </BottomSheet>
 
-      {currentPath === '/tools' ? (
-        <main className="flex-1 w-full">
-          <ToolsDirectoryPage
-            currencySymbol={activeSymbol}
-            currencyCode={currency}
-            onOpenCommandPalette={handleOpenCommandPalette}
-            onOpenCategorySheet={handleOpenCategorySheet}
-          />
-        </main>
-      ) : currentPath === '/' || currentPath === '/popular' || currentPath === '/new' ? (
-        <main className="flex-1 w-full">
-          <HomePage
-            currencySymbol={activeSymbol}
-            currencyCode={currency}
-            onOpenCommandPalette={handleOpenCommandPalette}
-            onOpenCategorySheet={handleOpenCategorySheet}
-          />
-        </main>
-      ) : (
-        <React.Suspense fallback={<WorkbenchSkeleton />}>
+      <ErrorBoundary>
+        {currentPath === '/tools' ? (
+          <main className="flex-1 w-full">
+            <ToolsDirectoryPage
+              currencySymbol={activeSymbol}
+              currencyCode={currency}
+              onOpenCommandPalette={handleOpenCommandPalette}
+              onOpenCategorySheet={handleOpenCategorySheet}
+            />
+          </main>
+        ) : currentPath === '/' || currentPath === '/popular' || currentPath === '/new' ? (
+          <main className="flex-1 w-full">
+            <HomePage
+              currencySymbol={activeSymbol}
+              currencyCode={currency}
+              onOpenCommandPalette={handleOpenCommandPalette}
+              onOpenCategorySheet={handleOpenCategorySheet}
+            />
+          </main>
+        ) : isNotFound ? (
+          <main className="flex-1 w-full">
+            <NotFoundPage
+              onOpenCommandPalette={handleOpenCommandPalette}
+              onOpenCategorySheet={handleOpenCategorySheet}
+            />
+          </main>
+        ) : (
+          <React.Suspense fallback={<WorkbenchSkeleton />}>
           {activeRoute.slug === 'roas-calculator' ? (
         <main className="flex-1 w-full">
           <RoasCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
@@ -764,6 +791,7 @@ export const App: React.FC = () => {
           )}
         </React.Suspense>
       )}
+      </ErrorBoundary>
 
       <Footer />
 
