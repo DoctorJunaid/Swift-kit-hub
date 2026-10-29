@@ -215,6 +215,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     setActiveIndex(0);
   }, [query]);
 
+  // Auto-scroll active item into view whenever activeIndex changes
+  useEffect(() => {
+    if (!isOpen || !listRef.current) return;
+    const activeEl = listRef.current.querySelector<HTMLElement>(`[data-index="${activeIndex}"]`);
+    if (activeEl) {
+      activeEl.scrollIntoView({ block: 'nearest' });
+    }
+  }, [activeIndex, isOpen, query]);
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -273,6 +282,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               <input
                 ref={inputRef}
                 type="search"
+                role="combobox"
+                aria-expanded="true"
+                aria-controls="command-palette-results"
                 enterKeyHint="search"
                 autoComplete="off"
                 value={query}
@@ -304,7 +316,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             </div>
 
             {/* Results Scroll Container (56px touch rows on mobile) */}
-            <div ref={listRef} className="flex-1 md:max-h-[62vh] overflow-y-auto overscroll-contain p-3 space-y-4 bg-white pb-safe-bar">
+            <div
+              ref={listRef}
+              role="listbox"
+              id="command-palette-results"
+              aria-label="Commands and Tools"
+              className="flex-1 md:max-h-[62vh] overflow-y-auto overscroll-contain p-3 space-y-4 bg-white pb-safe-bar"
+            >
               {flatItems.length === 0 ? (
                 <div className="py-12 px-6 text-center">
                   <p className="font-display text-lg font-semibold text-[#0E0E10] mb-1">
@@ -324,7 +342,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 </div>
               ) : (
                 sections.map((section) => (
-                  <div key={section.label}>
+                  <div key={section.label} role="group" aria-label={section.label}>
                     <div className="px-3 pb-1.5 text-[10px] font-mono font-semibold uppercase tracking-[0.08em] text-[#8C8A83] flex items-center justify-between">
                       <span>{section.label}</span>
                     </div>
@@ -336,15 +354,20 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                         const isPinned = item.toolId ? pinnedIds.includes(item.toolId) : false;
 
                         return (
-                          <div
+                          <button
                             key={item.id}
                             id={item.id}
+                            type="button"
+                            role="option"
+                            data-index={idx}
+                            data-active={idx === activeIndex}
+                            aria-selected={idx === activeIndex}
                             onMouseEnter={() => setActiveIndex(idx)}
                             onClick={item.onSelect}
-                            className={`group min-h-[56px] flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-[14px] cursor-pointer transition-colors duration-150 ${
+                            className={`group min-h-[56px] w-full text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-[14px] cursor-pointer transition-colors duration-150 border-0 ${
                               isActive
                                 ? 'bg-[#FFC21A] text-[#14120A]'
-                                : 'text-[#0E0E10] hover:bg-[#F1F5F9]'
+                                : 'bg-transparent text-[#0E0E10] hover:bg-[#F1F5F9]'
                             }`}
                           >
                             <div className="flex items-center gap-3 min-w-0">
@@ -370,13 +393,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
                             <div className="flex items-center gap-2 shrink-0">
                               {item.toolId && (
-                                <button
-                                  type="button"
+                                <span
+                                  role="button"
+                                  tabIndex={-1}
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     setPinnedIds(togglePinnedToolId(item.toolId!));
                                   }}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                      e.stopPropagation();
+                                      e.preventDefault();
+                                      setPinnedIds(togglePinnedToolId(item.toolId!));
+                                    }
+                                  }}
                                   title={isPinned ? 'Unpin from Workbench' : 'Pin to Workbench'}
+                                  aria-label={isPinned ? 'Unpin from Workbench' : 'Pin to Workbench'}
                                   className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                                     isPinned
                                       ? isActive
@@ -388,7 +420,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                                   }`}
                                 >
                                   <Bookmark className={`w-3.5 h-3.5 ${isPinned ? 'fill-current' : ''}`} />
-                                </button>
+                                </span>
                               )}
                               <CornerDownLeft
                                 className={`w-3.5 h-3.5 transition-transform ${
@@ -396,7 +428,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                                 }`}
                               />
                             </div>
-                          </div>
+                          </button>
                         );
                       })}
                     </div>

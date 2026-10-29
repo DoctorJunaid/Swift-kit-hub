@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Check, Download, Table, Layers, FileSpreadsheet, ArrowRight } from 'lucide-react';
 import { trackEvent } from '../../utils/analytics';
 
@@ -10,6 +10,17 @@ interface ProPreviewModalProps {
 
 export const ProPreviewModal: React.FC<ProPreviewModalProps> = ({ isOpen, onClose, toolSlug = 'general' }) => {
   const [activeTab, setActiveTab] = useState<'sku' | 'roas' | 'fees'>('sku');
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -24,8 +35,17 @@ export const ProPreviewModal: React.FC<ProPreviewModalProps> = ({ isOpen, onClos
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-surface rounded-card border border-border shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pro-preview-title"
+      onClick={onClose}
+    >
+      <div
+        className="bg-surface rounded-card border border-border shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-border flex items-center justify-between bg-slate-50">
           <div className="flex items-center space-x-2.5">
@@ -33,7 +53,7 @@ export const ProPreviewModal: React.FC<ProPreviewModalProps> = ({ isOpen, onClos
               <FileSpreadsheet className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-slate-900 text-sm sm:text-base">
+              <h3 id="pro-preview-title" className="font-bold text-slate-900 text-sm sm:text-base">
                 2026 Bulk 500-SKU Profit & Inventory System
               </h3>
               <p className="text-slate-500 text-xs">

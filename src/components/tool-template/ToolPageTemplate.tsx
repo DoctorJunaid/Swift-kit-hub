@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { RouteDefinition } from '../../config/routesData';
-import { RotateCcw, Share2, MoreHorizontal, Check, ShieldCheck } from 'lucide-react';
+import { RotateCcw, Share2, MoreHorizontal, Check, ShieldCheck, Printer } from 'lucide-react';
 import { CalculationMode } from '../../stores/roasStore';
 import { Breadcrumbs } from '../common/Breadcrumbs';
 import { ALL_REGISTRY_TOOLS } from '../../lib/tools-registry';
@@ -133,6 +133,16 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                 {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5 text-[#6E6E73]" />}
                 <span>{copiedLink ? 'Link Copied!' : 'Share Scenario'}</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-1.5 bg-white text-[#1D1D1F] border border-slate-200/90 hover:bg-slate-50 font-sans text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full shadow-2xs transition-all cursor-pointer"
+                title="Print or Save PDF Report"
+              >
+                <Printer className="w-3.5 h-3.5 text-[#6E6E73]" />
+                <span>Print Report</span>
+              </button>
             </div>
 
             {/* Mobile Overflow Menu Button */}
@@ -170,6 +180,17 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                     <Share2 className="w-3.5 h-3.5 text-slate-500" />
                     <span>Share Scenario</span>
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowMobileMenu(false);
+                      window.print();
+                    }}
+                    className="w-full flex items-center gap-2 p-2 rounded-[8px] hover:bg-slate-50 text-slate-700 font-medium"
+                  >
+                    <Printer className="w-3.5 h-3.5 text-slate-500" />
+                    <span>Print Report</span>
+                  </button>
                 </div>
               )}
             </div>
@@ -203,6 +224,24 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
             </button>
           </div>
         )}
+
+        {/* Printable Executive Report Header (Visible Only in Print & PDF Export) */}
+        <div className="hidden print:flex flex-col border-b-2 border-slate-900 pb-3 mb-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="font-mono text-[10px] uppercase font-bold text-slate-500 tracking-wider">
+                SwiftKitHub Official Financial &amp; Calculation Audit Report
+              </div>
+              <h1 className="font-display font-bold text-xl text-black">
+                {route.h1 || route.title}
+              </h1>
+            </div>
+            <div className="text-right font-mono text-[11px] text-slate-600">
+              <div>URL: https://swiftkithub.com{route.path}</div>
+              <div>Security: 100% In-Browser Execution • Zero Server Transmission</div>
+            </div>
+          </div>
+        </div>
 
         {/* Unified Preset Controls Row */}
         {presetRow}

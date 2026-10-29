@@ -384,3 +384,93 @@
 .accordion-inner {
   overflow: hidden;
 }
+
+/* ==========================================================================
+   Universal Executive Print & PDF Report Stylesheet
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 12mm 15mm;
+    size: auto;
+  }
+
+  /* Force clean white print background and solid black ink */
+  html, body {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #111111 !important;
+    font-size: 11pt !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Hide interactive, navigational, and non-printable chrome */
+  header,
+  footer,
+  aside,
+  nav,
+  .print\:hidden,
+  [aria-label="Main Navigation"],
+  [aria-label="Breadcrumb"],
+  [aria-label="Quick Switcher"],
+  [aria-label="Offline Mode Status"],
+  [role="dialog"],
+  button,
+  .no-print,
+  #calculator-workbench-boundary,
+  .fixed,
+  .sticky {
+    display: none !important;
+  }
+
+  /* Show print-only executive header */
+  .print\:block {
+    display: block !important;
+  }
+  .print\:flex {
+    display: flex !important;
+  }
+
+  /* Expand main container to full printable width */
+  main, .max-w-7xl {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Remove drop shadows and filters that waste printer toner */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+
+  /* Clean cards & tables with crisp subtle borders */
+  .bg-white,
+  .bg-\[var\(--surface\)\],
+  .bg-\[var\(--surface-2\)\] {
+    background-color: transparent !important;
+    border-color: #D1D5DB !important;
+  }
+
+  /* Prevent page breaks inside cards, tables, and KPI tiles */
+  .break-inside-avoid,
+  section,
+  table,
+  tr,
+  .grid > div {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Ensure tables render full width with clean borders */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+  th, td {
+    border: 1px solid #E5E7EB !important;
+    padding: 6px 8px !important;
+    color: #111827 !important;
+  }
+}
