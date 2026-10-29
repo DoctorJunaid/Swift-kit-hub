@@ -10,6 +10,7 @@
     "test:math": "node scripts/verify-math.mjs",
     "test:roas": "node scripts/verify-roas-engine.mjs",
     "test:input": "node --experimental-websocket scripts/verify-input-browser.mjs",
+    "test:pwa": "node scripts/verify-pwa-health.mjs",
     "audit:seo": "node scripts/audit-seo.mjs"
   },
   "dependencies": {

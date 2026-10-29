@@ -21,76 +21,77 @@ import { BentoSeoSection } from './components/calculator/BentoSeoSection';
 import { HomePage } from './components/pages/HomePage';
 import { CategoryHubPage } from './components/pages/CategoryHubPage';
 import { ComingSoonToolPage } from './components/common/ComingSoonToolPage';
-import { ComparePlatformFeesPage } from './components/pages/ComparePlatformFeesPage';
-import { ProductMarginCalculatorPage } from './components/pages/ProductMarginCalculatorPage';
-import { MetaAdsProfitCalculatorPage } from './components/pages/MetaAdsProfitCalculatorPage';
-import { CpmCpcCtrCalculatorPage } from './components/pages/CpmCpcCtrCalculatorPage';
-import { BreakEvenCalculatorPage } from './components/pages/BreakEvenCalculatorPage';
-import { RoasCalculatorPage } from './components/pages/RoasCalculatorPage';
-import { CpaCostPerLeadCalculatorPage } from './components/pages/CpaCostPerLeadCalculatorPage';
-import { AdBudgetConversionForecastPage } from './components/pages/AdBudgetConversionForecastPage';
-import { TikTokAdsPerformanceCalculatorPage } from './components/pages/TikTokAdsPerformanceCalculatorPage';
-import { PercentageCalculatorPage } from './components/pages/PercentageCalculatorPage';
-import { DiscountCalculatorPage } from './components/pages/DiscountCalculatorPage';
-import { AgeCalculatorPage } from './components/pages/AgeCalculatorPage';
-import { DateDifferenceCalculatorPage } from './components/pages/DateDifferenceCalculatorPage';
-import { UnitConverterPage } from './components/pages/UnitConverterPage';
-import { TipCalculatorPage } from './components/pages/TipCalculatorPage';
-import { CompoundInterestCalculatorPage } from './components/pages/CompoundInterestCalculatorPage';
-import { SerpPreviewPage } from './components/pages/SerpPreviewPage';
-import { OpenGraphPreviewPage } from './components/pages/OpenGraphPreviewPage';
-import { MetaTagGeneratorPage } from './components/pages/MetaTagGeneratorPage';
-import { SitemapXmlValidatorPage } from './components/pages/SitemapXmlValidatorPage';
-import { RobotsTxtValidatorPage } from './components/pages/RobotsTxtValidatorPage';
-import { MergeSplitPdfPage } from './components/pages/MergeSplitPdfPage';
-import { CompressPdfPage } from './components/pages/CompressPdfPage';
-import { RotateReorderPdfPage } from './components/pages/RotateReorderPdfPage';
-import { ImageToPdfConverterPage } from './components/pages/ImageToPdfConverterPage';
-import { PdfToImagesPage } from './components/pages/PdfToImagesPage';
-import { ShippingCostFeeCalculatorPage } from './components/pages/ShippingCostFeeCalculatorPage';
-import { DiscountSalePriceCalculatorPage } from './components/pages/DiscountSalePriceCalculatorPage';
-import { ImageCompressorPage } from './components/pages/ImageCompressorPage';
-import { SignPdfPage } from './components/pages/SignPdfPage';
-import { SocialMediaResizerPage } from './components/pages/SocialMediaResizerPage';
-import { QrCodeGeneratorPage } from './components/pages/QrCodeGeneratorPage';
-import { WordCounterPage } from './components/pages/WordCounterPage';
-import { JsonFormatterValidatorPage } from './components/pages/JsonFormatterValidatorPage';
-import { PasswordGeneratorPage } from './components/pages/PasswordGeneratorPage';
-import { Base64EncoderDecoderPage } from './components/pages/Base64EncoderDecoderPage';
-import { UuidGeneratorPage } from './components/pages/UuidGeneratorPage';
-import { UrlEncoderDecoderPage } from './components/pages/UrlEncoderDecoderPage';
-import { ColorCodeConverterPage } from './components/pages/ColorCodeConverterPage';
-import { JwtDecoderPage } from './components/pages/JwtDecoderPage';
-import { TextDiffCheckerPage } from './components/pages/TextDiffCheckerPage';
-import { ImageCropperPage } from './components/pages/ImageCropperPage';
-import { JpgToWebpConverterPage } from './components/pages/JpgToWebpConverterPage';
-import { PngToJpgConverterPage } from './components/pages/PngToJpgConverterPage';
-import { LoremIpsumGeneratorPage } from './components/pages/LoremIpsumGeneratorPage';
-import { RandomNumberGeneratorPage } from './components/pages/RandomNumberGeneratorPage';
-import { DuplicateLineRemoverPage } from './components/pages/DuplicateLineRemoverPage';
-import { WhitespaceCleanerPage } from './components/pages/WhitespaceCleanerPage';
-import { SocialMediaEngagementPage } from './components/pages/SocialMediaEngagementPage';
-import { TikTokEngagementPage } from './components/pages/TikTokEngagementPage';
-import { YouTubeEngagementPage } from './components/pages/YouTubeEngagementPage';
-import { VideoAspectRatioPage } from './components/pages/VideoAspectRatioPage';
-import { CaseConverterPage } from './components/pages/CaseConverterPage';
-import { UnixTimestampConverterPage } from './components/pages/UnixTimestampConverterPage';
-import { UtmLinkBuilderPage } from './components/pages/UtmLinkBuilderPage';
-import { RegexTesterPage } from './components/pages/RegexTesterPage';
-import { CssBoxShadowPage } from './components/pages/CssBoxShadowPage';
-import { CssGradientPage } from './components/pages/CssGradientPage';
-import { CaptionCharacterCounterPage } from './components/pages/CaptionCharacterCounterPage';
-import { UrlSlugGeneratorPage } from './components/pages/UrlSlugGeneratorPage';
-import { ImageResizerPage } from './components/pages/ImageResizerPage';
-import { WebsiteStatusCheckerPage } from './components/pages/WebsiteStatusCheckerPage';
-import { EditPdfOnlinePage } from './components/pages/EditPdfOnlinePage';
-import { ImageSteganographyPage } from './components/pages/ImageSteganographyPage';
-import { EcommerceFormulasGuidePage } from './components/pages/EcommerceFormulasGuidePage';
-import { AboutPage } from './components/pages/AboutPage';
-import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
-import { TermsPage } from './components/pages/TermsPage';
-import { ContactPage } from './components/pages/ContactPage';
-import { ToolsDirectoryPage } from './components/pages/ToolsDirectoryPage';
+// Dynamic Route-Based Code Splitting: Isolates each tool page into its own on-demand chunk
+const ComparePlatformFeesPage = React.lazy(() => import('./components/pages/ComparePlatformFeesPage').then(m => ({ default: m.ComparePlatformFeesPage })));
+const ProductMarginCalculatorPage = React.lazy(() => import('./components/pages/ProductMarginCalculatorPage').then(m => ({ default: m.ProductMarginCalculatorPage })));
+const MetaAdsProfitCalculatorPage = React.lazy(() => import('./components/pages/MetaAdsProfitCalculatorPage').then(m => ({ default: m.MetaAdsProfitCalculatorPage })));
+const CpmCpcCtrCalculatorPage = React.lazy(() => import('./components/pages/CpmCpcCtrCalculatorPage').then(m => ({ default: m.CpmCpcCtrCalculatorPage })));
+const BreakEvenCalculatorPage = React.lazy(() => import('./components/pages/BreakEvenCalculatorPage').then(m => ({ default: m.BreakEvenCalculatorPage })));
+const RoasCalculatorPage = React.lazy(() => import('./components/pages/RoasCalculatorPage').then(m => ({ default: m.RoasCalculatorPage })));
+const CpaCostPerLeadCalculatorPage = React.lazy(() => import('./components/pages/CpaCostPerLeadCalculatorPage').then(m => ({ default: m.CpaCostPerLeadCalculatorPage })));
+const AdBudgetConversionForecastPage = React.lazy(() => import('./components/pages/AdBudgetConversionForecastPage').then(m => ({ default: m.AdBudgetConversionForecastPage })));
+const TikTokAdsPerformanceCalculatorPage = React.lazy(() => import('./components/pages/TikTokAdsPerformanceCalculatorPage').then(m => ({ default: m.TikTokAdsPerformanceCalculatorPage })));
+const PercentageCalculatorPage = React.lazy(() => import('./components/pages/PercentageCalculatorPage').then(m => ({ default: m.PercentageCalculatorPage })));
+const DiscountCalculatorPage = React.lazy(() => import('./components/pages/DiscountCalculatorPage').then(m => ({ default: m.DiscountCalculatorPage })));
+const AgeCalculatorPage = React.lazy(() => import('./components/pages/AgeCalculatorPage').then(m => ({ default: m.AgeCalculatorPage })));
+const DateDifferenceCalculatorPage = React.lazy(() => import('./components/pages/DateDifferenceCalculatorPage').then(m => ({ default: m.DateDifferenceCalculatorPage })));
+const UnitConverterPage = React.lazy(() => import('./components/pages/UnitConverterPage').then(m => ({ default: m.UnitConverterPage })));
+const TipCalculatorPage = React.lazy(() => import('./components/pages/TipCalculatorPage').then(m => ({ default: m.TipCalculatorPage })));
+const CompoundInterestCalculatorPage = React.lazy(() => import('./components/pages/CompoundInterestCalculatorPage').then(m => ({ default: m.CompoundInterestCalculatorPage })));
+const SerpPreviewPage = React.lazy(() => import('./components/pages/SerpPreviewPage').then(m => ({ default: m.SerpPreviewPage })));
+const OpenGraphPreviewPage = React.lazy(() => import('./components/pages/OpenGraphPreviewPage').then(m => ({ default: m.OpenGraphPreviewPage })));
+const MetaTagGeneratorPage = React.lazy(() => import('./components/pages/MetaTagGeneratorPage').then(m => ({ default: m.MetaTagGeneratorPage })));
+const SitemapXmlValidatorPage = React.lazy(() => import('./components/pages/SitemapXmlValidatorPage').then(m => ({ default: m.SitemapXmlValidatorPage })));
+const RobotsTxtValidatorPage = React.lazy(() => import('./components/pages/RobotsTxtValidatorPage').then(m => ({ default: m.RobotsTxtValidatorPage })));
+const MergeSplitPdfPage = React.lazy(() => import('./components/pages/MergeSplitPdfPage').then(m => ({ default: m.MergeSplitPdfPage })));
+const CompressPdfPage = React.lazy(() => import('./components/pages/CompressPdfPage').then(m => ({ default: m.CompressPdfPage })));
+const RotateReorderPdfPage = React.lazy(() => import('./components/pages/RotateReorderPdfPage').then(m => ({ default: m.RotateReorderPdfPage })));
+const ImageToPdfConverterPage = React.lazy(() => import('./components/pages/ImageToPdfConverterPage').then(m => ({ default: m.ImageToPdfConverterPage })));
+const PdfToImagesPage = React.lazy(() => import('./components/pages/PdfToImagesPage').then(m => ({ default: m.PdfToImagesPage })));
+const ShippingCostFeeCalculatorPage = React.lazy(() => import('./components/pages/ShippingCostFeeCalculatorPage').then(m => ({ default: m.ShippingCostFeeCalculatorPage })));
+const DiscountSalePriceCalculatorPage = React.lazy(() => import('./components/pages/DiscountSalePriceCalculatorPage').then(m => ({ default: m.DiscountSalePriceCalculatorPage })));
+const ImageCompressorPage = React.lazy(() => import('./components/pages/ImageCompressorPage').then(m => ({ default: m.ImageCompressorPage })));
+const SignPdfPage = React.lazy(() => import('./components/pages/SignPdfPage').then(m => ({ default: m.SignPdfPage })));
+const SocialMediaResizerPage = React.lazy(() => import('./components/pages/SocialMediaResizerPage').then(m => ({ default: m.SocialMediaResizerPage })));
+const QrCodeGeneratorPage = React.lazy(() => import('./components/pages/QrCodeGeneratorPage').then(m => ({ default: m.QrCodeGeneratorPage })));
+const WordCounterPage = React.lazy(() => import('./components/pages/WordCounterPage').then(m => ({ default: m.WordCounterPage })));
+const JsonFormatterValidatorPage = React.lazy(() => import('./components/pages/JsonFormatterValidatorPage').then(m => ({ default: m.JsonFormatterValidatorPage })));
+const PasswordGeneratorPage = React.lazy(() => import('./components/pages/PasswordGeneratorPage').then(m => ({ default: m.PasswordGeneratorPage })));
+const Base64EncoderDecoderPage = React.lazy(() => import('./components/pages/Base64EncoderDecoderPage').then(m => ({ default: m.Base64EncoderDecoderPage })));
+const UuidGeneratorPage = React.lazy(() => import('./components/pages/UuidGeneratorPage').then(m => ({ default: m.UuidGeneratorPage })));
+const UrlEncoderDecoderPage = React.lazy(() => import('./components/pages/UrlEncoderDecoderPage').then(m => ({ default: m.UrlEncoderDecoderPage })));
+const ColorCodeConverterPage = React.lazy(() => import('./components/pages/ColorCodeConverterPage').then(m => ({ default: m.ColorCodeConverterPage })));
+const JwtDecoderPage = React.lazy(() => import('./components/pages/JwtDecoderPage').then(m => ({ default: m.JwtDecoderPage })));
+const TextDiffCheckerPage = React.lazy(() => import('./components/pages/TextDiffCheckerPage').then(m => ({ default: m.TextDiffCheckerPage })));
+const ImageCropperPage = React.lazy(() => import('./components/pages/ImageCropperPage').then(m => ({ default: m.ImageCropperPage })));
+const JpgToWebpConverterPage = React.lazy(() => import('./components/pages/JpgToWebpConverterPage').then(m => ({ default: m.JpgToWebpConverterPage })));
+const PngToJpgConverterPage = React.lazy(() => import('./components/pages/PngToJpgConverterPage').then(m => ({ default: m.PngToJpgConverterPage })));
+const LoremIpsumGeneratorPage = React.lazy(() => import('./components/pages/LoremIpsumGeneratorPage').then(m => ({ default: m.LoremIpsumGeneratorPage })));
+const RandomNumberGeneratorPage = React.lazy(() => import('./components/pages/RandomNumberGeneratorPage').then(m => ({ default: m.RandomNumberGeneratorPage })));
+const DuplicateLineRemoverPage = React.lazy(() => import('./components/pages/DuplicateLineRemoverPage').then(m => ({ default: m.DuplicateLineRemoverPage })));
+const WhitespaceCleanerPage = React.lazy(() => import('./components/pages/WhitespaceCleanerPage').then(m => ({ default: m.WhitespaceCleanerPage })));
+const SocialMediaEngagementPage = React.lazy(() => import('./components/pages/SocialMediaEngagementPage').then(m => ({ default: m.SocialMediaEngagementPage })));
+const TikTokEngagementPage = React.lazy(() => import('./components/pages/TikTokEngagementPage').then(m => ({ default: m.TikTokEngagementPage })));
+const YouTubeEngagementPage = React.lazy(() => import('./components/pages/YouTubeEngagementPage').then(m => ({ default: m.YouTubeEngagementPage })));
+const VideoAspectRatioPage = React.lazy(() => import('./components/pages/VideoAspectRatioPage').then(m => ({ default: m.VideoAspectRatioPage })));
+const CaseConverterPage = React.lazy(() => import('./components/pages/CaseConverterPage').then(m => ({ default: m.CaseConverterPage })));
+const UnixTimestampConverterPage = React.lazy(() => import('./components/pages/UnixTimestampConverterPage').then(m => ({ default: m.UnixTimestampConverterPage })));
+const UtmLinkBuilderPage = React.lazy(() => import('./components/pages/UtmLinkBuilderPage').then(m => ({ default: m.UtmLinkBuilderPage })));
+const RegexTesterPage = React.lazy(() => import('./components/pages/RegexTesterPage').then(m => ({ default: m.RegexTesterPage })));
+const CssBoxShadowPage = React.lazy(() => import('./components/pages/CssBoxShadowPage').then(m => ({ default: m.CssBoxShadowPage })));
+const CssGradientPage = React.lazy(() => import('./components/pages/CssGradientPage').then(m => ({ default: m.CssGradientPage })));
+const CaptionCharacterCounterPage = React.lazy(() => import('./components/pages/CaptionCharacterCounterPage').then(m => ({ default: m.CaptionCharacterCounterPage })));
+const UrlSlugGeneratorPage = React.lazy(() => import('./components/pages/UrlSlugGeneratorPage').then(m => ({ default: m.UrlSlugGeneratorPage })));
+const ImageResizerPage = React.lazy(() => import('./components/pages/ImageResizerPage').then(m => ({ default: m.ImageResizerPage })));
+const WebsiteStatusCheckerPage = React.lazy(() => import('./components/pages/WebsiteStatusCheckerPage').then(m => ({ default: m.WebsiteStatusCheckerPage })));
+const EditPdfOnlinePage = React.lazy(() => import('./components/pages/EditPdfOnlinePage').then(m => ({ default: m.EditPdfOnlinePage })));
+const ImageSteganographyPage = React.lazy(() => import('./components/pages/ImageSteganographyPage').then(m => ({ default: m.ImageSteganographyPage })));
+const EcommerceFormulasGuidePage = React.lazy(() => import('./components/pages/EcommerceFormulasGuidePage').then(m => ({ default: m.EcommerceFormulasGuidePage })));
+const AboutPage = React.lazy(() => import('./components/pages/AboutPage').then(m => ({ default: m.AboutPage })));
+const PrivacyPolicyPage = React.lazy(() => import('./components/pages/PrivacyPolicyPage').then(m => ({ default: m.PrivacyPolicyPage })));
+const TermsPage = React.lazy(() => import('./components/pages/TermsPage').then(m => ({ default: m.TermsPage })));
+const ContactPage = React.lazy(() => import('./components/pages/ContactPage').then(m => ({ default: m.ContactPage })));
+const ToolsDirectoryPage = React.lazy(() => import('./components/pages/ToolsDirectoryPage').then(m => ({ default: m.ToolsDirectoryPage })));
 import {
   BottomTabBar,
   CategoryBottomSheet,
@@ -102,6 +103,16 @@ import { syncDocumentHeadForPath } from './utils/seoSchema';
 
 const THEME_STORAGE_KEY = 'swiftkithub_theme_v1';
 const CURRENCY_STORAGE_KEY = 'swiftkithub_currency_v1';
+
+const WorkbenchSkeleton: React.FC = () => (
+  <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full animate-pulse" aria-hidden="true">
+    <div className="h-8 bg-slate-200/60 rounded-xl w-64 mb-4" />
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div className="lg:col-span-5 h-[420px] bg-slate-100/80 rounded-2xl border border-slate-200/50" />
+      <div className="lg:col-span-7 h-[420px] bg-slate-100/80 rounded-2xl border border-slate-200/50" />
+    </div>
+  </main>
+);
 
 export const App: React.FC = () => {
   const [currentPath, setCurrentPath] = useState<string>(() => {
@@ -469,7 +480,9 @@ export const App: React.FC = () => {
             onOpenCategorySheet={handleOpenCategorySheet}
           />
         </main>
-      ) : activeRoute.slug === 'roas-calculator' ? (
+      ) : (
+        <React.Suspense fallback={<WorkbenchSkeleton />}>
+          {activeRoute.slug === 'roas-calculator' ? (
         <main className="flex-1 w-full">
           <RoasCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
@@ -748,6 +761,8 @@ export const App: React.FC = () => {
             <ContactPage route={activeRoute} currencySymbol={activeSymbol} />
           ) : null}
         </main>
+          )}
+        </React.Suspense>
       )}
 
       <Footer />
