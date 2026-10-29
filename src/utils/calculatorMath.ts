@@ -626,6 +626,99 @@ export function simulateMonthlyScale(
   };
 }
 
+export interface TargetProfitSimulationOutputs {
+  targetMonthlyProfit: number;
+  requiredOrders: number;
+  requiredDailyOrders: number;
+  requiredMonthlySpend: number;
+  requiredDailySpend: number;
+  projectedGrossRevenue: number;
+  projectedNetProfit: number;
+  projectedNetMarginPercent: number;
+  impliedRoas: number | null;
+  impliedPoas: number | null;
+  isAchievable: boolean;
+  unachievableReason?: string;
+}
+
+export function simulateTargetProfitScale(
+  targetMonthlyProfit: number,
+  grossRevenuePerOrder: number,
+  contributionMarginPerOrder: number,
+  effectiveCpa: number
+): TargetProfitSimulationOutputs {
+  const targetProfit = Math.max(0, targetMonthlyProfit);
+  const aov = Math.max(0.01, grossRevenuePerOrder);
+  const cpa = Math.max(0, effectiveCpa);
+  const netProfitPerOrder = Number((contributionMarginPerOrder - cpa).toFixed(4));
+
+  if (contributionMarginPerOrder <= 0) {
+    return {
+      targetMonthlyProfit: targetProfit,
+      requiredOrders: 0,
+      requiredDailyOrders: 0,
+      requiredMonthlySpend: 0,
+      requiredDailySpend: 0,
+      projectedGrossRevenue: 0,
+      projectedNetProfit: 0,
+      projectedNetMarginPercent: 0,
+      impliedRoas: null,
+      impliedPoas: null,
+      isAchievable: false,
+      unachievableReason: 'Pre-ad contribution margin is zero or negative. Unit economics are structurally unprofitable.',
+    };
+  }
+
+  if (netProfitPerOrder <= 0) {
+    return {
+      targetMonthlyProfit: targetProfit,
+      requiredOrders: 0,
+      requiredDailyOrders: 0,
+      requiredMonthlySpend: 0,
+      requiredDailySpend: 0,
+      projectedGrossRevenue: 0,
+      projectedNetProfit: 0,
+      projectedNetMarginPercent: 0,
+      impliedRoas: null,
+      impliedPoas: null,
+      isAchievable: false,
+      unachievableReason:
+        Math.abs(netProfitPerOrder) < 0.01
+          ? 'Unit economics are at exact break-even ($0 profit/order). Scaling ad spend will not generate net profit.'
+          : `Campaign is generating a net cash loss of -$${Math.abs(netProfitPerOrder).toFixed(2)} per order. Lower CPA below $${contributionMarginPerOrder.toFixed(2)} before setting profit goals.`,
+    };
+  }
+
+  // Required whole customer orders to hit or exceed target profit
+  const requiredOrders = Math.ceil(targetProfit / netProfitPerOrder);
+  const requiredDailyOrders = round2(requiredOrders / 30);
+  const requiredMonthlySpend = round2(requiredOrders * cpa);
+  const requiredDailySpend = round2(requiredMonthlySpend / 30);
+  const projectedGrossRevenue = round2(requiredOrders * aov);
+  const rawGrossProfitBeforeAds = Number((requiredOrders * contributionMarginPerOrder).toFixed(4));
+  const rawNetProfit = Number((rawGrossProfitBeforeAds - requiredMonthlySpend).toFixed(4));
+  const projectedNetProfit = round2(rawNetProfit);
+  const projectedNetMarginPercent = projectedGrossRevenue > 0
+    ? round2((projectedNetProfit / projectedGrossRevenue) * 100)
+    : 0;
+  const impliedRoas = requiredMonthlySpend > 0 ? round2(projectedGrossRevenue / requiredMonthlySpend) : null;
+  const impliedPoas = requiredMonthlySpend > 0 ? round2(rawGrossProfitBeforeAds / requiredMonthlySpend) : null;
+
+  return {
+    targetMonthlyProfit: targetProfit,
+    requiredOrders,
+    requiredDailyOrders,
+    requiredMonthlySpend,
+    requiredDailySpend,
+    projectedGrossRevenue,
+    projectedNetProfit,
+    projectedNetMarginPercent,
+    impliedRoas,
+    impliedPoas,
+    isAchievable: true,
+  };
+}
+
 /**
  * Ad Campaign Traffic Light Rule
  * Actionable decision guidance based on live Meta / TikTok CPA vs Kill Point CPA

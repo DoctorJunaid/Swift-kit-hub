@@ -38,6 +38,7 @@ assert(fixture.currentPoas === 0.88, 'Fixture: POAS == 0.88x', `got ${fixture.cu
 assert(fixture.targetCpa === 22.60, 'Fixture: Target CPA == $22.60', `got ${fixture.targetCpa}`);
 assert(fixture.targetRoas === 2.43, 'Fixture: Target ROAS == 2.43x', `got ${fixture.targetRoas}`);
 assert(fixture.netMarginPercent === -8.00, 'Fixture: Net margin percent == -8.00%', `got ${fixture.netMarginPercent}`);
+assert(fixture.marketingRoiPercent === -11.58, 'Fixture: Marketing ROI == -11.58%', `got ${fixture.marketingRoiPercent}`);
 assert(fixture.profitStatus === 'loss', 'Fixture: Profit status == loss', `got ${fixture.profitStatus}`);
 
 // 2. Target CPA & Zero $NaN Verification
@@ -53,6 +54,7 @@ const zeroCpa = computeRoasDerived({
 });
 assert(zeroCpa.currentRoas === null, 'Zero CPA: currentRoas is null (not Infinity)');
 assert(zeroCpa.currentPoas === null, 'Zero CPA: currentPoas is null (not Infinity)');
+assert(zeroCpa.marketingRoiPercent === null, 'Zero CPA: marketingRoiPercent is null');
 assert(formatMultiplierSafe(zeroCpa.currentRoas) === '—', 'Zero CPA renders as "—" without NaN/Infinity');
 
 // 4. Edge Case: Zero AOV

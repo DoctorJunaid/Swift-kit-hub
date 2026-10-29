@@ -7,7 +7,7 @@ interface ResultHeroProps {
 }
 
 export const ResultHero: React.FC<ResultHeroProps> = ({ derived, currencySymbol = '$' }) => {
-  const { netProfitPerOrder, netMarginPercent, currentPoas, profitStatusLabel } = derived;
+  const { netProfitPerOrder, netMarginPercent, currentPoas, marketingRoiPercent, profitStatusLabel } = derived;
 
   const isLoss = netProfitPerOrder < -0.05;
   const isBreakEven = Math.abs(netProfitPerOrder) <= 0.05;
@@ -24,6 +24,9 @@ export const ResultHero: React.FC<ResultHeroProps> = ({ derived, currencySymbol 
   const formattedProfit = formatCurrencySafe(netProfitPerOrder, currencySymbol);
   const formattedMargin = formatPercentSafe(netMarginPercent);
   const formattedPoas = formatMultiplierSafe(currentPoas);
+  const formattedRoi = marketingRoiPercent !== null
+    ? `${marketingRoiPercent > 0 ? '+' : ''}${marketingRoiPercent.toFixed(1)}%`
+    : '—';
 
   return (
     <div className="w-full pb-4 mb-4 border-b border-[var(--line)] text-left">
@@ -51,6 +54,10 @@ export const ResultHero: React.FC<ResultHeroProps> = ({ derived, currencySymbol 
         <span className="font-bold text-[var(--ink)]">{formattedMargin} Net Margin</span>
         <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
         <span className="font-bold text-[var(--ink)]">{formattedPoas} POAS</span>
+        <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
+        <span className={`font-bold ${marketingRoiPercent !== null && marketingRoiPercent >= 0 ? 'text-[#12B76A]' : 'text-[#F04438]'}`}>
+          {formattedRoi} Mktg ROI
+        </span>
         <span className="text-[var(--ink-3)]" aria-hidden="true">•</span>
         <span className={`font-semibold ${currentPoas !== null && currentPoas >= 1.0 ? 'text-[#12B76A]' : 'text-[#F04438]'}`}>
           {currentPoas !== null && currentPoas >= 1.0 ? 'Cash Accretive' : 'Cash Dilutive'}

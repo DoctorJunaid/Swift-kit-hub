@@ -233,8 +233,9 @@ export function computeRoasDerived(inputs) {
   const netProfitPerOrder = r2(contributionMargin - cpa);
   const netMarginPercent = aov > 0 ? r2((netProfitPerOrder / aov) * 100) : null;
 
-  // 7. True POAS
+  // 7. True POAS & Marketing ROI %
   const currentPoas = cpa > 0 ? r2(contributionMargin / cpa) : null;
+  const marketingRoiPercent = cpa > 0 ? r2((netProfitPerOrder / cpa) * 100) : null;
 
   // 8. Profit Status
   let profitStatus = 'loss';
@@ -301,6 +302,7 @@ export function computeRoasDerived(inputs) {
     netProfitPerOrder,
     netMarginPercent,
     currentPoas,
+    marketingRoiPercent,
     profitStatus,
     profitStatusLabel,
     targetNetProfitPerUnit,

@@ -63,6 +63,7 @@ export interface RoasDerivedOutputs {
   netProfitPerOrder: number;
   netMarginPercent: number | null;
   currentPoas: number | null;
+  marketingRoiPercent: number | null;
   profitStatus: 'profitable' | 'warning' | 'loss';
   profitStatusLabel: string;
   targetNetProfitPerUnit: number;
@@ -310,8 +311,9 @@ export function computeRoasDerived(inputs: RoasInputs): RoasDerivedOutputs {
   const netProfitPerOrder = r2(contributionMargin - cpa);
   const netMarginPercent = aov > 0 ? r2((netProfitPerOrder / aov) * 100) : null;
 
-  // 7. True POAS
+  // 7. True POAS & Marketing ROI %
   const currentPoas = cpa > 0 ? r2(contributionMargin / cpa) : null;
+  const marketingRoiPercent = cpa > 0 ? r2((netProfitPerOrder / cpa) * 100) : null;
 
   // 8. Profit Status
   let profitStatus: 'profitable' | 'warning' | 'loss' = 'loss';
@@ -378,6 +380,7 @@ export function computeRoasDerived(inputs: RoasInputs): RoasDerivedOutputs {
     netProfitPerOrder,
     netMarginPercent,
     currentPoas,
+    marketingRoiPercent,
     profitStatus,
     profitStatusLabel,
     targetNetProfitPerUnit,

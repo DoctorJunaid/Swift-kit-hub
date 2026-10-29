@@ -26,6 +26,7 @@ import {
   calculateCompoundInterestMetrics,
   calculateShippingCostMetrics,
   calculateDiscountSalePriceMetrics,
+  simulateTargetProfitScale,
 } from '../src/utils/calculatorMath.js';
 
 
@@ -863,6 +864,19 @@ assert(sale1.discountedGrossProfit === 36.50, 'Sale: Discounted Gross Profit == 
 assert(sale1.profitDifference === -17.00, 'Sale: Profit Reduction == -$17.00', -17.00, sale1.profitDifference);
 assert(sale1.volumeMultiplierRequired === 1.47, 'Sale: Volume Multiplier Required == 1.47x', 1.47, sale1.volumeMultiplierRequired);
 assert(sale1.volumeLiftPercentRequired === 46.58, 'Sale: Volume Lift Percent Required == +46.58%', 46.58, sale1.volumeLiftPercentRequired);
+
+// Test 37: Target Profit Scale Simulation
+const targetProfitSim = simulateTargetProfitScale(5000, 55, 33.605, 15.50);
+assert(targetProfitSim.isAchievable === true, 'Target Profit: Achievable with positive net/order', true, targetProfitSim.isAchievable);
+assert(targetProfitSim.requiredOrders === 277, 'Target Profit: Required Orders == 277', 277, targetProfitSim.requiredOrders);
+assert(targetProfitSim.requiredMonthlySpend === 4293.50, 'Target Profit: Required Monthly Spend == $4,293.50', 4293.50, targetProfitSim.requiredMonthlySpend);
+assert(targetProfitSim.projectedGrossRevenue === 15235.00, 'Target Profit: Projected GMV == $15,235.00', 15235.00, targetProfitSim.projectedGrossRevenue);
+assert(targetProfitSim.projectedNetProfit === 5015.09, 'Target Profit: Projected Net Profit == $5,015.09', 5015.09, targetProfitSim.projectedNetProfit);
+
+// Loss or unachievable scenario:
+const targetProfitLoss = simulateTargetProfitScale(5000, 55, 33.605, 38.00);
+assert(targetProfitLoss.isAchievable === false, 'Target Profit: Unachievable with negative unit net profit', false, targetProfitLoss.isAchievable);
+assert(targetProfitLoss.requiredOrders === 0, 'Target Profit: Zero orders for loss scenario', 0, targetProfitLoss.requiredOrders);
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {
