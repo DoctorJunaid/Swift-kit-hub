@@ -107,8 +107,8 @@ export const SocialMediaResizerPage: React.FC<SocialMediaResizerPageProps> = ({
   // Preset & Sizing state
   const [activePlatform, setActivePlatform] = useState<PlatformKey>('instagram');
   const [activePresetId, setActivePresetId] = useState<string>('ig-portrait');
-  const [customWidth, setCustomWidth] = useState<number>(1080);
-  const [customHeight, setCustomHeight] = useState<number>(1080);
+  const [customWidth, setCustomWidth] = useState<number | string>(1080);
+  const [customHeight, setCustomHeight] = useState<number | string>(1080);
   const [lockAspectRatio, setLockAspectRatio] = useState<boolean>(true);
 
   // Framing & Adjustment state
@@ -133,8 +133,8 @@ export const SocialMediaResizerPage: React.FC<SocialMediaResizerPageProps> = ({
   const getTargetDimensions = useCallback((): { width: number; height: number } => {
     if (activePlatform === 'custom') {
       return {
-        width: Math.max(10, Math.min(8000, customWidth || 1080)),
-        height: Math.max(10, Math.min(8000, customHeight || 1080))
+        width: Math.max(10, Math.min(8000, Number(customWidth) || 1080)),
+        height: Math.max(10, Math.min(8000, Number(customHeight) || 1080))
       };
     }
     const preset = SOCIAL_PRESETS.find(p => p.id === activePresetId);
@@ -629,11 +629,14 @@ export const SocialMediaResizerPage: React.FC<SocialMediaResizerPageProps> = ({
                   type="number"
                   min="50"
                   max="8000"
+                  placeholder="1080"
                   value={customWidth}
                   onChange={(e) => {
-                    const w = parseInt(e.target.value) || 0;
-                    setCustomWidth(w);
-                    if (lockAspectRatio && sourceDimensions) {
+                    let raw = e.target.value;
+                    if (/^0[0-9]/.test(raw)) raw = raw.replace(/^0+/, '') || '0';
+                    setCustomWidth(raw);
+                    const w = parseInt(raw);
+                    if (!isNaN(w) && w > 0 && lockAspectRatio && sourceDimensions) {
                       const ratio = sourceDimensions.height / sourceDimensions.width;
                       setCustomHeight(Math.round(w * ratio));
                     }
@@ -649,11 +652,14 @@ export const SocialMediaResizerPage: React.FC<SocialMediaResizerPageProps> = ({
                   type="number"
                   min="50"
                   max="8000"
+                  placeholder="1080"
                   value={customHeight}
                   onChange={(e) => {
-                    const h = parseInt(e.target.value) || 0;
-                    setCustomHeight(h);
-                    if (lockAspectRatio && sourceDimensions) {
+                    let raw = e.target.value;
+                    if (/^0[0-9]/.test(raw)) raw = raw.replace(/^0+/, '') || '0';
+                    setCustomHeight(raw);
+                    const h = parseInt(raw);
+                    if (!isNaN(h) && h > 0 && lockAspectRatio && sourceDimensions) {
                       const ratio = sourceDimensions.width / sourceDimensions.height;
                       setCustomWidth(Math.round(h * ratio));
                     }

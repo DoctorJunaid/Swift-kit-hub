@@ -18,19 +18,33 @@ const PRESETS = [
 ];
 
 export const YouTubeEngagementPage: React.FC<YouTubeEngagementPageProps> = ({ route }) => {
-  const [views, setViews] = useState<number>(35000);
-  const [subscribers, setSubscribers] = useState<number>(12000);
-  const [likes, setLikes] = useState<number>(2100);
-  const [comments, setComments] = useState<number>(340);
-  const [shares, setShares] = useState<number>(190);
+  const [views, setViews] = useState<number | string>(35000);
+  const [subscribers, setSubscribers] = useState<number | string>(12000);
+  const [likes, setLikes] = useState<number | string>(2100);
+  const [comments, setComments] = useState<number | string>(340);
+  const [shares, setShares] = useState<number | string>(190);
   const [isCopied, setIsCopied] = useState<boolean>(false);
 
+  const handleCleanInput = (setter: (val: number | string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    let raw = e.target.value;
+    if (/^0[0-9]/.test(raw)) {
+      raw = raw.replace(/^0+/, '') || '0';
+    }
+    setter(raw);
+  };
+
   const stats = useMemo(() => {
-    const totalInteractions = likes + comments + shares;
-    const viewER = views > 0 ? (totalInteractions / views) * 100 : 0;
-    const subER = subscribers > 0 ? (totalInteractions / subscribers) * 100 : 0;
-    const likeToViewRatio = views > 0 ? (likes / views) * 100 : 0;
-    const commentToViewRatio = views > 0 ? (comments / views) * 100 : 0;
+    const numViews = Math.max(0, Number(views) || 0);
+    const numSubs = Math.max(0, Number(subscribers) || 0);
+    const numLikes = Math.max(0, Number(likes) || 0);
+    const numComments = Math.max(0, Number(comments) || 0);
+    const numShares = Math.max(0, Number(shares) || 0);
+
+    const totalInteractions = numLikes + numComments + numShares;
+    const viewER = numViews > 0 ? (totalInteractions / numViews) * 100 : 0;
+    const subER = numSubs > 0 ? (totalInteractions / numSubs) * 100 : 0;
+    const likeToViewRatio = numViews > 0 ? (numLikes / numViews) * 100 : 0;
+    const commentToViewRatio = numViews > 0 ? (numComments / numViews) * 100 : 0;
 
     let tier = 'Average';
     let tierColor = 'text-amber-400 border-amber-500/30 bg-amber-500/10';
@@ -44,7 +58,7 @@ export const YouTubeEngagementPage: React.FC<YouTubeEngagementPageProps> = ({ ro
       tier = 'High Performing';
       tierColor = 'text-cyan-400 border-cyan-500/30 bg-cyan-500/10';
       commentary = 'Above average viewer engagement. Highly attractive for brand sponsors and algorithmic momentum.';
-    } else if (viewER < 2.0 && views > 0) {
+    } else if (viewER < 2.0 && numViews > 0) {
       tier = 'Needs Improvement';
       tierColor = 'text-rose-400 border-rose-500/30 bg-rose-500/10';
       commentary = 'Low interaction relative to views. Optimize mid-video verbal calls-to-action (CTAs), pinned questions, and community tab teasers.';
@@ -148,9 +162,9 @@ Calculated privately on SwiftKitHub.com`;
                 type="number"
                 min="0"
                 value={views}
-                onChange={(e) => setViews(Math.max(0, parseInt(e.target.value) || 0))}
+                onChange={handleCleanInput(setViews)}
                 className="w-full bg-slate-950 border border-slate-800 focus:border-red-500 rounded-lg px-3 py-2 text-white font-mono text-sm outline-none transition-colors"
-                placeholder="e.g. 35000"
+                placeholder="0"
               />
             </div>
 
@@ -162,9 +176,9 @@ Calculated privately on SwiftKitHub.com`;
                 type="number"
                 min="0"
                 value={subscribers}
-                onChange={(e) => setSubscribers(Math.max(0, parseInt(e.target.value) || 0))}
+                onChange={handleCleanInput(setSubscribers)}
                 className="w-full bg-slate-950 border border-slate-800 focus:border-red-500 rounded-lg px-3 py-2 text-white font-mono text-sm outline-none transition-colors"
-                placeholder="e.g. 12000"
+                placeholder="0"
               />
             </div>
           </div>
@@ -178,9 +192,9 @@ Calculated privately on SwiftKitHub.com`;
                 type="number"
                 min="0"
                 value={likes}
-                onChange={(e) => setLikes(Math.max(0, parseInt(e.target.value) || 0))}
+                onChange={handleCleanInput(setLikes)}
                 className="w-full bg-slate-950 border border-slate-800 focus:border-cyan-500 rounded-lg px-3 py-2 text-white font-mono text-sm outline-none transition-colors"
-                placeholder="e.g. 2100"
+                placeholder="0"
               />
             </div>
 
@@ -192,9 +206,9 @@ Calculated privately on SwiftKitHub.com`;
                 type="number"
                 min="0"
                 value={comments}
-                onChange={(e) => setComments(Math.max(0, parseInt(e.target.value) || 0))}
+                onChange={handleCleanInput(setComments)}
                 className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-white font-mono text-sm outline-none transition-colors"
-                placeholder="e.g. 340"
+                placeholder="0"
               />
             </div>
 
@@ -206,9 +220,9 @@ Calculated privately on SwiftKitHub.com`;
                 type="number"
                 min="0"
                 value={shares}
-                onChange={(e) => setShares(Math.max(0, parseInt(e.target.value) || 0))}
+                onChange={handleCleanInput(setShares)}
                 className="w-full bg-slate-950 border border-slate-800 focus:border-purple-500 rounded-lg px-3 py-2 text-white font-mono text-sm outline-none transition-colors"
-                placeholder="e.g. 190"
+                placeholder="0"
               />
             </div>
           </div>

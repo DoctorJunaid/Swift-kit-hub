@@ -35,8 +35,8 @@ export const ImageResizerPage: React.FC<ImageResizerPageProps> = ({ route }) => 
   const [images, setImages] = useState<LoadedImage[]>([]);
   const [scaleMode, setScaleMode] = useState<'dimensions' | 'percentage'>('dimensions');
   const [lockAspect, setLockAspect] = useState<boolean>(true);
-  const [targetWidth, setTargetWidth] = useState<number>(1080);
-  const [targetHeight, setTargetHeight] = useState<number>(1080);
+  const [targetWidth, setTargetWidth] = useState<number | string>(1080);
+  const [targetHeight, setTargetHeight] = useState<number | string>(1080);
   const [scalePercentage, setScalePercentage] = useState<number>(50);
   const [outputFormat, setOutputFormat] = useState<'image/jpeg' | 'image/png' | 'image/webp'>('image/webp');
   const [quality, setQuality] = useState<number>(0.9);
@@ -55,6 +55,8 @@ export const ImageResizerPage: React.FC<ImageResizerPageProps> = ({ route }) => 
         img.onload = () => {
           const w = img.naturalWidth;
           const h = img.naturalHeight;
+          const numTW = typeof targetWidth === 'number' ? targetWidth : parseInt(targetWidth) || w;
+          const numTH = typeof targetHeight === 'number' ? targetHeight : parseInt(targetHeight) || h;
           setImages((prev) => [
             ...prev,
             {
@@ -63,8 +65,8 @@ export const ImageResizerPage: React.FC<ImageResizerPageProps> = ({ route }) => 
               originalWidth: w,
               originalHeight: h,
               originalSize: file.size,
-              targetWidth: targetWidth || w,
-              targetHeight: lockAspect && targetWidth ? Math.round((targetWidth * h) / w) : (targetHeight || h),
+              targetWidth: numTW,
+              targetHeight: lockAspect && numTW ? Math.round((numTW * h) / w) : numTH,
               src: event.target?.result as string,
             },
           ]);
@@ -75,17 +77,23 @@ export const ImageResizerPage: React.FC<ImageResizerPageProps> = ({ route }) => 
     });
   };
 
-  const handleWidthChange = (w: number) => {
-    setTargetWidth(w);
-    if (lockAspect && images.length > 0 && images[0].originalWidth > 0) {
+  const handleWidthChange = (valStr: string) => {
+    let raw = valStr;
+    if (/^0[0-9]/.test(raw)) raw = raw.replace(/^0+/, '') || '0';
+    setTargetWidth(raw);
+    const w = parseInt(raw);
+    if (!isNaN(w) && w > 0 && lockAspect && images.length > 0 && images[0].originalWidth > 0) {
       const ratio = images[0].originalHeight / images[0].originalWidth;
       setTargetHeight(Math.round(w * ratio));
     }
   };
 
-  const handleHeightChange = (h: number) => {
-    setTargetHeight(h);
-    if (lockAspect && images.length > 0 && images[0].originalHeight > 0) {
+  const handleHeightChange = (valStr: string) => {
+    let raw = valStr;
+    if (/^0[0-9]/.test(raw)) raw = raw.replace(/^0+/, '') || '0';
+    setTargetHeight(raw);
+    const h = parseInt(raw);
+    if (!isNaN(h) && h > 0 && lockAspect && images.length > 0 && images[0].originalHeight > 0) {
       const ratio = images[0].originalWidth / images[0].originalHeight;
       setTargetWidth(Math.round(h * ratio));
     }
@@ -95,13 +103,16 @@ export const ImageResizerPage: React.FC<ImageResizerPageProps> = ({ route }) => 
     if (images.length === 0) return;
     setIsProcessing(true);
 
+    const numTargetW = typeof targetWidth === 'number' ? targetWidth : parseInt(targetWidth) || 1080;
+    const numTargetH = typeof targetHeight === 'number' ? targetHeight : parseInt(targetHeight) || 1080;
+
     const updated = await Promise.all(
       images.map(async (imgItem) => {
         return new Promise<LoadedImage>((resolve) => {
           const img = new window.Image();
           img.onload = () => {
-            let finalW = targetWidth;
-            let finalH = targetHeight;
+            let finalW = numTargetW;
+            let finalH = numTargetH;
 
             if (scaleMode === 'percentage') {
               finalW = Math.round((imgItem.originalWidth * scalePercentage) / 100);
@@ -271,8 +282,9 @@ export const ImageResizerPage: React.FC<ImageResizerPageProps> = ({ route }) => 
                     <input
                       type="number"
                       min="1"
+                      placeholder="1080"
                       value={targetWidth}
-                      onChange={(e) => handleWidthChange(Math.max(1, parseInt(e.target.value) || 1))}
+                      onChange={(e) => handleWidthChange(e.target.value)}
                       className="w-full bg-slate-900 border border-slate-800 focus:border-amber-400 rounded px-3 py-2 text-white font-mono"
                     />
                   </div>
@@ -281,8 +293,9 @@ export const ImageResizerPage: React.FC<ImageResizerPageProps> = ({ route }) => 
                     <input
                       type="number"
                       min="1"
+                      placeholder="1080"
                       value={targetHeight}
-                      onChange={(e) => handleHeightChange(Math.max(1, parseInt(e.target.value) || 1))}
+                      onChange={(e) => handleHeightChange(e.target.value)}
                       className="w-full bg-slate-900 border border-slate-800 focus:border-amber-400 rounded px-3 py-2 text-white font-mono"
                     />
                   </div>

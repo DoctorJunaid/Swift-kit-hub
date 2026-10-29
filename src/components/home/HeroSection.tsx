@@ -471,8 +471,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   type="number"
                   step="0.01"
                   min="0"
+                  placeholder="0.00"
                   value={priceStr}
-                  onChange={(e) => setPriceStr(e.target.value)}
+                  onChange={(e) => {
+                    let v = e.target.value;
+                    if (/^0[0-9]/.test(v)) v = v.replace(/^0+/, '') || '0';
+                    setPriceStr(v);
+                  }}
                   className="w-full h-11 pl-7 pr-2.5 rounded-[12px] bg-[var(--surface-2)] border border-[var(--line)] font-mono text-sm font-bold text-[var(--ink)] tabular-nums focus:bg-[var(--surface)] focus:outline-none"
                 />
               </div>
@@ -495,8 +500,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   type="number"
                   step="0.01"
                   min="0"
+                  placeholder="0.00"
                   value={cogsStr}
-                  onChange={(e) => setCogsStr(e.target.value)}
+                  onChange={(e) => {
+                    let v = e.target.value;
+                    if (/^0[0-9]/.test(v)) v = v.replace(/^0+/, '') || '0';
+                    setCogsStr(v);
+                  }}
                   className="w-full h-11 pl-7 pr-2.5 rounded-[12px] bg-[var(--surface-2)] border border-[var(--line)] font-mono text-sm font-bold text-[var(--ink)] tabular-nums focus:bg-[var(--surface)] focus:outline-none"
                 />
               </div>
@@ -517,8 +527,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   step="0.1"
                   min="0"
                   max="95"
+                  placeholder="0.0"
                   value={feePctStr}
-                  onChange={(e) => setFeePctStr(e.target.value)}
+                  onChange={(e) => {
+                    let v = e.target.value;
+                    if (/^0[0-9]/.test(v)) v = v.replace(/^0+/, '') || '0';
+                    setFeePctStr(v);
+                  }}
                   className="w-full h-11 pl-2.5 pr-6 rounded-[12px] bg-[var(--surface-2)] border border-[var(--line)] font-mono text-sm font-bold text-[var(--ink)] tabular-nums focus:bg-[var(--surface)] focus:outline-none"
                 />
                 <span className="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-[var(--ink-3)]">

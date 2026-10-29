@@ -742,6 +742,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
   // Undo / Redo History Stack (Desktop-Grade History Tracking)
   const [history, setHistory] = useState<DetectedTextBlock[][]>([]);
   const [historyIndex, setHistoryIndex] = useState<number>(-1);
+  const [fontSizeDraft, setFontSizeDraft] = useState<string | null>(null);
 
   const pushHistory = useCallback(
     (blocks: DetectedTextBlock[]) => {
@@ -2158,14 +2159,31 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
                 </button>
                 <input
                   type="number"
+                  min="4"
+                  max="144"
                   disabled={!selectedBlock}
-                  value={selectedBlock ? Math.round(selectedBlock.fontSize) : 12}
+                  value={fontSizeDraft !== null ? fontSizeDraft : (selectedBlock ? Math.round(selectedBlock.fontSize) : 12)}
+                  onFocus={() => {
+                    if (selectedBlock) {
+                      setFontSizeDraft(Math.round(selectedBlock.fontSize).toString());
+                    }
+                  }}
                   onChange={(e) => {
-                    if (!selectedBlock) return;
-                    const val = parseFloat(e.target.value);
-                    if (!isNaN(val) && val >= 4 && val <= 144) {
+                    let v = e.target.value;
+                    if (/^0[0-9]/.test(v)) v = v.replace(/^0+/, '') || '0';
+                    setFontSizeDraft(v);
+                    const val = parseFloat(v);
+                    if (!isNaN(val) && val >= 4 && val <= 144 && selectedBlock) {
                       updateTextBlock(selectedBlock.id, { fontSize: val });
                     }
+                  }}
+                  onBlur={() => {
+                    if (fontSizeDraft !== null && selectedBlock) {
+                      const val = parseFloat(fontSizeDraft);
+                      const finalSize = !isNaN(val) ? Math.min(144, Math.max(4, val)) : 12;
+                      updateTextBlock(selectedBlock.id, { fontSize: finalSize });
+                    }
+                    setFontSizeDraft(null);
                   }}
                   className="w-10 text-center text-xs font-semibold text-[#1D1D1F] tabular-nums bg-transparent border-0 focus:outline-none p-0 disabled:opacity-40"
                   title="Font Size (pt)"

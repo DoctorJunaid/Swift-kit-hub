@@ -14,6 +14,7 @@
     "test:a11y": "node scripts/verify-palette-a11y.mjs",
     "test:vault": "node scripts/verify-scenario-vault.mjs",
     "test:deeplinks": "node scripts/verify-scenario-deeplinks.mjs",
+    "test:zero-input": "node scripts/verify-zero-input-ux.mjs",
     "audit:seo": "node scripts/audit-seo.mjs"
   },
   "dependencies": {

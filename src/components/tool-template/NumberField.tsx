@@ -47,7 +47,14 @@ export const NumberField: React.FC<NumberFieldProps> = ({
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const raw = e.target.value;
+    let raw = e.target.value;
+    // Strip redundant leading zero when typing digits (e.g. "05" -> "5", "-05" -> "-5")
+    // Preserves decimals like "0.", "0.0", "0.5" intact
+    if (/^0[0-9]/.test(raw)) {
+      raw = raw.replace(/^0+/, '') || '0';
+    } else if (/^-0[0-9]/.test(raw)) {
+      raw = '-' + raw.replace(/^-0+/, '');
+    }
     setText(raw);
     const num = parseCleanNumber(raw);
     onChange(num);
@@ -55,6 +62,12 @@ export const NumberField: React.FC<NumberFieldProps> = ({
 
   const handleBlur = () => {
     setIsFocused(false);
+    if (text.trim() === '' || text === '-') {
+      const fallback = min !== undefined ? min : 0;
+      setText(fallback.toString());
+      onChange(fallback);
+      return;
+    }
     let num = parseCleanNumber(text);
     if (min !== undefined && num < min) num = min;
     if (max !== undefined && num > max) num = max;
@@ -120,6 +133,7 @@ export const NumberField: React.FC<NumberFieldProps> = ({
           inputMode="decimal"
           enterKeyHint="next"
           value={text}
+          placeholder="0"
           onChange={handleInputChange}
           onFocus={handleFocus}
           onBlur={handleBlur}

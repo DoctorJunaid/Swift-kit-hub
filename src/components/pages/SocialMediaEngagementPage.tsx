@@ -29,17 +29,32 @@ export const SocialMediaEngagementPage: React.FC<SocialMediaEngagementPageProps>
 }) => {
   const { isHeaderHidden } = useStickyHudScroll();
 
-  const [followers, setFollowers] = useState<number>(25000);
-  const [reach, setReach] = useState<number>(40000);
-  const [likes, setLikes] = useState<number>(1250);
-  const [comments, setComments] = useState<number>(180);
-  const [shares, setShares] = useState<number>(240);
-  const [saves, setSaves] = useState<number>(310);
+  const [followers, setFollowers] = useState<number | string>(25000);
+  const [reach, setReach] = useState<number | string>(40000);
+  const [likes, setLikes] = useState<number | string>(1250);
+  const [comments, setComments] = useState<number | string>(180);
+  const [shares, setShares] = useState<number | string>(240);
+  const [saves, setSaves] = useState<number | string>(310);
+
+  const handleCleanInput = (setter: (val: number | string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    let raw = e.target.value;
+    if (/^0[0-9]/.test(raw)) {
+      raw = raw.replace(/^0+/, '') || '0';
+    }
+    setter(raw);
+  };
 
   const metrics = useMemo(() => {
-    const totalInteractions = likes + comments + shares + saves;
-    const erFollowers = followers > 0 ? (totalInteractions / followers) * 100 : 0;
-    const erReach = reach > 0 ? (totalInteractions / reach) * 100 : 0;
+    const numFollowers = Math.max(0, Number(followers) || 0);
+    const numReach = Math.max(0, Number(reach) || 0);
+    const numLikes = Math.max(0, Number(likes) || 0);
+    const numComments = Math.max(0, Number(comments) || 0);
+    const numShares = Math.max(0, Number(shares) || 0);
+    const numSaves = Math.max(0, Number(saves) || 0);
+
+    const totalInteractions = numLikes + numComments + numShares + numSaves;
+    const erFollowers = numFollowers > 0 ? (totalInteractions / numFollowers) * 100 : 0;
+    const erReach = numReach > 0 ? (totalInteractions / numReach) * 100 : 0;
 
     let grade = 'Average';
     let gradeColor = 'text-amber-500';
@@ -118,8 +133,10 @@ export const SocialMediaEngagementPage: React.FC<SocialMediaEngagementPageProps>
             <label className="text-xs font-bold text-[var(--ink)]">Total Followers / Subscribers</label>
             <input
               type="number"
+              min="0"
+              placeholder="0"
               value={followers}
-              onChange={(e) => setFollowers(Number(e.target.value))}
+              onChange={handleCleanInput(setFollowers)}
               className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono font-bold text-[var(--ink)]"
             />
           </div>
@@ -128,8 +145,10 @@ export const SocialMediaEngagementPage: React.FC<SocialMediaEngagementPageProps>
             <label className="text-xs font-bold text-[var(--ink)]">Post Reach / Impressions</label>
             <input
               type="number"
+              min="0"
+              placeholder="0"
               value={reach}
-              onChange={(e) => setReach(Number(e.target.value))}
+              onChange={handleCleanInput(setReach)}
               className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono font-bold text-[var(--ink)]"
             />
           </div>
@@ -150,8 +169,10 @@ export const SocialMediaEngagementPage: React.FC<SocialMediaEngagementPageProps>
             </label>
             <input
               type="number"
+              min="0"
+              placeholder="0"
               value={likes}
-              onChange={(e) => setLikes(Number(e.target.value))}
+              onChange={handleCleanInput(setLikes)}
               className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono font-bold text-[var(--ink)]"
             />
           </div>
@@ -162,8 +183,10 @@ export const SocialMediaEngagementPage: React.FC<SocialMediaEngagementPageProps>
             </label>
             <input
               type="number"
+              min="0"
+              placeholder="0"
               value={comments}
-              onChange={(e) => setComments(Number(e.target.value))}
+              onChange={handleCleanInput(setComments)}
               className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono font-bold text-[var(--ink)]"
             />
           </div>
@@ -174,8 +197,10 @@ export const SocialMediaEngagementPage: React.FC<SocialMediaEngagementPageProps>
             </label>
             <input
               type="number"
+              min="0"
+              placeholder="0"
               value={shares}
-              onChange={(e) => setShares(Number(e.target.value))}
+              onChange={handleCleanInput(setShares)}
               className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono font-bold text-[var(--ink)]"
             />
           </div>
@@ -186,8 +211,10 @@ export const SocialMediaEngagementPage: React.FC<SocialMediaEngagementPageProps>
             </label>
             <input
               type="number"
+              min="0"
+              placeholder="0"
               value={saves}
-              onChange={(e) => setSaves(Number(e.target.value))}
+              onChange={handleCleanInput(setSaves)}
               className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono font-bold text-[var(--ink)]"
             />
           </div>

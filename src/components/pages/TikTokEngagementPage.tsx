@@ -29,21 +29,36 @@ export const TikTokEngagementPage: React.FC<TikTokEngagementPageProps> = ({
 }) => {
   const { isHeaderHidden } = useStickyHudScroll();
 
-  const [views, setViews] = useState<number>(50000);
-  const [followers, setFollowers] = useState<number>(15000);
-  const [likes, setLikes] = useState<number>(3800);
-  const [comments, setComments] = useState<number>(240);
-  const [shares, setShares] = useState<number>(620);
-  const [saves, setSaves] = useState<number>(850);
+  const [views, setViews] = useState<number | string>(50000);
+  const [followers, setFollowers] = useState<number | string>(15000);
+  const [likes, setLikes] = useState<number | string>(3800);
+  const [comments, setComments] = useState<number | string>(240);
+  const [shares, setShares] = useState<number | string>(620);
+  const [saves, setSaves] = useState<number | string>(850);
+
+  const handleCleanInput = (setter: (val: number | string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    let raw = e.target.value;
+    if (/^0[0-9]/.test(raw)) {
+      raw = raw.replace(/^0+/, '') || '0';
+    }
+    setter(raw);
+  };
 
   const metrics = useMemo(() => {
+    const numViews = Math.max(0, Number(views) || 0);
+    const numFollowers = Math.max(0, Number(followers) || 0);
+    const numLikes = Math.max(0, Number(likes) || 0);
+    const numComments = Math.max(0, Number(comments) || 0);
+    const numShares = Math.max(0, Number(shares) || 0);
+    const numSaves = Math.max(0, Number(saves) || 0);
+
     // Standard TikTok FYP view-based formula: (Likes + Comments + Shares + Saves) / Views * 100
-    const totalRaw = likes + comments + shares + saves;
-    const viewER = views > 0 ? (totalRaw / views) * 100 : 0;
-    const followerER = followers > 0 ? (totalRaw / followers) * 100 : 0;
+    const totalRaw = numLikes + numComments + numShares + numSaves;
+    const viewER = numViews > 0 ? (totalRaw / numViews) * 100 : 0;
+    const followerER = numFollowers > 0 ? (totalRaw / numFollowers) * 100 : 0;
 
     // High-friction ratio: (Saves + Shares) / Likes
-    const viralityRatio = likes > 0 ? ((shares + saves) / likes) * 100 : 0;
+    const viralityRatio = numLikes > 0 ? ((numShares + numSaves) / numLikes) * 100 : 0;
 
     let tier = 'Average';
     let tierColor = 'text-amber-500';
@@ -123,8 +138,10 @@ export const TikTokEngagementPage: React.FC<TikTokEngagementPageProps> = ({
             <label className="text-xs font-bold text-[var(--ink)]">Total Video Views</label>
             <input
               type="number"
+              min="0"
+              placeholder="0"
               value={views}
-              onChange={(e) => setViews(Number(e.target.value))}
+              onChange={handleCleanInput(setViews)}
               className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono font-bold text-[var(--ink)]"
             />
           </div>
@@ -133,8 +150,10 @@ export const TikTokEngagementPage: React.FC<TikTokEngagementPageProps> = ({
             <label className="text-xs font-bold text-[var(--ink)]">Account Followers</label>
             <input
               type="number"
+              min="0"
+              placeholder="0"
               value={followers}
-              onChange={(e) => setFollowers(Number(e.target.value))}
+              onChange={handleCleanInput(setFollowers)}
               className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono font-bold text-[var(--ink)]"
             />
           </div>
@@ -155,8 +174,10 @@ export const TikTokEngagementPage: React.FC<TikTokEngagementPageProps> = ({
             </label>
             <input
               type="number"
+              min="0"
+              placeholder="0"
               value={likes}
-              onChange={(e) => setLikes(Number(e.target.value))}
+              onChange={handleCleanInput(setLikes)}
               className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono font-bold text-[var(--ink)]"
             />
           </div>
@@ -167,8 +188,10 @@ export const TikTokEngagementPage: React.FC<TikTokEngagementPageProps> = ({
             </label>
             <input
               type="number"
+              min="0"
+              placeholder="0"
               value={comments}
-              onChange={(e) => setComments(Number(e.target.value))}
+              onChange={handleCleanInput(setComments)}
               className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono font-bold text-[var(--ink)]"
             />
           </div>
@@ -179,8 +202,10 @@ export const TikTokEngagementPage: React.FC<TikTokEngagementPageProps> = ({
             </label>
             <input
               type="number"
+              min="0"
+              placeholder="0"
               value={shares}
-              onChange={(e) => setShares(Number(e.target.value))}
+              onChange={handleCleanInput(setShares)}
               className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono font-bold text-[var(--ink)]"
             />
           </div>
@@ -191,8 +216,10 @@ export const TikTokEngagementPage: React.FC<TikTokEngagementPageProps> = ({
             </label>
             <input
               type="number"
+              min="0"
+              placeholder="0"
               value={saves}
-              onChange={(e) => setSaves(Number(e.target.value))}
+              onChange={handleCleanInput(setSaves)}
               className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono font-bold text-[var(--ink)]"
             />
           </div>

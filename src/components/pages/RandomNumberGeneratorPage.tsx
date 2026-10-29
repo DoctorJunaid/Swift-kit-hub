@@ -44,17 +44,27 @@ export const RandomNumberGeneratorPage: React.FC<RandomNumberGeneratorPageProps>
 }) => {
   const { isHeaderHidden } = useStickyHudScroll();
 
-  const [min, setMin] = useState<number>(1);
-  const [max, setMax] = useState<number>(100);
+  const [min, setMin] = useState<number | string>(1);
+  const [max, setMax] = useState<number | string>(100);
   const [quantity, setQuantity] = useState<number>(1);
   const [allowDuplicates, setAllowDuplicates] = useState<boolean>(true);
   const [sortResult, setSortResult] = useState<'none' | 'asc' | 'desc'>('none');
   const [numbers, setNumbers] = useState<number[]>([42]);
   const [copied, setCopied] = useState<boolean>(false);
 
+  const handleCleanInput = (setter: (val: number | string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    let raw = e.target.value;
+    if (/^0[0-9]/.test(raw)) {
+      raw = raw.replace(/^0+/, '') || '0';
+    }
+    setter(raw);
+  };
+
   const handleGenerate = () => {
-    const validMin = Math.min(min, max);
-    const validMax = Math.max(min, max);
+    const rawMin = typeof min === 'number' ? min : parseInt(min) || 0;
+    const rawMax = typeof max === 'number' ? max : parseInt(max) || 0;
+    const validMin = Math.min(rawMin, rawMax);
+    const validMax = Math.max(rawMin, rawMax);
     const rangeSize = validMax - validMin + 1;
 
     const count = !allowDuplicates ? Math.min(quantity, rangeSize) : quantity;
@@ -149,8 +159,9 @@ export const RandomNumberGeneratorPage: React.FC<RandomNumberGeneratorPageProps>
             <label className="text-xs font-bold text-[var(--ink)]">Minimum Value</label>
             <input
               type="number"
+              placeholder="0"
               value={min}
-              onChange={(e) => setMin(Number(e.target.value))}
+              onChange={handleCleanInput(setMin)}
               className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono font-bold text-[var(--ink)]"
             />
           </div>
@@ -159,8 +170,9 @@ export const RandomNumberGeneratorPage: React.FC<RandomNumberGeneratorPageProps>
             <label className="text-xs font-bold text-[var(--ink)]">Maximum Value</label>
             <input
               type="number"
+              placeholder="100"
               value={max}
-              onChange={(e) => setMax(Number(e.target.value))}
+              onChange={handleCleanInput(setMax)}
               className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-mono font-bold text-[var(--ink)]"
             />
           </div>
