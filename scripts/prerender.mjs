@@ -1200,6 +1200,170 @@ function generateToolsDirectoryStaticContent(route) {
   `;
 }
 
+function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
+  const isPdf = catSlug === 'pdf-document-tools' || route.slug.includes('pdf');
+  const isImage = catSlug === 'image-media-tools' || route.slug.includes('image') || route.slug.includes('webp') || route.slug.includes('jpg') || route.slug.includes('png') || route.slug.includes('steganography');
+
+  if (isPdf) {
+    return `
+      <!-- Primary Interactive Workbench Shell (Zero-Layout-Shift Pre-render) -->
+      <section aria-label="Calculator Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
+            <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/50 p-8 sm:p-12 text-center">
+              <div class="w-16 h-16 rounded-2xl bg-blue-50 text-[#0071E3] flex items-center justify-center mx-auto mb-4 shadow-2xs">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <h3 class="font-bold text-[#1D1D1F] text-base sm:text-lg mb-1.5">${toolTitle} Studio</h3>
+              <p class="text-[#6E6E73] text-xs sm:text-sm max-w-sm mx-auto mb-6">
+                ${route.subtitle || '100% private and processed locally in browser memory with zero cloud uploads.'}
+              </p>
+              <div class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0071E3] text-white font-semibold text-xs sm:text-sm shadow-xs">
+                <span>Choose PDF Document</span>
+              </div>
+              <div class="mt-8 pt-6 border-t border-slate-200/80 grid grid-cols-2 gap-3 text-left">
+                <div>
+                  <strong class="block text-xs font-semibold text-[#1D1D1F]">Air-Gapped Privacy</strong>
+                  <span class="text-[11px] text-[#86868B]">100% in-browser memory</span>
+                </div>
+                <div>
+                  <strong class="block text-xs font-semibold text-[#1D1D1F]">Vector-Grade Quality</strong>
+                  <span class="text-[11px] text-[#86868B]">Zero quality loss</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#86868B]">
+              <span class="text-emerald-700 font-medium">Air-Gapped Client-Side Processing</span>
+              <span>Zero Cloud Uploads</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
+            <div class="min-h-[440px] sm:min-h-[560px] rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col items-center justify-center p-8 text-center">
+              <div class="w-16 h-16 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-center text-slate-400 mb-4">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              </div>
+              <h4 class="font-semibold text-sm sm:text-base text-[#1D1D1F] mb-1">No Document Loaded</h4>
+              <p class="text-xs sm:text-sm text-[#6E6E73] max-w-sm mb-6">Select a PDF file using the studio panel on the left to activate editing tools and live document canvas.</p>
+              <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1D1D1F] text-white text-xs font-semibold shadow-xs">
+                <span>Select PDF</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  if (isImage) {
+    return `
+      <!-- Primary Interactive Workbench Shell (Zero-Layout-Shift Pre-render) -->
+      <section aria-label="Calculator Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
+            <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/50 p-8 sm:p-12 text-center">
+              <div class="w-16 h-16 rounded-2xl bg-blue-50 text-[#0071E3] flex items-center justify-center mx-auto mb-4 shadow-2xs">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+              <h3 class="font-bold text-[#1D1D1F] text-base sm:text-lg mb-1.5">${toolTitle}</h3>
+              <p class="text-[#6E6E73] text-xs sm:text-sm max-w-sm mx-auto mb-6">
+                ${route.subtitle || 'Fast, client-side image processing in browser memory.'}
+              </p>
+              <div class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0071E3] text-white font-semibold text-xs sm:text-sm shadow-xs">
+                <span>Choose Image File</span>
+              </div>
+            </div>
+            <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#86868B]">
+              <span class="text-emerald-700 font-medium">100% In-Browser Memory</span>
+              <span>Zero Cloud Uploads</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
+            <div class="min-h-[440px] sm:min-h-[560px] rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col items-center justify-center p-8 text-center">
+              <div class="w-16 h-16 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-center text-slate-400 mb-4">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+              <h4 class="font-semibold text-sm sm:text-base text-[#1D1D1F] mb-1">No Image Selected</h4>
+              <p class="text-xs sm:text-sm text-[#6E6E73] max-w-sm mb-6">Select an image to preview compression metrics, adjust formats, or download optimized assets.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  // Default: Financial, Marketing, SEO & General Calculators
+  return `
+    <!-- Primary Interactive Workbench Shell (Zero-Layout-Shift Pre-render) -->
+    <section aria-label="Calculator Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div class="lg:col-span-5 flex flex-col">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Input Parameters</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">2026 Verified</span>
+          </div>
+          <div class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-[#1D1D1F] mb-1">Primary Value / Unit Price</label>
+              <div class="h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono font-medium text-[#1D1D1F] flex items-center">
+                $ 50.00
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#1D1D1F] mb-1">Unit COGS / Cost Basis</label>
+              <div class="h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono font-medium text-[#1D1D1F] flex items-center">
+                $ 15.00
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#1D1D1F] mb-1">Platform Processing &amp; Gateway Fee</label>
+              <div class="h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono font-medium text-[#1D1D1F] flex items-center justify-between">
+                <span>Standard Platform Schedule</span>
+                <span class="text-xs text-slate-500 font-bold">2.9% + $0.30</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#86868B]">
+            <span class="text-emerald-700 font-medium">Deterministic In-Browser Math</span>
+            <span>Real-Time Reactivity</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Live Intelligence Output</span>
+            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Optimal Range</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 mb-2">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <span class="text-[11px] font-medium text-[#6E6E73] block mb-1">Target Benchmark Floor</span>
+              <span class="text-2xl font-bold font-mono text-[#1D1D1F]">1.49x</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <span class="text-[11px] font-medium text-[#6E6E73] block mb-1">Net Margin Take-Home</span>
+              <span class="text-2xl font-bold font-mono text-emerald-600">+67.0%</span>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-[#111113] text-white flex items-center justify-between">
+            <div>
+              <span class="text-[10px] uppercase font-mono tracking-wider text-[#8C8A83] block">Max Customer Acquisition Ceiling</span>
+              <span class="text-xl font-bold font-mono text-[#FFC21A]">$33.50</span>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/10 text-white">Full Analysis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 function generateCalculatorStaticContent(route, allRoutes) {
   // Locate tool in ALL_72_TOOLS
   const toolObj = ALL_72_TOOLS.find((t) => t.slug === route.slug || t.path === route.path) || route;
@@ -1443,31 +1607,45 @@ function generateCalculatorStaticContent(route, allRoutes) {
   }
 
   return `
-    <div class="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased">
+    <div class="w-full min-h-screen bg-slate-50 relative flex flex-col text-slate-900 font-sans antialiased text-left">
       ${getPrerenderHeader(route.path)}
 
-      <main class="max-w-7xl w-full mx-auto px-4 py-8 flex-1">
-        <!-- Hierarchical Breadcrumb Navigation -->
-        <nav aria-label="Breadcrumb" class="mb-4">
-          <ol class="flex items-center space-x-2 text-sm font-sans font-medium text-slate-500">
-            <li><a href="/" class="hover:text-amber-600 transition-colors">Home</a></li>
-            <li><span class="mx-1 text-slate-400">/</span></li>
-            <li><a href="/category/${parentCat ? parentCat.slug : 'marketing-advertising-calculators'}" class="hover:text-amber-600 transition-colors">${catName}</a></li>
-            <li><span class="mx-1 text-slate-400">/</span></li>
-            <li><span class="text-slate-800 font-semibold" aria-current="page">${toolTitle}</span></li>
-          </ol>
-        </nav>
+      <main class="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 md:py-6 pb-20 md:pb-12 flex-1 flex flex-col gap-3 md:gap-5">
+        <!-- Title Row (Compact & Aligned: Breadcrumb + H1 on left, Actions on right) -->
+        <section class="flex items-center justify-between gap-3 pb-2 sm:pb-3 border-b border-slate-200">
+          <div class="min-w-0">
+            <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-0.5 truncate">
+              <ol class="flex items-center space-x-1.5">
+                <li><a href="/" class="hover:text-slate-700 transition-colors">Home</a></li>
+                <li><span class="text-slate-400">/</span></li>
+                <li><a href="/category/${parentCat ? parentCat.slug : 'marketing-advertising-calculators'}" class="hover:text-slate-700 transition-colors">${catName}</a></li>
+                <li><span class="text-slate-400">/</span></li>
+                <li><span class="text-slate-800 font-semibold" aria-current="page">${toolTitle}</span></li>
+              </ol>
+            </nav>
 
-        <div class="mb-6">
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${route.h1}</h1>
-            <span class="text-xs font-mono text-slate-500">${route.badge || '2026 Verified'}</span>
+            <h1 class="font-sans font-bold text-2xl sm:text-3xl text-[#1D1D1F] tracking-[-0.025em] leading-tight truncate">
+              ${toolTitle}
+              <span class="sr-only">: ${route.h1 || toolTitle}</span>
+            </h1>
           </div>
-          <p class="text-sm text-slate-600 max-w-3xl">${route.subtitle}</p>
-        </div>
+
+          <!-- Title Row Actions -->
+          <div class="hidden sm:flex items-center gap-2 shrink-0">
+            <div class="inline-flex items-center gap-1.5 bg-white text-[#1D1D1F] border border-slate-200/90 font-sans text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full shadow-2xs">
+              <span>Reset</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 bg-white text-[#1D1D1F] border border-slate-200/90 font-sans text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full shadow-2xs">
+              <span>Share Scenario</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Primary Interactive Workbench Shell (Zero-Layout-Shift Pre-render) -->
+        ${getPrerenderWorkbench(route, parentCat, toolTitle, catSlug)}
 
         <!-- Educational Content & Technical Architecture (Indexable for Googlebot) -->
-        <div class="space-y-8 my-8 text-slate-700 text-sm">
+        <div class="space-y-6 my-4 text-slate-700 text-sm">
           <section class="bg-white p-6 rounded-card border border-border shadow-subtle">
             <h2 class="text-lg font-bold text-slate-900 mb-3">
               About ${toolTitle} &amp; Technical Specifications
