@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
@@ -64,6 +64,34 @@ export const CompoundInterestCalculatorPage: React.FC<CompoundInterestCalculator
 
   const { isVisible: isHudVisible, isHeaderHidden } = useStickyHudScroll();
 
+  // Hydrate from URL search parameters on mount
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const pVal = parseFloat(params.get('p') || '');
+      if (!isNaN(pVal) && pVal >= 0) setInitialPrincipal(pVal);
+
+      const pmtVal = parseFloat(params.get('pmt') || '');
+      if (!isNaN(pmtVal) && pmtVal >= 0) setRegularDeposit(pmtVal);
+
+      const rVal = parseFloat(params.get('r') || '');
+      if (!isNaN(rVal) && rVal >= 0) setAnnualInterestRate(rVal);
+
+      const tVal = parseFloat(params.get('t') || '');
+      if (!isNaN(tVal) && tVal >= 0) setYears(tVal);
+
+      const cfVal = params.get('cf');
+      if (cfVal && ['daily', 'monthly', 'quarterly', 'annually'].includes(cfVal)) {
+        setCompoundingFrequency(cfVal as 'daily' | 'monthly' | 'quarterly' | 'annually');
+      }
+
+      const dfVal = params.get('df');
+      if (dfVal && ['monthly', 'annually'].includes(dfVal)) {
+        setDepositFrequency(dfVal as 'monthly' | 'annually');
+      }
+    }
+  }, []);
+
   const handleApplyPreset = (p: WealthPreset) => {
     setActivePreset(p.id);
     setInitialPrincipal(p.principal);
@@ -76,6 +104,9 @@ export const CompoundInterestCalculatorPage: React.FC<CompoundInterestCalculator
 
   const handleReset = () => {
     handleApplyPreset(WEALTH_PRESETS[0]);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
   };
 
   const metrics = calculateCompoundInterestMetrics({
@@ -100,6 +131,8 @@ export const CompoundInterestCalculatorPage: React.FC<CompoundInterestCalculator
       url.searchParams.set('pmt', regularDeposit.toString());
       url.searchParams.set('r', annualInterestRate.toString());
       url.searchParams.set('t', years.toString());
+      url.searchParams.set('cf', compoundingFrequency);
+      url.searchParams.set('df', depositFrequency);
       navigator.clipboard.writeText(url.toString());
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2000);

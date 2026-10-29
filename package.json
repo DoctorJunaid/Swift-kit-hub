@@ -12,6 +12,8 @@
     "test:input": "node --experimental-websocket scripts/verify-input-browser.mjs",
     "test:pwa": "node scripts/verify-pwa-health.mjs",
     "test:a11y": "node scripts/verify-palette-a11y.mjs",
+    "test:vault": "node scripts/verify-scenario-vault.mjs",
+    "test:deeplinks": "node scripts/verify-scenario-deeplinks.mjs",
     "audit:seo": "node scripts/audit-seo.mjs"
   },
   "dependencies": {

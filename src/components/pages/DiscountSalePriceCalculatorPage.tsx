@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
@@ -112,6 +112,27 @@ export const DiscountSalePriceCalculatorPage: React.FC<DiscountSalePriceCalculat
 
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
 
+  // Hydrate from URL search parameters on mount
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const pVal = parseFloat(params.get('p') || '');
+      if (!isNaN(pVal) && pVal >= 0) setOriginalPrice(pVal);
+
+      const dVal = parseFloat(params.get('d') || '');
+      if (!isNaN(dVal) && dVal >= 0) setDiscountPercent(dVal);
+
+      const promoVal = parseFloat(params.get('promo') || '');
+      if (!isNaN(promoVal) && promoVal >= 0) setAdditionalPromoPercent(promoVal);
+
+      const couponVal = parseFloat(params.get('coupon') || '');
+      if (!isNaN(couponVal) && couponVal >= 0) setFixedCoupon(couponVal);
+
+      const cogsVal = parseFloat(params.get('cogs') || '');
+      if (!isNaN(cogsVal) && cogsVal >= 0) setCogs(cogsVal);
+    }
+  }, []);
+
   const metrics = calculateDiscountSalePriceMetrics({
     originalPrice,
     discountPercent,
@@ -131,6 +152,13 @@ export const DiscountSalePriceCalculatorPage: React.FC<DiscountSalePriceCalculat
     setTaxRatePercent(preset.taxRatePercent);
     setCogs(preset.cogs);
     setFulfillmentCost(preset.fulfillmentCost);
+  };
+
+  const handleReset = () => {
+    applyPreset(SALE_PRESETS[0]);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
   };
 
   const handleShare = () => {
@@ -154,7 +182,7 @@ export const DiscountSalePriceCalculatorPage: React.FC<DiscountSalePriceCalculat
       mode="unit"
       onModeChange={() => {}}
       showModeToggle={false}
-      onReset={() => applyPreset(SALE_PRESETS[0])}
+      onReset={handleReset}
       onShare={handleShare}
       copiedLink={copiedLink}
       stickyHud={

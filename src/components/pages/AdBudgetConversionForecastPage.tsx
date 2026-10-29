@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
@@ -131,6 +131,27 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
 
   const { isVisible: isHudVisible, isHeaderHidden } = useStickyHudScroll();
 
+  // Hydrate from URL search parameters on mount
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const budgetVal = parseFloat(params.get('budget') || '');
+      if (!isNaN(budgetVal) && budgetVal >= 0) setMonthlyBudget(budgetVal);
+
+      const cpmVal = parseFloat(params.get('cpm') || '');
+      if (!isNaN(cpmVal) && cpmVal >= 0) setCpm(cpmVal);
+
+      const ctrVal = parseFloat(params.get('ctr') || '');
+      if (!isNaN(ctrVal) && ctrVal >= 0) setCtr(ctrVal);
+
+      const cvrVal = parseFloat(params.get('cvr') || '');
+      if (!isNaN(cvrVal) && cvrVal >= 0) setCvr(cvrVal);
+
+      const aovVal = parseFloat(params.get('aov') || '');
+      if (!isNaN(aovVal) && aovVal >= 0) setAov(aovVal);
+    }
+  }, []);
+
   const handleApplyPreset = (preset: BudgetPreset) => {
     setActivePreset(preset.id);
     setMonthlyBudget(preset.budget);
@@ -140,6 +161,13 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
     setAov(preset.aov);
     setGrossMarginPercent(preset.margin);
     setFixedAgencyFee(preset.agencyFee);
+  };
+
+  const handleReset = () => {
+    handleApplyPreset(BUDGET_PRESETS[0]);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
   };
 
   // Funnel & Revenue Math
@@ -445,7 +473,7 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
         <span>Active Model: <strong className="text-[var(--ink)]">{BUDGET_PRESETS.find((p) => p.id === activePreset)?.name || 'Custom'}</strong></span>
         <button
           type="button"
-          onClick={() => handleApplyPreset(BUDGET_PRESETS[0])}
+          onClick={handleReset}
           className="text-xs font-semibold text-[var(--ink-2)] hover:text-[var(--ink)] underline cursor-pointer"
         >
           Reset Preset
@@ -730,7 +758,7 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
       mode={mode}
       modeLabels={{ unit: 'Spend to Revenue', campaign: 'Goal to Budget' }}
       onModeChange={(m) => setMode(m)}
-      onReset={() => handleApplyPreset(BUDGET_PRESETS[0])}
+      onReset={handleReset}
       onShare={handleCopyLink}
       copiedLink={copiedLink}
       stickyHud={stickyHud}

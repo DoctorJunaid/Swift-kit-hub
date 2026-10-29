@@ -6,8 +6,11 @@ import {
   formatPercentSafe,
   formatMultiplierSafe,
   BUSINESS_MODEL_PRESETS,
+  RoasInputs,
 } from '../../stores/roasStore';
 import { ToolPageTemplate } from './ToolPageTemplate';
+import { ScenarioVault } from './ScenarioVault';
+import { useScenarioVault } from './useScenarioVault';
 import { PresetRow } from './PresetRow';
 import { NumberField } from './NumberField';
 import { ResultHero } from './ResultHero';
@@ -49,10 +52,26 @@ export const GlobalToolWorkbench: React.FC<GlobalToolWorkbenchProps> = ({
     inputs,
     derived,
     setInput,
+    setMultipleInputs,
     applyBusinessModel,
     applySampleData,
     resetToDefaults,
   } = useRoasStore();
+
+  // Client-Side Scenario Vault (Snapshots & Multi-Scenario Comparison)
+  const vault = useScenarioVault<RoasInputs>({
+    toolSlug: route.slug,
+    currentInputs: inputs,
+    currentMetrics: {
+      primaryKpiLabel: 'Break-Even ROAS',
+      primaryKpiValue: `${derived.breakEvenRoas !== null ? derived.breakEvenRoas.toFixed(2) : 'N/A'}x`,
+      secondaryKpiLabel: 'Kill CPA',
+      secondaryKpiValue: formatCurrencySafe(derived.contributionMargin, currencySymbol),
+    },
+    onApplySnapshot: (snapInputs) => {
+      setMultipleInputs(snapInputs);
+    },
+  });
 
   const [showOverrides, setShowOverrides] = useState<boolean>(false);
   const [copiedBrief, setCopiedBrief] = useState<boolean>(false);
@@ -445,6 +464,22 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path || '/roas-calcula
       onShare={handleCopyLink}
       copiedLink={copiedLink}
       stickyHud={<ResultHud derived={derived} currencySymbol={currencySymbol} />}
+      scenarioVault={
+        <ScenarioVault
+          toolSlug={route.slug}
+          toolName={route.shortTitle || route.h1}
+          scenarios={vault.scenarios}
+          activeScenarioId={vault.activeScenarioId}
+          isModalOpen={vault.isModalOpen}
+          setIsModalOpen={vault.setIsModalOpen}
+          onSaveScenario={vault.saveScenario}
+          onApplyScenario={vault.applyScenario}
+          onDeleteScenario={vault.deleteScenario}
+          onClearAll={vault.clearAllScenarios}
+          onExportJson={vault.exportScenariosJson}
+          onExportCsv={vault.exportScenariosCsv}
+        />
+      }
       presetRow={
         <PresetRow
           activeModelId={inputs.activeModelPresetId}

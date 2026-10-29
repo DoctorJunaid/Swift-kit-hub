@@ -164,6 +164,41 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
     }
   }, [isHudVisible]);
 
+  // Hydrate from URL search parameters on mount
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const spend = parseFloat(params.get('spend') || '');
+      if (!isNaN(spend) && spend >= 0) setAdSpend(spend);
+
+      const cpmVal = parseFloat(params.get('cpm') || '');
+      if (!isNaN(cpmVal) && cpmVal >= 0) setCpm(cpmVal);
+
+      const ctrVal = parseFloat(params.get('ctr') || '');
+      if (!isNaN(ctrVal) && ctrVal >= 0) setCtr(ctrVal);
+
+      const cvrVal = parseFloat(params.get('cvr') || '');
+      if (!isNaN(cvrVal) && cvrVal >= 0) setCvr(cvrVal);
+
+      const aovVal = parseFloat(params.get('aov') || '');
+      if (!isNaN(aovVal) && aovVal >= 0) setAov(aovVal);
+
+      const cogsVal = parseFloat(params.get('cogs') || '');
+      if (!isNaN(cogsVal) && cogsVal >= 0) setCogs(cogsVal);
+
+      const shippingVal = parseFloat(params.get('shipping') || '');
+      if (!isNaN(shippingVal) && shippingVal >= 0) setShipping(shippingVal);
+
+      const feesVal = parseFloat(params.get('fees') || '');
+      if (!isNaN(feesVal) && feesVal >= 0) setFees(feesVal);
+
+      const modeParam = params.get('mode');
+      if (modeParam === 'forward-rates' || modeParam === 'diagnostic-counts') {
+        setMode(modeParam);
+      }
+    }
+  }, []);
+
   // Apply channel preset
   const handleSelectPreset = (preset: ChannelPreset) => {
     setActivePreset(preset.id);
@@ -210,6 +245,9 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
     handleSelectPreset(def);
     setAdSpend(2000);
     setMode('forward-rates');
+    if (typeof window !== 'undefined') {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
   };
 
   // Sync diagnostic counts if switching to diagnostic mode
@@ -251,6 +289,10 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
       ctr: ctr.toString(),
       cvr: cvr.toString(),
       aov: aov.toString(),
+      cogs: cogs.toString(),
+      shipping: shipping.toString(),
+      fees: fees.toString(),
+      mode,
     });
     const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
     navigator.clipboard.writeText(url).then(() => {

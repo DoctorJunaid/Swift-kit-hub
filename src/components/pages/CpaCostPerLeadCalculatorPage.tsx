@@ -124,6 +124,30 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
 
   const { isVisible: isHudVisible, isHeaderHidden } = useStickyHudScroll();
 
+  // Hydrate from URL search parameters on mount
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const spendVal = parseFloat(params.get('spend') || '');
+      if (!isNaN(spendVal) && spendVal >= 0) setAdSpend(spendVal);
+
+      const leadsVal = parseFloat(params.get('leads') || '');
+      if (!isNaN(leadsVal) && leadsVal >= 0) setLeads(leadsVal);
+
+      const closeVal = parseFloat(params.get('close') || '');
+      if (!isNaN(closeVal) && closeVal >= 0) setCloseRate(closeVal);
+
+      const dealVal = parseFloat(params.get('deal') || '');
+      if (!isNaN(dealVal) && dealVal >= 0) setDealValue(dealVal);
+
+      const cogsVal = parseFloat(params.get('cogs') || '');
+      if (!isNaN(cogsVal) && cogsVal >= 0) setCogsPerCustomer(cogsVal);
+
+      const marginVal = parseFloat(params.get('margin') || '');
+      if (!isNaN(marginVal) && marginVal >= 0) setTargetMargin(marginVal);
+    }
+  }, []);
+
   const handleApplyPreset = (preset: LeadPreset) => {
     setActivePreset(preset.id);
     setAdSpend(preset.adSpend);
@@ -132,6 +156,13 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
     setDealValue(preset.dealValue);
     setCogsPerCustomer(preset.cogs);
     setTargetMargin(preset.targetMargin);
+  };
+
+  const handleReset = () => {
+    handleApplyPreset(LEAD_PRESETS[0]);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
   };
 
   // Calculations
@@ -179,6 +210,8 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
     url.searchParams.set('leads', leads.toString());
     url.searchParams.set('close', closeRate.toString());
     url.searchParams.set('deal', dealValue.toString());
+    url.searchParams.set('cogs', cogsPerCustomer.toString());
+    url.searchParams.set('margin', targetMargin.toString());
     navigator.clipboard.writeText(url.toString());
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2000);
@@ -423,7 +456,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
         <span>Active Preset: <strong className="text-[var(--ink)]">{LEAD_PRESETS.find((p) => p.id === activePreset)?.name || 'Custom'}</strong></span>
         <button
           type="button"
-          onClick={() => handleApplyPreset(LEAD_PRESETS[0])}
+          onClick={handleReset}
           className="text-xs font-semibold text-[var(--ink-2)] hover:text-[var(--ink)] underline cursor-pointer"
         >
           Reset Preset
@@ -708,7 +741,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
       mode={mode}
       modeLabels={{ unit: 'Lead Funnel', campaign: 'Target Ceiling' }}
       onModeChange={(m) => setMode(m)}
-      onReset={() => handleApplyPreset(LEAD_PRESETS[0])}
+      onReset={handleReset}
       onShare={handleCopyLink}
       copiedLink={copiedLink}
       stickyHud={stickyHud}

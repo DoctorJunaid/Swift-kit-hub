@@ -11,6 +11,7 @@ interface ToolPageTemplateProps {
   onModeChange?: (mode: CalculationMode) => void;
   onReset?: () => void;
   onShare?: () => void;
+  scenarioVault?: React.ReactNode;
   presetRow?: React.ReactNode;
   inputsPanel?: React.ReactNode;
   resultPanel?: React.ReactNode;
@@ -34,6 +35,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   onModeChange,
   onReset,
   onShare,
+  scenarioVault,
   presetRow,
   inputsPanel,
   resultPanel,
@@ -242,6 +244,9 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Client-Side Scenario Vault & Snapshot Switcher */}
+        {scenarioVault}
 
         {/* Unified Preset Controls Row */}
         {presetRow}

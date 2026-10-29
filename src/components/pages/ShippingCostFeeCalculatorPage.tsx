@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
@@ -151,6 +151,30 @@ export const ShippingCostFeeCalculatorPage: React.FC<ShippingCostFeeCalculatorPa
 
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
 
+  // Hydrate from URL search parameters on mount
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const lVal = parseFloat(params.get('l') || '');
+      if (!isNaN(lVal) && lVal >= 0) setLength(lVal);
+
+      const wVal = parseFloat(params.get('w') || '');
+      if (!isNaN(wVal) && wVal >= 0) setWidth(wVal);
+
+      const hVal = parseFloat(params.get('h') || '');
+      if (!isNaN(hVal) && hVal >= 0) setHeight(hVal);
+
+      const wtVal = parseFloat(params.get('wt') || '');
+      if (!isNaN(wtVal) && wtVal >= 0) setActualWeightLbs(wtVal);
+
+      const baseVal = parseFloat(params.get('base') || '');
+      if (!isNaN(baseVal) && baseVal >= 0) setBaseRate(baseVal);
+
+      const chargedVal = parseFloat(params.get('charged') || '');
+      if (!isNaN(chargedVal) && chargedVal >= 0) setCustomerShippingCharged(chargedVal);
+    }
+  }, []);
+
   const metrics = calculateShippingCostMetrics({
     length,
     width,
@@ -184,6 +208,13 @@ export const ShippingCostFeeCalculatorPage: React.FC<ShippingCostFeeCalculatorPa
     setProductCogs(preset.productCogs);
   };
 
+  const handleReset = () => {
+    applyPreset(SHIPPING_PRESETS[1]);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  };
+
   const handleShare = () => {
     if (typeof window === 'undefined') return;
     const url = new URL(window.location.href);
@@ -206,7 +237,7 @@ export const ShippingCostFeeCalculatorPage: React.FC<ShippingCostFeeCalculatorPa
       mode="unit"
       onModeChange={() => {}}
       showModeToggle={false}
-      onReset={() => applyPreset(SHIPPING_PRESETS[1])}
+      onReset={handleReset}
       onShare={handleShare}
       copiedLink={copiedLink}
       stickyHud={

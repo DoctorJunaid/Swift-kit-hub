@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { KpiTile } from '../tool-template/KpiTile';
@@ -144,6 +144,30 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
 
   const { isVisible: isHudVisible, isHeaderHidden } = useStickyHudScroll();
 
+  // Hydrate from URL search parameters on mount
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const spend = parseFloat(params.get('spend') || '');
+      if (!isNaN(spend) && spend >= 0) setAdSpend(spend);
+
+      const cpmVal = parseFloat(params.get('cpm') || '');
+      if (!isNaN(cpmVal) && cpmVal >= 0) setCpm(cpmVal);
+
+      const hookVal = parseFloat(params.get('hook') || '');
+      if (!isNaN(hookVal) && hookVal >= 0) setHookRate(hookVal);
+
+      const ctrVal = parseFloat(params.get('ctr') || '');
+      if (!isNaN(ctrVal) && ctrVal >= 0) setCtr(ctrVal);
+
+      const cvrVal = parseFloat(params.get('cvr') || '');
+      if (!isNaN(cvrVal) && cvrVal >= 0) setCvr(cvrVal);
+
+      const aovVal = parseFloat(params.get('aov') || '');
+      if (!isNaN(aovVal) && aovVal >= 0) setAov(aovVal);
+    }
+  }, []);
+
   const handleApplyPreset = (preset: TikTokPreset) => {
     setActivePreset(preset.id);
     setCpm(preset.cpm);
@@ -154,6 +178,17 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
     setCogs(preset.cogs);
     setShipping(preset.shipping);
     setAttributionHaircut(preset.haircut);
+  };
+
+  const handleReset = () => {
+    handleApplyPreset(TIKTOK_PRESETS[0]);
+    setAdSpend(1500);
+    setDirectOrders(35);
+    setFeePercent(2.9);
+    setFeeFixed(0.30);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
   };
 
   // Calculations
@@ -499,7 +534,7 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
         <span>Active Preset: <strong className="text-[var(--ink)]">{TIKTOK_PRESETS.find((p) => p.id === activePreset)?.name || 'Custom'}</strong></span>
         <button
           type="button"
-          onClick={() => handleApplyPreset(TIKTOK_PRESETS[0])}
+          onClick={handleReset}
           className="text-xs font-semibold text-[var(--ink-2)] hover:text-[var(--ink)] underline cursor-pointer"
         >
           Reset Preset
@@ -777,7 +812,7 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
       mode={mode}
       modeLabels={{ unit: 'Auction Funnel', campaign: 'Direct Orders' }}
       onModeChange={(m) => setMode(m)}
-      onReset={() => handleApplyPreset(TIKTOK_PRESETS[0])}
+      onReset={handleReset}
       onShare={handleCopyLink}
       copiedLink={copiedLink}
       stickyHud={stickyHud}
