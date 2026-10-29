@@ -50,7 +50,7 @@ interface UnitDef {
 interface CategoryConfig {
   id: UnitCategory;
   name: string;
-  icon: React.FC<{ size?: number; className?: string }>;
+  icon: React.ElementType;
   defaultFrom: string;
   defaultTo: string;
   units: UnitDef[];

@@ -2,8 +2,18 @@ import React, { useState } from 'react';
 import { RoasDerivedOutputs, formatCurrencySafe, formatMultiplierSafe } from '../../stores/roasStore';
 import { Zap, Copy, Check } from 'lucide-react';
 
+export interface InsightBannerData {
+  breakEvenRoas?: number | null;
+  currentRoas?: number | null;
+  contributionMargin?: number;
+  targetRoas?: number | null;
+  targetCpa?: number | null;
+  profitStatus?: string;
+  [key: string]: any;
+}
+
 interface InsightBannerProps {
-  derived: RoasDerivedOutputs;
+  derived: InsightBannerData;
   currencySymbol?: string;
   onCopyBrief: () => void;
 }
@@ -26,7 +36,7 @@ export const InsightBanner: React.FC<InsightBannerProps> = ({
     if (profitStatus === 'loss') {
       return `PAUSE CAMPAIGN: Realized ROAS (${formatMultiplierSafe(currentRoas)}) is below your Break-Even floor (${formatMultiplierSafe(breakEvenRoas)}). Lower your target CPA below ${formatCurrencySafe(contributionMargin, currencySymbol)} to prevent equity bleed.`;
     }
-    if (profitStatus === 'tight') {
+    if ((profitStatus as string) === 'tight' || profitStatus === 'warning') {
       return `HOLD BUDGET: Unit margin is tight (<20%). Maintain CPA under ${formatCurrencySafe(targetCpa, currencySymbol)} and optimize creative CTR to push ROAS toward target ${formatMultiplierSafe(targetRoas)}.`;
     }
     return `SCALE BUDGET: Current ROAS (${formatMultiplierSafe(currentRoas)}) exceeds your target floor (${formatMultiplierSafe(targetRoas)}). Increase media spend +15% daily while CPA remains under ${formatCurrencySafe(targetCpa, currencySymbol)}.`;

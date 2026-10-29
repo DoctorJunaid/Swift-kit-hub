@@ -985,7 +985,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
           <div className="fixed top-14 left-0 right-0 z-40 bg-[#111113]/95 backdrop-blur-md border-b border-white/10 px-4 py-2.5 text-white flex items-center justify-between shadow-xl transition-all">
             <div className="flex items-center gap-3 min-w-0">
               <span className="text-xs font-mono text-slate-400">Net Profit:</span>
-              <span className={`font-mono text-sm font-bold ${outputs.profitStatus === 'profitable' ? 'text-[#12B76A]' : outputs.profitStatus === 'break-even' ? 'text-[#FFC21A]' : 'text-[#F04438]'}`}>
+              <span className={`font-mono text-sm font-bold ${outputs.profitStatus === 'profitable' ? 'text-[#12B76A]' : outputs.profitStatus === 'warning' ? 'text-[#FFC21A]' : 'text-[#F04438]'}`}>
                 {outputs.netProfit >= 0 ? '+' : ''}{formatCurrency(outputs.netProfit, currencySymbol)}
               </span>
               <span className="text-slate-500">|</span>

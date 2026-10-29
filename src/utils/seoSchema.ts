@@ -312,7 +312,7 @@ export function syncDocumentHeadForPath(currentPath: string) {
     const isMarketingOrCommerce = matchedTool
       ? matchedTool.categorySlug === 'marketing-advertising-calculators' ||
         matchedTool.categorySlug === 'ecommerce-shopify-calculators'
-      : matchedRoute?.category === 'marketing' || matchedRoute?.category === 'commerce';
+      : (matchedRoute?.category as string) === 'marketing' || matchedRoute?.category === 'commerce';
 
     schemas.push(
       {

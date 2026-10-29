@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 interface UseStickyHudScrollResult {
   isVisible: boolean;
   isHeaderHidden: boolean;
+  isStuck: boolean;
 }
 
 /**
@@ -70,5 +71,5 @@ export function useStickyHudScroll(): UseStickyHudScrollResult {
     };
   }, []);
 
-  return { isVisible, isHeaderHidden };
+  return { isVisible, isHeaderHidden, isStuck: isHeaderHidden };
 }

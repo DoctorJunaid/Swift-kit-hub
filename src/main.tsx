@@ -11,3 +11,12 @@ if (rootElement) {
     </React.StrictMode>
   );
 }
+
+// Register offline PWA service worker in production environments
+if ('serviceWorker' in navigator && !import.meta.env.DEV) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch((err) => {
+      console.warn('[SW] Registration failed:', err);
+    });
+  });
+}

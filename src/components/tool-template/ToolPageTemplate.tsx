@@ -7,13 +7,13 @@ import { ALL_REGISTRY_TOOLS } from '../../lib/tools-registry';
 
 interface ToolPageTemplateProps {
   route: RouteDefinition;
-  mode: CalculationMode;
-  onModeChange: (mode: CalculationMode) => void;
-  onReset: () => void;
-  onShare: () => void;
-  presetRow: React.ReactNode;
-  inputsPanel: React.ReactNode;
-  resultPanel: React.ReactNode;
+  mode?: CalculationMode | 'unit' | 'campaign';
+  onModeChange?: (mode: CalculationMode) => void;
+  onReset?: () => void;
+  onShare?: () => void;
+  presetRow?: React.ReactNode;
+  inputsPanel?: React.ReactNode;
+  resultPanel?: React.ReactNode;
   stickyHud?: React.ReactNode;
   analysisTabs?: React.ReactNode;
   recommendedRail?: React.ReactNode;
@@ -23,11 +23,14 @@ interface ToolPageTemplateProps {
   copiedLink?: boolean;
   showModeToggle?: boolean;
   modeLabels?: { unit: string; campaign: string };
+  children?: React.ReactNode;
+  currencySymbol?: string;
+  badgeText?: string;
 }
 
 export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   route,
-  mode,
+  mode = 'unit-order',
   onModeChange,
   onReset,
   onShare,
@@ -43,6 +46,9 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   copiedLink = false,
   showModeToggle = true,
   modeLabels = { unit: 'Per Order', campaign: 'Campaign Totals' },
+  children,
+  currencySymbol,
+  badgeText,
 }) => {
   const [showMobileMenu, setShowMobileMenu] = useState<boolean>(false);
 
@@ -83,7 +89,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <div className="hidden sm:inline-flex p-1 rounded-full bg-white border border-slate-200 font-sans text-xs font-semibold gap-1">
                 <button
                   type="button"
-                  onClick={() => onModeChange('unit-order')}
+                  onClick={() => onModeChange?.('unit-order')}
                   className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                     mode === 'unit-order'
                       ? 'bg-slate-900 text-white shadow-xs'
@@ -94,7 +100,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => onModeChange('total-campaign')}
+                  onClick={() => onModeChange?.('total-campaign')}
                   className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                     mode === 'total-campaign'
                       ? 'bg-slate-900 text-white shadow-xs'
@@ -145,7 +151,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                   <button
                     type="button"
                     onClick={() => {
-                      onReset();
+                      onReset?.();
                       setShowMobileMenu(false);
                     }}
                     className="w-full flex items-center gap-2 p-2 rounded-[8px] hover:bg-slate-50 text-slate-700 font-medium"
@@ -156,7 +162,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                   <button
                     type="button"
                     onClick={() => {
-                      onShare();
+                      onShare?.();
                       setShowMobileMenu(false);
                     }}
                     className="w-full flex items-center gap-2 p-2 rounded-[8px] hover:bg-slate-50 text-slate-700 font-medium"
@@ -175,7 +181,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           <div className="sm:hidden w-full p-1 rounded-[14px] bg-white border border-[var(--line)] flex font-mono text-xs font-bold gap-1">
             <button
               type="button"
-              onClick={() => onModeChange('unit-order')}
+              onClick={() => onModeChange?.('unit-order')}
               className={`flex-1 py-2 rounded-[10px] transition-all cursor-pointer text-center ${
                 mode === 'unit-order'
                   ? 'bg-[#111113] text-[#FFC21A]'
@@ -186,7 +192,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => onModeChange('total-campaign')}
+              onClick={() => onModeChange?.('total-campaign')}
               className={`flex-1 py-2 rounded-[10px] transition-all cursor-pointer text-center ${
                 mode === 'total-campaign'
                   ? 'bg-[#111113] text-[#FFC21A]'
@@ -243,6 +249,9 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
             {relatedSection || seoContent}
           </section>
         )}
+
+        {/* Supplementary Child Elements */}
+        {children}
       </div>
     </div>
   );

@@ -59,7 +59,7 @@ async function encryptPayload(plainText: string, password?: string): Promise<Uin
   const encrypted = await window.crypto.subtle.encrypt(
     { name: 'AES-GCM', iv },
     key,
-    stringToBytes(plainText)
+    stringToBytes(plainText) as any
   );
   // Format: HEADER + "ENC:" + salt(16) + iv(12) + encrypted payload
   const encHeader = stringToBytes(HEADER + 'ENC:');
@@ -98,7 +98,7 @@ async function decryptPayload(payloadBytes: Uint8Array, password?: string): Prom
       const decrypted = await window.crypto.subtle.decrypt(
         { name: 'AES-GCM', iv },
         key,
-        cipherData
+        cipherData as any
       );
       return bytesToString(new Uint8Array(decrypted));
     } catch {

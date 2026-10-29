@@ -8,8 +8,8 @@ interface LedgerTabProps {
 }
 
 export const LedgerTab: React.FC<LedgerTabProps> = ({ inputs, derived, currencySymbol = '$' }) => {
-  const { effectiveAov, cogs, ship, feePercent, feeFixed, referralPercent, refundPercent } = inputs;
-  const { feeAmount, refundDrag, contributionMargin, effectiveCpa, netProfitPerOrder } = derived;
+  const { cogs, ship, feePercent, feeFixed, referralPercent, refundPercent } = inputs;
+  const { effectiveAov, feeAmount, refundDrag, contributionMargin, effectiveCpa, netProfitPerOrder } = derived;
 
   const rows = [
     {

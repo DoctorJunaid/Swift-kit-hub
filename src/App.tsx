@@ -11,6 +11,7 @@ import {
 } from './lib/tools-registry';
 import { Header } from './components/common/Header';
 import { Footer } from './components/common/Footer';
+import { OfflineBanner } from './components/common/OfflineBanner';
 import { CommandPalette } from './components/common/CommandPalette';
 import { Breadcrumbs } from './components/common/Breadcrumbs';
 import { AdSlot } from './components/common/AdSlot';
@@ -766,6 +767,9 @@ export const App: React.FC = () => {
         onClose={() => setIsProModalOpen(false)}
         toolSlug={activeRoute.slug}
       />
+
+      {/* Air-Gapped Offline Mode Indicator */}
+      <OfflineBanner />
     </div>
   );
 };

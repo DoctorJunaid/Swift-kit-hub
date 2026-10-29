@@ -1533,9 +1533,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
               color: isWhiteout ? rgb(1, 1, 1) : rgb(0, 0, 0),
             });
           } else if (ann.type === 'text' && ann.text) {
-            const font = ann.isBold
-              ? helveticaBold
-              : fontMap[ann.fontFamily || 'Helvetica'] || helvetica;
+            const font = ann.isBold ? helveticaBold : helvetica;
             const hex = (ann.color || '#000000').replace('#', '');
             const r = parseInt(hex.substring(0, 2), 16) / 255 || 0;
             const g = parseInt(hex.substring(2, 4), 16) / 255 || 0;
@@ -1570,7 +1568,7 @@ export const EditPdfOnlinePage: React.FC<EditPdfPageProps> = ({ route }) => {
       }
 
       const modifiedBytes = await pdfDoc.save();
-      const blob = new Blob([modifiedBytes], { type: 'application/pdf' });
+      const blob = new Blob([modifiedBytes as any], { type: 'application/pdf' });
       const url = URL.createObjectURL(blob);
       setDownloadUrl(url);
       setExportSuccess(true);

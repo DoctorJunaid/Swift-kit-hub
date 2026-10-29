@@ -1,13 +1,21 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, BookOpen, Check } from 'lucide-react';
 
+export interface GuideAccordionItem {
+  id?: string;
+  title: string;
+  content: string | React.ReactNode;
+}
+
 interface GuideAccordionProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  items?: GuideAccordionItem[];
   title?: string;
 }
 
 export const GuideAccordion: React.FC<GuideAccordionProps> = ({
   children,
+  items,
   title = 'The Brutal Truth About Break-Even ROAS in 2026',
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -73,7 +81,18 @@ export const GuideAccordion: React.FC<GuideAccordionProps> = ({
         aria-hidden={!isOpen}
       >
         <div className="pt-4 border-t border-[var(--line)] prose prose-slate max-w-[68ch] mx-auto text-left text-sm sm:text-base leading-relaxed text-[var(--ink-2)]">
-          {children}
+          {items && items.length > 0 ? (
+            <div className="space-y-4 not-prose">
+              {items.map((item, idx) => (
+                <div key={item.id || idx} className="space-y-1">
+                  <h3 className="text-base font-bold text-[var(--ink)]">{item.title}</h3>
+                  <div className="text-sm text-[var(--ink-2)] leading-relaxed">{item.content}</div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            children
+          )}
         </div>
       </div>
     </section>

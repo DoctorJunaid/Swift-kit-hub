@@ -3,8 +3,12 @@ import React, { useState } from 'react';
 interface KpiTileProps {
   label: string;
   value: string;
-  subnote: string;
-  formula: string;
+  subnote?: string;
+  subtext?: string;
+  formula?: string;
+  trend?: 'positive' | 'negative' | 'neutral' | string;
+  status?: string;
+  color?: string;
   tooltipText?: string;
 }
 
@@ -12,10 +16,16 @@ export const KpiTile: React.FC<KpiTileProps> = ({
   label,
   value,
   subnote,
+  subtext,
   formula,
+  trend,
+  status,
+  color,
   tooltipText,
 }) => {
   const [showTooltip, setShowTooltip] = useState<boolean>(false);
+  const displaySubnote = subnote || subtext || '';
+  const displayFormula = formula || label;
 
   return (
     <div
@@ -35,7 +45,7 @@ export const KpiTile: React.FC<KpiTileProps> = ({
       </div>
 
       <div className="font-mono text-[10px] sm:text-[11px] text-[var(--ink-2)] truncate font-medium">
-        {subnote}
+        {displaySubnote}
       </div>
 
       {/* Floating Formula Tooltip on hover/tap matching Home Page dark card */}
@@ -44,7 +54,7 @@ export const KpiTile: React.FC<KpiTileProps> = ({
           <div className="font-mono text-[9px] text-[#FFC21A] font-bold uppercase tracking-wider mb-0.5">
             Deterministic Formula
           </div>
-          <div className="font-mono text-white/90 font-bold">{formula}</div>
+          <div className="font-mono text-white/90 font-bold">{displayFormula}</div>
           {tooltipText && <div className="text-white/70 text-[10px] mt-1 leading-snug">{tooltipText}</div>}
         </div>
       )}
