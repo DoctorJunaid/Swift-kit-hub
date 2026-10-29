@@ -1874,7 +1874,7 @@ export const ALL_ROUTES = [
     category: "core",
     defaultInputs: {
       title: "SwiftKitHub — Free Online Calculators, No Ads, No Signup",
-      description: "72 free online calculators for ecommerce, marketing ROAS, margins, unit conversion, and SEO. 100% private and client-side.",
+      description: "73 free online calculators for ecommerce, marketing ROAS, margins, unit conversion, and SEO. 100% private and client-side.",
       image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
       url: "https://swiftkithub.com/open-graph-preview"
     },
@@ -1930,7 +1930,7 @@ export const ALL_ROUTES = [
     category: "core",
     defaultInputs: {
       title: "SwiftKitHub — Free Online Calculators, No Ads, No Signup",
-      description: "72 free online calculators for ecommerce, marketing ROAS, margins, unit conversion, and SEO. 100% private and client-side.",
+      description: "73 free online calculators for ecommerce, marketing ROAS, margins, unit conversion, and SEO. 100% private and client-side.",
       author: "SwiftKitHub",
       canonical: "https://swiftkithub.com/meta-tag-checker",
       charset: "utf-8",

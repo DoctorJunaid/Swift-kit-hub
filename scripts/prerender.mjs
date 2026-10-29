@@ -19,6 +19,7 @@ const catModule = { exports: {} };
 const runCat = new Function('module', 'exports', catTranspiled);
 runCat(catModule, catModule.exports);
 const { CATEGORIES: CATEGORIES_FULL, ALL_TOOLS: ALL_72_TOOLS } = catModule.exports;
+const ALL_TOOLS_COUNT = ALL_72_TOOLS.length;
 
 const CATEGORIES_DATA = CATEGORIES_FULL.map((c) => ({
   id: c.id,
@@ -466,7 +467,7 @@ function generateCategoryStaticContent(cat, categoryTools) {
                 Read Complete E-Commerce Formulas Guide &rarr;
               </a>` : `
               <a href="/tools" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--surface)] border border-[var(--line)] font-mono text-xs font-semibold text-[var(--ink)]">
-                Browse All 72 Digital Utilities &rarr;
+                Browse All ${ALL_TOOLS_COUNT} Digital Utilities &rarr;
               </a>`}
             </div>
 
@@ -488,7 +489,7 @@ function generateCategoryStaticContent(cat, categoryTools) {
               <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">UNIVERSAL DIRECTORY</span>
               <h3 class="font-display font-bold text-xl sm:text-2xl text-[var(--ink)] tracking-tight">Explore Other Digital Suites</h3>
             </div>
-            <a href="/tools" class="font-mono text-xs font-semibold text-[var(--ink)] hover:underline">View All 72 Tools &rarr;</a>
+            <a href="/tools" class="font-mono text-xs font-semibold text-[var(--ink)] hover:underline">View All ${ALL_TOOLS_COUNT} Tools &rarr;</a>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -617,7 +618,7 @@ function getPrerenderHeader(activePath = '/') {
         <div class="flex items-center gap-2 shrink-0">
           <div class="flex items-center justify-center sm:justify-between gap-3 bg-[#1B1B1F] text-[#F3F2EE]/80 text-xs rounded-full sm:pl-3.5 sm:pr-2.5 min-w-[44px] min-h-[44px] sm:h-10 border border-white/10 w-11 sm:w-56 md:w-64 lg:w-72">
             <span class="flex items-center gap-2 truncate">
-              <span class="hidden sm:inline truncate text-[#8C8A83]">Search 72 tools…</span>
+              <span class="hidden sm:inline truncate text-[#8C8A83]">Search ${ALL_TOOLS_COUNT} tools…</span>
             </span>
             <kbd class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-white/[0.07] border border-white/10 font-mono text-[10px] text-[#F3F2EE]/80 shrink-0">⌘K</kbd>
           </div>
@@ -710,7 +711,7 @@ function generateHomeStaticContent(route) {
               <span>100% CLIENT-SIDE</span>
               <span>NO SIGNUP</span>
               <span>2026 FEE SCHEDULES</span>
-              <span>72 TOOLS</span>
+              <span>${ALL_TOOLS_COUNT} TOOLS</span>
             </div>
           </div>
         </section>
@@ -869,13 +870,13 @@ function generateToolsDirectoryStaticContent(route) {
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8 w-full max-w-4xl text-left">
               <div class="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
                 <span class="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">Total Utilities</span>
-                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">72 Tools</div>
+                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">${ALL_TOOLS_COUNT} Tools</div>
                 <p class="text-[11px] text-[var(--ink-2)] mt-1">Across 10 distinct digital suites</p>
               </div>
               <div class="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
                 <span class="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">Live Calculators</span>
-                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">15 Live</div>
-                <p class="text-[11px] text-[var(--ink-2)] mt-1">199/199 math tests pass</p>
+                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">${ALL_TOOLS_COUNT} Live</div>
+                <p class="text-[11px] text-[var(--ink-2)] mt-1">100% verified math &amp; privacy tests</p>
               </div>
               <div class="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
                 <span class="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">Privacy Standard</span>
@@ -898,7 +899,7 @@ function generateToolsDirectoryStaticContent(route) {
               <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">10 CURATED WORKBENCH SUITES</span>
               <h2 class="font-display font-bold text-2xl sm:text-3xl text-[var(--ink)] tracking-tight">Specialized Digital Suites</h2>
             </div>
-            <span class="font-mono text-xs text-[var(--ink-2)]">72 In-Browser Utilities</span>
+            <span class="font-mono text-xs text-[var(--ink-2)]">${ALL_TOOLS_COUNT} In-Browser Utilities</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             ${CATEGORIES_DATA.map((cat, idx) => `
@@ -953,7 +954,7 @@ function generateToolsDirectoryStaticContent(route) {
                       Hit ⌘K or Pick a Suite
                     </h3>
                     <p class="text-xs text-[var(--ink-2)] leading-relaxed">
-                      Instant zero-latency launch across all 72 calculators with zero signup walls or forced accounts.
+                      Instant zero-latency launch across all ${ALL_TOOLS_COUNT} calculators with zero signup walls or forced accounts.
                     </p>
                   </div>
                 </div>
@@ -1059,7 +1060,7 @@ function generateToolsDirectoryStaticContent(route) {
                 Frequently Asked <span class="font-serif-italic font-normal">Questions.</span>
               </h2>
               <p class="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed mb-6">
-                Everything you need to know about our client-side sandboxing, 2026 marketplace take-rates, and shareable scenario permalinks across all 72 tools.
+                Everything you need to know about our client-side sandboxing, 2026 marketplace take-rates, and shareable scenario permalinks across all ${ALL_TOOLS_COUNT} tools.
               </p>
               <a href="/ecommerce-formulas-guide" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--surface)] border border-[var(--line)] font-mono text-xs font-semibold text-[var(--ink)]">
                 Read Complete E-Commerce Formulas Guide &rarr;
@@ -1143,7 +1144,7 @@ function generateToolsDirectoryStaticContent(route) {
                 <h3 class="font-display font-bold text-lg sm:text-xl text-[var(--ink)] tracking-tight">Direct Calculator &amp; Tool URL Directory</h3>
                 <p class="text-xs text-[var(--ink-2)] mt-0.5">Direct permalinks to audited production calculators and specialized suites with zero-latency client-side routing.</p>
               </div>
-              <a href="/tools" class="font-mono text-xs font-semibold text-[var(--ink)] px-3.5 py-2 rounded-full bg-[var(--surface-2)] border border-[var(--line)]">Full 72-Tool Sitemap &rarr;</a>
+              <a href="/tools" class="font-mono text-xs font-semibold text-[var(--ink)] px-3.5 py-2 rounded-full bg-[var(--surface-2)] border border-[var(--line)]">Full ${ALL_TOOLS_COUNT}-Tool Sitemap &rarr;</a>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
@@ -2046,8 +2047,8 @@ async function runPrerender() {
                 "@type": "CollectionPage",
                 "@id": "https://swiftkithub.com/tools#collection",
                 "url": "https://swiftkithub.com/tools",
-                "name": "Universal Tools Directory — 72 In-Browser Calculators & Utilities",
-                "description": "Comprehensive directory of 72 privacy-first online tools and deterministic calculators across 10 specialized suites. Zero server storage, runs 100% locally in your browser on SwiftKitHub.",
+                "name": `Universal Tools Directory — ${ALL_TOOLS_COUNT} In-Browser Calculators & Utilities`,
+                "description": `Comprehensive directory of ${ALL_TOOLS_COUNT} privacy-first online tools and deterministic calculators across 10 specialized suites. Zero server storage, runs 100% locally in your browser on SwiftKitHub.`,
                 "isPartOf": { "@id": "https://swiftkithub.com/#website" }
               },
               {
@@ -2059,8 +2060,8 @@ async function runPrerender() {
               },
               {
                 "@type": "ItemList",
-                "name": "SwiftKitHub All 72 Online Tools & Utilities Catalog",
-                "description": "Exhaustive directory of all 72 client-side tools across 10 digital suites on SwiftKitHub.",
+                "name": `SwiftKitHub All ${ALL_TOOLS_COUNT} Online Tools & Utilities Catalog`,
+                "description": `Exhaustive directory of all ${ALL_TOOLS_COUNT} client-side tools across 10 digital suites on SwiftKitHub.`,
                 "numberOfItems": ALL_72_TOOLS.length,
                 "itemListElement": ALL_72_TOOLS.map((t, idx) => ({
                   "@type": "ListItem",
@@ -2360,7 +2361,7 @@ async function runPrerender() {
   if (notFoundHtml.includes('<meta name="description"')) {
     notFoundHtml = notFoundHtml.replace(
       /<meta name="description" content="[\s\S]*?" \/>/i,
-      '<meta name="description" content="The page or tool you requested does not exist or has been moved on SwiftKitHub. Explore 72 free client-side calculators and utilities." />'
+      `<meta name="description" content="The page or tool you requested does not exist or has been moved on SwiftKitHub. Explore ${ALL_TOOLS_COUNT} free client-side calculators and utilities." />`
     );
   }
 
@@ -2382,7 +2383,7 @@ async function runPrerender() {
           </a>
           <nav class="flex items-center gap-4 text-sm font-semibold text-slate-700">
             <a href="/" class="hover:text-slate-900">Home</a>
-            <a href="/tools" class="hover:text-slate-900">All 72 Tools</a>
+            <a href="/tools" class="hover:text-slate-900">All ${ALL_TOOLS_COUNT} Tools</a>
           </nav>
         </div>
       </header>
@@ -2403,7 +2404,7 @@ async function runPrerender() {
             Return to Home
           </a>
           <a href="/tools" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFC21A] hover:bg-[#E5AE17] text-slate-950 text-sm font-bold transition-all shadow-sm">
-            Explore All 72 Tools
+            Explore All ${ALL_TOOLS_COUNT} Tools
           </a>
         </div>
 
