@@ -752,14 +752,14 @@ export const CATEGORIES: CategoryDefinition[] = [
       },
       {
         "id": "lemon-squeezy-vs-gumroad-calculator",
-        "name": "Lemon Squeezy vs Gumroad Calculator",
+        "name": "Lemon Squeezy vs. Gumroad Fee Calculator",
         "slug": "lemon-squeezy-vs-gumroad-calculator",
         "path": "/lemon-squeezy-vs-gumroad-calculator",
         "categorySlug": "ecommerce-shopify-calculators",
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Directly compare 5%+$0.50 Merchant of Record pricing against Gumroad 10%+$0.50 flat rates on digital products.",
-        "metaDescription": "Compare 2026 Merchant of Record fees free online with no login: Lemon Squeezy (5% + $0.50) vs Gumroad (10% + $0.50 / 30% Discover). Calculate your exact net payout difference.",
+        "metaDescription": "Compare 2026 Merchant of Record fees side-by-side: Lemon Squeezy (5% + $0.50) vs Gumroad (10% + $0.50 / 30% Discover). Calculate your exact net payout difference.",
         "formulaOrSpecs": "Lemon Squeezy (5% + $0.50 MoR) vs Gumroad (10% + $0.50 Flat Cut)",
         "faqs": [
           {

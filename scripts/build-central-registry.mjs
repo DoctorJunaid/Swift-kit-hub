@@ -310,7 +310,7 @@ const TOOL_NAME_AND_DESC = {
   'tiktok-shop-fee-calculator-uk': { name: 'TikTok Shop UK Fee Calculator', desc: 'Audit UK standard seller commission, VAT implications, creator affiliate splits, and net margin in GBP.' },
   'etsy-fee-calculator': { name: 'Etsy Seller Fee Calculator', desc: 'Compute listing, 6.5% transaction, payment processing, regulatory operating fees, and Offsite Ads cuts.' },
   'stripe-fee-calculator': { name: 'Stripe Fee & Net-to-Gross Calculator', desc: 'Calculate standard domestic card fees (2.9% + $0.30) or find the exact gross to bill clients to net a target.' },
-  'lemon-squeezy-vs-gumroad-calculator': { name: 'Lemon Squeezy vs Gumroad Calculator', desc: 'Directly compare 5%+$0.50 Merchant of Record pricing against Gumroad 10%+$0.50 flat rates on digital products.' },
+  'lemon-squeezy-vs-gumroad-calculator': { name: 'Lemon Squeezy vs. Gumroad Fee Calculator', desc: 'Directly compare 5%+$0.50 Merchant of Record pricing against Gumroad 10%+$0.50 flat rates on digital products.' },
   'paypal-fee-calculator': { name: 'PayPal Merchant Fee Calculator', desc: 'Calculate standard commercial transaction rates, fixed fees, and reverse gross fees to request from buyers.' },
   'dropshipping-profit-calculator': { name: 'Dropshipping Profit Margin Calculator', desc: 'Model landed unit product costs, shipping, advertising CPA, chargeback reserve deductions, and net margins.' },
   'tiktok-affiliate-profit-calculator': { name: 'TikTok Affiliate Creator Profit Tool', desc: 'Model creator commission tiers, sample seeding costs, and platform take-rates for TikTok Shop campaigns.' },

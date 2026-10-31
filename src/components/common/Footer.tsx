@@ -1,14 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { CATEGORIES } from '../../config/categories';
-import { ArrowRight, ArrowUp, ChevronDown, Lock, Zap, ShieldCheck, Cpu } from 'lucide-react';
+import { ArrowRight, ArrowUp, Lock, Zap, Cpu } from 'lucide-react';
 
 export const Footer: React.FC = () => {
-  const [openMobileCol, setOpenMobileCol] = useState<string | null>('suites-1');
-
-  const toggleCol = (id: string) => {
-    setOpenMobileCol((prev) => (prev === id ? null : id));
-  };
-
   const scrollToTop = () => {
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });

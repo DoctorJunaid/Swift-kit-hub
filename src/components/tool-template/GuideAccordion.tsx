@@ -17,7 +17,7 @@ interface GuideAccordionProps {
 export const GuideAccordion: React.FC<GuideAccordionProps> = ({
   children,
   items,
-  title = 'The Brutal Truth About Break-Even ROAS in 2026',
+  title = 'Operator Guide & Technical Architecture',
   takeaways,
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);

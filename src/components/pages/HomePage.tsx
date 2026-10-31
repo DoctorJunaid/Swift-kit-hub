@@ -377,19 +377,14 @@ export const HomePage: React.FC<HomePageProps> = ({
           onOpenCategorySheet={() => onOpenCategorySheet && onOpenCategorySheet(null)}
         />
 
-        {/* =================================================================
-            MOBILE (<768px) 3-TIER SUITE ARCHITECTURE (WHEN VIEWING ALL SUITES)
-            Tier 1: Featured 2 Suites in Horizontal SnapRail
-            Tier 2: Remaining 8 Suites in Compact 2-Column MiniSuiteTile Grid
-            Tier 3: Toggleable Single-Column Suite Accordion View
-        ================================================================= */}
+        {/* ALL SUITES VIEW: Deduplicated Responsive Suite Cards Grid */}
         {selectedCategory === 'all' && !liveOnlyFilter && (
-          <div className="md:hidden space-y-6">
-            {/* Mobile View Mode Switcher Header */}
-            <div className="flex items-center justify-between gap-2">
+          <div>
+            {/* Mobile View Mode Switcher Header (<768px) */}
+            <div className="md:hidden flex items-center justify-between gap-2 mb-4">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-2)]">
                 {mobileSuiteViewMode === 'grid'
-                  ? 'FEATURED SUITES • SWIPE'
+                  ? 'ALL 10 SUITES • CARDS'
                   : 'ALL 10 SUITES • ACCORDION'}
               </span>
               <div className="inline-flex items-center p-1 rounded-full bg-[var(--surface-2)] border border-[var(--card-border)]">
@@ -403,7 +398,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   }`}
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
-                  <span>Rail + Grid</span>
+                  <span>Cards</span>
                 </button>
                 <button
                   type="button"
@@ -420,66 +415,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
-            {mobileSuiteViewMode === 'grid' ? (
-              <>
-                {/* TIER 1: Featured Suites Horizontal Snap Rail */}
-                <SnapRail
-                  ariaLabel="Featured tool suites"
-                  itemCount={2}
-                >
-                  {visibleCategories.slice(0, 2).map((category) => {
-                    const suiteTools = topTools(category.id, 3, pinnedIds);
-                    return (
-                      <div
-                        key={category.id}
-                        className="snap-start shrink-0 w-[86vw] max-w-[356px]"
-                      >
-                        <SuiteCard
-                          category={category}
-                          tools={suiteTools}
-                          pinnedIds={pinnedIds}
-                          onTogglePin={handleTogglePin}
-                          currencySymbol={cleanSymbol}
-                        />
-                      </div>
-                    );
-                  })}
-                </SnapRail>
-
-                {/* TIER 2: Remaining 8 Suites as Compact 2-Column Mini Tiles */}
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-2)]">
-                      MORE UTILITY SUITES (8)
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onOpenCategorySheet && onOpenCategorySheet(null)}
-                      className="font-mono text-[11px] font-semibold text-[var(--ink)] underline cursor-pointer"
-                    >
-                      Browse Sheet →
-                    </button>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    {visibleCategories.slice(2).map((category) => (
-                      <MiniSuiteTile
-                        key={category.id}
-                        category={category}
-                        onOpenSheet={(catId) => {
-                          if (onOpenCategorySheet) {
-                            onOpenCategorySheet(catId);
-                          } else {
-                            setSelectedCategory(catId);
-                          }
-                        }}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </>
-            ) : (
-              /* TIER 3: Expandable Single-Column Suite Accordions */
-              <div className="space-y-2.5">
+            {/* Mobile Accordion View (Only mounted when accordion toggle is chosen) */}
+            {mobileSuiteViewMode === 'accordion' ? (
+              <div className="md:hidden space-y-2.5 mb-6">
                 {visibleCategories.map((category) => {
                   const pal = getCategoryPalette(category.id);
                   const catTools = ALL_REGISTRY_TOOLS.filter(
@@ -534,29 +472,27 @@ export const HomePage: React.FC<HomePageProps> = ({
                   );
                 })}
               </div>
-            )}
-          </div>
-        )}
+            ) : null}
 
-        {/* TABLET & DESKTOP (WHEN VIEWING ALL SUITES): 12-Col Bento Suite Category Cards */}
-        {selectedCategory === 'all' && !liveOnlyFilter && (
-          <div className="hidden md:grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-            {visibleCategories.map((category) => {
-              const palette = getCategoryPalette(category.id);
-              const rowCount = palette.featured ? 4 : 3;
-              const suiteTools = topTools(category.id, rowCount, pinnedIds);
+            {/* Single Unified Suite Cards Grid: Rendered Exactly Once in DOM */}
+            <div className={`${mobileSuiteViewMode === 'accordion' ? 'hidden md:grid' : 'grid'} grid-cols-1 md:grid-cols-12 gap-6 items-stretch`}>
+              {visibleCategories.map((category) => {
+                const palette = getCategoryPalette(category.id);
+                const rowCount = palette.featured ? 4 : 3;
+                const suiteTools = topTools(category.id, rowCount, pinnedIds);
 
-              return (
-                <SuiteCard
-                  key={category.id}
-                  category={category}
-                  tools={suiteTools}
-                  pinnedIds={pinnedIds}
-                  onTogglePin={handleTogglePin}
-                  currencySymbol={cleanSymbol}
-                />
-              );
-            })}
+                return (
+                  <SuiteCard
+                    key={category.id}
+                    category={category}
+                    tools={suiteTools}
+                    pinnedIds={pinnedIds}
+                    onTogglePin={handleTogglePin}
+                    currencySymbol={cleanSymbol}
+                  />
+                );
+              })}
+            </div>
           </div>
         )}
 
@@ -1067,83 +1003,48 @@ export const HomePage: React.FC<HomePageProps> = ({
               Your supplier quotes, landed COGS, and ad account conversion rates are proprietary trade secrets. SwiftKitHub executes every calculation inside your local browser memory—never transmitting financial inputs to external cloud servers.
             </p>
 
-            {/* PHONE (<768px): 3-Step Horizontal Snap Stepper */}
-            <div className="md:hidden pt-1">
-              <SnapRail ariaLabel="3-step local execution workflow" itemCount={3}>
-                <div className="snap-start shrink-0 w-[80vw] max-w-[290px] p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
+            {/* Unified 3-Step Execution Workflow Cards (Rendered Once in DOM) */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                <div>
                   <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2.5 py-0.5 rounded mb-3">
                     01 OPEN
                   </div>
-                  <h3 className="font-display font-bold text-[17px] text-[var(--ink)] mb-1">
+                  <h3 className="font-display font-bold text-base sm:text-[17px] text-[var(--ink)] mb-1">
                     Hit ⌘K or Pick a Suite
                   </h3>
-                  <p className="text-sm text-[var(--ink-2)] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed">
                     Jump straight into any calculator in ≤2 taps with zero signup walls or paywalls.
                   </p>
                 </div>
+              </div>
 
-                <div className="snap-start shrink-0 w-[80vw] max-w-[290px] p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
+              <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                <div>
                   <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2.5 py-0.5 rounded mb-3">
                     02 INPUT
                   </div>
-                  <h3 className="font-display font-bold text-[17px] text-[var(--ink)] mb-1">
+                  <h3 className="font-display font-bold text-base sm:text-[17px] text-[var(--ink)] mb-1">
                     Model Unit Economics
                   </h3>
-                  <p className="text-sm text-[var(--ink-2)] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed">
                     Load pre-audited 2026 platform fee presets or enter custom supplier COGS, shipping, and ad CPA targets.
                   </p>
                 </div>
+              </div>
 
-                <div className="snap-start shrink-0 w-[80vw] max-w-[290px] p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
+              <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
+                <div>
                   <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2.5 py-0.5 rounded mb-3">
                     03 AUDIT
                   </div>
-                  <h3 className="font-display font-bold text-[17px] text-[var(--ink)] mb-1">
+                  <h3 className="font-display font-bold text-base sm:text-[17px] text-[var(--ink)] mb-1">
                     Instant Deterministic Output
                   </h3>
-                  <p className="text-sm text-[var(--ink-2)] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed">
                     See break-even ROAS, net profit per order, and sensitivity matrices in under 16ms.
                   </p>
                 </div>
-              </SnapRail>
-            </div>
-
-            {/* TABLET & DESKTOP (>=768px): 3-Col Grid */}
-            <div className="hidden md:grid md:grid-cols-3 gap-4 pt-2">
-              <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
-                <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2 py-0.5 rounded mb-3">
-                  01 OPEN
-                </div>
-                <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
-                  Hit ⌘K or Pick a Suite
-                </h3>
-                <p className="text-xs text-[var(--ink-2)] leading-relaxed">
-                  Jump straight into any calculator in ≤2 keystrokes with zero signup walls or paywalls.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
-                <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2 py-0.5 rounded mb-3">
-                  02 INPUT
-                </div>
-                <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
-                  Model Unit Economics
-                </h3>
-                <p className="text-xs text-[var(--ink-2)] leading-relaxed">
-                  Load pre-audited 2026 platform fee presets or enter custom supplier COGS, shipping, and ad CPA targets.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)]">
-                <div className="font-mono text-xs font-bold text-[#FFC21A] bg-[var(--chrome)] inline-block px-2 py-0.5 rounded mb-3">
-                  03 AUDIT
-                </div>
-                <h3 className="font-display font-bold text-base text-[var(--ink)] mb-1">
-                  Instant Deterministic Output
-                </h3>
-                <p className="text-xs text-[var(--ink-2)] leading-relaxed">
-                  See break-even ROAS, net profit per order, and sensitivity matrices in under 16ms.
-                </p>
               </div>
             </div>
           </div>

@@ -71,6 +71,13 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   const categorySlug = currentTool?.categorySlug || 'marketing-advertising-calculators';
   const toolDisplayName = currentTool?.name || route.shortTitle || route.h1 || 'Calculator';
 
+  const isFinancialOrCommerce =
+    categorySlug === 'marketing-advertising-calculators' ||
+    categorySlug === 'ecommerce-shopify-calculators' ||
+    route.category === 'marketing' ||
+    route.category === 'commerce' ||
+    route.category === 'platform';
+
   return (
     <div className={`w-full min-h-screen relative flex flex-col font-sans antialiased text-left ${
       isDark
@@ -289,7 +296,9 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           <div className="flex items-center justify-between">
             <div>
               <div className="font-mono text-[10px] uppercase font-bold text-slate-500 tracking-wider">
-                SwiftKitHub Official Financial &amp; Calculation Audit Report
+                {isFinancialOrCommerce
+                  ? 'SwiftKitHub Official Financial & Calculation Audit Report'
+                  : 'SwiftKitHub Official Technical Specification Report'}
               </div>
               <h1 className="font-display font-bold text-xl text-black">
                 {route.h1 || route.title}
