@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { ReceiptCanvasModal } from '../calculator/ReceiptCanvasModal';
 import { EmbedModal } from '../calculator/EmbedModal';
+import { BentoSeoSection } from '../calculator/BentoSeoSection';
 
 interface PayoutStatementAuditorPageProps {
   route: RouteDefinition;
@@ -924,6 +925,8 @@ export const PayoutStatementAuditorPage: React.FC<PayoutStatementAuditorPageProp
           </div>
         </div>
       </div>
+
+      <BentoSeoSection route={route} currencySymbol={currencySymbol} />
 
       {/* Modals */}
       <ReceiptCanvasModal
