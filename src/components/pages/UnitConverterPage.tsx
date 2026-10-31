@@ -28,6 +28,12 @@ import {
   FlaskConical,
   ChevronLeft,
   ChevronRight,
+  Share2,
+  History,
+  Sparkles,
+  Trophy,
+  Trash2,
+  Lightbulb,
 } from 'lucide-react';
 
 interface UnitConverterPageProps {
@@ -243,6 +249,107 @@ const UNIT_PRESETS: UnitPreset[] = [
   { id: 'cloud-drive',  name: '1 TB → GB',       category: 'digital',     value: 1,    fromUnit: 'TB',  toUnit: 'GB'   },
 ];
 
+export interface ConversionHistoryItem {
+  id: string;
+  category: UnitCategory;
+  fromValue: string;
+  fromUnit: string;
+  toUnit: string;
+  fromSymbol: string;
+  toSymbol: string;
+  displayResult: string;
+  timestamp: number;
+}
+
+const CURIOSITY_FACTS: Record<UnitCategory, string[]> = {
+  digital: [
+    'Why is a 1 TB drive only 931 GB in Windows? Hard drive makers calculate in decimal 10¹² (1,000,000,000,000 bytes), while Windows measures in binary 1024³ (1,073,741,824 bytes per GB). You don\'t lose storage—it is just counted in GiB!',
+    'A single Petabyte (PB) of digital data could hold over 3.4 million high-resolution photos or 500 million pages of standard text.',
+  ],
+  length: [
+    'Under the 1959 International Treaty, 1 international inch is legally defined as exactly 25.4 millimeters. US Customary length is officially defined by SI metric!',
+    'A nautical mile (1,852 m) is based on the Earth itself—it equals exactly 1/60th of a degree (1 arcminute) of latitude along any meridian.',
+  ],
+  temperature: [
+    '-40° is the unique intersection point where Fahrenheit and Celsius are identical: -40°C = -40°F.',
+    'Absolute zero (0 Kelvin / -273.15°C / -459.67°F) is the theoretical floor where all molecular thermal vibration ceases.',
+  ],
+  weight: [
+    'A pound of feathers weighs MORE than a pound of gold! Feathers are weighed in avoirdupois pounds (453.6 g), while gold is weighed in troy pounds (373.2 g).',
+    'The official international kilogram was defined by a physical platinum-iridium cylinder stored in France until 2019, when it was redefined using the Planck constant.',
+  ],
+  speed: [
+    'The speed unit "knot" comes from 17th-century sailors throwing a wood log on a knotted rope behind the ship and counting how many knots passed through hands in 30 seconds.',
+    'Mach 1 (the speed of sound) drops from 343 m/s at sea level to 295 m/s at airliner cruising altitude because sound travels slower in cold air.',
+  ],
+  volume: [
+    'An Imperial UK gallon (4.546 L) is 20% larger than a US gallon (3.785 L) because the British defined it as the exact volume of 10 pounds of distilled water at 62°F.',
+    'A standard US liquid measuring cup is 8 fluid ounces (236.6 ml), while a metric cup in Australia & New Zealand is calibrated to 250 ml.',
+  ],
+  area: [
+    'An acre was historically defined as the amount of farmland a team of two oxen could plow in a single day (43,560 square feet).',
+    'One hectare (10,000 m²) is roughly equal to an international association football (soccer) stadium pitch.',
+  ],
+  time: [
+    'Due to tidal friction gradually slowing Earth’s rotation, a single Earth day 600 million years ago was only about 21 hours long.',
+    'A microsecond is to one second what one second is to roughly 11.5 days.',
+  ],
+  pressure: [
+    'Standard atmospheric air pressure at sea level (1 atm) exerts roughly 14.7 pounds of force onto every square inch of your skin.',
+    'At the bottom of the Mariana Trench, water pressure exceeds 1,000 atmospheres—equivalent to the weight of an elephant balanced on a postage stamp.',
+  ],
+  energy: [
+    'One dietary Calorie (capital C) is actually a kilocalorie (1,000 scientific calories)—enough thermal energy to raise 1 liter of water by 1°C.',
+    'A standard AA alkaline battery stores approximately 9,000 Joules of electrochemical energy.',
+  ],
+};
+
+interface ChallengeQuestion {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+const CHALLENGES: ChallengeQuestion[] = [
+  {
+    question: 'How many feet are in 1 international statute mile?',
+    options: ['5,000 ft', '5,280 ft', '5,400 ft', '6,000 ft'],
+    correctIndex: 1,
+    explanation: 'An international statute mile is legally defined as exactly 5,280 feet (or 1,760 yards / 1,609.344 meters).',
+  },
+  {
+    question: 'At what exact temperature are Celsius and Fahrenheit identical?',
+    options: ['0°', '-32°', '-40°', '100°'],
+    correctIndex: 2,
+    explanation: 'Using the formula °F = (°C × 1.8) + 32: at -40, (-40 × 1.8) + 32 = -72 + 32 = -40°!',
+  },
+  {
+    question: 'Why does a 1 TB hard drive show ~931 GB in Windows?',
+    options: ['Partition corruption', 'Windows system reserve', 'Decimal (1000) vs Binary (1024)', 'Bad sectors'],
+    correctIndex: 2,
+    explanation: 'Drive makers sell in decimal 10¹² (1,000,000,000,000 bytes), but Windows computes in binary 1024³ (1,073,741,824 bytes/GB). 1,000,000,000,000 ÷ 1,073,741,824 ≈ 931.32 GB.',
+  },
+  {
+    question: 'How many kilometers is a standard 5K road race in miles?',
+    options: ['2.5 miles', '3.1 miles', '3.8 miles', '4.2 miles'],
+    correctIndex: 1,
+    explanation: '5 kilometers equals approximately 3.107 miles (5 × 0.621371).',
+  },
+  {
+    question: 'Which weighs more: 1 pound of feathers or 1 pound of gold?',
+    options: ['1 lb gold', '1 lb feathers', 'They weigh the exact same', 'Depends on gravity'],
+    correctIndex: 1,
+    explanation: 'Feathers are weighed in avoirdupois pounds (453.6 g), while gold is weighed in troy pounds (373.2 g). A pound of feathers is heavier!',
+  },
+  {
+    question: 'How many US fluid ounces in 1 standard US cup?',
+    options: ['6 fl oz', '8 fl oz', '10 fl oz', '12 fl oz'],
+    correctIndex: 1,
+    explanation: 'One standard US liquid measuring cup is exactly 8 US fluid ounces (~236.6 ml).',
+  },
+];
+
 function formatUnitValue(val: number, precision: number): string {
   if (val === 0) return '0';
   const abs = Math.abs(val);
@@ -268,12 +375,114 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
   const [precision, setPrecision]   = useState<number>(4);
   const [copiedValue, setCopiedValue]       = useState(false);
   const [copiedEquation, setCopiedEquation] = useState(false);
+  const [copiedShareLink, setCopiedShareLink] = useState(false);
   const [copiedUnitId, setCopiedUnitId]     = useState<string | null>(null);
   const lastEditedRef = useRef<'from' | 'to'>('from');
+
+  // Viral Curiosity & Challenge State
+  const [curiosityIndex, setCuriosityIndex] = useState(0);
+  const [showQuiz, setShowQuiz] = useState(false);
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [selectedQuizOption, setSelectedQuizOption] = useState<number | null>(null);
+  const [quizRevealed, setQuizRevealed] = useState(false);
+  const [quizScore, setQuizScore] = useState(0);
+
+  // Local Calculation Vault State (Persisted in localStorage)
+  const [history, setHistory] = useState<ConversionHistoryItem[]>(() => {
+    if (typeof window === 'undefined') return [];
+    try {
+      const saved = localStorage.getItem('swiftkithub_unit_history_v1');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
 
   const categoryScrollRef = useRef<HTMLDivElement>(null);
 
   const currentCatConfig = CATEGORIES.find((c) => c.id === selectedCategory) || CATEGORIES[0];
+
+  // ── URL Query Param Initialization (Stateless Shareable Permalinks) ────────
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('cat') || params.get('category');
+    const fUnit = params.get('from') || params.get('fromUnit');
+    const tUnit = params.get('to') || params.get('toUnit');
+    const val = params.get('v') || params.get('value');
+
+    if (cat && CATEGORIES.some((c) => c.id === cat)) {
+      const targetCat = cat as UnitCategory;
+      setSelectedCategory(targetCat);
+      const cfg = CATEGORIES.find((c) => c.id === targetCat)!;
+      const validFrom = fUnit && cfg.units.some((u) => u.id === fUnit) ? fUnit : cfg.defaultFrom;
+      const validTo = tUnit && cfg.units.some((u) => u.id === tUnit) ? tUnit : cfg.defaultTo;
+      setFromUnit(validFrom);
+      setToUnit(validTo);
+      if (val && !isNaN(parseFloat(val))) {
+        setFromValue(val);
+        const res = calculateUnitConversion({ category: targetCat, value: parseFloat(val), fromUnit: validFrom, toUnit: validTo });
+        setToValue(String(Number(res.result.toFixed(precision))));
+      }
+    } else if (val && !isNaN(parseFloat(val))) {
+      setFromValue(val);
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ── Sync URL Search Params for 1-Click Sharing ─────────────────────────────
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const timer = setTimeout(() => {
+      const url = new URL(window.location.href);
+      url.searchParams.set('cat', selectedCategory);
+      url.searchParams.set('v', fromValue || '1');
+      url.searchParams.set('from', fromUnit);
+      url.searchParams.set('to', toUnit);
+      window.history.replaceState({}, '', url.toString());
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [selectedCategory, fromValue, fromUnit, toUnit]);
+
+  // ── Local Vault Storage Helpers ───────────────────────────────────────────
+  const saveToHistory = (item: Omit<ConversionHistoryItem, 'id' | 'timestamp'>) => {
+    if (!item.fromValue || item.fromValue === '0' || item.displayResult === '—') return;
+    setHistory((prev) => {
+      if (
+        prev.length > 0 &&
+        prev[0].fromValue === item.fromValue &&
+        prev[0].fromUnit === item.fromUnit &&
+        prev[0].toUnit === item.toUnit
+      ) {
+        return prev;
+      }
+      const newItem: ConversionHistoryItem = {
+        ...item,
+        id: `${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+        timestamp: Date.now(),
+      };
+      const updated = [newItem, ...prev.slice(0, 6)];
+      try {
+        localStorage.setItem('swiftkithub_unit_history_v1', JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+  };
+
+  const clearHistory = () => {
+    setHistory([]);
+    try {
+      localStorage.removeItem('swiftkithub_unit_history_v1');
+    } catch {}
+  };
+
+  const handleRestoreHistory = (item: ConversionHistoryItem) => {
+    setSelectedCategory(item.category);
+    setFromUnit(item.fromUnit);
+    setToUnit(item.toUnit);
+    setFromValue(item.fromValue);
+    setToValue(item.displayResult);
+    lastEditedRef.current = 'from';
+  };
 
   const scrollContainer = (ref: React.RefObject<HTMLDivElement>, direction: 'left' | 'right') => {
     if (ref.current) {
@@ -418,6 +627,41 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
     setter(true);
     setTimeout(() => setter(false), 2000);
   };
+
+  const handleShareResult = async () => {
+    const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
+    const shareTitle = `${fromValue || '0'} ${fromSymbol} = ${displayResult} ${toSymbol} | SwiftKitHub Unit Converter`;
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share({
+          title: shareTitle,
+          text: `Exact unit conversion: ${equationStr} (100% private, client-side on SwiftKitHub)`,
+          url: shareUrl,
+        });
+        return;
+      } catch {
+        // Fallback to clipboard
+      }
+    }
+    copyText(shareUrl, setCopiedShareLink);
+  };
+
+  // Auto-save active calculation to local vault after debounce
+  useEffect(() => {
+    if (!fromValue || fromValue === '0' || displayResult === '—') return;
+    const timer = setTimeout(() => {
+      saveToHistory({
+        category: selectedCategory,
+        fromValue,
+        fromUnit,
+        toUnit,
+        fromSymbol,
+        toSymbol,
+        displayResult,
+      });
+    }, 700);
+    return () => clearTimeout(timer);
+  }, [fromValue, fromUnit, toUnit, displayResult, selectedCategory, fromSymbol, toSymbol]);
 
   // ── LEFT PANEL: GOOGLE-INSPIRED UNIVERSAL CONVERTER CARD ─────────────────
   const inputsPanel = (
@@ -663,26 +907,71 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
         </div>
       </div>
 
-      {/* Side-by-Side 2-Column Copy Buttons */}
-      <div className="grid grid-cols-2 gap-2.5">
+      {/* 3-Column Action Buttons: Copy Value, Copy Equation, Share Result */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
         <button
           type="button"
           onClick={() => copyText(displayResult !== '—' ? displayResult : '0', setCopiedValue)}
-          className="bg-amber-400 hover:bg-amber-500 text-slate-950 font-sans font-bold text-xs sm:text-sm py-2 px-3 sm:px-4 rounded-xl shadow-2xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 border border-amber-500"
+          className="bg-amber-400 hover:bg-amber-500 text-slate-950 font-sans font-bold text-xs py-2 px-3 rounded-xl shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-95 border border-amber-500"
         >
-          {copiedValue ? <Check size={15} className="text-slate-950 stroke-[3]" /> : <Copy size={15} />}
+          {copiedValue ? <Check size={14} className="text-slate-950 stroke-[3]" /> : <Copy size={14} />}
           <span>{copiedValue ? 'Copied!' : 'Copy Value'}</span>
         </button>
 
         <button
           type="button"
           onClick={() => copyText(equationStr, setCopiedEquation)}
-          className="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-sans font-semibold text-xs sm:text-sm py-2 px-3 sm:px-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 shadow-2xs"
+          className="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-sans font-semibold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-95 shadow-2xs"
         >
-          {copiedEquation ? <Check size={15} className="text-amber-600 stroke-[3]" /> : <Copy size={15} />}
+          {copiedEquation ? <Check size={14} className="text-amber-600 stroke-[3]" /> : <Copy size={14} />}
           <span>{copiedEquation ? 'Copied!' : 'Copy Equation'}</span>
         </button>
+
+        <button
+          type="button"
+          onClick={handleShareResult}
+          className="bg-slate-900 hover:bg-slate-800 text-white font-sans font-semibold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-95 shadow-2xs"
+          title="Share direct link to this exact calculation"
+        >
+          {copiedShareLink ? <Check size={14} className="text-emerald-400 stroke-[3]" /> : <Share2 size={14} />}
+          <span>{copiedShareLink ? 'Link Copied!' : 'Share Result'}</span>
+        </button>
       </div>
+
+      {/* Local Calculation Vault (Recent Conversions) */}
+      {history.length > 0 && (
+        <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-slate-200/60 text-[11px] font-mono text-slate-500">
+            <span className="flex items-center gap-1 font-bold text-slate-700 uppercase tracking-wider">
+              <History size={12} className="text-amber-600" />
+              Recent Vault ({history.length})
+            </span>
+            <button
+              type="button"
+              onClick={clearHistory}
+              className="text-slate-400 hover:text-red-600 transition-colors cursor-pointer flex items-center gap-1 text-[10px]"
+              title="Clear calculation history"
+            >
+              <Trash2 size={10} /> Clear
+            </button>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {history.map((h) => (
+              <button
+                key={h.id}
+                type="button"
+                onClick={() => handleRestoreHistory(h)}
+                className="inline-flex items-center gap-1 h-6 px-2 rounded-md bg-white border border-slate-200 hover:border-amber-400 hover:bg-amber-50/60 text-slate-700 font-sans text-[11px] font-medium transition-all cursor-pointer active:scale-95 shadow-3xs"
+                title={`Click to restore: ${h.fromValue} ${h.fromSymbol} = ${h.displayResult} ${h.toSymbol}`}
+              >
+                <span className="font-semibold text-slate-900">{h.fromValue} {h.fromSymbol}</span>
+                <span className="text-slate-400">→</span>
+                <span className="font-bold text-amber-700">{h.displayResult} {h.toSymbol}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Decimal Precision Segmented Switcher */}
       <div className="flex items-center justify-between py-1 px-1 border-b border-slate-100">
@@ -774,6 +1063,115 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
             );
           })}
         </div>
+      </div>
+
+      {/* Curiosity Fact Hook (Category-Specific Trivia) */}
+      {CURIOSITY_FACTS[selectedCategory] && CURIOSITY_FACTS[selectedCategory].length > 0 && (
+        <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 text-left">
+          <div className="flex items-center justify-between mb-1">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-amber-900">
+              <Lightbulb size={13} className="text-amber-600 shrink-0" />
+              Did you know?
+            </span>
+            <button
+              type="button"
+              onClick={() => setCuriosityIndex((prev) => prev + 1)}
+              className="text-[10px] font-bold text-amber-700 hover:text-amber-950 flex items-center gap-0.5 cursor-pointer underline"
+            >
+              <Sparkles size={10} /> Next insight
+            </button>
+          </div>
+          <p className="text-xs text-amber-950/90 leading-relaxed font-sans">
+            {CURIOSITY_FACTS[selectedCategory][curiosityIndex % CURIOSITY_FACTS[selectedCategory].length]}
+          </p>
+        </div>
+      )}
+
+      {/* Interactive Quiz Mode: Test Your Intuition */}
+      <div className="p-3.5 rounded-xl bg-slate-900 text-white shadow-2xs text-left">
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 tracking-wide uppercase">
+            <Trophy size={14} className="text-amber-400" />
+            Quick Brain Challenge
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setShowQuiz(!showQuiz);
+              if (!showQuiz) {
+                setQuizRevealed(false);
+                setSelectedQuizOption(null);
+              }
+            }}
+            className="text-[11px] font-semibold text-slate-300 hover:text-white px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
+          >
+            {showQuiz ? 'Close Quiz' : 'Test Your Knowledge (Quiz Mode)'}
+          </button>
+        </div>
+
+        {showQuiz ? (
+          <div className="space-y-2.5 pt-1">
+            <div className="text-xs font-semibold text-slate-100 leading-snug">
+              {CHALLENGES[quizIndex % CHALLENGES.length].question}
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              {CHALLENGES[quizIndex % CHALLENGES.length].options.map((opt, optIdx) => {
+                const currentQ = CHALLENGES[quizIndex % CHALLENGES.length];
+                const isSelected = selectedQuizOption === optIdx;
+                const isCorrect = optIdx === currentQ.correctIndex;
+                let btnStyle = 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700';
+                if (quizRevealed) {
+                  if (isCorrect) {
+                    btnStyle = 'bg-emerald-600 text-white font-bold border-emerald-400';
+                  } else if (isSelected && !isCorrect) {
+                    btnStyle = 'bg-red-600 text-white border-red-400';
+                  }
+                }
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    disabled={quizRevealed}
+                    onClick={() => {
+                      setSelectedQuizOption(optIdx);
+                      setQuizRevealed(true);
+                      if (isCorrect) setQuizScore((s) => s + 1);
+                    }}
+                    className={`py-1.5 px-2.5 rounded-lg border text-xs font-sans text-left transition-all cursor-pointer ${btnStyle}`}
+                  >
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
+            {quizRevealed && (
+              <div className="p-2.5 rounded-lg bg-white/10 text-[11px] text-slate-200 leading-snug">
+                <span className="font-bold text-amber-300 block mb-0.5">
+                  {selectedQuizOption === CHALLENGES[quizIndex % CHALLENGES.length].correctIndex ? '🎉 Spot on!' : '❌ Incorrect!'}
+                </span>
+                {CHALLENGES[quizIndex % CHALLENGES.length].explanation}
+                <div className="mt-2.5 flex items-center justify-between border-t border-white/10 pt-2">
+                  <span className="text-[10px] font-mono text-slate-400">Score: {quizScore} pts</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuizIndex((i) => i + 1);
+                      setSelectedQuizOption(null);
+                      setQuizRevealed(false);
+                    }}
+                    className="px-3 py-1 rounded bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-all cursor-pointer active:scale-95"
+                  >
+                    Next Question →
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          <p className="text-[11px] text-slate-400 leading-normal">
+            Can you guess how many feet are in a mile or why 1 TB is only 931 GB? Tap to test your intuition!
+          </p>
+        )}
       </div>
     </div>
   );

@@ -349,6 +349,16 @@ export const TOOL_CURATED_META: Record<
     shortTag: 'Compound DCA',
     formula: 'A = P(1 + r/n)ⁿᵗ + PMT × [((1+r/n)ⁿᵗ − 1) ÷ (r/n)]',
   },
+  'ai-token-cost-calculator': {
+    rank: 15,
+    shortTag: 'AI Pricing',
+    formula: 'Cost = (Tokens ÷ 1M) × Rate − Cache Discount',
+  },
+  'px-to-rem-converter': {
+    rank: 16,
+    shortTag: 'Responsive Units',
+    formula: 'REM = Pixels ÷ Root Base (16px)',
+  },
 };
 
 export interface RegistryTool extends ToolItem {

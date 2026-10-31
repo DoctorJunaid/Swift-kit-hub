@@ -139,9 +139,9 @@ export function syncDocumentHeadForPath(currentPath: string) {
   const matchedTool = ALL_REGISTRY_TOOLS.find((t) => t.path === cleanPath);
 
   let title =
-    'SwiftKitHub — Free Online Calculators, No Ads, No Signup | ROAS & Profit Tools (2026)';
+    'SwiftKitHub — Free Tools for Marketers, Sellers & Builders';
   let description =
-    'SwiftKitHub is a free, no-ads, no-signup workbench with 72 online calculators. Calculate ROAS online free, break-even ROAS, CPM, CPC, CTR, Meta Ads profit, and 2026 marketplace fees. Instant results, 100% client-side, no signup required.';
+    '60+ calculators & converters. ROAS, TikTok Shop fees, unit converter, UTM builder, PDF tools & more. No login. No ads. Built for speed.';
   let canonicalUrl = `${SITE_ORIGIN}${isHome ? '/' : cleanPath}`;
   let keywords =
     'SwiftKitHub, Swift Kit Hub, free online calculators no ads, free online calculators no signup, ROAS calculator online free, ROAS calculator online free no ads, ROAS calculator online free no signup, break even ROAS calculator free, break even ROAS calculator online, target ROAS calculator, CPM calculator online free, CPC calculator online free no signup, CTR calculator online, cpm cpc ctr calculator free, meta ads profit calculator online free, facebook ads profit calculator free, facebook ROAS calculator free, meta ads CPA calculator, ecommerce profit calculator online free, ad profit calculator free no ads, TikTok Shop fee calculator 2026, Shopify fee calculator, Etsy fee calculator, Stripe fee calculator';
@@ -155,7 +155,7 @@ export function syncDocumentHeadForPath(currentPath: string) {
     keywords = '404, page not found, swiftkithub, calculators, tools';
   } else if (matchedRoute) {
     title = isHome
-      ? 'SwiftKitHub — Free Online Calculators, No Ads, No Signup (2026)'
+      ? 'SwiftKitHub — Free Tools for Marketers, Sellers & Builders'
       : matchedRoute.title;
     description = matchedRoute.metaDescription;
     keywords = `${matchedRoute.targetKeyword}, ${matchedRoute.h1}, SwiftKitHub, Swift Kit Hub, free online, no ads, no signup, free, fast, online calculator, ${matchedRoute.targetKeyword} free, ${matchedRoute.targetKeyword} online, 2026 fee schedule, US UK Canada Australia`;

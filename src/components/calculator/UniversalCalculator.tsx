@@ -759,6 +759,31 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
           />
         </div>
 
+        {/* Viral Fee Leakage Shock Callout */}
+        {outputs.totalPlatformFees > 0 && (
+          <div className="mb-4 p-3.5 rounded-[16px] bg-gradient-to-r from-amber-50 via-red-50/40 to-amber-50/20 border border-amber-300/80 shadow-2xs text-left">
+            <div className="flex items-start gap-2.5">
+              <span className="text-xl shrink-0 mt-0.5" aria-hidden="true">💸</span>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-amber-900 bg-amber-200/80 px-2 py-0.5 rounded-full">
+                    Platform Fee Leakage Alert
+                  </span>
+                  <span className="font-mono text-[11px] font-semibold text-slate-500">
+                    Scaled @ 500 orders/mo
+                  </span>
+                </div>
+                <div className="font-display font-extrabold text-base sm:text-lg text-slate-900 mt-1">
+                  You surrender <span className="text-[#F04438]">{formatCurrency(outputs.totalPlatformFees * 6000, currencySymbol)}</span>/yr to platform &amp; gateway cuts
+                </div>
+                <p className="text-xs text-slate-600 mt-0.5 leading-snug">
+                  Every order loses <strong>{formatCurrency(outputs.totalPlatformFees, currencySymbol)}</strong> ({formatPercent(outputs.totalFeesPercent)} of revenue). Raising AOV with product bundles recaptures this margin directly into net profit.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Unit Economics Transparent Deduction Ledger */}
         <div className="rounded-[16px] bg-white border border-[var(--line)] p-4 shadow-2xs space-y-2 text-xs sm:text-sm font-sans mb-4">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink-3)]">

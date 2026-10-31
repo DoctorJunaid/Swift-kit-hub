@@ -11,6 +11,7 @@ import {
 } from './lib/tools-registry';
 import { Header } from './components/common/Header';
 import { Footer } from './components/common/Footer';
+import { BookmarkNudgeToast } from './components/common/BookmarkNudgeToast';
 import { OfflineBanner } from './components/common/OfflineBanner';
 import { CommandPalette } from './components/common/CommandPalette';
 import { Breadcrumbs } from './components/common/Breadcrumbs';
@@ -96,6 +97,8 @@ const PrivacyPolicyPage = React.lazy(() => import('./components/pages/PrivacyPol
 const TermsPage = React.lazy(() => import('./components/pages/TermsPage').then(m => ({ default: m.TermsPage })));
 const ContactPage = React.lazy(() => import('./components/pages/ContactPage').then(m => ({ default: m.ContactPage })));
 const ToolsDirectoryPage = React.lazy(() => import('./components/pages/ToolsDirectoryPage').then(m => ({ default: m.ToolsDirectoryPage })));
+const AiTokenCostCalculatorPage = React.lazy(() => import('./components/pages/AiTokenCostCalculatorPage').then(m => ({ default: m.AiTokenCostCalculatorPage })));
+const PxToRemConverterPage = React.lazy(() => import('./components/pages/PxToRemConverterPage').then(m => ({ default: m.PxToRemConverterPage })));
 import {
   BottomTabBar,
   CategoryBottomSheet,
@@ -286,7 +289,9 @@ export const App: React.FC = () => {
 
       const handlePopState = () => {
         const newPath = window.location.pathname.replace(/\/$/, '') || '/';
-        setCurrentPath(newPath);
+        React.startTransition(() => {
+          setCurrentPath(newPath);
+        });
         window.scrollTo({ top: 0, behavior: 'instant' });
       };
       window.addEventListener('popstate', handlePopState);
@@ -324,7 +329,9 @@ export const App: React.FC = () => {
 
             if (isDifferentPath || isDifferentSearch) {
               window.history.pushState({}, '', url.pathname + url.search + url.hash);
-              setCurrentPath(cleanPath);
+              React.startTransition(() => {
+                setCurrentPath(cleanPath);
+              });
               if (url.hash) {
                 setTimeout(() => {
                   const el = document.querySelector(url.hash);
@@ -486,6 +493,7 @@ export const App: React.FC = () => {
       </BottomSheet>
 
       <ErrorBoundary>
+        <React.Suspense fallback={<WorkbenchSkeleton />}>
         {currentPath === '/tools' ? (
           <main className="flex-1 w-full">
             <ToolsDirectoryPage
@@ -511,9 +519,7 @@ export const App: React.FC = () => {
               onOpenCategorySheet={handleOpenCategorySheet}
             />
           </main>
-        ) : (
-          <React.Suspense fallback={<WorkbenchSkeleton />}>
-          {activeRoute.slug === 'roas-calculator' ? (
+        ) : activeRoute.slug === 'roas-calculator' ? (
         <main className="flex-1 w-full">
           <RoasCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
@@ -773,6 +779,14 @@ export const App: React.FC = () => {
         <main className="flex-1 w-full">
           <ImageSteganographyPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
+      ) : activeRoute.slug === 'ai-token-cost-calculator' ? (
+        <main className="flex-1 w-full">
+          <AiTokenCostCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'px-to-rem-converter' ? (
+        <main className="flex-1 w-full">
+          <PxToRemConverterPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
       ) : isUniversalCalcPage ? (
         <main className="flex-1 w-full">
           <UniversalCalculator route={activeRoute} currencySymbol={activeSymbol} />
@@ -802,7 +816,6 @@ export const App: React.FC = () => {
         </main>
           )}
         </React.Suspense>
-      )}
       </ErrorBoundary>
 
       <Footer />
@@ -825,6 +838,9 @@ export const App: React.FC = () => {
 
       {/* Air-Gapped Offline Mode Indicator */}
       <OfflineBanner />
+
+      {/* Non-Intrusive Engagement Bookmark Toast */}
+      <BookmarkNudgeToast />
     </div>
   );
 };

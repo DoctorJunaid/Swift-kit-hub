@@ -6,8 +6,8 @@ export const ALL_ROUTES = [
   {
     slug: "",
     path: "/",
-    title: "SwiftKitHub — Free Online Calculators, No Ads, No Signup (2026)",
-    metaDescription: "74 free online calculators — no ads, no signup. Calculate ROAS, break-even ROAS, CPM, Meta ads profit, and platform fees instantly. 100% private, client-side.",
+    title: "SwiftKitHub — Free Tools for Marketers, Sellers & Builders",
+    metaDescription: "60+ calculators & converters. ROAS, TikTok Shop fees, unit converter, UTM builder, PDF tools & more. No login. No ads. Built for speed.",
     h1: "Free Online Calculators. No Ads. No Signup.",
     subtitle: "Free, fast, and private online calculators. ROAS profit tools, CPM simulators, ecommerce fee calculators, and 60+ more — instant results, zero data collection, no ads.",
     targetKeyword: "Free Online Calculators No Ads No Signup",
@@ -497,8 +497,8 @@ export const ALL_ROUTES = [
   {
     slug: "tiktok-shop-fee-calculator-uk",
     path: "/tiktok-shop-fee-calculator-uk",
-    title: "TikTok Shop UK Fee Calculator Online Free — Fast, No Login (2026) | SwiftKitHub",
-    metaDescription: "Calculate 2026 TikTok Shop UK and EU seller fees free online with no login. Model 9% standard referral commission, VAT implications, creator splits, and net margin in GBP.",
+    title: "TikTok Shop Fee Calculator UK (2026) — See Your Exact Take-Home Margin | SwiftKitHub",
+    metaDescription: "How much does TikTok Shop UK really take? Calculate the 9% referral fee, 20% VAT reconciliation, affiliate cuts & your real net profit in £. Instant & free.",
     h1: "TikTok Shop UK & EU Commission Calculator — Free Online",
     subtitle: "2026 UK fee schedules: 9.0% standard referral fee, UK VAT toggle, and creator affiliate profit margins. Fast, private, no signup.",
     targetKeyword: "TikTok Shop UK Commission Calculator",
@@ -949,8 +949,8 @@ export const ALL_ROUTES = [
   {
     slug: "product-margin-calculator",
     path: "/product-margin-calculator",
-    title: "Product Margin Calculator — Free Online, No Ads, No Signup | SwiftKitHub",
-    metaDescription: "Free product margin calculator online. No ads, no signup. Calculate gross margin, markup %, target selling price, net profit, and break-even unit volume instantly.",
+    title: "Product Margin Calculator — See Your Real Profit Per Unit | SwiftKitHub",
+    metaDescription: "Enter cost, price, fees. Get gross margin %, markup, net profit & break-even volume instantly. Built for Shopify, TikTok Shop & DTC brands. Zero ads.",
     h1: "Product Margin & Markup Calculator: Gross Margin & Pricing Engine",
     subtitle: "Free online product margin and markup calculator. Solve for target selling price, gross margin %, markup multiplier, net profit, and wholesale volume. Zero ads, no signup.",
     targetKeyword: "Product Margin Calculator Online Free No Ads",
@@ -1527,8 +1527,8 @@ export const ALL_ROUTES = [
   {
     slug: "discount-calculator",
     path: "/discount-calculator",
-    title: "Discount & Sales Tax Calculator — Free Online, No Ads | SwiftKitHub",
-    metaDescription: "Free discount and sales tax calculator online. No ads, no signup. Calculate final sale prices, double stacked coupons, clearance discounts, and local sales tax instantly.",
+    title: "Discount Calculator — Final Sale Price & Double Stacked Coupons | SwiftKitHub",
+    metaDescription: "30% off with an extra 10% coupon is not 40% off. Calculate exact final prices with stacked discounts and sales tax in seconds. 100% free, no ads.",
     h1: "Discount & Sales Tax Calculator: Double Stacked Coupon & Sale Price Math",
     subtitle: "Free, ad-free retail discount calculator. Calculate percent off, dollar off, multi-tier stacked promo codes, sales tax, and reverse original pricing with zero signup.",
     targetKeyword: "Discount Calculator Online Free No Ads",
@@ -1585,8 +1585,8 @@ export const ALL_ROUTES = [
   {
     slug: "age-calculator",
     path: "/age-calculator",
-    title: "Age & Birthday Calculator — Free Online Chronological Age Tool | SwiftKitHub",
-    metaDescription: "Free age calculator online. No ads, no signup. Calculate your exact chronological age in years, months, days, hours, and find the countdown to your next birthday.",
+    title: "Age Calculator Online — See Your Exact Age in Days, Weeks & Hours | SwiftKitHub",
+    metaDescription: "How many days have you been alive? Calculate your exact chronological age in years, months, days, minutes & next birthday countdown. Instant, private, zero ads.",
     h1: "Age & Birthday Calculator: Exact Chronological Age & Birthday Countdown",
     subtitle: "Free, ad-free chronological age calculator. Calculate precise years, months, days, total weeks, hours lived, day of the week born, and time until next milestone birthday.",
     targetKeyword: "Age Calculator Online Free No Ads",
@@ -1695,8 +1695,8 @@ export const ALL_ROUTES = [
   {
     slug: "unit-converter",
     path: "/unit-converter",
-    title: "Unit Converter & Measurement Calculator (Metric & Imperial) | SwiftKitHub",
-    metaDescription: "Convert length, weight, temperature, area, volume, speed, and digital units instantly. Free client-side unit of measure calculator with live multi-unit comparison table and zero ads.",
+    title: "Unit Converter — Instant Results, Certified Precision | SwiftKitHub",
+    metaDescription: "Convert length, weight, temp, speed & 6 more categories in under 2 seconds. Exact IEEE-754 precision, binary/decimal storage. No account. Zero ads. Just answers.",
     h1: "Universal Unit Converter",
     subtitle: "Instant bidirectional measurement calculator across SI metric and Imperial standards.",
     targetKeyword: "Unit Converter Measurement Calculator Online Free",
@@ -1750,8 +1750,8 @@ export const ALL_ROUTES = [
   {
     slug: "tip-calculator",
     path: "/tip-calculator",
-    title: "Tip & Bill Splitter Calculator — Free Online Dining & Gratuity Tool | SwiftKitHub",
-    metaDescription: "Free tip and bill splitter calculator online. No ads, no signup. Calculate restaurant gratuity (pre-tax or post-tax), split checks evenly per person, and round up totals.",
+    title: "Tip & Bill Splitter — The Fair Tip on Any Bill in Seconds | SwiftKitHub",
+    metaDescription: "Split checks evenly, calculate custom gratuity (pre-tax or post-tax), and round up totals in 5 seconds. Perfect for groups & servers. Free, private, no ads.",
     h1: "Tip & Bill Splitter Calculator: Restaurant Gratuity & Group Bill Split Math",
     subtitle: "Free, ad-free restaurant tip calculator. Calculate custom gratuity percentages, pre-tax vs post-tax tipping bases, group bill splits, and clean cash roundups with zero signup.",
     targetKeyword: "Tip Calculator Split Bill Online Free No Ads",
@@ -1808,8 +1808,8 @@ export const ALL_ROUTES = [
   {
     slug: "compound-interest-calculator",
     path: "/compound-interest-calculator",
-    title: "Compound Interest Calculator — Free Online Investment & DCA Growth Tool | SwiftKitHub",
-    metaDescription: "Free compound interest calculator online. No ads, no signup. Model long-term investment growth, monthly deposits, compounding frequency, and annual returns.",
+    title: "Compound Interest Calculator — What $500/mo Looks Like After 30 Years | SwiftKitHub",
+    metaDescription: "Model investment growth, monthly deposits & compound interest with zero fluff. See exact principal vs interest breakdown year-by-year. 100% free, no signup.",
     h1: "Compound Interest Calculator: Long-Term Savings & Monthly Deposit Growth",
     subtitle: "Free, ad-free investment compounding calculator. Model initial principal, recurring monthly deposits, annual returns, compounding frequencies (daily to annual), and total wealth.",
     targetKeyword: "Compound Interest Calculator Monthly Deposit Free No Ads",
@@ -3016,9 +3016,9 @@ export const ALL_ROUTES = [
   {
     slug: "color-code-converter",
     path: "/color-code-converter",
-    title: "Color Code Converter — HEX, RGB, HSL, CMYK & WCAG Contrast Checker",
-    metaDescription: "Convert color values between HEX, RGB, HSL, HSV, and CMYK with live preview. Check WCAG 2.1 accessibility contrast ratios, generate color palettes, and export CSS.",
-    h1: "Color Code Converter — HEX, RGB, HSL, CMYK & Accessibility Suite",
+    title: "WCAG Contrast & Color Converter — Official W3C Luminance & Auto-Fixer | SwiftKitHub",
+    metaDescription: "Convert HEX, RGB, HSL, CMYK and calculate official W3C WCAG 2.1 relative luminance contrast ratios. Auto-fix colors for AA and AAA compliance with zero ads.",
+    h1: "WCAG Contrast & Color Converter — W3C Relative Luminance & Auto-Fixer",
     subtitle: "Precision color converter, palette generator, and WCAG accessibility contrast tester. Convert color models, test readability against dark and light surfaces, and export CSS with zero ads.",
     targetKeyword: "color code converter hex rgb hsl cmyk contrast checker wcag",
     shortTitle: "Color Converter",
@@ -3784,8 +3784,8 @@ export const ALL_ROUTES = [
   {
     slug: "utm-link-builder",
     path: "/utm-link-builder",
-    title: "UTM Link Builder Online — Google Analytics Campaign URL Generator",
-    metaDescription: "Generate clean, tracking-ready campaign URLs with utm_source, utm_medium, utm_campaign, utm_content, and utm_term for Google Analytics 4 (GA4). Free and private.",
+    title: "UTM Link Builder — Copy & Paste in 10 Seconds | SwiftKitHub",
+    metaDescription: "Build clean UTM tracking URLs for Google, Meta, TikTok & email in seconds. No spreadsheets, zero errors. Preview & copy before you launch. Free forever.",
     h1: "UTM Campaign Link Builder — Clean URL Tracking Generator",
     subtitle: "Build consistent, standard Google Analytics 4 (GA4) campaign tracking links. Automatically sanitize spaces, encode parameters, and preview tracking URLs instantly.",
     targetKeyword: "utm link builder online free campaign url generator ga4",
@@ -4117,6 +4117,74 @@ export const ALL_ROUTES = [
       { question: "Why does JPEG compression ruin hidden messages?", answer: "JPEG uses lossy discrete cosine transform (DCT) compression and chroma subsampling, which deliberately approximates and alters raw pixel values to save file size. This alters pixel bit values and corrupts the hidden binary message. Always use PNG format." },
       { question: "Is the hidden message encrypted?", answer: "Yes! If you supply a passphrase, this tool derives an AES-256-GCM key using PBKDF2 (100,000 iterations of SHA-256) and a cryptographically secure random salt directly via your browser's native WebCrypto API before embedding." },
       { question: "Does this tool upload my photos or secret text to any server?", answer: "No. The entire pixel manipulation, WebCrypto encryption, and bit-level encoding happens 100% inside your browser's local memory. Zero bytes are ever transmitted over the network." }
+    ]
+  },
+
+  // 81. AI LLM Token & API Cost Calculator
+  {
+    slug: "ai-token-cost-calculator",
+    path: "/ai-token-cost-calculator",
+    title: "AI Token & LLM API Cost Calculator — OpenAI vs Claude vs DeepSeek | SwiftKitHub",
+    metaDescription: "Calculate and compare monthly AI API pricing across OpenAI GPT-4o, Claude 3.5, Gemini 2.0 Flash, and DeepSeek R1. Features prompt caching discounts, token sliders, and 100% browser execution.",
+    h1: "AI Token & LLM API Cost Calculator — Multi-Model Pricing Suite",
+    subtitle: "Compare real-time monthly API token expenses across OpenAI, Anthropic Claude, Google Gemini, and DeepSeek. Model input, output, and prompt caching discounts with zero server telemetry.",
+    targetKeyword: "ai token cost calculator llm api pricing comparison deepseek openai claude",
+    shortTitle: "AI Token Calculator",
+    badge: "Developer Tools • Multi-Model Pricing • Prompt Caching",
+    category: "dev",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      productCost: 40,
+      adSpend: 30,
+      shippingCost: 5,
+      otherFees: 3,
+      unitsSold: 1
+    },
+    actionChecklist: [
+      { title: "Implement Prompt Caching on System Instructions", metricImpact: "50%–90% Input Cost Reduction", description: "Models like Claude 3.5 Sonnet, DeepSeek, and GPT-4o allow KV-cache reuse on repeated system prompts, significantly lowering token billing." },
+      { title: "Route Simple Queries to Fast Sub-Dollar Models", metricImpact: "Save Up to 95% on Routine Inference", description: "Use lightweight models like DeepSeek-V3 or Gemini 2.0 Flash for summaries and classification, reserving heavy reasoning models for multi-step math and coding." },
+      { title: "Trim Redundant Whitespace and Formatting from Context", metricImpact: "Reduces Billable Context Windows", description: "Minify JSON structures, strip markdown decoration, and compact long system prompts before passing them to the model inference endpoint." }
+    ],
+    faqs: [
+      { question: "How are LLM API tokens priced across providers?", answer: "AI providers charge per million tokens, splitting rates between input tokens (the prompt/context sent to the model) and output tokens (the text generated by the model). Output tokens are typically 3x to 5x more expensive due to autoregressive generation compute." },
+      { question: "What is prompt caching and how does it reduce AI costs?", answer: "Prompt caching allows providers like Anthropic, OpenAI, DeepSeek, and Google to reuse key-value attention states for repeated system prompts or documents, reducing input token prices by 50% to 90%." },
+      { question: "Why is DeepSeek-V3 and Gemini 2.0 Flash significantly cheaper than GPT-4o?", answer: "DeepSeek utilizes Multi-head Latent Attention (MLA) and Mixture-of-Experts (MoE) architectures to activate only a fraction of total parameters per token, drastically lowering hardware inference costs." },
+      { question: "Are my API keys or prompts sent to SwiftKitHub?", answer: "No. SwiftKitHub is 100% client-side and requires zero API keys or logins. All pricing math executes purely in your browser." }
+    ]
+  },
+
+  // 82. PX to REM & Tailwind Converter
+  {
+    slug: "px-to-rem-converter",
+    path: "/px-to-rem-converter",
+    title: "PX to REM & Tailwind Converter — Responsive Spacing Cheat Sheet | SwiftKitHub",
+    metaDescription: "Convert pixels to REM, EM, and Tailwind CSS utility classes instantly. Features custom base font size, bi-directional editing, and a complete Tailwind spacing cheat sheet table.",
+    h1: "PX to REM & Tailwind Spacing Converter — Responsive CSS Tool",
+    subtitle: "Convert pixel values to accessible REM and EM units with instant Tailwind CSS utility class matching. Includes customizable root base font sizes and a complete spacing cheat sheet.",
+    targetKeyword: "px to rem converter tailwind spacing to px rem to px cheat sheet css",
+    shortTitle: "PX to REM Converter",
+    badge: "Front-End Suite • Tailwind CSS Scale • Accessible Units",
+    category: "dev",
+    defaultInputs: {},
+    workedExample: {
+      sellingPrice: 100,
+      productCost: 40,
+      adSpend: 30,
+      shippingCost: 5,
+      otherFees: 3,
+      unitsSold: 1
+    },
+    actionChecklist: [
+      { title: "Always Base Responsive Layouts on REM Instead of Fixed Pixels", metricImpact: "Ensures Full Accessibility Compliance", description: "REM units automatically respect user-defined browser font sizing and zoom settings, preventing broken text overlays on mobile displays." },
+      { title: "Stick to Tailwind's 4px (0.25rem) Grid Scale for Visual Consistency", metricImpact: "Eliminates Arbitrary CSS Spacing Values", description: "Consistent spacing increments (p-4 = 16px, p-6 = 24px, p-8 = 32px) create visual harmony across responsive dashboards and components." },
+      { title: "Avoid Changing Root Font-Size on html Elements", metricImpact: "Preserves Browser Accessibility Standards", description: "Setting html { font-size: 62.5% } breaks third-party component libraries and disrupts user accessibility magnification settings." }
+    ],
+    faqs: [
+      { question: "Why should I use REM instead of Pixels in CSS?", answer: "REM units scale proportionally when users change their operating system or browser font size settings, ensuring accessibility for visually impaired users. Pixels are rigid and ignore user font preferences." },
+      { question: "How does Tailwind CSS calculate its spacing scale?", answer: "Tailwind spacing operates on a 4px (0.25rem) grid by default. For example, p-4 equals 1rem (16px), p-6 equals 1.5rem (24px), and p-8 equals 2rem (32px)." },
+      { question: "Can I change the base root font size from 16px?", answer: "Yes. While 16px is standard across all modern web browsers, some design systems set root html font-size to 10px (62.5%) for 1rem = 10px math. Our tool allows custom root base font configuration." },
+      { question: "What is the difference between REM and EM?", answer: "REM is relative to the root html font-size, while EM is relative to the font-size of the immediate parent container, which can compound unpredictably in nested elements." }
     ]
   }
 ];

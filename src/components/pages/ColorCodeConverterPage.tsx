@@ -452,6 +452,49 @@ function getContrastRatio(lum1: number, lum2: number): number {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
+// Smart WCAG 2.1 Auto-Fixer Algorithm (Adjusts Lightness while preserving Hue & Saturation)
+function autoFixContrast(r: number, g: number, b: number, targetBgHex: string, targetRatio: number): RgbaColor {
+  const bgParsed = hexToRgba(targetBgHex) || { r: 255, g: 255, b: 255, a: 1 };
+  const bgLum = getLuminance(bgParsed.r, bgParsed.g, bgParsed.b);
+  const curLum = getLuminance(r, g, b);
+  const curRatio = getContrastRatio(bgLum, curLum);
+
+  if (curRatio >= targetRatio) {
+    return { r, g, b, a: 1 };
+  }
+
+  const hslVal = rgbaToHsl(r, g, b, 1);
+  const shouldDarken = bgLum > 0.5;
+
+  let low = shouldDarken ? 0 : hslVal.l;
+  let high = shouldDarken ? hslVal.l : 100;
+  let bestColor: RgbaColor = { r, g, b, a: 1 };
+
+  for (let i = 0; i < 24; i++) {
+    const mid = Math.round((low + high) / 2);
+    const candidateRgba = hslToRgba(hslVal.h, hslVal.s, mid, 1);
+    const candLum = getLuminance(candidateRgba.r, candidateRgba.g, candidateRgba.b);
+    const ratio = getContrastRatio(bgLum, candLum);
+
+    if (ratio >= targetRatio) {
+      bestColor = candidateRgba;
+      if (shouldDarken) {
+        low = mid + 1;
+      } else {
+        high = mid - 1;
+      }
+    } else {
+      if (shouldDarken) {
+        high = mid - 1;
+      } else {
+        low = mid + 1;
+      }
+    }
+  }
+
+  return bestColor;
+}
+
 // Industry Curated Presets
 interface ColorPreset {
   id: string;
@@ -546,9 +589,13 @@ export const ColorCodeConverterPage: React.FC<ColorCodeConverterPageProps> = ({
   const matchingNamedColor = useMemo(() => HEX_TO_NAMED[hex6.toLowerCase()] || null, [hex6]);
 
   // WCAG 2.1 Contrast Calculations
+  const [customBgHex, setCustomBgHex] = useState('#0F172A');
+  const customBgParsed = useMemo(() => hexToRgba(customBgHex) || { r: 15, g: 23, b: 42, a: 1 }, [customBgHex]);
+  const customBgLum = useMemo(() => getLuminance(customBgParsed.r, customBgParsed.g, customBgParsed.b), [customBgParsed]);
   const luminance = useMemo(() => getLuminance(rgba.r, rgba.g, rgba.b), [rgba.r, rgba.g, rgba.b]);
   const contrastVsWhite = useMemo(() => getContrastRatio(1.0, luminance), [luminance]);
   const contrastVsBlack = useMemo(() => getContrastRatio(luminance, 0.0), [luminance]);
+  const contrastVsCustom = useMemo(() => getContrastRatio(luminance, customBgLum), [luminance, customBgLum]);
 
   // Copy helper
   const copyToClipboard = useCallback((text: string, key: string) => {
@@ -1390,6 +1437,41 @@ const Color brandColor = Color(0x${Math.round(a * 255).toString(16).padStart(2, 
                 </div>
               </div>
             </div>
+
+            {/* 1-Click Auto-Fix Actions on White */}
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-amber-500" /> Auto-Fix:
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => updateColor(autoFixContrast(rgba.r, rgba.g, rgba.b, '#FFFFFF', 4.5))}
+                  disabled={contrastVsWhite >= 4.5}
+                  className={`text-[10px] font-mono px-2 py-1 rounded-md font-bold transition-all ${
+                    contrastVsWhite >= 4.5
+                      ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                      : 'bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shadow-xs'
+                  }`}
+                  title="Nudge lightness to pass WCAG AA (4.5:1)"
+                >
+                  Pass AA (4.5:1)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => updateColor(autoFixContrast(rgba.r, rgba.g, rgba.b, '#FFFFFF', 7.0))}
+                  disabled={contrastVsWhite >= 7.0}
+                  className={`text-[10px] font-mono px-2 py-1 rounded-md font-bold transition-all ${
+                    contrastVsWhite >= 7.0
+                      ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                      : 'bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer shadow-xs'
+                  }`}
+                  title="Nudge lightness to pass WCAG AAA (7.0:1)"
+                >
+                  Pass AAA (7:1)
+                </button>
+              </div>
+            </div>
           </div>
 
           {/* Surface B: Against Black (#000000) */}
@@ -1454,6 +1536,88 @@ const Color brandColor = Color(0x${Math.round(a * 255).toString(16).padStart(2, 
                 </div>
               </div>
             </div>
+
+            {/* 1-Click Auto-Fix Actions on Black */}
+            <div className="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+              <span className="text-[11px] font-semibold text-slate-400 flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-amber-400" /> Auto-Fix:
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => updateColor(autoFixContrast(rgba.r, rgba.g, rgba.b, '#000000', 4.5))}
+                  disabled={contrastVsBlack >= 4.5}
+                  className={`text-[10px] font-mono px-2 py-1 rounded-md font-bold transition-all ${
+                    contrastVsBlack >= 4.5
+                      ? 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                      : 'bg-emerald-500 hover:bg-emerald-600 text-slate-950 cursor-pointer shadow-xs'
+                  }`}
+                  title="Nudge lightness to pass WCAG AA (4.5:1)"
+                >
+                  Pass AA (4.5:1)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => updateColor(autoFixContrast(rgba.r, rgba.g, rgba.b, '#000000', 7.0))}
+                  disabled={contrastVsBlack >= 7.0}
+                  className={`text-[10px] font-mono px-2 py-1 rounded-md font-bold transition-all ${
+                    contrastVsBlack >= 7.0
+                      ? 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                      : 'bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer shadow-xs'
+                  }`}
+                  title="Nudge lightness to pass WCAG AAA (7.0:1)"
+                >
+                  Pass AAA (7:1)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Surface C: Custom Surface Canvas Tester */}
+        <div className="mt-4 p-4 rounded-2xl border border-[var(--line)] bg-[var(--surface-2)] space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-[var(--ink)]">Custom Background Canvas:</span>
+              <input
+                type="text"
+                value={customBgHex}
+                onChange={(e) => setCustomBgHex(e.target.value)}
+                placeholder="#0F172A"
+                maxLength={7}
+                className="w-24 px-2 py-1 text-xs font-mono rounded-lg border border-[var(--line)] bg-white uppercase text-[var(--ink)]"
+              />
+              <input
+                type="color"
+                value={customBgHex.startsWith('#') && customBgHex.length === 7 ? customBgHex : '#0F172A'}
+                onChange={(e) => setCustomBgHex(e.target.value.toUpperCase())}
+                className="w-7 h-7 rounded border-0 cursor-pointer p-0 bg-transparent"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-sm font-extrabold text-[var(--ink)]">
+                {contrastVsCustom.toFixed(2)} : 1
+              </span>
+              <button
+                type="button"
+                onClick={() => updateColor(autoFixContrast(rgba.r, rgba.g, rgba.b, customBgHex, 4.5))}
+                disabled={contrastVsCustom >= 4.5}
+                className={`text-[10px] font-mono px-2.5 py-1 rounded-md font-bold transition-all ${
+                  contrastVsCustom >= 4.5
+                    ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                    : 'bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shadow-xs'
+                }`}
+              >
+                Auto-Fix AA (4.5:1)
+              </button>
+            </div>
+          </div>
+
+          <div
+            className="p-3.5 rounded-xl border border-slate-300 text-center font-display font-bold text-sm transition-all"
+            style={{ backgroundColor: customBgHex, color: hex6 }}
+          >
+            Sample Text on Custom {customBgHex.toUpperCase()} Surface (Luminance: {customBgLum.toFixed(4)})
           </div>
         </div>
       </div>

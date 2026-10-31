@@ -27,6 +27,7 @@ interface ToolPageTemplateProps {
   children?: React.ReactNode;
   currencySymbol?: string;
   badgeText?: string;
+  theme?: 'light' | 'dark';
 }
 
 export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
@@ -51,8 +52,10 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   children,
   currencySymbol,
   badgeText,
+  theme = 'light',
 }) => {
   const [showMobileMenu, setShowMobileMenu] = useState<boolean>(false);
+  const isDark = theme === 'dark';
 
   const currentTool = ALL_REGISTRY_TOOLS.find(
     (t) => t.slug === route.slug || t.id === route.slug
@@ -62,40 +65,50 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   const toolDisplayName = currentTool?.name || route.shortTitle || route.h1 || 'Calculator';
 
   return (
-    <div className="w-full min-h-screen bg-slate-50 relative flex flex-col text-slate-900 font-sans antialiased selection:bg-blue-500/20 text-left">
+    <div className={`w-full min-h-screen relative flex flex-col font-sans antialiased text-left ${
+      isDark
+        ? 'bg-[#12131D] text-slate-100 selection:bg-purple-500/30'
+        : 'bg-[#FAFAF9] text-stone-900 selection:bg-stone-200'
+    }`}>
       {/* Sticky Mobile HUD */}
       {stickyHud}
 
-      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 md:py-6 pb-20 md:pb-12 flex-1 flex flex-col gap-3 md:gap-5">
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-3.5 pb-16 md:pb-10 flex-1 flex flex-col gap-2.5 md:gap-4">
         {/* Title Row (Compact & Aligned: Breadcrumb + H1 on left, Actions on right) */}
-        <section className="flex items-center justify-between gap-3 pb-2 sm:pb-3 border-b border-slate-200">
+        <section className={`flex items-center justify-between gap-3 pb-2 border-b ${
+          isDark ? 'border-white/10' : 'border-stone-200/80'
+        }`}>
           <div className="min-w-0">
             <Breadcrumbs
               items={[
                 { label: categoryName, path: `/category/${categorySlug}` },
                 { label: toolDisplayName },
               ]}
-              className="text-xs text-slate-500 mb-0.5 truncate"
+              className={`text-[11px] mb-0.5 truncate ${isDark ? 'text-stone-400' : 'text-stone-400'}`}
             />
 
-            <h1 className="font-sans font-bold text-2xl sm:text-3xl text-[#1D1D1F] tracking-[-0.025em] leading-tight truncate">
+            <h1 className={`font-sans font-bold text-xl sm:text-2xl tracking-[-0.02em] leading-tight truncate ${
+              isDark ? 'text-white' : 'text-stone-900'
+            }`}>
               {toolDisplayName}
               <span className="sr-only">: {route.h1 || toolDisplayName}</span>
             </h1>
           </div>
 
           {/* Title Row Actions */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             {/* Mode Toggle (Segmented Control matching Home) */}
-            {showModeToggle && (
-              <div className="hidden sm:inline-flex p-1 rounded-full bg-white border border-slate-200 font-sans text-xs font-semibold gap-1">
+            {showModeToggle && Boolean(onModeChange) && (
+              <div className={`hidden sm:inline-flex p-0.5 rounded-lg border font-sans text-xs font-semibold gap-0.5 ${
+                isDark ? 'bg-white/10 border-white/10 text-white' : 'bg-stone-100 border-stone-200/80'
+              }`}>
                 <button
                   type="button"
                   onClick={() => onModeChange?.('unit-order')}
-                  className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
                     mode === 'unit-order'
-                      ? 'bg-slate-900 text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? isDark ? 'bg-white text-stone-900 shadow-2xs' : 'bg-stone-900 text-white shadow-2xs'
+                      : isDark ? 'text-stone-300 hover:text-white' : 'text-stone-600 hover:text-stone-900'
                   }`}
                 >
                   {modeLabels.unit}
@@ -103,10 +116,10 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                 <button
                   type="button"
                   onClick={() => onModeChange?.('total-campaign')}
-                  className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
                     mode === 'total-campaign'
-                      ? 'bg-slate-900 text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? isDark ? 'bg-white text-stone-900 shadow-2xs' : 'bg-stone-900 text-white shadow-2xs'
+                      : isDark ? 'text-stone-300 hover:text-white' : 'text-stone-600 hover:text-stone-900'
                   }`}
                 >
                   {modeLabels.campaign}
@@ -115,35 +128,47 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
             )}
 
             {/* Desktop Reset & Share */}
-            <div className="hidden sm:flex items-center gap-2">
+            <div className="hidden sm:flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={onReset}
-                className="inline-flex items-center gap-1.5 bg-white text-[#1D1D1F] border border-slate-200/90 hover:bg-slate-50 font-sans text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full shadow-2xs transition-all cursor-pointer"
+                className={`inline-flex items-center gap-1 font-sans text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-2xs transition-all cursor-pointer border ${
+                  isDark
+                    ? 'bg-white/10 text-stone-200 hover:bg-white/15 border-white/10'
+                    : 'bg-white text-stone-700 border-stone-200/90 hover:bg-stone-50'
+                }`}
                 title="Reset to defaults"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-[#6E6E73]" />
+                <RotateCcw className="w-3.5 h-3.5 opacity-70" />
                 <span>Reset</span>
               </button>
 
               <button
                 type="button"
                 onClick={onShare}
-                className="inline-flex items-center gap-1.5 bg-white text-[#1D1D1F] border border-slate-200/90 hover:bg-slate-50 font-sans text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full shadow-2xs transition-all cursor-pointer"
+                className={`inline-flex items-center gap-1 font-sans text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-2xs transition-all cursor-pointer border ${
+                  isDark
+                    ? 'bg-white/10 text-stone-200 hover:bg-white/15 border-white/10'
+                    : 'bg-white text-stone-700 border-stone-200/90 hover:bg-stone-50'
+                }`}
                 title="Copy shareable scenario link"
               >
-                {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5 text-[#6E6E73]" />}
-                <span>{copiedLink ? 'Link Copied!' : 'Share Scenario'}</span>
+                {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5 opacity-70" />}
+                <span>{copiedLink ? 'Copied' : 'Share'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 bg-white text-[#1D1D1F] border border-slate-200/90 hover:bg-slate-50 font-sans text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full shadow-2xs transition-all cursor-pointer"
+                className={`inline-flex items-center gap-1 font-sans text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-2xs transition-all cursor-pointer border ${
+                  isDark
+                    ? 'bg-white/10 text-stone-200 hover:bg-white/15 border-white/10'
+                    : 'bg-white text-stone-700 border-stone-200/90 hover:bg-stone-50'
+                }`}
                 title="Print or Save PDF Report"
               >
-                <Printer className="w-3.5 h-3.5 text-[#6E6E73]" />
-                <span>Print Report</span>
+                <Printer className="w-3.5 h-3.5 opacity-70" />
+                <span>Print</span>
               </button>
             </div>
 
@@ -200,7 +225,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
         </section>
 
         {/* Mobile Full-Width Segmented Mode Switcher */}
-        {showModeToggle && (
+        {showModeToggle && Boolean(onModeChange) && (
           <div className="sm:hidden w-full p-1 rounded-[14px] bg-white border border-[var(--line)] flex font-mono text-xs font-bold gap-1">
             <button
               type="button"
@@ -252,16 +277,21 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
         {presetRow}
 
         {/* Primary Workbench Grid (First Viewport: Inputs 5/12 | Results 7/12) */}
-        <section
-          aria-label="Calculator Workbench"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
-        >
-          {/* Left Column: Inputs Panel (5 cols on desktop) */}
-          <div className="lg:col-span-5 flex flex-col">{inputsPanel}</div>
+        {(inputsPanel || resultPanel) && (
+          <section
+            aria-label="Calculator Workbench"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+          >
+            {/* Left Column: Inputs Panel (5 cols on desktop) */}
+            <div className="lg:col-span-5 flex flex-col">{inputsPanel}</div>
 
-          {/* Right Column: Results Panel (7 cols on desktop) */}
-          <div className="lg:col-span-7 flex flex-col">{resultPanel}</div>
-        </section>
+            {/* Right Column: Results Panel (7 cols on desktop) */}
+            <div className="lg:col-span-7 flex flex-col">{resultPanel}</div>
+          </section>
+        )}
+
+        {/* Custom Workbench Content (Placed at Top of Page) */}
+        {children}
 
         {/* Progressive Disclosure: Analysis Tabs Panel */}
         {analysisTabs && (
@@ -273,7 +303,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
         {/* Sentinel boundary marking the end of calculator inputs and outputs (HUD disappears past this point) */}
         <div id="calculator-workbench-boundary" className="w-full h-px pointer-events-none" aria-hidden="true" />
 
-        {/* Recommended Sibling Tools Rail (Slim cards) */}
+        {/* Recommended Sibling Tools Rail (Slim cards - positioned below main tools) */}
         {recommendedRail && (
           <section aria-label="Recommended Sibling Instruments" className="w-full">
             {recommendedRail}
@@ -293,9 +323,6 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
             {relatedSection || seoContent}
           </section>
         )}
-
-        {/* Supplementary Child Elements */}
-        {children}
       </div>
     </div>
   );
