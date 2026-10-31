@@ -1208,7 +1208,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
       inputsPanel={inputsPanel}
       resultPanel={resultPanel}
       analysisTabs={analysisTabs}
-      guideSection={<BentoSeoSection route={route} currencySymbol={currencySymbol} />}
+      guideSection={<BentoSeoSection route={route} currencySymbol={currencySymbol} showRelatedLinks={false} />}
       recommendedRail={<RecommendedToolsRail currentSlug={route.slug} />}
     />
 

@@ -315,7 +315,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search 72 tools by name, formula, or platform (e.g. ROAS, Shopify, PDF)..."
+                placeholder="Search 74 tools by name, formula, or platform (e.g. ROAS, Shopify, PDF)..."
                 className="w-full h-11 pl-10 pr-9 bg-[var(--surface-2)] border border-[var(--line)] rounded-full sm:rounded-[14px] text-xs sm:text-sm text-[var(--ink)] placeholder-[var(--ink-3)] focus:bg-[var(--surface)] focus:outline-none focus:border-[#FFC21A] transition-all font-sans"
               />
               {searchQuery && (
@@ -698,7 +698,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                     Hit ⌘K or Pick a Suite
                   </h3>
                   <p className="text-xs text-[var(--ink-2)] leading-relaxed">
-                    Instant zero-latency launch across all 72 tools &amp; calculators with zero signup walls or forced accounts.
+                    Instant zero-latency launch across all 74 tools &amp; calculators with zero signup walls or forced accounts.
                   </p>
                 </div>
               </div>
@@ -832,7 +832,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                 Frequently Asked <span className="font-serif italic font-normal">Questions.</span>
               </h2>
               <p className="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed mb-6">
-                Everything you need to know about our client-side sandboxing, 2026 marketplace take-rates, and shareable scenario permalinks across all 72 tools.
+                Everything you need to know about our client-side sandboxing, 2026 marketplace take-rates, and shareable scenario permalinks across all 74 tools.
               </p>
               <a
                 href="/ecommerce-formulas-guide"

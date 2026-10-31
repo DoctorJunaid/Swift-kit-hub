@@ -538,7 +538,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
               </div>
             </GuideAccordion>
 
-            <BentoSeoSection route={route} currencySymbol={currencySymbol} />
+            <BentoSeoSection route={route} currencySymbol={currencySymbol} showRelatedLinks={false} />
             <RecommendedToolsRail currentSlug={route.slug} />
           </div>
         }

@@ -323,7 +323,7 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <span className="flex items-center gap-2 truncate">
               <Search className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#FFC21A] shrink-0" />
-              <span className="hidden sm:inline truncate text-[#8C8A83]">Search 72 tools…</span>
+              <span className="hidden sm:inline truncate text-[#8C8A83]">Search 74 tools…</span>
             </span>
             <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-white/[0.07] border border-white/10 font-mono text-[10px] text-[#F3F2EE]/80 shrink-0">
               ⌘K

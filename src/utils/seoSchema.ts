@@ -1,7 +1,7 @@
 // src/utils/seoSchema.ts
 // Dynamic Client-Side & Knowledge-Graph SEO Manager for SwiftKitHub
 // Handles brand word-breakdowns, phonetic/spelling variations, regional merchant intent,
-// and direct-URL tool schema injection across all 72 tools and 10 category suites.
+// and direct-URL tool schema injection across all 74 tools and 10 category suites.
 
 import { ALL_ROUTES, RouteDefinition } from '../config/routesData';
 import { CATEGORIES } from '../config/categories';
@@ -141,7 +141,7 @@ export function syncDocumentHeadForPath(currentPath: string) {
   let title =
     'SwiftKitHub — Free Tools for Marketers, Sellers & Builders';
   let description =
-    '60+ calculators & converters. ROAS, TikTok Shop fees, unit converter, UTM builder, PDF tools & more. No login. No ads. Built for speed.';
+    '74+ calculators & converters. ROAS, TikTok Shop fees, unit converter, UTM builder, PDF tools & more. No login. No ads. Built for speed.';
   let canonicalUrl = `${SITE_ORIGIN}${isHome ? '/' : cleanPath}`;
   let keywords =
     'SwiftKitHub, Swift Kit Hub, free online calculators no ads, free online calculators no signup, ROAS calculator online free, ROAS calculator online free no ads, ROAS calculator online free no signup, break even ROAS calculator free, break even ROAS calculator online, target ROAS calculator, CPM calculator online free, CPC calculator online free no signup, CTR calculator online, cpm cpc ctr calculator free, meta ads profit calculator online free, facebook ads profit calculator free, facebook ROAS calculator free, meta ads CPA calculator, ecommerce profit calculator online free, ad profit calculator free no ads, TikTok Shop fee calculator 2026, Shopify fee calculator, Etsy fee calculator, Stripe fee calculator';
@@ -151,7 +151,7 @@ export function syncDocumentHeadForPath(currentPath: string) {
 
   if (is404) {
     title = '404: Page Not Found | SwiftKitHub';
-    description = 'The tool or resource you are looking for does not exist on SwiftKitHub. Explore 72 client-side calculators and utilities.';
+    description = 'The tool or resource you are looking for does not exist on SwiftKitHub. Explore 74 client-side calculators and utilities.';
     keywords = '404, page not found, swiftkithub, calculators, tools';
   } else if (matchedRoute) {
     title = isHome

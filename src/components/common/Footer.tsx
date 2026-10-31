@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
                 <span>SwiftKitHub • The Client-Side Workbench</span>
               </div>
               <p className="text-white/65 text-xs sm:text-sm mt-1 leading-relaxed max-w-2xl">
-                73 specialized instruments across 10 digital suites. 100% in-browser WebAssembly and V8 execution with zero cloud storage.
+                74 specialized instruments across 10 digital suites. 100% in-browser WebAssembly and V8 execution with zero cloud storage.
               </p>
             </div>
           </div>
@@ -45,7 +45,7 @@ export const Footer: React.FC = () => {
               href="/tools"
               className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full bg-[#FFC21A] hover:bg-[#FFB300] text-[#14120A] font-display font-bold text-xs transition-colors"
             >
-              <span>All 73 Tools</span>
+              <span>All 74 Tools</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
             <a
@@ -58,115 +58,8 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* MOBILE (<768px): Semantic Collapsible Sections */}
-        <div className="md:hidden divide-y divide-white/10 border-y border-white/10 mb-8">
-          {/* Mobile Col 1: Brand & Privacy Guarantee */}
-          <div className="py-4">
-            <div className="flex items-center gap-2 text-[#12B76A] font-mono text-xs font-bold uppercase tracking-wider mb-2">
-              <Lock className="w-3.5 h-3.5" />
-              <span>100% Client-Side Privacy Promise</span>
-            </div>
-            <p className="text-white/65 text-xs leading-relaxed">
-              Every tool executes inside your browser&apos;s isolated sandbox. 0 KB server uploads, zero logs, zero signup walls.
-            </p>
-          </div>
-
-          {/* Mobile Col 2: Core Utility Suites (1–5) */}
-          <div>
-            <button
-              type="button"
-              onClick={() => toggleCol('suites-1')}
-              aria-expanded={openMobileCol === 'suites-1'}
-              className="w-full min-h-[52px] py-3 flex items-center justify-between text-left font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#FFC21A] cursor-pointer"
-            >
-              <span>Utility Suites (Part 1)</span>
-              <ChevronDown
-                className={`w-4 h-4 transition-transform ${
-                  openMobileCol === 'suites-1' ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-            {openMobileCol === 'suites-1' && (
-              <ul className="pb-4 space-y-2.5 text-sm">
-                {suites1to5.map((cat) => (
-                  <li key={cat.id}>
-                    <a
-                      href={cat.path}
-                      className="block py-1 text-white/75 hover:text-white transition-colors"
-                    >
-                      {cat.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          {/* Mobile Col 3: Core Utility Suites (6–10) */}
-          <div>
-            <button
-              type="button"
-              onClick={() => toggleCol('suites-2')}
-              aria-expanded={openMobileCol === 'suites-2'}
-              className="w-full min-h-[52px] py-3 flex items-center justify-between text-left font-mono text-xs font-semibold uppercase tracking-[0.08em] text-white/90 cursor-pointer"
-            >
-              <span>Utility Suites (Part 2)</span>
-              <ChevronDown
-                className={`w-4 h-4 transition-transform ${
-                  openMobileCol === 'suites-2' ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-            {openMobileCol === 'suites-2' && (
-              <ul className="pb-4 space-y-2.5 text-sm">
-                {suites6to10.map((cat) => (
-                  <li key={cat.id}>
-                    <a
-                      href={cat.path}
-                      className="block py-1 text-white/75 hover:text-white transition-colors"
-                    >
-                      {cat.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          {/* Mobile Col 4: Guides, Trust & Legal */}
-          <div>
-            <button
-              type="button"
-              onClick={() => toggleCol('trust')}
-              aria-expanded={openMobileCol === 'trust'}
-              className="w-full min-h-[52px] py-3 flex items-center justify-between text-left font-mono text-xs font-semibold uppercase tracking-[0.08em] text-white/90 cursor-pointer"
-            >
-              <span>Guides, Trust &amp; Legal</span>
-              <ChevronDown
-                className={`w-4 h-4 transition-transform ${
-                  openMobileCol === 'trust' ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-            {openMobileCol === 'trust' && (
-              <ul className="pb-4 space-y-2.5 text-sm">
-                {trustLinks.map((link) => (
-                  <li key={link.path}>
-                    <a
-                      href={link.path}
-                      className="block py-1 text-white/75 hover:text-white transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
-
-        {/* TABLET & DESKTOP (>=768px): Clean 4-Column Semantic Hierarchy */}
-        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-14">
+        {/* Clean Responsive 4-Column Semantic Hierarchy (Rendered Once in DOM) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-10 sm:mb-14">
           {/* Column 1: Brand & Privacy Promise */}
           <div className="space-y-4">
             <h3 className="font-mono text-[11px] font-semibold text-[#FFC21A] uppercase tracking-[0.08em]">

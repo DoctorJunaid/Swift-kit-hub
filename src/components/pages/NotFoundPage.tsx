@@ -132,8 +132,8 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
             type="search"
             value={searchFilter}
             onChange={(e) => setSearchFilter(e.target.value)}
-            placeholder="Search 72 tools (e.g., ROAS, Margin, PDF, QR)..."
-            aria-label="Search all 72 tools"
+            placeholder="Search 74 tools (e.g., ROAS, Margin, PDF, QR)..."
+            aria-label="Search all 74 tools"
             className="w-full pl-11 pr-28 py-3.5 bg-white border border-slate-300 rounded-2xl text-sm text-slate-900 placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FFC21A] focus:border-transparent transition-all"
           />
           <button

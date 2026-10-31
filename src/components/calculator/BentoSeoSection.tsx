@@ -12,9 +12,14 @@ import { ALL_REGISTRY_TOOLS, getSiloedRelatedTools, RegistryTool } from '../../l
 interface BentoSeoSectionProps {
   route: RouteDefinition;
   currencySymbol?: string;
+  showRelatedLinks?: boolean;
 }
 
-export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route }) => {
+export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
+  route,
+  currencySymbol = '$',
+  showRelatedLinks = true,
+}) => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   const currentTool: RegistryTool | undefined = ALL_REGISTRY_TOOLS.find(
@@ -177,7 +182,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({ route }) => {
       )}
 
       {/* 5. Related Tools (Simple Clean Text Links, Zero Bento Cards) */}
-      {siblingTools.length > 0 && (
+      {showRelatedLinks && siblingTools.length > 0 && (
         <section className="pt-4 border-t border-stone-200/60">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="font-medium text-stone-500">Related {categoryName}:</span>

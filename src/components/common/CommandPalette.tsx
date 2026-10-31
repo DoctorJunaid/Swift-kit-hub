@@ -289,7 +289,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 autoComplete="off"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search 72 tools, formulas, or suites…"
+                placeholder="Search 74 tools, formulas, or suites…"
                 aria-activedescendant={flatItems[activeIndex]?.id}
                 className="w-full bg-transparent text-[#0E0E10] placeholder-[#8C8A83] text-base font-sans focus:outline-none"
               />
@@ -329,7 +329,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     No tool by "{query}". Want us to build it?
                   </p>
                   <p className="text-xs text-[#55534D] mb-5">
-                    All 72 tools run 100% client-side. Request a custom calculator or utility below.
+                    All 74 tools run 100% client-side. Request a custom calculator or utility below.
                   </p>
                   <a
                     href="/contact"

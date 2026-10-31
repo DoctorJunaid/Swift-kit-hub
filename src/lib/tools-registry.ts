@@ -553,7 +553,7 @@ export function getRegistryTool(slug: string): RegistryTool | undefined {
  */
 export function countTools(categoryId?: string): number {
   if (!categoryId || categoryId === 'all') {
-    return ALL_REGISTRY_TOOLS.length; // 72
+    return ALL_REGISTRY_TOOLS.length;
   }
   const cat = CATEGORIES.find((c) => c.id === categoryId || c.slug === categoryId);
   return cat ? cat.tools.length : 0;
@@ -561,14 +561,14 @@ export function countTools(categoryId?: string): number {
 
 export function countLiveTools(categoryId?: string): number {
   if (!categoryId || categoryId === 'all') {
-    return ALL_REGISTRY_TOOLS.filter((t) => t.status === 'live').length; // 15
+    return ALL_REGISTRY_TOOLS.filter((t) => t.status === 'live').length;
   }
   const cat = CATEGORIES.find((c) => c.id === categoryId || c.slug === categoryId);
   return cat ? cat.tools.filter((t) => t.status === 'live').length : 0;
 }
 
-export const TOTAL_TOOLS_COUNT = countTools('all'); // 73
-export const LIVE_TOOLS_COUNT = countLiveTools('all'); // 73
+export const TOTAL_TOOLS_COUNT = countTools('all');
+export const LIVE_TOOLS_COUNT = countLiveTools('all');
 
 /**
  * Returns top `n` tools for a category, ordered by:

@@ -12,14 +12,14 @@ const distDir = path.resolve(rootDir, 'dist');
 
 import esbuild from 'esbuild';
 
-// Dynamically extract categories and all 72 tools from src/config/categories.ts using esbuild
+// Dynamically extract categories and tools from src/config/categories.ts using esbuild
 const catSource = fs.readFileSync(path.resolve(rootDir, 'src/config/categories.ts'), 'utf-8');
 const catTranspiled = esbuild.transformSync(catSource, { loader: 'ts', format: 'cjs' }).code;
 const catModule = { exports: {} };
 const runCat = new Function('module', 'exports', catTranspiled);
 runCat(catModule, catModule.exports);
-const { CATEGORIES: CATEGORIES_FULL, ALL_TOOLS: ALL_72_TOOLS } = catModule.exports;
-const ALL_TOOLS_COUNT = ALL_72_TOOLS.length;
+const { CATEGORIES: CATEGORIES_FULL, ALL_TOOLS: CENTRAL_REGISTRY_TOOLS } = catModule.exports;
+const ALL_TOOLS_COUNT = CENTRAL_REGISTRY_TOOLS.length;
 
 const CATEGORIES_DATA = CATEGORIES_FULL.map((c) => ({
   id: c.id,
@@ -724,7 +724,7 @@ function generateHomeStaticContent(route) {
               <h2 class="text-2xl sm:text-3xl font-medium tracking-tight text-slate-900 font-sans mt-1">10 Specialized Tool Suites</h2>
             </div>
             <a href="/tools" class="text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors">
-              View all 100+ tools directory →
+              View all ${ALL_TOOLS_COUNT} tools directory →
             </a>
           </div>
 
@@ -1203,7 +1203,413 @@ function generateToolsDirectoryStaticContent(route) {
 
 function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
   const isPdf = catSlug === 'pdf-document-tools' || route.slug.includes('pdf');
-  const isImage = catSlug === 'image-media-tools' || route.slug.includes('image') || route.slug.includes('webp') || route.slug.includes('jpg') || route.slug.includes('png') || route.slug.includes('steganography');
+  const isImage = (catSlug === 'image-media-tools' || route.slug.includes('image') || route.slug.includes('webp') || route.slug.includes('jpg') || route.slug.includes('png') || route.slug.includes('steganography') || route.slug.includes('heic')) && !route.slug.includes('background-remover');
+  const isCsvAuditor = route.slug === 'payout-statement-auditor';
+  const isBackgroundRemover = route.slug === 'background-remover';
+  const isWhisper = route.slug === 'whisper-transcriber';
+  const isThermalLabel = route.slug === 'thermal-label-barcode-studio';
+  const isEuGpsr = route.slug === 'eu-gpsr-label-generator';
+  const isC2pa = route.slug === 'c2pa-ai-credentials-inspector';
+  const isWhatsApp = route.slug === 'whatsapp-chat-viewer-pdf-export';
+  const isAtsResume = route.slug === 'ats-resume-parser-debugger';
+  const isSocialOrVideo = catSlug === 'social-media-utilities' || route.slug.includes('safe-zone') || route.slug.includes('thumbnail') || route.slug.includes('engagement') || route.slug.includes('aspect-ratio');
+  const isDevOrCode = catSlug === 'developer-utilities' || route.slug.includes('regex') || route.slug.includes('rem') || route.slug.includes('token') || route.slug.includes('tailwind') || route.slug.includes('timestamp') || route.slug.includes('json') || route.slug.includes('base64') || route.slug.includes('jwt') || route.slug.includes('uuid') || route.slug.includes('shadow') || route.slug.includes('gradient');
+  const isTextTool = catSlug === 'text-writing-utilities' || route.slug.includes('case-converter') || route.slug.includes('word-counter') || route.slug.includes('diff') || route.slug.includes('duplicate') || route.slug.includes('whitespace') || route.slug.includes('lorem') || route.slug.includes('slug') || route.slug.includes('caption');
+  const isSeoTool = catSlug === 'seo-website-tools' || route.slug.includes('serp') || route.slug.includes('open-graph') || route.slug.includes('meta-tag') || route.slug.includes('sitemap') || route.slug.includes('robots') || route.slug.includes('website-status');
+
+  if (isCsvAuditor) {
+    return `
+      <!-- CSV Payout Statement Auditor Workbench -->
+      <section aria-label="CSV Statement Auditor Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
+            <div class="rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/40 p-6 sm:p-8 text-center">
+              <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mx-auto mb-3 shadow-2xs">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              </div>
+              <h3 class="font-bold text-[#1D1D1F] text-base mb-1">Drag &amp; Drop Payout Statement CSV</h3>
+              <p class="text-[#6E6E73] text-xs max-w-xs mx-auto mb-4">
+                TikTok Shop Settlement, Shopify Payments, Stripe, or Etsy CSV export.
+              </p>
+              <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo-600 text-white font-semibold text-xs shadow-xs">
+                <span>Select Statement CSV</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-1.5 mt-4 pt-3 border-t border-indigo-100 text-[10px] text-indigo-700">
+                <span class="px-2 py-0.5 rounded bg-indigo-100 font-medium">TikTok Shop</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 font-medium">Shopify</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 font-medium">Stripe</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 font-medium">Etsy</span>
+              </div>
+            </div>
+            <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#86868B]">
+              <span class="text-emerald-700 font-medium">100% In-Browser Memory Parsing</span>
+              <span>Zero Server Uploads</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Live Reconciliation Summary</span>
+              <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Reconciled</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="text-[10px] font-medium text-slate-500 block mb-0.5">Orders Audited</span>
+                <span class="text-lg font-bold font-mono text-slate-900">142</span>
+              </div>
+              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200/80">
+                <span class="text-[10px] font-medium text-rose-700 block mb-0.5">Net-Negative Orders</span>
+                <span class="text-lg font-bold font-mono text-rose-700">19 (13.4%)</span>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/80">
+                <span class="text-[10px] font-medium text-amber-800 block mb-0.5">Total Fee Drag</span>
+                <span class="text-lg font-bold font-mono text-amber-900">$1,428.60</span>
+              </div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3 text-xs font-mono text-slate-600 space-y-1.5">
+              <div class="flex items-center justify-between text-slate-400 font-semibold border-b border-slate-200 pb-1 text-[10px]">
+                <span>ORDER ID</span>
+                <span>GROSS</span>
+                <span>PLATFORM DEDUCTION</span>
+                <span>NET STATUS</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>#TTS-89214</span>
+                <span>$38.00</span>
+                <span class="text-slate-700">-$6.84 (18.0%)</span>
+                <span class="text-rose-600 font-bold">-$1.34 Underwater</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>#TTS-89215</span>
+                <span>$64.50</span>
+                <span class="text-slate-700">-$9.12 (14.1%)</span>
+                <span class="text-emerald-600 font-bold">+$18.40 Net</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  if (isDevOrCode) {
+    return `
+      <!-- Developer Code & Utility Workbench Shell -->
+      <section aria-label="Developer Utility Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-6 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-3 text-left font-sans">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Input Specification / Buffer</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">Deterministic</span>
+            </div>
+            <div class="min-h-[220px] rounded-xl bg-[#1E1E20] text-slate-200 p-4 font-mono text-xs leading-relaxed flex flex-col justify-between">
+              <div>
+                <span class="text-slate-500">// Enter payload or configure parameters</span><br/>
+                <span class="text-amber-400">const</span> config = {<br/>
+                &nbsp;&nbsp;standard: <span class="text-emerald-400">"2026-RFC"</span>,<br/>
+                &nbsp;&nbsp;execution: <span class="text-emerald-400">"100% Client-Side"</span>,<br/>
+                &nbsp;&nbsp;telemetry: <span class="text-rose-400">false</span><br/>
+                };
+              </div>
+              <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                <span>UTF-8 In-Memory Heap</span>
+                <span>0 KB Network Traffic</span>
+              </div>
+            </div>
+            <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#86868B]">
+              <span class="text-emerald-700 font-medium">Sub-16ms V8 Processing</span>
+              <span>Zero Server Transmission</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-3 text-left font-sans">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Formatted Output &amp; Results</span>
+              <span class="text-[11px] font-mono font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Valid</span>
+            </div>
+            <div class="min-h-[220px] rounded-xl bg-slate-50 border border-slate-200/90 p-4 font-mono text-xs leading-relaxed text-slate-800 flex flex-col justify-between">
+              <div>
+                <span class="text-slate-400">// Deterministic execution output</span><br/>
+                <span class="text-brand-700 font-bold">${toolTitle}</span> &bull; 2026 Conformance Verified<br/>
+                <span class="text-emerald-700 font-semibold">&bull; Status: OK</span> (Evaluated in 0.4ms)
+              </div>
+              <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-900 shadow-2xs">
+                  <span>Copy Formatted Output</span>
+                </span>
+                <span class="text-[11px] text-slate-500">1-Click Clipboard</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  if (isSocialOrVideo) {
+    return `
+      <!-- Short-Form Vertical Video Safe Zone & Creator Workbench -->
+      <section aria-label="Social Video Safe Zone Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Overlay Controls</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">9:16 Vertical</span>
+            </div>
+            <div class="space-y-3">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                <strong class="block text-slate-900 mb-1">Canvas Resolution</strong>
+                <span class="text-slate-600 font-mono">1080 &times; 1920 pixels (Full HD 9:16)</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+                <strong class="block text-slate-900">Protected UI Clear Margins</strong>
+                <div class="flex justify-between text-slate-600"><span>Right Action Rail:</span><span class="font-mono font-bold">120px</span></div>
+                <div class="flex justify-between text-slate-600"><span>Bottom Caption:</span><span class="font-mono font-bold">340px</span></div>
+                <div class="flex justify-between text-slate-600"><span>Top Navigation:</span><span class="font-mono font-bold">140px</span></div>
+              </div>
+            </div>
+            <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#86868B]">
+              <span class="text-emerald-700 font-medium">100% In-Browser Preview</span>
+              <span>Zero Upload Lag</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col items-center justify-center">
+          <div class="w-full max-w-[340px] aspect-[9/16] rounded-[36px] bg-[#111113] border-4 border-slate-800 shadow-2xl relative p-4 flex flex-col justify-between overflow-hidden text-white font-sans text-xs">
+            <!-- Simulated Top UI -->
+            <div class="flex items-center justify-between text-[11px] text-white/70 pt-2 px-2 border-b border-white/10 pb-2">
+              <span>Following</span>
+              <span class="font-bold text-white border-b-2 border-white pb-0.5">For You</span>
+              <span>Search</span>
+            </div>
+            <!-- Center Safe Zone Box -->
+            <div class="border-2 border-dashed border-emerald-400/80 rounded-2xl bg-emerald-500/10 p-4 text-center my-auto flex flex-col items-center justify-center min-h-[220px]">
+              <span class="inline-block px-2.5 py-1 rounded-full bg-emerald-500 text-slate-950 font-bold text-[10px] uppercase mb-2">Safe Title Sweet Spot</span>
+              <p class="text-white font-medium text-xs max-w-[200px]">Keep all titles, hooks, subtitles, and face action inside this green dashed boundary.</p>
+            </div>
+            <!-- Simulated Right Rail & Bottom UI -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-end">
+                <div class="max-w-[190px] text-[11px] space-y-1">
+                  <span class="font-bold block text-white">@brand_handle</span>
+                  <p class="text-white/80 text-[10px] leading-tight">Engage viewers before bottom caption truncation kicks in...</p>
+                </div>
+                <div class="flex flex-col gap-2 items-center text-[10px] text-white/80">
+                  <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">&hearts;</span>
+                  <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">&hellip;</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  if (isTextTool) {
+    return `
+      <!-- Text & Writing Utility Workbench Shell -->
+      <section aria-label="Text Writing Utility Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-6 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-3 text-left font-sans">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Input Text Buffer</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">Client RAM</span>
+            </div>
+            <div class="min-h-[220px] rounded-xl bg-slate-50 border border-slate-200 p-4 font-sans text-xs leading-relaxed text-slate-700 flex flex-col justify-between">
+              <div>
+                Type or paste text directly into this editor. All case conversions, diffs, word counts, and cleaning routines execute 100% locally in your browser memory.
+              </div>
+              <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500 font-mono">
+                <span>Words: 24</span>
+                <span>Characters: 168</span>
+                <span>Reading Time: 6s</span>
+              </div>
+            </div>
+            <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#86868B]">
+              <span class="text-emerald-700 font-medium">100% In-Browser Memory</span>
+              <span>Zero Cloud Logs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-3 text-left font-sans">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Converted Output Buffer</span>
+              <span class="text-[11px] font-mono font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Instant</span>
+            </div>
+            <div class="min-h-[220px] rounded-xl bg-slate-50 border border-slate-200 p-4 font-sans text-xs leading-relaxed text-slate-800 flex flex-col justify-between">
+              <div>
+                TYPE OR PASTE TEXT DIRECTLY INTO THIS EDITOR. ALL CASE CONVERSIONS, DIFFS, WORD COUNTS, AND CLEANING ROUTINES EXECUTE 100% LOCALLY IN YOUR BROWSER MEMORY.
+              </div>
+              <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-900 shadow-2xs">
+                  <span>Copy Converted Text</span>
+                </span>
+                <span class="text-[11px] text-slate-500">1-Click Clipboard</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  if (isSeoTool) {
+    return `
+      <!-- SEO & SERP Snippet Preview Workbench -->
+      <section aria-label="SEO Preview Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-3.5 text-left font-sans">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Metadata Inputs</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">Pixel Metered</span>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Target Page Title (Max 600px)</label>
+                <div class="h-9 px-3 rounded-lg bg-slate-50 border border-slate-200 text-xs flex items-center text-slate-800 font-medium">
+                  ${toolTitle} — 2026 Reference &amp; Specifications
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Meta Description (Max 960px)</label>
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+                  ${route.metaDescription}
+                </div>
+              </div>
+            </div>
+            <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#86868B]">
+              <span class="text-emerald-700 font-medium">Google SERP Pixel Conformance</span>
+              <span>Zero Truncation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Google Search Results Preview (Desktop &amp; Mobile)</span>
+              <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Optimal Pixel Width</span>
+            </div>
+            <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-white shadow-2xs space-y-1.5 font-sans">
+              <div class="flex items-center gap-2 text-xs text-slate-700">
+                <span class="w-4 h-4 rounded-full bg-amber-400 text-slate-900 font-bold flex items-center justify-center text-[10px]">S</span>
+                <span>swiftkithub.com</span>
+                <span class="text-slate-400">&rsaquo;</span>
+                <span class="text-slate-500">${route.slug}</span>
+              </div>
+              <h4 class="text-base sm:text-lg text-[#1a0dab] font-medium hover:underline cursor-pointer leading-tight">
+                ${toolTitle} — 2026 Reference &amp; Specifications
+              </h4>
+              <p class="text-xs sm:text-sm text-[#4d5156] leading-relaxed">
+                ${route.metaDescription}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  if (isThermalLabel) {
+    return `
+      <!-- Thermal Label & Barcode Studio Workbench -->
+      <section aria-label="Thermal Label Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-3 text-left font-sans">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Thermal Printer Parameters</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">203 DPI Native</span>
+            </div>
+            <div class="space-y-2.5 text-xs text-slate-700">
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <strong>Label Size:</strong> 4 &times; 6 inches (101.6 &times; 152.4 mm)
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <strong>Symbology:</strong> Code 128 / UPC-A / Amazon FNSKU
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <strong>Output Format:</strong> 1-Bit Monochrome Raster &amp; Zebra ZPL
+              </div>
+            </div>
+            <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#86868B]">
+              <span class="text-emerald-700 font-medium">Direct Driverless Printing</span>
+              <span>Zero Cloud Uploads</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col items-center justify-center">
+          <div class="w-full max-w-[280px] aspect-[4/6] bg-white border-2 border-slate-300 rounded-xl shadow-lg p-5 flex flex-col justify-between text-left font-sans">
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">PRIORITY SHIPPING</span>
+              <h4 class="font-bold text-sm text-slate-900 mt-1">SWIFTKITHUB LOGISTICS</h4>
+              <p class="text-[10px] text-slate-500">TRACKING: 1Z9999999999999999</p>
+            </div>
+            <div class="my-auto py-4 text-center">
+              <div class="h-16 bg-slate-900 mx-auto flex items-center justify-center text-white text-[10px] font-mono tracking-widest">
+                |||| | ||||| || |||||| | ||||| ||||
+              </div>
+              <span class="text-[10px] font-mono text-slate-700 mt-1 block">X003ABC123 - FNSKU</span>
+            </div>
+            <div class="border-t border-slate-200 pt-2 flex justify-between text-[10px] text-slate-600">
+              <span>WEIGHT: 1.2 LBS</span>
+              <span>ZONE 4</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  if (isBackgroundRemover) {
+    return `
+      <!-- In-Browser Background Remover Workbench -->
+      <section aria-label="Background Remover Studio Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
+            <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/50 p-6 sm:p-8 text-center">
+              <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-3 shadow-2xs">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+              <h3 class="font-bold text-[#1D1D1F] text-base mb-1">Batch Cutout Studio</h3>
+              <p class="text-[#6E6E73] text-xs max-w-xs mx-auto mb-4">
+                Drop up to 50 product photos. Removes backgrounds via local WebGPU with zero cloud uploads.
+              </p>
+              <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo-600 text-white font-semibold text-xs shadow-xs">
+                <span>Select Photos to Cutout</span>
+              </div>
+            </div>
+            <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#86868B]">
+              <span class="text-emerald-700 font-medium">WebGPU Local AI Processing</span>
+              <span>Zero Cloud Uploads</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Live Canvas Output</span>
+              <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">Amazon #FFF / PNG Alpha</span>
+            </div>
+            <div class="min-h-[260px] rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center p-8 text-center">
+              <div class="text-slate-400 text-xs">
+                Select an image on the left to preview transparent cutouts and Amazon white canvas.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
 
   if (isPdf) {
     return `
@@ -1248,9 +1654,6 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
               </div>
               <h4 class="font-semibold text-sm sm:text-base text-[#1D1D1F] mb-1">No Document Loaded</h4>
               <p class="text-xs sm:text-sm text-[#6E6E73] max-w-sm mb-6">Select a PDF file using the studio panel on the left to activate editing tools and live document canvas.</p>
-              <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1D1D1F] text-white text-xs font-semibold shadow-xs">
-                <span>Select PDF</span>
-              </div>
             </div>
           </div>
         </div>
@@ -1298,7 +1701,7 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
     `;
   }
 
-  // Default: Financial, Marketing, SEO & General Calculators
+  // Default: Financial, Marketing, & Everyday Calculators
   return `
     <!-- Primary Interactive Workbench Shell (Zero-Layout-Shift Pre-render) -->
     <section aria-label="Calculator Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
@@ -1366,8 +1769,8 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
 }
 
 function generateCalculatorStaticContent(route, allRoutes) {
-  // Locate tool in ALL_72_TOOLS
-  const toolObj = ALL_72_TOOLS.find((t) => t.slug === route.slug || t.path === route.path) || route;
+  // Locate tool in CENTRAL_REGISTRY_TOOLS
+  const toolObj = CENTRAL_REGISTRY_TOOLS.find((t) => t.slug === route.slug || t.path === route.path) || route;
   const parentCat = CATEGORIES_FULL.find(
     (c) => c.slug === toolObj.categorySlug || c.tools.some((t) => t.slug === route.slug)
   );
@@ -1920,6 +2323,523 @@ function generateCalculatorStaticContent(route, allRoutes) {
   `;
 }
 
+
+function generateAboutStaticContent(route) {
+  return `
+    <div class="w-full min-h-screen bg-slate-50 text-slate-900 font-sans antialiased text-left flex flex-col">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20 flex-1 flex flex-col gap-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-1">
+          <ol class="flex items-center space-x-1.5">
+            <li><a href="/" class="hover:text-slate-700 transition-colors">Home</a></li>
+            <li><span class="text-slate-400">/</span></li>
+            <li><span class="text-slate-800 font-semibold" aria-current="page">About SwiftKitHub</span></li>
+          </ol>
+        </nav>
+
+        <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-subtle">
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
+            About SwiftKitHub
+          </h1>
+          <p class="text-base text-slate-600 leading-relaxed mb-6 font-normal">
+            ${route.subtitle}
+          </p>
+          <div class="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-5">
+            <h2 class="text-lg font-bold text-slate-900">Our Mission: Deterministic E-Commerce Financial Intelligence</h2>
+            <p>
+              Online selling has become extraordinarily complex. Between shifting marketplace referral tiers, payment gateway percentage spreads, creator affiliate splits, and ad auction CPM inflation, online sellers frequently scale revenue while losing net cash. We engineered this tool hub to provide instant, mathematically transparent certainty.
+            </p>
+            <p>
+              Every calculator and utility on SwiftKitHub operates under strict principles of computational determinism: no black-box estimations, zero hidden rounding drift, and zero server-side telemetry.
+            </p>
+          </div>
+
+          <!-- 4 Pillars Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-slate-100 text-xs">
+            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+              <strong class="block text-slate-900 font-bold text-sm mb-1">1. Documented Fee Methodology</strong>
+              <p class="text-slate-600">Default platform presets are directly referenced from published seller fee schedules across TikTok Shop, Etsy, Shopify, Stripe, PayPal, and Gumroad.</p>
+            </div>
+            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+              <strong class="block text-slate-900 font-bold text-sm mb-1">2. 100% Client-Side Privacy</strong>
+              <p class="text-slate-600">Zero pricing, cost, or margin data ever touches a database or server. All formulas execute locally in your browser's JavaScript memory heap in under 16ms.</p>
+            </div>
+            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+              <strong class="block text-slate-900 font-bold text-sm mb-1">3. Pre-Filled + 100% Editable UX</strong>
+              <p class="text-slate-600">We never lock fees into black-box code. If your store has custom negotiated rates or special category exemptions, every fee box is unlocked and editable.</p>
+            </div>
+            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+              <strong class="block text-slate-900 font-bold text-sm mb-1">4. Zero "AI-Slop" Design Integrity</strong>
+              <p class="text-slate-600">Modeled on precision fintech terminals (Stripe, Linear, Refactoring UI). We utilize Swiss hairline grid architecture, high-contrast slate typography, and tabular numerals.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQs Section -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-subtle">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+          <div class="space-y-4">
+            ${route.faqs.map(faq => `
+              <div class="border-b border-slate-100 pb-3.5">
+                <h3 class="font-bold text-slate-900 text-sm mb-1.5">${faq.question}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${faq.answer}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
+function generatePrivacyStaticContent(route) {
+  return `
+    <div class="w-full min-h-screen bg-slate-50 text-slate-900 font-sans antialiased text-left flex flex-col">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20 flex-1 flex flex-col gap-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-1">
+          <ol class="flex items-center space-x-1.5">
+            <li><a href="/" class="hover:text-slate-700 transition-colors">Home</a></li>
+            <li><span class="text-slate-400">/</span></li>
+            <li><span class="text-slate-800 font-semibold" aria-current="page">Privacy Policy</span></li>
+          </ol>
+        </nav>
+
+        <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-subtle">
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
+            Privacy Policy — SwiftKitHub
+          </h1>
+          <p class="text-base text-slate-600 leading-relaxed mb-6 font-normal">
+            ${route.subtitle}
+          </p>
+
+          <div class="space-y-6 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-6">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 mb-2">1. 100% In-Browser Local Execution Architecture</h2>
+              <p>SwiftKitHub is engineered from the ground up as a stateless, client-side application. When you input product selling prices, manufacturing COGS, ad spend budgets, or upload document files (PDFs, images, CSV statements), that data remains strictly inside your device's web browser memory. Zero calculation parameters are transmitted across the internet to our servers or third-party APIs.</p>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900 mb-2">2. Zero Server-Side Logging &amp; Zero Accounts</h2>
+              <p>We do not operate user registration databases, login accounts, or remote data storage. We do not maintain server logs of your financial inputs, profit margins, conversion metrics, or confidential documents. Once you close your browser tab or clear your session, your inputs are completely cleared from volatile RAM.</p>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900 mb-2">3. Browser LocalStorage &amp; Stateless URLs</h2>
+              <p>To enable convenient quick-reloading of customized scenarios, our calculators support optional stateless URL permalinks. Input values are serialized directly into the URL fragment or query string. When you bookmark or share a link, the parameters travel in the link itself, never through a database. We also use standard browser LocalStorage solely to remember your pinned tool preferences and recent tool history on your device.</p>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900 mb-2">4. GDPR, CCPA, and Global Privacy Compliance</h2>
+              <p>Because we do not collect, process, or sell personal identifiers or financial telemetry, SwiftKitHub conforms by architectural design to the European General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA). You maintain absolute ownership and control over your data at all times.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQs Section -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-subtle">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+          <div class="space-y-4">
+            ${route.faqs.map(faq => `
+              <div class="border-b border-slate-100 pb-3.5">
+                <h3 class="font-bold text-slate-900 text-sm mb-1.5">${faq.question}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${faq.answer}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
+function generateTermsStaticContent(route) {
+  return `
+    <div class="w-full min-h-screen bg-slate-50 text-slate-900 font-sans antialiased text-left flex flex-col">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20 flex-1 flex flex-col gap-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-1">
+          <ol class="flex items-center space-x-1.5">
+            <li><a href="/" class="hover:text-slate-700 transition-colors">Home</a></li>
+            <li><span class="text-slate-400">/</span></li>
+            <li><span class="text-slate-800 font-semibold" aria-current="page">Terms of Service</span></li>
+          </ol>
+        </nav>
+
+        <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-subtle">
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
+            Terms of Use &amp; Financial Disclaimer
+          </h1>
+          <p class="text-base text-slate-600 leading-relaxed mb-6 font-normal">
+            ${route.subtitle}
+          </p>
+
+          <div class="space-y-6 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-6">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 mb-2">1. Informational Software &amp; Non-Advisory Nature</h2>
+              <p>SwiftKitHub provides mathematical modeling software tools, rate calculators, and developer utilities intended strictly for operational planning, scenario exploration, and educational reference. SwiftKitHub does not provide certified public accounting (CPA), legal, tax, or professional investment advice. Platform fee schedules, ad auction dynamics, and tax liabilities fluctuate; always cross-reference outputs with official platform documentation and licensed financial advisors.</p>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900 mb-2">2. Deterministic Calculation Accuracy Guarantee</h2>
+              <p>All formulas, algorithms, and calculators on SwiftKitHub are engineered with deterministic IEEE 754 64-bit precision floating-point arithmetic. Default rate presets are audited and updated against published fee schedules across supported platforms. However, users are responsible for verifying specific negotiated enterprise contracts, local sales taxes, and category exemptions.</p>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900 mb-2">3. Permitted Use &amp; Software License</h2>
+              <p>You are granted a worldwide, royalty-free, non-exclusive license to use all tools, embed calculator widgets, and export audit receipts for both personal and commercial operations. Automated scraping or denial-of-service abuse that disrupts service availability is prohibited.</p>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900 mb-2">4. Limitation of Liability</h2>
+              <p>SwiftKitHub is provided 'as is' without warranty of any kind. Under no circumstances shall SwiftKitHub or its contributors be held liable for advertising losses, platform account penalties, tax disputes, or business decisions made based upon outputs generated by this software.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQs Section -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-subtle">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+          <div class="space-y-4">
+            ${route.faqs.map(faq => `
+              <div class="border-b border-slate-100 pb-3.5">
+                <h3 class="font-bold text-slate-900 text-sm mb-1.5">${faq.question}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${faq.answer}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
+function generateContactStaticContent(route) {
+  return `
+    <div class="w-full min-h-screen bg-slate-50 text-slate-900 font-sans antialiased text-left flex flex-col">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20 flex-1 flex flex-col gap-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-1">
+          <ol class="flex items-center space-x-1.5">
+            <li><a href="/" class="hover:text-slate-700 transition-colors">Home</a></li>
+            <li><span class="text-slate-400">/</span></li>
+            <li><span class="text-slate-800 font-semibold" aria-current="page">Contact Us</span></li>
+          </ol>
+        </nav>
+
+        <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-subtle">
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
+            Contact Us &amp; Feedback
+          </h1>
+          <p class="text-base text-slate-600 leading-relaxed mb-6 font-normal">
+            ${route.subtitle}
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-slate-100 pt-6">
+            <div class="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <h2 class="text-base font-bold text-slate-900">Direct Communication Channels</h2>
+              <p>We welcome bug reports, platform fee update suggestions, feature requests, and partnership inquiries from merchants, developers, and media buyers worldwide.</p>
+              
+              <div class="space-y-3">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <strong class="block text-slate-900 font-bold mb-0.5">Email Support &amp; Partnerships</strong>
+                  <span class="text-brand-700 font-mono text-xs">hello@swiftkithub.com</span>
+                  <p class="text-slate-500 text-xs mt-1">General inquiries, partnership opportunities, and widget embedding support.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <strong class="block text-slate-900 font-bold mb-0.5">Platform Fee Updates &amp; Corrections</strong>
+                  <span class="text-slate-600 text-xs">Found a newly updated marketplace tier or gateway rate change? Send us the official schedule link and our engineering team will patch the presets within 24 hours.</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <strong class="block text-slate-900 font-bold mb-0.5">Open Source Issue Tracker</strong>
+                  <span class="text-slate-600 text-xs">Report algorithm edge cases, numerical rounding issues, or UI responsiveness bugs via our public issue repository.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-3">
+              <h3 class="font-bold text-slate-900 text-sm">Send a Direct Note</h3>
+              <p class="text-slate-500 text-xs">All feedback is reviewed directly by our core development team. We commit to reviewing all inquiries within 24–48 business hours.</p>
+              <div class="space-y-2.5">
+                <div>
+                  <label class="block text-slate-700 font-medium mb-1">Your Name</label>
+                  <div class="h-9 px-3 rounded-lg bg-white border border-slate-200 text-slate-400 flex items-center">E-Commerce Founder / Media Buyer</div>
+                </div>
+                <div>
+                  <label class="block text-slate-700 font-medium mb-1">Your Email</label>
+                  <div class="h-9 px-3 rounded-lg bg-white border border-slate-200 text-slate-400 flex items-center">founder@brand.com</div>
+                </div>
+                <div>
+                  <label class="block text-slate-700 font-medium mb-1">Inquiry Category</label>
+                  <div class="h-9 px-3 rounded-lg bg-white border border-slate-200 text-slate-400 flex items-center">Fee Schedule Correction / Bug Report / Feature Request</div>
+                </div>
+                <div>
+                  <label class="block text-slate-700 font-medium mb-1">Message / Suggested Fee Update</label>
+                  <div class="h-20 p-2.5 rounded-lg bg-white border border-slate-200 text-slate-400">Describe fee changes, bug reports, reproduction steps, or feature ideas...</div>
+                </div>
+              </div>
+              <div class="pt-2 text-[11px] text-slate-500 leading-relaxed border-t border-slate-200">
+                <strong>Responsible Security Disclosure:</strong> If you discover a client-side execution vulnerability or privacy bug, please flag it directly to our security inbox with reproduction steps for immediate priority remediation.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQs Section -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-subtle">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+          <div class="space-y-4">
+            ${route.faqs.map(faq => `
+              <div class="border-b border-slate-100 pb-3.5">
+                <h3 class="font-bold text-slate-900 text-sm mb-1.5">${faq.question}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${faq.answer}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
+function generateComparePlatformFeesStaticContent(route, allRoutes) {
+  const tableRows = route.feeScheduleTable || [];
+  const narrativeSteps = (route.workedExample && route.workedExample.narrativeSteps) ? route.workedExample.narrativeSteps : [];
+  const tactics = route.tacticsList || [];
+
+  return `
+    <div class="w-full min-h-screen bg-slate-50 text-slate-900 font-sans antialiased text-left flex flex-col">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20 flex-1 flex flex-col gap-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-1">
+          <ol class="flex items-center space-x-1.5">
+            <li><a href="/" class="hover:text-slate-700 transition-colors">Home</a></li>
+            <li><span class="text-slate-400">/</span></li>
+            <li><a href="/category/ecommerce-shopify-calculators" class="hover:text-slate-700 transition-colors">E-Commerce &amp; Shopify Calculators</a></li>
+            <li><span class="text-slate-400">/</span></li>
+            <li><span class="text-slate-800 font-semibold" aria-current="page">Compare Platform Fees</span></li>
+          </ol>
+        </nav>
+
+        <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-subtle">
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
+            E-Commerce Platform Fee Comparison &amp; Showdown
+          </h1>
+          <p class="text-base text-slate-600 leading-relaxed mb-6 font-normal">
+            ${route.subtitle}
+          </p>
+
+          <!-- Side-by-Side Fee Matrix Table -->
+          <div class="overflow-x-auto my-6 border border-slate-200 rounded-xl">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                  <th class="p-3 font-bold">Platform / Channel</th>
+                  <th class="p-3 font-bold">Official Rate Schedule</th>
+                  <th class="p-3 font-bold">Scope &amp; Value Proposition</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${tableRows.map(row => `
+                  <tr>
+                    <td class="p-3 font-bold text-slate-900">${row.feeType}</td>
+                    <td class="p-3 font-mono font-bold text-brand-700">${row.rate2026}</td>
+                    <td class="p-3 text-slate-600">${row.condition}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-left">
+              <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">$25.00 Order Net</span>
+              <span class="text-base font-bold font-mono text-slate-900">Shopify: $23.97</span>
+              <span class="text-[10px] text-slate-500 block mt-0.5">TikTok: $23.00 &bull; Etsy: $21.90</span>
+            </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-left">
+              <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">$50.00 Order Net</span>
+              <span class="text-base font-bold font-mono text-slate-900">Shopify: $48.25</span>
+              <span class="text-[10px] text-slate-500 block mt-0.5">TikTok: $46.00 &bull; Etsy: $44.80</span>
+            </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-left">
+              <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">$100.00 Order Net</span>
+              <span class="text-base font-bold font-mono text-slate-900">Shopify: $96.80</span>
+              <span class="text-[10px] text-slate-500 block mt-0.5">TikTok: $92.00 &bull; Etsy: $90.05</span>
+            </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-left">
+              <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">$250.00 Order Net</span>
+              <span class="text-base font-bold font-mono text-slate-900">Shopify: $242.45</span>
+              <span class="text-[10px] text-slate-500 block mt-0.5">TikTok: $230.00 &bull; Etsy: $225.80</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Worked Example Section -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-subtle">
+          <h2 class="text-lg font-bold text-slate-900 mb-3">Worked Mathematical Example &amp; Operational Flow</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+            ${narrativeSteps.map(s => `
+              <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+                <div class="font-bold text-slate-900 uppercase mb-1">${s.step}</div>
+                <div class="font-mono text-xs text-brand-700 font-semibold mb-1.5">${s.math}</div>
+                <p class="text-slate-600 leading-relaxed">${s.explanation}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Tactics Section -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-subtle">
+          <h2 class="text-lg font-bold text-slate-900 mb-3">Strategic Multi-Channel Optimization Guidelines</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+            ${tactics.map(t => `
+              <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between text-xs">
+                <div>
+                  <span class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-mono font-bold text-xs mb-2">${t.metricImpact}</span>
+                  <h3 class="font-bold text-slate-900 text-xs mb-1.5">${t.title}</h3>
+                </div>
+                <p class="text-slate-600 leading-relaxed">${t.description}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- FAQs Section -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-subtle">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+          <div class="space-y-4">
+            ${route.faqs.map(faq => `
+              <div class="border-b border-slate-100 pb-3.5">
+                <h3 class="font-bold text-slate-900 text-sm mb-1.5">${faq.question}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${faq.answer}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
+function generateEcommerceFormulasGuideStaticContent(route, allRoutes) {
+  const formulas = [
+    {
+      title: "1. Break-Even ROAS (Return on Ad Spend)",
+      symbol: "ROAS_BE",
+      formula: "Gross Revenue ÷ Gross Profit Before Ads (Max Allowable CPA)",
+      example: "$50.00 Revenue ÷ $21.00 Gross Profit = 2.38x Break-Even ROAS",
+      explanation: "The minimum return required on advertising spend so that net order profit is exactly $0.00. Any campaign performance above this floor generates positive cash flow."
+    },
+    {
+      title: "2. Gross Profit Before Ads (Max Allowable CPA)",
+      symbol: "Π_gross",
+      formula: "Gross Revenue - Total Landed COGS - Total Platform & Payment Fees",
+      example: "$50.00 - $20.00 (COGS+Ship) - $9.00 (Fees) = $21.00 Max Allowable CPA",
+      explanation: "The maximum dollar amount a media buyer can spend to acquire one paying customer before losing money on the transaction."
+    },
+    {
+      title: "3. Net Profit Margin (%)",
+      symbol: "Net Margin %",
+      formula: "(Net Profit ÷ Gross Revenue) × 100",
+      example: "($11.00 Net Profit ÷ $50.00 Gross Revenue) × 100 = 22.00% Net Margin",
+      explanation: "The final percentage of each customer dollar retained as net profit after all inventory, shipping, platform fees, affiliate commissions, and advertising costs."
+    },
+    {
+      title: "4. Effective Platform Take-Rate (%)",
+      symbol: "Take-Rate %",
+      formula: "(Total Platform & Processing Fees ÷ Gross Revenue) × 100",
+      example: "($9.00 Total Fees ÷ $50.00 Gross Revenue) × 100 = 18.00% Take-Rate",
+      explanation: "The blended percentage deduction claimed by marketplace commissions, payment gateways, and third-party checkout software."
+    },
+    {
+      title: "5. Marketing Efficiency Ratio (MER / Blended ROAS)",
+      symbol: "MER",
+      formula: "Total Store Revenue ÷ Total Marketing Ad Spend Across All Channels",
+      example: "$100,000 Total Store Revenue ÷ $30,000 Total Blended Ad Spend = 3.33x MER",
+      explanation: "Macro-level measure of true store efficiency that avoids ad network attribution overlap (Meta vs TikTok vs Google Ads)."
+    },
+    {
+      title: "6. Reverse Invoice Amount (Gross Billing Target)",
+      symbol: "G_target",
+      formula: "(Desired Net Payout + Fixed Fee) ÷ (1 - Processing Fee Rate)",
+      example: "($1,000 Net + $0.30 Fixed) ÷ (1 - 0.029) = $1,030.18 Billed Gross",
+      explanation: "The exact amount you must charge or invoice a client so that after percentage and fixed credit card processing deductions, your bank receives your desired net payout."
+    }
+  ];
+
+  return `
+    <div class="w-full min-h-screen bg-slate-50 text-slate-900 font-sans antialiased text-left flex flex-col">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20 flex-1 flex flex-col gap-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-1">
+          <ol class="flex items-center space-x-1.5">
+            <li><a href="/" class="hover:text-slate-700 transition-colors">Home</a></li>
+            <li><span class="text-slate-400">/</span></li>
+            <li><a href="/category/marketing-advertising-calculators" class="hover:text-slate-700 transition-colors">Marketing &amp; Advertising Calculators</a></li>
+            <li><span class="text-slate-400">/</span></li>
+            <li><span class="text-slate-800 font-semibold" aria-current="page">E-Commerce Formula Guide</span></li>
+          </ol>
+        </nav>
+
+        <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-subtle">
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
+            E-Commerce Accounting &amp; ROAS Formula Guide
+          </h1>
+          <p class="text-base text-slate-600 leading-relaxed mb-6 font-normal">
+            ${route.subtitle}
+          </p>
+
+          <div class="space-y-6 border-t border-slate-100 pt-6">
+            ${formulas.map(f => `
+              <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 text-left">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">${f.title}</h3>
+                  <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200">${f.symbol}</span>
+                </div>
+                <div class="p-3 rounded-lg bg-white border border-slate-200 font-mono text-xs sm:text-sm text-brand-700 font-bold mb-2">
+                  ${f.formula}
+                </div>
+                <div class="text-xs text-emerald-700 font-mono font-medium mb-2">
+                  Example: ${f.example}
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  ${f.explanation}
+                </p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- FAQs Section -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-subtle">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+          <div class="space-y-4">
+            ${route.faqs.map(faq => `
+              <div class="border-b border-slate-100 pb-3.5">
+                <h3 class="font-bold text-slate-900 text-sm mb-1.5">${faq.question}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${faq.answer}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
 async function runPrerender() {
   const routesModule = await import('../src/config/routesData.js');
   const ALL_ROUTES = routesModule.ALL_ROUTES;
@@ -1941,7 +2861,7 @@ async function runPrerender() {
     const slug = route.slug;
     const isHome = slug === '';
     const routeUrl = isHome ? 'https://swiftkithub.com/' : `https://swiftkithub.com/${slug}`;
-    const toolObj = ALL_72_TOOLS.find((t) => t.slug === slug || t.path === `/${slug}`);
+    const toolObj = CENTRAL_REGISTRY_TOOLS.find((t) => t.slug === slug || t.path === `/${slug}`);
     sitemapUrls.push(routeUrl);
 
     // Build FAQPage schema
@@ -2058,8 +2978,8 @@ async function runPrerender() {
                 "@type": "ItemList",
                 "name": `SwiftKitHub All ${ALL_TOOLS_COUNT} Online Tools & Utilities Catalog`,
                 "description": `Exhaustive directory of all ${ALL_TOOLS_COUNT} client-side tools across 10 digital suites on SwiftKitHub.`,
-                "numberOfItems": ALL_72_TOOLS.length,
-                "itemListElement": ALL_72_TOOLS.map((t, idx) => ({
+                "numberOfItems": CENTRAL_REGISTRY_TOOLS.length,
+                "itemListElement": CENTRAL_REGISTRY_TOOLS.map((t, idx) => ({
                   "@type": "ListItem",
                   "position": idx + 1,
                   "name": t.name,
@@ -2121,6 +3041,18 @@ async function runPrerender() {
       ? generateHomeStaticContent(route)
       : slug === 'tools'
       ? generateToolsDirectoryStaticContent(route)
+      : slug === 'about'
+      ? generateAboutStaticContent(route)
+      : slug === 'privacy-policy'
+      ? generatePrivacyStaticContent(route)
+      : slug === 'terms-of-service'
+      ? generateTermsStaticContent(route)
+      : slug === 'contact'
+      ? generateContactStaticContent(route)
+      : slug === 'compare-platform-fees'
+      ? generateComparePlatformFeesStaticContent(route, ALL_ROUTES)
+      : slug === 'ecommerce-formulas-guide'
+      ? generateEcommerceFormulasGuideStaticContent(route, ALL_ROUTES)
       : generateCalculatorStaticContent(route, ALL_ROUTES);
 
     // Construct the customized HTML
@@ -2521,7 +3453,7 @@ async function runPrerender() {
       continue;
     }
 
-    const toolObj = ALL_72_TOOLS.find((t) => t.slug === slug || t.path === `/${slug}`);
+    const toolObj = CENTRAL_REGISTRY_TOOLS.find((t) => t.slug === slug || t.path === `/${slug}`);
     if (toolObj && toolObj.status !== 'live') {
       continue; // Exclude coming soon / in-development tools
     }

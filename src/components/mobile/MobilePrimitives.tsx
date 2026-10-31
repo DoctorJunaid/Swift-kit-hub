@@ -406,7 +406,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
               triggerHaptic(8);
               onOpenSearch();
             }}
-            aria-label="Search all 72 tools"
+            aria-label="Search all 74 tools"
             className="touch-press -mt-3 w-12 h-12 rounded-full bg-[#FFC21A] text-[#14120A] shadow-[0_6px_20px_rgba(255,194,26,0.38)] flex flex-col items-center justify-center cursor-pointer border-2 border-[#111113]"
           >
             <Search className="w-5 h-5 stroke-[2.5]" />
