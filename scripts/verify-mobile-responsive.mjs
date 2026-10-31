@@ -240,7 +240,7 @@ await send('Emulation.setDeviceMetricsOverride', {
 await send('Page.navigate', { url: `${BASE_URL}/` });
 await sleep(1000);
 await evalJs(`(() => {
-  const searchBtn = document.querySelector('button[aria-label="Search all 72 tools"]');
+  const searchBtn = document.querySelector('button[aria-label="Search all 74 tools"]') || document.querySelector('button[aria-label*="Search all"]');
   if (searchBtn) searchBtn.click();
 })()`);
 await sleep(450);

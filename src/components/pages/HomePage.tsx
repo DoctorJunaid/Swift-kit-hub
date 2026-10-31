@@ -1417,7 +1417,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 href="/tools"
                 className="btn-swift-dark inline-flex items-center justify-center gap-2.5 min-h-[52px] sm:h-14 px-7 sm:px-8 rounded-full font-display font-bold text-[15px] sm:text-base cursor-pointer group"
               >
-                <span>Explore All 72 Tools</span>
+                <span>Explore All 74 Tools</span>
                 <ArrowRight className="w-4 h-4 text-[#FFC21A] group-hover:text-[#14120A] group-hover:translate-x-0.5 transition-all" />
               </a>
               <button
@@ -1426,7 +1426,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className="inline-flex items-center justify-center gap-2.5 min-h-[48px] sm:h-14 px-6 rounded-full bg-white hover:bg-[#14120A] text-[#14120A] hover:text-white border border-[#14120A]/15 font-mono text-xs font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer shadow-2xs"
               >
                 <Search className="w-3.5 h-3.5" />
-                <span>Search 72 Tools</span>
+                <span>Search 74 Tools</span>
               </button>
             </div>
           </div>

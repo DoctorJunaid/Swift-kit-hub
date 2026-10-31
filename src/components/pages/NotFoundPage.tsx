@@ -158,7 +158,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFC21A] hover:bg-[#E5AE17] text-slate-950 font-bold transition-colors shadow-sm"
           >
             <Compass className="w-4 h-4" aria-hidden="true" />
-            <span>Explore All 72 Tools</span>
+            <span>Explore All 74 Tools</span>
           </a>
           {onOpenCategorySheet && (
             <button
