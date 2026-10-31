@@ -99,6 +99,28 @@ const ContactPage = React.lazy(() => import('./components/pages/ContactPage').th
 const ToolsDirectoryPage = React.lazy(() => import('./components/pages/ToolsDirectoryPage').then(m => ({ default: m.ToolsDirectoryPage })));
 const AiTokenCostCalculatorPage = React.lazy(() => import('./components/pages/AiTokenCostCalculatorPage').then(m => ({ default: m.AiTokenCostCalculatorPage })));
 const PxToRemConverterPage = React.lazy(() => import('./components/pages/PxToRemConverterPage').then(m => ({ default: m.PxToRemConverterPage })));
+const BackgroundRemoverPage = React.lazy(() => import('./components/pages/BackgroundRemoverPage').then(m => ({ default: m.BackgroundRemoverPage })));
+const WhisperTranscriberPage = React.lazy(() => import('./components/pages/WhisperTranscriberPage').then(m => ({ default: m.WhisperTranscriberPage })));
+const PdfRedactionSanitizerPage = React.lazy(() => import('./components/pages/PdfRedactionSanitizerPage').then(m => ({ default: m.PdfRedactionSanitizerPage })));
+const ThermalLabelBarcodeStudioPage = React.lazy(() => import('./components/pages/ThermalLabelBarcodeStudioPage').then(m => ({ default: m.ThermalLabelBarcodeStudioPage })));
+const SafeZoneCheckerPage = React.lazy(() => import('./components/pages/SafeZoneCheckerPage').then(m => ({ default: m.SafeZoneCheckerPage })));
+const PayoutStatementAuditorPage = React.lazy(() => import('./components/pages/PayoutStatementAuditorPage').then(m => ({ default: m.PayoutStatementAuditorPage })));
+const DeMinimisTariffCalculatorPage = React.lazy(() => import('./components/pages/DeMinimisTariffCalculatorPage').then(m => ({ default: m.DeMinimisTariffCalculatorPage })));
+const TikTokShopSampleRoiPage = React.lazy(() => import('./components/pages/TikTokShopSampleRoiPage').then(m => ({ default: m.TikTokShopSampleRoiPage })));
+const PolarVsLemonSqueezyPage = React.lazy(() => import('./components/pages/PolarVsLemonSqueezyPage').then(m => ({ default: m.PolarVsLemonSqueezyPage })));
+const StanStoreVsBeaconsPage = React.lazy(() => import('./components/pages/StanStoreVsBeaconsPage').then(m => ({ default: m.StanStoreVsBeaconsPage })));
+const SkoolVsKajabiPage = React.lazy(() => import('./components/pages/SkoolVsKajabiPage').then(m => ({ default: m.SkoolVsKajabiPage })));
+const AmazonFbaLowInventoryPage = React.lazy(() => import('./components/pages/AmazonFbaLowInventoryPage').then(m => ({ default: m.AmazonFbaLowInventoryPage })));
+const TemuLocalSellerProfitPage = React.lazy(() => import('./components/pages/TemuLocalSellerProfitPage').then(m => ({ default: m.TemuLocalSellerProfitPage })));
+const WhatnotFeeCalculatorPage = React.lazy(() => import('./components/pages/WhatnotFeeCalculatorPage').then(m => ({ default: m.WhatnotFeeCalculatorPage })));
+const C2paInspectorPage = React.lazy(() => import('./components/pages/C2paInspectorPage').then(m => ({ default: m.C2paInspectorPage })));
+const TikTokSafeZoneCheckerPage = React.lazy(() => import('./components/pages/TikTokSafeZoneCheckerPage').then(m => ({ default: m.TikTokSafeZoneCheckerPage })));
+const WhatsAppChatViewerPage = React.lazy(() => import('./components/pages/WhatsAppChatViewerPage').then(m => ({ default: m.WhatsAppChatViewerPage })));
+const EuGpsrLabelGeneratorPage = React.lazy(() => import('./components/pages/EuGpsrLabelGeneratorPage').then(m => ({ default: m.EuGpsrLabelGeneratorPage })));
+const AtsResumeDebuggerPage = React.lazy(() => import('./components/pages/AtsResumeDebuggerPage').then(m => ({ default: m.AtsResumeDebuggerPage })));
+const TailwindV3ToV4ConverterPage = React.lazy(() => import('./components/pages/TailwindV3ToV4ConverterPage').then(m => ({ default: m.TailwindV3ToV4ConverterPage })));
+const YouTubeThumbnailTesterPage = React.lazy(() => import('./components/pages/YouTubeThumbnailTesterPage').then(m => ({ default: m.YouTubeThumbnailTesterPage })));
+const BulkHeicAvifConverterPage = React.lazy(() => import('./components/pages/BulkHeicAvifConverterPage').then(m => ({ default: m.BulkHeicAvifConverterPage })));
 import {
   BottomTabBar,
   CategoryBottomSheet,
@@ -404,93 +426,123 @@ export const App: React.FC = () => {
       'contact',
       'shipping-cost-fee-calculator',
       'discount-sale-price-calculator',
+      'payout-statement-auditor',
+      'background-remover',
+      'whisper-transcriber',
+      'pdf-redaction-metadata-sanitizer',
+      'thermal-label-barcode-studio',
+      'tiktok-safe-zone-checker',
+      'instagram-reels-safe-zone-checker',
+      'youtube-shorts-safe-zone-checker',
+      'meta-ads-9x16-safe-zone-preview',
+      'de-minimis-tariff-dropshipping-calculator',
+      'tiktok-shop-sample-roi-calculator',
+      'polar-vs-lemon-squeezy-fee-calculator',
+      'stan-store-vs-beacons-calculator',
+      'skool-vs-kajabi-fee-calculator',
+      'amazon-fba-low-inventory-fee-calculator',
+      'temu-local-seller-profit-calculator',
+      'whatnot-fee-calculator',
     ].includes(activeRoute.slug);
 
+  const isEmbed = typeof window !== 'undefined' && (
+    new URLSearchParams(window.location.search).get('embed') === '1' ||
+    new URLSearchParams(window.location.search).get('embed') === 'true'
+  );
+
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased selection:bg-[#FFC21A]/30">
-      {/* 1. Workbench Sticky Dark Header */}
-      <Header
-        currentPath={currentPath}
-        currency={currency}
-        onCurrencyChange={handleCurrencyChange}
-        onOpenProModal={() => setIsProModalOpen(true)}
-        onOpenCommandPalette={handleOpenCommandPalette}
-        onOpenCategorySheet={handleOpenCategorySheet}
-        theme="light"
-      />
+    <div className={`min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased selection:bg-[#FFC21A]/30 ${isEmbed ? 'p-2 sm:p-4' : ''}`}>
+      {/* 1. Workbench Sticky Dark Header (Hidden in Embed Mode) */}
+      {!isEmbed && (
+        <Header
+          currentPath={currentPath}
+          currency={currency}
+          onCurrencyChange={handleCurrencyChange}
+          onOpenProModal={() => setIsProModalOpen(true)}
+          onOpenCommandPalette={handleOpenCommandPalette}
+          onOpenCategorySheet={handleOpenCategorySheet}
+          theme="light"
+        />
+      )}
 
       {/* Global Command Palette (⌘K / Ctrl+K / /) */}
-      <CommandPalette
-        isOpen={isCommandPaletteOpen}
-        onClose={() => setIsCommandPaletteOpen(false)}
-        initialQuery={commandPaletteQuery}
-        theme="light"
-      />
+      {!isEmbed && (
+        <CommandPalette
+          isOpen={isCommandPaletteOpen}
+          onClose={() => setIsCommandPaletteOpen(false)}
+          initialQuery={commandPaletteQuery}
+          theme="light"
+        />
+      )}
 
       {/* Mobile & Tablet Category Bottom Sheet */}
-      <CategoryBottomSheet
-        isOpen={isCategorySheetOpen}
-        onClose={() => setIsCategorySheetOpen(false)}
-        selectedCategoryId={selectedSheetCategoryId}
-        onSelectCategoryId={setSelectedSheetCategoryId}
-        pinnedIds={pinnedIds}
-        onTogglePin={handleTogglePin}
-      />
+      {!isEmbed && (
+        <CategoryBottomSheet
+          isOpen={isCategorySheetOpen}
+          onClose={() => setIsCategorySheetOpen(false)}
+          selectedCategoryId={selectedSheetCategoryId}
+          onSelectCategoryId={setSelectedSheetCategoryId}
+          pinnedIds={pinnedIds}
+          onTogglePin={handleTogglePin}
+        />
+      )}
 
       {/* Mobile Pinned Tools Bottom Sheet */}
-      <BottomSheet
-        isOpen={isPinnedSheetOpen}
-        onClose={() => setIsPinnedSheetOpen(false)}
-        title="Pinned Instruments"
-        subtitle={`${pinnedToolsList.length} tools saved in your browser`}
-      >
-        {pinnedToolsList.length === 0 ? (
-          <div className="py-10 text-center space-y-3">
-            <div className="w-12 h-12 rounded-full bg-[var(--surface-2)] text-[var(--ink-2)] flex items-center justify-center mx-auto">
-              <Bookmark className="w-5 h-5" />
-            </div>
-            <div className="font-display font-bold text-base text-[var(--ink)]">
-              No pinned tools yet
-            </div>
-            <p className="text-sm text-[var(--ink-2)] max-w-xs mx-auto">
-              Tap the bookmark icon on any calculator or suite row to pin it here for instant thumb access.
-            </p>
-          </div>
-        ) : (
-          <div className="space-y-2">
-            {pinnedToolsList.map((tool) => (
-              <div
-                key={tool.id}
-                className="relative min-h-[56px] px-3.5 py-2.5 rounded-[14px] bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors group"
-              >
-                <a
-                  href={tool.path}
-                  onClick={() => {
-                    recordRecentTool(tool.id);
-                    setIsPinnedSheetOpen(false);
-                  }}
-                  className="min-w-0 flex-1 after:absolute after:inset-0 after:z-10"
-                >
-                  <div className="font-display font-bold text-[15px] text-[var(--ink)] group-hover:text-[#14120A] truncate">
-                    {tool.name}
-                  </div>
-                  <div className="font-mono text-[11px] text-[var(--ink-2)] group-hover:text-[#14120A]/80 truncate mt-0.5">
-                    {tool.formula}
-                  </div>
-                </a>
-                <button
-                  type="button"
-                  aria-label={`Unpin ${tool.name}`}
-                  onClick={(e) => handleTogglePin(e, tool.id)}
-                  className="relative z-20 w-11 h-11 rounded-full flex items-center justify-center text-[#D97706] group-hover:text-[#14120A] cursor-pointer"
-                >
-                  <Bookmark className="w-4 h-4 fill-current" />
-                </button>
+      {!isEmbed && (
+        <BottomSheet
+          isOpen={isPinnedSheetOpen}
+          onClose={() => setIsPinnedSheetOpen(false)}
+          title="Pinned Instruments"
+          subtitle={`${pinnedToolsList.length} tools saved in your browser`}
+        >
+          {pinnedToolsList.length === 0 ? (
+            <div className="py-10 text-center space-y-3">
+              <div className="w-12 h-12 rounded-full bg-[var(--surface-2)] text-[var(--ink-2)] flex items-center justify-center mx-auto">
+                <Bookmark className="w-5 h-5" />
               </div>
-            ))}
-          </div>
-        )}
-      </BottomSheet>
+              <div className="font-display font-bold text-base text-[var(--ink)]">
+                No pinned tools yet
+              </div>
+              <p className="text-sm text-[var(--ink-2)] max-w-xs mx-auto">
+                Tap the bookmark icon on any calculator or suite row to pin it here for instant thumb access.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {pinnedToolsList.map((tool) => (
+                <div
+                  key={tool.id}
+                  className="relative min-h-[56px] px-3.5 py-2.5 rounded-[14px] bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors group"
+                >
+                  <a
+                    href={tool.path}
+                    onClick={() => {
+                      recordRecentTool(tool.id);
+                      setIsPinnedSheetOpen(false);
+                    }}
+                    className="min-w-0 flex-1 after:absolute after:inset-0 after:z-10"
+                  >
+                    <div className="font-display font-bold text-[15px] text-[var(--ink)] group-hover:text-[#14120A] truncate">
+                      {tool.name}
+                    </div>
+                    <div className="font-mono text-[11px] text-[var(--ink-2)] group-hover:text-[#14120A]/80 truncate mt-0.5">
+                      {tool.formula}
+                    </div>
+                  </a>
+                  <button
+                    type="button"
+                    aria-label={`Unpin ${tool.name}`}
+                    onClick={(e) => handleTogglePin(e, tool.id)}
+                    className="relative z-20 w-11 h-11 rounded-full flex items-center justify-center text-[#D97706] group-hover:text-[#14120A] cursor-pointer"
+                  >
+                    <Bookmark className="w-4 h-4 fill-current" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </BottomSheet>
+      )}
 
       <ErrorBoundary>
         <React.Suspense fallback={<WorkbenchSkeleton />}>
@@ -787,6 +839,106 @@ export const App: React.FC = () => {
         <main className="flex-1 w-full">
           <PxToRemConverterPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
+      ) : activeRoute.slug === 'payout-statement-auditor' ? (
+        <main className="flex-1 w-full">
+          <PayoutStatementAuditorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'background-remover' ? (
+        <main className="flex-1 w-full">
+          <BackgroundRemoverPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'whisper-transcriber' ? (
+        <main className="flex-1 w-full">
+          <WhisperTranscriberPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'pdf-redaction-metadata-sanitizer' ? (
+        <main className="flex-1 w-full">
+          <PdfRedactionSanitizerPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'thermal-label-barcode-studio' ? (
+        <main className="flex-1 w-full">
+          <ThermalLabelBarcodeStudioPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'tiktok-safe-zone-checker' ? (
+        <main className="flex-1 w-full">
+          <SafeZoneCheckerPage route={activeRoute} platform="tiktok" currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'instagram-reels-safe-zone-checker' ? (
+        <main className="flex-1 w-full">
+          <SafeZoneCheckerPage route={activeRoute} platform="reels" currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'youtube-shorts-safe-zone-checker' ? (
+        <main className="flex-1 w-full">
+          <SafeZoneCheckerPage route={activeRoute} platform="shorts" currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'meta-ads-9x16-safe-zone-preview' ? (
+        <main className="flex-1 w-full">
+          <SafeZoneCheckerPage route={activeRoute} platform="meta-ads" currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'de-minimis-tariff-dropshipping-calculator' ? (
+        <main className="flex-1 w-full">
+          <DeMinimisTariffCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'tiktok-shop-sample-roi-calculator' ? (
+        <main className="flex-1 w-full">
+          <TikTokShopSampleRoiPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'polar-vs-lemon-squeezy-fee-calculator' ? (
+        <main className="flex-1 w-full">
+          <PolarVsLemonSqueezyPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'stan-store-vs-beacons-calculator' ? (
+        <main className="flex-1 w-full">
+          <StanStoreVsBeaconsPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'skool-vs-kajabi-fee-calculator' ? (
+        <main className="flex-1 w-full">
+          <SkoolVsKajabiPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'amazon-fba-low-inventory-fee-calculator' ? (
+        <main className="flex-1 w-full">
+          <AmazonFbaLowInventoryPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'temu-local-seller-profit-calculator' ? (
+        <main className="flex-1 w-full">
+          <TemuLocalSellerProfitPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'whatnot-fee-calculator' ? (
+        <main className="flex-1 w-full">
+          <WhatnotFeeCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'c2pa-ai-credentials-inspector' ? (
+        <main className="flex-1 w-full">
+          <C2paInspectorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'tiktok-reels-safe-zone-checker' ? (
+        <main className="flex-1 w-full">
+          <TikTokSafeZoneCheckerPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'whatsapp-chat-viewer-pdf-export' ? (
+        <main className="flex-1 w-full">
+          <WhatsAppChatViewerPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'eu-gpsr-label-generator' ? (
+        <main className="flex-1 w-full">
+          <EuGpsrLabelGeneratorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'ats-resume-parser-debugger' ? (
+        <main className="flex-1 w-full">
+          <AtsResumeDebuggerPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'tailwind-v3-to-v4-converter' ? (
+        <main className="flex-1 w-full">
+          <TailwindV3ToV4ConverterPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'youtube-thumbnail-preview-tester' ? (
+        <main className="flex-1 w-full">
+          <YouTubeThumbnailTesterPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'bulk-heic-avif-converter' ? (
+        <main className="flex-1 w-full">
+          <BulkHeicAvifConverterPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
       ) : isUniversalCalcPage ? (
         <main className="flex-1 w-full">
           <UniversalCalculator route={activeRoute} currencySymbol={activeSymbol} />
@@ -818,29 +970,33 @@ export const App: React.FC = () => {
         </React.Suspense>
       </ErrorBoundary>
 
-      <Footer />
+      {!isEmbed && <Footer />}
 
       {/* Mobile Fixed Thumb-Zone Bottom Tab Bar (<768px) */}
-      <BottomTabBar
-        currentPath={currentPath}
-        pinnedCount={pinnedIds.length}
-        onOpenCategories={() => handleOpenCategorySheet(null)}
-        onOpenSearch={() => handleOpenCommandPalette('')}
-        onOpenPinned={() => setIsPinnedSheetOpen(true)}
-        hidden={isUniversalCalcPage}
-      />
+      {!isEmbed && (
+        <BottomTabBar
+          currentPath={currentPath}
+          pinnedCount={pinnedIds.length}
+          onOpenCategories={() => handleOpenCategorySheet(null)}
+          onOpenSearch={() => handleOpenCommandPalette('')}
+          onOpenPinned={() => setIsPinnedSheetOpen(true)}
+          hidden={isUniversalCalcPage}
+        />
+      )}
 
-      <ProPreviewModal
-        isOpen={isProModalOpen}
-        onClose={() => setIsProModalOpen(false)}
-        toolSlug={activeRoute.slug}
-      />
+      {!isEmbed && (
+        <ProPreviewModal
+          isOpen={isProModalOpen}
+          onClose={() => setIsProModalOpen(false)}
+          toolSlug={activeRoute.slug}
+        />
+      )}
 
       {/* Air-Gapped Offline Mode Indicator */}
-      <OfflineBanner />
+      {!isEmbed && <OfflineBanner />}
 
       {/* Non-Intrusive Engagement Bookmark Toast */}
-      <BookmarkNudgeToast />
+      {!isEmbed && <BookmarkNudgeToast />}
     </div>
   );
 };

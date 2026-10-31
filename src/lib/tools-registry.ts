@@ -359,6 +359,126 @@ export const TOOL_CURATED_META: Record<
     shortTag: 'Responsive Units',
     formula: 'REM = Pixels ÷ Root Base (16px)',
   },
+  'de-minimis-tariff-dropshipping-calculator': {
+    rank: 12,
+    shortTag: '2026 Tariff',
+    formula: 'Landed = COGS + Air + Tariff Duty + Postal Fee',
+  },
+  'tiktok-shop-sample-roi-calculator': {
+    rank: 13,
+    shortTag: 'Sample ROI',
+    formula: 'Cost/Video = Outlay ÷ (Sent × Post Rate %)',
+  },
+  'polar-vs-lemon-squeezy-fee-calculator': {
+    rank: 14,
+    shortTag: 'MoR Showdown',
+    formula: 'Net Payout = MRR − (4% + $0.40 Polar vs 5%+$0.50 Lemon)',
+  },
+  'stan-store-vs-beacons-calculator': {
+    rank: 15,
+    shortTag: '$212 Crossover',
+    formula: 'Crossover = ($29 Stan − $10 Beacons) ÷ 9%',
+  },
+  'skool-vs-kajabi-fee-calculator': {
+    rank: 16,
+    shortTag: 'Community Math',
+    formula: 'Hobby 10% vs Pro 2.9% | Crossover $1,268 MRR',
+  },
+  'amazon-fba-low-inventory-fee-calculator': {
+    rank: 17,
+    shortTag: 'Amazon 2026',
+    formula: 'Drag = Low Inventory (<28d) + Inbound Placement',
+  },
+  'temu-local-seller-profit-calculator': {
+    rank: 18,
+    shortTag: 'Temu Local',
+    formula: 'Profit = Price − Landed − 20% UK VAT − 3PL − Commission',
+  },
+  'whatnot-fee-calculator': {
+    rank: 19,
+    shortTag: 'Whatnot Live',
+    formula: 'Fee = Category Cut (8%/5%/4%) + 2.9%+$0.30 + Giveaways',
+  },
+  'background-remover': {
+    rank: 5,
+    shortTag: 'WebGPU AI',
+    formula: 'Neural Segmentation on Local Graphics Core',
+  },
+  'whisper-transcriber': {
+    rank: 6,
+    shortTag: 'Local Whisper',
+    formula: 'WASM Speech-to-Text with .SRT Timestamps',
+  },
+  'pdf-redaction-metadata-sanitizer': {
+    rank: 7,
+    shortTag: 'True Redaction',
+    formula: 'High-DPI Rasterization + XMP/C2PA Purge',
+  },
+  'thermal-label-barcode-studio': {
+    rank: 8,
+    shortTag: 'ZPL & FNSKU',
+    formula: 'ZPL II Emulation + Avery 5160 30-Up',
+  },
+  'tiktok-safe-zone-checker': {
+    rank: 9,
+    shortTag: 'TikTok Mask',
+    formula: '1080×1920 (9:16) Safe Margin Exclusion',
+  },
+  'instagram-reels-safe-zone-checker': {
+    rank: 10,
+    shortTag: 'Reels Mask',
+    formula: '4:5 Feed Crop & Audio Pill Clearance',
+  },
+  'youtube-shorts-safe-zone-checker': {
+    rank: 11,
+    shortTag: 'Shorts Mask',
+    formula: 'Right-Rail Thumbs & Subscribe Pill Clear',
+  },
+  'meta-ads-9x16-safe-zone-preview': {
+    rank: 12,
+    shortTag: 'Meta Ads',
+    formula: 'Sponsored Header & Bottom CTA Clear Zone',
+  },
+  'c2pa-ai-credentials-inspector': {
+    rank: 25,
+    shortTag: 'AI Provenance',
+    formula: 'JUMBF Claim Verification & Canvas Wipe',
+  },
+  'tiktok-reels-safe-zone-checker': {
+    rank: 26,
+    shortTag: 'Safe Zone UI',
+    formula: '9:16 Creator Safe Area & Collision Alert',
+  },
+  'whatsapp-chat-viewer-pdf-export': {
+    rank: 27,
+    shortTag: 'WhatsApp PDF',
+    formula: '0 KB Upload Local Parser & Legal Export',
+  },
+  'eu-gpsr-label-generator': {
+    rank: 28,
+    shortTag: 'EU Compliance',
+    formula: 'Regulation (EU) 2023/988 Thermal Label & DoC',
+  },
+  'ats-resume-parser-debugger': {
+    rank: 29,
+    shortTag: 'ATS Debugger',
+    formula: 'Workday/Greenhouse Stream Order & Keyword Score',
+  },
+  'tailwind-v3-to-v4-converter': {
+    rank: 30,
+    shortTag: 'Tailwind v4',
+    formula: 'v3 JS Config to v4 @theme CSS & OKLCH',
+  },
+  'youtube-thumbnail-preview-tester': {
+    rank: 31,
+    shortTag: 'Thumbnail A/B',
+    formula: 'Desktop/Mobile Live Feed & Truncation Check',
+  },
+  'bulk-heic-avif-converter': {
+    rank: 32,
+    shortTag: 'Bulk Image',
+    formula: '100% In-Browser Batch HEIC/AVIF to JPG/PNG',
+  },
 };
 
 export interface RegistryTool extends ToolItem {

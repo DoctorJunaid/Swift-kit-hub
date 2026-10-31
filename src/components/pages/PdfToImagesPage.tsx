@@ -26,6 +26,7 @@ import {
   ZoomIn
 } from 'lucide-react';
 import JSZip from 'jszip';
+import { PDFDocument, StandardFonts } from 'pdf-lib';
 
 interface PdfToImagesPageProps {
   route: RouteDefinition;
@@ -88,6 +89,32 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
 
     setPdfFile(file);
     await processPdf(file, format, scale);
+  };
+
+  const handleLoadSamplePdf = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    try {
+      const sampleDoc = await PDFDocument.create();
+      const font = await sampleDoc.embedFont(StandardFonts.HelveticaBold);
+      const regular = await sampleDoc.embedFont(StandardFonts.Helvetica);
+
+      const p1 = sampleDoc.addPage([600, 400]);
+      p1.drawText('Sample PDF Document - Page 1', { x: 50, y: 340, size: 20, font });
+      p1.drawText('High-Resolution In-Browser PDF Page Rasterization', { x: 50, y: 300, size: 12, font: regular });
+      p1.drawText('100% Private Client-Side Conversion • 0 KB Uploaded', { x: 50, y: 270, size: 11, font: regular });
+
+      const p2 = sampleDoc.addPage([600, 400]);
+      p2.drawText('Sample PDF Document - Page 2', { x: 50, y: 340, size: 20, font });
+      p2.drawText('Ready for Instant PNG / JPG Extraction and ZIP Download', { x: 50, y: 300, size: 12, font: regular });
+
+      const bytes = await sampleDoc.save();
+      const file = new File([bytes], 'Sample_Document_Pages.pdf', { type: 'application/pdf' });
+      setPdfFile(file);
+      await processPdf(file, format, scale);
+    } catch (err: any) {
+      console.error(err);
+      setError('Failed to generate sample PDF.');
+    }
   };
 
   const processPdf = async (file: File, selectedFormat: 'png' | 'jpeg', renderScale: number) => {
@@ -337,6 +364,16 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
                 <p className="text-xs text-[var(--ink-3)] max-w-sm mx-auto">
                   Render PDF pages into pixel-perfect PNG or JPG images at 1x, 2x, or 3x resolution directly in your browser.
                 </p>
+                <div className="pt-3">
+                  <button
+                    type="button"
+                    onClick={handleLoadSamplePdf}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold shadow-sm transition-all"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                    Try with Sample PDF (1-Click)
+                  </button>
+                </div>
               </div>
             ) : (
               <div className="space-y-4">

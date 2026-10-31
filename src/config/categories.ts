@@ -485,6 +485,44 @@ export const CATEGORIES: CategoryDefinition[] = [
         ],
         "badge": "Live Tool",
         "description": "Calculate customer lifetime value (LTV), acquisition cost (CAC), payback period, and scaling headroom."
+      },
+      {
+        "id": "tiktok-shop-sample-roi-calculator",
+        "name": "TikTok Shop Sample ROI Calculator",
+        "slug": "tiktok-shop-sample-roi-calculator",
+        "path": "/tiktok-shop-sample-roi-calculator",
+        "categorySlug": "marketing-advertising-calculators",
+        "categoryName": "Marketing & Advertising Calculators",
+        "status": "live",
+        "shortDescription": "Calculate creator ghosting drag, true sample cost per posted video, affiliate cut %, and break-even view targets.",
+        "metaDescription": "Calculate true affiliate sample seeding ROI, creator ghosting drag, effective cost per posted video, and views required per sample to break even on TikTok Shop.",
+        "formulaOrSpecs": "Cost Per Video = Total Sample Outlay ÷ (Samples Sent × Post Rate %) | Break-Even Views = Orders Needed ÷ CVR",
+        "faqs": [
+          {
+            "question": "What is the typical creator ghosting rate on TikTok Shop?",
+            "answer": "Most TikTok Shop sellers experience a 50% to 70% ghosting rate when fulfilling open sample requests without stringent pre-vetting. Highly curated outreach campaigns can lower ghosting to 25%–35%."
+          },
+          {
+            "question": "How many views per video are needed to break even on a free sample?",
+            "answer": "With a $12.50 sample cost, $14.45 unit contribution, and 0.15% video conversion rate, each video needs approximately 575 views to generate the 0.86 orders required to break even."
+          },
+          {
+            "question": "Does TikTok penalize creators who fail to post samples?",
+            "answer": "TikTok tracks creator fulfillment scores and restricts future free sample requests if a creator repeatedly fails to post review videos within 14 days of receipt."
+          },
+          {
+            "question": "How does affiliate commission affect TikTok Shop sample ROI?",
+            "answer": "Affiliate commission is deducted directly from completed sales (typically 10%–20%). While higher commissions reduce unit margin, they motivate top-tier creators to produce multiple videos and drive viral distribution."
+          }
+        ],
+        "relatedToolSlugs": [
+          "tiktok-ads-performance-calculator",
+          "tiktok-shop-fee-calculator-us",
+          "tiktok-affiliate-profit-calculator",
+          "roas-calculator"
+        ],
+        "badge": "Live Tool",
+        "description": "Calculate creator ghosting drag, true sample cost per posted video, affiliate cut %, and break-even view targets."
       }
     ]
   },
@@ -1012,6 +1050,315 @@ export const CATEGORIES: CategoryDefinition[] = [
         ],
         "badge": "Popular",
         "description": "Model baseline AOV, free shipping threshold lift, upsell conversion impact, and allowable CAC expansion."
+      },
+      {
+        "id": "de-minimis-tariff-dropshipping-calculator",
+        "name": "US De Minimis & Section 301 Tariff Calculator",
+        "slug": "de-minimis-tariff-dropshipping-calculator",
+        "path": "/de-minimis-tariff-dropshipping-calculator",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "Calculate post-de minimis $800 exemption landed duties: Section 301 tariffs, postal entry fees, and China air vs US 3PL ocean economics.",
+        "metaDescription": "Calculate post-de minimis $800 exemption landed import costs free online: Section 301 tariffs (7.5%–25%), HTS duty rates, postal entry fees, and China air vs US 3PL ocean economics.",
+        "formulaOrSpecs": "Landed Cost = Factory COGS + Air Freight + HTS Duty + Section 301 Surcharge + Postal Clearance Fee",
+        "faqs": [
+          {
+            "question": "What happened to the US $800 de minimis exemption?",
+            "answer": "The US suspended the Section 321 $800 de minimis threshold for commercial low-value parcels originating from countries subject to Section 301 tariffs. Dropship parcels now incur formal/informal customs entry clearance, base HTS tariffs, and Section 301 surcharges."
+          },
+          {
+            "question": "Why is bulk ocean shipping to a US 3PL cheaper than air dropshipping?",
+            "answer": "Bulk sea freight costs approximately $1.00–$1.50 per unit versus $6.00–$9.00 for individual air express parcels, and entry fees are amortized over thousands of units rather than charged per customer order."
+          }
+        ],
+        "relatedToolSlugs": [
+          "dropshipping-profit-calculator",
+          "shipping-cost-fee-calculator",
+          "product-margin-calculator"
+        ],
+        "badge": "2026 Shift",
+        "description": "Calculate post-de minimis $800 exemption landed duties, Section 301 tariffs, postal entry fees, and China air vs US 3PL ocean economics."
+      },
+      {
+        "id": "polar-vs-lemon-squeezy-fee-calculator",
+        "name": "Polar vs Lemon Squeezy vs Paddle MoR Calculator",
+        "slug": "polar-vs-lemon-squeezy-fee-calculator",
+        "path": "/polar-vs-lemon-squeezy-fee-calculator",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "Compare Merchant of Record (MoR) fees side-by-side: Polar.sh (4% + $0.40) vs Lemon Squeezy (5% + $0.50 + 1.5% int'l) vs Paddle.",
+        "metaDescription": "Compare Merchant of Record (MoR) fees side-by-side: Polar.sh (4% + $0.40) vs Lemon Squeezy (5% + $0.50 + 1.5% int'l) vs Paddle. Discover exact annual savings for SaaS and digital builders.",
+        "formulaOrSpecs": "Net Payout = MRR − (Base % + Fixed Fee + Int'l Surcharges + Payout Fees)",
+        "faqs": [
+          {
+            "question": "Why does Lemon Squeezy charge a 1.5% international surcharge?",
+            "answer": "Lemon Squeezy passes along cross-border transaction fees charged by card networks when a customer uses a non-US credit card or checks out through PayPal."
+          },
+          {
+            "question": "How much can I save by choosing Polar over Lemon Squeezy?",
+            "answer": "At $10,000 monthly MRR with 35% international customers, Polar costs $538/month versus Lemon Squeezy's $756/month, saving you $218 per month ($2,616 annually)."
+          }
+        ],
+        "relatedToolSlugs": [
+          "lemon-squeezy-vs-gumroad-calculator",
+          "stripe-fee-calculator",
+          "paypal-fee-calculator"
+        ],
+        "badge": "MoR Showdown",
+        "description": "Compare Merchant of Record (MoR) fees side-by-side: Polar.sh (4% + $0.40) vs Lemon Squeezy (5% + $0.50 + 1.5% int'l) vs Paddle."
+      },
+      {
+        "id": "stan-store-vs-beacons-calculator",
+        "name": "Stan Store vs Beacons Break-Even Calculator",
+        "slug": "stan-store-vs-beacons-calculator",
+        "path": "/stan-store-vs-beacons-calculator",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "Compare Stan Store ($29/mo + 0%) vs Beacons ($10/mo + 9% fee). Calculate the exact monthly revenue crossover point ($211.11/mo).",
+        "metaDescription": "Compare Stan Store ($29/mo + 0%) vs Beacons ($10/mo + 9% fee). Calculate your exact monthly revenue crossover point ($211.11/mo) and annual creator net payout.",
+        "formulaOrSpecs": "Crossover Revenue = ($29 Stan − $10 Beacons) ÷ 9% = $211.11 / month",
+        "faqs": [
+          {
+            "question": "At what exact monthly revenue is Stan Store cheaper than Beacons?",
+            "answer": "If comparing Stan Store Creator ($29/mo) against Beacons VIP ($10/mo), the exact mathematical crossover point is $211.11 per month. Above $212/month, Stan Store saves you money."
+          },
+          {
+            "question": "Does Stan Store take any transaction fees?",
+            "answer": "No. Stan Store charges 0% transaction fees on all plans. You only pay standard Stripe processing fees (2.9% + $0.30)."
+          }
+        ],
+        "relatedToolSlugs": [
+          "lemon-squeezy-vs-gumroad-calculator",
+          "shopify-fee-calculator",
+          "stripe-fee-calculator"
+        ],
+        "badge": "Creator Showdown",
+        "description": "Compare Stan Store ($29/mo + 0%) vs Beacons ($10/mo + 9% fee). Calculate the exact monthly revenue crossover point ($211.11/mo)."
+      },
+      {
+        "id": "skool-vs-kajabi-fee-calculator",
+        "name": "Skool vs Circle vs Kajabi Total Cost Calculator",
+        "slug": "skool-vs-kajabi-fee-calculator",
+        "path": "/skool-vs-kajabi-fee-calculator",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "Compare Skool ($9/mo Hobby + 10% vs $99 Pro) vs Circle ($99 + 2%) vs Kajabi ($149 + 0%). Model true transaction fee drag and net keep.",
+        "metaDescription": "Compare Skool ($9/mo Hobby + 10% vs $99 Pro) vs Circle ($99 + 2%) vs Kajabi ($149 + 0%). Model true transaction fee drag, platform subscriptions, and annual net keep.",
+        "formulaOrSpecs": "Skool Hobby = $9 + 10% GMV | Skool Pro = $99 + 2.9% + $0.30 | Crossover = $1,267.61 MRR",
+        "faqs": [
+          {
+            "question": "When should I upgrade from Skool Hobby to Skool Pro?",
+            "answer": "You should upgrade as soon as your monthly revenue reaches $1,268. Below $1,268, Hobby is cheaper; above $1,268, Skool Pro's lower 2.9% transaction fee saves you significant money."
+          },
+          {
+            "question": "Does Kajabi charge any transaction fees?",
+            "answer": "No. Kajabi charges 0% platform transaction fees across all plans. You only pay standard payment processor fees (typically Stripe at 2.9% + $0.30)."
+          }
+        ],
+        "relatedToolSlugs": [
+          "stan-store-vs-beacons-calculator",
+          "lemon-squeezy-vs-gumroad-calculator",
+          "stripe-fee-calculator"
+        ],
+        "badge": "Community Pricing",
+        "description": "Compare Skool ($9/mo Hobby + 10% vs $99 Pro) vs Circle ($99 + 2%) vs Kajabi ($149 + 0%). Model true transaction fee drag and net keep."
+      },
+      {
+        "id": "amazon-fba-low-inventory-fee-calculator",
+        "name": "Amazon FBA 2026 Low-Inventory Fee Calculator",
+        "slug": "amazon-fba-low-inventory-fee-calculator",
+        "path": "/amazon-fba-low-inventory-fee-calculator",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "Calculate Amazon FBA 2026 low-inventory penalties (< 28 days of supply) and inbound placement split fees across size tiers.",
+        "metaDescription": "Calculate Amazon FBA 2026 low-inventory-level fee penalties (< 28 days of supply) and inbound placement split costs across standard and bulky size tiers.",
+        "formulaOrSpecs": "2026 Fee Drag = Low-Inventory Penalty ($0.32–$1.11) + Inbound Placement Fee ($0.00–$0.68)",
+        "faqs": [
+          {
+            "question": "How can sellers avoid Amazon's low-inventory-level fee completely?",
+            "answer": "You are 100% exempt from the fee if you maintain at least 28 days of supply. Additionally, new FBA sellers and new-to-FBA parent ASINs are exempt for the first 180 days."
+          },
+          {
+            "question": "What is the Inbound Placement Service Fee?",
+            "answer": "If you choose to send your shipment to a single destination (Minimal Split), Amazon charges $0.21 to $0.68+ per unit. If you split your shipment across 4+ locations (Amazon-Optimized), the fee is $0."
+          }
+        ],
+        "relatedToolSlugs": [
+          "shipping-cost-fee-calculator",
+          "product-margin-calculator",
+          "dropshipping-profit-calculator"
+        ],
+        "badge": "Amazon 2026",
+        "description": "Calculate Amazon FBA 2026 low-inventory penalties (< 28 days of supply) and inbound placement split fees across size tiers."
+      },
+      {
+        "id": "temu-local-seller-profit-calculator",
+        "name": "Temu Local Seller (US & UK) Profit Calculator",
+        "slug": "temu-local-seller-profit-calculator",
+        "path": "/temu-local-seller-profit-calculator",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "Calculate Temu local warehouse seller profits: UK 20% import VAT, domestic 3PL fulfillment costs, and Amazon price ceilings.",
+        "metaDescription": "Calculate Temu local warehouse seller profits: UK 20% import VAT rules, HMRC compliance, US 3PL fulfillment costs, marketplace commission, and Amazon price ceilings.",
+        "formulaOrSpecs": "Net Profit = Retail − Landed COGS − Import VAT (UK) − Domestic 3PL − Temu Commission %",
+        "faqs": [
+          {
+            "question": "What commission does Temu charge local warehouse sellers?",
+            "answer": "Temu currently charges a low introductory commission of 2% to 5% for local sellers to attract merchant inventory, significantly lower than Amazon's standard 15% referral fee."
+          },
+          {
+            "question": "How does UK Import VAT work for Temu local sellers?",
+            "answer": "When importing commercial inventory into a UK warehouse, sellers must pay customs duty plus 20% UK import VAT on the total landed value (goods + freight + duty). VAT-registered businesses can reclaim this."
+          }
+        ],
+        "relatedToolSlugs": [
+          "tiktok-shop-fee-calculator-us",
+          "shopify-fee-calculator",
+          "dropshipping-profit-calculator"
+        ],
+        "badge": "Temu Local",
+        "description": "Calculate Temu local warehouse seller profits: UK 20% import VAT, domestic 3PL fulfillment costs, and Amazon price ceilings."
+      },
+      {
+        "id": "whatnot-fee-calculator",
+        "name": "Whatnot Live Stream Fee Calculator",
+        "slug": "whatnot-fee-calculator",
+        "path": "/whatnot-fee-calculator",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "Calculate 2026 Whatnot live stream seller fees: category commissions (8% standard, 5% tech, 4% coins), processing, and giveaway shipping drag.",
+        "metaDescription": "Calculate 2026 Whatnot live stream seller fees: category commissions (8% standard, 5% electronics, 4% coins, $1500 cap), payment processing, and giveaway shipping drag.",
+        "formulaOrSpecs": "Whatnot Fee = Category Cut (8% / 5% / 4% + 1% > $1,500) + (2.9% + $0.30 Processing) + Giveaway Drag",
+        "faqs": [
+          {
+            "question": "How does Whatnot's high-value fee cap work?",
+            "answer": "For sales over $1,500, Whatnot charges the standard category rate on the first $1,500, but drops its commission to just 1.0% on any amount exceeding $1,500."
+          },
+          {
+            "question": "How do stream giveaways affect seller profitability?",
+            "answer": "When you run a giveaway on Whatnot, the seller pays for both the item COGS and the full shipping cost of delivering the prize. This expense must be amortized across paying customer orders."
+          }
+        ],
+        "relatedToolSlugs": [
+          "tiktok-shop-fee-calculator-us",
+          "etsy-fee-calculator",
+          "product-margin-calculator"
+        ],
+        "badge": "Live Stream",
+        "description": "Calculate 2026 Whatnot live stream seller fees: category commissions (8% standard, 5% tech, 4% coins), processing, and giveaway shipping drag."
+      },
+      {
+        "id": "thermal-label-barcode-studio",
+        "name": "Thermal Label & Barcode Studio",
+        "slug": "thermal-label-barcode-studio",
+        "path": "/thermal-label-barcode-studio",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "In-browser Zebra ZPL thermal label emulator and bulk Amazon FNSKU 30-up barcode sheet generator.",
+        "metaDescription": "Zebra ZPL thermal label emulator and bulk Amazon FNSKU / UPC barcode sheet generator. Preview 4x6 labels at 203/300 DPI and print Avery 5160 30-up sheets in browser with zero drivers.",
+        "formulaOrSpecs": "ZPL II Command Token Parsing + Code 128 / Avery 5160 PDF Engine",
+        "faqs": [
+          {
+            "question": "What is Zebra ZPL and why preview it in the browser?",
+            "answer": "ZPL (Zebra Programming Language) is the raw command stream returned by shipping APIs. Our tool parses and renders ZPL into crisp 203/300 DPI graphics directly in-browser without requiring desktop printer drivers."
+          },
+          {
+            "question": "How do I print Amazon FNSKU labels on Avery 5160 paper?",
+            "answer": "Our Bulk Barcode Studio formats your inventory SKUs into standard 30-up (3 columns by 10 rows on US Letter) print-ready PDFs with Code 128 barcodes and condition tags."
+          }
+        ],
+        "relatedToolSlugs": [
+          "shipping-cost-fee-calculator",
+          "product-margin-calculator",
+          "qr-code-generator",
+          "pdf-to-images"
+        ],
+        "badge": "Warehouse Studio",
+        "description": "Preview Zebra ZPL raw shipping labels and generate bulk Amazon FNSKU / UPC barcode sheets (Avery 5160 30-up) directly in your browser."
+      },
+      {
+        "id": "payout-statement-auditor",
+        "name": "CSV Payout Statement Auditor & Fee Reconciler",
+        "slug": "payout-statement-auditor",
+        "path": "/payout-statement-auditor",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "Drag-and-drop CSV fee reconciliation for Shopify, TikTok Shop, Stripe, and Etsy. 100% in-browser parsing flags underwater orders and fee leaks.",
+        "metaDescription": "Audit Shopify, TikTok Shop, Stripe, and Etsy monthly payout CSV statements free online. 100% private in-browser reconciliation flags net-negative orders, ad CPA overspend, and hidden fee leaks.",
+        "formulaOrSpecs": "Net Reconciled Cash = Gross Revenue − Platform Fees − Shipping Drag − Refunds − Ad CPA Allocation",
+        "faqs": [
+          {
+            "question": "Is my sensitive financial statement uploaded to your server?",
+            "answer": "No, never. The entire CSV parsing and mathematical reconciliation runs 100% locally in your browser memory via native JavaScript Web Streams. No data is stored, logged, or transmitted anywhere."
+          },
+          {
+            "question": "What causes an e-commerce order to become 'underwater' (net-negative)?",
+            "answer": "An order turns net-negative when customer acquisition cost (ad CPA), marketplace referral cuts, creator affiliate commission, and outbound shipping exceed the retail selling price, meaning you paid out of pocket to deliver that product."
+          },
+          {
+            "question": "Which CSV statement exports are supported?",
+            "answer": "Our parser auto-detects columns from TikTok Shop Seller Center settlements, Shopify Payments payout exports, Stripe balance transaction CSVs, and Etsy Payment account statements, as well as generic spreadsheet exports."
+          },
+          {
+            "question": "Why do platform fees appear higher in payout statements than advertised rates?",
+            "answer": "Advertised base referral rates (e.g. 6% or 8%) often omit non-refundable payment processing fees ($0.30 fixed), buyer coupon subsidization clawbacks, and affiliate commissions, pushing effective take-rates above 20%–25%."
+          }
+        ],
+        "relatedToolSlugs": [
+          "compare-platform-fees",
+          "shopify-fee-calculator",
+          "tiktok-shop-fee-calculator-us",
+          "etsy-fee-calculator",
+          "stripe-fee-calculator"
+        ],
+        "badge": "Audit Engine",
+        "description": "Drag-and-drop CSV fee reconciliation for Shopify, TikTok Shop, Stripe, and Etsy. 100% in-browser parsing flags underwater orders and fee leaks."
+      },
+      {
+        "id": "eu-gpsr-label-generator",
+        "name": "EU GPSR Product Safety Label & DoC Generator",
+        "slug": "eu-gpsr-label-generator",
+        "path": "/eu-gpsr-label-generator",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "Generate vector EU Regulation 2023/988 compliant safety labels with EU Responsible Person, CE/WEEE symbols, QR code, and Declaration of Conformity PDF.",
+        "metaDescription": "Free EU GPSR product safety label & DoC generator online. Compliant with EU Regulation 2023/988. Add EU RP details, CE/WEEE/Triman icons, dynamic QR code, and download thermal 4x6 or A4 vector PDF.",
+        "formulaOrSpecs": "Regulation (EU) 2023/988 General Product Safety Traceability & Declaration of Conformity Specifications",
+        "faqs": [
+          {
+            "question": "What is the EU General Product Safety Regulation (GPSR 2023/988)?",
+            "answer": "The EU GPSR (Regulation (EU) 2023/988) modernizes product safety requirements for all non-food consumer products sold in the European Union and Northern Ireland. It mandates that every product must display clear manufacturer details, an established EU Responsible Person (EU RP), batch/traceability identifiers, and relevant safety warnings in the destination country languages."
+          },
+          {
+            "question": "Who must act as the EU Responsible Person (EU RP)?",
+            "answer": "An EU Responsible Person must be an economic operator located physically within the European Union (or Northern Ireland), such as an EU-based manufacturer, an authorized representative with a written mandate, an EU-based importer, or a fulfillment service provider established in the EU."
+          },
+          {
+            "question": "What happens if an Amazon, Etsy, or Shopify seller does not provide GPSR labels?",
+            "answer": "Major marketplaces actively deactivate product listings and EU customs authorities seize or reject shipments lacking required GPSR manufacturer information, EU Responsible Person contacts, or CE certification marks."
+          },
+          {
+            "question": "Can I print these labels directly on standard 4x6 thermal label printers?",
+            "answer": "Yes! SwiftKitHub outputs vector high-contrast black-and-white layouts formatted to standard 100x150mm (4\"x6\") thermal rolls, 70x50mm box labels, and 50x30mm product labels."
+          }
+        ],
+        "relatedToolSlugs": [
+          "shopify-fee-calculator",
+          "shipping-cost-fee-calculator",
+          "product-margin-calculator"
+        ],
+        "badge": "Seller Compliance",
+        "description": "Generate vector EU Regulation 2023/988 compliant safety labels with EU Responsible Person, CE/WEEE symbols, QR code, and Declaration of Conformity PDF."
       }
     ]
   },
@@ -1320,6 +1667,73 @@ export const CATEGORIES: CategoryDefinition[] = [
         ],
         "badge": "Live Tool",
         "description": "Extract pages from PDF files as crisp high-resolution PNG or JPG images with batch ZIP archive download."
+      },
+      {
+        "id": "pdf-redaction-metadata-sanitizer",
+        "name": "PDF Redaction & Metadata Sanitizer",
+        "slug": "pdf-redaction-metadata-sanitizer",
+        "path": "/pdf-redaction-metadata-sanitizer",
+        "categorySlug": "pdf-document-tools",
+        "categoryName": "PDF & Document Tools",
+        "status": "live",
+        "shortDescription": "True client-side PDF sanitizer: cryptographically destroys underlying text streams and purges hidden XMP/Author/GPS metadata.",
+        "metaDescription": "True client-side PDF sanitizer and redaction tool. Rasterizes pages to destroy underlying text layers and completely purges hidden XMP, Author, GPS, and C2PA metadata before legal filing.",
+        "formulaOrSpecs": "High-DPI Canvas Flattening + ISO 32000 Binary Metadata Purge",
+        "faqs": [
+          {
+            "question": "Why do standard black rectangle PDF redactions fail?",
+            "answer": "Most PDF editors only draw a black rectangle object over the text without removing the underlying vector text stream. Anyone can select, copy-paste, or inspect the text beneath. SwiftKitHub rasterizes the page to a high-DPI canvas, physically destroying the text layer in the binary."
+          },
+          {
+            "question": "What hidden metadata is stripped during sanitization?",
+            "answer": "All Document Info dictionaries (Author, Title, Producer, Creation Date), XMP XML packets, camera EXIF, GPS location tags, and C2PA provenance credentials are completely purged."
+          }
+        ],
+        "relatedToolSlugs": [
+          "pdf-to-images",
+          "edit-pdf-online",
+          "sign-pdf",
+          "compress-pdf"
+        ],
+        "badge": "True Binary Scrubbing",
+        "description": "Cryptographically scrub PDFs: draw permanent redactions that destroy underlying text layers and eradicate hidden XMP, author, and GPS metadata."
+      },
+      {
+        "id": "whatsapp-chat-viewer-pdf-export",
+        "name": "WhatsApp Chat .txt & .zip Reader + Legal PDF Exporter",
+        "slug": "whatsapp-chat-viewer-pdf-export",
+        "path": "/whatsapp-chat-viewer-pdf-export",
+        "categorySlug": "pdf-document-tools",
+        "categoryName": "PDF & Document Tools",
+        "status": "live",
+        "shortDescription": "Inspect exported WhatsApp .txt and .zip histories locally with rich chat bubbles, media attachment preview, search, statistics, and court/visa-ready PDF export.",
+        "metaDescription": "Free WhatsApp chat viewer & export to PDF online. Read .txt and .zip chat exports locally in your browser with 0 bytes uploaded. Features search, media preview, participant stats, and court-ready PDF generation.",
+        "formulaOrSpecs": "Client-Side Regex Stream Parsing & JSZip In-Memory Media Attachment Extraction",
+        "faqs": [
+          {
+            "question": "Are my private WhatsApp messages uploaded to any server?",
+            "answer": "No. SwiftKitHub uses an air-gapped architecture where JSZip and client-side regex parse your .txt or .zip archives directly in your computer's local memory. Zero bytes leave your browser."
+          },
+          {
+            "question": "Can I submit the generated PDF for visa applications and legal disputes?",
+            "answer": "Yes. The generated document includes an official legal evidence header with case numbers, participant identity legend, certified date and timestamps, and zero-alteration declaration."
+          },
+          {
+            "question": "Does this tool support photos, voice notes, and attachments from .zip exports?",
+            "answer": "Yes. When you drop a WhatsApp .zip archive, our in-browser engine extracts image attachments and embeds them directly inside their chronological chat bubbles."
+          },
+          {
+            "question": "Does it parse both iOS and Android WhatsApp date formats?",
+            "answer": "Yes. Our multi-regex parser handles [DD/MM/YY, HH:MM:SS] (iOS standard), MM/DD/YYYY 12-hour AM/PM formats, and Android hyphen-separated timestamps automatically."
+          }
+        ],
+        "relatedToolSlugs": [
+          "edit-pdf-online",
+          "sign-pdf",
+          "merge-split-pdf"
+        ],
+        "badge": "Privacy Utility",
+        "description": "Inspect exported WhatsApp .txt and .zip histories locally with rich chat bubbles, media attachment preview, search, statistics, and court/visa-ready PDF export."
       }
     ]
   },
@@ -1916,6 +2330,140 @@ export const CATEGORIES: CategoryDefinition[] = [
         ],
         "badge": "Live Tool",
         "description": "Encode encrypted secret text messages inside PNG image pixels without altering visual appearance."
+      },
+      {
+        "id": "background-remover",
+        "name": "WebGPU Background Remover Studio",
+        "slug": "background-remover",
+        "path": "/background-remover",
+        "categorySlug": "image-media-tools",
+        "categoryName": "Image & Media Tools",
+        "status": "live",
+        "shortDescription": "100% in-browser WebGPU neural background remover: bulk drop 50 e-commerce photos, add Amazon #FFFFFF canvas, and export ZIP.",
+        "metaDescription": "Remove image backgrounds locally in your browser with WebGPU & WASM. Batch drop 50 e-commerce photos, export transparent PNGs or pure white #FFFFFF Amazon/Shopify canvas with zero server uploads.",
+        "formulaOrSpecs": "In-Browser WebGPU & WebAssembly Segmentation + Canvas Studio",
+        "faqs": [
+          {
+            "question": "How does WebGPU background removal work in the browser?",
+            "answer": "The neural segmentation model executes directly on your device graphics chip (GPU) using the WebGPU hardware API and multi-threaded WebAssembly. Your photos are never uploaded to any cloud server."
+          },
+          {
+            "question": "Can I batch process 50 product photos at once?",
+            "answer": "Yes! You can drop up to 50 product images into the batch queue. The studio isolates the foreground subject, applies Amazon pure white #FFFFFF canvas or transparent PNGs, and packages all cutouts into a single ZIP file."
+          }
+        ],
+        "relatedToolSlugs": [
+          "image-resizer",
+          "image-compressor",
+          "social-media-image-resizer",
+          "image-to-pdf"
+        ],
+        "badge": "WebGPU AI Studio",
+        "description": "Remove backgrounds locally on your graphics chip: batch isolate 50 e-commerce photos, center on Amazon #FFFFFF canvas, and batch download ZIP."
+      },
+      {
+        "id": "whisper-transcriber",
+        "name": "Local Whisper Transcriber & Subtitles",
+        "slug": "whisper-transcriber",
+        "path": "/whisper-transcriber",
+        "categorySlug": "image-media-tools",
+        "categoryName": "Image & Media Tools",
+        "status": "live",
+        "shortDescription": "100% local in-browser Whisper speech recognition: word-level .SRT/.VTT captions and viral TikTok style burned-in subtitles with zero fees.",
+        "metaDescription": "Transcribe audio and video locally in your browser with WebAssembly Whisper. Generate word-level .SRT & .VTT subtitle captions and viral TikTok style captions with 0 KB uploaded to cloud servers.",
+        "formulaOrSpecs": "Web Audio API + Client-Side Speech WASM Engine + Millisecond Timestamps",
+        "faqs": [
+          {
+            "question": "How does 100% in-browser speech recognition work?",
+            "answer": "Audio files are decoded in-browser using the Web Audio API and processed via client-side WebAssembly models. Confidential interviews, podcasts, and video footage never touch third-party servers."
+          },
+          {
+            "question": "What subtitle formats are supported?",
+            "answer": "You can download industry-standard .SRT (SubRip) subtitle files, .VTT (WebVTT) for HTML5 video, or plain text transcripts with millisecond-aligned timestamps."
+          }
+        ],
+        "relatedToolSlugs": [
+          "social-media-image-resizer",
+          "video-aspect-ratio-calculator",
+          "tiktok-engagement-rate-calculator",
+          "word-counter"
+        ],
+        "badge": "Private Speech AI",
+        "description": "Transcribe audio and video locally on your device: export millisecond-aligned .SRT/.VTT captions and preview viral TikTok-style typography."
+      },
+      {
+        "id": "c2pa-ai-credentials-inspector",
+        "name": "C2PA & AI Content Credentials Inspector & Stripper",
+        "slug": "c2pa-ai-credentials-inspector",
+        "path": "/c2pa-ai-credentials-inspector",
+        "categorySlug": "image-media-tools",
+        "categoryName": "Image & Media Tools",
+        "status": "live",
+        "shortDescription": "Inspect cryptographic C2PA manifests, verify AI generation claims (OpenAI, Adobe Firefly, Leica), and strip manifests locally for privacy.",
+        "metaDescription": "Free online C2PA viewer and metadata stripper. Inspect cryptographic Content Credentials, verify AI-generated assertions from DALL-E & Firefly, check Do Not Train flags, and strip C2PA metadata locally with zero uploads.",
+        "formulaOrSpecs": "C2PA / JUMBF (JPEG Universal Metadata Box Format) Binary Parser & 100% Canvas Sanitizer",
+        "faqs": [
+          {
+            "question": "What is C2PA (Coalition for Content Provenance and Authenticity)?",
+            "answer": "C2PA is an open technical standard developed by Adobe, Microsoft, Intel, Truepic, and the BBC that embeds tamper-evident cryptographic metadata manifests into media files to track digital provenance, editing history, and whether content was created by generative AI."
+          },
+          {
+            "question": "Why do social platforms label my images as 'Made with AI'?",
+            "answer": "Platforms like Instagram, Facebook, and TikTok scan uploaded images for C2PA JUMBF boxes containing the assertion 'c2pa.actions' with 'c2pa.created' or digital source types linked to trained algorithmic media. If present, the platform automatically applies an AI warning badge."
+          },
+          {
+            "question": "Does stripping C2PA metadata degrade image quality?",
+            "answer": "No. Stripping is performed by decoding the image pixels onto an HTML5 2D canvas and re-encoding without the APP11 JUMBF chunks or camera EXIF blocks, preserving 100% of visible pixel clarity."
+          },
+          {
+            "question": "Are my images uploaded to external servers for inspection?",
+            "answer": "No. The entire verification and stripping pipeline runs locally inside your browser thread using typed array binary scanners and client-side canvas buffers."
+          }
+        ],
+        "relatedToolSlugs": [
+          "image-compressor",
+          "image-steganography",
+          "social-media-image-resizer"
+        ],
+        "badge": "AI & Privacy",
+        "description": "Inspect cryptographic C2PA manifests, verify AI generation claims (OpenAI, Adobe Firefly, Leica), and strip manifests locally for privacy."
+      },
+      {
+        "id": "bulk-heic-avif-converter",
+        "name": "Bulk iPhone HEIC & AVIF to JPG/PNG Converter",
+        "slug": "bulk-heic-avif-converter",
+        "path": "/bulk-heic-avif-converter",
+        "categorySlug": "image-media-tools",
+        "categoryName": "Image & Media Tools",
+        "status": "live",
+        "shortDescription": "Batch convert 200+ iPhone HEIC photos and web AVIF files to JPG, PNG, or WebP locally with quality sliders and 1-click ZIP download.",
+        "metaDescription": "Convert iPhone HEIC and AVIF images to JPG, PNG, or WebP in bulk with no file limits, no cloud uploads, and zero server wait times. Download all converted photos in a single ZIP file.",
+        "formulaOrSpecs": "Client-Side Multi-File Canvas Pipeline & In-Browser JSZip Packaging",
+        "faqs": [
+          {
+            "question": "Why do Windows PCs and older devices struggle to open Apple HEIC photos?",
+            "answer": "HEIC (High Efficiency Image Container) uses the modern HEVC codec for superior compression, which requires specific proprietary licenses or codecs not included by default in legacy Windows installations and older graphics suites."
+          },
+          {
+            "question": "Is there a limit on how many HEIC files I can convert?",
+            "answer": "No. Because conversion executes on your local CPU/GPU hardware using browser canvas buffers, there are no artificial 5-file or 10-file caps."
+          },
+          {
+            "question": "Can I convert modern AVIF images to PNG or JPG?",
+            "answer": "Yes. AVIF web images can be dropped directly into the batch converter and exported as universal high-compatibility JPEGs or transparent PNGs."
+          },
+          {
+            "question": "Are my private camera roll photos uploaded to the internet?",
+            "answer": "Never. All decoding, pixel rasterization, and ZIP archiving take place exclusively within your browser's private memory sandbox."
+          }
+        ],
+        "relatedToolSlugs": [
+          "jpg-to-webp-converter",
+          "png-to-jpg-converter",
+          "image-compressor"
+        ],
+        "badge": "Batch Media",
+        "description": "Batch convert 200+ iPhone HEIC photos and web AVIF files to JPG, PNG, or WebP locally with quality sliders and 1-click ZIP download."
       }
     ]
   },
@@ -2238,6 +2786,43 @@ export const CATEGORIES: CategoryDefinition[] = [
         ],
         "badge": "Live Tool",
         "description": "Compare monthly API costs across OpenAI GPT-4o, Claude 3.5, Gemini 2.0 Flash, and DeepSeek R1 with caching."
+      },
+      {
+        "id": "tailwind-v3-to-v4-converter",
+        "name": "Tailwind v3 to v4 @theme & OKLCH Migrator",
+        "slug": "tailwind-v3-to-v4-converter",
+        "path": "/tailwind-v3-to-v4-converter",
+        "categorySlug": "developer-utilities",
+        "categoryName": "Developer Utilities",
+        "status": "live",
+        "shortDescription": "Migrate legacy tailwind.config.js to Tailwind v4 CSS-first @theme directive, convert Hex/RGB palettes to high-gamut oklch(), and check breaking changes.",
+        "metaDescription": "Convert Tailwind CSS v3 configurations to Tailwind v4 @theme CSS variables. Automatically transforms Hex and RGB colors to high-gamut oklch(), detects breaking changes, and generates clean CSS ready to copy.",
+        "formulaOrSpecs": "JavaScript Config AST Tokenizer & CIE XYZ D65 to OKLab/OKLCH Color Space Transformation",
+        "faqs": [
+          {
+            "question": "What is the biggest difference between Tailwind v3 and Tailwind v4?",
+            "answer": "Tailwind v4 moves from a JavaScript-based config file (tailwind.config.js) to a CSS-first configuration using the new `@theme` directive, CSS variables, and modern high-gamut color spaces like `oklch()`."
+          },
+          {
+            "question": "Why does Tailwind v4 recommend OKLCH over Hex or RGB?",
+            "answer": "OKLCH provides perceptually uniform lightness across different hues and accesses wide P3 color gamuts on modern OLED and Retina displays without color clipping or distortion."
+          },
+          {
+            "question": "Do I still need a content array in Tailwind v4?",
+            "answer": "No! Tailwind v4 features built-in automatic content discovery, eliminating the need to maintain manual file glob patterns in your configuration."
+          },
+          {
+            "question": "How do plugins work in Tailwind v4?",
+            "answer": "Official plugins like `@tailwindcss/typography` are imported directly into your stylesheet using the `@plugin` CSS rule instead of `require()` calls in JavaScript."
+          }
+        ],
+        "relatedToolSlugs": [
+          "color-code-converter",
+          "px-to-rem-converter",
+          "json-formatter-validator"
+        ],
+        "badge": "Dev Tool",
+        "description": "Migrate legacy tailwind.config.js to Tailwind v4 CSS-first @theme directive, convert Hex/RGB palettes to high-gamut oklch(), and check breaking changes."
       }
     ]
   },
@@ -2439,6 +3024,180 @@ export const CATEGORIES: CategoryDefinition[] = [
         ],
         "badge": "Live Tool",
         "description": "Calculate video dimensions, aspect ratios (16:9, 9:16, 4:5, 1:1), and pixel scaling for mobile video production."
+      },
+      {
+        "id": "tiktok-safe-zone-checker",
+        "name": "TikTok Safe Zone Checker",
+        "slug": "tiktok-safe-zone-checker",
+        "path": "/tiktok-safe-zone-checker",
+        "categorySlug": "social-media-utilities",
+        "categoryName": "Social Media Utilities",
+        "status": "live",
+        "shortDescription": "Test TikTok 9:16 vertical videos against exact 2026 UI overlay masks: like buttons, comments rail, and audio pills.",
+        "metaDescription": "Test TikTok 9:16 vertical videos against exact 2026 UI overlay masks. Check right-rail button clearance and bottom caption margins with zero video uploads to protect unreleased ad campaigns.",
+        "formulaOrSpecs": "1080×1920 9:16 Canvas • Top 120px, Bottom 380px, Right 140px Exclusions",
+        "faqs": [
+          {
+            "question": "What are the exact safe zone dimensions for TikTok in 2026?",
+            "answer": "TikTok videos are 1080 × 1920 px (9:16). The safe zone excludes the top 120px (navigation header), the bottom 380px (caption, username, audio title), and the right 140px (like, comment, bookmark, share buttons)."
+          }
+        ],
+        "relatedToolSlugs": [
+          "video-aspect-ratio-calculator",
+          "social-media-image-resizer",
+          "tiktok-engagement-rate-calculator"
+        ],
+        "badge": "TikTok 2026 UI",
+        "description": "Check TikTok 9:16 safe zones with pixel-accurate 2026 UI overlay masks to prevent likes, comments, and captions from obscuring critical ad text."
+      },
+      {
+        "id": "instagram-reels-safe-zone-checker",
+        "name": "Instagram Reels Safe Zone Checker",
+        "slug": "instagram-reels-safe-zone-checker",
+        "path": "/instagram-reels-safe-zone-checker",
+        "categorySlug": "social-media-utilities",
+        "categoryName": "Social Media Utilities",
+        "status": "live",
+        "shortDescription": "Preview Instagram Reels and Stories 9:16 videos with 2026 UI overlays and 4:5 feed crop boundary indicators.",
+        "metaDescription": "Preview Instagram Reels and Stories 9:16 videos with exact 2026 UI overlays. Test 4:5 feed crop boundaries, audio attribution pills, and like/comment clearances with zero cloud uploads.",
+        "formulaOrSpecs": "1080×1920 9:16 Canvas • 4:5 Feed Crop • Bottom 360px & Right 130px Exclusions",
+        "faqs": [
+          {
+            "question": "What is the 4:5 feed crop rule on Instagram Reels?",
+            "answer": "While Reels are 9:16 full-screen, they are cropped to 4:5 (1080 × 1350 px) in the home feed. Keeping critical copy inside the center safe box ensures headlines are never cut off."
+          }
+        ],
+        "relatedToolSlugs": [
+          "video-aspect-ratio-calculator",
+          "social-media-image-resizer",
+          "social-media-engagement-calculator"
+        ],
+        "badge": "Reels 2026 UI",
+        "description": "Preview Instagram Reels 9:16 video safe zones with exact 2026 UI overlay masks and 4:5 feed crop guidelines."
+      },
+      {
+        "id": "youtube-shorts-safe-zone-checker",
+        "name": "YouTube Shorts Safe Zone Checker",
+        "slug": "youtube-shorts-safe-zone-checker",
+        "path": "/youtube-shorts-safe-zone-checker",
+        "categorySlug": "social-media-utilities",
+        "categoryName": "Social Media Utilities",
+        "status": "live",
+        "shortDescription": "Check YouTube Shorts 9:16 safe zones: ensure channel Subscribe pills and right-rail thumbs/remix icons don't clip captions.",
+        "metaDescription": "Check YouTube Shorts 9:16 vertical video safe zones. Ensure channel subscribe pills and right-rail thumbs/remix buttons don't clip critical subtitles or titles. 100% private in-browser preview.",
+        "formulaOrSpecs": "1080×1920 9:16 Canvas • Bottom 340px & Right 145px Exclusions",
+        "faqs": [
+          {
+            "question": "What are the safe zone exclusions for YouTube Shorts?",
+            "answer": "YouTube Shorts excludes the bottom 340px (video title, channel handle, Subscribe button) and the right 145px (like, dislike, comment, share, remix icons)."
+          }
+        ],
+        "relatedToolSlugs": [
+          "video-aspect-ratio-calculator",
+          "youtube-engagement-calculator",
+          "whisper-transcriber"
+        ],
+        "badge": "Shorts 2026 UI",
+        "description": "Inspect YouTube Shorts 9:16 safe zones to prevent interface controls and the red Subscribe pill from covering your subtitles and logos."
+      },
+      {
+        "id": "meta-ads-9x16-safe-zone-preview",
+        "name": "Meta Ads 9:16 Safe Zone Preview",
+        "slug": "meta-ads-9x16-safe-zone-preview",
+        "path": "/meta-ads-9x16-safe-zone-preview",
+        "categorySlug": "social-media-utilities",
+        "categoryName": "Social Media Utilities",
+        "status": "live",
+        "shortDescription": "Verify Facebook & Instagram Stories and Reels ad safe zones above 'Shop Now' CTA pills and below Sponsored tags.",
+        "metaDescription": "Preview Facebook & Instagram Stories and Reels ad safe zones. Verify Sponsored header buffers and bottom CTA pill clearances before launching paid Meta ad campaigns. 100% private.",
+        "formulaOrSpecs": "1080×1920 9:16 Canvas • Top 250px Sponsored Buffer • Bottom 380px CTA Exclusion",
+        "faqs": [
+          {
+            "question": "Why do Meta 9:16 vertical ads require special safe margins?",
+            "answer": "Meta overlays the account header and 'Sponsored' disclosure in the top 250px and anchors a high-contrast Call-To-Action button (Shop Now, Learn More) across the bottom 380px."
+          }
+        ],
+        "relatedToolSlugs": [
+          "meta-ads-profit-calculator",
+          "roas-calculator",
+          "video-aspect-ratio-calculator"
+        ],
+        "badge": "Meta Ads 2026",
+        "description": "Test Meta 9:16 vertical video ad creatives with pixel-accurate Sponsored header overlays and bottom CTA pill clear zones."
+      },
+      {
+        "id": "tiktok-reels-safe-zone-checker",
+        "name": "TikTok, Reels & Shorts Video UI Safe-Zone Checker",
+        "slug": "tiktok-reels-safe-zone-checker",
+        "path": "/tiktok-reels-safe-zone-checker",
+        "categorySlug": "social-media-utilities",
+        "categoryName": "Social Media Utilities",
+        "status": "live",
+        "shortDescription": "Test vertical 9:16 videos and graphics against pixel-accurate UI safe zones for TikTok, Instagram Reels, YouTube Shorts, and Snapchat with collision detection.",
+        "metaDescription": "Free TikTok and Instagram Reels safe zone checker online. Load any 9:16 video or image locally, test UI overlays for TikTok In-Feed, Spark Ads, Reels, and YouTube Shorts, and detect CTA caption collisions.",
+        "formulaOrSpecs": "2026 Mobile Creator Safe Margin & UI Bounding Box Collision Specifications",
+        "faqs": [
+          {
+            "question": "What are the safe-zone dimensions for TikTok in-feed videos in 2026?",
+            "answer": "On standard 1080x1920 (9:16) video, keep all critical text, logos, and faces at least 140px from the top (header bar), 340px from the bottom (captions, username, sound ticker), and 220px from the right edge (like, comment, bookmark, and sound rail)."
+          },
+          {
+            "question": "How do TikTok Spark Ads safe zones differ from organic posts?",
+            "answer": "Spark Ads and sponsored TikTok Shop videos add interactive shopping pills or 'Shop Now' CTA banners directly above the caption, requiring an additional 80–120px of bottom vertical clearance."
+          },
+          {
+            "question": "Why do captions get cropped on different smartphones?",
+            "answer": "Smartphones range in screen aspect ratios from 9:16 (standard Android) to 9:19.5 (modern iPhone models). Safe zones ensure your direct-response hooks and CTAs remain visible on both narrow and wide displays."
+          },
+          {
+            "question": "Can I export a preview screenshot for my client or video editor?",
+            "answer": "Yes! SwiftKitHub lets you capture any video frame with the platform overlay applied as a high-resolution PNG for instant sign-off."
+          }
+        ],
+        "relatedToolSlugs": [
+          "video-aspect-ratio-calculator",
+          "social-media-image-resizer",
+          "caption-character-counter"
+        ],
+        "badge": "Creator Simulator",
+        "description": "Test vertical 9:16 videos and graphics against pixel-accurate UI safe zones for TikTok, Instagram Reels, YouTube Shorts, and Snapchat with collision detection."
+      },
+      {
+        "id": "youtube-thumbnail-preview-tester",
+        "name": "Live YouTube Feed & Mobile Dark-Mode Thumbnail Simulator",
+        "slug": "youtube-thumbnail-preview-tester",
+        "path": "/youtube-thumbnail-preview-tester",
+        "categorySlug": "social-media-utilities",
+        "categoryName": "Social Media Utilities",
+        "status": "live",
+        "shortDescription": "Preview YouTube thumbnails and titles in real-time across Desktop Home Feed, Suggested Sidebar, and Mobile Dark Mode with title truncation warnings and A/B board export.",
+        "metaDescription": "Test YouTube thumbnails and video titles live before publishing. Simulate Desktop Home Feed, Mobile App Dark Mode, and Suggested Sidebar. Features title truncation analysis, duration badge collision alerts, and A/B comparison export.",
+        "formulaOrSpecs": "YouTube Multi-Viewport Typography Truncation & Duration Pill Geometry Engine",
+        "faqs": [
+          {
+            "question": "How many characters can a YouTube video title have before it truncates?",
+            "answer": "While YouTube allows up to 100 characters in titles, mobile feeds typically truncate after 50–55 characters with '...', and desktop home grids cut off titles around 65–75 characters depending on letter widths."
+          },
+          {
+            "question": "Why is the bottom-right corner of a YouTube thumbnail dangerous for text?",
+            "answer": "YouTube overlays the video duration badge (e.g. '14:28') in the bottom-right corner across all viewports. Any text, face, or key visual in that corner will be completely obscured."
+          },
+          {
+            "question": "Why should I test thumbnails in Dark Mode?",
+            "answer": "Over 70% of mobile and desktop YouTube users browse with dark mode enabled. High-contrast colors that look vibrant on white backgrounds can blend into YouTube's #0F0F0F dark surface."
+          },
+          {
+            "question": "Can I test multiple thumbnail variants side-by-side?",
+            "answer": "Yes! You can upload Variant A, B, and C to compare visual hierarchy, contrast against competitor videos, and export a unified comparison board."
+          }
+        ],
+        "relatedToolSlugs": [
+          "video-aspect-ratio-calculator",
+          "social-media-engagement-calculator",
+          "youtube-engagement-calculator"
+        ],
+        "badge": "Creator Visual",
+        "description": "Preview YouTube thumbnails and titles in real-time across Desktop Home Feed, Suggested Sidebar, and Mobile Dark Mode with title truncation warnings and A/B board export."
       }
     ]
   },
@@ -3028,6 +3787,43 @@ export const CATEGORIES: CategoryDefinition[] = [
         ],
         "badge": "Live Tool",
         "description": "Remove extra spaces, trim leading/trailing whitespace, and compact multiple blank lines into clean text."
+      },
+      {
+        "id": "ats-resume-parser-debugger",
+        "name": "Client-Side ATS Resume Parser & Reading Order Debugger",
+        "slug": "ats-resume-parser-debugger",
+        "path": "/ats-resume-parser-debugger",
+        "categorySlug": "text-writing-utilities",
+        "categoryName": "Text & Writing Utilities",
+        "status": "live",
+        "shortDescription": "Inspect the raw text stream Workday and Greenhouse extract from your PDF/DOCX resume, detect multi-column reading scrambles, and score job description keyword match.",
+        "metaDescription": "Free client-side ATS resume checker and parser debugger. Uncover raw text streams extracted by Workday & Greenhouse from PDF or DOCX files. Detect two-column reading scrambles, score keyword match, and export clean text with zero signup.",
+        "formulaOrSpecs": "Client-Side DOCX XML AST Unpacking & Text Stream Chronological Order Analysis",
+        "faqs": [
+          {
+            "question": "How do ATS parsers like Workday and Greenhouse read multi-column resumes?",
+            "answer": "Most ATS parsing engines strip visual layout coordinates and read text sequentially from left to right across the page. In two-column resumes, this frequently interweaves text from column 1 (e.g. work experience) with text from column 2 (e.g. skills), producing unreadable gibberish."
+          },
+          {
+            "question": "Why should I never upload my resume to online ATS scanner sites?",
+            "answer": "Many third-party resume checker sites collect your personal telephone number, home address, employment history, and email to sell to recruitment marketing lists. SwiftKitHub parses files 100% locally in your browser memory with zero server uploads."
+          },
+          {
+            "question": "How does the Keyword Match Scorer work?",
+            "answer": "It compares your resume's technical taxonomy against your pasted target job description, highlighting required keywords you missed and identifying weak passive verbs (e.g. 'responsible for')."
+          },
+          {
+            "question": "Does this tool support both Word (.docx) and PDF files?",
+            "answer": "Yes! DOCX files are unpacked in-browser to parse the underlying word/document.xml paragraph hierarchy, while PDF text streams are decoded locally."
+          }
+        ],
+        "relatedToolSlugs": [
+          "word-counter",
+          "text-diff-checker",
+          "case-converter"
+        ],
+        "badge": "Career Utility",
+        "description": "Inspect the raw text stream Workday and Greenhouse extract from your PDF/DOCX resume, detect multi-column reading scrambles, and score job description keyword match."
       }
     ]
   },

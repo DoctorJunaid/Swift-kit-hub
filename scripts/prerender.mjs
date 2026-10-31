@@ -1983,6 +1983,7 @@ async function runPrerender() {
             route.shortTitle || toolObj?.name
           ].filter(Boolean),
       "url": routeUrl,
+      "dateModified": "2026-10-31",
       "operatingSystem": "All",
       "applicationCategory": (isMarketing || isCommerce) ? "BusinessApplication" : "UtilitiesApplication",
       "browserRequirements": "Requires JavaScript. 100% client-side execution.",

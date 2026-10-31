@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { RouteDefinition } from '../../config/routesData';
-import { RotateCcw, Share2, MoreHorizontal, Check, ShieldCheck, Printer } from 'lucide-react';
+import { RotateCcw, Share2, MoreHorizontal, Check, ShieldCheck, Printer, Code2 } from 'lucide-react';
 import { CalculationMode } from '../../stores/roasStore';
 import { Breadcrumbs } from '../common/Breadcrumbs';
 import { ALL_REGISTRY_TOOLS } from '../../lib/tools-registry';
+import { EmbedModal } from '../calculator/EmbedModal';
 
 interface ToolPageTemplateProps {
   route: RouteDefinition;
@@ -55,7 +56,13 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   theme = 'light',
 }) => {
   const [showMobileMenu, setShowMobileMenu] = useState<boolean>(false);
+  const [isEmbedOpen, setIsEmbedOpen] = useState<boolean>(false);
   const isDark = theme === 'dark';
+
+  const isEmbedMode = typeof window !== 'undefined' && (
+    new URLSearchParams(window.location.search).get('embed') === '1' ||
+    new URLSearchParams(window.location.search).get('embed') === 'true'
+  );
 
   const currentTool = ALL_REGISTRY_TOOLS.find(
     (t) => t.slug === route.slug || t.id === route.slug
@@ -170,6 +177,20 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                 <Printer className="w-3.5 h-3.5 opacity-70" />
                 <span>Print</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => setIsEmbedOpen(true)}
+                className={`inline-flex items-center gap-1 font-sans text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-2xs transition-all cursor-pointer border ${
+                  isDark
+                    ? 'bg-white/10 text-stone-200 hover:bg-white/15 border-white/10'
+                    : 'bg-white text-stone-700 border-stone-200/90 hover:bg-stone-50'
+                }`}
+                title="Embed calculator widget on your blog or website"
+              >
+                <Code2 className="w-3.5 h-3.5 opacity-70" />
+                <span>Embed</span>
+              </button>
             </div>
 
             {/* Mobile Overflow Menu Button */}
@@ -217,6 +238,17 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                   >
                     <Printer className="w-3.5 h-3.5 text-slate-500" />
                     <span>Print Report</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowMobileMenu(false);
+                      setIsEmbedOpen(true);
+                    }}
+                    className="w-full flex items-center gap-2 p-2 rounded-[8px] hover:bg-slate-50 text-slate-700 font-medium"
+                  >
+                    <Code2 className="w-3.5 h-3.5 text-slate-500" />
+                    <span>Embed on Site</span>
                   </button>
                 </div>
               )}
@@ -270,8 +302,12 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           </div>
         </div>
 
-        {/* Client-Side Scenario Vault & Snapshot Switcher */}
-        {scenarioVault}
+        {/* Client-Side Scenario Vault & Snapshot Switcher (Hidden in Embed Mode) */}
+        {!isEmbedMode && (
+          <div>
+            {scenarioVault}
+          </div>
+        )}
 
         {/* Unified Preset Controls Row */}
         {presetRow}
@@ -300,30 +336,53 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           </section>
         )}
 
+        {/* Embedded Mode Attribution & Full App Pill */}
+        {isEmbedMode && (
+          <div className="mt-2 py-2 px-3 rounded-xl bg-slate-100 border border-slate-200/80 text-xs text-slate-500 flex items-center justify-between">
+            <span className="font-semibold text-slate-700">Powered by SwiftKitHub</span>
+            <a
+              href={`https://swiftkithub.com${route.path}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 hover:text-blue-800 font-semibold inline-flex items-center gap-1"
+            >
+              Open Full Interactive Calculator ↗
+            </a>
+          </div>
+        )}
+
         {/* Sentinel boundary marking the end of calculator inputs and outputs (HUD disappears past this point) */}
         <div id="calculator-workbench-boundary" className="w-full h-px pointer-events-none" aria-hidden="true" />
 
-        {/* Recommended Sibling Tools Rail (Slim cards - positioned below main tools) */}
-        {recommendedRail && (
+        {/* Recommended Sibling Tools Rail (Hidden in Embed Mode) */}
+        {!isEmbedMode && recommendedRail && (
           <section aria-label="Recommended Sibling Instruments" className="w-full">
             {recommendedRail}
           </section>
         )}
 
-        {/* Collapsed Guide Accordion (Full SEO content in DOM) */}
-        {guideSection && (
+        {/* Collapsed Guide Accordion (Hidden in Embed Mode) */}
+        {!isEmbedMode && guideSection && (
           <section aria-label="Editorial & Formula Guide" className="w-full">
             {guideSection}
           </section>
         )}
 
-        {/* Related Sibling Tools Section */}
-        {(relatedSection || seoContent) && (
+        {/* Related Sibling Tools Section (Hidden in Embed Mode) */}
+        {!isEmbedMode && (relatedSection || seoContent) && (
           <section aria-label="Related Sibling Instruments" className="w-full">
             {relatedSection || seoContent}
           </section>
         )}
       </div>
+
+      <EmbedModal
+        isOpen={isEmbedOpen}
+        onClose={() => setIsEmbedOpen(false)}
+        toolName={toolDisplayName}
+        toolPath={route.path}
+        currencySymbol={currencySymbol}
+      />
     </div>
   );
 };

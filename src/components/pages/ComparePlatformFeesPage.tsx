@@ -203,6 +203,141 @@ export const ComparePlatformFeesPage: React.FC<ComparePlatformFeesPageProps> = (
         })}
       </div>
 
+      {/* Target "Vs" Head-to-Head Showdown Matrix */}
+      <div className="bg-surface rounded-card p-6 border border-border shadow-subtle space-y-5 text-left">
+        <div>
+          <div className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider text-[#12B76A] bg-[#12B76A]/10 uppercase mb-1">
+            2026 Head-to-Head Showdowns
+          </div>
+          <h2 className="text-xl font-bold font-display text-slate-900 tracking-tight">
+            Platform vs. Platform Fee Showdown Matrix
+          </h2>
+          <p className="text-xs text-slate-500 max-w-2xl mt-1">
+            Compare fee structures, merchant-of-record compliance, and payout thresholds across major creator and commerce platforms.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[
+            {
+              title: 'Polar.sh vs. Lemon Squeezy vs. Paddle',
+              category: 'Merchant of Record (MoR)',
+              summary: 'Polar (4% + $0.40) eliminates international card surcharges, saving up to $2,600/year over Lemon Squeezy (5% + $0.50 + 1.5% int\'l).',
+              slug: '/polar-vs-lemon-squeezy-fee-calculator',
+              badge: 'SaaS & AI Builders',
+            },
+            {
+              title: 'Stan Store vs. Beacons',
+              category: 'Creator Link-in-Bio',
+              summary: 'Beacons charges $10/mo + 9% fee vs Stan Store\'s $29/mo flat 0% fee. Exact monthly revenue crossover is $211.11/mo.',
+              slug: '/stan-store-vs-beacons-calculator',
+              badge: '$212 Crossover',
+            },
+            {
+              title: 'Skool vs. Circle vs. Kajabi',
+              category: 'Community & Courses',
+              summary: 'Skool Hobby (10% fee) vs Pro ($99/mo + 2.9%) vs Kajabi (0% platform fee). Upgrading to Skool Pro saves money once MRR crosses $1,268/mo.',
+              slug: '/skool-vs-kajabi-fee-calculator',
+              badge: 'Community Math',
+            },
+            {
+              title: 'Lemon Squeezy vs. Gumroad',
+              category: 'Digital Goods & MoR',
+              summary: 'Lemon Squeezy (5% + $0.50) cuts Gumroad\'s 10% fee by half, delivering $4.25 higher net payout on every $50 product sold.',
+              slug: '/lemon-squeezy-vs-gumroad-calculator',
+              badge: 'Digital Products',
+            },
+            {
+              title: 'Shopify vs. TikTok Shop US',
+              category: 'DTC vs. Social Commerce',
+              summary: 'Shopify Basic takes 2.9% + $0.30 native payment processing vs. TikTok Shop\'s 8.0% marketplace referral cut + creator affiliate commissions.',
+              slug: '/compare-platform-fees',
+              badge: 'DTC vs Marketplace',
+            },
+            {
+              title: 'Stripe vs. PayPal Commercial',
+              category: 'Payment Gateways',
+              summary: 'Stripe domestic (2.9% + $0.30) beats PayPal standard checkout (3.49% + $0.49). Includes reverse invoice calculation.',
+              slug: '/stripe-fee-calculator',
+              badge: 'Developer Gateways',
+            },
+            {
+              title: 'Temu Local vs. Amazon FBA',
+              category: 'Domestic Warehousing',
+              summary: 'Temu local warehouse 5% take-rate undercut Amazon\'s 15% referral and 2026 low-inventory surcharges on local inventory.',
+              slug: '/temu-local-seller-profit-calculator',
+              badge: 'Local Warehouse',
+            },
+            {
+              title: 'Whatnot Live vs. TikTok Shop',
+              category: 'Live Stream Selling',
+              summary: 'Whatnot 8% (4% coins, 5% tech, 1% cap > $1,500) vs. TikTok Shop live stream referral and buyer-paid shipping models.',
+              slug: '/whatnot-fee-calculator',
+              badge: 'Live Shopping',
+            },
+            {
+              title: 'US De Minimis vs. Domestic 3PL',
+              category: 'Cross-Border Supply Chain',
+              summary: 'Post-2026 de minimis tariff shifts: Section 301 duties and postal clearance fees vs. bulk ocean freight to a US 3PL.',
+              slug: '/de-minimis-tariff-dropshipping-calculator',
+              badge: '2026 Tariff Shift',
+            },
+          ].map((vs, i) => (
+            <div
+              key={i}
+              className="p-4 rounded-xl bg-slate-50/80 border border-border flex flex-col justify-between hover:border-slate-300 hover:bg-slate-50 transition-all"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold">
+                    {vs.category}
+                  </span>
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200">
+                    {vs.badge}
+                  </span>
+                </div>
+                <h3 className="font-bold text-slate-900 text-sm mb-1.5 font-display">
+                  {vs.title}
+                </h3>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  {vs.summary}
+                </p>
+              </div>
+
+              <div className="pt-3 mt-3 border-t border-border/80">
+                <a
+                  href={vs.slug}
+                  className="text-xs font-semibold text-brand-600 hover:text-brand-700 flex items-center justify-between"
+                >
+                  <span>Launch Showdown Workbench</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* CSV Payout Statement Auditor Callout Banner */}
+      <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg text-left">
+        <div className="space-y-1">
+          <div className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider text-[#FFC21A] bg-white/10 uppercase">
+            100% In-Browser Reconciliation
+          </div>
+          <h3 className="text-lg font-bold">Have an actual monthly payout CSV statement?</h3>
+          <p className="text-xs text-slate-300 max-w-xl leading-relaxed">
+            Drag and drop your payout export from TikTok Shop, Shopify, Stripe, or Etsy. Our client-side V8 parser flags net-negative loss orders and hidden fee leaks without uploading sensitive financial data.
+          </p>
+        </div>
+        <a
+          href="/payout-statement-auditor"
+          className="px-5 py-2.5 rounded-xl bg-[#FFC21A] hover:bg-white text-slate-950 font-mono text-xs font-bold transition-all shadow-xs shrink-0 inline-flex items-center gap-2"
+        >
+          <span>Launch CSV Auditor</span>
+          <span>→</span>
+        </a>
+      </div>
+
       {/* SEO & FAQs */}
       <BentoSeoSection route={route} currencySymbol={currencySymbol} />
     </div>

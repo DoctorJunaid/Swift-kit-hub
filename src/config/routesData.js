@@ -1039,6 +1039,27 @@ export const ALL_ROUTES = [
     ]
   },
 
+  // 14b. Client-Side CSV Payout Statement Auditor (Fee Reconciliation)
+  {
+    slug: "payout-statement-auditor",
+    path: "/payout-statement-auditor",
+    title: "CSV Payout Statement Auditor: Drag & Drop Fee Reconciliation | SwiftKitHub",
+    metaDescription: "Audit Shopify, TikTok Shop, Stripe, and Etsy monthly payout CSV statements free online. 100% private in-browser reconciliation flags net-negative orders, ad CPA overspend, and hidden fee leaks.",
+    h1: "CSV Payout Statement Auditor & Fee Reconciler",
+    subtitle: "100% In-Browser Reconciliation for Shopify, TikTok Shop, Stripe, and Etsy. Drag and drop your monthly payout export to instantly flag underwater orders and hidden fee leaks.",
+    shortTitle: "CSV Payout Auditor",
+    targetKeyword: "Payout Statement Auditor",
+    badge: "100% In-Browser V8 Engine • Zero Server Uploads",
+    category: "ecommerce-shopify",
+    formulaOrSpecs: "Net Reconciled Cash = Gross Revenue − Platform Fees − Shipping Drag − Refunds − Ad CPA Allocation",
+    faqs: [
+      { question: "Is my sensitive financial statement uploaded to your server?", answer: "No, never. The entire CSV parsing and mathematical reconciliation runs 100% locally in your browser memory via native JavaScript Web Streams. No data is stored, logged, or transmitted anywhere." },
+      { question: "What causes an e-commerce order to become 'underwater' (net-negative)?", answer: "An order turns net-negative when customer acquisition cost (ad CPA), marketplace referral cuts, creator affiliate commission, and outbound shipping exceed the retail selling price, meaning you paid out of pocket to deliver that product." },
+      { question: "Which CSV statement exports are supported?", answer: "Our parser auto-detects columns from TikTok Shop Seller Center settlements, Shopify Payments payout exports, Stripe balance transaction CSVs, and Etsy Payment account statements, as well as generic spreadsheet exports." },
+      { question: "Why do platform fees appear higher in payout statements than advertised rates?", answer: "Advertised base referral rates (e.g. 6% or 8%) often omit non-refundable payment processing fees ($0.30 fixed), buyer coupon subsidization clawbacks, and affiliate commissions, pushing effective take-rates above 20%–25%." }
+    ]
+  },
+
   // 14. E-Commerce Formulas Guide
   {
     slug: "ecommerce-formulas-guide",
@@ -2347,7 +2368,7 @@ export const ALL_ROUTES = [
   {
     slug: "pdf-to-images",
     path: "/pdf-to-images",
-    title: "PDF to Images Converter Online Free — Fast, No Login | SwiftKitHub",
+    title: "PDF to Images Converter Online — 100% Local Browser Rasterizer (0 KB Uploaded)",
     metaDescription: "Convert PDF to JPG and PNG images online free without logging in. Fast, high-resolution page extraction and instant ZIP download with 100% private processing.",
     h1: "PDF to Images Converter Online Free — Fast & No Login",
     subtitle: "Extract PDF pages as high-resolution PNG or JPG images online free with no login. Fast multi-DPI rendering and instant ZIP download with 100% client privacy.",
@@ -2562,7 +2583,7 @@ export const ALL_ROUTES = [
   {
     slug: "sign-pdf",
     path: "/sign-pdf",
-    title: "Sign PDF Online Free — Fast, No Login & 100% Private | SwiftKitHub",
+    title: "Sign PDF Online Free — 100% Local Digital Signature (0 KB Uploaded)",
     metaDescription: "Sign PDF contracts, agreements, and forms online free without account or login. Draw, type, or upload transparent electronic signatures client-side with zero file uploads.",
     h1: "Sign PDF Online Free — Fast, No Login & 100% Private",
     subtitle: "Create electronic signatures and sign PDF contracts securely client-side. Draw, type, or upload transparent signatures with zero server uploads and instant download.",
@@ -4056,7 +4077,7 @@ export const ALL_ROUTES = [
   {
     slug: "edit-pdf-online",
     path: "/edit-pdf-online",
-    title: "Edit PDF Online Free — Add Text, Annotate & Draw Directly in Browser",
+    title: "Edit PDF Online Free — 100% Local Browser Reader (0 KB Uploaded)",
     metaDescription: "Edit PDF documents online with zero file uploads. Add text, custom shapes, annotations, and page modifications 100% privately in your browser using client-side PDF engines.",
     h1: "Edit PDF Online — Client-Side PDF Editor & Annotator",
     subtitle: "Add custom text, annotations, watermarks, and page tweaks to your PDF documents. 100% private and processed locally in browser memory.",
@@ -4090,7 +4111,7 @@ export const ALL_ROUTES = [
   {
     slug: "image-steganography",
     path: "/image-steganography",
-    title: "Steganography Online — Hide Secret Text Invisibly Inside Images (AES-256)",
+    title: "Steganography Online — Hide Secret Text Invisibly Inside Images (0 KB Uploaded)",
     metaDescription: "Encode and conceal encrypted secret text invisibly inside PNG image pixels using LSB steganography and PBKDF2/AES-GCM WebCrypto. 100% private in-browser tool.",
     h1: "Steganography Image Vault — Hide Secret Text in Images",
     subtitle: "Conceal encrypted text messages and passwords invisibly inside PNG photos using Least Significant Bit (LSB) steganography and WebCrypto AES-GCM encryption.",
@@ -4186,5 +4207,812 @@ export const ALL_ROUTES = [
       { question: "Can I change the base root font size from 16px?", answer: "Yes. While 16px is standard across all modern web browsers, some design systems set root html font-size to 10px (62.5%) for 1rem = 10px math. Our tool allows custom root base font configuration." },
       { question: "What is the difference between REM and EM?", answer: "REM is relative to the root html font-size, while EM is relative to the font-size of the immediate parent container, which can compound unpredictably in nested elements." }
     ]
+  },
+
+  // 83. US De Minimis & Section 301 Tariff Landed Cost Calculator
+  {
+    slug: "de-minimis-tariff-dropshipping-calculator",
+    path: "/de-minimis-tariff-dropshipping-calculator",
+    title: "US De Minimis & Section 301 Tariff Landed Cost Calculator 2026 | SwiftKitHub",
+    metaDescription: "Calculate post-de minimis $800 exemption landed import costs free online: Section 301 tariffs (7.5%–25%), HTS duty rates, postal entry fees, and China air vs US 3PL ocean economics.",
+    h1: "US De Minimis & Section 301 Tariff Landed Cost Calculator",
+    subtitle: "Accurately model post-2026 tariff changes: Section 301 duties, postal entry clearance surcharges, and direct dropship air vs. domestic 3PL bulk freight showdown.",
+    targetKeyword: "de minimis tariff dropshipping calculator 2026",
+    shortTitle: "De Minimis Tariff Calculator",
+    badge: "2026 Tariff Shift • Section 301 & HTS Schedules • No Ads",
+    category: "commerce",
+    defaultInputs: {
+      factoryCogs: 15.00,
+      airShippingCost: 6.50,
+      baseHtsDutyPercent: 16.5,
+      section301DutyPercent: 7.5,
+      postalEntryFee: 3.00,
+      retailPrice: 45.00,
+      oceanFreightPerUnit: 1.20,
+      domestic3plFulfillment: 5.50
+    },
+    workedExample: {
+      sellingPrice: 45.00,
+      cogs: 15.00,
+      shipping: 6.50,
+      platformFeeLabel: "HTS Duty (16.5%) + Sec 301 (7.5%) + Postal Clearance ($3)",
+      platformFeeAmount: 6.61,
+      adSpend: 0,
+      grossProfitBeforeAds: 16.89,
+      breakEvenRoas: 2.66,
+      netProfit: 16.89,
+      netMargin: 37.53,
+      narrativeSteps: [
+        { step: "Step 1: Customs Valuation (FOB)", math: "$15.00 Factory COGS", explanation: "US Customs assesses duties strictly on factory transaction value, excluding international air freight." },
+        { step: "Step 2: Combined Tariff & Duties", math: "($15.00 × 16.5% HTS) + ($15.00 × 7.5% Sec 301) = $2.48 + $1.13 = $3.61", explanation: "Apparel or consumer goods import duty combined with Section 301 tariff." },
+        { step: "Step 3: Postal Entry Clearance Surcharge", math: "$3.00 Postal Handling Fee", explanation: "Mandatory postal/informal entry handling fee instituted after de minimis exemption suspension." },
+        { step: "Step 4: True Landed Direct Air Cost", math: "$15.00 COGS + $6.50 Air + $3.61 Duty + $3.00 Entry = $28.11 Landed", explanation: "Landed cost jumps from $21.50 (pre-2026 $800 exemption) to $28.11 (+30.7% cost increase)." },
+        { step: "Step 5: Domestic 3PL Bulk Alternative", math: "$15.00 COGS + $1.20 Ocean + $3.61 Duty + $5.50 3PL Pick/Pack = $25.31 Landed", explanation: "Bulk ocean container freight saves $2.80/unit compared to single-parcel air shipping." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Apparel & Textiles Base HTS", rate2026: "12.0% – 32.0%", condition: "Chapter 61 & 62 garments (average ~16.5%)" },
+      { feeType: "Footwear Base HTS", rate2026: "8.5% – 37.5%", condition: "Chapter 64 footwear products" },
+      { feeType: "Electronics & Gadgets", rate2026: "0.0% – 5.5%", condition: "Chapter 84 & 85 consumer electronics" },
+      { feeType: "Section 301 List 4A (China)", rate2026: "7.5% ad valorem", condition: "Apparel, footwear, smartwatches, consumer goods" },
+      { feeType: "Section 301 Lists 1–3 (China)", rate2026: "25.0% ad valorem", condition: "Industrial goods, auto parts, specialized electronics" },
+      { feeType: "Postal Informal Entry Fee", rate2026: "$2.00 – $8.00 / parcel", condition: "Carrier administrative clearance on direct-to-consumer parcels" }
+    ],
+    tacticsList: [
+      { title: "Transition from Single Air Parcels to Ocean Bulk 3PL", metricImpact: "Save $2.80–$5.50 per Unit", description: "Consolidate 1,000+ units into sea freight to slash freight from $6.50/unit to $1.20/unit, offsetting new tariff liabilities." },
+      { title: "Review HTS Sub-Heading Classifications with a Broker", metricImpact: "Reduce Base Duty by 5%–12%", description: "Minor product material changes (e.g. blend percentages) can legally qualify goods under lower-duty tariff schedules." },
+      { title: "Explore Alternative Sourcing in Vietnam, Mexico, or India", metricImpact: "Eliminate 7.5%–25% Section 301 Surcharges", description: "Non-China origin factories are completely exempt from Section 301 punitive tariffs, paying only standard MFN rates." }
+    ],
+    faqs: [
+      { question: "What happened to the US $800 de minimis exemption?", answer: "The US suspended the Section 321 $800 de minimis threshold for commercial low-value parcels originating from countries subject to Section 301 tariffs (primarily China). Direct-from-China dropship parcels that formerly entered duty-free now incur formal or informal customs entry clearance, base HTS tariffs, and Section 301 surcharges." },
+      { question: "How does US Customs calculate duties on dropship packages?", answer: "US Customs calculates duties based on the FOB (Free On Board) transaction value—the wholesale factory cost paid to the manufacturer—rather than the end-consumer retail price or international freight charges." },
+      { question: "What is the difference between Section 301 and Base HTS duties?", answer: "Base HTS (Harmonized Tariff Schedule) duties are the standard Most Favored Nation (MFN) tariff rates applied to imports from all WTO member countries. Section 301 tariffs are additional trade remedy surcharges (typically 7.5% to 25%) levied specifically on goods manufactured in China." },
+      { question: "Why is bulk ocean shipping to a US 3PL cheaper than air dropshipping post-2026?", answer: "Bulk sea freight costs approximately $1.00–$1.50 per unit versus $6.00–$9.00 for individual air express parcels. Furthermore, customs clearance broker fees are split across thousands of units rather than charged per customer order." },
+      { question: "Do postal couriers charge handling fees for customs clearance?", answer: "Yes. Postal carriers and express couriers (USPS, DHL, FedEx, UPS) levy administrative processing fees (typically $2 to $8 per shipment) to handle customs paperwork, collect duty payments, and submit informal entry manifests." }
+    ]
+  },
+
+  // 84. TikTok Shop Affiliate Sample ROI & Ghosting Calculator
+  {
+    slug: "tiktok-shop-sample-roi-calculator",
+    path: "/tiktok-shop-sample-roi-calculator",
+    title: "TikTok Shop Affiliate Sample ROI & Ghosting Calculator | SwiftKitHub",
+    metaDescription: "Calculate true affiliate sample seeding ROI, creator ghosting drag, effective cost per posted video, and views required per sample to break even on TikTok Shop.",
+    h1: "TikTok Shop Affiliate Sample ROI & Ghosting Calculator",
+    subtitle: "Audit free sample outreach programs: factor in 40%–70% creator ghosting rates, sample shipping COGS, affiliate commission cuts, and required break-even view benchmarks.",
+    targetKeyword: "tiktok shop sample roi calculator",
+    shortTitle: "TikTok Sample ROI Calculator",
+    badge: "TikTok Shop Creator Seeding • Ghosting Drag Model • 2026 Benchmarks",
+    category: "marketing",
+    defaultInputs: {
+      sampleUnitCogs: 8.00,
+      samplePostage: 4.50,
+      samplesSent: 100,
+      creatorPostRatePercent: 40,
+      retailPrice: 35.00,
+      unitCogs: 8.00,
+      unitShipping: 4.50,
+      tikTokShopFeePercent: 8.0,
+      affiliateCommissionPercent: 15.0,
+      expectedViewsPerVideo: 5000,
+      videoConversionRatePercent: 0.15
+    },
+    workedExample: {
+      sellingPrice: 35.00,
+      cogs: 8.00,
+      shipping: 4.50,
+      platformFeeLabel: "8% TikTok Fee ($2.80) + 15% Affiliate Commission ($5.25)",
+      platformFeeAmount: 8.05,
+      adSpend: 0,
+      grossProfitBeforeAds: 14.45,
+      breakEvenRoas: 2.42,
+      netProfit: 2085.00,
+      netMargin: 19.86,
+      narrativeSteps: [
+        { step: "Step 1: Sample Investment Outlay", math: "100 Samples × ($8.00 COGS + $4.50 Postage) = $1,250.00 Total Outlay", explanation: "Upfront capital committed to creator sample mailing." },
+        { step: "Step 2: Ghosting Rate & True Cost Per Video", math: "40% Post Rate (60% Ghosted) ➔ 40 Posted Videos ($1,250 ÷ 40 = $31.25/video)", explanation: "Because 60 creators never post, your true cost per live shoppable video jumps to $31.25." },
+        { step: "Step 3: Audience Traffic & Order Generation", math: "40 Videos × 5,000 Avg Views = 200,000 Views × 0.15% CVR = 300 Orders", explanation: "Projected orders generated from creator video content." },
+        { step: "Step 4: Revenue & Variable Costs", math: "300 Orders × $35 = $10,500 GMV - Fulfillment ($3,750) - TikTok Fee ($840) - Affiliate Cut ($1,575)", explanation: "Revenue remaining after customer fulfillment and platform/creator commissions." },
+        { step: "Step 5: Net Campaign Profit & ROI", math: "$4,335 Gross Margin - $1,250 Sample Outlay = $3,085 Net Profit (+246.8% ROI)", explanation: "Highly profitable campaign despite 60% creator ghosting." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "TikTok Shop US Standard Referral", rate2026: "8.0% flat", condition: "Standard commission across all open categories" },
+      { feeType: "Affiliate Commission Standard", rate2026: "10.0% – 20.0%", condition: "Seller-set creator commission on completed sales" },
+      { feeType: "Industry Average Creator Ghosting Rate", rate2026: "50.0% – 75.0%", condition: "Creators who receive free samples but never publish a video" },
+      { feeType: "Benchmark Video Conversion Rate (CVR)", rate2026: "0.10% – 0.35%", condition: "Transactions generated per 1,000 shoppable video views" }
+    ],
+    tacticsList: [
+      { title: "Implement Strict Creator Vetting Before Approving Requests", metricImpact: "Boost Post Rate from 35% to 65%", description: "Only approve creators with at least 3 posted shoppable videos in the past 14 days and a minimum of 2,000 median views." },
+      { title: "Automate Sample Reminder Sequences via TikTok Shop Message", metricImpact: "Recovers 15%–20% of Ghosting Creators", description: "Send automated, polite check-ins on Day 3 and Day 7 after parcel delivery to prompt video drafting." },
+      { title: "Incentivize High-Performing Creators with Tiered Commission", metricImpact: "+40% Views on Top Performing SKUs", description: "Offer top creators an extra 5% commission tier if their video surpasses 10,000 views within 7 days." }
+    ],
+    faqs: [
+      { question: "What is the typical creator ghosting rate on TikTok Shop?", answer: "Most TikTok Shop sellers experience a 50% to 70% ghosting rate when fulfilling open sample requests without stringent pre-vetting. Highly curated outreach campaigns can lower ghosting to 25%–35%." },
+      { question: "How many views per video are needed to break even on a free sample?", answer: "It depends on your product margin and conversion rate. With a $12.50 sample cost, $14.45 unit contribution, and 0.15% video conversion rate, each video needs approximately 575 views to generate the 0.86 orders required to break even." },
+      { question: "Does TikTok penalize creators who fail to post samples?", answer: "TikTok tracks creator fulfillment scores and restricts future free sample requests if a creator repeatedly fails to post review videos within 14 days of receipt." },
+      { question: "How does affiliate commission affect TikTok Shop sample ROI?", answer: "Affiliate commission is deducted directly from completed sales (typically 10%–20%). While higher commissions reduce unit margin, they motivate top-tier creators to produce multiple videos and drive viral distribution." },
+      { question: "Should I fulfill Open Sample requests or Targeted Invitations?", answer: "Targeted invitations to creators who actively post in your niche yield a 2x–3x higher post rate and significantly higher conversion rates compared to open sample requests." }
+    ]
+  },
+
+  // 85. Polar.sh vs Lemon Squeezy vs Paddle MoR Comparator
+  {
+    slug: "polar-vs-lemon-squeezy-fee-calculator",
+    path: "/polar-vs-lemon-squeezy-fee-calculator",
+    title: "Polar vs Lemon Squeezy vs Paddle MoR Fee Calculator | SwiftKitHub",
+    metaDescription: "Compare Merchant of Record (MoR) fees side-by-side: Polar.sh (4% + $0.40) vs Lemon Squeezy (5% + $0.50 + 1.5% int'l) vs Paddle. Discover exact annual savings for SaaS and digital builders.",
+    h1: "Polar.sh vs Lemon Squeezy vs Paddle MoR Fee Comparator",
+    subtitle: "Side-by-side SaaS and digital product MoR showdown: base percentages, international card surcharges, PayPal splits, and net payout differences.",
+    targetKeyword: "polar vs lemon squeezy fee calculator",
+    shortTitle: "Polar vs Lemon Squeezy MoR",
+    badge: "Merchant of Record Showdown • Polar vs Lemon Squeezy • 2026 Rates",
+    category: "commerce",
+    defaultInputs: {
+      monthlyMrr: 10000.00,
+      averageTicketPrice: 29.00,
+      internationalCardPercent: 35,
+      paypalCheckoutPercent: 20,
+      monthlyPayoutsCount: 2
+    },
+    workedExample: {
+      sellingPrice: 29.00,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Polar (4% + $0.40) vs Lemon Squeezy (5% + $0.50 + 1.5% Surcharges)",
+      platformFeeAmount: 538.00,
+      adSpend: 0,
+      grossProfitBeforeAds: 9462.00,
+      breakEvenRoas: 1.06,
+      netProfit: 9462.00,
+      netMargin: 94.62,
+      narrativeSteps: [
+        { step: "Step 1: Monthly SaaS MRR Volume", math: "$10,000 MRR ÷ $29 Average Ticket = 345 Transactions", explanation: "Baseline SaaS subscription transaction volume." },
+        { step: "Step 2: Polar.sh Total Deductions", math: "($10,000 × 4%) + (345 × $0.40) = $400 + $138 = $538.00 (5.38% Take Rate)", explanation: "Polar charges 4% + $0.40 flat with zero extra fees on international cards." },
+        { step: "Step 3: Lemon Squeezy Total Deductions", math: "($10,000 × 5%) + (345 × $0.50) + ($3,500 Int'l × 1.5%) + ($2,000 PayPal × 1.5%) + $1 Payout = $756.00 (7.56% Take Rate)", explanation: "Lemon Squeezy includes 1.5% surcharges on international buyers and PayPal checkout." },
+        { step: "Step 4: Paddle Total Deductions", math: "($10,000 × 5%) + (345 × $0.50) + ($3,500 Int'l × 1.0% FX) = $707.50 (7.08% Take Rate)", explanation: "Paddle standard pricing with currency conversion buffer." },
+        { step: "Step 5: Founder Net Savings", math: "$756 (Lemon) - $538 (Polar) = $218/month Saved (+$2,616/year in Founder Pocket)", explanation: "Migrating from Lemon Squeezy to Polar saves $2,616 annually at $10k MRR." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Polar.sh Base Rate", rate2026: "4.0% + $0.40", condition: "Includes global sales tax/VAT compliance and license keys" },
+      { feeType: "Polar.sh International Cards", rate2026: "0.0% extra", condition: "No international card surcharge" },
+      { feeType: "Lemon Squeezy Base Rate", rate2026: "5.0% + $0.50", condition: "Standard MoR rate for digital goods & SaaS" },
+      { feeType: "Lemon Squeezy PayPal / Int'l Surcharge", rate2026: "+1.5% surcharge", condition: "Applied to international card transactions or PayPal payments" },
+      { feeType: "Paddle Base Rate", rate2026: "5.0% + $0.50", condition: "Global Merchant of Record for SaaS & enterprise" }
+    ],
+    tacticsList: [
+      { title: "Switch to Polar.sh for High-Volume International SaaS", metricImpact: "Save 1.5%–2.5% on Gross MRR", description: "Lemon Squeezy's 1.5% international surcharge significantly erodes margins if your developer audience is global; Polar charges zero international markup." },
+      { title: "Audit Payout Withdrawal Thresholds", metricImpact: "Eliminate $15 Wire Fees", description: "Configure bi-weekly or monthly payouts rather than weekly withdrawals to avoid unnecessary bank transfer fees." },
+      { title: "Use MoRs to Completely Bypass Global VAT/GST Registration", metricImpact: "Save $30k+ in Tax Filings", description: "Merchants of Record assume 100% legal liability for remitting VAT across the EU, UK, Canada, Australia, and US states." }
+    ],
+    faqs: [
+      { question: "What is the difference between Polar.sh, Lemon Squeezy, and Paddle?", answer: "All three are Merchants of Record (MoRs) that act as the legal reseller of your software to handle global sales tax, VAT, and invoices. Polar.sh caters specifically to developers and open-source creators with lower 4% + $0.40 fees and zero international card surcharges. Lemon Squeezy offers rich email marketing and affiliate tools, while Paddle specializes in high-MRR B2B SaaS." },
+      { question: "Why does Lemon Squeezy charge a 1.5% international surcharge?", answer: "Lemon Squeezy passes along cross-border transaction fees charged by card networks when a customer uses a non-US credit card or checks out through PayPal." },
+      { question: "Does Polar.sh support recurring subscriptions and license keys?", answer: "Yes. Polar supports monthly/annual subscriptions, usage-based billing, Discord role automation, GitHub benefits, and license key generation." },
+      { question: "How much can I save by choosing Polar over Lemon Squeezy?", answer: "At $10,000 monthly MRR with 35% international customers, Polar costs $538/month versus Lemon Squeezy's $756/month, saving you $218 per month ($2,616 annually)." },
+      { question: "Can I use Stripe directly instead of a Merchant of Record?", answer: "Yes, but Stripe is a payment gateway, not an MoR. Using Stripe directly requires you to calculate, collect, register for, and remit sales tax and VAT across 40+ countries and US states yourself." }
+    ]
+  },
+
+  // 86. Stan Store vs Beacons Creator Break-Even Calculator
+  {
+    slug: "stan-store-vs-beacons-calculator",
+    path: "/stan-store-vs-beacons-calculator",
+    title: "Stan Store vs Beacons Creator Break-Even Calculator | SwiftKitHub",
+    metaDescription: "Compare Stan Store ($29/mo + 0%) vs Beacons ($10/mo + 9% fee). Calculate your exact monthly revenue crossover point ($211.11/mo) and annual creator net payout.",
+    h1: "Stan Store vs Beacons Creator Break-Even Calculator",
+    subtitle: "Find the exact sales volume where Stan Store's $29/mo flat subscription beats Beacons' 9% transaction fee. Interactive creator pricing calculator.",
+    targetKeyword: "stan store vs beacons fee calculator",
+    shortTitle: "Stan Store vs Beacons",
+    badge: "Creator Monetization Showdown • $212 Crossover Point • No Login",
+    category: "commerce",
+    defaultInputs: {
+      monthlySalesRevenue: 1500.00,
+      averageOrderValue: 35.00,
+      stanTier: "creator",
+      beaconsTier: "vip"
+    },
+    workedExample: {
+      sellingPrice: 35.00,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Stan ($29/mo + 0%) vs Beacons ($10/mo + 9% Fee)",
+      platformFeeAmount: 29.00,
+      adSpend: 0,
+      grossProfitBeforeAds: 1471.00,
+      breakEvenRoas: 1.02,
+      netProfit: 1414.60,
+      netMargin: 94.31,
+      narrativeSteps: [
+        { step: "Step 1: Monthly Creator Sales", math: "$1,500.00 Monthly Digital Revenue (43 Orders at $35 AOV)", explanation: "Monthly sales of digital courses, templates, or coaching calls." },
+        { step: "Step 2: Stan Store Costs", math: "$29.00 Monthly Plan + $0 Platform Fee + Stripe Fees ($56.40) = $85.40 Total", explanation: "Stan Store charges 0% transaction fees on all paid plans." },
+        { step: "Step 3: Beacons Costs", math: "$10.00 VIP Plan + ($1,500 × 9% = $135.00) + Stripe Fees ($56.40) = $201.40 Total", explanation: "Beacons takes 9% of every transaction in addition to its subscription." },
+        { step: "Step 4: Mathematical Crossover Revenue", math: "($29 Stan - $10 Beacons) ÷ 9% = $19 ÷ 0.09 = $211.11 / month", explanation: "Above $211.11/mo, Stan Store is guaranteed to be cheaper than Beacons VIP." },
+        { step: "Step 5: Creator Take-Home Advantage", math: "$201.40 (Beacons) - $85.40 (Stan) = $116.00/mo Saved (+$1,392/year)", explanation: "Stan Store puts $1,392 more into the creator's pocket every year." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Stan Store Creator Plan", rate2026: "$29/month + 0% fee", condition: "All digital products, coaching, courses, and booking" },
+      { feeType: "Stan Store Pro Plan", rate2026: "$99/month + 0% fee", condition: "Includes affiliate marketing, pixel tracking, and email flows" },
+      { feeType: "Beacons Free Plan", rate2026: "$0/month + 9.0% fee", condition: "Link-in-bio store with 9% transaction take-rate" },
+      { feeType: "Beacons VIP Plan", rate2026: "$10/month + 9.0% fee", condition: "Custom domain, premium analytics + 9% transaction fee" },
+      { feeType: "Stripe Processing (Both)", rate2026: "2.9% + $0.30", condition: "Standard direct gateway fee applied by both platforms" }
+    ],
+    tacticsList: [
+      { title: "Switch to Stan Store Once Monthly Sales Exceed $212", metricImpact: "Saves 9% of All Revenue Above $212", description: "Beacons' 9% fee eats massive profits as soon as you sell more than 5–6 items per month." },
+      { title: "Stay on Beacons Free When Just Starting (< $100/mo)", metricImpact: "Zero Fixed Monthly Overhead", description: "If you have not yet proven product-market fit or make fewer than 2 sales per month, Beacons' free plan avoids subscription commitments." },
+      { title: "Leverage Stan Store 1-Tap Checkout for Higher Conversion", metricImpact: "+15% Higher Mobile Checkout Completion", description: "Stan's integrated Apple Pay / Google Pay modal converts significantly better than multi-step external redirect links." }
+    ],
+    faqs: [
+      { question: "At what exact monthly revenue is Stan Store cheaper than Beacons?", answer: "If comparing Stan Store Creator ($29/mo) against Beacons VIP ($10/mo), the exact mathematical crossover point is $211.11 per month. If comparing against Beacons Free ($0/mo), the crossover point is $322.22 per month. If your store generates more than $212/month, Stan Store will save you money." },
+      { question: "Does Stan Store take any transaction fees?", answer: "No. Stan Store charges 0% transaction fees on all plans. You only pay standard Stripe processing fees (2.9% + $0.30)." },
+      { question: "Why does Beacons charge a 9% transaction fee?", answer: "Beacons keeps its upfront monthly subscription low ($0 to $10/mo) by monetizing through a 9% cut of all creator digital product sales." },
+      { question: "Do both platforms require a Stripe account?", answer: "Yes. Both Stan Store and Beacons integrate with your personal or business Stripe account to deposit funds directly into your bank account." },
+      { question: "Can I sell courses and calendar appointments on both?", answer: "Yes. Both platforms support digital downloads, subscription memberships, video courses, and 1-on-1 calendar appointment booking." }
+    ]
+  },
+
+  // 87. Skool vs Circle vs Kajabi Total Cost Calculator
+  {
+    slug: "skool-vs-kajabi-fee-calculator",
+    path: "/skool-vs-kajabi-fee-calculator",
+    title: "Skool vs Circle vs Kajabi Total Cost Calculator | SwiftKitHub",
+    metaDescription: "Compare Skool ($9/mo Hobby + 10% vs $99 Pro) vs Circle ($99 + 2%) vs Kajabi ($149 + 0%). Model true transaction fee drag, platform subscriptions, and annual net keep.",
+    h1: "Skool vs Circle vs Kajabi Total Community Cost Calculator",
+    subtitle: "Evaluate community & course platform pricing: Skool Hobby 10% vs Pro 2.9%, Circle transaction fees, and Kajabi zero-commission plans across member counts.",
+    targetKeyword: "skool vs kajabi fee calculator",
+    shortTitle: "Skool vs Kajabi vs Circle",
+    badge: "Community & Course Pricing • Skool 2026 Tiers • Transparent Math",
+    category: "commerce",
+    defaultInputs: {
+      memberCount: 50,
+      monthlyPricePerMember: 49.00,
+      skoolPlan: "hobby"
+    },
+    workedExample: {
+      sellingPrice: 49.00,
+      cogs: 0,
+      shipping: 0,
+      platformFeeLabel: "Skool Hobby ($9/mo + 10%) vs Skool Pro ($99/mo + 2.9%) vs Kajabi ($149/mo)",
+      platformFeeAmount: 254.00,
+      adSpend: 0,
+      grossProfitBeforeAds: 2196.00,
+      breakEvenRoas: 1.12,
+      netProfit: 2196.00,
+      netMargin: 89.63,
+      narrativeSteps: [
+        { step: "Step 1: Community MRR Calculation", math: "50 Members × $49.00/month = $2,450.00 Gross MRR", explanation: "Monthly recurring revenue from paid members." },
+        { step: "Step 2: Skool Hobby Cost ($9/mo + 10%)", math: "$9.00 Fixed + ($2,450 × 10% = $245.00) = $254.00 Total Cost ($2,196 Net Keep)", explanation: "Skool's entry plan takes a steep 10% fee on membership collections." },
+        { step: "Step 3: Skool Pro Cost ($99/mo + 2.9% & $0.30)", math: "$99.00 Fixed + ($2,450 × 2.9% + 50 × $0.30 = $86.05) = $185.05 Total Cost ($2,264.95 Net Keep)", explanation: "Upgrading to Skool Pro saves $68.95 per month at 50 members." },
+        { step: "Step 4: Kajabi Basic Cost ($149/mo + 0% Fee)", math: "$149.00 Fixed + Stripe ($86.05) = $235.05 Total Cost ($2,214.95 Net Keep)", explanation: "Kajabi charges zero platform transaction fees, only standard Stripe gateway costs." },
+        { step: "Step 5: Skool Hobby to Pro Crossover", math: "($99 - $9) ÷ (10% - 2.9%) = $90 ÷ 0.071 = $1,267.61 MRR (26 Members)", explanation: "Once your community earns more than $1,268/mo, always upgrade to Skool Pro." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Skool Hobby Plan", rate2026: "$9/month + 10.0% fee", condition: "1 community, includes payment gateway processing" },
+      { feeType: "Skool Pro Plan", rate2026: "$99/month + 2.9% & $0.30", condition: "1 community, unlimited courses, gamification, 2.9% processing" },
+      { feeType: "Circle Basic Plan", rate2026: "$99/month + 2.0% fee", condition: "+ Stripe processing fees (2.9% + $0.30)" },
+      { feeType: "Circle Professional Plan", rate2026: "$199/month + 1.0% fee", condition: "+ Stripe processing fees (2.9% + $0.30)" },
+      { feeType: "Kajabi Basic Plan", rate2026: "$149/month + 0.0% fee", condition: "0% platform fee, unlimited emails, full marketing funnel + Stripe" }
+    ],
+    tacticsList: [
+      { title: "Upgrade from Skool Hobby to Pro as soon as MRR hits $1,268", metricImpact: "Saves 7.1% on all incremental MRR", description: "At $1,268 MRR, the 7.1% fee difference between 10% and 2.9% exactly equals the $90 plan difference." },
+      { title: "Choose Kajabi if You Rely Heavily on Email Funnels & Upsells", metricImpact: "Replaces $150/mo in Separate Email Tools", description: "Kajabi includes native broadcast emails, automated sequences, and pipeline funnels that Skool and Circle lack." },
+      { title: "Use Skool for High Engagement & Gamified Churn Reduction", metricImpact: "+25% Higher Monthly Member Retention", description: "Skool's gamified leaderboards, points, and mobile app drive higher community stickiness." }
+    ],
+    faqs: [
+      { question: "What is Skool's new $9/month Hobby plan?", answer: "Skool introduced a $9/month Hobby tier designed for beginners launching their first group. In exchange for the low entry cost, Skool takes a 10% transaction fee on all membership payments." },
+      { question: "When should I upgrade from Skool Hobby to Skool Pro?", answer: "You should upgrade as soon as your monthly revenue reaches $1,268. Below $1,268, Hobby is cheaper; above $1,268, Skool Pro's lower 2.9% transaction fee saves you significant money." },
+      { question: "Does Kajabi charge any transaction fees?", answer: "No. Kajabi charges 0% platform transaction fees across all plans. You only pay standard payment processor fees (typically Stripe at 2.9% + $0.30)." },
+      { question: "How does Circle compare on total cost?", answer: "Circle charges a monthly subscription ($99 to $199/mo) PLUS a platform transaction fee (1% to 2%) PLUS standard Stripe fees (2.9% + $0.30), making it more expensive than Skool Pro at medium revenue tiers." },
+      { question: "Which platform is best for course creators with existing audiences?", answer: "If you have over 100 members and require advanced sales funnels, checkout bumps, and affiliate tracking, Kajabi delivers the lowest total percentage take-rate. If community conversation and gamification drive your value, Skool Pro is the community leader." }
+    ]
+  },
+
+  // 88. Amazon FBA 2026 Low-Inventory & Inbound Placement Calculator
+  {
+    slug: "amazon-fba-low-inventory-fee-calculator",
+    path: "/amazon-fba-low-inventory-fee-calculator",
+    title: "Amazon FBA 2026 Low-Inventory & Inbound Placement Calculator | SwiftKitHub",
+    metaDescription: "Calculate Amazon FBA 2026 low-inventory-level fee penalties (< 28 days of supply) and inbound placement split costs across standard and bulky size tiers.",
+    h1: "Amazon FBA 2026 Low-Inventory & Inbound Placement Fee Calculator",
+    subtitle: "Model Amazon's 2026 fee changes: sub-28 day low inventory surcharges, minimal vs. optimized inbound split placement costs, and margin erosion per unit.",
+    targetKeyword: "amazon fba low inventory level fee calculator 2026",
+    shortTitle: "Amazon FBA 2026 Fee Calculator",
+    badge: "Official Amazon 2026 Fee Schedule • Inbound Placement • No Signup",
+    category: "commerce",
+    defaultInputs: {
+      monthlyUnitsSold: 500,
+      sizeTier: "large_standard_under_3lb",
+      daysOfSupplyBracket: "under_14",
+      inboundStrategy: "minimal_single",
+      productPrice: 29.99,
+      standardFbaFee: 3.75
+    },
+    workedExample: {
+      sellingPrice: 29.99,
+      cogs: 8.00,
+      shipping: 0,
+      platformFeeLabel: "Low-Inventory Penalty ($0.97) + Minimal Inbound Split ($0.42)",
+      platformFeeAmount: 5.14,
+      adSpend: 0,
+      grossProfitBeforeAds: 16.85,
+      breakEvenRoas: 1.78,
+      netProfit: 16.85,
+      netMargin: 56.19,
+      narrativeSteps: [
+        { step: "Step 1: Historical Days of Supply Audit", math: "< 14 Days Historical Supply (Severe Penalty Tier)", explanation: "Amazon penalizes products when historical inventory relative to sales velocity drops below 28 days." },
+        { step: "Step 2: Low-Inventory-Level Fee Penalty", math: "$0.97 per Unit (Large Standard 1.5–3 lb)", explanation: "Direct per-unit surcharge applied upon shipment to the buyer." },
+        { step: "Step 3: Inbound Placement Service Fee", math: "$0.42 per Unit (Minimal Shipment Splits / Single Destination)", explanation: "Fee charged when seller directs inventory to a single inbound fulfillment center." },
+        { step: "Step 4: Total 2026 Fee Surcharge Drag", math: "$0.97 Low Inventory + $0.42 Inbound Placement = $1.39 / Unit", explanation: "Additional fee drag eroding 464 basis points (4.64%) of net profit margin." },
+        { step: "Step 5: Monthly Financial Impact", math: "500 Monthly Units × $1.39 = $695.00/month ($8,340.00/year Lost)", explanation: "Maintaining 35+ days of supply and enabling optimized splits completely eliminates this $8,340 fee." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Low-Inventory Fee: Under 14 Days", rate2026: "$0.89 – $1.11 / unit", condition: "Severe penalty applied to small/large standard items" },
+      { feeType: "Low-Inventory Fee: 14 to 20 Days", rate2026: "$0.63 – $0.78 / unit", condition: "Moderate penalty bracket" },
+      { feeType: "Low-Inventory Fee: 21 to 27 Days", rate2026: "$0.32 – $0.41 / unit", condition: "Minor penalty bracket" },
+      { feeType: "Low-Inventory Fee: 28+ Days", rate2026: "$0.00 (Exempt)", condition: "Healthy inventory ratio — zero surcharge" },
+      { feeType: "Inbound Placement: Amazon-Optimized", rate2026: "$0.00 / unit", condition: "Seller splits shipment to 4+ locations across the US" },
+      { feeType: "Inbound Placement: Minimal Split", rate2026: "$0.21 – $0.68 / unit", condition: "Seller ships to a single inbound location (up to $2.16 for bulky)" }
+    ],
+    tacticsList: [
+      { title: "Maintain Minimum 35 Days of Supply Buffer in FBA", metricImpact: "Eliminates $0.32–$1.11 per Unit in Fees", description: "Calculate your historical 30-day and 90-day supply ratio weekly to ensure stock levels never drop below the 28-day penalty threshold." },
+      { title: "Select Amazon-Optimized Inbound Splits for Standard Shipments", metricImpact: "Saves $0.21–$0.68 per Unit", description: "Let Amazon split your inbound cartons across 4+ national fulfillment centers to qualify for $0 inbound placement fees." },
+      { title: "Use US 3PL Buffer Warehousing for Quick Pallet Inbounding", metricImpact: "Prevents Stockout Penalty Spikes", description: "Stage excess inventory at an affordable domestic 3PL and drip-feed weekly shipments into Amazon FBA within 48 hours." }
+    ],
+    faqs: [
+      { question: "What is Amazon's Low-Inventory-Level Fee?", answer: "Amazon charges a low-inventory-level fee on standard-size products when a seller's historical inventory levels relative to customer demand fall below 28 days of supply across both short-term (last 30 days) and long-term (last 90 days) windows." },
+      { question: "How can sellers avoid the low-inventory-level fee completely?", answer: "You are 100% exempt from the fee if you maintain at least 28 days of supply. Additionally, new FBA sellers, new-to-FBA parent ASINs (for the first 180 days), and items enrolled in Amazon Warehousing & Distribution (AWD) are exempt." },
+      { question: "What is the Inbound Placement Service Fee?", answer: "The Inbound Placement Service fee reflects Amazon's cost of distributing inventory closer to customers. If you choose to send your shipment to a single destination (Minimal Split), Amazon charges $0.21 to $0.68+ per unit. If you split your shipment across 4+ locations (Amazon-Optimized), the fee is $0." },
+      { question: "When are low-inventory fees charged?", answer: "The fee is charged per unit shipped to customers when both your short-term (30-day) and long-term (90-day) historical days of supply are below 28 days." },
+      { question: "Does Amazon AWD eliminate inbound placement fees?", answer: "Yes. Inbounding bulk inventory through Amazon Warehousing & Distribution (AWD) waives inbound placement service fees and helps maintain automatic FBA auto-replenishment without low-inventory penalties." }
+    ]
+  },
+
+  // 89. Temu Local Seller (US & UK) Profit & VAT Calculator
+  {
+    slug: "temu-local-seller-profit-calculator",
+    path: "/temu-local-seller-profit-calculator",
+    title: "Temu Local Seller (US & UK) Profit & VAT Calculator | SwiftKitHub",
+    metaDescription: "Calculate Temu local warehouse seller profits: UK 20% import VAT rules, HMRC compliance, US 3PL fulfillment costs, marketplace commission, and Amazon price ceilings.",
+    h1: "Temu Local Seller (US & UK) Profit & VAT Calculator",
+    subtitle: "Model local inventory economics on Temu: import duties, UK HMRC VAT calculation, domestic warehouse pick & pack, platform commission, and Amazon price-match margins.",
+    targetKeyword: "temu local seller fee calculator",
+    shortTitle: "Temu Local Seller Calculator",
+    badge: "Temu Local Warehouse • UK VAT & US 3PL • 2026 Compliance",
+    category: "commerce",
+    defaultInputs: {
+      region: "UK",
+      sellingPrice: 22.00,
+      factoryCogs: 5.00,
+      bulkFreightPerUnit: 1.20,
+      dutyRatePercent: 6.5,
+      isUkVatRegistered: false,
+      domesticFulfillmentCost: 3.50,
+      temuCommissionPercent: 5.0,
+      amazonPriceCeiling: 28.00
+    },
+    workedExample: {
+      sellingPrice: 22.00,
+      cogs: 5.00,
+      shipping: 3.50,
+      platformFeeLabel: "5% Temu Fee (£1.10) + 20% Import VAT (£1.31) + Duty (£0.33)",
+      platformFeeAmount: 2.74,
+      adSpend: 0,
+      grossProfitBeforeAds: 9.56,
+      breakEvenRoas: 2.30,
+      netProfit: 9.56,
+      netMargin: 43.45,
+      narrativeSteps: [
+        { step: "Step 1: Landed Customs Cost", math: "£5.00 COGS + £1.20 Freight + (£5 × 6.5% Duty = £0.33) = £6.53 to Warehouse", explanation: "Landed cost to clear customs into the domestic UK warehouse." },
+        { step: "Step 2: UK Import VAT Assessment", math: "20% on (£5.00 + £1.20 + £0.33) = £1.31 Import VAT", explanation: "Under HMRC rules, import VAT applies to the full landed customs value (goods + freight + duty)." },
+        { step: "Step 3: Domestic 3PL Pick & Pack", math: "£3.50 Local Warehouse Fulfillment", explanation: "Domestic courier fulfillment delivering parcels in 2–4 business days." },
+        { step: "Step 4: Temu Local Platform Cut", math: "£22.00 × 5.0% = £1.10 Platform Commission", explanation: "Temu's reduced commission for verified local warehouse merchants." },
+        { step: "Step 5: Net Profit & Amazon Price-Match Margin", math: "£22.00 - £6.53 - £1.31 - £3.50 - £1.10 = £9.56 Net Profit (43.45% Margin)", explanation: "Item sells at £22.00 (£6.00 below Amazon's £28.00 listing) while securing £9.56 cash profit." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Temu Local Seller Commission", rate2026: "2.0% – 5.0% introductory", condition: "Verified local warehouse merchants with domestic tracking" },
+      { feeType: "Temu Cross-Border Commission", rate2026: "0.0% (Wholesale Take)", condition: "Cross-border suppliers selling under full consignment model" },
+      { feeType: "UK Import VAT", rate2026: "20.0% standard", condition: "Calculated on customs value + freight + customs duty" },
+      { feeType: "HMRC Digital Platform Reporting", rate2026: "Mandatory compliance", condition: "Temu reports gross merchant earnings directly to HMRC" },
+      { feeType: "US Local 3PL Pick & Pack", rate2026: "$3.50 – $6.50 / parcel", condition: "Standard USPS Ground Advantage / domestic courier rates" }
+    ],
+    tacticsList: [
+      { title: "Register for UK VAT to Reclaim Import VAT on Landed Goods", metricImpact: "Recovers 20% on Landed Cost (£1.31/unit)", description: "VAT-registered businesses can treat import VAT as input tax on their quarterly VAT return, drastically improving profit margins." },
+      { title: "Price Items 15%–25% Below Amazon to Trigger Temu Algorithm Boost", metricImpact: "+300% Higher Organic Search Impressions", description: "Temu's recommendation engine aggressively favors local SKUs that undercut identical Amazon Prime listings." },
+      { title: "Maintain 98%+ On-Time Tracking Dispatch within 48 Hours", metricImpact: "Avoids £1.50 Late Dispatch Penalties", description: "Temu enforces strict local fulfillment SLAs; partner with 3PLs that support same-day order processing." }
+    ],
+    faqs: [
+      { question: "What is Temu's Local-to-Local (Semi-Managed) seller program?", answer: "Temu's local seller model allows US, UK, and European merchants with inventory already stocked in domestic warehouses to sell directly to local consumers, providing 2 to 5-day delivery times compared to 10–14 days for cross-border shipments." },
+      { question: "How does UK Import VAT work for Temu local sellers?", answer: "When importing commercial inventory into a UK warehouse, sellers must pay customs duty plus 20% UK import VAT on the total landed value (goods + freight + duty). VAT-registered businesses can reclaim this on their VAT returns." },
+      { question: "What commission does Temu charge local warehouse sellers?", answer: "Temu currently charges a low introductory commission of 2% to 5% for local sellers to attract merchant inventory, significantly lower than Amazon's standard 15% referral fee." },
+      { question: "What are the UK HMRC Digital Platform Reporting rules for Temu sellers?", answer: "Under HMRC rules implemented in 2024–2026, digital platforms including Temu, eBay, and Etsy must report sellers' annual income and transaction counts directly to the tax authority." },
+      { question: "How does Temu's price-matching policy affect local margins?", answer: "Temu's crawler regularly checks competitor prices on Amazon and Walmart. To win buy box exposure, local sellers are expected to price competitively while leveraging lower platform commissions to maintain strong net margins." }
+    ]
+  },
+
+  // 90. Whatnot Live Stream Break-Even & Category Fee Calculator
+  {
+    slug: "whatnot-fee-calculator",
+    path: "/whatnot-fee-calculator",
+    title: "Whatnot Live Stream Fee & Break-Even Calculator 2026 | SwiftKitHub",
+    metaDescription: "Calculate 2026 Whatnot live stream seller fees: category commissions (8% standard, 5% electronics, 4% coins, $1500 cap), payment processing, and giveaway shipping drag.",
+    h1: "Whatnot Live Stream Fee & Break-Even Calculator",
+    subtitle: "Official 2026 Whatnot fee schedule: category rates, high-value fee caps over $1,500, stream giveaway cost allocation, and minimum auction break-even start bids.",
+    targetKeyword: "whatnot fee calculator 2026",
+    shortTitle: "Whatnot Live Fee Calculator",
+    badge: "Whatnot Live Selling • Category Fee Schedules • Giveaway Math",
+    category: "commerce",
+    defaultInputs: {
+      category: "standard",
+      sellingPrice: 40.00,
+      itemCogs: 15.00,
+      shippingMode: "buyer_paid",
+      sellerShippingCost: 0,
+      giveawaysCount: 3,
+      giveawayItemCost: 5.00,
+      giveawayShippingCost: 4.00,
+      totalLotsSoldInStream: 25
+    },
+    workedExample: {
+      sellingPrice: 40.00,
+      cogs: 15.00,
+      shipping: 0,
+      platformFeeLabel: "8% Whatnot Commission ($3.20) + 2.9% & $0.30 Processing ($1.46)",
+      platformFeeAmount: 4.66,
+      adSpend: 0,
+      grossProfitBeforeAds: 20.34,
+      breakEvenRoas: 1.97,
+      netProfit: 19.26,
+      netMargin: 48.15,
+      narrativeSteps: [
+        { step: "Step 1: Winning Bid / Item Price", math: "$40.00 Auction Closing Bid", explanation: "Final accepted auction bid on the live stream." },
+        { step: "Step 2: Category Commission", math: "$40.00 × 8.0% Standard Category = $3.20 Commission", explanation: "Whatnot commission rate for standard categories (vintage, collectibles, trading cards)." },
+        { step: "Step 3: Payment Processing Fee", math: "($40.00 × 2.9%) + $0.30 = $1.46 Processing", explanation: "Standard payment gateway fee applied to item subtotal." },
+        { step: "Step 4: Stream Giveaway Drag Allocation", math: "3 Giveaways × ($5 Item + $4 Shipping) = $27.00 ÷ 25 Sales = $1.08 / Sale", explanation: "Marketing drag of stream viewer giveaways amortized across paying customer lots." },
+        { step: "Step 5: Final Net Profit & Break-Even Bid", math: "$40.00 - $15.00 COGS - $4.66 Fees - $1.08 Giveaways = $19.26 Profit ($18.38 Break-Even Bid)", explanation: "Net take-home profit is $19.26 per lot (48.15% margin); minimum auction start bid is $18.38." }
+      ]
+    },
+    feeScheduleTable: [
+      { feeType: "Standard Categories Commission", rate2026: "8.0% flat", condition: "Trading cards, vintage apparel, collectibles, toys" },
+      { feeType: "Electronics & Refurbished", rate2026: "5.0% flat", condition: "Consumer electronics, computers, smartphones" },
+      { feeType: "Coins & Bullion Commission", rate2026: "4.0% flat", condition: "Numismatics, gold, silver bullion, certified currency" },
+      { feeType: "High-Value Transaction Cap", rate2026: "1.0% on portion > $1,500", condition: "Standard category rate on first $1,500; 1% on remaining balance" },
+      { feeType: "Payment Processing Fee", rate2026: "2.9% + $0.30", condition: "Applied to total transaction amount" }
+    ],
+    tacticsList: [
+      { title: "Set Sudden-Death Auction Start Bids Above Your Break-Even Floor", metricImpact: "Prevents Losses on Low-Viewer Streams", description: "Use the calculator's break-even auction start bid ($18.38 in this example) rather than starting auctions at $1 when viewer count is under 30." },
+      { title: "Cap Free Stream Giveaways to 1 Per 10 Completed Sales", metricImpact: "Saves $2.00–$4.00 per Sold Order", description: "Giveaways boost stream retention and algorithmic bookmarking, but seller-paid shipping quickly eats profits if given away too frequently." },
+      { title: "Take Advantage of the $1,500 High-Value 1% Fee Tier", metricImpact: "Saves up to $105 on a $3,000 Sale", description: "On a $3,000 grail card or luxury bag, fees are 8% on the first $1,500 ($120) and just 1% on the second $1,500 ($15), saving $105." }
+    ],
+    faqs: [
+      { question: "What fees does Whatnot charge sellers in 2026?", answer: "Whatnot charges an 8.0% commission for standard categories (trading cards, collectibles, apparel), 5.0% for electronics, and 4.0% for coins & bullion. In addition, payment processing is 2.9% + $0.30 per transaction." },
+      { question: "How does Whatnot's high-value fee cap work?", answer: "For sales over $1,500, Whatnot charges the standard category rate (e.g. 8%) on the first $1,500, but drops its commission to just 1.0% on any amount exceeding $1,500." },
+      { question: "Who pays for shipping on Whatnot?", answer: "By default, buyers pay for shipping using Whatnot's discounted USPS/courier shipping labels. However, sellers can choose to offer free or subsidized shipping, which is deducted from their payout." },
+      { question: "How do stream giveaways affect seller profitability?", answer: "When you run a giveaway on Whatnot, the seller pays for both the item COGS and the full shipping cost of delivering the prize to the winner. This marketing expense must be factored into your per-item break-even economics." },
+      { question: "What is the minimum recommended auction starting bid?", answer: "To prevent selling at a net loss during slow live streams, calculate your break-even start bid: (Item COGS + Seller Shipping + Giveaway Drag + $0.30) ÷ (1 - Commission% - 2.9%). Never start at $1 unless you have high active bidder density." }
+    ]
+  },
+
+  // 85. In-Browser WebGPU Background Remover & Product Cutout Studio
+  {
+    slug: "background-remover",
+    path: "/background-remover",
+    title: "In-Browser WebGPU Background Remover & Product Cutout Studio — 100% Private (0 KB Uploaded)",
+    metaDescription: "Remove image backgrounds locally in your browser with WebGPU & WASM. Batch drop 50 e-commerce photos, export transparent PNGs or pure white #FFFFFF Amazon/Shopify canvas with zero server uploads.",
+    h1: "In-Browser WebGPU Background Remover & Product Cutout Studio",
+    subtitle: "100% Client-Side Neural Segmentation — Amazon White Canvas, Transparent PNG, and Bulk 50-Photo ZIP Export (0 KB Uploaded to Cloud).",
+    targetKeyword: "webgpu background remover product cutout studio",
+    shortTitle: "Background Remover Studio",
+    badge: "WebGPU Local AI • Amazon White #FFF • 0 KB Uploaded",
+    category: "commerce",
+    defaultInputs: {},
+    faqs: [
+      { question: "How does WebGPU background removal work in the browser?", answer: "The neural segmentation model executes directly on your device graphics chip (GPU) using the WebGPU hardware API and multi-threaded WebAssembly. Your photos are never uploaded to any cloud server." },
+      { question: "Can I batch process 50 product photos at once?", answer: "Yes! You can drop up to 50 product images into the batch queue. The studio isolates the foreground subject, applies Amazon pure white #FFFFFF canvas or transparent PNGs, and packages all cutouts into a single ZIP file." },
+      { question: "Does this comply with Amazon's 85% frame filling rule?", answer: "Yes, our studio includes a built-in margin padding slider that centers and scales your product silhouette to occupy 85%–90% of the canvas, ensuring complete Amazon and Google Shopping merchant feed compliance." }
+    ]
+  },
+
+  // 86. 100% Local Whisper Audio/Video Transcriber & Subtitle Generator
+  {
+    slug: "whisper-transcriber",
+    path: "/whisper-transcriber",
+    title: "100% Local Whisper Transcriber & Subtitle (.SRT) Generator — Private Audio AI (0 KB Uploaded)",
+    metaDescription: "Transcribe audio and video locally in your browser with WebAssembly Whisper. Generate word-level .SRT & .VTT subtitle captions and viral TikTok style captions with 0 KB uploaded to cloud servers.",
+    h1: "100% Local Whisper Audio/Video Transcriber & Subtitle Generator",
+    subtitle: "In-Browser Speech Recognition — Free .SRT & .VTT Captions with Word-Level Timestamps (0 KB Uploaded to Cloud).",
+    targetKeyword: "local whisper audio video transcriber srt generator",
+    shortTitle: "Whisper Transcriber & Subtitles",
+    badge: "100% Private WASM • Word-Level .SRT • 0 KB Uploaded",
+    category: "guide",
+    defaultInputs: {},
+    faqs: [
+      { question: "How does 100% in-browser speech recognition work?", answer: "Audio files are decoded in-browser using the Web Audio API and processed via client-side WebAssembly models. Confidential interviews, podcasts, and video footage never touch third-party servers." },
+      { question: "What subtitle formats are supported?", answer: "You can download industry-standard .SRT (SubRip) subtitle files, .VTT (WebVTT) for HTML5 video, or plain text transcripts with millisecond-aligned timestamps." },
+      { question: "Can I preview viral TikTok and Reels caption styling?", answer: "Yes! Our studio includes a synchronized video player with live caption preview supporting viral yellow bold text, background pills, and classic Netflix subtitles." }
+    ]
+  },
+
+  // 87. Client-Side PDF Redaction & Metadata Sanitizer (True Binary Scrubbing)
+  {
+    slug: "pdf-redaction-metadata-sanitizer",
+    path: "/pdf-redaction-metadata-sanitizer",
+    title: "Client-Side PDF Redaction & Metadata Sanitizer — True Binary Scrubbing (0 KB Uploaded)",
+    metaDescription: "True client-side PDF sanitizer and redaction tool. Rasterizes pages to destroy underlying text layers and completely purges hidden XMP, Author, GPS, and C2PA metadata before legal filing.",
+    h1: "Client-Side PDF Redaction & Metadata Sanitizer (True Binary Scrubbing)",
+    subtitle: "100% In-Browser Cryptographic Text Flattening & Metadata Purge (0 KB Uploaded to Cloud Servers).",
+    targetKeyword: "client side pdf redaction metadata sanitizer binary scrubbing",
+    shortTitle: "PDF Redaction & Sanitizer",
+    badge: "True Binary Flattening • XMP & C2PA Purge • 0 KB Uploaded",
+    category: "guide",
+    defaultInputs: {},
+    faqs: [
+      { question: "Why do standard black rectangle PDF redactions fail?", answer: "Most PDF editors only draw a black rectangle object over the text without removing the underlying vector text stream. Anyone can select, copy-paste, or inspect the text beneath. SwiftKitHub rasterizes the page to a high-DPI canvas, physically destroying the text layer in the binary." },
+      { question: "What hidden metadata is stripped during sanitization?", answer: "All Document Info dictionaries (Author, Title, Producer, Creation Date), XMP XML packets, camera EXIF, GPS location tags, and C2PA provenance credentials are completely purged." },
+      { question: "Is this compliant for legal court filings and NDAs?", answer: "Yes. By eliminating both the underlying text stream and metadata headers, the exported PDF complies with Federal Rule of Civil Procedure 5.2 and HIPAA privacy standards." }
+    ]
+  },
+
+  // 88. Interactive Thermal Label & Barcode Batch Studio (ZPL to PDF/PNG)
+  {
+    slug: "thermal-label-barcode-studio",
+    path: "/thermal-label-barcode-studio",
+    title: "Interactive Thermal Label & Barcode Batch Studio — ZPL to PDF/PNG & FNSKU (0 KB Uploaded)",
+    metaDescription: "Zebra ZPL thermal label emulator and bulk Amazon FNSKU / UPC barcode sheet generator. Preview 4x6 labels at 203/300 DPI and print Avery 5160 30-up sheets in browser with zero drivers.",
+    h1: "Interactive Thermal Label & Barcode Batch Studio (ZPL to PDF/PNG)",
+    subtitle: "100% In-Browser Zebra ZPL Emulator & Amazon FNSKU 30-Up Label Generator (0 KB Uploaded to Cloud).",
+    targetKeyword: "thermal label barcode batch studio zpl to pdf fnsku",
+    shortTitle: "Thermal Label & Barcode Studio",
+    badge: "Zebra ZPL Emulator • Avery 5160 30-Up • 0 KB Uploaded",
+    category: "commerce",
+    defaultInputs: {},
+    faqs: [
+      { question: "What is Zebra ZPL and why preview it in the browser?", answer: "ZPL (Zebra Programming Language) is the raw code stream generated by Amazon, UPS, and TikTok Shop for thermal printers. Our tool emulates the Zebra engine directly in your browser without requiring desktop drivers." },
+      { question: "Can I print Amazon FNSKU barcodes on Avery 5160 sheets?", answer: "Yes! Our Bulk Barcode Studio formats your inventory SKUs into standard 30-up (3 columns by 10 rows on US Letter) print-ready PDFs with Code 128 barcodes and condition tags." },
+      { question: "What printer resolutions are supported?", answer: "You can toggle between 203 DPI (8 dpmm) standard shipping density and 300 DPI (12 dpmm) high-precision thermal density for 4x6 labels and continuous rolls." }
+    ]
+  },
+
+  // 89. TikTok Safe Zone Checker
+  {
+    slug: "tiktok-safe-zone-checker",
+    path: "/tiktok-safe-zone-checker",
+    title: "TikTok Safe Zone Checker 2026 — 9:16 Video & Ad UI Overlay Preview (0 KB Uploaded)",
+    metaDescription: "Test TikTok 9:16 vertical videos against exact 2026 UI overlay masks. Check right-rail button clearance and bottom caption margins with zero video uploads to protect unreleased ad campaigns.",
+    h1: "TikTok Safe Zone Checker 2026 — 9:16 UI Overlay Preview",
+    subtitle: "Ensure Headlines, Subtitles & Logos Aren't Obscured by TikTok Likes, Comments, or Audio Discs.",
+    targetKeyword: "tiktok safe zone checker 9 16 video overlay",
+    shortTitle: "TikTok Safe Zone Checker",
+    badge: "TikTok 2026 UI Mask • 9:16 Vertical • 0 KB Uploaded",
+    category: "guide",
+    defaultInputs: {},
+    faqs: [
+      { question: "What are the exact safe zone dimensions for TikTok in 2026?", answer: "TikTok videos are 1080 × 1920 px (9:16). The safe zone excludes the top 120px (navigation header), the bottom 380px (caption, username, audio title), and the right 140px (like, comment, bookmark, share buttons)." },
+      { question: "Why do TikTok ads fail review if text is outside the safe zone?", answer: "TikTok's ad review algorithms flag or penalize creatives where text overlays clash with native interface buttons, resulting in lower CTR and higher CPMs." },
+      { question: "Is my video uploaded to any server?", answer: "No. All video rendering and overlay testing takes place 100% locally in your browser memory." }
+    ]
+  },
+
+  // 90. Instagram Reels Safe Zone Checker
+  {
+    slug: "instagram-reels-safe-zone-checker",
+    path: "/instagram-reels-safe-zone-checker",
+    title: "Instagram Reels Safe Zone Checker 2026 — 9:16 UI Overlay & Safe Margin Preview (0 KB Uploaded)",
+    metaDescription: "Preview Instagram Reels and Stories 9:16 videos with exact 2026 UI overlays. Test 4:5 feed crop boundaries, audio attribution pills, and like/comment clearances with zero cloud uploads.",
+    h1: "Instagram Reels Safe Zone Checker 2026 — 9:16 UI Overlay Preview",
+    subtitle: "Check 4:5 Feed Crop Margins & Ensure Clear Visibility Above Reels Audio Pills & Like Buttons.",
+    targetKeyword: "instagram reels safe zone checker 9 16 margin",
+    shortTitle: "Reels Safe Zone Checker",
+    badge: "Reels 2026 UI Mask • 4:5 Feed Crop • 0 KB Uploaded",
+    category: "guide",
+    defaultInputs: {},
+    faqs: [
+      { question: "What is the 4:5 feed crop rule on Instagram Reels?", answer: "While Reels are 9:16 full-screen, they are cropped to 4:5 (1080 × 1350 px) in the home feed. Keeping critical copy inside the center safe box ensures headlines are never cut off." },
+      { question: "What margins should I leave at the bottom of Instagram Reels?", answer: "Leave at least 360px clearance at the bottom for the creator profile, follow button, caption lines, and audio attribution tag." },
+      { question: "Does this tool work for Instagram Stories?", answer: "Yes, you can toggle between Stories and Reels UI masks to verify clearance across both Meta surfaces." }
+    ]
+  },
+
+  // 91. YouTube Shorts Safe Zone Checker
+  {
+    slug: "youtube-shorts-safe-zone-checker",
+    path: "/youtube-shorts-safe-zone-checker",
+    title: "YouTube Shorts Safe Zone Checker 2026 — 9:16 Overlay Grid & Title Safe Area (0 KB Uploaded)",
+    metaDescription: "Check YouTube Shorts 9:16 vertical video safe zones. Ensure channel subscribe pills and right-rail thumbs/remix buttons don't clip critical subtitles or titles. 100% private in-browser preview.",
+    h1: "YouTube Shorts Safe Zone Checker 2026 — 9:16 Overlay Grid",
+    subtitle: "Prevent Right-Rail Thumbs Up, Remix Buttons, and Subscribe Pills from Covering Your Captions.",
+    targetKeyword: "youtube shorts safe zone checker 9 16 overlay",
+    shortTitle: "YouTube Shorts Safe Zone",
+    badge: "YouTube Shorts 2026 UI • Subscribe Safe Area • 0 KB Uploaded",
+    category: "guide",
+    defaultInputs: {},
+    faqs: [
+      { question: "What are the safe zone exclusions for YouTube Shorts?", answer: "YouTube Shorts excludes the bottom 340px (video title, channel handle, Subscribe button) and the right 145px (like, dislike, comment, share, remix icons)." },
+      { question: "Where should subtitles be placed in YouTube Shorts?", answer: "Position subtitles in the center vertical third (between 600px and 1200px from the top) to avoid overlap with interface controls." }
+    ]
+  },
+
+  // 92. Meta Ads 9:16 Safe Zone Preview
+  {
+    slug: "meta-ads-9x16-safe-zone-preview",
+    path: "/meta-ads-9x16-safe-zone-preview",
+    title: "Meta Ads 9:16 Safe Zone Preview — Stories & Reels Ad Text Clear Zones (0 KB Uploaded)",
+    metaDescription: "Preview Facebook & Instagram Stories and Reels ad safe zones. Verify Sponsored header buffers and bottom CTA pill clearances before launching paid Meta ad campaigns. 100% private.",
+    h1: "Meta Ads 9:16 Safe Zone Preview — Stories & Reels Ad Text Clear Zones",
+    subtitle: "Guarantee Unobscured Ad Copy Above 'Shop Now' CTA Pills and Below 'Sponsored' Header Tags.",
+    targetKeyword: "meta ads 9 16 safe zone preview reels stories",
+    shortTitle: "Meta Ads 9:16 Safe Zone",
+    badge: "Meta Ads 2026 Standard • Sponsored & CTA Buffer • 0 KB Uploaded",
+    category: "guide",
+    defaultInputs: {},
+    faqs: [
+      { question: "Why do Meta 9:16 vertical ads require special safe margins?", answer: "Meta overlays the account header and 'Sponsored' disclosure in the top 250px and anchors a high-contrast Call-To-Action button (Shop Now, Learn More) across the bottom 380px." },
+      { question: "How does safe zone compliance affect Meta ad CPM and ROAS?", answer: "Ads with clean text placement achieve higher click-through rates (CTR) and higher creative quality rankings in Meta's auction, driving down CPM and CAC." }
+    ]
+  },
+
+  // 93. C2PA & AI Content Credentials Inspector & Stripper
+  {
+    slug: "c2pa-ai-credentials-inspector",
+    path: "/c2pa-ai-credentials-inspector",
+    title: "C2PA Viewer & AI Metadata Stripper Online — 100% Client-Side Content Credentials | SwiftKitHub",
+    metaDescription: "Inspect C2PA cryptographic manifests, verify AI generation claims from OpenAI DALL-E, Midjourney, and Adobe Firefly, check Do Not Train flags, and strip C2PA metadata locally with zero server uploads.",
+    h1: "C2PA Viewer & AI Content Credentials Inspector & Stripper",
+    subtitle: "Verify Generative AI Provenance Claims, Assertions, and Cryptographically Strip Metadata Locally in Your Browser.",
+    targetKeyword: "c2pa viewer online remove c2pa metadata",
+    shortTitle: "C2PA & AI Credentials",
+    badge: "C2PA JUMBF Manifest • AI Provenance • 100% In-Browser Stripper",
+    category: "guide",
+    defaultInputs: {},
+    faqs: [
+      { question: "What is C2PA and how does it detect AI-generated content?", answer: "C2PA embeds cryptographic manifests inside image files (JUMBF boxes). It signs assertions detailing creation tools, such as OpenAI DALL-E or Adobe Firefly, allowing social platforms to auto-label media as 'Made with AI'." },
+      { question: "Can I remove C2PA and EXIF metadata without uploading my images?", answer: "Yes! SwiftKitHub sanitizes images entirely inside your browser's local HTML5 canvas, creating clean pixels with zero bytes ever transmitted to a remote server." },
+      { question: "What is the Do-Not-Train assertion?", answer: "It is a standardized C2PA claim expressing the creator's explicit opt-out from AI model training and data mining under EU AI Act regulations." }
+    ]
+  },
+
+  // 94. TikTok, Reels & Shorts UI Safe-Zone Video Overlay Tester
+  {
+    slug: "tiktok-reels-safe-zone-checker",
+    path: "/tiktok-reels-safe-zone-checker",
+    title: "TikTok & Reels Safe Zone Checker 2026 — Video UI Overlay & Collision Tester | SwiftKitHub",
+    metaDescription: "Test vertical 9:16 videos and graphics against pixel-accurate UI safe zones for TikTok FYP, Spark Ads, Instagram Reels, and YouTube Shorts. Check right-rail action icon and caption clear zones.",
+    h1: "TikTok, Reels & Shorts Video UI Safe-Zone Checker",
+    subtitle: "Preview 9:16 Video Creatives Under Pixel-Accurate TikTok, Instagram Reels, and YouTube Shorts UI Overlays.",
+    targetKeyword: "tiktok safe zone checker reels safe zone preview",
+    shortTitle: "TikTok & Reels Safe Zone",
+    badge: "TikTok & Reels 2026 • Interactive Collision Alert • 0 KB Uploaded",
+    category: "guide",
+    defaultInputs: {},
+    faqs: [
+      { question: "What areas of a 9:16 video are covered by TikTok UI?", answer: "The right-hand 220px (action buttons: like, comment, bookmark, share, music disc) and the bottom 340px (username, text caption, rotating audio ticker) cover video content on TikTok." },
+      { question: "How does this tool detect CTA and text collisions?", answer: "You can drag or position custom test headlines; the tool checks bounding-box intersections with danger zones and alerts you if text overlaps buttons or captions." },
+      { question: "Can I export video frames with the overlay applied?", answer: "Yes, you can take instant high-resolution PNG snapshots of any video frame with or without the UI guides for client approval." }
+    ]
+  },
+
+  // 95. WhatsApp Chat Export .txt & .zip Local Reader + PDF Exporter
+  {
+    slug: "whatsapp-chat-viewer-pdf-export",
+    path: "/whatsapp-chat-viewer-pdf-export",
+    title: "WhatsApp Chat Viewer & PDF Exporter Online — 0 Bytes Uploaded Private Reader | SwiftKitHub",
+    metaDescription: "View exported WhatsApp .txt and .zip chats locally in your browser. Render authentic chat bubbles, view embedded photos, search messages, analyze participant stats, and export court-ready legal PDFs.",
+    h1: "WhatsApp Chat Export Reader & Legal PDF Exporter",
+    subtitle: "Air-Gapped In-Browser WhatsApp Chat Viewer with Image Attachment Extraction & Certified PDF Export.",
+    targetKeyword: "whatsapp chat viewer online export whatsapp chat to pdf",
+    shortTitle: "WhatsApp Chat Reader",
+    badge: "0 Bytes Uploaded • ZIP Media Extractor • Court-Ready PDF",
+    category: "guide",
+    defaultInputs: {},
+    faqs: [
+      { question: "Are my private chat conversations sent to any server?", answer: "No. All text parsing and media zip extraction execute strictly inside your local browser memory using client-side JSZip. Nothing is uploaded or logged." },
+      { question: "Can I submit the generated PDF for visa applications and legal disputes?", answer: "Yes! The tool generates structured printable reports with participant identification, chronological message stamps, case reference headers, and zero-alteration statements." },
+      { question: "Does it support images and photos from WhatsApp .zip exports?", answer: "Yes, dropping a ZIP export unpacks images in memory and renders them directly inside chronological chat bubbles." }
+    ]
+  },
+
+  // 96. EU GPSR Product Safety Label & DoC PDF Generator
+  {
+    slug: "eu-gpsr-label-generator",
+    path: "/eu-gpsr-label-generator",
+    title: "EU GPSR Safety Label & DoC Generator — Regulation (EU) 2023/988 Compliance | SwiftKitHub",
+    metaDescription: "Free EU GPSR product safety label & Declaration of Conformity PDF generator. Add EU Responsible Person, CE/WEEE/Triman symbols, dynamic QR codes, and download 4x6 thermal or A4 vector PDFs.",
+    h1: "EU GPSR Product Safety Label & DoC PDF Generator",
+    subtitle: "Generate EU Regulation 2023/988 Compliant Product Safety Labels & Legal Declaration of Conformity Documents.",
+    targetKeyword: "eu gpsr label generator free gpsr declaration of conformity generator",
+    shortTitle: "EU GPSR Label Generator",
+    badge: "EU Reg 2023/988 • Thermal 4x6 Vector PDF • DoC Generator",
+    category: "commerce",
+    defaultInputs: {},
+    faqs: [
+      { question: "What is mandatory on an EU GPSR product safety label?", answer: "Under Regulation (EU) 2023/988, labels must show product name/model/batch, manufacturer physical address and email, EU Responsible Person (EU RP) EU physical address and contact, safety warnings in local languages, CE mark, and traceability info." },
+      { question: "Who needs this tool?", answer: "Any Amazon, Etsy, Shopify, or Temu merchant shipping consumer non-food goods into the European Union or Northern Ireland." },
+      { question: "Does it generate both thermal package labels and the legal DoC?", answer: "Yes. You can export 100x150mm (4\"x6\") vector PDFs for thermal label printers and formal A4 EU Declaration of Conformity documents." }
+    ]
+  },
+
+  // 97. Client-Side ATS Resume Parser Debugger
+  {
+    slug: "ats-resume-parser-debugger",
+    path: "/ats-resume-parser-debugger",
+    title: "ATS Resume Parser Debugger — Workday & Greenhouse Reading Stream Simulator | SwiftKitHub",
+    metaDescription: "Test your PDF or Word DOCX resume against Workday, Greenhouse, and Taleo parsing algorithms. Detect two-column reading order scrambles, score keyword match against job descriptions, and export clean text.",
+    h1: "Client-Side ATS Resume Parser & Reading Stream Debugger",
+    subtitle: "Reveal the Exact Raw Text Stream Enterprise ATS Parsers Extract from Your PDF or DOCX Resume.",
+    targetKeyword: "ats resume parser checker free",
+    shortTitle: "ATS Resume Debugger",
+    badge: "Workday & Greenhouse Simulator • Two-Column Audit • 100% Private",
+    category: "guide",
+    defaultInputs: {},
+    faqs: [
+      { question: "Why do ATS parsers fail on two-column resumes?", answer: "Many enterprise ATS engines strip graphical column boundaries and read text horizontally across the page, causing job bullet points from column 1 to interleave with skill tags from column 2." },
+      { question: "Are my personal contact details stored or uploaded?", answer: "Never. SwiftKitHub parses DOCX XML and PDF text streams 100% locally in your browser memory. No data is stored, cached, or transmitted." },
+      { question: "How does the job description keyword scorer work?", answer: "Paste any target job description to calculate keyword match rates, identify missing critical skills, and audit weak passive action verbs." }
+    ]
+  },
+
+  // 98. Tailwind v3 to v4 @theme & OKLCH Config Migrator
+  {
+    slug: "tailwind-v3-to-v4-converter",
+    path: "/tailwind-v3-to-v4-converter",
+    title: "Tailwind v3 to v4 Config Converter — @theme & OKLCH Migrator Online | SwiftKitHub",
+    metaDescription: "Migrate Tailwind CSS v3 configurations to Tailwind v4 CSS-first @theme directive. Convert Hex/RGB palettes to high-gamut oklch(), detect breaking changes, and generate clean CSS ready to copy.",
+    h1: "Tailwind v3 to v4 @theme & OKLCH Config Migrator",
+    subtitle: "Convert Legacy tailwind.config.js to Tailwind v4 CSS-First Variables with High-Gamut OKLCH Colors.",
+    targetKeyword: "tailwind v3 to v4 converter",
+    shortTitle: "Tailwind v3 to v4 Migrator",
+    badge: "Tailwind v4 @theme • OKLCH Color Science • Breaking Changes Audit",
+    category: "guide",
+    defaultInputs: {},
+    faqs: [
+      { question: "Why does Tailwind v4 replace tailwind.config.js with @theme in CSS?", answer: "Tailwind v4 is re-architected around modern CSS variables and build-tool zero-config compilation, providing faster build times and direct access to native CSS custom properties." },
+      { question: "How does the OKLCH conversion work?", answer: "Colors are converted from sRGB to Linear RGB, mapped to CIE XYZ D65, and transformed into OKLab/OKLCH coordinates for uniform perceptual lightness across wide P3 displays." },
+      { question: "Can I download the generated CSS file directly?", answer: "Yes, you can copy the converted @theme block to clipboard or download a complete tailwind-v4-theme.css file." }
+    ]
+  },
+
+  // 99. Live YouTube Feed & Mobile Dark-Mode Thumbnail Simulator
+  {
+    slug: "youtube-thumbnail-preview-tester",
+    path: "/youtube-thumbnail-preview-tester",
+    title: "YouTube Thumbnail Preview Tester — Live Feed & Mobile Dark Mode Simulator | SwiftKitHub",
+    metaDescription: "Preview YouTube thumbnails and video titles live across Desktop Home, Suggested Sidebar, and Mobile Dark Mode. Test title truncation cutoffs, duration badge collisions, and export A/B comparison boards.",
+    h1: "Live YouTube Feed & Mobile Dark-Mode Thumbnail Simulator",
+    subtitle: "Test Thumbnail Contrast, Title Truncation, and Time Badge Clearances Across Desktop and Mobile Feeds.",
+    targetKeyword: "youtube thumbnail preview tester live",
+    shortTitle: "YouTube Thumbnail Tester",
+    badge: "Desktop & Mobile Dark Mode • Title Truncation • A/B Sheet Export",
+    category: "guide",
+    defaultInputs: {},
+    faqs: [
+      { question: "Where do YouTube titles truncate on mobile devices?", answer: "Mobile YouTube feeds truncate titles after 50 to 55 characters with '...', making it essential to front-load high-curiosity keywords." },
+      { question: "Why is the bottom-right corner the 'Danger Zone' on YouTube thumbnails?", answer: "YouTube stamps the video duration badge in the bottom-right corner across all platforms, which obscures any faces or text placed in that 15% area." },
+      { question: "Can I export an A/B split-test comparison board?", answer: "Yes! Upload multiple thumbnail variants and click 'Export A/B Comparison Board' to download a clean PNG image for your production team." }
+    ]
+  },
+
+  // 100. Bulk iPhone HEIC & AVIF to JPG/PNG Local Converter
+  {
+    slug: "bulk-heic-avif-converter",
+    path: "/bulk-heic-avif-converter",
+    title: "Bulk HEIC & AVIF to JPG/PNG Converter — 100% Client-Side No Upload Limit | SwiftKitHub",
+    metaDescription: "Batch convert unlimited iPhone HEIC photos and web AVIF images to JPG, PNG, or WebP locally in your browser. No file count limits, zero cloud uploads, and 1-click ZIP download.",
+    h1: "Bulk iPhone HEIC & AVIF to JPG/PNG Local Converter",
+    subtitle: "Convert 200+ Private iPhone HEIC Photos & AVIF Web Images to Universal JPG/PNG in Your Local Browser.",
+    targetKeyword: "bulk heic to jpg client side avif to png bulk no upload",
+    shortTitle: "Bulk HEIC & AVIF Converter",
+    badge: "Unlimited Local Batching • 0 Files Uploaded • 1-Click ZIP",
+    category: "guide",
+    defaultInputs: {},
+    faqs: [
+      { question: "Is there a limit on how many HEIC files I can convert?", answer: "No. Because the conversion pipeline runs on your local computer's browser thread and canvas memory, there are no artificial 5 or 10-file restrictions." },
+      { question: "Are my private iCloud photos uploaded to your server?", answer: "No. Zero bytes leave your device. All decoding and rasterization happen directly in your browser." },
+      { question: "Can I download all converted files at once?", answer: "Yes, you can click 'Download All as ZIP' to download an organized archive containing all converted JPEGs or PNGs." }
+    ]
   }
 ];
+

@@ -2116,3 +2116,653 @@ export function calculateAovMetrics({
     roasBufferImprovement,
   };
 }
+
+// ============================================================================
+// 2026 HIGH-DEMAND, ULTRA-LOW-COMPETITION CALCULATOR ENGINES
+// ============================================================================
+
+import {
+  DeMinimisTariffInputs,
+  DeMinimisTariffOutputs,
+  TikTokSampleRoiInputs,
+  TikTokSampleRoiOutputs,
+  MorComparisonInputs,
+  MorComparisonOutputs,
+  StanVsBeaconsInputs,
+  StanVsBeaconsOutputs,
+  SkoolVsKajabiInputs,
+  SkoolVsKajabiOutputs,
+  AmazonFbaLowInventoryInputs,
+  AmazonFbaLowInventoryOutputs,
+  TemuLocalSellerInputs,
+  TemuLocalSellerOutputs,
+  WhatnotFeeInputs,
+  WhatnotFeeOutputs,
+} from '../types/calculator';
+
+/**
+ * 1. US De Minimis & Section 301 Tariff Landed Cost Calculator Engine
+ */
+export function calculateDeMinimisTariffMetrics(inputs: DeMinimisTariffInputs): DeMinimisTariffOutputs {
+  const factoryCogs = Math.max(0, Number(inputs.factoryCogs) || 0);
+  const airShippingCost = Math.max(0, Number(inputs.airShippingCost) || 0);
+  const baseHtsDutyPercent = Math.max(0, Number(inputs.baseHtsDutyPercent) || 0);
+  const section301DutyPercent = Math.max(0, Number(inputs.section301DutyPercent) || 0);
+  const postalEntryFee = Math.max(0, Number(inputs.postalEntryFee) || 0);
+  const retailPrice = Math.max(0, Number(inputs.retailPrice) || 0);
+  const oceanFreightPerUnit = Math.max(0, Number(inputs.oceanFreightPerUnit) || 1.50);
+  const domestic3plFulfillment = Math.max(0, Number(inputs.domestic3plFulfillment) || 5.50);
+
+  const customsValue = factoryCogs;
+  const baseHtsDuty = round2(customsValue * (baseHtsDutyPercent / 100));
+  const section301Duty = round2(customsValue * (section301DutyPercent / 100));
+  const totalTariffDuty = round2(baseHtsDuty + section301Duty);
+  const effectiveDutyRatePercent = customsValue > 0 ? round2((totalTariffDuty / customsValue) * 100) : 0;
+
+  // Direct Air Dropship Landed Cost (Post-2026 de minimis elimination)
+  const totalLandedCostAir = round2(factoryCogs + airShippingCost + totalTariffDuty + postalEntryFee);
+  // Pre-2026 de minimis exemption ($800 duty-free)
+  const pre2026LandedCostAir = round2(factoryCogs + airShippingCost);
+  const dutyCostIncreaseDollar = round2(totalLandedCostAir - pre2026LandedCostAir);
+  const dutyCostIncreasePercent = pre2026LandedCostAir > 0 ? round2((dutyCostIncreaseDollar / pre2026LandedCostAir) * 100) : 0;
+
+  const airNetProfit = round2(retailPrice - totalLandedCostAir);
+  const airNetMarginPercent = retailPrice > 0 ? round2((airNetProfit / retailPrice) * 100) : 0;
+
+  // Local US 3PL Bulk Comparison
+  const bulkCustomsDuty = totalTariffDuty;
+  const bulkTotalLandedCost = round2(factoryCogs + oceanFreightPerUnit + bulkCustomsDuty + domestic3plFulfillment);
+  const bulkNetProfit = round2(retailPrice - bulkTotalLandedCost);
+  const bulkNetMarginPercent = retailPrice > 0 ? round2((bulkNetProfit / retailPrice) * 100) : 0;
+
+  const costSavingsPerUnit3pl = round2(totalLandedCostAir - bulkTotalLandedCost);
+  const recommendedFulfillmentStrategy: 'direct-air' | 'local-3pl' =
+    bulkTotalLandedCost < totalLandedCostAir ? 'local-3pl' : 'direct-air';
+  const breakEvenRetailPriceAir = totalLandedCostAir;
+
+  return {
+    customsValue,
+    baseHtsDuty,
+    section301Duty,
+    totalTariffDuty,
+    effectiveDutyRatePercent,
+    postalEntryFee,
+    totalLandedCostAir,
+    pre2026LandedCostAir,
+    dutyCostIncreaseDollar,
+    dutyCostIncreasePercent,
+    airNetProfit,
+    airNetMarginPercent,
+    bulkCustomsDuty,
+    bulkTotalLandedCost,
+    bulkNetProfit,
+    bulkNetMarginPercent,
+    costSavingsPerUnit3pl,
+    recommendedFulfillmentStrategy,
+    breakEvenRetailPriceAir,
+  };
+}
+
+/**
+ * 2. TikTok Shop Affiliate Sample ROI & Ghosting Calculator Engine
+ */
+export function calculateTikTokSampleRoiMetrics(inputs: TikTokSampleRoiInputs): TikTokSampleRoiOutputs {
+  const sampleUnitCogs = Math.max(0, Number(inputs.sampleUnitCogs) || 0);
+  const samplePostage = Math.max(0, Number(inputs.samplePostage) || 0);
+  const samplesSent = Math.max(0, Math.floor(Number(inputs.samplesSent) || 0));
+  const creatorPostRatePercent = Math.min(100, Math.max(0, Number(inputs.creatorPostRatePercent) || 0));
+  const retailPrice = Math.max(0, Number(inputs.retailPrice) || 0);
+  const unitCogs = Math.max(0, Number(inputs.unitCogs) || sampleUnitCogs);
+  const unitShipping = Math.max(0, Number(inputs.unitShipping) || samplePostage);
+  const tikTokShopFeePercent = Math.max(0, Number(inputs.tikTokShopFeePercent) || 8.0);
+  const affiliateCommissionPercent = Math.max(0, Number(inputs.affiliateCommissionPercent) || 0);
+  const expectedViewsPerVideo = Math.max(0, Number(inputs.expectedViewsPerVideo) || 0);
+  const videoConversionRatePercent = Math.max(0, Number(inputs.videoConversionRatePercent) || 0);
+
+  const costPerSampleSent = round2(sampleUnitCogs + samplePostage);
+  const totalSampleCostOutlay = round2(samplesSent * costPerSampleSent);
+
+  const postedVideosCount = Math.round((samplesSent * creatorPostRatePercent) / 100);
+  const ghostedCreatorsCount = Math.max(0, samplesSent - postedVideosCount);
+  const ghostingRatePercent = round2(100 - creatorPostRatePercent);
+
+  const effectiveCostPerPostedVideo = postedVideosCount > 0 ? round2(totalSampleCostOutlay / postedVideosCount) : totalSampleCostOutlay;
+
+  const projectedTotalViews = Math.round(postedVideosCount * expectedViewsPerVideo);
+  const projectedOrders = Math.round((projectedTotalViews * (videoConversionRatePercent / 100)));
+  const projectedGmv = round2(projectedOrders * retailPrice);
+
+  const totalAffiliateCommission = round2(projectedGmv * (affiliateCommissionPercent / 100));
+  const totalTikTokFees = round2(projectedGmv * (tikTokShopFeePercent / 100));
+  const totalFulfillmentCost = round2(projectedOrders * (unitCogs + unitShipping));
+
+  const netCampaignProfit = round2(projectedGmv - totalFulfillmentCost - totalTikTokFees - totalAffiliateCommission - totalSampleCostOutlay);
+  const campaignRoiPercent = totalSampleCostOutlay > 0 ? round2((netCampaignProfit / totalSampleCostOutlay) * 100) : 0;
+
+  const unitProfitBeforeSample = retailPrice - (unitCogs + unitShipping) - (retailPrice * (tikTokShopFeePercent / 100)) - (retailPrice * (affiliateCommissionPercent / 100));
+  const breakEvenOrdersNeeded = unitProfitBeforeSample > 0 ? Math.ceil(totalSampleCostOutlay / unitProfitBeforeSample) : 0;
+
+  const ordersPerView = (videoConversionRatePercent / 100);
+  const totalViewsNeeded = (ordersPerView > 0 && unitProfitBeforeSample > 0) ? Math.ceil(breakEvenOrdersNeeded / ordersPerView) : 0;
+  const breakEvenViewsPerVideo = postedVideosCount > 0 ? Math.ceil(totalViewsNeeded / postedVideosCount) : 0;
+
+  const profitPerSentSample = samplesSent > 0 ? round2(netCampaignProfit / samplesSent) : 0;
+  const campaignVerdict: 'profitable' | 'subsidized' | 'loss' =
+    netCampaignProfit > 0 ? 'profitable' : netCampaignProfit >= -totalSampleCostOutlay * 0.5 ? 'subsidized' : 'loss';
+
+  return {
+    totalSampleCostOutlay,
+    costPerSampleSent,
+    postedVideosCount,
+    ghostedCreatorsCount,
+    ghostingRatePercent,
+    effectiveCostPerPostedVideo,
+    projectedTotalViews,
+    projectedOrders,
+    projectedGmv,
+    totalAffiliateCommission,
+    totalTikTokFees,
+    totalFulfillmentCost,
+    netCampaignProfit,
+    campaignRoiPercent,
+    breakEvenOrdersNeeded,
+    breakEvenViewsPerVideo,
+    profitPerSentSample,
+    campaignVerdict,
+  };
+}
+
+/**
+ * 3. Polar.sh vs. Lemon Squeezy vs. Paddle MoR Comparator Engine
+ */
+export function calculateMorComparisonMetrics(inputs: MorComparisonInputs): MorComparisonOutputs {
+  const monthlyMrr = Math.max(0, Number(inputs.monthlyMrr) || 0);
+  const averageTicketPrice = Math.max(0.50, Number(inputs.averageTicketPrice) || 29.00);
+  const internationalCardPercent = Math.min(100, Math.max(0, Number(inputs.internationalCardPercent) || 0));
+  const paypalCheckoutPercent = Math.min(100, Math.max(0, Number(inputs.paypalCheckoutPercent) || 0));
+  const monthlyPayoutsCount = Math.max(1, Math.floor(Number(inputs.monthlyPayoutsCount) || 2));
+
+  const monthlyTransactions = Math.max(1, Math.round(monthlyMrr / averageTicketPrice));
+
+  // Polar.sh: 4% + $0.40 flat
+  const polarBasePercent = round2(monthlyMrr * 0.04);
+  const polarBaseFixed = round2(monthlyTransactions * 0.40);
+  const polarSurcharges = 0;
+  const polarPayouts = 0;
+  const polarTotalFees = round2(polarBasePercent + polarBaseFixed);
+  const polarEffectiveTakeRate = monthlyMrr > 0 ? round2((polarTotalFees / monthlyMrr) * 100) : 0;
+  const polarNetMonthly = round2(monthlyMrr - polarTotalFees);
+
+  // Lemon Squeezy: 5% + $0.50 + 1.5% int'l + 1.5% PayPal + $0.50 payout
+  const lemonBasePercent = round2(monthlyMrr * 0.05);
+  const lemonBaseFixed = round2(monthlyTransactions * 0.50);
+  const lemonIntlVolume = monthlyMrr * (internationalCardPercent / 100);
+  const lemonPaypalVolume = monthlyMrr * (paypalCheckoutPercent / 100);
+  const lemonSurcharges = round2((lemonIntlVolume * 0.015) + (lemonPaypalVolume * 0.015));
+  const lemonPayouts = round2(monthlyPayoutsCount * 0.50);
+  const lemonTotalFees = round2(lemonBasePercent + lemonBaseFixed + lemonSurcharges + lemonPayouts);
+  const lemonEffectiveTakeRate = monthlyMrr > 0 ? round2((lemonTotalFees / monthlyMrr) * 100) : 0;
+  const lemonNetMonthly = round2(monthlyMrr - lemonTotalFees);
+
+  // Paddle: 5% + $0.50 + 1% int'l FX buffer
+  const paddleBasePercent = round2(monthlyMrr * 0.05);
+  const paddleBaseFixed = round2(monthlyTransactions * 0.50);
+  const paddleSurcharges = round2(lemonIntlVolume * 0.01);
+  const paddlePayouts = 0;
+  const paddleTotalFees = round2(paddleBasePercent + paddleBaseFixed + paddleSurcharges + paddlePayouts);
+  const paddleEffectiveTakeRate = monthlyMrr > 0 ? round2((paddleTotalFees / monthlyMrr) * 100) : 0;
+  const paddleNetMonthly = round2(monthlyMrr - paddleTotalFees);
+
+  const polarVsLemonAnnualSavings = round2((lemonTotalFees - polarTotalFees) * 12);
+  const polarVsPaddleAnnualSavings = round2((paddleTotalFees - polarTotalFees) * 12);
+
+  const bestProvider = polarNetMonthly >= lemonNetMonthly && polarNetMonthly >= paddleNetMonthly
+    ? 'Polar.sh'
+    : lemonNetMonthly >= paddleNetMonthly ? 'Lemon Squeezy' : 'Paddle';
+
+  return {
+    monthlyTransactions,
+    polar: {
+      name: 'Polar.sh',
+      basePercentFee: polarBasePercent,
+      baseFixedFee: polarBaseFixed,
+      surchargesAmount: polarSurcharges,
+      payoutFeesAmount: polarPayouts,
+      totalFeesAmount: polarTotalFees,
+      effectiveTakeRatePercent: polarEffectiveTakeRate,
+      monthlyNetPayout: polarNetMonthly,
+      annualNetPayout: round2(polarNetMonthly * 12),
+    },
+    lemonSqueezy: {
+      name: 'Lemon Squeezy',
+      basePercentFee: lemonBasePercent,
+      baseFixedFee: lemonBaseFixed,
+      surchargesAmount: lemonSurcharges,
+      payoutFeesAmount: lemonPayouts,
+      totalFeesAmount: lemonTotalFees,
+      effectiveTakeRatePercent: lemonEffectiveTakeRate,
+      monthlyNetPayout: lemonNetMonthly,
+      annualNetPayout: round2(lemonNetMonthly * 12),
+    },
+    paddle: {
+      name: 'Paddle',
+      basePercentFee: paddleBasePercent,
+      baseFixedFee: paddleBaseFixed,
+      surchargesAmount: paddleSurcharges,
+      payoutFeesAmount: paddlePayouts,
+      totalFeesAmount: paddleTotalFees,
+      effectiveTakeRatePercent: paddleEffectiveTakeRate,
+      monthlyNetPayout: paddleNetMonthly,
+      annualNetPayout: round2(paddleNetMonthly * 12),
+    },
+    bestProvider,
+    polarVsLemonAnnualSavings,
+    polarVsPaddleAnnualSavings,
+  };
+}
+
+/**
+ * 4. Stan Store vs. Beacons Creator Break-Even Calculator Engine
+ */
+export function calculateStanVsBeaconsMetrics(inputs: StanVsBeaconsInputs): StanVsBeaconsOutputs {
+  const monthlySalesRevenue = Math.max(0, Number(inputs.monthlySalesRevenue) || 0);
+  const averageOrderValue = Math.max(1.00, Number(inputs.averageOrderValue) || 35.00);
+  const stanTier = inputs.stanTier === 'pro' ? 'pro' : 'creator';
+  const beaconsTier = inputs.beaconsTier === 'vip' ? 'vip' : 'free';
+  const stripePercent = inputs.stripePercent !== undefined ? Number(inputs.stripePercent) : 2.9;
+  const stripeFixed = inputs.stripeFixed !== undefined ? Number(inputs.stripeFixed) : 0.30;
+
+  const monthlyOrders = Math.max(1, Math.round(monthlySalesRevenue / averageOrderValue));
+
+  const stanSubscriptionFee = stanTier === 'pro' ? 99.00 : 29.00;
+  const stanPlatformTransactionFee = 0;
+  const stanStripeFees = round2((monthlySalesRevenue * (stripePercent / 100)) + (monthlyOrders * stripeFixed));
+  const stanTotalCost = round2(stanSubscriptionFee + stanPlatformTransactionFee + stanStripeFees);
+  const stanNetPayout = round2(monthlySalesRevenue - stanTotalCost);
+  const stanEffectiveTakeRatePercent = monthlySalesRevenue > 0 ? round2((stanTotalCost / monthlySalesRevenue) * 100) : 0;
+
+  const beaconsSubscriptionFee = beaconsTier === 'vip' ? 10.00 : 0.00;
+  const beaconsPlatformTransactionFee = round2(monthlySalesRevenue * 0.09);
+  const beaconsStripeFees = round2((monthlySalesRevenue * (stripePercent / 100)) + (monthlyOrders * stripeFixed));
+  const beaconsTotalCost = round2(beaconsSubscriptionFee + beaconsPlatformTransactionFee + beaconsStripeFees);
+  const beaconsNetPayout = round2(monthlySalesRevenue - beaconsTotalCost);
+  const beaconsEffectiveTakeRatePercent = monthlySalesRevenue > 0 ? round2((beaconsTotalCost / monthlySalesRevenue) * 100) : 0;
+
+  const monthlyDifference = round2(stanNetPayout - beaconsNetPayout);
+  const annualDifference = round2(monthlyDifference * 12);
+
+  const crossoverMonthlyRevenue = round2((stanSubscriptionFee - beaconsSubscriptionFee) / 0.09);
+  const cheaperPlatform: 'stan' | 'beacons' = monthlySalesRevenue >= crossoverMonthlyRevenue ? 'stan' : 'beacons';
+
+  return {
+    monthlyOrders,
+    stanSubscriptionFee,
+    stanPlatformTransactionFee,
+    stanStripeFees,
+    stanTotalCost,
+    stanNetPayout,
+    stanEffectiveTakeRatePercent,
+    beaconsSubscriptionFee,
+    beaconsPlatformTransactionFee,
+    beaconsStripeFees,
+    beaconsTotalCost,
+    beaconsNetPayout,
+    beaconsEffectiveTakeRatePercent,
+    monthlyDifference,
+    annualDifference,
+    crossoverMonthlyRevenue,
+    cheaperPlatform,
+  };
+}
+
+/**
+ * 5. Skool vs. Circle vs. Kajabi Total Cost Calculator Engine
+ */
+export function calculateSkoolVsKajabiMetrics(inputs: SkoolVsKajabiInputs): SkoolVsKajabiOutputs {
+  const memberCount = Math.max(0, Math.floor(Number(inputs.memberCount) || 0));
+  const monthlyPricePerMember = Math.max(0, Number(inputs.monthlyPricePerMember) || 0);
+  const skoolPlan = inputs.skoolPlan === 'hobby' ? 'hobby' : 'pro';
+  const circlePlan = inputs.circlePlan === 'pro' ? 'pro' : 'basic';
+
+  const monthlyMrr = round2(memberCount * monthlyPricePerMember);
+  const annualGmv = round2(monthlyMrr * 12);
+
+  const skoolFixedFee = skoolPlan === 'hobby' ? 9.00 : 99.00;
+  const skoolTransactionFee = skoolPlan === 'hobby'
+    ? round2(monthlyMrr * 0.10)
+    : round2((monthlyMrr * 0.029) + (memberCount * 0.30));
+  const skoolTotalCost = round2(skoolFixedFee + skoolTransactionFee);
+  const skoolNetKeepMonthly = round2(monthlyMrr - skoolTotalCost);
+  const skoolNetKeepAnnual = round2(skoolNetKeepMonthly * 12);
+  const skoolEffectiveFeePercent = monthlyMrr > 0 ? round2((skoolTotalCost / monthlyMrr) * 100) : 0;
+
+  const circleFixedFee = circlePlan === 'pro' ? 199.00 : 99.00;
+  const circleTxPercent = circlePlan === 'pro' ? 0.01 : 0.02;
+  const circleTransactionFee = round2(monthlyMrr * circleTxPercent);
+  const circleStripeFee = round2((monthlyMrr * 0.029) + (memberCount * 0.30));
+  const circleTotalCost = round2(circleFixedFee + circleTransactionFee + circleStripeFee);
+  const circleNetKeepMonthly = round2(monthlyMrr - circleTotalCost);
+  const circleNetKeepAnnual = round2(circleNetKeepMonthly * 12);
+  const circleEffectiveFeePercent = monthlyMrr > 0 ? round2((circleTotalCost / monthlyMrr) * 100) : 0;
+
+  const kajabiFixedFee = 149.00;
+  const kajabiStripeFee = round2((monthlyMrr * 0.029) + (memberCount * 0.30));
+  const kajabiTotalCost = round2(kajabiFixedFee + kajabiStripeFee);
+  const kajabiNetKeepMonthly = round2(monthlyMrr - kajabiTotalCost);
+  const kajabiNetKeepAnnual = round2(kajabiNetKeepMonthly * 12);
+  const kajabiEffectiveFeePercent = monthlyMrr > 0 ? round2((kajabiTotalCost / monthlyMrr) * 100) : 0;
+
+  const skoolHobbyToProCrossoverMrr = round2((99 - 9) / (0.10 - 0.029));
+
+  let bestPlatformForScale: 'skool' | 'circle' | 'kajabi' = 'skool';
+  if (kajabiNetKeepMonthly >= skoolNetKeepMonthly && kajabiNetKeepMonthly >= circleNetKeepMonthly) {
+    bestPlatformForScale = 'kajabi';
+  } else if (circleNetKeepMonthly >= skoolNetKeepMonthly) {
+    bestPlatformForScale = 'circle';
+  }
+
+  const skoolVsKajabiMonthlySavings = round2(skoolNetKeepMonthly - kajabiNetKeepMonthly);
+
+  return {
+    monthlyMrr,
+    annualGmv,
+    skoolFixedFee,
+    skoolTransactionFee,
+    skoolTotalCost,
+    skoolNetKeepMonthly,
+    skoolNetKeepAnnual,
+    skoolEffectiveFeePercent,
+    circleFixedFee,
+    circleTransactionFee,
+    circleStripeFee,
+    circleTotalCost,
+    circleNetKeepMonthly,
+    circleNetKeepAnnual,
+    circleEffectiveFeePercent,
+    kajabiFixedFee,
+    kajabiStripeFee,
+    kajabiTotalCost,
+    kajabiNetKeepMonthly,
+    kajabiNetKeepAnnual,
+    kajabiEffectiveFeePercent,
+    bestPlatformForScale,
+    skoolHobbyToProCrossoverMrr,
+    skoolVsKajabiMonthlySavings,
+  };
+}
+
+/**
+ * 6. Amazon FBA 2026 Low-Inventory & Inbound Placement Calculator Engine
+ */
+export function calculateAmazonFbaLowInventoryMetrics(inputs: AmazonFbaLowInventoryInputs): AmazonFbaLowInventoryOutputs {
+  const monthlyUnitsSold = Math.max(0, Math.floor(Number(inputs.monthlyUnitsSold) || 0));
+  const productPrice = Math.max(0, Number(inputs.productPrice) || 0);
+  const standardFbaFee = Math.max(0, Number(inputs.standardFbaFee) || 0);
+  const sizeTier = inputs.sizeTier || 'large_standard_under_3lb';
+  const daysOfSupplyBracket = inputs.daysOfSupplyBracket || 'under_14';
+  const inboundStrategy = inputs.inboundStrategy || 'minimal_single';
+
+  let lowInventoryFeePerUnit = 0;
+  if (daysOfSupplyBracket === 'under_14') {
+    lowInventoryFeePerUnit = sizeTier === 'small_standard' ? 0.89 : sizeTier === 'large_bulky' ? 1.11 : 0.97;
+  } else if (daysOfSupplyBracket === '14_to_20') {
+    lowInventoryFeePerUnit = sizeTier === 'small_standard' ? 0.63 : sizeTier === 'large_bulky' ? 0.78 : 0.70;
+  } else if (daysOfSupplyBracket === '21_to_27') {
+    lowInventoryFeePerUnit = sizeTier === 'small_standard' ? 0.32 : sizeTier === 'large_bulky' ? 0.41 : 0.36;
+  } else {
+    lowInventoryFeePerUnit = 0.00;
+  }
+
+  let inboundPlacementFeePerUnit = 0;
+  if (inboundStrategy === 'amazon_optimized') {
+    inboundPlacementFeePerUnit = 0.00;
+  } else if (inboundStrategy === 'partial_split') {
+    inboundPlacementFeePerUnit = sizeTier === 'small_standard' ? 0.12 : sizeTier === 'large_bulky' ? 0.68 : 0.20;
+  } else {
+    inboundPlacementFeePerUnit = sizeTier === 'small_standard' ? 0.21 : sizeTier === 'large_bulky' ? 2.16 : 0.42;
+  }
+
+  const totalNew2026FeesPerUnit = round2(lowInventoryFeePerUnit + inboundPlacementFeePerUnit);
+  const totalFbaFeesPerUnit = round2(standardFbaFee + totalNew2026FeesPerUnit);
+
+  const monthlyLowInventoryPenalty = round2(monthlyUnitsSold * lowInventoryFeePerUnit);
+  const monthlyInboundPlacementCost = round2(monthlyUnitsSold * inboundPlacementFeePerUnit);
+  const totalMonthly2026FeeDrag = round2(monthlyUnitsSold * totalNew2026FeesPerUnit);
+  const annualFeeDrag = round2(totalMonthly2026FeeDrag * 12);
+
+  const marginErosionPercent = productPrice > 0 ? round2((totalNew2026FeesPerUnit / productPrice) * 100) : 0;
+  const isPenaltyExempt = daysOfSupplyBracket === '28_plus';
+  const daysToAvoidPenalty = 28;
+  const dailyRunRate = monthlyUnitsSold / 30;
+  const reorderTargetUnitsToExempt = Math.ceil(dailyRunRate * 35);
+
+  return {
+    lowInventoryFeePerUnit,
+    inboundPlacementFeePerUnit,
+    totalNew2026FeesPerUnit,
+    totalFbaFeesPerUnit,
+    monthlyLowInventoryPenalty,
+    monthlyInboundPlacementCost,
+    totalMonthly2026FeeDrag,
+    annualFeeDrag,
+    marginErosionPercent,
+    daysToAvoidPenalty,
+    reorderTargetUnitsToExempt,
+    isPenaltyExempt,
+  };
+}
+
+/**
+ * 7. Temu Local Seller (US & UK) Profit & VAT Calculator Engine
+ */
+export function calculateTemuLocalSellerMetrics(inputs: TemuLocalSellerInputs): TemuLocalSellerOutputs {
+  const region = inputs.region || 'US';
+  const sellingPrice = Math.max(0, Number(inputs.sellingPrice) || 0);
+  const factoryCogs = Math.max(0, Number(inputs.factoryCogs) || 0);
+  const bulkFreightPerUnit = Math.max(0, Number(inputs.bulkFreightPerUnit) || 0);
+  const dutyRatePercent = Math.max(0, Number(inputs.dutyRatePercent) || 0);
+  const domesticFulfillmentCost = Math.max(0, Number(inputs.domesticFulfillmentCost) || 0);
+  const temuCommissionPercent = Math.max(0, Number(inputs.temuCommissionPercent) || 5.0);
+  const amazonPriceCeiling = Math.max(0, Number(inputs.amazonPriceCeiling) || round2(sellingPrice * 1.25));
+
+  const customsValue = factoryCogs;
+  const importDutyAmount = round2(customsValue * (dutyRatePercent / 100));
+  const landedCostToWarehouse = round2(factoryCogs + bulkFreightPerUnit + importDutyAmount);
+
+  let ukVatAmount = 0;
+  let effectiveVatCost = 0;
+  if (region === 'UK') {
+    const vatBase = customsValue + bulkFreightPerUnit + importDutyAmount;
+    ukVatAmount = round2(vatBase * 0.20);
+    effectiveVatCost = inputs.isUkVatRegistered ? 0 : ukVatAmount;
+  }
+
+  const temuPlatformFee = round2(sellingPrice * (temuCommissionPercent / 100));
+  const totalCostPerUnit = round2(landedCostToWarehouse + effectiveVatCost + domesticFulfillmentCost + temuPlatformFee);
+  const netProfitPerUnit = round2(sellingPrice - totalCostPerUnit);
+  const netMarginPercent = sellingPrice > 0 ? round2((netProfitPerUnit / sellingPrice) * 100) : 0;
+  const breakEvenPrice = totalCostPerUnit;
+
+  const priceAdvantageDollar = round2(amazonPriceCeiling - sellingPrice);
+  const priceAdvantagePercent = amazonPriceCeiling > 0 ? round2((priceAdvantageDollar / amazonPriceCeiling) * 100) : 0;
+
+  const status: 'highly-profitable' | 'competitive' | 'unprofitable' =
+    netMarginPercent >= 20 ? 'highly-profitable' : netMarginPercent > 0 ? 'competitive' : 'unprofitable';
+
+  return {
+    customsValue,
+    importDutyAmount,
+    landedCostToWarehouse,
+    ukVatAmount,
+    effectiveVatCost,
+    temuPlatformFee,
+    domesticFulfillmentCost,
+    totalCostPerUnit,
+    netProfitPerUnit,
+    netMarginPercent,
+    breakEvenPrice,
+    amazonPriceCeiling,
+    priceAdvantageDollar,
+    priceAdvantagePercent,
+    status,
+  };
+}
+
+/**
+ * 8. Whatnot Live Stream Break-Even & Category Fee Calculator Engine
+ */
+export function calculateWhatnotFeeMetrics(inputs: WhatnotFeeInputs): WhatnotFeeOutputs {
+  const sellingPrice = Math.max(0, Number(inputs.sellingPrice) || 0);
+  const itemCogs = Math.max(0, Number(inputs.itemCogs) || 0);
+  const category = inputs.category || 'standard';
+  const shippingMode = inputs.shippingMode || 'buyer_paid';
+  const sellerShippingCost = shippingMode === 'seller_subsidized' ? Math.max(0, Number(inputs.sellerShippingCost) || 0) : 0;
+
+  const giveawaysCount = Math.max(0, Math.floor(Number(inputs.giveawaysCount) || 0));
+  const giveawayItemCost = Math.max(0, Number(inputs.giveawayItemCost) || 0);
+  const giveawayShippingCost = Math.max(0, Number(inputs.giveawayShippingCost) || 0);
+  const totalLotsSoldInStream = Math.max(1, Math.floor(Number(inputs.totalLotsSoldInStream) || 20));
+
+  let standardRate = 8.0;
+  if (category === 'coins_bullion') standardRate = 4.0;
+  else if (category === 'electronics') standardRate = 5.0;
+
+  let commissionFee = 0;
+  let highValueDiscountApplied = false;
+  if (sellingPrice > 1500) {
+    highValueDiscountApplied = true;
+    const baseCut = 1500 * (standardRate / 100);
+    const excessCut = (sellingPrice - 1500) * 0.01;
+    commissionFee = round2(baseCut + excessCut);
+  } else {
+    commissionFee = round2(sellingPrice * (standardRate / 100));
+  }
+
+  const paymentProcessingFee = round2((sellingPrice * 0.029) + 0.30);
+  const totalWhatnotFees = round2(commissionFee + paymentProcessingFee);
+
+  const netPayoutBeforeGiveaways = round2(sellingPrice - totalWhatnotFees - sellerShippingCost);
+
+  const giveawayTotalCost = round2(giveawaysCount * (giveawayItemCost + giveawayShippingCost));
+  const giveawayCostPerSale = round2(giveawayTotalCost / totalLotsSoldInStream);
+
+  const totalSellerCostPerOrder = round2(itemCogs + sellerShippingCost + totalWhatnotFees + giveawayCostPerSale);
+  const finalNetProfitPerItem = round2(sellingPrice - totalSellerCostPerOrder);
+  const finalNetMarginPercent = sellingPrice > 0 ? round2((finalNetProfitPerItem / sellingPrice) * 100) : 0;
+
+  const fixedBurden = itemCogs + sellerShippingCost + giveawayCostPerSale + 0.30;
+  const variableKeptRate = 1 - (standardRate / 100) - 0.029;
+  const breakEvenAuctionStartBid = variableKeptRate > 0 ? round2(fixedBurden / variableKeptRate) : 0;
+
+  return {
+    commissionPercent: standardRate,
+    commissionFee,
+    highValueDiscountApplied,
+    paymentProcessingFee,
+    totalWhatnotFees,
+    netPayoutBeforeGiveaways,
+    giveawayTotalCost,
+    giveawayCostPerSale,
+    totalSellerCostPerOrder,
+    finalNetProfitPerItem,
+    finalNetMarginPercent,
+    breakEvenAuctionStartBid,
+  };
+}
+
+
+/**
+ * Reverse "Solve for Target Net Profit" Engine
+ * Given a desired target net cash profit per unit and fee structure,
+ * algebraically back-solves the exact retail price required to achieve it.
+ */
+export interface ReversePriceResult {
+  targetNetProfit: number;
+  requiredRetailPrice: number;
+  requiredGrossRevenue: number;
+  totalPlatformFees: number;
+  totalFulfillmentCost: number;
+  totalMarketingCost: number;
+  actualNetProfit: number;
+  netMarginPercent: number;
+  breakEvenRoas: number | null;
+  combinedFeeRatePercent: number;
+  isAchievable: boolean;
+  unachievableReason?: string;
+}
+
+export function calculateReversePriceForTargetNetProfit(
+  targetNetProfit: number,
+  inputs: CalculatorInputs
+): ReversePriceResult {
+  const target = Math.max(0, Number(targetNetProfit) || 0);
+  const discount = Math.max(0, Number(inputs.discount) || 0);
+  const shippingCharged = Math.max(0, Number(inputs.shippingCharged) || 0);
+  const cogs = Math.max(0, Number(inputs.cogs) || 0);
+  const shippingCost = Math.max(0, Number(inputs.shippingCost) || 0);
+  const referralFeePercent = Math.max(0, Number(inputs.referralFeePercent) || 0);
+  const listingFeeFixed = Math.max(0, Number(inputs.listingFeeFixed) || 0);
+  const processingFeePercent = Math.max(0, Number(inputs.processingFeePercent) || 0);
+  const processingFeeFixed = Math.max(0, Number(inputs.processingFeeFixed) || 0);
+  const affiliatePercent = Math.max(0, Number(inputs.affiliatePercent) || 0);
+  const offsiteAdsPercent = Math.max(0, Number(inputs.offsiteAdsPercent) || 0);
+  const surchargePercent = Math.max(0, Number(inputs.surchargePercent) || 0);
+  const refundRatePercent = Math.max(0, Math.min(100, Number(inputs.refundRatePercent) || 0));
+  const adSpendCpa = Math.max(0, Number(inputs.adSpendCpa) || 0);
+  const additionalCostFixed = Math.max(0, Number(inputs.additionalCostFixed) || 0);
+
+  // Rate of fees applied to Gross Revenue (P - D + S_charge)
+  const rateGross = (referralFeePercent + processingFeePercent + offsiteAdsPercent + surchargePercent + refundRatePercent) / 100;
+  // Rate of fees applied to Net Product Price (P - D)
+  const rateAffiliate = affiliatePercent / 100;
+  const combinedFeeRate = rateGross + rateAffiliate;
+  const combinedFeeRatePercent = round2(combinedFeeRate * 100);
+
+  // Fixed costs: listing, processing fixed, cogs, shipping cost, additional, ad CPA
+  const totalFixedCosts = listingFeeFixed + processingFeeFixed + cogs + shippingCost + additionalCostFixed + adSpendCpa;
+
+  if (combinedFeeRate >= 1) {
+    return {
+      targetNetProfit: target,
+      requiredRetailPrice: 0,
+      requiredGrossRevenue: 0,
+      totalPlatformFees: 0,
+      totalFulfillmentCost: round2(cogs + shippingCost + additionalCostFixed),
+      totalMarketingCost: round2(adSpendCpa),
+      actualNetProfit: 0,
+      netMarginPercent: 0,
+      breakEvenRoas: null,
+      combinedFeeRatePercent,
+      isAchievable: false,
+      unachievableReason: `Combined percentage fees (${combinedFeeRatePercent}%) absorb 100% or more of revenue, making this net profit mathematically unachievable.`,
+    };
+  }
+
+  // Formula:
+  // Net Profit = (X + S_charge)*(1 - rateGross) - X*rateAffiliate - totalFixedCosts
+  // Target = X*(1 - combinedFeeRate) + S_charge*(1 - rateGross) - totalFixedCosts
+  // X = (Target + totalFixedCosts - S_charge*(1 - rateGross)) / (1 - combinedFeeRate)
+  const rawX = (target + totalFixedCosts - (shippingCharged * (1 - rateGross))) / (1 - combinedFeeRate);
+  const rawPrice = Math.max(0, rawX + discount);
+  const requiredRetailPrice = round2(rawPrice);
+
+  // Run full forward order metrics using this required retail price to guarantee perfect display reconciliation
+  const outputs = calculateOrderMetrics({
+    ...inputs,
+    price: requiredRetailPrice,
+  });
+
+  return {
+    targetNetProfit: target,
+    requiredRetailPrice,
+    requiredGrossRevenue: outputs.grossRevenue,
+    totalPlatformFees: outputs.totalPlatformFees,
+    totalFulfillmentCost: outputs.totalFulfillmentCost,
+    totalMarketingCost: outputs.adSpendCpa,
+    actualNetProfit: outputs.netProfit,
+    netMarginPercent: outputs.netMarginPercent,
+    breakEvenRoas: outputs.breakEvenRoas,
+    combinedFeeRatePercent,
+    isAchievable: true,
+  };
+}

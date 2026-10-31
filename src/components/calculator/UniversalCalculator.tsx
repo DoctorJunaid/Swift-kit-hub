@@ -5,6 +5,7 @@ import { CalculatorInputs, PlatformConfig } from '../../types/calculator';
 import {
   calculateOrderMetrics,
   generateSensitivityMatrix,
+  calculateReversePriceForTargetNetProfit,
   formatCurrency,
   formatPercent,
   formatMultiplier,
@@ -27,6 +28,8 @@ import { BentoSeoSection } from './BentoSeoSection';
 import { StackedBreakdownBar } from './StackedBreakdownBar';
 import { SensitivityMatrixTable } from './SensitivityMatrixTable';
 import { BreakEvenAdvancedEngine } from './BreakEvenAdvancedEngine';
+import { ReceiptCanvasModal } from './ReceiptCanvasModal';
+import { EmbedModal } from './EmbedModal';
 import { debouncedTrackCalculation, trackEvent } from '../../utils/analytics';
 import {
   Copy,
@@ -44,6 +47,9 @@ import {
   Layers,
   ShieldCheck,
   ExternalLink,
+  Receipt,
+  Code2,
+  ArrowLeftRight,
 } from 'lucide-react';
 
 interface UniversalCalculatorProps {
@@ -138,6 +144,13 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
   const [copiedBrief, setCopiedBrief] = useState<boolean>(false);
   const [activeAnalysisTab, setActiveAnalysisTab] = useState<'matrix' | 'waterfall' | 'media-rules'>('matrix');
 
+  // New interactive states: Kill-Or-Scale Receipt Modal, Embed Modal, and Reverse Target Profit Slider
+  const [isReceiptModalOpen, setIsReceiptModalOpen] = useState<boolean>(false);
+  const [isEmbedModalOpen, setIsEmbedModalOpen] = useState<boolean>(false);
+  const [isReverseMode, setIsReverseMode] = useState<boolean>(false);
+  const [targetNetProfit, setTargetNetProfit] = useState<number>(15.0);
+  const [reverseApplied, setReverseApplied] = useState<boolean>(false);
+
   const { isStuck } = useStickyHudScroll();
 
   // Sync state if initialInputs changes
@@ -151,6 +164,25 @@ export const UniversalCalculator: React.FC<UniversalCalculatorProps> = ({
     () => generateSensitivityMatrix(outputs.grossRevenue, outputs.grossProfitBeforeAds, outputs.breakEvenRoas),
     [outputs]
   );
+
+  // Reverse Solver derivation
+  const reverseResult = useMemo(
+    () => calculateReversePriceForTargetNetProfit(targetNetProfit, inputs),
+    [targetNetProfit, inputs]
+  );
+
+  const handleApplyReversePrice = () => {
+    if (reverseResult.isAchievable && reverseResult.requiredRetailPrice > 0) {
+      handleInputChange('price', reverseResult.requiredRetailPrice);
+      setReverseApplied(true);
+      setTimeout(() => setReverseApplied(false), 2000);
+      trackEvent('reverse_target_price_applied', {
+        platform: route.slug,
+        target_profit: targetNetProfit,
+        required_price: reverseResult.requiredRetailPrice,
+      });
+    }
+  };
 
   // Track calculator usage with debounce
   useEffect(() => {
@@ -519,6 +551,124 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
           </span>
           <span className="font-mono text-[11px] text-[var(--ink-3)]">Editable</span>
         </div>
+
+        {/* Forward Price vs Reverse Target Profit Mode Selector */}
+        <div className="mb-4 p-1 rounded-xl bg-slate-100 border border-slate-200 flex items-center gap-1 text-xs font-semibold">
+          <button
+            type="button"
+            onClick={() => setIsReverseMode(false)}
+            className={`flex-1 py-1.5 px-3 rounded-lg text-center transition-all cursor-pointer ${
+              !isReverseMode
+                ? 'bg-white text-slate-900 font-bold shadow-xs'
+                : 'text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            Forward (Price ➔ Net Profit)
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsReverseMode(true)}
+            className={`flex-1 py-1.5 px-3 rounded-lg text-center transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+              isReverseMode
+                ? 'bg-slate-900 text-[#FFC21A] font-bold shadow-xs'
+                : 'text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            <ArrowLeftRight className="w-3.5 h-3.5" />
+            <span>Reverse (Target Profit ➔ Price)</span>
+          </button>
+        </div>
+
+        {/* Reverse Target Profit Interactive Slider Workbench */}
+        {isReverseMode && (
+          <div className="mb-5 p-4 rounded-2xl bg-amber-50/80 border border-amber-200 text-left space-y-3.5 animate-in fade-in duration-150">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                <Target className="w-4 h-4 text-amber-700" />
+                <span className="font-bold text-xs uppercase tracking-wider text-amber-900">
+                  Target Cash Profit Desired Per Unit
+                </span>
+              </div>
+              <span className="font-mono text-base font-bold text-amber-950">
+                {formatCurrency(targetNetProfit, currencySymbol)} <span className="text-xs font-normal text-amber-800">/unit</span>
+              </span>
+            </div>
+
+            {/* Slider Control */}
+            <div className="space-y-1.5">
+              <input
+                type="range"
+                min={1}
+                max={100}
+                step={0.5}
+                value={targetNetProfit}
+                onChange={(e) => setTargetNetProfit(parseFloat(e.target.value) || 0)}
+                className="w-full accent-amber-600 cursor-pointer h-2 bg-amber-200/90 rounded-lg"
+              />
+              <div className="flex justify-between text-[10px] font-mono text-amber-750">
+                <span>{currencySymbol}1.00</span>
+                <span>{currencySymbol}25.00</span>
+                <span>{currencySymbol}50.00</span>
+                <span>{currencySymbol}75.00</span>
+                <span>{currencySymbol}100.00</span>
+              </div>
+            </div>
+
+            {/* Quick Preset Buttons */}
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="text-[11px] text-amber-800 font-medium">Quick Targets:</span>
+              {[5, 10, 15, 20, 25, 35, 50].map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTargetNetProfit(t)}
+                  className={`px-2 py-0.5 rounded-md font-mono text-[11px] transition-all cursor-pointer ${
+                    targetNetProfit === t
+                      ? 'bg-amber-900 text-white font-bold'
+                      : 'bg-white border border-amber-300 text-amber-900 hover:bg-amber-100'
+                  }`}
+                >
+                  {currencySymbol}{t}
+                </button>
+              ))}
+            </div>
+
+            {/* Live Reverse Calculation Result Card */}
+            {reverseResult.isAchievable ? (
+              <div className="pt-2 border-t border-amber-200/80 space-y-2.5">
+                <div className="p-3 bg-white rounded-xl border border-amber-300/80 flex items-center justify-between shadow-xs">
+                  <div>
+                    <div className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+                      Exact Retail Price to Charge
+                    </div>
+                    <div className="font-mono text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
+                      {formatCurrency(reverseResult.requiredRetailPrice, currencySymbol)}
+                    </div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">
+                      Achieves <strong className="text-emerald-700 font-semibold">{formatPercent(reverseResult.netMarginPercent)} net margin</strong> (BE ROAS {formatMultiplier(reverseResult.breakEvenRoas)})
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleApplyReversePrice}
+                    className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-[#FFC21A] font-mono text-xs font-bold transition-all shadow-xs inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
+                  >
+                    {reverseApplied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Sparkles className="w-3.5 h-3.5" />}
+                    <span>{reverseApplied ? 'Applied!' : 'Apply Price'}</span>
+                  </button>
+                </div>
+
+                <p className="text-[11px] text-amber-900/90 leading-relaxed font-sans">
+                  💡 <strong>Formula Breakdown:</strong> To pocket <strong>{formatCurrency(targetNetProfit, currencySymbol)}</strong> cash in bank after <strong>{formatCurrency(reverseResult.totalPlatformFees, currencySymbol)}</strong> platform cuts ({reverseResult.combinedFeeRatePercent}% rate), <strong>{formatCurrency(reverseResult.totalFulfillmentCost, currencySymbol)}</strong> fulfillment/COGS, and <strong>{formatCurrency(reverseResult.totalMarketingCost, currencySymbol)}</strong> CPA, you must charge <strong>{formatCurrency(reverseResult.requiredRetailPrice, currencySymbol)}</strong>.
+                </p>
+              </div>
+            ) : (
+              <div className="p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs">
+                ⚠️ {reverseResult.unachievableReason}
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <NumberField
@@ -896,16 +1046,36 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
         <button
           type="button"
           onClick={handleCopyBrief}
-          className="flex-1 min-h-[44px] px-5 rounded-full bg-[#FFC21A] hover:bg-white text-[#14120A] border border-[#E5CE52] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="flex-1 min-h-[44px] px-4 rounded-full bg-[#FFC21A] hover:bg-white text-[#14120A] border border-[#E5CE52] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           {copiedBrief ? <Check className="w-4 h-4 text-[#14120A]" /> : <Copy className="w-4 h-4 text-[#14120A]" />}
-          <span>{copiedBrief ? 'Brief Copied to Clipboard!' : 'Copy Executive Brief'}</span>
+          <span>{copiedBrief ? 'Copied Brief!' : 'Copy Executive Brief'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setIsReceiptModalOpen(true)}
+          className="min-h-[44px] px-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-[#FFC21A] font-mono text-xs font-bold border border-slate-800 transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-95"
+          title="Generate Kill-Or-Scale terminal PNG receipt"
+        >
+          <Receipt className="w-3.5 h-3.5 text-[#FFC21A]" />
+          <span>Audit Receipt</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setIsEmbedModalOpen(true)}
+          className="min-h-[44px] px-3.5 rounded-full bg-[var(--surface-2)] hover:bg-[#111113] hover:text-white text-[var(--ink)] font-mono text-xs font-bold border border-[var(--line)] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          title="Embed this interactive calculator on your blog"
+        >
+          <Code2 className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">Embed</span>
         </button>
 
         <button
           type="button"
           onClick={handleCopyLink}
-          className="min-h-[44px] px-4 rounded-full bg-[var(--surface-2)] hover:bg-[#111113] hover:text-white text-[var(--ink)] font-mono text-xs font-bold border border-[var(--line)] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          className="min-h-[44px] px-3.5 rounded-full bg-[var(--surface-2)] hover:bg-[#111113] hover:text-white text-[var(--ink)] font-mono text-xs font-bold border border-[var(--line)] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
           title="Share calculation link"
         >
           {copiedLink ? <Check className="w-3.5 h-3.5 text-[#12B76A]" /> : <Share2 className="w-3.5 h-3.5 text-[var(--ink)]" />}
@@ -915,7 +1085,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
         <button
           type="button"
           onClick={handleExportCsv}
-          className="min-h-[44px] px-4 rounded-full bg-[var(--surface-2)] hover:bg-[#111113] hover:text-white text-[var(--ink)] font-mono text-xs font-bold border border-[var(--line)] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          className="min-h-[44px] px-3.5 rounded-full bg-[var(--surface-2)] hover:bg-[#111113] hover:text-white text-[var(--ink)] font-mono text-xs font-bold border border-[var(--line)] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
           title="Export CSV audit file"
         >
           <Download className="w-3.5 h-3.5" />
@@ -997,8 +1167,9 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
   );
 
   return (
-    <ToolPageTemplate
-      route={route}
+    <>
+      <ToolPageTemplate
+        route={route}
       mode="unit-order"
       onModeChange={() => {}}
       showModeToggle={false}
@@ -1040,5 +1211,24 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
       guideSection={<BentoSeoSection route={route} currencySymbol={currencySymbol} />}
       recommendedRail={<RecommendedToolsRail currentSlug={route.slug} />}
     />
-  );
+
+    <ReceiptCanvasModal
+      isOpen={isReceiptModalOpen}
+      onClose={() => setIsReceiptModalOpen(false)}
+      inputs={inputs}
+      outputs={outputs}
+      platformName={platformDisplayName}
+      currencySymbol={currencySymbol}
+      toolTitle={route.h1 || route.title}
+    />
+
+    <EmbedModal
+      isOpen={isEmbedModalOpen}
+      onClose={() => setIsEmbedModalOpen(false)}
+      toolName={route.h1 || route.targetKeyword || 'Calculator'}
+      toolPath={route.path}
+      currencySymbol={currencySymbol}
+    />
+  </>
+);
 };

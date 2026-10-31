@@ -28,6 +28,15 @@ import {
   calculateDiscountSalePriceMetrics,
   simulateTargetProfitScale,
   calculateAovMetrics,
+  calculateReversePriceForTargetNetProfit,
+  calculateDeMinimisTariffMetrics,
+  calculateTikTokSampleRoiMetrics,
+  calculateMorComparisonMetrics,
+  calculateStanVsBeaconsMetrics,
+  calculateSkoolVsKajabiMetrics,
+  calculateAmazonFbaLowInventoryMetrics,
+  calculateTemuLocalSellerMetrics,
+  calculateWhatnotFeeMetrics,
 } from '../src/utils/calculatorMath.js';
 
 
@@ -910,6 +919,196 @@ assert(aovTest.incrementalRevenue === 9490.00, 'AOV: Incremental Revenue == +$9,
 assert(aovTest.allowableCac === 28.63, 'AOV: Allowable CAC Expands to $28.63', 28.63, aovTest.allowableCac);
 assert(aovTest.allowableCacExpansion === 6.63, 'AOV: Allowable CAC Expansion == +$6.63', 6.63, aovTest.allowableCacExpansion);
 assert(aovTest.allowableCacLiftPercent === 30.14, 'AOV: Allowable CAC Lift Percent == +30.14%', 30.14, aovTest.allowableCacLiftPercent);
+
+// Test 39: Reverse "Solve for Target Net Profit" Engine (TikTok Shop Scenario)
+// Target: $15.00 cash profit per unit
+// Inputs: referral 6%, affiliate 15%, processing 2.9% + $0.30, cogs $10, shipping $5, adSpend $12
+const reverseTest = calculateReversePriceForTargetNetProfit(15.00, {
+  price: 0,
+  shippingCharged: 0,
+  discount: 0,
+  cogs: 10.0,
+  shippingCost: 5.0,
+  referralFeePercent: 6.0,
+  listingFeeFixed: 0,
+  processingFeePercent: 2.9,
+  processingFeeFixed: 0.30,
+  affiliatePercent: 15.0,
+  offsiteAdsPercent: 0,
+  surchargePercent: 0,
+  refundRatePercent: 0,
+  adSpendCpa: 12.0,
+  additionalCostFixed: 0,
+});
+
+assert(reverseTest.isAchievable === true, 'Reverse Solve: Solvable scenario marked achievable', true, reverseTest.isAchievable);
+assert(reverseTest.requiredRetailPrice === 55.58, 'Reverse Solve: Required Retail Price solves to $55.58', 55.58, reverseTest.requiredRetailPrice);
+assert(reverseTest.actualNetProfit === 15.00, 'Reverse Solve: Verification achieves exact $15.00 net cash profit', 15.00, reverseTest.actualNetProfit);
+assert(reverseTest.combinedFeeRatePercent === 23.90, 'Reverse Solve: Combined fee rate == 23.90%', 23.90, reverseTest.combinedFeeRatePercent);
+
+// Test 40: Reverse Solve Impossible Fee Scenario (>100% combined fee)
+const reverseImpossible = calculateReversePriceForTargetNetProfit(20.00, {
+  price: 0,
+  shippingCharged: 0,
+  discount: 0,
+  cogs: 10.0,
+  shippingCost: 5.0,
+  referralFeePercent: 50.0,
+  listingFeeFixed: 0,
+  processingFeePercent: 30.0,
+  processingFeeFixed: 0,
+  affiliatePercent: 25.0, // 50 + 30 + 25 = 105% fees
+  offsiteAdsPercent: 0,
+  surchargePercent: 0,
+  refundRatePercent: 0,
+  adSpendCpa: 5.0,
+});
+assert(reverseImpossible.isAchievable === false, 'Reverse Solve: >100% fee correctly flagged unachievable', false, reverseImpossible.isAchievable);
+
+// ============================================================================
+// 2026 HIGH-DEMAND, ULTRA-LOW-COMPETITION CALCULATOR SUITE TESTS
+// ============================================================================
+
+// 1. De Minimis & Section 301 Tariff Landed Cost Calculator
+const deMinimisTest = calculateDeMinimisTariffMetrics({
+  factoryCogs: 15.00,
+  airShippingCost: 6.50,
+  baseHtsDutyPercent: 16.5,
+  section301DutyPercent: 7.5,
+  postalEntryFee: 3.00,
+  retailPrice: 45.00,
+  oceanFreightPerUnit: 1.20,
+  domestic3plFulfillment: 5.50,
+});
+assert(deMinimisTest.customsValue === 15.00, 'De Minimis: Customs Value FOB == $15.00', 15.00, deMinimisTest.customsValue);
+assert(deMinimisTest.baseHtsDuty === 2.48, 'De Minimis: Base HTS 16.5% on $15 == $2.48', 2.48, deMinimisTest.baseHtsDuty);
+assert(deMinimisTest.section301Duty === 1.13, 'De Minimis: Sec 301 7.5% on $15 == $1.13', 1.13, deMinimisTest.section301Duty);
+assert(deMinimisTest.totalTariffDuty === 3.61, 'De Minimis: Total Tariff & Duties == $3.61', 3.61, deMinimisTest.totalTariffDuty);
+assert(deMinimisTest.totalLandedCostAir === 28.11, 'De Minimis: Total Landed Air Cost == $28.11 (15 + 6.5 + 3.61 + 3)', 28.11, deMinimisTest.totalLandedCostAir);
+assert(deMinimisTest.pre2026LandedCostAir === 21.50, 'De Minimis: Pre-2026 Duty-Free Cost == $21.50', 21.50, deMinimisTest.pre2026LandedCostAir);
+assert(deMinimisTest.dutyCostIncreaseDollar === 6.61, 'De Minimis: Landed Cost Jump == +$6.61/unit', 6.61, deMinimisTest.dutyCostIncreaseDollar);
+assert(deMinimisTest.bulkTotalLandedCost === 25.31, 'De Minimis: Bulk 3PL Ocean Landed Cost == $25.31 (15 + 1.2 + 3.61 + 5.5)', 25.31, deMinimisTest.bulkTotalLandedCost);
+assert(deMinimisTest.costSavingsPerUnit3pl === 2.80, 'De Minimis: 3PL Ocean Saves $2.80/unit over direct air dropship', 2.80, deMinimisTest.costSavingsPerUnit3pl);
+assert(deMinimisTest.recommendedFulfillmentStrategy === 'local-3pl', 'De Minimis: Recommends local-3pl strategy', 'local-3pl', deMinimisTest.recommendedFulfillmentStrategy);
+
+// 2. TikTok Shop Affiliate Sample ROI & Ghosting Calculator
+const ttSampleTest = calculateTikTokSampleRoiMetrics({
+  sampleUnitCogs: 8.00,
+  samplePostage: 4.50,
+  samplesSent: 100,
+  creatorPostRatePercent: 40,
+  retailPrice: 35.00,
+  unitCogs: 8.00,
+  unitShipping: 4.50,
+  tikTokShopFeePercent: 8.0,
+  affiliateCommissionPercent: 15.0,
+  expectedViewsPerVideo: 5000,
+  videoConversionRatePercent: 0.15,
+});
+assert(ttSampleTest.totalSampleCostOutlay === 1250.00, 'TikTok Sample: 100 samples at $12.50 == $1,250 outlay', 1250.00, ttSampleTest.totalSampleCostOutlay);
+assert(ttSampleTest.postedVideosCount === 40, 'TikTok Sample: 40% post rate == 40 videos posted', 40, ttSampleTest.postedVideosCount);
+assert(ttSampleTest.ghostedCreatorsCount === 60, 'TikTok Sample: 60 creators ghosted', 60, ttSampleTest.ghostedCreatorsCount);
+assert(ttSampleTest.effectiveCostPerPostedVideo === 31.25, 'TikTok Sample: Effective cost per video == $31.25 ($1250 / 40)', 31.25, ttSampleTest.effectiveCostPerPostedVideo);
+assert(ttSampleTest.projectedTotalViews === 200000, 'TikTok Sample: 40 videos * 5k views == 200,000 views', 200000, ttSampleTest.projectedTotalViews);
+assert(ttSampleTest.projectedOrders === 300, 'TikTok Sample: 200k views * 0.15% == 300 orders', 300, ttSampleTest.projectedOrders);
+assert(ttSampleTest.projectedGmv === 10500.00, 'TikTok Sample: 300 * $35 == $10,500 GMV', 10500.00, ttSampleTest.projectedGmv);
+assert(ttSampleTest.netCampaignProfit > 0, 'TikTok Sample: Net campaign profit is positive', true, ttSampleTest.netCampaignProfit > 0);
+assert(ttSampleTest.campaignVerdict === 'profitable', 'TikTok Sample: Campaign verdict is profitable', 'profitable', ttSampleTest.campaignVerdict);
+
+// 3. Polar.sh vs Lemon Squeezy vs Paddle MoR Comparator
+const morTest = calculateMorComparisonMetrics({
+  monthlyMrr: 10000.00,
+  averageTicketPrice: 29.00,
+  internationalCardPercent: 35,
+  paypalCheckoutPercent: 20,
+  monthlyPayoutsCount: 2,
+});
+assert(morTest.monthlyTransactions === 345, 'MoR: $10,000 / $29 == 345 txns', 345, morTest.monthlyTransactions);
+assert(morTest.polar.totalFeesAmount === 538.00, 'MoR: Polar total fees == $538 ($400 + $138)', 538.00, morTest.polar.totalFeesAmount);
+assert(morTest.lemonSqueezy.totalFeesAmount === 756.00, 'MoR: Lemon Squeezy total fees == $756 ($500 + $172.50 + $82.50 + $1)', 756.00, morTest.lemonSqueezy.totalFeesAmount);
+assert(morTest.bestProvider === 'Polar.sh', 'MoR: Polar.sh is best provider for net take-home', 'Polar.sh', morTest.bestProvider);
+assert(morTest.polarVsLemonAnnualSavings === 2616.00, 'MoR: Polar saves $2,616/year over Lemon Squeezy ($218/mo * 12)', 2616.00, morTest.polarVsLemonAnnualSavings);
+
+// 4. Stan Store vs Beacons Break-Even Calculator
+const stanTest = calculateStanVsBeaconsMetrics({
+  monthlySalesRevenue: 1500.00,
+  averageOrderValue: 35.00,
+  stanTier: 'creator',
+  beaconsTier: 'vip',
+});
+assert(stanTest.stanSubscriptionFee === 29.00, 'Stan vs Beacons: Stan Creator is $29/mo', 29.00, stanTest.stanSubscriptionFee);
+assert(stanTest.beaconsSubscriptionFee === 10.00, 'Stan vs Beacons: Beacons VIP is $10/mo', 10.00, stanTest.beaconsSubscriptionFee);
+assert(stanTest.beaconsPlatformTransactionFee === 135.00, 'Stan vs Beacons: 9% on $1,500 == $135.00', 135.00, stanTest.beaconsPlatformTransactionFee);
+assert(stanTest.crossoverMonthlyRevenue === 211.11, 'Stan vs Beacons: Crossover point == $211.11/mo', 211.11, stanTest.crossoverMonthlyRevenue);
+assert(stanTest.cheaperPlatform === 'stan', 'Stan vs Beacons: Stan is cheaper at $1,500/mo', 'stan', stanTest.cheaperPlatform);
+assert(stanTest.monthlyDifference === 116.00, 'Stan vs Beacons: Stan saves $116.00/mo ($135 - $19)', 116.00, stanTest.monthlyDifference);
+
+// 5. Skool vs Circle vs Kajabi Total Cost Calculator
+const skoolTest = calculateSkoolVsKajabiMetrics({
+  memberCount: 50,
+  monthlyPricePerMember: 49.00,
+  skoolPlan: 'hobby',
+});
+assert(skoolTest.monthlyMrr === 2450.00, 'Skool vs Kajabi: 50 * $49 == $2,450 MRR', 2450.00, skoolTest.monthlyMrr);
+assert(skoolTest.skoolFixedFee === 9.00, 'Skool vs Kajabi: Skool Hobby fee == $9/mo', 9.00, skoolTest.skoolFixedFee);
+assert(skoolTest.skoolTransactionFee === 245.00, 'Skool vs Kajabi: Skool Hobby 10% fee == $245.00', 245.00, skoolTest.skoolTransactionFee);
+assert(skoolTest.skoolHobbyToProCrossoverMrr === 1267.61, 'Skool vs Kajabi: Hobby to Pro crossover == $1,267.61 MRR', 1267.61, skoolTest.skoolHobbyToProCrossoverMrr);
+
+// 6. Amazon FBA 2026 Low-Inventory & Inbound Placement Calculator
+const amazonFbaTest = calculateAmazonFbaLowInventoryMetrics({
+  monthlyUnitsSold: 500,
+  sizeTier: 'large_standard_under_3lb',
+  daysOfSupplyBracket: 'under_14',
+  inboundStrategy: 'minimal_single',
+  productPrice: 29.99,
+  standardFbaFee: 3.75,
+});
+assert(amazonFbaTest.lowInventoryFeePerUnit === 0.97, 'Amazon FBA: Low inventory penalty == $0.97/unit', 0.97, amazonFbaTest.lowInventoryFeePerUnit);
+assert(amazonFbaTest.inboundPlacementFeePerUnit === 0.42, 'Amazon FBA: Inbound placement fee == $0.42/unit', 0.42, amazonFbaTest.inboundPlacementFeePerUnit);
+assert(amazonFbaTest.totalNew2026FeesPerUnit === 1.39, 'Amazon FBA: Combined new 2026 fee drag == $1.39/unit', 1.39, amazonFbaTest.totalNew2026FeesPerUnit);
+assert(amazonFbaTest.totalMonthly2026FeeDrag === 695.00, 'Amazon FBA: Monthly fee drag on 500 units == $695.00', 695.00, amazonFbaTest.totalMonthly2026FeeDrag);
+assert(amazonFbaTest.isPenaltyExempt === false, 'Amazon FBA: Not exempt with under 14 days supply', false, amazonFbaTest.isPenaltyExempt);
+
+// 7. Temu Local Seller Profit & VAT Calculator
+const temuTest = calculateTemuLocalSellerMetrics({
+  region: 'UK',
+  sellingPrice: 22.00,
+  factoryCogs: 5.00,
+  bulkFreightPerUnit: 1.20,
+  dutyRatePercent: 6.5,
+  isUkVatRegistered: false,
+  domesticFulfillmentCost: 3.50,
+  temuCommissionPercent: 5.0,
+  amazonPriceCeiling: 28.00,
+});
+assert(temuTest.importDutyAmount === 0.33, 'Temu Local: 6.5% duty on £5 == £0.33', 0.33, temuTest.importDutyAmount);
+assert(temuTest.landedCostToWarehouse === 6.53, 'Temu Local: Landed cost to UK warehouse == £6.53', 6.53, temuTest.landedCostToWarehouse);
+assert(temuTest.ukVatAmount === 1.31, 'Temu Local: 20% UK import VAT == £1.31', 1.31, temuTest.ukVatAmount);
+assert(temuTest.temuPlatformFee === 1.10, 'Temu Local: 5% platform fee on £22 == £1.10', 1.10, temuTest.temuPlatformFee);
+assert(temuTest.netProfitPerUnit === 9.56, 'Temu Local: Net profit per unit == £9.56 (£22 - 6.53 - 1.31 - 3.50 - 1.10)', 9.56, temuTest.netProfitPerUnit);
+assert(temuTest.netMarginPercent === 43.45, 'Temu Local: Net margin == 43.45%', 43.45, temuTest.netMarginPercent);
+
+// 8. Whatnot Live Stream Break-Even & Category Fee Calculator
+const whatnotTest = calculateWhatnotFeeMetrics({
+  category: 'standard',
+  sellingPrice: 40.00,
+  itemCogs: 15.00,
+  shippingMode: 'buyer_paid',
+  sellerShippingCost: 0,
+  giveawaysCount: 3,
+  giveawayItemCost: 5.00,
+  giveawayShippingCost: 4.00,
+  totalLotsSoldInStream: 25,
+});
+assert(whatnotTest.commissionPercent === 8.0, 'Whatnot: Standard category commission == 8.0%', 8.0, whatnotTest.commissionPercent);
+assert(whatnotTest.commissionFee === 3.20, 'Whatnot: 8% on $40 == $3.20', 3.20, whatnotTest.commissionFee);
+assert(whatnotTest.paymentProcessingFee === 1.46, 'Whatnot: 2.9% + $0.30 on $40 == $1.46', 1.46, whatnotTest.paymentProcessingFee);
+assert(whatnotTest.totalWhatnotFees === 4.66, 'Whatnot: Total fees == $4.66', 4.66, whatnotTest.totalWhatnotFees);
+assert(whatnotTest.giveawayTotalCost === 27.00, 'Whatnot: 3 giveaways * ($5 + $4) == $27.00', 27.00, whatnotTest.giveawayTotalCost);
+assert(whatnotTest.giveawayCostPerSale === 1.08, 'Whatnot: Giveaway drag per sale == $1.08 ($27 / 25)', 1.08, whatnotTest.giveawayCostPerSale);
+assert(whatnotTest.finalNetProfitPerItem === 19.26, 'Whatnot: Net profit per item == $19.26 ($40 - 15 - 4.66 - 1.08)', 19.26, whatnotTest.finalNetProfitPerItem);
+assert(whatnotTest.finalNetMarginPercent === 48.15, 'Whatnot: Net margin == 48.15%', 48.15, whatnotTest.finalNetMarginPercent);
+assert(whatnotTest.breakEvenAuctionStartBid === 18.38, 'Whatnot: Break-even auction start bid == $18.38', 18.38, whatnotTest.breakEvenAuctionStartBid);
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {
