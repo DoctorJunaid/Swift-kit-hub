@@ -496,7 +496,11 @@ export interface RegistryTool extends ToolItem {
 export const ALL_REGISTRY_TOOLS: RegistryTool[] = CATEGORIES.flatMap((cat, catIdx) => {
   const palette = getCategoryPalette(cat.id);
   return cat.tools.map((tool, toolIdx) => {
-    const meta = TOOL_CURATED_META[tool.id];
+    const normalizedId = tool.id.replace(/-calculator$/, '').replace(/-fee$/, '');
+    const meta =
+      TOOL_CURATED_META[tool.id] ||
+      TOOL_CURATED_META[tool.slug] ||
+      TOOL_CURATED_META[normalizedId];
     return {
       ...tool,
       categoryId: cat.id,

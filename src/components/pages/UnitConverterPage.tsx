@@ -241,13 +241,83 @@ interface UnitPreset {
 }
 
 const UNIT_PRESETS: UnitPreset[] = [
-  { id: '1m-cm',        name: '1 m → cm',        category: 'length',      value: 1,    fromUnit: 'm',   toUnit: 'cm'   },
-  { id: '5k-run',       name: '5 km → mi',       category: 'length',      value: 5,    fromUnit: 'km',  toUnit: 'mile' },
-  { id: 'highway-speed',name: '65 mph → km/h',   category: 'speed',       value: 65,   fromUnit: 'mph', toUnit: 'km/h' },
-  { id: 'body-temp',    name: '98.6°F → °C',     category: 'temperature', value: 98.6, fromUnit: 'F',   toUnit: 'C'    },
-  { id: 'baking-flour', name: '500 g → lb',      category: 'weight',      value: 500,  fromUnit: 'g',   toUnit: 'lb'   },
-  { id: 'cloud-drive',  name: '1 TB → GB',       category: 'digital',     value: 1,    fromUnit: 'TB',  toUnit: 'GB'   },
+  { id: '100cm-in',     name: '100 cm → in',     category: 'length',      value: 100,  fromUnit: 'cm',   toUnit: 'inch' },
+  { id: '1kg-lb',       name: '1 kg → lb',       category: 'weight',      value: 1,    fromUnit: 'kg',   toUnit: 'lb'   },
+  { id: '68f-c',        name: '68°F → °C',       category: 'temperature', value: 68,   fromUnit: 'F',    toUnit: 'C'    },
+  { id: '100kmh-mph',   name: '100 km/h → mph',  category: 'speed',       value: 100,  fromUnit: 'km/h', toUnit: 'mph'  },
+  { id: '1gb-mb',       name: '1 GB → MB',       category: 'digital',     value: 1,    fromUnit: 'GB',   toUnit: 'MB'   },
+  { id: '5k-run',       name: '5 km → mi',       category: 'length',      value: 5,    fromUnit: 'km',   toUnit: 'mile' },
+  { id: '1m-ft',        name: '1 m → ft',        category: 'length',      value: 1,    fromUnit: 'm',    toUnit: 'foot' },
+  { id: '1gal-l',       name: '1 gal → L',       category: 'volume',      value: 1,    fromUnit: 'gallon', toUnit: 'l'  },
+  { id: '100psi-bar',   name: '100 psi → bar',   category: 'pressure',    value: 100,  fromUnit: 'psi',  toUnit: 'bar'  },
+  { id: '500g-lb',      name: '500 g → lb',      category: 'weight',      value: 500,  fromUnit: 'g',    toUnit: 'lb'   },
 ];
+
+// Category-specific quick conversion pairs for contextual 1-click execution
+const CATEGORY_POPULAR_PAIRS: Record<UnitCategory, Array<{ label: string; value: number; from: string; to: string }>> = {
+  length: [
+    { label: '100 cm → in', value: 100, from: 'cm', to: 'inch' },
+    { label: '1 m → ft',    value: 1,   from: 'm',  to: 'foot' },
+    { label: '5 km → mi',   value: 5,   from: 'km', to: 'mile' },
+    { label: '1 in → mm',   value: 1,   from: 'inch', to: 'mm' },
+    { label: '1 mi → km',   value: 1,   from: 'mile', to: 'km' },
+  ],
+  weight: [
+    { label: '1 kg → lb',  value: 1,   from: 'kg', to: 'lb' },
+    { label: '500 g → lb', value: 500, from: 'g',  to: 'lb' },
+    { label: '1 lb → oz',  value: 1,   from: 'lb', to: 'oz' },
+    { label: '1 ton → kg', value: 1,   from: 'ton', to: 'kg' },
+    { label: '1 oz → g',   value: 1,   from: 'oz', to: 'g' },
+  ],
+  temperature: [
+    { label: '68°F → °C (Room)',    value: 68,   from: 'F', to: 'C' },
+    { label: '32°F → °C (Freeze)',  value: 32,   from: 'F', to: 'C' },
+    { label: '98.6°F → °C (Body)',  value: 98.6, from: 'F', to: 'C' },
+    { label: '100°C → °F (Boil)',   value: 100,  from: 'C', to: 'F' },
+    { label: '0°C → K',             value: 0,    from: 'C', to: 'K' },
+  ],
+  digital: [
+    { label: '1 GB → MB',    value: 1,    from: 'GB', to: 'MB' },
+    { label: '1 TB → GB',    value: 1,    from: 'TB', to: 'GB' },
+    { label: '1024 MB → GB', value: 1024, from: 'MB', to: 'GB' },
+    { label: '1 MB → KB',    value: 1,    from: 'MB', to: 'KB' },
+    { label: '100 GB → TB',  value: 100,  from: 'GB', to: 'TB' },
+  ],
+  speed: [
+    { label: '100 km/h → mph', value: 100, from: 'km/h', to: 'mph' },
+    { label: '65 mph → km/h',  value: 65,  from: 'mph',  to: 'km/h' },
+    { label: '10 m/s → km/h',  value: 10,  from: 'm/s',   to: 'km/h' },
+    { label: '1 knot → mph',   value: 1,   from: 'knots', to: 'mph' },
+  ],
+  volume: [
+    { label: '1 gal → L',      value: 1,   from: 'gallon', to: 'l' },
+    { label: '1 L → fl oz',    value: 1,   from: 'l',      to: 'floz' },
+    { label: '1 cup → ml',     value: 1,   from: 'cup',    to: 'ml' },
+    { label: '500 ml → cup',   value: 500, from: 'ml',     to: 'cup' },
+  ],
+  area: [
+    { label: '1 m² → ft²',     value: 1,   from: 'm2',   to: 'ft2' },
+    { label: '1 acre → sq ft', value: 1,   from: 'acre', to: 'ft2' },
+    { label: '1 ha → acre',    value: 1,   from: 'hectare', to: 'acre' },
+    { label: '1000 ft² → m²',  value: 1000,from: 'ft2',  to: 'm2' },
+  ],
+  time: [
+    { label: '1 hr → min',     value: 1,   from: 'hr',  to: 'min' },
+    { label: '1 day → hr',     value: 1,   from: 'day', to: 'hr' },
+    { label: '1 week → day',   value: 1,   from: 'week', to: 'day' },
+    { label: '60 s → min',     value: 60,  from: 's',   to: 'min' },
+  ],
+  pressure: [
+    { label: '100 psi → bar',  value: 100, from: 'psi', to: 'bar' },
+    { label: '1 atm → psi',    value: 1,   from: 'atm', to: 'psi' },
+    { label: '1 bar → kPa',    value: 1,   from: 'bar', to: 'kpa' },
+  ],
+  energy: [
+    { label: '1 kcal → kJ',    value: 1,   from: 'kcal', to: 'kj' },
+    { label: '1 kWh → BTU',    value: 1,   from: 'kwh',  to: 'btu' },
+    { label: '1000 J → cal',   value: 1000,from: 'j',    to: 'cal' },
+  ],
+};
 
 export interface ConversionHistoryItem {
   id: string;
@@ -841,31 +911,47 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
         </button>
       </div>
 
-      {/* Subtle Quick Presets Chips */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth pt-0.5">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0">Presets:</span>
-        {UNIT_PRESETS.map((p) => {
-          const isSelected =
-            p.category === selectedCategory &&
-            p.fromUnit === fromUnit &&
-            p.toUnit === toUnit &&
-            p.value === parseFloat(fromValue);
-          return (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => handleApplyPreset(p)}
-              className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-full font-sans text-[11px] font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap active:scale-95 ${
-                isSelected
-                  ? 'bg-amber-400 text-slate-950 font-bold border border-amber-500 shadow-2xs'
-                  : 'bg-slate-50 hover:bg-amber-50/70 text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-amber-300'
-              }`}
-            >
-              {p.name}
-            </button>
-          );
-        })}
-      </div>
+      {/* Subtle Quick Presets Chips - Category Contextual */}
+      {CATEGORY_POPULAR_PAIRS[selectedCategory] && (
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth pt-0.5">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0">
+            {currentCatConfig.name} Presets:
+          </span>
+          {CATEGORY_POPULAR_PAIRS[selectedCategory].map((pair) => {
+            const isSelected =
+              pair.from === fromUnit &&
+              pair.to === toUnit &&
+              pair.value === parseFloat(fromValue);
+            return (
+              <button
+                key={pair.label}
+                type="button"
+                onClick={() => {
+                  setFromUnit(pair.from);
+                  setToUnit(pair.to);
+                  setFromValue(String(pair.value));
+                  lastEditedRef.current = 'from';
+                  const res = calculateUnitConversion({
+                    category: selectedCategory,
+                    value: pair.value,
+                    fromUnit: pair.from,
+                    toUnit: pair.to,
+                  });
+                  const pp = precision === 0 ? 8 : precision;
+                  setToValue(String(Number(res.result.toFixed(pp))));
+                }}
+                className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-full font-sans text-[11px] font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap active:scale-95 ${
+                  isSelected
+                    ? 'bg-amber-400 text-slate-950 font-bold border border-amber-500 shadow-2xs'
+                    : 'bg-slate-50 hover:bg-amber-50/70 text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-amber-300'
+                }`}
+              >
+                {pair.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Minimal Footer Note */}
       <div className="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between font-sans text-[11px] text-slate-400">
@@ -1087,11 +1173,11 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
         </div>
       )}
 
-      {/* Interactive Quiz Mode: Test Your Intuition */}
-      <div className="p-3.5 rounded-xl bg-slate-900 text-white shadow-2xs text-left">
+      {/* Interactive Quiz Mode: Test Your Intuition - Light Mode Pastel Card */}
+      <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 text-slate-900 shadow-2xs text-left">
         <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 tracking-wide uppercase">
-            <Trophy size={14} className="text-amber-400" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 tracking-wide uppercase">
+            <Trophy size={14} className="text-amber-600" />
             Quick Brain Challenge
           </span>
           <button
@@ -1103,7 +1189,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
                 setSelectedQuizOption(null);
               }
             }}
-            className="text-[11px] font-semibold text-slate-300 hover:text-white px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
+            className="text-[11px] font-semibold text-slate-700 hover:text-slate-950 px-2.5 py-1 rounded-md bg-white hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer shadow-3xs"
           >
             {showQuiz ? 'Close Quiz' : 'Test Your Knowledge (Quiz Mode)'}
           </button>
@@ -1111,7 +1197,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
 
         {showQuiz ? (
           <div className="space-y-2.5 pt-1">
-            <div className="text-xs font-semibold text-slate-100 leading-snug">
+            <div className="text-xs font-semibold text-slate-900 leading-snug">
               {CHALLENGES[quizIndex % CHALLENGES.length].question}
             </div>
             <div className="grid grid-cols-2 gap-1.5">
@@ -1119,12 +1205,12 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
                 const currentQ = CHALLENGES[quizIndex % CHALLENGES.length];
                 const isSelected = selectedQuizOption === optIdx;
                 const isCorrect = optIdx === currentQ.correctIndex;
-                let btnStyle = 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700';
+                let btnStyle = 'bg-white hover:bg-slate-100/80 text-slate-800 border-slate-200';
                 if (quizRevealed) {
                   if (isCorrect) {
-                    btnStyle = 'bg-emerald-600 text-white font-bold border-emerald-400';
+                    btnStyle = 'bg-emerald-50 text-emerald-950 font-bold border-emerald-300';
                   } else if (isSelected && !isCorrect) {
-                    btnStyle = 'bg-red-600 text-white border-red-400';
+                    btnStyle = 'bg-rose-50 text-rose-950 border-rose-300';
                   }
                 }
                 return (
@@ -1145,13 +1231,13 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
               })}
             </div>
             {quizRevealed && (
-              <div className="p-2.5 rounded-lg bg-white/10 text-[11px] text-slate-200 leading-snug">
-                <span className="font-bold text-amber-300 block mb-0.5">
-                  {selectedQuizOption === CHALLENGES[quizIndex % CHALLENGES.length].correctIndex ? '🎉 Spot on!' : '❌ Incorrect!'}
+              <div className="p-2.5 rounded-lg bg-amber-50/80 border border-amber-200/80 text-[11px] text-amber-950 leading-snug">
+                <span className="font-bold text-amber-900 block mb-0.5">
+                  {selectedQuizOption === CHALLENGES[quizIndex % CHALLENGES.length].correctIndex ? 'Spot on!' : 'Not quite.'}
                 </span>
                 {CHALLENGES[quizIndex % CHALLENGES.length].explanation}
-                <div className="mt-2.5 flex items-center justify-between border-t border-white/10 pt-2">
-                  <span className="text-[10px] font-mono text-slate-400">Score: {quizScore} pts</span>
+                <div className="mt-2.5 flex items-center justify-between border-t border-amber-200/60 pt-2">
+                  <span className="text-[10px] font-mono text-amber-800">Score: {quizScore} pts</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -1159,7 +1245,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
                       setSelectedQuizOption(null);
                       setQuizRevealed(false);
                     }}
-                    className="px-3 py-1 rounded bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-all cursor-pointer active:scale-95"
+                    className="px-3 py-1 rounded bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-all cursor-pointer active:scale-95 border border-amber-500 shadow-2xs"
                   >
                     Next Question →
                   </button>
@@ -1168,7 +1254,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
             )}
           </div>
         ) : (
-          <p className="text-[11px] text-slate-400 leading-normal">
+          <p className="text-[11px] text-slate-600 leading-normal">
             Can you guess how many feet are in a mile or why 1 TB is only 931 GB? Tap to test your intuition!
           </p>
         )}
@@ -1248,6 +1334,38 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
     </GuideAccordion>
   );
 
+  // ── QUICK CONVERSION PRESET ROW ──────────────────────────────────────────
+  const presetRow = (
+    <div className="w-full flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80">
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-0.5 flex-1 min-w-0">
+        <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-slate-500 shrink-0 hidden md:inline mr-1">
+          Quick Conversions:
+        </span>
+        {UNIT_PRESETS.map((p) => {
+          const isSelected =
+            p.category === selectedCategory &&
+            p.fromUnit === fromUnit &&
+            p.toUnit === toUnit &&
+            p.value === parseFloat(fromValue);
+          return (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => handleApplyPreset(p)}
+              className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-full font-sans text-xs font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap active:scale-95 ${
+                isSelected
+                  ? 'bg-amber-400 text-slate-950 font-bold border border-amber-500 shadow-2xs'
+                  : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 shadow-2xs'
+              }`}
+            >
+              <span>{p.name}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   return (
     <ToolPageTemplate
       route={route}
@@ -1258,7 +1376,7 @@ export const UnitConverterPage: React.FC<UnitConverterPageProps> = ({
       copiedLink={copiedValue}
       showModeToggle={false}
       stickyHud={undefined}
-      presetRow={undefined}
+      presetRow={presetRow}
       inputsPanel={inputsPanel}
       resultPanel={resultPanel}
       recommendedRail={<RecommendedToolsRail />}

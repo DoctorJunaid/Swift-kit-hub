@@ -103,7 +103,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Marketing & Advertising Calculators",
         "status": "live",
         "shortDescription": "Find the exact minimum ROAS floor needed to not lose money after COGS and fees.",
-        "metaDescription": "Free break-even ROAS calculator online. No ads, no signup. Find the exact minimum ROAS needed to break even after COGS, platform fees, shipping, and refunds.",
+        "metaDescription": "Calculate your exact break-even ROAS floor and maximum allowable CPA after COGS, merchant processing, and shipping fees. 100% free with zero ads or signup.",
         "formulaOrSpecs": "Break-Even ROAS = 1 ÷ Contribution Margin % = Price ÷ (Price − COGS − Fees)",
         "faqs": [
           {
@@ -158,7 +158,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Marketing & Advertising Calculators",
         "status": "live",
         "shortDescription": "Interlock impressions, clicks, click-through rates, and acquisition costs.",
-        "metaDescription": "Free CPM, CPC, and CTR calculator online. No signup required. Simulate ad funnel metrics, diagnose campaign performance, and calculate ROAS from impressions.",
+        "metaDescription": "Calculate digital advertising CPM, CPC, CTR, total impressions, and click volumes from campaign budgets. Plan media spend with zero ads and no signup.",
         "formulaOrSpecs": "CPC = CPM ÷ (1,000 × CTR%); Clicks = Impressions × CTR%",
         "faqs": [
           {
@@ -201,7 +201,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Marketing & Advertising Calculators",
         "status": "live",
         "shortDescription": "Enter cost, price, fees. See gross margin, markup, net profit and break-even unit volume instantly.",
-        "metaDescription": "Enter cost, price, fees. Get gross margin %, markup, net profit & break-even volume instantly. Built for Shopify, TikTok Shop & DTC brands. Zero ads.",
+        "metaDescription": "Calculate product profit margins, retail markups, gross profit dollars, and break-even sales volume instantly. Built for e-commerce with zero ads or signup.",
         "formulaOrSpecs": "Gross Margin % = ((Retail Price − Landed COGS) ÷ Retail Price) × 100",
         "faqs": [
           {
@@ -256,7 +256,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Marketing & Advertising Calculators",
         "status": "live",
         "shortDescription": "Calculate target cost per acquisition, CPL, sales closing rate, and max allowable lead cost.",
-        "metaDescription": "Free CPA and Cost-Per-Lead calculator online. No ads, no signup. Calculate target CPA, CPL ceiling, sales close rates, customer LTV, and lead generation ROI.",
+        "metaDescription": "Calculate target cost per lead (CPL), allowable CPA floor, close rates, and customer acquisition ROI instantly. Accurate media math with zero ads or signup.",
         "formulaOrSpecs": "Max Allowable CPA = CPL ÷ Sales Closing Rate %; Allowable CPA = Target Margin × AOV",
         "faqs": [
           {
@@ -397,7 +397,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Marketing & Advertising Calculators",
         "status": "live",
         "shortDescription": "Simulate Facebook & Instagram net profit, ROAS vs POAS, and Kill Point CPA.",
-        "metaDescription": "Free Meta Ads profit calculator online. Calculate real Facebook & Instagram net profit, POAS, break-even ROAS, CPA, and attribution-adjusted returns. No signup.",
+        "metaDescription": "Calculate Meta and Facebook ad campaign net profit, return on ad spend (ROAS), and target acquisition CPA. Model media spend with zero ads and no signup.",
         "formulaOrSpecs": "CPA Floor = CPM ÷ (1,000 × CTR × CVR); Net Profit = GMV − COGS − Ad Spend",
         "faqs": [
           {
@@ -448,7 +448,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Marketing & Advertising Calculators",
         "status": "live",
         "shortDescription": "Calculate customer lifetime value, CAC payback period in months, and sustainable unit economics.",
-        "metaDescription": "Free LTV to CAC ratio calculator online. No ads, no signup. Calculate customer lifetime value, CAC payback period in months, gross margin adjusted LTV, and benchmark unit economics.",
+        "metaDescription": "Calculate customer lifetime value to CAC ratio, payback period in months, and sustainable unit economics. Model marketing efficiency with zero ads.",
         "formulaOrSpecs": "LTV:CAC = (Revenue LTV × Gross Margin %) ÷ CAC | Payback Months = CAC ÷ Monthly Gross Margin",
         "faqs": [
           {
@@ -544,7 +544,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Audit Basic, Shopify, and Advanced plans, third-party transaction cuts, and merchant gateway net margins.",
-        "metaDescription": "Calculate Shopify plan costs and payment processing fees free online with no login. Compare Basic (2.9% + $0.30), Grow, and Advanced rates with 0% third-party penalty math.",
+        "metaDescription": "Calculate Shopify plan subscription costs, payment processing rates (2.9% + $0.30), and third-party gateway fee drag. Free tool with zero ads or signup.",
         "formulaOrSpecs": "Net Payout = Gross Sale − (2.9% + $0.30) − Plan Cost − Currency FX Spread",
         "faqs": [
           {
@@ -587,7 +587,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Calculate 2026 US seller commissions, Fulfillment by TikTok (FBT) rates, and affiliate sample margins.",
-        "metaDescription": "Calculate 2026 TikTok Shop US seller fees free online with zero login. Model 8% standard referral, 5% jewelry tier, creator affiliate commission %, and break-even ROAS.",
+        "metaDescription": "Calculate 2026 TikTok Shop US seller commissions, referral rates, affiliate cuts, and net payout profit per order. Free tool with zero ads and no login.",
         "formulaOrSpecs": "Net Payout = Gross Sale − 6.0% Referral Cut − $0.30 Transaction Cut − FBT Logistics",
         "faqs": [
           {
@@ -630,7 +630,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Audit UK 9% commission, 20% VAT reconciliation, creator affiliate splits, and net margin in GBP.",
-        "metaDescription": "How much does TikTok Shop UK really take? Calculate the 9% referral fee, 20% VAT reconciliation, affiliate cuts & your real net profit in £. Instant & free.",
+        "metaDescription": "Calculate 2026 TikTok Shop UK seller referral fees, payment processing charges, and net profit per order. Model VAT impact instantly with zero ads or signup.",
         "formulaOrSpecs": "Net Payout = Gross Sale − 5.0% Standard Commission (VAT Inclusive)",
         "faqs": [
           {
@@ -673,7 +673,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Compute listing, 6.5% transaction, payment processing, regulatory operating fees, and Offsite Ads cuts.",
-        "metaDescription": "Calculate 2026 Etsy seller fees free online with no login required. Model $0.20 listing, 6.5% transaction, 3% + $0.25 payment processing, and 12%–15% Offsite Ads net profit.",
+        "metaDescription": "Calculate 2026 Etsy listing fees ($0.20), transaction cuts (6.5%), payment processing (3% + $0.25), and Offsite Ads profit. Free tool with zero ads.",
         "formulaOrSpecs": "Net Payout = Gross Sale − 6.5% Transaction − (3.0% + $0.25 Payment) − $0.20 Listing Fee",
         "faqs": [
           {
@@ -716,7 +716,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Calculate standard domestic card fees (2.9% + $0.30) or find the exact gross to bill clients to net a target.",
-        "metaDescription": "Calculate 2026 Stripe processing fees (2.9% + $0.30) free online with no login. Includes Reverse Invoice Mode to find the exact gross amount to bill clients to receive full net.",
+        "metaDescription": "Calculate Stripe merchant processing fees (2.9% + $0.30) and reverse fees to invoice clients exact amounts. Instant results with zero ads and no signup.",
         "formulaOrSpecs": "Invoice Gross = (Target Net Payout + $0.30) ÷ (1 − 0.029)",
         "faqs": [
           {
@@ -845,7 +845,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Model landed unit product costs, shipping, advertising CPA, chargeback reserve deductions, and net margins.",
-        "metaDescription": "Free dropshipping profit margin calculator online with zero login or signup. Model supplier COGS, international shipping, ad CPA, chargeback rates, and true net margins.",
+        "metaDescription": "Calculate dropshipping product margins, supplier pricing, ad CPA ceilings, and net order profit after platform fees. Free tool with zero ads or signup.",
         "formulaOrSpecs": "Net Profit = Retail Sale − Supplier Landed COGS − Media CPA − Gateway Fees",
         "faqs": [
           {
@@ -888,7 +888,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Model creator commission tiers, sample seeding costs, and platform take-rates for TikTok Shop campaigns.",
-        "metaDescription": "Calculate TikTok Shop creator affiliate profit margins free online with no login. Model 10%–20% commission splits, creator product sample seeding costs, and platform take-rates.",
+        "metaDescription": "Calculate TikTok creator affiliate earnings, commission rates, and net take-home profit per sponsored video sale. Free tool with zero ads and no signup.",
         "formulaOrSpecs": "Seller Net = GMV − Creator Commission % − TikTok Platform Referral Cut",
         "faqs": [
           {
@@ -931,7 +931,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Calculate dimensional weight, fuel surcharges, residential delivery fees, and shipping margin impact.",
-        "metaDescription": "Calculate dimensional weight (DIM divisor 139 vs 166), carrier fuel surcharges, residential delivery fees, box costs, and free shipping thresholds free online with no login.",
+        "metaDescription": "Calculate dimensional shipping weight (DIM divisor 139/166), carrier fuel surcharges, and box fulfillment costs. Accurate math with zero ads or signup.",
         "formulaOrSpecs": "Dimensional Weight = (L × W × H) ÷ 139; Billable Wt = Max(Actual Wt, DIM Wt)",
         "faqs": [
           {
@@ -1017,7 +1017,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Model baseline AOV, free shipping threshold lift, upsell conversion impact, and allowable CAC expansion.",
-        "metaDescription": "Calculate Average Order Value (AOV), optimal free shipping thresholds, post-purchase upsell lift, and allowable CAC expansion free online with zero login or signup.",
+        "metaDescription": "Calculate average order value (AOV) and average transaction value (ATV) across total revenue and orders. Model profit expansion with zero ads and no signup.",
         "formulaOrSpecs": "AOV = Total Revenue ÷ Total Orders; Allowable CAC Lift = ΔAOV × Gross Margin %",
         "faqs": [
           {
@@ -1060,7 +1060,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Calculate post-de minimis $800 exemption landed duties: Section 301 tariffs, postal entry fees, and China air vs US 3PL ocean economics.",
-        "metaDescription": "Calculate post-de minimis $800 exemption landed import costs free online: Section 301 tariffs (7.5%–25%), HTS duty rates, postal entry fees, and China air vs US 3PL ocean economics.",
+        "metaDescription": "Calculate US Section 301 tariffs, China/Vietnam electronics duties, and import landed costs under HTS Chapter 84/85 rules. Free with zero ads or signup.",
         "formulaOrSpecs": "Landed Cost = Factory COGS + Air Freight + HTS Duty + Section 301 Surcharge + Postal Clearance Fee",
         "faqs": [
           {
@@ -1089,7 +1089,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Compare Merchant of Record (MoR) fees side-by-side: Polar.sh (4% + $0.40) vs Lemon Squeezy (5% + $0.50 + 1.5% int'l) vs Paddle.",
-        "metaDescription": "Compare Merchant of Record (MoR) fees side-by-side: Polar.sh (4% + $0.40) vs Lemon Squeezy (5% + $0.50 + 1.5% int'l) vs Paddle. Discover exact annual savings for SaaS and digital builders.",
+        "metaDescription": "Compare Merchant of Record payment fees between Polar.sh and Lemon Squeezy. Calculate net developer payouts and sales tax handling with zero ads.",
         "formulaOrSpecs": "Net Payout = MRR − (Base % + Fixed Fee + Int'l Surcharges + Payout Fees)",
         "faqs": [
           {
@@ -1293,7 +1293,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Drag-and-drop CSV fee reconciliation for Shopify, TikTok Shop, Stripe, and Etsy. 100% in-browser parsing flags underwater orders and fee leaks.",
-        "metaDescription": "Audit Shopify, TikTok Shop, Stripe, and Etsy monthly payout CSV statements free online. 100% private in-browser reconciliation flags net-negative orders, ad CPA overspend, and hidden fee leaks.",
+        "metaDescription": "Audit and reconcile e-commerce marketplace payout statements against actual bank deposits. Detect hidden fees and discrepancies with zero ads or signup.",
         "formulaOrSpecs": "Net Reconciled Cash = Gross Revenue − Platform Fees − Shipping Drag − Refunds − Ad CPA Allocation",
         "faqs": [
           {
@@ -1332,7 +1332,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Generate vector EU Regulation 2023/988 compliant safety labels with EU Responsible Person, CE/WEEE symbols, QR code, and Declaration of Conformity PDF.",
-        "metaDescription": "Free EU GPSR product safety label & DoC generator online. Compliant with EU Regulation 2023/988. Add EU RP details, CE/WEEE/Triman icons, dynamic QR code, and download thermal 4x6 or A4 vector PDF.",
+        "metaDescription": "Free EU GPSR product safety label & Declaration of Conformity PDF generator. Add EU Responsible Person, CE/WEEE/Triman symbols, dynamic QR codes, and download 4x6 thermal or A4 vector PDFs.",
         "formulaOrSpecs": "Regulation (EU) 2023/988 General Product Safety Traceability & Declaration of Conformity Specifications",
         "faqs": [
           {
@@ -1548,7 +1548,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "PDF & Document Tools",
         "status": "live",
         "shortDescription": "Delete unwanted pages, rotate orientations 90/180/270 degrees, and drag-and-drop to reorder pages privately.",
-        "metaDescription": "Rotate, reorder, and delete PDF pages online free with no login required. Fast drag-and-drop visual page organizer that runs 100% privately in your browser.",
+        "metaDescription": "Rotate PDF orientation 90/180/270 degrees and rearrange page sequences visually in your browser. 100% private client-side processing with zero ads.",
         "formulaOrSpecs": "Page Array Re-Indexing & ISO 32000 /Rotate Attribute Modification (0°, 90°, 180°, 270°)",
         "faqs": [
           {
@@ -1707,7 +1707,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "PDF & Document Tools",
         "status": "live",
         "shortDescription": "Inspect exported WhatsApp .txt and .zip histories locally with rich chat bubbles, media attachment preview, search, statistics, and court/visa-ready PDF export.",
-        "metaDescription": "Free WhatsApp chat viewer & export to PDF online. Read .txt and .zip chat exports locally in your browser with 0 bytes uploaded. Features search, media preview, participant stats, and court-ready PDF generation.",
+        "metaDescription": "View exported WhatsApp .txt and .zip chats locally in your browser. Render authentic chat bubbles, view embedded photos, search messages, analyze participant stats, and export court-ready legal PDFs.",
         "formulaOrSpecs": "Client-Side Regex Stream Parsing & JSZip In-Memory Media Attachment Extraction",
         "faqs": [
           {
@@ -1798,7 +1798,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "SEO & Website Tools",
         "status": "live",
         "shortDescription": "Inspect how URLs display when shared on Facebook, Twitter/X, LinkedIn, and Discord before publishing.",
-        "metaDescription": "Free Open Graph preview tool. Test how your website social card looks on Twitter (X), LinkedIn, Facebook, Discord, and WhatsApp. 100% private, client-side.",
+        "metaDescription": "Preview Open Graph social media cards for Facebook, LinkedIn, X, and Slack in real time. Validate OG image tags and snippet copy with zero ads or login.",
         "formulaOrSpecs": "Facebook/LinkedIn (1200×630) & Twitter/X (1200×675) Social Card Parser",
         "faqs": [
           {
@@ -1970,7 +1970,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "SEO & Website Tools",
         "status": "live",
         "shortDescription": "Build clean UTM tracking URLs for Google, Meta, TikTok & email in seconds without spreadsheets.",
-        "metaDescription": "Build clean UTM tracking URLs for Google, Meta, TikTok & email in seconds. No spreadsheets, zero errors. Preview & copy before you launch. Free forever.",
+        "metaDescription": "Generate clean UTM tracking links for Google Ads, Meta, TikTok & email campaigns in seconds. Includes live URL preview with zero ads and no registration.",
         "formulaOrSpecs": "RFC 3986 URL Encoding & Google Analytics 4 Campaign Parameter Serializer",
         "faqs": [
           {
@@ -2180,7 +2180,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Image & Media Tools",
         "status": "live",
         "shortDescription": "Convert PNG graphics to compressed JPG format with customizable background color filling for transparency.",
-        "metaDescription": "Convert PNG images to standard JPG/JPEG format online. Flatten transparent backgrounds to clean white and reduce file size instantly. 100% in-browser, no upload limits.",
+        "metaDescription": "Convert transparent PNG images to clean, compressed JPG format in your browser. Batch convert files with custom quality, zero ads, and no upload limits.",
         "formulaOrSpecs": "Alpha Channel Flattening over Custom Background & JPEG DCT Quantization",
         "faqs": [
           {
@@ -2219,7 +2219,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Image & Media Tools",
         "status": "live",
         "shortDescription": "Crop photos with freeform or locked aspect ratios (1:1, 4:5, 16:9) with pixel-exact precision in browser.",
-        "metaDescription": "Crop photos to exact aspect ratios (1:1, 16:9, 4:5, 9:16) with interactive grid guides. Lossless client-side canvas cropping with zero watermarks and zero server uploads.",
+        "metaDescription": "Crop images to 16:9, 1:1, 4:5, and custom aspect ratios directly in your browser. Download high-resolution cropped files instantly with zero ads or signup.",
         "formulaOrSpecs": "Spatial Coordinate Clipping & Pixel Matrix Extraction via Canvas 2D",
         "faqs": [
           {
@@ -2400,7 +2400,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Image & Media Tools",
         "status": "live",
         "shortDescription": "Inspect cryptographic C2PA manifests, verify AI generation claims (OpenAI, Adobe Firefly, Leica), and strip manifests locally for privacy.",
-        "metaDescription": "Free online C2PA viewer and metadata stripper. Inspect cryptographic Content Credentials, verify AI-generated assertions from DALL-E & Firefly, check Do Not Train flags, and strip C2PA metadata locally with zero uploads.",
+        "metaDescription": "Inspect C2PA Content Credentials, AI metadata, and digital provenance manifests in images and media client-side. Free inspection with zero ads or signup.",
         "formulaOrSpecs": "C2PA / JUMBF (JPEG Universal Metadata Box Format) Binary Parser & 100% Canvas Sanitizer",
         "faqs": [
           {
@@ -2437,7 +2437,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Image & Media Tools",
         "status": "live",
         "shortDescription": "Batch convert 200+ iPhone HEIC photos and web AVIF files to JPG, PNG, or WebP locally with quality sliders and 1-click ZIP download.",
-        "metaDescription": "Convert iPhone HEIC and AVIF images to JPG, PNG, or WebP in bulk with no file limits, no cloud uploads, and zero server wait times. Download all converted photos in a single ZIP file.",
+        "metaDescription": "Batch convert unlimited iPhone HEIC photos and web AVIF images to JPG, PNG, or WebP locally in your browser. No file count limits, zero cloud uploads, and 1-click ZIP download.",
         "formulaOrSpecs": "Client-Side Multi-File Canvas Pipeline & In-Browser JSZip Packaging",
         "faqs": [
           {
@@ -2524,7 +2524,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Developer Utilities",
         "status": "live",
         "shortDescription": "Convert strings, image files, and binary buffers to and from Base64 encoding with 100% offline security.",
-        "metaDescription": "Encode text and files to Base64 or decode Base64 strings client-side. Supports UTF-8 Unicode, URL-safe Base64, data URIs, and binary file downloads with 100% browser privacy.",
+        "metaDescription": "Encode and decode Base64 strings, UTF-8 text, files, and image data URIs client-side in your browser. 100% private execution with zero ads and no signup.",
         "formulaOrSpecs": "RFC 4648 UTF-8 Binary-to-Radix64 Transcoding via Web Cryptography / Uint8Array",
         "faqs": [
           {
@@ -2602,7 +2602,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Developer Utilities",
         "status": "live",
         "shortDescription": "Convert Unix epoch timestamps (seconds and milliseconds) to human-readable dates and vice-versa in any timezone.",
-        "metaDescription": "Convert Unix timestamps (epoch) to human-readable dates, UTC, ISO 8601, and local time. Calculate epochs in seconds and milliseconds with a real-time ticking clock.",
+        "metaDescription": "Convert Unix timestamps (epoch) to human-readable UTC and local date formats in seconds and milliseconds. Real-time ticking clock with zero ads or signup.",
         "formulaOrSpecs": "UTC Milliseconds ↔ Epoch Time (Seconds) ISO 8601 Date Parsing",
         "faqs": [
           {
@@ -2641,7 +2641,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Developer Utilities",
         "status": "live",
         "shortDescription": "Generate cryptographically strong Version 4 UUIDs (RFC 4122) in single or batch quantities in browser.",
-        "metaDescription": "Generate cryptographically secure RFC4122 Version 4 and Version 1 UUIDs/GUIDs. Bulk generate up to 100 UUIDs, customize hyphens, uppercase, and validate existing UUIDs client-side.",
+        "metaDescription": "Generate cryptographically secure RFC4122 version 4 and version 1 UUIDs/GUIDs in bulk. Copy formatted identifiers instantly with zero ads and no registration.",
         "formulaOrSpecs": "RFC 4122 Version 4 Pseudo-Random UUID Generator via crypto.getRandomValues()",
         "faqs": [
           {
@@ -2758,7 +2758,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Developer Utilities",
         "status": "live",
         "shortDescription": "Compare monthly API costs across OpenAI GPT-4o, Claude 3.5, Gemini 2.0 Flash, and DeepSeek R1 with caching.",
-        "metaDescription": "Calculate and compare monthly AI API pricing across OpenAI, Anthropic Claude, Google Gemini, and DeepSeek. Features prompt caching discounts, token sliders, and 100% browser execution.",
+        "metaDescription": "Compare monthly LLM API pricing across OpenAI GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash, and DeepSeek. Model token budgets with zero ads or signup.",
         "formulaOrSpecs": "Monthly API Cost = Σ [(Input Tokens × Rate) + (Output Tokens × Rate)] − Caching Discounts",
         "faqs": [
           {
@@ -2796,7 +2796,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Developer Utilities",
         "status": "live",
         "shortDescription": "Migrate legacy tailwind.config.js to Tailwind v4 CSS-first @theme directive, convert Hex/RGB palettes to high-gamut oklch(), and check breaking changes.",
-        "metaDescription": "Convert Tailwind CSS v3 configurations to Tailwind v4 @theme CSS variables. Automatically transforms Hex and RGB colors to high-gamut oklch(), detects breaking changes, and generates clean CSS ready to copy.",
+        "metaDescription": "Migrate Tailwind CSS v3 configuration files to modern Tailwind v4 CSS @theme directives. Convert colors to OKLCH automatically with zero ads or signup.",
         "formulaOrSpecs": "JavaScript Config AST Tokenizer & CIE XYZ D65 to OKLab/OKLCH Color Space Transformation",
         "faqs": [
           {
@@ -2844,7 +2844,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Social Media Utilities",
         "status": "live",
         "shortDescription": "Measure cross-platform engagement rate by followers or reach for Instagram, TikTok, LinkedIn, and X.",
-        "metaDescription": "Calculate true social media engagement rate based on followers, likes, comments, and shares. Benchmarks for Instagram, TikTok, LinkedIn, and YouTube with zero ads.",
+        "metaDescription": "Calculate true social media engagement rates across Instagram, TikTok, YouTube & LinkedIn. Compare benchmarks instantly with zero ads and no signup required.",
         "formulaOrSpecs": "Engagement Rate % = ((Likes + Comments + Shares) ÷ Impressions or Followers) × 100",
         "faqs": [
           {
@@ -2882,7 +2882,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Social Media Utilities",
         "status": "live",
         "shortDescription": "Calculate TikTok engagement rate by views, likes, comments, and shares to benchmark influencer performance.",
-        "metaDescription": "Calculate TikTok engagement rate by views or followers. Include likes, comments, shares, and saves with 2026 FYP algorithmic benchmarks and zero ads.",
+        "metaDescription": "Calculate TikTok engagement rate by views or followers using verified 2026 FYP algorithms. Benchmark video performance instantly with zero ads or signup.",
         "formulaOrSpecs": "TikTok ER % = ((Likes + Comments + Saves + Shares) ÷ Total Video Views) × 100",
         "faqs": [
           {
@@ -2920,7 +2920,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Social Media Utilities",
         "status": "live",
         "shortDescription": "Benchmark YouTube video and Shorts engagement rates against industry averages based on views and subscriber count.",
-        "metaDescription": "Calculate YouTube video and Shorts engagement rates online. Benchmark likes, comments, and shares against views and subscriber counts with 100% privacy.",
+        "metaDescription": "Calculate YouTube engagement rates for regular videos and Shorts using views, likes, and comments. Benchmark channel reach instantly with zero ads.",
         "formulaOrSpecs": "YouTube ER % = ((Likes + Comments) ÷ Total Video Views) × 100",
         "faqs": [
           {
@@ -2958,7 +2958,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Social Media Utilities",
         "status": "live",
         "shortDescription": "Count characters, words, lines, and check limits for Instagram (2,200), Twitter/X (280), and LinkedIn.",
-        "metaDescription": "Count caption characters, words, emojis, and hashtags with live cutoff preview alerts for Instagram, TikTok, X (Twitter), LinkedIn, and YouTube. Free and private.",
+        "metaDescription": "Count characters, words, and hashtags for Instagram captions, TikTok bios, and X posts in real time. Avoid platform cutoffs with zero ads and no signup.",
         "formulaOrSpecs": "UTF-16 Code Point & Grapheme Cluster Length Counter across Social Platforms",
         "faqs": [
           {
@@ -2996,7 +2996,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Social Media Utilities",
         "status": "live",
         "shortDescription": "Calculate video dimensions, aspect ratios (16:9, 9:16, 4:5, 1:1), and pixel scaling for mobile video production.",
-        "metaDescription": "Calculate exact video pixel dimensions for 16:9 widescreen, 9:16 Shorts/TikTok, 4:5 Instagram feeds, and 1:1 squares. Instant scaling and bitrate calculator.",
+        "metaDescription": "Calculate exact video pixel dimensions for 16:9 widescreen, 9:16 vertical Reels & 4:3 formats. Scale resolutions instantly with zero ads and no signup.",
         "formulaOrSpecs": "Aspect Ratio = Width ÷ GCD(Width, Height) : Height ÷ GCD(Width, Height)",
         "faqs": [
           {
@@ -3134,7 +3134,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Social Media Utilities",
         "status": "live",
         "shortDescription": "Test vertical 9:16 videos and graphics against pixel-accurate UI safe zones for TikTok, Instagram Reels, YouTube Shorts, and Snapchat with collision detection.",
-        "metaDescription": "Free TikTok and Instagram Reels safe zone checker online. Load any 9:16 video or image locally, test UI overlays for TikTok In-Feed, Spark Ads, Reels, and YouTube Shorts, and detect CTA caption collisions.",
+        "metaDescription": "Test vertical 9:16 videos against pixel-accurate UI safe zones for TikTok FYP, Instagram Reels & YouTube Shorts. Prevent UI collisions with zero ads or login.",
         "formulaOrSpecs": "2026 Mobile Creator Safe Margin & UI Bounding Box Collision Specifications",
         "faqs": [
           {
@@ -3171,7 +3171,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Social Media Utilities",
         "status": "live",
         "shortDescription": "Preview YouTube thumbnails and titles in real-time across Desktop Home Feed, Suggested Sidebar, and Mobile Dark Mode with title truncation warnings and A/B board export.",
-        "metaDescription": "Test YouTube thumbnails and video titles live before publishing. Simulate Desktop Home Feed, Mobile App Dark Mode, and Suggested Sidebar. Features title truncation analysis, duration badge collision alerts, and A/B comparison export.",
+        "metaDescription": "Preview YouTube thumbnails and video titles across Desktop Home, Mobile Feed, and Dark Mode sidebars. Check badge collisions with zero ads or signup.",
         "formulaOrSpecs": "YouTube Multi-Viewport Typography Truncation & Duration Pill Geometry Engine",
         "faqs": [
           {
@@ -3219,7 +3219,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Everyday Calculators",
         "status": "live",
         "shortDescription": "Calculate percentage increase, percentage decrease, what percent of X is Y, and fraction proportions.",
-        "metaDescription": "Free percentage calculator online. No ads, no signup. Calculate percentage of a number, what percent X is of Y, percentage increase, decrease, and percentage difference.",
+        "metaDescription": "Calculate percentage of a number, percentage increase, decrease, markup, and difference between values instantly. Fast math tool with zero ads or signup.",
         "formulaOrSpecs": "P% = (Part ÷ Whole) × 100; Δ% = ((New − Old) ÷ Old) × 100",
         "faqs": [
           {
@@ -3313,7 +3313,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Everyday Calculators",
         "status": "live",
         "shortDescription": "Calculate exact chronological age in days, weeks, hours, and find your next birthday countdown.",
-        "metaDescription": "How many days have you been alive? Calculate your exact chronological age in years, months, days, minutes & next birthday countdown. Instant, private, zero ads.",
+        "metaDescription": "Calculate your exact chronological age in years, months, weeks, days & hours. Discover your next birthday countdown instantly with zero ads and no signup.",
         "formulaOrSpecs": "Exact Age = Δ(Today, Birthdate) in Gregorian Calendar Years, Months & Days",
         "faqs": [
           {
@@ -3407,7 +3407,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Everyday Calculators",
         "status": "live",
         "shortDescription": "Convert length, weight, temp, speed & 6 more categories in under 2 seconds with exact IEEE-754 precision.",
-        "metaDescription": "Convert length, weight, temp, speed & 6 more categories in under 2 seconds. Exact IEEE-754 precision, binary/decimal storage. No account. Zero ads. Just answers.",
+        "metaDescription": "Convert measurement units instantly across length, weight, temperature, area, volume & speed. Features exact IEEE-754 precision with zero ads and no signup.",
         "formulaOrSpecs": "Dimensional Analysis: Target = Source × Conversion Factor(Metric, Imperial, Digital)",
         "faqs": [
           {
@@ -3454,7 +3454,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Everyday Calculators",
         "status": "live",
         "shortDescription": "Split restaurant checks evenly, calculate custom gratuity, and round up totals in 5 seconds.",
-        "metaDescription": "Split checks evenly, calculate custom gratuity (pre-tax or post-tax), and round up totals in 5 seconds. Perfect for groups & servers. Free, private, no ads.",
+        "metaDescription": "Calculate exact restaurant tips, split bills evenly across friends, and round up totals instantly. Customize tip percentages with zero ads and no login.",
         "formulaOrSpecs": "Total Bill = Subtotal × (1 + Tip%) + Tax; Per Person = Total Bill ÷ Split Count",
         "faqs": [
           {
@@ -3501,7 +3501,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Everyday Calculators",
         "status": "live",
         "shortDescription": "Model investment growth, monthly deposits & compound interest with zero fluff and exact principal breakdown.",
-        "metaDescription": "Model investment growth, monthly deposits & compound interest with zero fluff. See exact principal vs interest breakdown year-by-year. 100% free, no signup.",
+        "metaDescription": "Model compound interest growth, annual compounding, and monthly deposits with instant visual schedules. Project wealth accumulation with zero ads or signup.",
         "formulaOrSpecs": "A = P(1 + r/n)ⁿᵗ + PMT × [((1 + r/n)ⁿᵗ − 1) ÷ (r/n)]",
         "faqs": [
           {
@@ -3559,7 +3559,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Text & Writing Utilities",
         "status": "live",
         "shortDescription": "Count words, characters, sentences, paragraphs, and estimate reading and speaking time in real time.",
-        "metaDescription": "Count words, characters, sentences, paragraphs, and reading time in real-time. Calculate Flesch Reading Ease readability scores, keyword density, and social media limits free with no ads.",
+        "metaDescription": "Count words, characters, sentences, paragraphs, and estimated speaking/reading time in real time. Clean text editing instrument with zero ads and no signup.",
         "formulaOrSpecs": "Word Count via RegExp Boundary Matching (\\S+); Reading Time = Words ÷ 200 WPM",
         "faqs": [
           {
@@ -3641,7 +3641,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Text & Writing Utilities",
         "status": "live",
         "shortDescription": "Remove repetitive lines, strip whitespace, and sort text lists alphabetically in a clean client-side sandbox.",
-        "metaDescription": "Remove duplicate lines from text files and data lists online. Features case-sensitive toggles, blank row stripping, and alphabetical sorting with 100% browser privacy.",
+        "metaDescription": "Remove duplicate lines from text documents and data lists client-side. Clean extra rows, sort alphabetically, and trim spaces with zero ads and no signup.",
         "formulaOrSpecs": "Deterministic Set Deduplication & Case-Sensitive / Whitespace-Insensitive Filtering",
         "faqs": [
           {
@@ -3758,7 +3758,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Text & Writing Utilities",
         "status": "live",
         "shortDescription": "Remove extra spaces, trim leading/trailing whitespace, and compact multiple blank lines into clean text.",
-        "metaDescription": "Clean, trim, and format messy text online. Remove leading and trailing spaces, collapse multiple spaces, remove blank rows, and convert tabs to spaces client-side.",
+        "metaDescription": "Remove extra spaces, tabs, empty lines, and trailing whitespace from any text or string online. Clean lists and code instantly with zero ads or signup.",
         "formulaOrSpecs": "Regular Expression Whitespace Compaction ([\\t ]+ → \" \") & Consecutive Blank Line Purge",
         "faqs": [
           {
@@ -3797,7 +3797,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Text & Writing Utilities",
         "status": "live",
         "shortDescription": "Inspect the raw text stream Workday and Greenhouse extract from your PDF/DOCX resume, detect multi-column reading scrambles, and score job description keyword match.",
-        "metaDescription": "Free client-side ATS resume checker and parser debugger. Uncover raw text streams extracted by Workday & Greenhouse from PDF or DOCX files. Detect two-column reading scrambles, score keyword match, and export clean text with zero signup.",
+        "metaDescription": "Test your PDF or Word DOCX resume against Workday, Greenhouse, and Taleo parsing algorithms. Detect two-column reading order scrambles, score keyword match against job descriptions, and export clean text.",
         "formulaOrSpecs": "Client-Side DOCX XML AST Unpacking & Text Stream Chronological Order Analysis",
         "faqs": [
           {
@@ -3888,7 +3888,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Generic Generators & Converters",
         "status": "live",
         "shortDescription": "Generate cryptographically random passwords with custom length, symbols, numbers, and entropy scoring.",
-        "metaDescription": "Generate strong, high-entropy random passwords with symbols, numbers, and custom lengths. 100% client-side crypto.getRandomValues, zero cloud transmission, no ads.",
+        "metaDescription": "Generate ultra-secure, cryptographically random passwords with custom symbols, numbers, and length sliders. 100% client-side with zero ads or logging.",
         "formulaOrSpecs": "CSPRNG Entropy Calculation: Bits = L × log₂(Character Pool Size)",
         "faqs": [
           {
@@ -3927,7 +3927,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Generic Generators & Converters",
         "status": "live",
         "shortDescription": "Test WCAG 2.1 contrast ratios with W3C luminance, auto-fix colors for AA/AAA compliance, and convert HEX, RGB, HSL.",
-        "metaDescription": "Convert HEX, RGB, HSL, CMYK and calculate official W3C WCAG 2.1 relative luminance contrast ratios. Auto-fix colors for AA and AAA compliance with zero ads.",
+        "metaDescription": "Convert color codes seamlessly between HEX, RGB, HSL, CMYK, and OKLCH palettes. Copy CSS color values instantly with interactive preview and zero ads.",
         "formulaOrSpecs": "Color Space Coordinates: RGB ↔ HEX ↔ HSL ↔ CMYK ↔ WCAG Contrast Ratio",
         "faqs": [
           {
@@ -3966,7 +3966,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Generic Generators & Converters",
         "status": "live",
         "shortDescription": "Design linear and radial CSS gradients with visual stops, angle controls, and copyable CSS syntax.",
-        "metaDescription": "Create smooth linear, radial, and conic CSS gradients with multi-color stops, angle controls, preset libraries, and instant CSS / Tailwind CSS export.",
+        "metaDescription": "Create custom CSS linear, radial & conic gradients with live preview. Copy CSS declarations and Tailwind CSS classes instantly with zero ads or signup.",
         "formulaOrSpecs": "Linear / Radial Gradient Color Stop Interpolation & Modern CSS Color Syntax",
         "faqs": [
           {
@@ -4005,7 +4005,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Generic Generators & Converters",
         "status": "live",
         "shortDescription": "Generate placeholder text paragraphs, sentences, or word lists formatted for design mockups.",
-        "metaDescription": "Generate customizable dummy and placeholder text in paragraphs, sentences, or word counts. Features classic Latin text or modern English variants with HTML tag wrapping.",
+        "metaDescription": "Generate dummy placeholder Lorem Ipsum text by paragraphs, sentences, or word counts. Copy clean mock text or HTML tags instantly with zero ads or signup.",
         "formulaOrSpecs": "Cicero De Finibus Bonorum et Malorum Classical Paragraph & Word Synthesizer",
         "faqs": [
           {
@@ -4044,7 +4044,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Generic Generators & Converters",
         "status": "live",
         "shortDescription": "Generate true random numbers in custom min/max ranges client-side using Web Cryptography.",
-        "metaDescription": "Generate cryptographically secure random numbers in custom min/max ranges. Features single or batch generation, duplicate filtering, sorting, and coin flip / dice rolls.",
+        "metaDescription": "Generate cryptographically secure random numbers, dice rolls, lottery picks, and integer ranges. Fast in-browser execution with zero ads and no signup.",
         "formulaOrSpecs": "Crypto.getRandomValues() Uniform Distribution Scaling: Floor(R × (Max − Min + 1)) + Min",
         "faqs": [
           {
@@ -4122,7 +4122,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Generic Generators & Converters",
         "status": "live",
         "shortDescription": "Convert pixels (px) to rem, em, and Tailwind CSS spacing classes with custom base font size and interactive cheat sheet.",
-        "metaDescription": "Convert pixels to REM, EM, and Tailwind CSS utility classes instantly. Features custom base font size, bi-directional editing, and a complete Tailwind spacing cheat sheet table.",
+        "metaDescription": "Convert pixels (px) to REM and EM units with custom root font sizes. Includes complete interactive Tailwind CSS spacing cheat sheet with zero ads or signup.",
         "formulaOrSpecs": "REM = Pixels ÷ Root Base Font Size (Default 16px) • Tailwind Scale: 1 unit = 0.25rem = 4px",
         "faqs": [
           {
