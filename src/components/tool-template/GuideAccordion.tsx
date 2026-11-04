@@ -3,13 +3,15 @@ import { ChevronDown, ChevronUp, BookOpen, Check } from 'lucide-react';
 
 export interface GuideAccordionItem {
   id?: string;
-  title: string;
-  content: string | React.ReactNode;
+  title?: string;
+  content?: string | React.ReactNode;
+  question?: string;
+  answer?: string | React.ReactNode;
 }
 
 interface GuideAccordionProps {
   children?: React.ReactNode;
-  items?: GuideAccordionItem[];
+  items?: GuideAccordionItem[] | Array<{ question: string; answer: string }>;
   title?: string;
   takeaways?: string[];
 }
@@ -84,10 +86,10 @@ export const GuideAccordion: React.FC<GuideAccordionProps> = ({
         <div className="pt-4 border-t border-[var(--line)] prose prose-slate max-w-[68ch] mx-auto text-left text-sm sm:text-base leading-relaxed text-[var(--ink-2)]">
           {items && items.length > 0 ? (
             <div className="space-y-4 not-prose">
-              {items.map((item, idx) => (
+              {items.map((item: any, idx) => (
                 <div key={item.id || idx} className="space-y-1">
-                  <h3 className="text-base font-bold text-[var(--ink)]">{item.title}</h3>
-                  <div className="text-sm text-[var(--ink-2)] leading-relaxed">{item.content}</div>
+                  <h3 className="text-base font-bold text-[var(--ink)]">{item.title || item.question}</h3>
+                  <div className="text-sm text-[var(--ink-2)] leading-relaxed">{item.content || item.answer}</div>
                 </div>
               ))}
             </div>

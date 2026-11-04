@@ -23,9 +23,18 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 
-interface UtmLinkBuilderPageProps {
+export interface UtmLinkBuilderPageProps {
   route: RouteDefinition;
   currencySymbol?: string;
+  initialPreset?: {
+    baseUrl?: string;
+    source?: string;
+    medium?: string;
+    campaign?: string;
+    term?: string;
+    content?: string;
+    forceLowercase?: boolean;
+  };
 }
 
 const UTM_BUILDER_TAKEAWAYS = [
@@ -176,17 +185,17 @@ export function detectGa4ChannelGroup(source: string, medium: string): { group: 
   return { group: 'Unassigned', color: 'bg-rose-100 text-rose-800 border-rose-300', desc: 'Warning: Medium does not match GA4 standard rules and will appear as Unassigned' };
 }
 
-export const UtmLinkBuilderPage: React.FC<UtmLinkBuilderPageProps> = ({ route }) => {
+export const UtmLinkBuilderPage: React.FC<UtmLinkBuilderPageProps> = ({ route, initialPreset }) => {
   const [mode, setMode] = useState<'single' | 'bulk'>('single');
 
   // Single Mode State
-  const [websiteUrl, setWebsiteUrl] = useState<string>('https://swiftkithub.com');
-  const [utmSource, setUtmSource] = useState<string>('google');
-  const [utmMedium, setUtmMedium] = useState<string>('cpc');
-  const [utmCampaign, setUtmCampaign] = useState<string>('{campaignid}');
-  const [utmTerm, setUtmTerm] = useState<string>('{keyword}');
-  const [utmContent, setUtmContent] = useState<string>('{creative}');
-  const [autoSanitize, setAutoSanitize] = useState<boolean>(true);
+  const [websiteUrl, setWebsiteUrl] = useState<string>(initialPreset?.baseUrl || 'https://swiftkithub.com');
+  const [utmSource, setUtmSource] = useState<string>(initialPreset?.source || 'google');
+  const [utmMedium, setUtmMedium] = useState<string>(initialPreset?.medium || 'cpc');
+  const [utmCampaign, setUtmCampaign] = useState<string>(initialPreset?.campaign || '{campaignid}');
+  const [utmTerm, setUtmTerm] = useState<string>(initialPreset?.term || '{keyword}');
+  const [utmContent, setUtmContent] = useState<string>(initialPreset?.content || '{creative}');
+  const [autoSanitize, setAutoSanitize] = useState<boolean>(initialPreset?.forceLowercase ?? true);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [activePreset, setActivePreset] = useState<string>('google-ads');
 

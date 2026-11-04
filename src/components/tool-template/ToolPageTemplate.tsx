@@ -35,6 +35,7 @@ export interface ToolPageTemplateProps {
   currencySymbol?: string;
   badgeText?: string;
   theme?: 'light' | 'dark';
+  actions?: React.ReactNode;
 }
 
 export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
@@ -65,6 +66,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   currencySymbol,
   badgeText,
   theme = 'light',
+  actions,
 }) => {
   const [showMobileMenu, setShowMobileMenu] = useState<boolean>(false);
   const [isEmbedOpen, setIsEmbedOpen] = useState<boolean>(false);
@@ -133,6 +135,8 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
 
           {/* Title Row Actions */}
           <div className="flex items-center gap-1.5 shrink-0">
+            {actions}
+
             {/* Mode Toggle (Segmented Control matching Home) */}
             {showModeToggle && Boolean(onModeChange) && (
               <div className={`hidden sm:inline-flex p-0.5 rounded-lg border font-sans text-xs font-semibold gap-0.5 ${

@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 
 export interface KpiTileProps {
-  label: string;
+  label?: string;
+  title?: string;
   value: string;
   subnote?: string;
   subtext?: string;
+  subtitle?: string;
   formula?: string;
   trend?: 'positive' | 'negative' | 'neutral' | string;
   status?: string;
@@ -17,9 +19,11 @@ export interface KpiTileProps {
 
 export const KpiTile: React.FC<KpiTileProps> = ({
   label,
+  title,
   value,
   subnote,
   subtext,
+  subtitle,
   formula,
   trend,
   status,
@@ -30,8 +34,9 @@ export const KpiTile: React.FC<KpiTileProps> = ({
   tooltipText,
 }) => {
   const [showTooltip, setShowTooltip] = useState<boolean>(false);
-  const displaySubnote = subnote || subtext || hint || '';
-  const displayFormula = formula || label;
+  const displayLabel = label || title || '';
+  const displaySubnote = subnote || subtext || subtitle || hint || '';
+  const displayFormula = formula || displayLabel;
   const activeTheme = theme || tone || trend || color || status;
 
   // Curated friendly pastel aesthetic inspired by reference tablet card system
@@ -120,7 +125,7 @@ export const KpiTile: React.FC<KpiTileProps> = ({
       <div className="flex items-center justify-between gap-1.5 mb-1">
         <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider ${palette.pillBg}`}>
           <span className={`w-1.5 h-1.5 rounded-full ${palette.dotColor}`} />
-          <span className="truncate">{label}</span>
+          <span className="truncate">{displayLabel}</span>
         </span>
       </div>
 

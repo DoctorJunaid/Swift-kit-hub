@@ -121,6 +121,14 @@ const AtsResumeDebuggerPage = React.lazy(() => import('./components/pages/AtsRes
 const TailwindV3ToV4ConverterPage = React.lazy(() => import('./components/pages/TailwindV3ToV4ConverterPage').then(m => ({ default: m.TailwindV3ToV4ConverterPage })));
 const YouTubeThumbnailTesterPage = React.lazy(() => import('./components/pages/YouTubeThumbnailTesterPage').then(m => ({ default: m.YouTubeThumbnailTesterPage })));
 const BulkHeicAvifConverterPage = React.lazy(() => import('./components/pages/BulkHeicAvifConverterPage').then(m => ({ default: m.BulkHeicAvifConverterPage })));
+const ShopifyCodRtoProfitCalculatorPage = React.lazy(() => import('./components/pages/ShopifyCodRtoProfitCalculatorPage').then(m => ({ default: m.ShopifyCodRtoProfitCalculatorPage })));
+const TikTokGmvMaxVsMetaAdsSimulatorPage = React.lazy(() => import('./components/pages/TikTokGmvMaxVsMetaAdsSimulatorPage').then(m => ({ default: m.TikTokGmvMaxVsMetaAdsSimulatorPage })));
+const WcagApcaContrastLuminanceCalculatorPage = React.lazy(() => import('./components/pages/WcagApcaContrastLuminanceCalculatorPage').then(m => ({ default: m.WcagApcaContrastLuminanceCalculatorPage })));
+const YouTubeShortsTikTokRpmCalculatorPage = React.lazy(() => import('./components/pages/YouTubeShortsTikTokRpmCalculatorPage').then(m => ({ default: m.YouTubeShortsTikTokRpmCalculatorPage })));
+const PdfBankStatementInvoiceRedactorPage = React.lazy(() => import('./components/pages/PdfBankStatementInvoiceRedactorPage').then(m => ({ default: m.PdfBankStatementInvoiceRedactorPage })));
+const EcommerceUnitEconomicsWaterfallPage = React.lazy(() => import('./components/pages/EcommerceUnitEconomicsWaterfallPage').then(m => ({ default: m.EcommerceUnitEconomicsWaterfallPage })));
+const ProgrammaticWorkbenchPage = React.lazy(() => import('./components/pages/ProgrammaticWorkbenchPage').then(m => ({ default: m.ProgrammaticWorkbenchPage })));
+import { PROGRAMMATIC_ROUTES } from './data/programmatic-seo-matrix';
 import {
   BottomTabBar,
   CategoryBottomSheet,
@@ -195,16 +203,32 @@ export const App: React.FC = () => {
     return r.path === currentPath;
   });
 
+  const matchedProgrammatic = PROGRAMMATIC_ROUTES.find(
+    (p) => p.path === currentPath || p.slug === currentPath.replace(/^\//, '')
+  );
+
   const isSpecialPath =
     currentPath === '/' ||
     currentPath === '/tools' ||
     currentPath === '/popular' ||
     currentPath === '/new' ||
     Boolean(matchedCategory) ||
-    Boolean(comingSoonMatch);
+    Boolean(comingSoonMatch) ||
+    Boolean(matchedProgrammatic);
 
   const isNotFound = !matchedRoute && !isSpecialPath;
-  const activeRoute: RouteDefinition = matchedRoute || ALL_ROUTES[0];
+  const activeRoute: RouteDefinition = matchedRoute || (matchedProgrammatic ? {
+    slug: matchedProgrammatic.slug,
+    path: matchedProgrammatic.path,
+    title: matchedProgrammatic.title,
+    metaDescription: matchedProgrammatic.metaDescription,
+    h1: matchedProgrammatic.h1,
+    subtitle: matchedProgrammatic.subtitle,
+    targetKeyword: matchedProgrammatic.title.split('|')[0].trim(),
+    badge: '100% Client-Side Workbench • 2026 Industry Formulas • Instant Results',
+    category: matchedProgrammatic.categorySlug,
+    faqs: matchedProgrammatic.faqs,
+  } : ALL_ROUTES[0]);
 
 
 
@@ -400,6 +424,7 @@ export const App: React.FC = () => {
     currentPath !== '/tools' &&
     !matchedCategory &&
     !comingSoonMatch &&
+    !matchedProgrammatic &&
     ![
       'cpm-cpc-ctr-calculator',
       'meta-ads-profit-calculator',
@@ -443,6 +468,12 @@ export const App: React.FC = () => {
       'amazon-fba-low-inventory-fee-calculator',
       'temu-local-seller-profit-calculator',
       'whatnot-fee-calculator',
+      'shopify-cod-rto-profit-calculator',
+      'ecommerce-unit-economics-waterfall',
+      'tiktok-gmv-max-vs-meta-ads-simulator',
+      'wcag-apca-contrast-luminance-calculator',
+      'youtube-shorts-tiktok-rpm-calculator',
+      'pdf-bank-statement-invoice-redactor',
     ].includes(activeRoute.slug);
 
   const isEmbed = typeof window !== 'undefined' && (
@@ -938,6 +969,34 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'bulk-heic-avif-converter' ? (
         <main className="flex-1 w-full">
           <BulkHeicAvifConverterPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'shopify-cod-rto-profit-calculator' ? (
+        <main className="flex-1 w-full">
+          <ShopifyCodRtoProfitCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'tiktok-gmv-max-vs-meta-ads-simulator' ? (
+        <main className="flex-1 w-full">
+          <TikTokGmvMaxVsMetaAdsSimulatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'wcag-apca-contrast-luminance-calculator' ? (
+        <main className="flex-1 w-full">
+          <WcagApcaContrastLuminanceCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'youtube-shorts-tiktok-rpm-calculator' ? (
+        <main className="flex-1 w-full">
+          <YouTubeShortsTikTokRpmCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'pdf-bank-statement-invoice-redactor' ? (
+        <main className="flex-1 w-full">
+          <PdfBankStatementInvoiceRedactorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'ecommerce-unit-economics-waterfall' ? (
+        <main className="flex-1 w-full">
+          <EcommerceUnitEconomicsWaterfallPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : matchedProgrammatic ? (
+        <main className="flex-1 w-full">
+          <ProgrammaticWorkbenchPage routeConfig={matchedProgrammatic} currencySymbol={activeSymbol} />
         </main>
       ) : isUniversalCalcPage ? (
         <main className="flex-1 w-full">

@@ -10,9 +10,12 @@ import {
 import { ALL_REGISTRY_TOOLS, getSiloedRelatedTools, RegistryTool } from '../../lib/tools-registry';
 
 export interface BentoCardItem {
+  id?: string;
   title: string;
-  content: string;
+  content?: string;
+  description?: string;
   tag?: string;
+  badge?: string;
 }
 
 export interface BentoSeoSectionProps {
@@ -72,16 +75,16 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
                 className={`p-5 rounded-[22px] ${p.bg} border ${p.border} shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between`}
               >
                 <div>
-                  {card.tag && (
+                  {(card.tag || card.badge) && (
                     <span className={`inline-flex px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider mb-2.5 border ${p.tag}`}>
-                      {card.tag}
+                      {card.tag || card.badge}
                     </span>
                   )}
                   <h3 className="font-display font-bold text-base text-slate-900 mb-1.5">
                     {card.title}
                   </h3>
                   <p className="font-sans text-xs text-slate-600 leading-relaxed">
-                    {card.content}
+                    {card.content || card.description}
                   </p>
                 </div>
               </div>

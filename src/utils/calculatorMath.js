@@ -2442,3 +2442,473 @@ export function calculateWhatnotFeeMetrics(inputs = {}) {
 
 
 
+
+
+// =========================================================================
+// 2026 FLAGSHIP WORKBENCH CALCULATION ENGINES
+// =========================================================================
+
+export function calculateCodRtoMetrics(inputs) {
+  const {
+    totalOrders,
+    sellingPrice,
+    cogs,
+    prepaidSharePercent,
+    codDeliverySuccessPercent,
+    prepaidDeliverySuccessPercent,
+    forwardShippingCost,
+    reverseShippingCost,
+    codFeePercent,
+    codFeeFixed,
+    gatewayFeePercent,
+    gatewayFeeFixed,
+    damageRatePercent,
+    adSpendPerOrder,
+  } = inputs;
+
+  const codSharePercent = Math.max(0, 100 - prepaidSharePercent);
+  const codOrders = Math.round(totalOrders * (codSharePercent / 100));
+  const prepaidOrders = Math.max(0, totalOrders - codOrders);
+
+  const codDeliveredOrders = Math.round(codOrders * (codDeliverySuccessPercent / 100));
+  const codRtoOrders = Math.max(0, codOrders - codDeliveredOrders);
+
+  const prepaidDeliveredOrders = Math.round(prepaidOrders * (prepaidDeliverySuccessPercent / 100));
+  const prepaidReturnedOrders = Math.max(0, prepaidOrders - prepaidDeliveredOrders);
+
+  const totalDeliveredOrders = codDeliveredOrders + prepaidDeliveredOrders;
+  const totalRtoOrders = codRtoOrders + prepaidReturnedOrders;
+
+  const deliveredRevenue = round2(totalDeliveredOrders * sellingPrice);
+  const lostRtoRevenue = round2(totalRtoOrders * sellingPrice);
+
+  const totalCogsDelivered = round2(totalDeliveredOrders * cogs);
+  const inventoryDamageLoss = round2(totalRtoOrders * (cogs * (damageRatePercent / 100)));
+
+  const forwardShippingTotal = round2(totalOrders * forwardShippingCost);
+  const returnShippingTotal = round2(totalRtoOrders * reverseShippingCost);
+  const totalShippingCost = round2(forwardShippingTotal + returnShippingTotal);
+
+  const codFeesTotal = round2(
+    codDeliveredOrders * (sellingPrice * (codFeePercent / 100) + codFeeFixed)
+  );
+  const gatewayFeesTotal = round2(
+    prepaidOrders * (sellingPrice * (gatewayFeePercent / 100) + gatewayFeeFixed)
+  );
+
+  const totalAdSpend = round2(totalOrders * adSpendPerOrder);
+
+  const totalDeductions = round2(
+    totalCogsDelivered +
+      inventoryDamageLoss +
+      totalShippingCost +
+      codFeesTotal +
+      gatewayFeesTotal +
+      totalAdSpend
+  );
+
+  const netProfit = round2(deliveredRevenue - totalDeductions);
+  const netMarginPercent =
+    deliveredRevenue > 0 ? round2((netProfit / deliveredRevenue) * 100) : 0;
+  const profitPerDeliveredOrder =
+    totalDeliveredOrders > 0 ? round2(netProfit / totalDeliveredOrders) : 0;
+
+  const realizedRoas = totalAdSpend > 0 ? round2(deliveredRevenue / totalAdSpend) : 0;
+  const phantomRoas =
+    totalAdSpend > 0 ? round2((totalOrders * sellingPrice) / totalAdSpend) : 0;
+
+  const contributionPerDelivered =
+    sellingPrice - cogs - forwardShippingCost - (sellingPrice * (codFeePercent / 100) + codFeeFixed);
+  const drainPerRto =
+    forwardShippingCost + reverseShippingCost + cogs * (damageRatePercent / 100);
+  const breakEvenRtoRatio =
+    contributionPerDelivered + drainPerRto > 0
+      ? (contributionPerDelivered - (totalAdSpend / Math.max(1, totalOrders))) /
+        (contributionPerDelivered + drainPerRto)
+      : 0;
+  const breakEvenRtoPercent = round2(Math.max(0, Math.min(100, (1 - breakEvenRtoRatio) * 100)));
+
+  return {
+    codOrders,
+    prepaidOrders,
+    codDeliveredOrders,
+    codRtoOrders,
+    prepaidDeliveredOrders,
+    prepaidReturnedOrders,
+    totalDeliveredOrders,
+    totalRtoOrders,
+    deliveredRevenue,
+    lostRtoRevenue,
+    totalCogsDelivered,
+    inventoryDamageLoss,
+    forwardShippingTotal,
+    returnShippingTotal,
+    totalShippingCost,
+    codFeesTotal,
+    gatewayFeesTotal,
+    totalAdSpend,
+    totalDeductions,
+    netProfit,
+    netMarginPercent,
+    profitPerDeliveredOrder,
+    realizedRoas,
+    phantomRoas,
+    breakEvenRtoPercent,
+  };
+}
+
+export function calculateTikTokGmvMaxVsMetaMetrics(inputs) {
+  const {
+    adBudget,
+    aov,
+    cogs,
+    metaCpm,
+    metaCtr,
+    metaCvr,
+    metaGatewayPercent,
+    metaGatewayFixed,
+    tiktokCpm,
+    tiktokCtr,
+    tiktokShopCvr,
+    tiktokPlatformPercent,
+    tiktokAffiliatePercent,
+    freeSamplesCount,
+    sampleShippingCost,
+    promoSubsidyPerUnit,
+  } = inputs;
+
+  const metaImpressions = metaCpm > 0 ? Math.round((adBudget / metaCpm) * 1000) : 0;
+  const metaClicks = Math.round(metaImpressions * (metaCtr / 100));
+  const metaOrders = Math.round(metaClicks * (metaCvr / 100));
+  const metaGrossRevenue = round2(metaOrders * aov);
+  const metaCogsTotal = round2(metaOrders * cogs);
+  const metaGatewayFees = round2(
+    metaOrders * (aov * (metaGatewayPercent / 100) + metaGatewayFixed)
+  );
+  const metaNetProfit = round2(metaGrossRevenue - metaCogsTotal - metaGatewayFees - adBudget);
+  const metaNetMarginPercent =
+    metaGrossRevenue > 0 ? round2((metaNetProfit / metaGrossRevenue) * 100) : 0;
+  const metaRoas = adBudget > 0 ? round2(metaGrossRevenue / adBudget) : 0;
+  const metaCpa = metaOrders > 0 ? round2(adBudget / metaOrders) : 0;
+
+  const tiktokImpressions = tiktokCpm > 0 ? Math.round((adBudget / tiktokCpm) * 1000) : 0;
+  const tiktokClicks = Math.round(tiktokImpressions * (tiktokCtr / 100));
+  const tiktokOrders = Math.round(tiktokClicks * (tiktokShopCvr / 100));
+  const tiktokGrossRevenue = round2(tiktokOrders * aov);
+  const tiktokCogsTotal = round2(tiktokOrders * cogs);
+  const tiktokPlatformFee = round2(tiktokGrossRevenue * (tiktokPlatformPercent / 100));
+  const tiktokAffiliateFee = round2(tiktokGrossRevenue * (tiktokAffiliatePercent / 100));
+  const tiktokSampleBurn = round2(freeSamplesCount * (cogs + sampleShippingCost));
+  const tiktokPromoCredit = round2(tiktokOrders * promoSubsidyPerUnit);
+  const tiktokNetProfit = round2(
+    tiktokGrossRevenue +
+      tiktokPromoCredit -
+      tiktokCogsTotal -
+      tiktokPlatformFee -
+      tiktokAffiliateFee -
+      tiktokSampleBurn -
+      adBudget
+  );
+  const tiktokNetMarginPercent =
+    tiktokGrossRevenue > 0 ? round2((tiktokNetProfit / tiktokGrossRevenue) * 100) : 0;
+  const tiktokRoas = adBudget > 0 ? round2(tiktokGrossRevenue / adBudget) : 0;
+  const tiktokCpa = tiktokOrders > 0 ? round2(adBudget / tiktokOrders) : 0;
+
+  const profitDifference = round2(Math.abs(metaNetProfit - tiktokNetProfit));
+  let winner = 'tie';
+  if (tiktokNetProfit > metaNetProfit) winner = 'tiktok';
+  else if (metaNetProfit > tiktokNetProfit) winner = 'meta';
+
+  return {
+    meta: {
+      impressions: metaImpressions,
+      clicks: metaClicks,
+      orders: metaOrders,
+      grossRevenue: metaGrossRevenue,
+      cogsTotal: metaCogsTotal,
+      gatewayFees: metaGatewayFees,
+      netProfit: metaNetProfit,
+      netMarginPercent: metaNetMarginPercent,
+      roas: metaRoas,
+      cpa: metaCpa,
+    },
+    tiktok: {
+      impressions: tiktokImpressions,
+      clicks: tiktokClicks,
+      orders: tiktokOrders,
+      grossRevenue: tiktokGrossRevenue,
+      cogsTotal: tiktokCogsTotal,
+      platformFee: tiktokPlatformFee,
+      affiliateFee: tiktokAffiliateFee,
+      sampleBurn: tiktokSampleBurn,
+      promoCredit: tiktokPromoCredit,
+      netProfit: tiktokNetProfit,
+      netMarginPercent: tiktokNetMarginPercent,
+      roas: tiktokRoas,
+      cpa: tiktokCpa,
+    },
+    profitDifference,
+    winner,
+  };
+}
+
+export function parseHexColor(hex) {
+  let clean = hex.replace('#', '').trim();
+  if (clean.length === 3) {
+    clean = clean.split('').map((c) => c + c).join('');
+  }
+  const num = parseInt(clean, 16);
+  if (isNaN(num)) return [0, 0, 0];
+  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+}
+
+export function calculateRelativeLuminance(r, g, b) {
+  const srgb = [r / 255, g / 255, b / 255].map((val) => {
+    return val <= 0.04045 ? val / 12.92 : Math.pow((val + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * srgb[0] + 0.7152 * srgb[1] + 0.0722 * srgb[2];
+}
+
+export function calculateWcagApcaContrastMetrics(fgHex, bgHex) {
+  const [r1, g1, b1] = parseHexColor(fgHex);
+  const [r2, g2, b2] = parseHexColor(bgHex);
+
+  const l1 = calculateRelativeLuminance(r1, g1, b1);
+  const l2 = calculateRelativeLuminance(r2, g2, b2);
+
+  const lighter = Math.max(l1, l2);
+  const darker = Math.min(l1, l2);
+  const contrastRatio = round2((lighter + 0.05) / (darker + 0.05));
+
+  const wcagAaNormal = contrastRatio >= 4.5;
+  const wcagAaLarge = contrastRatio >= 3.0;
+  const wcagAaaNormal = contrastRatio >= 7.0;
+  const wcagAaaLarge = contrastRatio >= 4.5;
+  const wcagUiComponent = contrastRatio >= 3.0;
+
+  const yTxt = l1;
+  const yBg = l2;
+  let apcaScore = 0;
+  if (Math.abs(yTxt - yBg) > 0.0005) {
+    if (yBg > yTxt) {
+      const sBg = Math.pow(yBg, 0.56);
+      const sTxt = Math.pow(yTxt, 0.57);
+      apcaScore = round2((sBg - sTxt) * 100);
+    } else {
+      const sBg = Math.pow(yBg, 0.65);
+      const sTxt = Math.pow(yTxt, 0.62);
+      apcaScore = round2((sBg - sTxt) * 100);
+    }
+  }
+
+  let apcaTier = 'Prohibited (Insufficient Contrast)';
+  const absScore = Math.abs(apcaScore);
+  if (absScore >= 90) apcaTier = 'Lc 90+ • Preferred for Body Text (14px+)';
+  else if (absScore >= 75) apcaTier = 'Lc 75+ • Content / Body Text (16px+)';
+  else if (absScore >= 60) apcaTier = 'Lc 60+ • Sub-fluent & Large Headers (24px+)';
+  else if (absScore >= 45) apcaTier = 'Lc 45+ • Spot Text & UI Elements (Large 32px+)';
+  else if (absScore >= 30) apcaTier = 'Lc 30+ • Placeholder & Non-text Icons';
+
+  return {
+    luminance1: round2(l1),
+    luminance2: round2(l2),
+    contrastRatio,
+    wcagAaNormal,
+    wcagAaLarge,
+    wcagAaaNormal,
+    wcagAaaLarge,
+    wcagUiComponent,
+    apcaScore,
+    apcaTier,
+  };
+}
+
+export function calculateShortsTikTokRpmMetrics(inputs) {
+  const {
+    monthlyViews,
+    tier1Percent,
+    videoLengthMode,
+    qualifiedViewsPercent,
+    watchTimePercent,
+    searchMultiplierPercent,
+    sponsorshipsMonthly,
+    affiliateMonthly,
+  } = inputs;
+
+  const qualifiedViews = Math.round(monthlyViews * (qualifiedViewsPercent / 100));
+
+  const baseShortsRpm = 0.05;
+  const shortsTierMultiplier = 1 + (tier1Percent / 100) * 0.8;
+  const shortsRpm = round2(baseShortsRpm * shortsTierMultiplier);
+  const shortsEarnings = round2((qualifiedViews / 1000) * shortsRpm);
+
+  let tiktokRpm = 0;
+  if (videoLengthMode === 'over60s') {
+    const baseTikTokRpm = 0.45;
+    const tierMultiplier = 1 + (tier1Percent / 100) * 1.2;
+    const retentionMultiplier = Math.max(0.6, watchTimePercent / 60);
+    const searchMultiplier = 1 + (searchMultiplierPercent / 100) * 0.5;
+    tiktokRpm = round2(baseTikTokRpm * tierMultiplier * retentionMultiplier * searchMultiplier);
+  }
+  const tiktokRewardsEarnings = round2((qualifiedViews / 1000) * tiktokRpm);
+
+  const tiktokTotalEarnings = round2(tiktokRewardsEarnings + sponsorshipsMonthly + affiliateMonthly);
+  const shortsTotalEarnings = round2(shortsEarnings + sponsorshipsMonthly + affiliateMonthly);
+
+  const earningsMultiplier =
+    shortsEarnings > 0 ? round2(tiktokRewardsEarnings / shortsEarnings) : round2(tiktokRpm / Math.max(0.01, shortsRpm));
+
+  const blendedRpm = Math.max(0.01, videoLengthMode === 'over60s' ? tiktokRpm : shortsRpm);
+  const viewsRequiredFor1k = Math.round((1000 / blendedRpm) * 1000);
+  const viewsRequiredFor5k = Math.round((5000 / blendedRpm) * 1000);
+  const viewsRequiredFor10k = Math.round((10000 / blendedRpm) * 1000);
+
+  return {
+    qualifiedViews,
+    tiktokRpm,
+    tiktokRewardsEarnings,
+    shortsRpm,
+    shortsEarnings,
+    tiktokTotalEarnings,
+    shortsTotalEarnings,
+    earningsMultiplier,
+    viewsRequiredFor1k,
+    viewsRequiredFor5k,
+    viewsRequiredFor10k,
+  };
+}
+
+export function calculateUnitEconomicsWaterfallMetrics(inputs) {
+  const {
+    grossSales,
+    discountPercent,
+    cogs,
+    fulfillmentCost,
+    gatewayFeePercent,
+    gatewayFeeFixed,
+    adSpendCpa,
+    returnRatePercent,
+    operatingOverhead,
+  } = inputs;
+
+  const discountAmount = round2(grossSales * (discountPercent / 100));
+  const netSales = round2(grossSales - discountAmount);
+
+  const cogsAmount = round2(cogs);
+  const grossProfit = round2(netSales - cogsAmount);
+  const grossMarginPercent = netSales > 0 ? round2((grossProfit / netSales) * 100) : 0;
+
+  const fulfillmentAmount = round2(fulfillmentCost);
+  const postFulfillmentProfit = round2(grossProfit - fulfillmentAmount);
+
+  const gatewayAmount = round2(netSales * (gatewayFeePercent / 100) + gatewayFeeFixed);
+  const adSpendAmount = round2(adSpendCpa);
+
+  const contributionMargin1 = round2(postFulfillmentProfit - gatewayAmount - adSpendAmount);
+  const cm1Percent = netSales > 0 ? round2((contributionMargin1 / netSales) * 100) : 0;
+
+  const returnDragAmount = round2(netSales * (returnRatePercent / 100) * 0.5);
+  const contributionMargin2 = round2(contributionMargin1 - returnDragAmount);
+  const cm2Percent = netSales > 0 ? round2((contributionMargin2 / netSales) * 100) : 0;
+
+  const overheadAmount = round2(operatingOverhead);
+  const netProfit = round2(contributionMargin2 - overheadAmount);
+  const netMarginPercent = grossSales > 0 ? round2((netProfit / grossSales) * 100) : 0;
+
+  const waterfallSteps = [
+    {
+      name: 'Gross Retail Sales',
+      category: 'revenue',
+      amount: grossSales,
+      runningTotal: grossSales,
+      percentOfGross: 100,
+      isDeduction: false,
+    },
+    {
+      name: 'Discounts & Promos',
+      category: 'discount',
+      amount: discountAmount,
+      runningTotal: netSales,
+      percentOfGross: grossSales > 0 ? round2((discountAmount / grossSales) * 100) : 0,
+      isDeduction: true,
+    },
+    {
+      name: 'Landed COGS',
+      category: 'cogs',
+      amount: cogsAmount,
+      runningTotal: grossProfit,
+      percentOfGross: grossSales > 0 ? round2((cogsAmount / grossSales) * 100) : 0,
+      isDeduction: true,
+    },
+    {
+      name: 'Pick, Pack & 3PL',
+      category: 'fulfillment',
+      amount: fulfillmentAmount,
+      runningTotal: postFulfillmentProfit,
+      percentOfGross: grossSales > 0 ? round2((fulfillmentAmount / grossSales) * 100) : 0,
+      isDeduction: true,
+    },
+    {
+      name: 'Merchant Gateway Fee',
+      category: 'payment',
+      amount: gatewayAmount,
+      runningTotal: round2(postFulfillmentProfit - gatewayAmount),
+      percentOfGross: grossSales > 0 ? round2((gatewayAmount / grossSales) * 100) : 0,
+      isDeduction: true,
+    },
+    {
+      name: 'Ad Spend (CAC)',
+      category: 'marketing',
+      amount: adSpendAmount,
+      runningTotal: contributionMargin1,
+      percentOfGross: grossSales > 0 ? round2((adSpendAmount / grossSales) * 100) : 0,
+      isDeduction: true,
+    },
+    {
+      name: 'Return & RTO Drag',
+      category: 'returns',
+      amount: returnDragAmount,
+      runningTotal: contributionMargin2,
+      percentOfGross: grossSales > 0 ? round2((returnDragAmount / grossSales) * 100) : 0,
+      isDeduction: true,
+    },
+    {
+      name: 'Fixed OPEX Overhead',
+      category: 'overhead',
+      amount: overheadAmount,
+      runningTotal: netProfit,
+      percentOfGross: grossSales > 0 ? round2((overheadAmount / grossSales) * 100) : 0,
+      isDeduction: true,
+    },
+    {
+      name: 'Net Contribution Profit',
+      category: 'profit',
+      amount: netProfit,
+      runningTotal: netProfit,
+      percentOfGross: netMarginPercent,
+      isDeduction: false,
+    },
+  ];
+
+  return {
+    grossSales,
+    discountAmount,
+    netSales,
+    cogsAmount,
+    grossProfit,
+    grossMarginPercent,
+    fulfillmentAmount,
+    postFulfillmentProfit,
+    gatewayAmount,
+    adSpendAmount,
+    contributionMargin1,
+    cm1Percent,
+    returnDragAmount,
+    contributionMargin2,
+    cm2Percent,
+    overheadAmount,
+    netProfit,
+    netMarginPercent,
+    waterfallSteps,
+  };
+}

@@ -3434,7 +3434,13 @@ async function runPrerender() {
         fs.mkdirSync(targetSubdir, { recursive: true });
       }
       fs.writeFileSync(path.resolve(targetSubdir, 'index.html'), routeHtml, 'utf-8');
-      fs.writeFileSync(path.resolve(distDir, `${slug}.html`), routeHtml, 'utf-8');
+
+      const flatHtmlPath = path.resolve(distDir, `${slug}.html`);
+      const flatHtmlDir = path.dirname(flatHtmlPath);
+      if (!fs.existsSync(flatHtmlDir)) {
+        fs.mkdirSync(flatHtmlDir, { recursive: true });
+      }
+      fs.writeFileSync(flatHtmlPath, routeHtml, 'utf-8');
       console.log(`✓ Rendered /${slug} (${slug}/index.html & ${slug}.html)`);
     }
   }

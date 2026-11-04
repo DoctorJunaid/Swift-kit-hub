@@ -41,6 +41,7 @@ const DE_MINIMIS_TAKEAWAYS = [
 interface DeMinimisTariffCalculatorPageProps {
   route: RouteDefinition;
   currencySymbol?: string;
+  initialPreset?: Record<string, any>;
 }
 
 interface HtsCommodity {
@@ -133,6 +134,7 @@ type OriginCountry = 'CN' | 'VN' | 'MX' | 'IN';
 export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPageProps> = ({
   route,
   currencySymbol = '$',
+  initialPreset,
 }) => {
   // Read state from URL search params on mount
   const initialParams = useMemo(() => {
@@ -141,43 +143,63 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
   }, []);
 
   const [originCountry, setOriginCountry] = useState<OriginCountry>(() => {
-    const o = initialParams?.get('origin');
+    const o = initialParams?.get('origin') || initialPreset?.originCountry;
     return (o === 'VN' || o === 'MX' || o === 'IN') ? o : 'CN';
   });
 
-  const [selectedHtsCode, setSelectedHtsCode] = useState<string>('8517.62 / 8504.40');
+  const [selectedHtsCode, setSelectedHtsCode] = useState<string>(() => {
+    return initialPreset?.htsCode || '8517.62 / 8504.40';
+  });
 
   const [factoryCogs, setFactoryCogs] = useState<number>(() => {
     const p = initialParams?.get('cogs');
-    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 0) : 18.00;
+    if (typeof p === 'string') return Math.max(0, parseFloat(p) || 0);
+    if (initialPreset?.factoryCogs !== undefined) return initialPreset.factoryCogs;
+    return 18.00;
   });
 
   const [airShippingCost, setAirShippingCost] = useState<number>(() => {
     const p = initialParams?.get('air');
-    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 0) : 7.50;
+    if (typeof p === 'string') return Math.max(0, parseFloat(p) || 0);
+    if (initialPreset?.airShippingCost !== undefined) return initialPreset.airShippingCost;
+    return 7.50;
   });
 
   const [baseHtsDutyPercent, setBaseHtsDutyPercent] = useState<number>(() => {
     const p = initialParams?.get('hts');
-    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 0) : 0.0;
+    if (typeof p === 'string') return Math.max(0, parseFloat(p) || 0);
+    if (initialPreset?.baseHtsDutyPercent !== undefined) return initialPreset.baseHtsDutyPercent;
+    return 0.0;
   });
 
   const [section301DutyPercent, setSection301DutyPercent] = useState<number>(() => {
     const p = initialParams?.get('s301');
-    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 0) : 7.5;
+    if (typeof p === 'string') return Math.max(0, parseFloat(p) || 0);
+    if (initialPreset?.section301DutyPercent !== undefined) return initialPreset.section301DutyPercent;
+    return 7.5;
   });
 
-  const [additional2026TariffPercent, setAdditional2026TariffPercent] = useState<number>(12.5);
+  const [additional2026TariffPercent, setAdditional2026TariffPercent] = useState<number>(() => {
+    if (initialPreset?.additional2026TariffPercent !== undefined) return initialPreset.additional2026TariffPercent;
+    return 12.5;
+  });
 
-  const [entryFeeMode, setEntryFeeMode] = useState<'informal' | 'formal'>('informal');
+  const [entryFeeMode, setEntryFeeMode] = useState<'informal' | 'formal'>(() => {
+    if (initialPreset?.entryFeeMode === 'formal' || initialPreset?.entryFeeMode === 'informal') return initialPreset.entryFeeMode;
+    return 'informal';
+  });
   const [postalEntryFee, setPostalEntryFee] = useState<number>(() => {
     const p = initialParams?.get('postal');
-    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 0) : 2.77;
+    if (typeof p === 'string') return Math.max(0, parseFloat(p) || 0);
+    if (initialPreset?.postalEntryFee !== undefined) return initialPreset.postalEntryFee;
+    return 2.77;
   });
 
   const [retailPrice, setRetailPrice] = useState<number>(() => {
     const p = initialParams?.get('price');
-    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 0) : 55.00;
+    if (typeof p === 'string') return Math.max(0, parseFloat(p) || 0);
+    if (initialPreset?.retailPrice !== undefined) return initialPreset.retailPrice;
+    return 55.00;
   });
 
   const [oceanFreightPerUnit, setOceanFreightPerUnit] = useState<number>(() => {

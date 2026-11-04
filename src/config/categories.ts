@@ -44,6 +44,48 @@ export const CATEGORIES: CategoryDefinition[] = [
     "badge": "High Demand",
     "tools": [
       {
+        "id": "tiktok-gmv-max-vs-meta-ads-simulator",
+        "name": "TikTok GMV Max vs. Meta Ads Profit Simulator",
+        "slug": "tiktok-gmv-max-vs-meta-ads-simulator",
+        "path": "/tiktok-gmv-max-vs-meta-ads-simulator",
+        "categorySlug": "marketing-advertising-calculators",
+        "categoryName": "Marketing & Advertising Calculators",
+        "status": "live",
+        "shortDescription": "Compare TikTok Shop GMV Max native 1-click checkout economics against Meta Advantage+ Shopping (ASC) website traffic.",
+        "metaDescription": "Compare TikTok Shop GMV Max native checkout economics against Meta Advantage+ Shopping (ASC) landing pages, including platform commissions and sample burn.",
+        "formulaOrSpecs": "TikTok Net = GMV + Subsidies - COGS - PlatformFee - Affiliate - Samples - AdSpend; Meta Net = Revenue - COGS - Gateway - AdSpend",
+        "faqs": [
+                {
+                        "question": "Why does TikTok Shop GMV Max often have higher conversion rates than Meta Ads?",
+                        "answer": "TikTok Shop utilizes in-app native checkout where millions of users already have shipping addresses and credit cards or Apple Pay stored. Eliminating external browser redirects and multi-step forms increases conversion rate from 2.5% on websites to 4.0%–6.0% natively."
+                },
+                {
+                        "question": "What fees does TikTok Shop deduct that Meta Ads does not?",
+                        "answer": "Meta is a pure advertising network; you only pay ad spend and standard Shopify/Stripe processing. TikTok Shop operates as a full marketplace, charging an 8%–9% platform commission plus 10%–20% affiliate commissions for creator collaborations."
+                },
+                {
+                        "question": "How does free creator sample seeding impact TikTok GMV Max ROI?",
+                        "answer": "GMV Max relies heavily on creator spark ads. Sending 30 to 50 free units to creators costs $500–$1,500 in COGS and postage upfront. If 40% of creators post high-converting videos, this sample burn yields high organic discovery and lower blended CPAs."
+                },
+                {
+                        "question": "Which platform is best for high-AOV consideration products ($80+)?",
+                        "answer": "Meta Advantage+ Shopping typically outperforms TikTok Shop on items above $80 because consumers prefer exploring comprehensive brand websites, reviews, and editorial content before making higher-ticket purchases."
+                },
+                {
+                        "question": "Can I run Meta Ads and TikTok GMV Max simultaneously?",
+                        "answer": "Yes. Leading brands use Meta Ads to drive brand awareness and high-AOV web purchases, while using TikTok GMV Max for viral impulse bestsellers with creator endorsements."
+                }
+        ],
+        "relatedToolSlugs": [
+                "meta-ads-profit-calculator",
+                "tiktok-ads-performance-calculator",
+                "roas-calculator",
+                "cpm-cpc-ctr-calculator"
+        ],
+        "badge": "2026 Paid Social",
+        "description": "Compare TikTok Shop GMV Max native 1-click checkout economics against Meta Advantage+ Shopping (ASC) website traffic."
+},
+      {
         "id": "roas-calculator",
         "name": "ROAS Calculator",
         "slug": "roas-calculator",
@@ -535,6 +577,90 @@ export const CATEGORIES: CategoryDefinition[] = [
     "iconName": "ShoppingCart",
     "badge": "Popular",
     "tools": [
+      {
+        "id": "ecommerce-unit-economics-waterfall",
+        "name": "E-Commerce Unit Economics P&L Waterfall",
+        "slug": "ecommerce-unit-economics-waterfall",
+        "path": "/ecommerce-unit-economics-waterfall",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "Step-by-step visual P&L waterfall reconciling Gross Sales down to Net EBITDA, Contribution Margin 1 (CM1), and fixed OPEX drag.",
+        "metaDescription": "Simulate order-level unit economics from gross sales down to net EBITDA. Model discount drag, landed COGS, 3PL fulfillment, and ad CAC in a visual waterfall.",
+        "formulaOrSpecs": "CM1 = Net Sales - COGS - 3PL - Gateway - CAC; EBITDA = CM1 - Return Drag - Operating Overhead",
+        "faqs": [
+                {
+                        "question": "What is the difference between CM1 (Contribution Margin 1) and CM2?",
+                        "answer": "Contribution Margin 1 (CM1) measures variable profitability after subtracting direct landed COGS, 3PL pick/pack fulfillment, payment processing fees, and direct customer acquisition ad spend (CAC). CM2 further subtracts return allowances, customer service support, and warehouse restock losses before corporate overhead."
+                },
+                {
+                        "question": "What is considered a healthy net EBITDA margin for an e-commerce brand?",
+                        "answer": "A healthy scaled D2C e-commerce brand operates at 12% to 22% Net EBITDA. Brands operating under 8% net margin are vulnerable to advertising CPM spikes, unexpected warehouse storage surcharges, and payment dispute reserves."
+                },
+                {
+                        "question": "How does raising prices by 8% affect bottom-line contribution?",
+                        "answer": "Because landed COGS, pick/pack fees, and fixed operational overhead do not increase when retail price rises, nearly 100% of an incremental price increase flows directly to net EBITDA. An 8% price increase on a 15% net margin brand expands profit by over 45%."
+                },
+                {
+                        "question": "Why do low-AOV checkouts under $35 struggle with paid advertising?",
+                        "answer": "Fixed merchant charges ($0.30–$0.49 per transaction) and baseline parcel logistics ($4.50–$6.50 minimum) absorb a disproportionate percentage of total revenue. On a $30 item, shipping and fees consume 25% of gross revenue, leaving almost zero margin for ad spend."
+                },
+                {
+                        "question": "How should allocated overhead be factored into order economics?",
+                        "answer": "Divide total monthly fixed operating expenses (team salaries, SaaS software subscriptions, office rent) by your anticipated monthly order volume to establish your baseline fixed burden per shipped order."
+                }
+        ],
+        "relatedToolSlugs": [
+                "shopify-cod-rto-profit-calculator",
+                "product-margin-calculator",
+                "break-even-roas-calculator",
+                "shopify-fee-calculator"
+        ],
+        "badge": "Executive Tool",
+        "description": "Step-by-step visual P&L waterfall reconciling Gross Sales down to Net EBITDA, Contribution Margin 1 (CM1), and fixed OPEX drag."
+},
+      {
+        "id": "shopify-cod-rto-profit-calculator",
+        "name": "Shopify COD & RTO Profit Calculator",
+        "slug": "shopify-cod-rto-profit-calculator",
+        "path": "/shopify-cod-rto-profit-calculator",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "Model Cash on Delivery (COD) net margins, Return-to-Origin (RTO) shipping drag, and realized ROAS vs phantom ad spend.",
+        "metaDescription": "Calculate Cash on Delivery (COD) net margins, Return-to-Origin (RTO) shipping drain, and realized ROAS vs phantom ad spend. 100% free with zero signup.",
+        "formulaOrSpecs": "Realized ROAS = Delivered Revenue ÷ Total Placed Ad Spend; Net Profit = Delivered Cash - Two-Way Freight - COGS - Damage - Gateway",
+        "faqs": [
+                {
+                        "question": "What is the difference between Phantom ROAS and Realized ROAS in COD businesses?",
+                        "answer": "Phantom ROAS is what your ad dashboard reports based on initial orders placed at checkout (e.g. 3.5x). Realized ROAS is the true cash collected in your bank account after subtracting uncollected COD parcels (RTOs) and deducting two-way return courier charges. If your RTO is 30%, a 3.5x Phantom ROAS often collapses to 1.4x Realized cash."
+                },
+                {
+                        "question": "Why does RTO multiply courier shipping expenses?",
+                        "answer": "For every order that results in RTO, you pay the courier company twice: forward shipping to attempt delivery, plus reverse shipping to return the parcel to your fulfillment warehouse. Furthermore, packaging is destroyed and up to 10% of returned inventory sustains handling damage."
+                },
+                {
+                        "question": "What is a safe benchmark RTO rate for D2C brands in India and GCC?",
+                        "answer": "In India Tier 1 cities, healthy COD RTO is 15%–20%; Tier 2/3 can exceed 30% without verification. In the GCC (UAE/KSA), typical COD RTO ranges between 16% and 24%. Prepaid orders in both regions average less than 4% return drag."
+                },
+                {
+                        "question": "How do automated WhatsApp order confirmations reduce COD RTO?",
+                        "answer": "Automated WhatsApp confirmation bots verify buyer intent, confirm pin code address accuracy, and allow impulsive buyers to cancel before parcel dispatch. This single operational step consistently prevents 8% to 15% of total RTO volume."
+                },
+                {
+                        "question": "What formula calculates my maximum break-even RTO percentage?",
+                        "answer": "Max Allowable RTO % = 1 - (Total Variable Costs + Ad Spend per Order) / Gross Delivered Value. When your RTO rate exceeds this ceiling, every additional order placed through paid ads generates an operating cash loss."
+                }
+        ],
+        "relatedToolSlugs": [
+                "ecommerce-unit-economics-waterfall",
+                "shopify-fee-calculator",
+                "shipping-cost-fee-calculator",
+                "product-margin-calculator"
+        ],
+        "badge": "2026 Core",
+        "description": "Model Cash on Delivery (COD) net margins, Return-to-Origin (RTO) shipping drag, and realized ROAS vs phantom ad spend."
+},
       {
         "id": "shopify-fee-calculator",
         "name": "Shopify Profit & Fee Calculator",
@@ -1371,6 +1497,48 @@ export const CATEGORIES: CategoryDefinition[] = [
     "iconName": "FileText",
     "badge": "100% Private",
     "tools": [
+      {
+        "id": "pdf-bank-statement-invoice-redactor",
+        "name": "PDF Bank Statement & Invoice Redactor",
+        "slug": "pdf-bank-statement-invoice-redactor",
+        "path": "/pdf-bank-statement-invoice-redactor",
+        "categorySlug": "pdf-document-tools",
+        "categoryName": "PDF & Document Tools",
+        "status": "live",
+        "shortDescription": "Draw permanent destructive blackout rectangles over bank accounts, SSNs, and private balances. 100% in-browser memory.",
+        "metaDescription": "Redact bank account numbers, SSNs, routing codes, and financial balances with permanent destructive blackouts. 100% in-browser WebAssembly; zero server uploads.",
+        "formulaOrSpecs": "In-Memory Canvas Vector Blackout Masking & Bytecode Flattening via pdf-lib",
+        "faqs": [
+                {
+                        "question": "Why is online PDF redaction unsafe on standard PDF converter websites?",
+                        "answer": "Standard online tools upload your bank statements and tax records to remote cloud servers for processing, creating severe data breach and identity theft risks. SwiftKitHub operates 100% inside your browser's local memory; zero bytes are ever uploaded."
+                },
+                {
+                        "question": "Can blacked-out text from this tool be unmasked or highlighted in Adobe Acrobat?",
+                        "answer": "No. This tool burns opaque solid black polygons directly into the PDF page canvas, destructively replacing vector text characters with solid raster pixels so text cannot be copied, selected, or unmasked."
+                },
+                {
+                        "question": "What information should I redact before submitting bank statements to landlords or lenders?",
+                        "answer": "Always redact sensitive identifiers that are not required for proof of funds: full account numbers (leave only the last 4 digits), routing numbers, Social Security or Tax ID numbers, and sensitive non-salary transaction descriptions."
+                },
+                {
+                        "question": "Does this tool strip hidden document metadata (author, GPS, creation date)?",
+                        "answer": "Yes. When exporting the sanitized PDF, document metadata streams and author revision histories are stripped to prevent forensic digital leakage."
+                },
+                {
+                        "question": "Is client-side in-browser PDF redaction compliant with GDPR and HIPAA?",
+                        "answer": "Yes. Because no data is transmitted to or stored by any third party, local client-side processing fully aligns with GDPR Article 25 (Data Protection by Design) and HIPAA privacy rules."
+                }
+        ],
+        "relatedToolSlugs": [
+                "edit-pdf-online",
+                "pdf-redaction-sanitizer",
+                "merge-pdf",
+                "compress-pdf"
+        ],
+        "badge": "100% Private",
+        "description": "Draw permanent destructive blackout rectangles over bank accounts, SSNs, and private balances. 100% in-browser memory."
+},
       {
         "id": "edit-pdf-online",
         "name": "Edit PDF Online",
@@ -2477,6 +2645,48 @@ export const CATEGORIES: CategoryDefinition[] = [
     "badge": "Air-Gapped",
     "tools": [
       {
+        "id": "wcag-apca-contrast-luminance-calculator",
+        "name": "WCAG 2.2 & APCA Color Contrast Calculator",
+        "slug": "wcag-apca-contrast-luminance-calculator",
+        "path": "/wcag-apca-contrast-luminance-calculator",
+        "categorySlug": "developer-utilities",
+        "categoryName": "Developer Utilities",
+        "status": "live",
+        "shortDescription": "Audit text and UI contrast ratios against W3C WCAG 2.2 Level AA/AAA and modern APCA readability psychophysics algorithms.",
+        "metaDescription": "Audit text and background colors against W3C WCAG 2.2 Level AA/AAA and modern APCA contrast algorithms for European Accessibility Act (EAA) compliance.",
+        "formulaOrSpecs": "WCAG CR = (L1 + 0.05) ÷ (L2 + 0.05); L = 0.2126*R_lin + 0.7152*G_lin + 0.0722*B_lin",
+        "faqs": [
+                {
+                        "question": "What is the European Accessibility Act (EAA) enforcement in 2025/2026?",
+                        "answer": "The European Accessibility Act requires commercial digital products, e-commerce stores, and software operating in the EU to comply with standard EN 301 549, which mandates WCAG 2.1/2.2 Level AA conformance under statutory penalty."
+                },
+                {
+                        "question": "What is the difference between legacy WCAG 2 contrast and APCA?",
+                        "answer": "Legacy WCAG 2 uses a simple mathematical formula (L1+0.05)/(L2+0.05) that produces false passes and false failures. APCA (Accessible Perceptual Contrast Algorithm) models human visual perception, spatial frequency, font weight, and light-on-dark versus dark-on-light asymmetries."
+                },
+                {
+                        "question": "What contrast ratio is required for WCAG 2.2 Level AA?",
+                        "answer": "Level AA requires at least 4.5:1 for regular body text (<18pt / 24px) and at least 3.0:1 for large text (>=18pt or >=14pt bold), as well as 3.0:1 for user interface component borders and focus indicators."
+                },
+                {
+                        "question": "Does WCAG 2.2 require accessible contrast for buttons and form input borders?",
+                        "answer": "Yes. Under Success Criterion 1.4.11 (Non-text Contrast), visual boundaries of active user interface components (such as input outlines and button borders) must have a contrast ratio of at least 3.0:1 against adjacent background colors."
+                },
+                {
+                        "question": "How does font weight affect legibility thresholds in APCA?",
+                        "answer": "APCA recognizes that bolder fonts provide higher spatial visual power to the human eye, allowing bold headings to remain readable at lower lightness contrast scores than thin or light body text."
+                }
+        ],
+        "relatedToolSlugs": [
+                "color-code-converter",
+                "css-box-shadow-generator",
+                "css-gradient-generator",
+                "tailwind-v3-to-v4-converter"
+        ],
+        "badge": "W3C Standard",
+        "description": "Audit text and UI contrast ratios against W3C WCAG 2.2 Level AA/AAA and modern APCA readability psychophysics algorithms."
+},
+      {
         "id": "json-formatter-validator",
         "name": "JSON Formatter & Validator",
         "slug": "json-formatter-validator",
@@ -2835,6 +3045,48 @@ export const CATEGORIES: CategoryDefinition[] = [
     "iconName": "Share2",
     "badge": "Trending",
     "tools": [
+      {
+        "id": "youtube-shorts-tiktok-rpm-calculator",
+        "name": "YouTube Shorts vs. TikTok Creator RPM Calculator",
+        "slug": "youtube-shorts-tiktok-rpm-calculator",
+        "path": "/youtube-shorts-tiktok-rpm-calculator",
+        "categorySlug": "social-media-utilities",
+        "categoryName": "Social Media Utilities",
+        "status": "live",
+        "shortDescription": "Simulate short-form video monetization across YouTube Shorts revenue share and TikTok Creator Rewards (60s+ format).",
+        "metaDescription": "Calculate short-form video earnings across YouTube Shorts revenue sharing and TikTok Creator Rewards (60s+). Model RPMs, watch time, and Tier 1 views.",
+        "formulaOrSpecs": "Monthly Rewards = (Qualified_Views ÷ 1,000) × Base_RPM × Tier1_Weight × WatchTime_Factor",
+        "faqs": [
+                {
+                        "question": "Why do videos under 60 seconds earn zero dollars on TikTok Creator Rewards?",
+                        "answer": "TikTok updated its Creator Rewards Program to reward long-form engagement. Only original videos of 1 minute (60 seconds) or longer qualify for rewards fund payouts. Clips under 60 seconds earn $0.00 from the pool."
+                },
+                {
+                        "question": "What is the average RPM for YouTube Shorts in 2026?",
+                        "answer": "YouTube Shorts revenue sharing pools ad revenue across the shorts feed, resulting in an effective RPM between $0.04 and $0.12 per 1,000 views in Tier 1 countries (US, UK, CA, AU)."
+                },
+                {
+                        "question": "What is considered a Qualified View on TikTok Creator Rewards?",
+                        "answer": "A qualified view must be from a unique user who watched at least 5 seconds of the video without skipping or disliking, and must not originate from automated bot accounts or paid promotional boosts."
+                },
+                {
+                        "question": "How does search traffic increase TikTok Creator Rewards RPM?",
+                        "answer": "TikTok awards a Search Value Multiplier of up to 100% on videos that answer specific search queries entered in the TikTok search bar, reflecting the higher commercial intent of search users."
+                },
+                {
+                        "question": "How many monthly views are needed to earn $5,000/month from short-form video?",
+                        "answer": "On 60s+ TikTok content with 70% Tier 1 audience ($0.75 RPM), you need approximately 6.7 million qualified views. On YouTube Shorts alone ($0.08 RPM), you would need approximately 62 million views, which is why top creators monetize via brand deals and affiliate links."
+                }
+        ],
+        "relatedToolSlugs": [
+                "social-media-engagement-calculator",
+                "tiktok-engagement-calculator",
+                "youtube-engagement-calculator",
+                "video-aspect-ratio-calculator"
+        ],
+        "badge": "Creator Economy",
+        "description": "Simulate short-form video monetization across YouTube Shorts revenue share and TikTok Creator Rewards (60s+ format)."
+},
       {
         "id": "social-media-engagement-calculator",
         "name": "Social Media Engagement Calculator",

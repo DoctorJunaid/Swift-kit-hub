@@ -11443,5 +11443,2116 @@ export const ALL_ROUTES = [
         "description": "Zero private personal or family photos ever touch remote cloud servers."
       }
     ]
-  }
+  },
+{
+  "slug": "shopify-cod-rto-profit-calculator",
+  "path": "/shopify-cod-rto-profit-calculator",
+  "title": "Shopify COD & RTO Profit Calculator (2026) | SwiftKitHub",
+  "metaDescription": "Calculate Cash on Delivery (COD) net margins, Return-to-Origin (RTO) shipping drain, and realized ROAS vs phantom ad spend. 100% free with zero signup.",
+  "h1": "Shopify Cash on Delivery (COD) & RTO Profit Simulator",
+  "subtitle": "Accurately model two-way freight drag, non-delivery rates, and net cash margins across Cash on Delivery orders in India, GCC, and Southeast Asia.",
+  "targetKeyword": "Shopify COD RTO Profit Calculator",
+  "badge": "2026 Core • Realized Cash vs Phantom ROAS • Zero Server Storage",
+  "category": "ecommerce-shopify-calculators",
+  "categorySlug": "ecommerce-shopify-calculators",
+  "workedExample": {
+    "sellingPrice": 45,
+    "cogs": 12,
+    "shipping": 4.5,
+    "platformFeeLabel": "Courier COD Cut + Payment Gateway",
+    "platformFeeAmount": 1.25,
+    "adSpend": 14,
+    "grossProfitBeforeAds": 27.25,
+    "breakEvenRoas": 1.65,
+    "netProfit": 13.25,
+    "netMargin": 29.44,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Order Delivery Split",
+        "math": "700 COD (525 delivered) + 300 Prepaid (288 delivered)",
+        "explanation": "813 net delivered orders generating real collected cash."
+      },
+      {
+        "step": "Step 2: Gross Delivered Revenue",
+        "math": "813 orders × $45.00 AOV = $36,585.00",
+        "explanation": "Total cash received before freight and product deduction."
+      },
+      {
+        "step": "Step 3: Two-Way Shipping Drain",
+        "math": "(1,000 × $4.50) + (187 RTO × $3.50) = $5,154.50",
+        "explanation": "Courier charges forward freight on all orders plus return freight on RTOs."
+      },
+      {
+        "step": "Step 4: Net Realized Profit",
+        "math": "$36,585 - $9,756 COGS - $5,154.50 Freight - $14,000 Ads",
+        "explanation": "Final cash in bank account after all operational and marketing deductions."
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "Forward Courier Shipping",
+      "rate2026": "$3.50 – $6.50 / order",
+      "condition": "Billed on 100% of dispatched orders regardless of customer delivery outcome."
+    },
+    {
+      "feeType": "Reverse Return Freight (RTO)",
+      "rate2026": "$2.50 – $4.50 / return",
+      "condition": "Penalty freight charge levied on uncollected, rejected, or undeliverable parcels."
+    },
+    {
+      "feeType": "Courier COD Collection Fee",
+      "rate2026": "1.5% – 2.5% or $0.50 flat",
+      "condition": "Cash handling and bank remittance fee charged by logistics carrier."
+    },
+    {
+      "feeType": "Inventory Handling Damage",
+      "rate2026": "5% – 12% of unit COGS",
+      "condition": "Damaged packaging and lost inventory value resulting from transit bouncing."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the difference between Phantom ROAS and Realized ROAS in COD businesses?",
+      "answer": "Phantom ROAS is what your ad dashboard reports based on initial orders placed at checkout (e.g. 3.5x). Realized ROAS is the true cash collected in your bank account after subtracting uncollected COD parcels (RTOs) and deducting two-way return courier charges. If your RTO is 30%, a 3.5x Phantom ROAS often collapses to 1.4x Realized cash."
+    },
+    {
+      "question": "Why does RTO multiply courier shipping expenses?",
+      "answer": "For every order that results in RTO, you pay the courier company twice: forward shipping to attempt delivery, plus reverse shipping to return the parcel to your fulfillment warehouse. Furthermore, packaging is destroyed and up to 10% of returned inventory sustains handling damage."
+    },
+    {
+      "question": "What is a safe benchmark RTO rate for D2C brands in India and GCC?",
+      "answer": "In India Tier 1 cities, healthy COD RTO is 15%–20%; Tier 2/3 can exceed 30% without verification. In the GCC (UAE/KSA), typical COD RTO ranges between 16% and 24%. Prepaid orders in both regions average less than 4% return drag."
+    },
+    {
+      "question": "How do automated WhatsApp order confirmations reduce COD RTO?",
+      "answer": "Automated WhatsApp confirmation bots verify buyer intent, confirm pin code address accuracy, and allow impulsive buyers to cancel before parcel dispatch. This single operational step consistently prevents 8% to 15% of total RTO volume."
+    },
+    {
+      "question": "What formula calculates my maximum break-even RTO percentage?",
+      "answer": "Max Allowable RTO % = 1 - (Total Variable Costs + Ad Spend per Order) / Gross Delivered Value. When your RTO rate exceeds this ceiling, every additional order placed through paid ads generates an operating cash loss."
+    }
+  ]
+},
+{
+  "slug": "ecommerce-unit-economics-waterfall",
+  "path": "/ecommerce-unit-economics-waterfall",
+  "title": "E-Commerce Unit Economics P&L Waterfall Simulator | SwiftKitHub",
+  "metaDescription": "Simulate order-level unit economics from gross sales down to net EBITDA. Model discount drag, landed COGS, 3PL fulfillment, and ad CAC in a visual waterfall.",
+  "h1": "E-Commerce Unit Economics P&L Waterfall Simulator",
+  "subtitle": "Reconcile Contribution Margin 1 (CM1), return drag, and gateway processing cuts to evaluate exact per-order net cash contribution and operating leverage.",
+  "targetKeyword": "E-Commerce Unit Economics Waterfall",
+  "badge": "2026 E-Commerce Unit Economics • Gross-to-Net EBITDA Waterfall • Zero Server Storage",
+  "category": "ecommerce-shopify-calculators",
+  "categorySlug": "ecommerce-shopify-calculators",
+  "workedExample": {
+    "sellingPrice": 85,
+    "cogs": 18,
+    "shipping": 6.5,
+    "platformFeeLabel": "Merchant Gateway (2.9% + $0.30)",
+    "platformFeeAmount": 2.52,
+    "adSpend": 32,
+    "grossProfitBeforeAds": 52,
+    "breakEvenRoas": 1.63,
+    "netProfit": 17.48,
+    "netMargin": 20.56,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Gross Revenue & Discount",
+        "math": "$85.00 - ($85.00 × 10%) = $76.50 Net Collected",
+        "explanation": "Total cash received from customer after promo codes."
+      },
+      {
+        "step": "Step 2: Landed COGS & 3PL Pick/Pack",
+        "math": "$76.50 - $18.00 COGS - $6.50 Fulfillment = $52.00",
+        "explanation": "Physical product manufacturing and logistics fulfillment expense."
+      },
+      {
+        "step": "Step 3: Direct Customer Acquisition (CAC)",
+        "math": "$52.00 - $32.00 Ad Spend - $2.52 Gateway = $17.48",
+        "explanation": "Contribution Margin 1 (CM1) generated by paid media conversions."
+      },
+      {
+        "step": "Step 4: Returns & Fixed Overhead",
+        "math": "$17.48 - $3.06 Return Drag - $7.00 OPEX = $7.42 Net EBITDA",
+        "explanation": "Final cash retained to build corporate treasury balance."
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "Customer Promo Codes",
+      "rate2026": "5% – 15% of retail price",
+      "condition": "Average discount rate surrendered to convert impulse first-time buyers."
+    },
+    {
+      "feeType": "3PL Pick & Pack Fulfillment",
+      "rate2026": "$4.50 – $7.50 / order",
+      "condition": "Receiving, warehousing pick/pack, and standard corrugated box packaging."
+    },
+    {
+      "feeType": "Credit Card Gateway Processing",
+      "rate2026": "2.9% + $0.30",
+      "condition": "Domestic standard credit card transaction rate charged by Stripe or Shopify Payments."
+    },
+    {
+      "feeType": "Return & RTO Drag",
+      "rate2026": "4% – 12% of net sales",
+      "condition": "Unrecoverable transit expenses and restocking labor for customer returns."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the difference between CM1 (Contribution Margin 1) and CM2?",
+      "answer": "Contribution Margin 1 (CM1) measures variable profitability after subtracting direct landed COGS, 3PL pick/pack fulfillment, payment processing fees, and direct customer acquisition ad spend (CAC). CM2 further subtracts return allowances, customer service support, and warehouse restock losses before corporate overhead."
+    },
+    {
+      "question": "What is considered a healthy net EBITDA margin for an e-commerce brand?",
+      "answer": "A healthy scaled D2C e-commerce brand operates at 12% to 22% Net EBITDA. Brands operating under 8% net margin are vulnerable to advertising CPM spikes, unexpected warehouse storage surcharges, and payment dispute reserves."
+    },
+    {
+      "question": "How does raising prices by 8% affect bottom-line contribution?",
+      "answer": "Because landed COGS, pick/pack fees, and fixed operational overhead do not increase when retail price rises, nearly 100% of an incremental price increase flows directly to net EBITDA. An 8% price increase on a 15% net margin brand expands profit by over 45%."
+    },
+    {
+      "question": "Why do low-AOV checkouts under $35 struggle with paid advertising?",
+      "answer": "Fixed merchant charges ($0.30–$0.49 per transaction) and baseline parcel logistics ($4.50–$6.50 minimum) absorb a disproportionate percentage of total revenue. On a $30 item, shipping and fees consume 25% of gross revenue, leaving almost zero margin for ad spend."
+    },
+    {
+      "question": "How should allocated overhead be factored into order economics?",
+      "answer": "Divide total monthly fixed operating expenses (team salaries, SaaS software subscriptions, office rent) by your anticipated monthly order volume to establish your baseline fixed burden per shipped order."
+    }
+  ]
+},
+{
+  "slug": "tiktok-gmv-max-vs-meta-ads-simulator",
+  "path": "/tiktok-gmv-max-vs-meta-ads-simulator",
+  "title": "TikTok GMV Max vs. Meta Ads Profit Simulator (2026) | SwiftKitHub",
+  "metaDescription": "Compare TikTok Shop GMV Max native checkout economics against Meta Advantage+ Shopping (ASC) landing pages, including platform commissions and sample burn.",
+  "h1": "TikTok Shop GMV Max vs. Meta Ads Profit Simulator",
+  "subtitle": "Model net profit differences between TikTok in-app 1-click checkout and Meta external website traffic, factoring in creator affiliate cuts and sample seeding.",
+  "targetKeyword": "TikTok GMV Max vs Meta Ads Simulator",
+  "badge": "2026 Paid Social Benchmarks • Advantage+ vs GMV Max • Instant Simulation",
+  "category": "marketing-advertising-calculators",
+  "categorySlug": "marketing-advertising-calculators",
+  "workedExample": {
+    "sellingPrice": 48,
+    "cogs": 12,
+    "shipping": 4.5,
+    "platformFeeLabel": "TikTok Commission + Affiliate Cut",
+    "platformFeeAmount": 9.6,
+    "adSpend": 13.6,
+    "grossProfitBeforeAds": 26.4,
+    "breakEvenRoas": 1.82,
+    "netProfit": 12.8,
+    "netMargin": 26.67,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Impressions & Traffic Volume",
+        "math": "$10,000 spend at $12.00 CPM = 833,333 impressions",
+        "explanation": "TikTok delivers ~40% cheaper impression reach than Meta search-intent auctions."
+      },
+      {
+        "step": "Step 2: Native In-App Conversion",
+        "math": "17,500 clicks × 4.2% native Shop CVR = 735 orders",
+        "explanation": "Saved wallet and 1-click buy doubles checkout conversion over mobile browsers."
+      },
+      {
+        "step": "Step 3: Deduct Commissions & Sample Burn",
+        "math": "735 orders × $48 = $35,280 GMV; Fees = $7,056",
+        "explanation": "8% TikTok platform cut plus 12% creator affiliate commissions deducted at source."
+      },
+      {
+        "step": "Step 4: Final Net Cash Comparison",
+        "math": "TikTok Net $8,894 vs. Meta Net $7,390",
+        "explanation": "TikTok GMV Max delivers $1,504 higher net EBITDA on impulse price points."
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "TikTok Shop Platform Referral",
+      "rate2026": "8.0% standard (US) / 9.0% (UK)",
+      "condition": "Platform commission deducted from gross buyer payment amount."
+    },
+    {
+      "feeType": "Creator Affiliate Commission",
+      "rate2026": "10.0% – 20.0%",
+      "condition": "Incentive cut paid to creator partners for generating trackable video sales."
+    },
+    {
+      "feeType": "Free Sample Seeding Cost",
+      "rate2026": "COGS + $5.00 parcel postage",
+      "condition": "Product units gifted to prospective creators to generate spark ad creative."
+    },
+    {
+      "feeType": "Meta Merchant Processing",
+      "rate2026": "2.9% + $0.30 (Domestic)",
+      "condition": "Direct gateway deduction on external Shopify/WooCommerce checkouts."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does TikTok Shop GMV Max often have higher conversion rates than Meta Ads?",
+      "answer": "TikTok Shop utilizes in-app native checkout where millions of users already have shipping addresses and credit cards or Apple Pay stored. Eliminating external browser redirects and multi-step forms increases conversion rate from 2.5% on websites to 4.0%–6.0% natively."
+    },
+    {
+      "question": "What fees does TikTok Shop deduct that Meta Ads does not?",
+      "answer": "Meta is a pure advertising network; you only pay ad spend and standard Shopify/Stripe processing. TikTok Shop operates as a full marketplace, charging an 8%–9% platform commission plus 10%–20% affiliate commissions for creator collaborations."
+    },
+    {
+      "question": "How does free creator sample seeding impact TikTok GMV Max ROI?",
+      "answer": "GMV Max relies heavily on creator spark ads. Sending 30 to 50 free units to creators costs $500–$1,500 in COGS and postage upfront. If 40% of creators post high-converting videos, this sample burn yields high organic discovery and lower blended CPAs."
+    },
+    {
+      "question": "Which platform is best for high-AOV consideration products ($80+)?",
+      "answer": "Meta Advantage+ Shopping typically outperforms TikTok Shop on items above $80 because consumers prefer exploring comprehensive brand websites, reviews, and editorial content before making higher-ticket purchases."
+    },
+    {
+      "question": "Can I run Meta Ads and TikTok GMV Max simultaneously?",
+      "answer": "Yes. Leading brands use Meta Ads to drive brand awareness and high-AOV web purchases, while using TikTok GMV Max for viral impulse bestsellers with creator endorsements."
+    }
+  ]
+},
+{
+  "slug": "wcag-apca-contrast-luminance-calculator",
+  "path": "/wcag-apca-contrast-luminance-calculator",
+  "title": "WCAG 2.2 & APCA Color Contrast & Luminance Calculator | SwiftKitHub",
+  "metaDescription": "Audit text and background colors against W3C WCAG 2.2 Level AA/AAA and modern APCA contrast algorithms for European Accessibility Act (EAA) compliance.",
+  "h1": "W3C WCAG 2.2 & APCA Color Contrast & Relative Luminance Workbench",
+  "subtitle": "Evaluate photometric relative luminance and lightness contrast for body text, headings, and UI component borders. Real-time in-browser accessibility testing.",
+  "targetKeyword": "WCAG 2.2 APCA Contrast Calculator",
+  "badge": "W3C WCAG 2.2 + APCA Contrast • European Accessibility Act Ready • 100% Client-Side",
+  "category": "developer-utilities",
+  "categorySlug": "developer-utilities",
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "N/A",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Color Ingestion & Linearization",
+        "math": "sRGB coordinates normalized: C <= 0.04045 ? C/12.92 : ((C+0.055)/1.055)^2.4",
+        "explanation": "Converts gamma-encoded 8-bit hex color values into linear photometric space."
+      },
+      {
+        "step": "Step 2: Relative Luminance Calculation",
+        "math": "L = 0.2126 × R_lin + 0.7152 × G_lin + 0.0722 × B_lin",
+        "explanation": "Accounts for spectral peak sensitivity of human green and red retinal cone cells."
+      },
+      {
+        "step": "Step 3: Contrast Ratio Evaluation",
+        "math": "CR = (Lighter_L + 0.05) / (Darker_L + 0.05)",
+        "explanation": "Evaluates photometric delta against WCAG 2.2 Level AA (4.5:1) and AAA (7.0:1) requirements."
+      },
+      {
+        "step": "Step 4: APCA Lightness Score",
+        "math": "Lc score calculated with spatial frequency weighting",
+        "explanation": "Predicts human perceptual font legibility across varied display sizes."
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "WCAG AA Body Text (<18pt)",
+      "rate2026": "4.50:1 Minimum",
+      "condition": "Mandatory statutory threshold for standard paragraphs, labels, and captions."
+    },
+    {
+      "feeType": "WCAG AA Large Text (>=18pt)",
+      "rate2026": "3.00:1 Minimum",
+      "condition": "Applies to large section headings, banners, and 14pt+ bold titles."
+    },
+    {
+      "feeType": "WCAG AAA Enhanced Text",
+      "rate2026": "7.00:1 Minimum",
+      "condition": "Gold-standard contrast recommended for low-vision and senior usability."
+    },
+    {
+      "feeType": "Active UI Component Borders",
+      "rate2026": "3.00:1 Minimum",
+      "condition": "Button outlines, input boxes, and active focus rings against background."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the European Accessibility Act (EAA) enforcement in 2025/2026?",
+      "answer": "The European Accessibility Act requires commercial digital products, e-commerce stores, and software operating in the EU to comply with standard EN 301 549, which mandates WCAG 2.1/2.2 Level AA conformance under statutory penalty."
+    },
+    {
+      "question": "What is the difference between legacy WCAG 2 contrast and APCA?",
+      "answer": "Legacy WCAG 2 uses a simple mathematical formula (L1+0.05)/(L2+0.05) that produces false passes and false failures. APCA (Accessible Perceptual Contrast Algorithm) models human visual perception, spatial frequency, font weight, and light-on-dark versus dark-on-light asymmetries."
+    },
+    {
+      "question": "What contrast ratio is required for WCAG 2.2 Level AA?",
+      "answer": "Level AA requires at least 4.5:1 for regular body text (<18pt / 24px) and at least 3.0:1 for large text (>=18pt or >=14pt bold), as well as 3.0:1 for user interface component borders and focus indicators."
+    },
+    {
+      "question": "Does WCAG 2.2 require accessible contrast for buttons and form input borders?",
+      "answer": "Yes. Under Success Criterion 1.4.11 (Non-text Contrast), visual boundaries of active user interface components (such as input outlines and button borders) must have a contrast ratio of at least 3.0:1 against adjacent background colors."
+    },
+    {
+      "question": "How does font weight affect legibility thresholds in APCA?",
+      "answer": "APCA recognizes that bolder fonts provide higher spatial visual power to the human eye, allowing bold headings to remain readable at lower lightness contrast scores than thin or light body text."
+    }
+  ]
+},
+{
+  "slug": "youtube-shorts-tiktok-rpm-calculator",
+  "path": "/youtube-shorts-tiktok-rpm-calculator",
+  "title": "YouTube Shorts vs. TikTok Creator Rewards RPM Calculator (2026) | SwiftKitHub",
+  "metaDescription": "Calculate short-form video earnings across YouTube Shorts revenue sharing and TikTok Creator Rewards (60s+). Model RPMs, watch time, and Tier 1 views.",
+  "h1": "YouTube Shorts vs. TikTok Creator Rewards RPM Calculator",
+  "subtitle": "Simulate monthly short-form creator earnings, RPM disparities, and qualified view monetization thresholds across entertainment, tech, and finance channels.",
+  "targetKeyword": "YouTube Shorts vs TikTok RPM Calculator",
+  "badge": "2026 Creator Economy Benchmarks • Shorts vs TikTok Rewards • Instant Estimation",
+  "category": "social-media-utilities",
+  "categorySlug": "social-media-utilities",
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Platform Pool Cut",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Gross Views Ingestion",
+        "math": "2,500,000 monthly views across feed algorithms",
+        "explanation": "Total top-of-funnel video impressions registered by YouTube and TikTok."
+      },
+      {
+        "step": "Step 2: Qualified View Extraction",
+        "math": "2,500,000 × 60% retention past 5s = 1,500,000 qualified views",
+        "explanation": "Filters out quick swipes, duplicates, and bot traffic under 5 seconds."
+      },
+      {
+        "step": "Step 3: TikTok Rewards Fund Payout",
+        "math": "(1,500,000 / 1,000) × $0.78 RPM = $1,170.00",
+        "explanation": "60s+ eligible content monetized through high-intent Creator Rewards fund."
+      },
+      {
+        "step": "Step 4: YouTube Shorts Pool Payout",
+        "math": "(1,500,000 / 1,000) × $0.08 RPM = $120.00",
+        "explanation": "YouTube Shorts collective pool payment; ~9.7x lower than TikTok 60s+ format."
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "TikTok 60s+ Creator Rewards",
+      "rate2026": "$0.45 – $1.10 / 1k views",
+      "condition": "Requires 60s+ duration, 70%+ Tier 1 audience, and original creative."
+    },
+    {
+      "feeType": "YouTube Shorts Revenue Share",
+      "rate2026": "$0.04 – $0.12 / 1k views",
+      "condition": "Standard 45% pool allocation after music licensing royalty deductions."
+    },
+    {
+      "feeType": "TikTok Under 60s Videos",
+      "rate2026": "$0.00 / 1k views",
+      "condition": "Clips shorter than 1 minute are disqualified from the Creator Rewards fund."
+    },
+    {
+      "feeType": "Brand Integration Deal Value",
+      "rate2026": "$1,500 – $5,000 / video",
+      "condition": "Dedicated sponsor placement negotiated directly with advertiser brands."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why do videos under 60 seconds earn zero dollars on TikTok Creator Rewards?",
+      "answer": "TikTok updated its Creator Rewards Program to reward long-form engagement. Only original videos of 1 minute (60 seconds) or longer qualify for rewards fund payouts. Clips under 60 seconds earn $0.00 from the pool."
+    },
+    {
+      "question": "What is the average RPM for YouTube Shorts in 2026?",
+      "answer": "YouTube Shorts revenue sharing pools ad revenue across the shorts feed, resulting in an effective RPM between $0.04 and $0.12 per 1,000 views in Tier 1 countries (US, UK, CA, AU)."
+    },
+    {
+      "question": "What is considered a Qualified View on TikTok Creator Rewards?",
+      "answer": "A qualified view must be from a unique user who watched at least 5 seconds of the video without skipping or disliking, and must not originate from automated bot accounts or paid promotional boosts."
+    },
+    {
+      "question": "How does search traffic increase TikTok Creator Rewards RPM?",
+      "answer": "TikTok awards a Search Value Multiplier of up to 100% on videos that answer specific search queries entered in the TikTok search bar, reflecting the higher commercial intent of search users."
+    },
+    {
+      "question": "How many monthly views are needed to earn $5,000/month from short-form video?",
+      "answer": "On 60s+ TikTok content with 70% Tier 1 audience ($0.75 RPM), you need approximately 6.7 million qualified views. On YouTube Shorts alone ($0.08 RPM), you would need approximately 62 million views, which is why top creators monetize via brand deals and affiliate links."
+    }
+  ]
+},
+{
+  "slug": "pdf-bank-statement-invoice-redactor",
+  "path": "/pdf-bank-statement-invoice-redactor",
+  "title": "PDF Bank Statement & Invoice Redactor (100% Client Privacy) | SwiftKitHub",
+  "metaDescription": "Redact bank account numbers, SSNs, routing codes, and financial balances with permanent destructive blackouts. 100% in-browser WebAssembly; zero server uploads.",
+  "h1": "PDF Bank Statement & Invoice Redactor (Privacy-First)",
+  "subtitle": "Draw permanent blackout masks over sensitive financial data and PII. Files are sanitized strictly in local memory without remote cloud transmission.",
+  "targetKeyword": "PDF Bank Statement Invoice Redactor",
+  "badge": "100% In-Browser Privacy • Zero Server Uploads • Permanent Blackout Flattening",
+  "category": "pdf-document-tools",
+  "categorySlug": "pdf-document-tools",
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "N/A",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Local In-Memory Buffer",
+        "math": "ArrayBuffer decoded in client RAM",
+        "explanation": "Loads PDF bytecode directly into the browser without network transmission."
+      },
+      {
+        "step": "Step 2: User Coordinate Blackouts",
+        "math": "Draw (X, Y, W, H) blackout bounding boxes",
+        "explanation": "Visual interactive canvas viewer tags sensitive PII areas for destruction."
+      },
+      {
+        "step": "Step 3: Destructive Polygon Rendering",
+        "math": "page.drawRectangle(rgb(0,0,0)) permanently burned",
+        "explanation": "Replaces character glyphs with opaque vector polygons that cannot be selected."
+      },
+      {
+        "step": "Step 4: Metadata Strip & Export",
+        "math": "Clean PDF exported with 0 byte server leakage",
+        "explanation": "Strips creation timestamps, author identity, and revision trees."
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "Client-Side WebAssembly Processing",
+      "rate2026": "100% Free & Unlimited",
+      "condition": "Zero file size upload caps; executes directly on device hardware."
+    },
+    {
+      "feeType": "Remote Server Cloud Upload",
+      "rate2026": "0 Bytes Transferred",
+      "condition": "Complete air-gapped privacy guarantee; zero third-party telemetry."
+    },
+    {
+      "feeType": "Vector Text Layer Flattening",
+      "rate2026": "Permanent & Irreversible",
+      "condition": "Text underlying blackout masks is completely neutralized and non-selectable."
+    },
+    {
+      "feeType": "Regulatory Compliance Standard",
+      "rate2026": "GDPR Art 25 & HIPAA",
+      "condition": "Complies with international PII sanitization and banking audit rules."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is online PDF redaction unsafe on standard PDF converter websites?",
+      "answer": "Standard online tools upload your bank statements and tax records to remote cloud servers for processing, creating severe data breach and identity theft risks. SwiftKitHub operates 100% inside your browser's local memory; zero bytes are ever uploaded."
+    },
+    {
+      "question": "Can blacked-out text from this tool be unmasked or highlighted in Adobe Acrobat?",
+      "answer": "No. This tool burns opaque solid black polygons directly into the PDF page canvas, destructively replacing vector text characters with solid raster pixels so text cannot be copied, selected, or unmasked."
+    },
+    {
+      "question": "What information should I redact before submitting bank statements to landlords or lenders?",
+      "answer": "Always redact sensitive identifiers that are not required for proof of funds: full account numbers (leave only the last 4 digits), routing numbers, Social Security or Tax ID numbers, and sensitive non-salary transaction descriptions."
+    },
+    {
+      "question": "Does this tool strip hidden document metadata (author, GPS, creation date)?",
+      "answer": "Yes. When exporting the sanitized PDF, document metadata streams and author revision histories are stripped to prevent forensic digital leakage."
+    },
+    {
+      "question": "Is client-side in-browser PDF redaction compliant with GDPR and HIPAA?",
+      "answer": "Yes. Because no data is transmitted to or stored by any third party, local client-side processing fully aligns with GDPR Article 25 (Data Protection by Design) and HIPAA privacy rules."
+    }
+  ]
+},
+{
+  "slug": "google-ads-valuetrack-generator",
+  "path": "/utm-link-builder/google-ads-valuetrack-generator",
+  "title": "Google Ads ValueTrack UTM Generator & URL Parameter Builder | SwiftKitHub",
+  "metaDescription": "Generate compliant Google Ads tracking URLs with official ValueTrack parameter tokens ({campaignid}, {creative}, {keyword}) and GA4 paid search mapping.",
+  "h1": "Google Ads ValueTrack UTM Parameter Generator",
+  "subtitle": "Build Google Ads campaign tracking URLs using official dynamic ValueTrack macros. Formats landing pages for instant GA4 Paid Search channel grouping.",
+  "targetKeyword": "Google Ads ValueTrack UTM Generator & URL Parameter Builder",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "seo-website-tools",
+  "categorySlug": "seo-website-tools",
+  "categoryName": "SEO & Website Tools",
+  "isProgrammatic": true,
+  "presetData": {
+    "baseUrl": "https://example.com/landing-page",
+    "source": "google",
+    "medium": "cpc",
+    "campaign": "{campaignid}",
+    "term": "{keyword}",
+    "content": "{creative}",
+    "forceLowercase": true
+  },
+  "formulaBreakdown": [
+    {
+      "title": "ValueTrack Dynamic URL Syntax",
+      "symbol": "URL_GADS",
+      "formula": "BaseURL + ?utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&utm_term={keyword}&utm_content={creative}",
+      "explanation": "Google Ads automatically replaces curly-bracket macros at click time with the exact numerical campaign ID, targeted bidded keyword, and creative ad ID."
+    },
+    {
+      "title": "GA4 Paid Search Default Rule",
+      "symbol": "GA4_CPC",
+      "formula": "Source = google AND Medium IN [cpc, ppc, paidsearch]",
+      "explanation": "Google Analytics 4 maps inbound traffic directly to Paid Search only when source is google and medium matches a designated CPC keyword."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Define Landing Page Base URL",
+        "math": "https://swiftkithub.com/tools",
+        "explanation": "Result: Base target without trailing parameters"
+      },
+      {
+        "step": "Step 2: Inject ValueTrack Dynamic Macros",
+        "math": "utm_source=google & utm_medium=cpc & utm_campaign={campaignid} & utm_content={creative}",
+        "explanation": "Result: Dynamically serialized tracking string"
+      },
+      {
+        "step": "Step 3: Google Ads Click Resolution",
+        "math": "{campaignid} -> 218940192, {creative} -> 891024810",
+        "explanation": "Result: Resolved final click URL in browser address bar"
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "{campaignid}",
+      "rate2026": "Numerical campaign identifier",
+      "condition": "utm_campaign"
+    },
+    {
+      "feeType": "{keyword}",
+      "rate2026": "The search keyword triggered",
+      "condition": "utm_term"
+    },
+    {
+      "feeType": "{creative}",
+      "rate2026": "Unique ad creative identifier",
+      "condition": "utm_content"
+    },
+    {
+      "feeType": "{matchtype}",
+      "rate2026": "Exact (e), Phrase (p), Broad (b)",
+      "condition": "custom / utm_content"
+    },
+    {
+      "feeType": "{device}",
+      "rate2026": "Mobile (m), Tablet (t), Desktop (d)",
+      "condition": "custom / utm_content"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What happens if I use uppercase letters in Google Ads UTM tags?",
+      "answer": "Google Analytics 4 treats UTM tags as strictly case-sensitive. Using \"Google\" or \"CPC\" will fragment your reporting into separate channel buckets and push traffic into \"Unassigned\". Always enforce lowercase parameters."
+    },
+    {
+      "question": "Does Google Auto-Tagging (gclid) replace the need for UTM tags?",
+      "answer": "While gclid passes detailed metrics into linked Google Analytics properties, UTM parameters are still essential if you use external CRM attribution tools, Shopify analytics, HubSpot, or third-party data warehouses."
+    },
+    {
+      "question": "Where do I paste these ValueTrack parameters in Google Ads?",
+      "answer": "Paste the generated query string into the \"Tracking template\" or \"Final URL suffix\" field at the Account, Campaign, or Ad Group level inside Google Ads Settings."
+    },
+    {
+      "question": "Will Google Ads charge extra for using ValueTrack parameters?",
+      "answer": "No. ValueTrack is a native, free Google Ads feature that incurs zero additional cost per click or per conversion."
+    },
+    {
+      "question": "Are UTM parameters executed client-side on SwiftKitHub?",
+      "answer": "Yes. All URL compilation, validation, and encoding occur 100% locally in your web browser. Zero customer data or landing page URLs are transmitted to any server."
+    }
+  ]
+},
+{
+  "slug": "meta-facebook-instagram-ads",
+  "path": "/utm-link-builder/meta-facebook-instagram-ads",
+  "title": "Meta Facebook & Instagram Ads Dynamic UTM Builder | SwiftKitHub",
+  "metaDescription": "Generate dynamic UTM links for Meta Ads Manager using official {{site_source_name}}, {{campaign.name}}, and {{ad.name}} placement tokens.",
+  "h1": "Meta Ads (Facebook & Instagram) Dynamic UTM Builder",
+  "subtitle": "Automatically pass Facebook, Instagram, Messenger, and Audience Network placement tokens into GA4 Paid Social channel definitions without manual re-tagging.",
+  "targetKeyword": "Meta Facebook & Instagram Ads Dynamic UTM Builder",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "seo-website-tools",
+  "categorySlug": "seo-website-tools",
+  "categoryName": "SEO & Website Tools",
+  "isProgrammatic": true,
+  "presetData": {
+    "baseUrl": "https://example.com/checkout",
+    "source": "{{site_source_name}}",
+    "medium": "paid_social",
+    "campaign": "{{campaign.name}}",
+    "term": "{{adset.name}}",
+    "content": "{{ad.name}}",
+    "forceLowercase": true
+  },
+  "formulaBreakdown": [
+    {
+      "title": "Meta Dynamic URL Parameters",
+      "symbol": "URL_META",
+      "formula": "BaseURL + ?utm_source={{site_source_name}}&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_content={{ad.name}}",
+      "explanation": "Meta Ads Manager populates {{site_source_name}} with fb, ig, msg, or an based on user placement, and dynamically resolves campaign and ad names."
+    },
+    {
+      "title": "GA4 Paid Social Channel Rule",
+      "symbol": "GA4_PAID_SOCIAL",
+      "formula": "Source IN [facebook, instagram, fb, ig] AND Medium IN [paid_social, paidsocial, cpc]",
+      "explanation": "Ensures Facebook and Instagram campaigns aggregate cleanly into GA4 Default Channel Grouping under Paid Social."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Set Dynamic Site Source Macro",
+        "math": "utm_source={{site_source_name}}",
+        "explanation": "Result: Resolves to \"fb\" or \"ig\" dynamically"
+      },
+      {
+        "step": "Step 2: Map Paid Social Medium",
+        "math": "utm_medium=paid_social",
+        "explanation": "Result: Triggers GA4 Paid Social Channel classification"
+      },
+      {
+        "step": "Step 3: Attach Dynamic Creative Identifiers",
+        "math": "utm_campaign={{campaign.name}} & utm_content={{ad.name}}",
+        "explanation": "Result: Full creative and adset granularity in Google Analytics"
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "{{site_source_name}}",
+      "rate2026": "fb, ig, msg, an",
+      "condition": "utm_source"
+    },
+    {
+      "feeType": "{{campaign.name}}",
+      "rate2026": "Live Campaign Title",
+      "condition": "utm_campaign"
+    },
+    {
+      "feeType": "{{adset.name}}",
+      "rate2026": "Audience / Target Group",
+      "condition": "utm_term"
+    },
+    {
+      "feeType": "{{ad.name}}",
+      "rate2026": "Ad Creative / Angle",
+      "condition": "utm_content"
+    },
+    {
+      "feeType": "{{placement}}",
+      "rate2026": "Instagram_Reels, etc.",
+      "condition": "custom / utm_content"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does {{site_source_name}} show curly brackets in preview mode?",
+      "answer": "Meta only populates dynamic parameter tokens in live ad environments. When previewing ads in Ads Manager or clicking test links, Meta displays raw placeholder tokens."
+    },
+    {
+      "question": "What is the correct utm_medium for Facebook Ads in GA4?",
+      "answer": "The official GA4 recommended medium is \"paid_social\" (or \"cpc\"). Avoid using \"facebook\" or \"social\" as medium, as those are mapped to Organic Social."
+    },
+    {
+      "question": "Can I use spaces in Meta ad campaign names with dynamic UTMs?",
+      "answer": "Yes, but browsers encode spaces as \"%20\" or \"+\". For cleanest reporting in GA4, format your Meta campaign names with hyphens (e.g., \"d2c-spring-sale-2026\")."
+    },
+    {
+      "question": "Where do I enter these parameters in Meta Ads Manager?",
+      "answer": "Paste the parameter string into the \"URL Parameters\" box located at the bottom of the Ad setup screen in Meta Ads Manager (under Tracking)."
+    },
+    {
+      "question": "Does this builder store my campaign URLs?",
+      "answer": "Never. SwiftKitHub operates 100% in-browser with zero remote tracking or storage."
+    }
+  ]
+},
+{
+  "slug": "google-business-profile-gmb",
+  "path": "/utm-link-builder/google-business-profile-gmb",
+  "title": "Google Business Profile (GMB) UTM Link Builder & Tracking Guide | SwiftKitHub",
+  "metaDescription": "Create custom UTM tracking links for Google Business Profile (formerly GMB) website, appointment, and menu links to separate local search from organic in GA4.",
+  "h1": "Google Business Profile (GMB) UTM Tracking Generator",
+  "subtitle": "Separate local Google Maps and 3-Pack clicks from standard organic SEO in GA4. Build clean parameters for primary website links, appointment buttons, and product menus.",
+  "targetKeyword": "Google Business Profile (GMB) UTM Link Builder & Tracking Guide",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "seo-website-tools",
+  "categorySlug": "seo-website-tools",
+  "categoryName": "SEO & Website Tools",
+  "isProgrammatic": true,
+  "presetData": {
+    "baseUrl": "https://example.com",
+    "source": "google",
+    "medium": "organic",
+    "campaign": "gbp_listing",
+    "term": "local_3pack",
+    "content": "primary_website_button",
+    "forceLowercase": true
+  },
+  "formulaBreakdown": [
+    {
+      "title": "Local SEO Attribution Pattern",
+      "symbol": "URL_GMB",
+      "formula": "BaseURL + ?utm_source=google&utm_medium=organic&utm_campaign=gbp_listing&utm_content={button_type}",
+      "explanation": "Keeps traffic inside the GA4 Organic Search channel grouping while creating an isolated campaign dimension for Local Maps reporting."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Primary Website Button Link",
+        "math": "https://clinic.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp_profile&utm_content=website",
+        "explanation": "Result: Measures standard profile visits"
+      },
+      {
+        "step": "Step 2: Direct Appointment Booking Link",
+        "math": "https://clinic.com/book?utm_source=google&utm_medium=organic&utm_campaign=gbp_profile&utm_content=appointment",
+        "explanation": "Result: Isolates high-intent booking conversions"
+      },
+      {
+        "step": "Step 3: GA4 Filter Creation",
+        "math": "Session Campaign = \"gbp_profile\"",
+        "explanation": "Result: Clean separation of local vs national organic SEO"
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "Primary Website Button",
+      "rate2026": "gbp_profile",
+      "condition": "website_button"
+    },
+    {
+      "feeType": "Appointment / Booking URL",
+      "rate2026": "gbp_profile",
+      "condition": "booking_button"
+    },
+    {
+      "feeType": "Menu / Price List URL",
+      "rate2026": "gbp_profile",
+      "condition": "menu_link"
+    },
+    {
+      "feeType": "Google Post CTA",
+      "rate2026": "gbp_post",
+      "condition": "weekly_promo"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Will adding UTM links to my Google Business Profile hurt my local SEO rankings?",
+      "answer": "No. Google Search and Maps crawlers strip UTM tracking parameters when establishing the canonical target. It has zero negative impact on local pack rankings."
+    },
+    {
+      "question": "Why should utm_medium be \"organic\" for Google Business Profile?",
+      "answer": "Using \"organic\" ensures that Google Analytics 4 continues to categorize GMB traffic within Organic Search rather than pushing it into Unassigned or Referral."
+    },
+    {
+      "question": "Should multi-location businesses use identical UTM tags?",
+      "answer": "No. Multi-location brands should add the store code or city into utm_campaign (e.g. gbp_austin_downtown) to compare branch performance."
+    },
+    {
+      "question": "Can I track Google Maps phone call clicks with UTMs?",
+      "answer": "Phone calls initiated via the \"Call\" button do not visit your website. To track calls, use a dedicated call tracking number (DNI) placed in the secondary GMB phone slot."
+    },
+    {
+      "question": "Is this generator completely private?",
+      "answer": "Yes. All URL serialization executes client-side in browser memory with zero tracking."
+    }
+  ]
+},
+{
+  "slug": "tiktok-ads-dynamic-macros",
+  "path": "/utm-link-builder/tiktok-ads-dynamic-macros",
+  "title": "TikTok Ads Dynamic Macro UTM Generator | SwiftKitHub",
+  "metaDescription": "Build TikTok Ads tracking URLs with official dynamic macros (__CAMPAIGN_NAME__, __AID_NAME__, __CID_NAME__) for exact GA4 Paid Social reporting.",
+  "h1": "TikTok Ads Dynamic Macro UTM Generator",
+  "subtitle": "Generate compliant TikTok Ads tracking URLs using official dynamic macros. Maps TikTok feed ads and Spark Ads into GA4 Paid Social attribution.",
+  "targetKeyword": "TikTok Ads Dynamic Macro UTM Generator",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "seo-website-tools",
+  "categorySlug": "seo-website-tools",
+  "categoryName": "SEO & Website Tools",
+  "isProgrammatic": true,
+  "presetData": {
+    "baseUrl": "https://example.com/shop",
+    "source": "tiktok",
+    "medium": "paid_social",
+    "campaign": "__CAMPAIGN_NAME__",
+    "term": "__AID_NAME__",
+    "content": "__CID_NAME__",
+    "forceLowercase": true
+  },
+  "formulaBreakdown": [
+    {
+      "title": "TikTok Macro Replacement Syntax",
+      "symbol": "URL_TT",
+      "formula": "BaseURL + ?utm_source=tiktok&utm_medium=paid_social&utm_campaign=__CAMPAIGN_NAME__&utm_term=__AID_NAME__&utm_content=__CID_NAME__",
+      "explanation": "TikTok automatically replaces double-underscore macros with the live Campaign Name, Ad Group Name, and Creative ID upon user click."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Map TikTok Source & Medium",
+        "math": "utm_source=tiktok & utm_medium=paid_social",
+        "explanation": "Result: Satisfies GA4 Paid Social grouping"
+      },
+      {
+        "step": "Step 2: Embed Dynamic Ad Group & Creative Macros",
+        "math": "utm_term=__AID_NAME__ & utm_content=__CID_NAME__",
+        "explanation": "Result: Automatic attribution to specific video creative"
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "__CAMPAIGN_NAME__",
+      "rate2026": "Name of campaign in Ads Manager",
+      "condition": "utm_campaign"
+    },
+    {
+      "feeType": "__AID_NAME__",
+      "rate2026": "Ad Group title",
+      "condition": "utm_term"
+    },
+    {
+      "feeType": "__CID_NAME__",
+      "rate2026": "Individual Ad creative title",
+      "condition": "utm_content"
+    },
+    {
+      "feeType": "__PLACEMENT__",
+      "rate2026": "TikTok, Pangle, Global App",
+      "condition": "custom parameter"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do TikTok dynamic macros work on organic posts?",
+      "answer": "No. TikTok macros only resolve when served through paid ad inventory configured in TikTok Ads Manager."
+    },
+    {
+      "question": "Why does TikTok traffic show as Unassigned in GA4?",
+      "answer": "This happens if utm_medium is set to \"tiktok\" or left blank. GA4 requires utm_medium to be \"paid_social\" or \"cpc\" to categorize it correctly."
+    },
+    {
+      "question": "Can I use Spark Ads with these UTM parameters?",
+      "answer": "Yes. When promoting an existing organic video as a Spark Ad, add these URL parameters to the destination website URL."
+    },
+    {
+      "question": "Are macro values URL-encoded automatically by TikTok?",
+      "answer": "Yes, TikTok replaces spaces and special characters with standard percent-encoded equivalents."
+    },
+    {
+      "question": "Is this builder free of server telemetry?",
+      "answer": "Yes, 100% client-side execution ensures your campaign strategy remains completely private."
+    }
+  ]
+},
+{
+  "slug": "email-newsletter-klaviyo-ga4",
+  "path": "/utm-link-builder/email-newsletter-klaviyo-ga4",
+  "title": "Klaviyo & Email Newsletter UTM Generator (GA4 Compliant) | SwiftKitHub",
+  "metaDescription": "Generate GA4-compliant UTM campaign URLs for Klaviyo, Mailchimp, Substack, and Beehiiv email flows, newsletters, and promotional broadcasts.",
+  "h1": "Email Newsletter & Klaviyo UTM Campaign Builder",
+  "subtitle": "Standardize email campaign attribution in GA4. Pre-built templates for automated abandoned cart flows, welcome series, and weekly broadcast newsletters.",
+  "targetKeyword": "Klaviyo & Email Newsletter UTM Generator (GA4 Compliant)",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "seo-website-tools",
+  "categorySlug": "seo-website-tools",
+  "categoryName": "SEO & Website Tools",
+  "isProgrammatic": true,
+  "presetData": {
+    "baseUrl": "https://example.com/collection",
+    "source": "newsletter",
+    "medium": "email",
+    "campaign": "weekly_digest_2026",
+    "term": "subscribers",
+    "content": "hero_cta_button",
+    "forceLowercase": true
+  },
+  "formulaBreakdown": [
+    {
+      "title": "GA4 Email Channel Definition",
+      "symbol": "GA4_EMAIL",
+      "formula": "Source IN [email, newsletter] OR Medium = email",
+      "explanation": "Google Analytics 4 automatically routes sessions to the Email Default Channel Group when utm_medium is strictly set to \"email\"."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Configure Source & Medium",
+        "math": "utm_source=klaviyo & utm_medium=email",
+        "explanation": "Result: Categorized under Email channel in GA4"
+      },
+      {
+        "step": "Step 2: Tag Automated Flow vs Campaign",
+        "math": "utm_campaign=flow_abandoned_cart_email_1",
+        "explanation": "Result: Isolates automated revenue from broadcast blasts"
+      },
+      {
+        "step": "Step 3: Specify In-Email Click Position",
+        "math": "utm_content=checkout_button_bottom",
+        "explanation": "Result: Permits A/B testing of button positions in emails"
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "Weekly Newsletter",
+      "rate2026": "newsletter",
+      "condition": "email"
+    },
+    {
+      "feeType": "Welcome Series #1",
+      "rate2026": "klaviyo",
+      "condition": "email"
+    },
+    {
+      "feeType": "Abandoned Cart #2",
+      "rate2026": "klaviyo",
+      "condition": "email"
+    },
+    {
+      "feeType": "Flash Sale Blast",
+      "rate2026": "broadcast",
+      "condition": "email"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should utm_source be \"klaviyo\" or \"newsletter\"?",
+      "answer": "Either is acceptable as long as utm_medium is strictly \"email\". Setting source to \"klaviyo\" allows cross-ESP comparison if you also run transactional emails via SendGrid or Postmark."
+    },
+    {
+      "question": "Does Klaviyo automatic UTM tracking conflict with custom UTMs?",
+      "answer": "If you enable Klaviyo default tracking and paste custom UTMs into a link, you may end up with duplicate parameters. It is best to either disable default tracking or match its naming conventions."
+    },
+    {
+      "question": "Can email service providers strip UTM tracking tags?",
+      "answer": "No. When users click links in an email client (Gmail, Apple Mail, Outlook), the full URL with query parameters is requested directly by the browser."
+    },
+    {
+      "question": "How do I track different buttons within the same email?",
+      "answer": "Use the utm_content parameter to differentiate buttons, e.g. \"hero_image\" vs \"footer_link\"."
+    },
+    {
+      "question": "Does SwiftKitHub record my email lists or URLs?",
+      "answer": "No. All processing happens 100% client-side in your browser."
+    }
+  ]
+},
+{
+  "slug": "china-vs-vietnam-electronics-hts-84-85",
+  "path": "/tariff-calculator/china-vs-vietnam-electronics-hts-84-85",
+  "title": "China vs. Vietnam Electronics Tariff Calculator (HTS 84 & 85) | SwiftKitHub",
+  "metaDescription": "Compare 2026 landed import costs and Section 301 tariff exposure between China and Vietnam for consumer electronics, chargers, and audio hardware.",
+  "h1": "China vs. Vietnam Electronics Tariff & Landed Cost Simulator",
+  "subtitle": "Evaluate tariff rate differentials between China (CN) and Vietnam (VN) for HTS Chapters 84 and 85. Model Section 301 duties, MFN rates, and net margin impact.",
+  "targetKeyword": "China vs. Vietnam Electronics Tariff Calculator (HTS 84 & 85)",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "ecommerce-shopify-calculators",
+  "categorySlug": "ecommerce-shopify-calculators",
+  "categoryName": "E-Commerce & Shopify Calculators",
+  "isProgrammatic": true,
+  "presetData": {
+    "originCountry": "CN",
+    "htsCode": "8517.62 / 8504.40",
+    "factoryCogs": 22,
+    "airShippingCost": 8.5,
+    "baseHtsDutyPercent": 0,
+    "section301DutyPercent": 7.5,
+    "additional2026TariffPercent": 12.5,
+    "entryFeeMode": "informal",
+    "postalEntryFee": 2.77,
+    "retailPrice": 65
+  },
+  "formulaBreakdown": [
+    {
+      "title": "Section 301 China Surcharge vs Vietnam MFN",
+      "symbol": "T_DIFF",
+      "formula": "Landed_CN - Landed_VN = Factory_COGS * (Section_301 + Additional_2026_Tariff)",
+      "explanation": "Vietnam enjoys standard Most-Favored-Nation (MFN) rates without Section 301 punitive duties (7.5%-25%) or China-specific tariff layers."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: China Origin Tariff Stack",
+        "math": "$20 * (0% MFN + 7.5% S301 + 12.5% 2026 Layer) = $4.00 Tariff",
+        "explanation": "Result: Total landed cost = $24.00 + $2.77 Postal Fee = $26.77"
+      },
+      {
+        "step": "Step 2: Vietnam Origin Tariff Stack",
+        "math": "$20 * (0% MFN + 0% S301 + 0% 2026 Layer) = $0.00 Tariff",
+        "explanation": "Result: Total landed cost = $20.00 + $0.00 Duty = $20.00"
+      },
+      {
+        "step": "Step 3: Net Margin Advantage",
+        "math": "Savings of $6.77 per unit on $65 Retail Price",
+        "explanation": "Result: +10.4% net profit margin improvement by sourcing in Vietnam"
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "Phone Chargers & Power Banks (8504.40)",
+      "rate2026": "20.0% (7.5% S301 + 12.5%)",
+      "condition": "0.0% MFN"
+    },
+    {
+      "feeType": "Bluetooth Headphones & Audio (8517.62)",
+      "rate2026": "20.0% (7.5% S301 + 12.5%)",
+      "condition": "0.0% MFN"
+    },
+    {
+      "feeType": "PCBs & Electronic Assemblies (8534.00)",
+      "rate2026": "37.5% (25.0% S301 + 12.5%)",
+      "condition": "0.0% MFN"
+    },
+    {
+      "feeType": "Display Monitors & Screens (8528.52)",
+      "rate2026": "37.5% (25.0% S301 + 12.5%)",
+      "condition": "0.0% MFN"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do goods manufactured in Vietnam face Section 301 tariffs?",
+      "answer": "No. Section 301 tariffs apply strictly to goods originating from the People’s Republic of China. Genuine Vietnamese manufacturing qualifies for standard MFN duty rates."
+    },
+    {
+      "question": "What is required for Substantial Transformation in Vietnam?",
+      "answer": "U.S. Customs and Border Protection (CBP) enforces strict rules of origin. Simple re-packaging or superficial assembly of Chinese components does not constitute substantial transformation."
+    },
+    {
+      "question": "Are postal de minimis entry fees charged on Vietnam shipments?",
+      "answer": "Under Section 321 de minimis regulations, qualifying shipments under $800 from non-sanctioned origins may enter duty-free unless specific carrier processing fees apply."
+    },
+    {
+      "question": "How do freight costs compare between Shenzhen and Haiphong?",
+      "answer": "Ocean and air freight rates from northern Vietnam ports are typically within 5%-10% of Shenzhen/Guangzhou export lanes."
+    },
+    {
+      "question": "Is my calculation data private on SwiftKitHub?",
+      "answer": "Yes. All calculations are performed entirely in your browser with zero server transmission."
+    }
+  ]
+},
+{
+  "slug": "us-cbp-de-minimis-800-suspension-calculator",
+  "path": "/tariff-calculator/us-cbp-de-minimis-800-suspension-calculator",
+  "title": "US CBP De Minimis ($800) Suspension & Informal Entry Fee Calculator | SwiftKitHub",
+  "metaDescription": "Calculate import duty exposure under the US CBP Section 321 de minimis exemption suspension for low-value parcels entering the United States.",
+  "h1": "US CBP De Minimis ($800) Suspension & Landed Cost Simulator",
+  "subtitle": "Model customs duties, Merchandise Processing Fees (MPF), and postal clearance charges following Section 321 low-value de minimis enforcement changes.",
+  "targetKeyword": "US CBP De Minimis ($800) Suspension & Informal Entry Fee Calculator",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "ecommerce-shopify-calculators",
+  "categorySlug": "ecommerce-shopify-calculators",
+  "categoryName": "E-Commerce & Shopify Calculators",
+  "isProgrammatic": true,
+  "presetData": {
+    "originCountry": "CN",
+    "factoryCogs": 18,
+    "airShippingCost": 7.5,
+    "baseHtsDutyPercent": 6.5,
+    "section301DutyPercent": 7.5,
+    "additional2026TariffPercent": 12.5,
+    "entryFeeMode": "informal",
+    "postalEntryFee": 2.77,
+    "retailPrice": 50
+  },
+  "formulaBreakdown": [
+    {
+      "title": "Post-De Minimis Landed Unit Cost",
+      "symbol": "L_POST",
+      "formula": "Factory_COGS + Air_Shipping + (Factory_COGS * Combined_Duty_Rate) + Postal_Entry_Fee",
+      "explanation": "Reflects total unit cost when individual customer parcels under $800 lose duty-free exemption and incur postal or customs entry fees."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Pre-2026 De Minimis Baseline",
+        "math": "$18 COGS + $7.50 Air Shipping + $0 Duty = $25.50 Landed",
+        "explanation": "Result: Zero customs duty paid under Section 321 exemption"
+      },
+      {
+        "step": "Step 2: Post-Suspension Duty Stack",
+        "math": "$18 * (6.5% Base + 7.5% S301 + 12.5% 2026 Layer) = $4.77 Duty",
+        "explanation": "Result: Total customs duty obligation"
+      },
+      {
+        "step": "Step 3: Postal Clearance Handling Fee",
+        "math": "$25.50 + $4.77 Duty + $2.77 Postal Fee = $33.04 Landed",
+        "explanation": "Result: +29.6% cost increase per customer parcel"
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "Section 321 De Minimis (Historic)",
+      "rate2026": "Shipments under $800/day/person",
+      "condition": "$0.00 Free"
+    },
+    {
+      "feeType": "Informal Entry (Postal / Carrier)",
+      "rate2026": "Commercial low-value parcels",
+      "condition": "$2.77 postal handling"
+    },
+    {
+      "feeType": "Formal Commercial Entry",
+      "rate2026": "Commercial freight over $2,500",
+      "condition": "0.3464% (Min $34.58, Max $671)"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is Section 321 of the Tariff Act of 1930?",
+      "answer": "Section 321 allows individual import parcels with a fair retail value of $800 or less to enter the United States free of duty and taxes, provided only one shipment is received per person per day."
+    },
+    {
+      "question": "Why are commercial shipments losing de minimis eligibility?",
+      "answer": "Trade enforcement reforms and executive actions restrict Section 321 eligibility for goods subject to Section 301, 201, or 232 trade remedies (particularly Chinese apparel and electronics)."
+    },
+    {
+      "question": "Who pays the postal entry fee on delivery?",
+      "answer": "Under DDU (Delivered Duty Unpaid) terms, the customer is billed by the postal carrier upon delivery. Under DDP (Delivered Duty Paid), the merchant prepays customs."
+    },
+    {
+      "question": "Can cross-docking through Mexico bypass these rules?",
+      "answer": "No. CBP enforces origin-tracing rules. Merely transshipping goods through Mexico without substantial transformation does not alter Chinese origin."
+    },
+    {
+      "question": "Does this calculator store user inputs?",
+      "answer": "No. Calculations occur 100% locally in your browser memory."
+    }
+  ]
+},
+{
+  "slug": "eu-3-euro-low-value-parcel-duty-ioss",
+  "path": "/tariff-calculator/eu-3-euro-low-value-parcel-duty-ioss",
+  "title": "EU Customs Reform (€3 Duty & IOSS VAT) Calculator | SwiftKitHub",
+  "metaDescription": "Model the EU July 2026 customs reform impact: €3 flat customs duty on parcels under €150 and mandatory IOSS VAT collection for cross-border e-commerce.",
+  "h1": "EU €3 Flat Duty & IOSS VAT Landed Cost Calculator",
+  "subtitle": "Simulate cross-border e-commerce margins under the EU Customs Reform: elimination of the €150 duty threshold, €3.00 flat customs duty per parcel, and destination VAT.",
+  "targetKeyword": "EU Customs Reform (€3 Duty & IOSS VAT) Calculator",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "ecommerce-shopify-calculators",
+  "categorySlug": "ecommerce-shopify-calculators",
+  "categoryName": "E-Commerce & Shopify Calculators",
+  "isProgrammatic": true,
+  "presetData": {
+    "factoryCogs": 14,
+    "airShippingCost": 6,
+    "euVatRatePercent": 20,
+    "flatCustomsDutyEuro": 3,
+    "retailPriceEuro": 45
+  },
+  "formulaBreakdown": [
+    {
+      "title": "EU Post-Reform Landed Cost Formula",
+      "symbol": "L_EU",
+      "formula": "Landed = (Factory_COGS + Shipping + Flat_Customs_Duty) * (1 + Destination_VAT_Rate)",
+      "explanation": "Applies the mandatory €3.00 flat duty per parcel subheading plus destination member-state VAT (19%-27%) across total landed value."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Pre-Reform Baseline (€150 Exemption)",
+        "math": "€14 COGS + €6 Shipping + €0 Duty = €20 Landed before VAT",
+        "explanation": "Result: Parcels under €150 entered duty-free (subject only to VAT)"
+      },
+      {
+        "step": "Step 2: Post-Reform Landed Value with €3 Flat Duty",
+        "math": "€14 COGS + €6 Shipping + €3.00 Flat Duty = €23.00 Customs Value",
+        "explanation": "Result: Mandatory duty added regardless of low item value"
+      },
+      {
+        "step": "Step 3: German 19% Import VAT",
+        "math": "€23.00 * 1.19 = €27.37 Final Landed Cost",
+        "explanation": "Result: Total landed cost increases by €3.57 per delivered order"
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "Germany (DE)",
+      "rate2026": "19.0%",
+      "condition": "€3.00 / subheading"
+    },
+    {
+      "feeType": "France (FR)",
+      "rate2026": "20.0%",
+      "condition": "€3.00 / subheading"
+    },
+    {
+      "feeType": "Italy (IT)",
+      "rate2026": "22.0%",
+      "condition": "€3.00 / subheading"
+    },
+    {
+      "feeType": "Spain (ES)",
+      "rate2026": "21.0%",
+      "condition": "€3.00 / subheading"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the EU €150 customs duty threshold reform?",
+      "answer": "The European Union customs union agreed to eliminate the historic €150 duty exemption for cross-border B2C e-commerce parcels, introducing a simplified duty bucket (typically €3 per tariff item) to combat duty undervaluation."
+    },
+    {
+      "question": "What is the Import One-Stop Shop (IOSS)?",
+      "answer": "IOSS allows e-commerce sellers and marketplaces to collect destination VAT at checkout rather than requiring the consumer to pay customs fees upon delivery."
+    },
+    {
+      "question": "What happens if a merchant does not register for IOSS?",
+      "answer": "Shipments sent without an IOSS number are processed as DDU (Delivered Duty Unpaid), causing the postal carrier to assess local clearance handling fees (€5-€8) directly on the customer."
+    },
+    {
+      "question": "Does the €3 flat duty apply per item or per package?",
+      "answer": "The proposed reform applies the flat duty per tariff subheading contained in the parcel."
+    },
+    {
+      "question": "Is user data sent to servers during this calculation?",
+      "answer": "No. All calculations run strictly in client browser memory."
+    }
+  ]
+},
+{
+  "slug": "apparel-textiles-hts-61-62-landed-cost",
+  "path": "/tariff-calculator/apparel-textiles-hts-61-62-landed-cost",
+  "title": "Apparel & Textiles Landed Cost Tariff Calculator (HTS 61 & 62) | SwiftKitHub",
+  "metaDescription": "Calculate landed costs for apparel and garment imports under HTS Chapters 61 and 62, factoring in 16%-32% MFN duties and Section 301 China tariffs.",
+  "h1": "Apparel & Textiles (HTS 61 & 62) Landed Cost Calculator",
+  "subtitle": "Model the highest-duty consumer category in international trade: cotton t-shirts, activewear, knitwear, and woven outerwear subject to combined tariffs exceeding 35%.",
+  "targetKeyword": "Apparel & Textiles Landed Cost Tariff Calculator (HTS 61 & 62)",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "ecommerce-shopify-calculators",
+  "categorySlug": "ecommerce-shopify-calculators",
+  "categoryName": "E-Commerce & Shopify Calculators",
+  "isProgrammatic": true,
+  "presetData": {
+    "originCountry": "CN",
+    "factoryCogs": 8.5,
+    "airShippingCost": 3.8,
+    "baseHtsDutyPercent": 16.5,
+    "section301DutyPercent": 7.5,
+    "additional2026TariffPercent": 12.5,
+    "entryFeeMode": "informal",
+    "postalEntryFee": 2.77,
+    "retailPrice": 38
+  },
+  "formulaBreakdown": [
+    {
+      "title": "Apparel Compound Tariff Calculation",
+      "symbol": "DUTY_APPAREL",
+      "formula": "Total_Duty = Factory_COGS * (Base_MFN_Duty + Section_301 + Additional_Tariff)",
+      "explanation": "Apparel carries some of the highest baseline MFN duties in the U.S. tariff code (16%-32%), creating severe cost inflation when Section 301 tariffs are compounded."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Baseline Factory Cost & Air Shipping",
+        "math": "$8.50 COGS + $3.80 Air Express = $12.30 Base",
+        "explanation": "Result: Starting cost before import duty"
+      },
+      {
+        "step": "Step 2: Combined Apparel Tariff Rate",
+        "math": "$8.50 * (16.5% MFN + 7.5% S301 + 12.5% 2026 Layer) = $3.10 Duty",
+        "explanation": "Result: Total tariff assessment per shirt"
+      },
+      {
+        "step": "Step 3: Final Landed Cost per Garment",
+        "math": "$12.30 Base + $3.10 Duty + $2.77 Postal Fee = $18.17 Total",
+        "explanation": "Result: Landed cost represents 47.8% of $38 retail price"
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "Cotton T-Shirts & Tank Tops",
+      "rate2026": "6109.10",
+      "condition": "16.5%"
+    },
+    {
+      "feeType": "Synthetic Performance Activewear",
+      "rate2026": "6109.90",
+      "condition": "32.0%"
+    },
+    {
+      "feeType": "Men’s & Women’s Woven Trousers",
+      "rate2026": "6203.42",
+      "condition": "16.6%"
+    },
+    {
+      "feeType": "Wool Sweaters & Pullovers",
+      "rate2026": "6110.11",
+      "condition": "16.0%"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why are synthetic garments taxed higher than natural fibers?",
+      "answer": "U.S. tariff policy has historically protected domestic synthetic textile mills, resulting in MFN tariff rates up to 32% on polyester and nylon activewear compared to 16.5% on cotton."
+    },
+    {
+      "question": "Can apparel brands use CAFTA-DR or USMCA for 0% duty?",
+      "answer": "Yes. If garments are produced in USMCA (Mexico) or CAFTA-DR countries meeting the \"Yarn Forward\" rule of origin, they enter the U.S. 100% duty-free."
+    },
+    {
+      "question": "Does the tariff apply to the shipping cost or factory COGS?",
+      "answer": "In the United States, customs duties are assessed strictly on the FOB/FCA transaction value (factory COGS), not on international ocean or air freight."
+    },
+    {
+      "question": "How do Shein and Temu historically ship clothes duty-free?",
+      "answer": "They historically leveraged Section 321 de minimis to clear low-value packages individually. Ongoing customs rule changes are eliminating this exemption for Chinese apparel."
+    },
+    {
+      "question": "Is client information stored when using this tool?",
+      "answer": "No. Zero inputs or calculations are stored on our servers."
+    }
+  ]
+},
+{
+  "slug": "4-3-to-16-9-converter",
+  "path": "/aspect-ratio-calculator/4-3-to-16-9-converter",
+  "title": "4:3 to 16:9 Aspect Ratio Converter & Pixel Calculator | SwiftKitHub",
+  "metaDescription": "Convert 4:3 video and photo dimensions to 16:9 widescreen format without stretching. Calculate exact crop, pillarbox, and resolution scaling in pixels.",
+  "h1": "4:3 to 16:9 Aspect Ratio Converter & Resolution Calculator",
+  "subtitle": "Scale retro 4:3 video archives and tablet photos into standard 16:9 widescreen HD and 4K dimensions with exact crop and letterbox pixel coordinates.",
+  "targetKeyword": "4:3 to 16:9 Aspect Ratio Converter & Pixel Calculator",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "social-media-utilities",
+  "categorySlug": "social-media-utilities",
+  "categoryName": "Social Media Utilities",
+  "isProgrammatic": true,
+  "presetData": {
+    "sourceWidth": 1440,
+    "sourceHeight": 1080,
+    "targetRatioW": 16,
+    "targetRatioH": 9
+  },
+  "formulaBreakdown": [
+    {
+      "title": "16:9 Width from 4:3 Height",
+      "symbol": "W_16_9",
+      "formula": "Target_Width = Height * (16 / 9)",
+      "explanation": "Multiplies vertical pixels by 1.7778 to determine the exact widescreen width needed to maintain full vertical image resolution."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Source Dimensions (4:3 Standard)",
+        "math": "1440px wide by 1080px high",
+        "explanation": "Result: Classic 4:3 HD resolution"
+      },
+      {
+        "step": "Step 2: Scale to 16:9 Width",
+        "math": "1080 * (16 / 9) = 1920px",
+        "explanation": "Result: Full 1080p widescreen width (1920x1080)"
+      },
+      {
+        "step": "Step 3: Pillarbox Matte Width per Side",
+        "math": "(1920 - 1440) / 2 = 240px",
+        "explanation": "Result: Exact black bar padding needed on left and right"
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "Standard Definition (SD)",
+      "rate2026": "640 × 480",
+      "condition": "854 × 480"
+    },
+    {
+      "feeType": "HD Ready (720p)",
+      "rate2026": "960 × 720",
+      "condition": "1280 × 720"
+    },
+    {
+      "feeType": "Full HD (1080p)",
+      "rate2026": "1440 × 1080",
+      "condition": "1920 × 1080"
+    },
+    {
+      "feeType": "Ultra HD (4K)",
+      "rate2026": "2880 × 2160",
+      "condition": "3840 × 2160"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the difference between cropping and pillarboxing 4:3 to 16:9?",
+      "answer": "Cropping zooms into the center of the 4:3 frame, discarding the top and bottom to fill 16:9. Pillarboxing preserves 100% of the image by adding black matte bars on the left and right."
+    },
+    {
+      "question": "Why does 1440x1080 have a 4:3 aspect ratio?",
+      "answer": "1440 divided by 1080 equals 1.333, which simplifies exactly to the ratio 4:3. It was widely used in early HDV camcorders."
+    },
+    {
+      "question": "Can I convert 4:3 to 16:9 without losing quality?",
+      "answer": "Pillarboxing maintains 100% native quality without distortion. Cropping involves scaling up remaining pixels, which slightly softens image sharpness."
+    },
+    {
+      "question": "Does this calculator run on my device or a server?",
+      "answer": "It executes 100% locally in your browser with zero latency."
+    },
+    {
+      "question": "What is the decimal equivalent of 4:3 and 16:9?",
+      "answer": "4:3 is 1.333:1, while 16:9 is 1.778:1."
+    }
+  ]
+},
+{
+  "slug": "16-9-to-9-16-vertical-video-crop",
+  "path": "/aspect-ratio-calculator/16-9-to-9-16-vertical-video-crop",
+  "title": "16:9 to 9:16 Vertical Video Crop Calculator (TikTok & Reels) | SwiftKitHub",
+  "metaDescription": "Calculate exact center crop dimensions to convert 16:9 horizontal video into 9:16 full-screen vertical video for TikTok, Instagram Reels, and YouTube Shorts.",
+  "h1": "16:9 to 9:16 Vertical Video Crop Calculator",
+  "subtitle": "Repurpose YouTube landscape videos into full-screen vertical TikToks and Instagram Reels. Calculate pixel crop boundaries, letterbox offsets, and safe zones.",
+  "targetKeyword": "16:9 to 9:16 Vertical Video Crop Calculator (TikTok & Reels)",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "social-media-utilities",
+  "categorySlug": "social-media-utilities",
+  "categoryName": "Social Media Utilities",
+  "isProgrammatic": true,
+  "presetData": {
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "targetRatioW": 9,
+    "targetRatioH": 16
+  },
+  "formulaBreakdown": [
+    {
+      "title": "Center Crop Width from 16:9 Landscape",
+      "symbol": "W_CROP",
+      "formula": "Crop_Width = Source_Height * (9 / 16)",
+      "explanation": "Calculates the center slice width needed when keeping full vertical resolution: 1080 * (9/16) = 607.5px."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Original 1080p Frame",
+        "math": "1920px wide by 1080px high",
+        "explanation": "Result: 16:9 widescreen format"
+      },
+      {
+        "step": "Step 2: Calculate 9:16 Center Crop Width",
+        "math": "1080 * (9 / 16) = 608px",
+        "explanation": "Result: Center slice dimensions: 608 × 1080 px"
+      },
+      {
+        "step": "Step 3: Horizontal Margin to Discard",
+        "math": "(1920 - 608) / 2 = 656px each side",
+        "explanation": "Result: Crop 656px off left and right edges"
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "1920 × 1080 (1080p HD)",
+      "rate2026": "608 × 1080 px",
+      "condition": "31.6% of original"
+    },
+    {
+      "feeType": "3840 × 2160 (4K UHD)",
+      "rate2026": "1215 × 2160 px",
+      "condition": "31.6% of original"
+    },
+    {
+      "feeType": "1280 × 720 (720p HD)",
+      "rate2026": "405 × 720 px",
+      "condition": "31.6% of original"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does 16:9 to 9:16 lose so much of the horizontal image?",
+      "answer": "Because 9:16 is the exact inverse of 16:9. A center crop retains only 31.6% of the original landscape canvas, discarding nearly 68% of peripheral content."
+    },
+    {
+      "question": "What is the recommended vertical video resolution for TikTok and Reels?",
+      "answer": "The universal gold standard is 1080 × 1920 px at 30 or 60 fps in H.264/MP4 format."
+    },
+    {
+      "question": "How do editors keep the speaker centered when cropping?",
+      "answer": "Professional editors use keyframe reframing or AI auto-reframe tools (like Premiere Pro Auto Reframe or DaVinci Resolve Smart Reframe) to track subjects dynamically."
+    },
+    {
+      "question": "What are TikTok Safe Zones?",
+      "answer": "TikTok UI overlays (caption text, profile icons, like buttons, and sound discs) obscure the bottom 20% and right 15% of the frame. Keep critical text inside the center safe area."
+    },
+    {
+      "question": "Is this calculation performed in real-time?",
+      "answer": "Yes, with zero lag and 100% client-side execution."
+    }
+  ]
+},
+{
+  "slug": "16-9-resolution-table-4k-1080p-720p",
+  "path": "/aspect-ratio-calculator/16-9-resolution-table-4k-1080p-720p",
+  "title": "16:9 Widescreen Resolution Table & Dimension Guide | SwiftKitHub",
+  "metaDescription": "Complete reference table for 16:9 widescreen video and display resolutions from 4320p (8K) and 2160p (4K) down to 1080p, 720p, and standard definition.",
+  "h1": "16:9 Widescreen Resolution Cheat Sheet & Calculator",
+  "subtitle": "Standardized resolution lookup table for video editors, web developers, and graphic designers. Calculate exact width and height for any 16:9 viewport.",
+  "targetKeyword": "16:9 Widescreen Resolution Table & Dimension Guide",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "social-media-utilities",
+  "categorySlug": "social-media-utilities",
+  "categoryName": "Social Media Utilities",
+  "isProgrammatic": true,
+  "presetData": {
+    "sourceWidth": 3840,
+    "sourceHeight": 2160,
+    "targetRatioW": 16,
+    "targetRatioH": 9
+  },
+  "formulaBreakdown": [
+    {
+      "title": "Aspect Ratio Verification Formula",
+      "symbol": "RATIO_CHECK",
+      "formula": "(Width / Height) == (16 / 9) == 1.77777...",
+      "explanation": "Any valid 16:9 resolution must produce exactly 1.7778 when dividing width by height."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Determine Fluid Container Width",
+        "math": "Container Width = 840px",
+        "explanation": "Result: Responsive content column width"
+      },
+      {
+        "step": "Step 2: Calculate 16:9 Height",
+        "math": "840 * (9 / 16) = 472.5px -> Round to 472px",
+        "explanation": "Result: Zero layout shift (CLS) container dimensions: 840 × 472 px"
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "8K Full UHD",
+      "rate2026": "7680 × 4320",
+      "condition": "33.18 MP"
+    },
+    {
+      "feeType": "4K Ultra HD (UHD)",
+      "rate2026": "3840 × 2160",
+      "condition": "8.29 MP"
+    },
+    {
+      "feeType": "2.5K / QHD (1440p)",
+      "rate2026": "2560 × 1440",
+      "condition": "3.69 MP"
+    },
+    {
+      "feeType": "Full HD (1080p)",
+      "rate2026": "1920 × 1080",
+      "condition": "2.07 MP"
+    },
+    {
+      "feeType": "HD Ready (720p)",
+      "rate2026": "1280 × 720",
+      "condition": "0.92 MP"
+    },
+    {
+      "feeType": "Standard Definition",
+      "rate2026": "854 × 480",
+      "condition": "0.41 MP"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why are video resolutions always even numbers?",
+      "answer": "Modern video codecs (H.264, H.265, AV1, VP9) use macroblocks of 8x8 or 16x16 pixels for chroma subsampling (4:2:0). Odd-numbered pixel dimensions cause encoding errors or artifacts."
+    },
+    {
+      "question": "What is the difference between DCI 4K and 4K UHD?",
+      "answer": "4K UHD is 3840 × 2160 (16:9), which is the consumer TV and streaming standard. DCI 4K is 4096 × 2160 (1.9:1), which is the digital cinema specification."
+    },
+    {
+      "question": "How do I prevent Cumulative Layout Shift (CLS) with 16:9 video?",
+      "answer": "Set the CSS property `aspect-ratio: 16 / 9;` on your `<video>` or iframe wrapper element, or pre-allocate width and height attributes in HTML."
+    },
+    {
+      "question": "Can this tool calculate custom arbitrary 16:9 sizes?",
+      "answer": "Yes. Enter any custom width or height in the interactive calculator to calculate the exact corresponding dimension."
+    },
+    {
+      "question": "Is this resolution guide updated for 2026 standards?",
+      "answer": "Yes, covering up to 8K HDR and modern social media formats."
+    }
+  ]
+},
+{
+  "slug": "reverse-stripe-fee-invoice-calculator",
+  "path": "/payment-fees/reverse-stripe-fee-invoice-calculator",
+  "title": "Reverse Stripe Fee Calculator (Gross Invoice Amount) | SwiftKitHub",
+  "metaDescription": "Calculate the exact invoice amount to bill clients so that credit card processing fees are covered and you receive 100% of your target net payout.",
+  "h1": "Reverse Stripe Fee & Invoice Markup Calculator",
+  "subtitle": "Determine the exact gross charge needed to cover Stripe percentage and fixed processing cuts, ensuring your bank account receives your exact target payout.",
+  "targetKeyword": "Reverse Stripe Fee Calculator (Gross Invoice Amount)",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "ecommerce-shopify-calculators",
+  "categorySlug": "ecommerce-shopify-calculators",
+  "categoryName": "E-Commerce & Shopify Calculators",
+  "isProgrammatic": true,
+  "presetData": {
+    "targetNetPayout": 1000,
+    "feePercentage": 2.9,
+    "fixedFee": 0.3,
+    "currencySymbol": "$"
+  },
+  "formulaBreakdown": [
+    {
+      "title": "Reverse Gross Invoice Formula",
+      "symbol": "G_TARGET",
+      "formula": "Gross = (Target_Net + Fixed_Fee) / (1 - Percentage_Rate)",
+      "explanation": "Accounts for the mathematical fact that Stripe deducts its percentage from the higher gross billed amount, not the desired net amount."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Flawed Method (Simple Addition)",
+        "math": "$1,000 + 2.9% + $0.30 = $1,029.30 Billed",
+        "explanation": "Result: Stripe deducts 2.9% of $1,029.30 ($29.85) + $0.30 = $30.15. You receive $999.15 (Shortfall!)."
+      },
+      {
+        "step": "Step 2: True Reverse Invoice Formula",
+        "math": "($1,000 + $0.30) / (1 - 0.029) = $1,000.30 / 0.971",
+        "explanation": "Result: $1,030.18 Billed Gross"
+      },
+      {
+        "step": "Step 3: Stripe Fee Deduction Check",
+        "math": "$1,030.18 * 2.9% ($29.88) + $0.30 = $30.18 Total Fee",
+        "explanation": "Result: $1,030.18 - $30.18 = EXACTLY $1,000.00 in your bank account."
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "$100.00",
+      "rate2026": "2.9% + $0.30",
+      "condition": "$103.30"
+    },
+    {
+      "feeType": "$500.00",
+      "rate2026": "2.9% + $0.30",
+      "condition": "$515.24"
+    },
+    {
+      "feeType": "$1,000.00",
+      "rate2026": "2.9% + $0.30",
+      "condition": "$1,030.18"
+    },
+    {
+      "feeType": "$5,000.00",
+      "rate2026": "2.9% + $0.30",
+      "condition": "$5,149.64"
+    },
+    {
+      "feeType": "$10,000.00",
+      "rate2026": "2.9% + $0.30",
+      "condition": "$10,298.97"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is it legal to pass Stripe credit card processing fees to clients?",
+      "answer": "In the United States, credit card surcharging is legal in most states under specific disclosure guidelines, though debit card surcharging is prohibited. Always check your local jurisdiction laws."
+    },
+    {
+      "question": "What is the formula for international cards on Stripe?",
+      "answer": "International cards incur an additional 1.0% fee (and another 1.0% if currency conversion is required). Adjust the percentage in the formula to 3.9% or 4.9%."
+    },
+    {
+      "question": "Does this apply to Stripe Invoicing automated payments?",
+      "answer": "Yes. If you use Stripe Invoicing, Stripe charges an additional 0.4% or 0.5% invoicing fee per paid invoice, which should be added to the percentage rate."
+    },
+    {
+      "question": "How do microtransactions ($5-$10) behave under reverse calculations?",
+      "answer": "Because of the fixed $0.30 fee, microtransactions carry a high effective rate. On a $5 item, the fee is 8.9%, requiring a charge of $5.46."
+    },
+    {
+      "question": "Is my financial data kept confidential?",
+      "answer": "Yes. SwiftKitHub executes 100% locally in your browser with zero server transmission or logging."
+    }
+  ]
+},
+{
+  "slug": "stripe-vs-lemon-squeezy-vs-polar-mor",
+  "path": "/payment-fees/stripe-vs-lemon-squeezy-vs-polar-mor",
+  "title": "Stripe vs. Lemon Squeezy vs. Polar Fee Comparison | SwiftKitHub",
+  "metaDescription": "Compare Merchant of Record (MoR) fees between Stripe Direct, Lemon Squeezy (5%+$0.50), and Polar (4%+$0.40) including global sales tax compliance costs.",
+  "h1": "Stripe vs. Lemon Squeezy vs. Polar MoR Fee Showdown",
+  "subtitle": "Evaluate total cost of ownership between direct gateway processing (Stripe) and modern developer Merchants of Record (Lemon Squeezy and Polar.sh) across SaaS and digital downloads.",
+  "targetKeyword": "Stripe vs. Lemon Squeezy vs. Polar Fee Comparison",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "ecommerce-shopify-calculators",
+  "categorySlug": "ecommerce-shopify-calculators",
+  "categoryName": "E-Commerce & Shopify Calculators",
+  "isProgrammatic": true,
+  "presetData": {
+    "monthlyVolume": 15000,
+    "averageOrderValue": 49,
+    "internationalPercent": 30,
+    "currencySymbol": "$"
+  },
+  "formulaBreakdown": [
+    {
+      "title": "Merchant of Record True Cost Comparison",
+      "symbol": "MOR_COMP",
+      "formula": "Net_Savings = (Gross * MoR_Rate) - (Gross * Stripe_Rate + Sales_Tax_SaaS_Cost + Accountant_Cost)",
+      "explanation": "MoRs charge higher processing cuts (4%-5%) but eliminate 100% of global VAT/GST registrations and sales tax filing software overhead."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Direct Stripe Gateway Cost",
+        "math": "($10,000 * 2.9%) + (200 * $0.30) = $350.00 Stripe Fees",
+        "explanation": "Result: + $50 Stripe Tax + $250/mo Tax Filing Service = $650 Total Cost"
+      },
+      {
+        "step": "Step 2: Lemon Squeezy MoR Cost",
+        "math": "($10,000 * 5.0%) + (200 * $0.50) = $600.00 Flat",
+        "explanation": "Result: Zero additional sales tax filings or software required"
+      },
+      {
+        "step": "Step 3: Polar.sh Developer MoR Cost",
+        "math": "($10,000 * 4.0%) + (200 * $0.40) = $480.00 Flat",
+        "explanation": "Result: Saves $120/mo over Lemon Squeezy and $170/mo over DIY Stripe"
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "Stripe Direct (Standard)",
+      "rate2026": "2.9% + $0.30",
+      "condition": "Seller responsible (+0.5% for Stripe Tax)"
+    },
+    {
+      "feeType": "Polar.sh (Developer MoR)",
+      "rate2026": "4.0% + $0.40",
+      "condition": "100% Handled globally by Polar"
+    },
+    {
+      "feeType": "Lemon Squeezy (MoR)",
+      "rate2026": "5.0% + $0.50",
+      "condition": "100% Handled globally by Lemon"
+    },
+    {
+      "feeType": "Gumroad (Legacy MoR)",
+      "rate2026": "10.0% flat fee",
+      "condition": "100% Handled by Gumroad"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is a Merchant of Record (MoR)?",
+      "answer": "A Merchant of Record is the legal entity that sells goods or services to the end customer. The MoR assumes full legal responsibility for collecting and remitting global sales tax, VAT, and GST, as well as handling chargebacks."
+    },
+    {
+      "question": "When should a startup switch from Lemon Squeezy or Polar to Stripe?",
+      "answer": "Typically around $50,000 to $100,000 in monthly recurring revenue (MRR). At that scale, the ~1%-2% fee delta justifies hiring dedicated tax accountants and licensing enterprise tax software like Avalara."
+    },
+    {
+      "question": "Does Polar.sh support GitHub sponsorships and digital software licenses?",
+      "answer": "Yes. Polar.sh is explicitly tailored for open-source developers, SaaS founders, and digital product creators with built-in GitHub integration."
+    },
+    {
+      "question": "Are there payout fees when withdrawing funds from an MoR?",
+      "answer": "Most MoRs process payouts via Stripe Connect or PayPal. Payout fees vary between $0 for local bank transfers and $1.50-$20 for international cross-border SWIFT transfers."
+    },
+    {
+      "question": "Is my revenue data tracked on SwiftKitHub?",
+      "answer": "No. All calculations run client-side in your browser with zero remote logging."
+    }
+  ]
+},
+{
+  "slug": "paypal-business-international-fee-calculator",
+  "path": "/payment-fees/paypal-business-international-fee-calculator",
+  "title": "PayPal Business International & Cross-Border Fee Calculator | SwiftKitHub",
+  "metaDescription": "Calculate total deductions on cross-border PayPal transactions including 3.49%+$0.49 checkout fee, 1.50% international surcharge, and 3%-4% currency FX spread.",
+  "h1": "PayPal Business International & Cross-Border Fee Calculator",
+  "subtitle": "Audit hidden transaction cuts on international cross-border PayPal payments: checkout percentage, fixed fee, international commercial fee, and currency conversion spreads.",
+  "targetKeyword": "PayPal Business International & Cross-Border Fee Calculator",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "category": "ecommerce-shopify-calculators",
+  "categorySlug": "ecommerce-shopify-calculators",
+  "categoryName": "E-Commerce & Shopify Calculators",
+  "isProgrammatic": true,
+  "presetData": {
+    "transactionAmount": 250,
+    "domesticRate": 3.49,
+    "domesticFixed": 0.49,
+    "internationalSurchargePercent": 1.5,
+    "currencyConversionSpreadPercent": 3.5,
+    "currencySymbol": "$"
+  },
+  "formulaBreakdown": [
+    {
+      "title": "International Cross-Border PayPal Total Cut",
+      "symbol": "FEE_PP_INTL",
+      "formula": "Total_Fees = (Amount * (Domestic_Rate + Intl_Surcharge + FX_Spread)) + Fixed_Fee",
+      "explanation": "When accepting non-domestic currency, PayPal stacks its baseline checkout cut, an international cross-border fee (1.50%), and a currency exchange spread (3.0%-4.0%)."
+    }
+  ],
+  "workedExample": {
+    "sellingPrice": 100,
+    "cogs": 0,
+    "shipping": 0,
+    "platformFeeLabel": "Preset Calculations",
+    "platformFeeAmount": 0,
+    "adSpend": 0,
+    "grossProfitBeforeAds": 100,
+    "breakEvenRoas": 1,
+    "netProfit": 100,
+    "netMargin": 100,
+    "narrativeSteps": [
+      {
+        "step": "Step 1: Baseline Commercial Checkout Fee",
+        "math": "3.49% on $250 + $0.49 = $9.22",
+        "explanation": "Result: Standard PayPal commercial fee"
+      },
+      {
+        "step": "Step 2: Cross-Border International Surcharge",
+        "math": "1.50% on $250 = $3.75",
+        "explanation": "Result: Fee for buyer outside the United States"
+      },
+      {
+        "step": "Step 3: Currency Conversion Margin (FX Spread)",
+        "math": "3.50% currency spread on $250 = $8.75",
+        "explanation": "Result: Embedded exchange rate mark-down"
+      },
+      {
+        "step": "Step 4: Total Fees & True Net Payout",
+        "math": "$9.22 + $3.75 + $8.75 = $21.72 Total Deduction",
+        "explanation": "Result: Effective fee rate of 8.69%! Merchant receives $228.28."
+      }
+    ]
+  },
+  "feeScheduleTable": [
+    {
+      "feeType": "Domestic US Commercial",
+      "rate2026": "3.49% + $0.49",
+      "condition": "0.00%"
+    },
+    {
+      "feeType": "International Same Currency",
+      "rate2026": "3.49% + $0.49",
+      "condition": "+1.50%"
+    },
+    {
+      "feeType": "International with FX Conversion",
+      "rate2026": "3.49% + $0.49",
+      "condition": "+1.50% + 3.50% FX"
+    },
+    {
+      "feeType": "PayPal Micropayments (<$10)",
+      "rate2026": "4.99% + $0.09",
+      "condition": "+1.50%"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why are PayPal international fees so much higher than Stripe?",
+      "answer": "PayPal embeds a significant currency conversion margin (typically 3.0%-4.0% above the wholesale interbank rate) on top of a 1.50% cross-border fee, pushing effective international transaction costs above 8%."
+    },
+    {
+      "question": "How can an international seller reduce PayPal FX spreads?",
+      "answer": "Hold foreign currencies directly in multi-currency PayPal balances or route foreign checkouts through Stripe with localized acquiring."
+    },
+    {
+      "question": "What is PayPal standard fixed fee for major currencies?",
+      "answer": "For USD: $0.49; for EUR: €0.39; for GBP: £0.39; for CAD: $0.59 CAD."
+    },
+    {
+      "question": "Does PayPal refund fees when a customer returns an order?",
+      "answer": "No. PayPal retains 100% of transaction processing fees when a refund is issued to a customer."
+    },
+    {
+      "question": "Does this calculator store any financial data?",
+      "answer": "No. All calculations run strictly in your web browser with zero server storage."
+    }
+  ]
+}
 ];

@@ -1110,6 +1110,128 @@ assert(whatnotTest.finalNetProfitPerItem === 19.26, 'Whatnot: Net profit per ite
 assert(whatnotTest.finalNetMarginPercent === 48.15, 'Whatnot: Net margin == 48.15%', 48.15, whatnotTest.finalNetMarginPercent);
 assert(whatnotTest.breakEvenAuctionStartBid === 18.38, 'Whatnot: Break-even auction start bid == $18.38', 18.38, whatnotTest.breakEvenAuctionStartBid);
 
+
+// =========================================================================
+// 2026 FLAGSHIP CALCULATION ENGINE VERIFICATION
+// =========================================================================
+import {
+  calculateCodRtoMetrics,
+  calculateTikTokGmvMaxVsMetaMetrics,
+  calculateWcagApcaContrastMetrics,
+  calculateShortsTikTokRpmMetrics,
+  calculateUnitEconomicsWaterfallMetrics,
+} from '../src/utils/calculatorMath.js';
+
+console.log('\n--- VERIFYING 2026 FLAGSHIP WORKBENCH MATH ENGINES ---');
+
+// 1. COD & RTO Profit Simulator Test
+const codTest = calculateCodRtoMetrics({
+  totalOrders: 1000,
+  sellingPrice: 45.00,
+  cogs: 12.00,
+  prepaidSharePercent: 30, // 300 prepaid, 700 COD
+  codDeliverySuccessPercent: 75, // 525 delivered, 175 RTO
+  prepaidDeliverySuccessPercent: 96, // 288 delivered, 12 returned
+  forwardShippingCost: 4.50,
+  reverseShippingCost: 3.50,
+  codFeePercent: 1.5,
+  codFeeFixed: 0.50,
+  gatewayFeePercent: 2.5,
+  gatewayFeeFixed: 0.30,
+  damageRatePercent: 10,
+  adSpendPerOrder: 14.00,
+});
+
+assert(codTest.totalDeliveredOrders === 813, 'COD Test: Total delivered orders == 813');
+assert(codTest.totalRtoOrders === 187, 'COD Test: Total RTO orders == 187');
+assert(codTest.deliveredRevenue === 36585.00, 'COD Test: Delivered revenue == $36,585.00');
+assert(codTest.lostRtoRevenue === 8415.00, 'COD Test: Lost RTO revenue == $8,415.00');
+assert(codTest.forwardShippingTotal === 4500.00, 'COD Test: Forward shipping total == $4,500.00');
+assert(codTest.returnShippingTotal === 654.50, 'COD Test: Return shipping total == $654.50');
+assert(codTest.totalAdSpend === 14000.00, 'COD Test: Total ad spend == $14,000.00');
+assert(codTest.realizedRoas === 2.61, 'COD Test: Realized ROAS == 2.61x');
+assert(codTest.phantomRoas === 3.21, 'COD Test: Phantom ROAS == 3.21x');
+assert(codTest.netProfit > 0, 'COD Test: Campaign is cash accretive');
+
+// 2. TikTok GMV Max vs Meta Ads Test
+const gmvTest = calculateTikTokGmvMaxVsMetaMetrics({
+  adBudget: 10000,
+  aov: 48.00,
+  cogs: 12.00,
+  metaCpm: 18.50,
+  metaCtr: 1.6,
+  metaCvr: 2.8,
+  metaGatewayPercent: 2.9,
+  metaGatewayFixed: 0.30,
+  tiktokCpm: 12.00,
+  tiktokCtr: 2.1,
+  tiktokShopCvr: 4.2,
+  tiktokPlatformPercent: 8.0,
+  tiktokAffiliatePercent: 12.0,
+  freeSamplesCount: 30,
+  sampleShippingCost: 5.00,
+  promoSubsidyPerUnit: 1.50,
+});
+
+assert(gmvTest.meta.impressions === 540541, 'GMV Test: Meta impressions == 540,541');
+assert(gmvTest.meta.clicks === 8649, 'GMV Test: Meta clicks == 8,649');
+assert(gmvTest.meta.orders === 242, 'GMV Test: Meta orders == 242');
+assert(gmvTest.tiktok.impressions === 833333, 'GMV Test: TikTok impressions == 833,333');
+assert(gmvTest.tiktok.clicks === 17500, 'GMV Test: TikTok clicks == 17,500');
+assert(gmvTest.tiktok.orders === 735, 'GMV Test: TikTok orders == 735');
+assert(gmvTest.winner === 'tiktok', 'GMV Test: TikTok Shop GMV Max wins on lower CPM & native CVR');
+
+// 3. WCAG & APCA Contrast Test
+const wcagBlackOnWhite = calculateWcagApcaContrastMetrics('#000000', '#FFFFFF');
+assert(wcagBlackOnWhite.contrastRatio === 21.00, 'WCAG Test: Black on white contrast == 21.00:1');
+assert(wcagBlackOnWhite.wcagAaNormal === true, 'WCAG Test: Black on white passes AA Normal');
+assert(wcagBlackOnWhite.wcagAaaNormal === true, 'WCAG Test: Black on white passes AAA Normal');
+
+const wcagGrayOnWhite = calculateWcagApcaContrastMetrics('#475569', '#FFFFFF');
+assert(wcagGrayOnWhite.contrastRatio >= 7.0, 'WCAG Test: Slate 600 on white passes AAA (>= 7.0:1)');
+assert(wcagGrayOnWhite.wcagAaNormal === true, 'WCAG Test: Slate 600 on white passes AA');
+
+const wcagFailTest = calculateWcagApcaContrastMetrics('#94A3B8', '#FFFFFF');
+assert(wcagFailTest.wcagAaNormal === false, 'WCAG Test: Light gray fails AA Normal (< 4.5:1)');
+
+// 4. YouTube Shorts vs TikTok RPM Test
+const rpmTest = calculateShortsTikTokRpmMetrics({
+  monthlyViews: 2500000,
+  tier1Percent: 65,
+  videoLengthMode: 'over60s',
+  qualifiedViewsPercent: 60,
+  watchTimePercent: 75,
+  searchMultiplierPercent: 25,
+  sponsorshipsMonthly: 2000,
+  affiliateMonthly: 800,
+});
+
+assert(rpmTest.qualifiedViews === 1500000, 'RPM Test: Qualified views == 1,500,000');
+assert(rpmTest.tiktokRpm > rpmTest.shortsRpm, 'RPM Test: TikTok 60s+ RPM higher than Shorts RPM');
+assert(rpmTest.tiktokRewardsEarnings > rpmTest.shortsEarnings, 'RPM Test: TikTok rewards earnings higher than Shorts pool');
+assert(rpmTest.earningsMultiplier > 1.0, 'RPM Test: Earnings multiplier > 1.0x');
+
+// 5. Unit Economics Waterfall Test
+const waterfallTest = calculateUnitEconomicsWaterfallMetrics({
+  grossSales: 85.00,
+  discountPercent: 10,
+  cogs: 18.00,
+  fulfillmentCost: 6.50,
+  gatewayFeePercent: 2.9,
+  gatewayFeeFixed: 0.30,
+  adSpendCpa: 32.00,
+  returnRatePercent: 8,
+  operatingOverhead: 7.00,
+});
+
+assert(waterfallTest.discountAmount === 8.50, 'Waterfall: Discount == $8.50');
+assert(waterfallTest.netSales === 76.50, 'Waterfall: Net sales == $76.50');
+assert(waterfallTest.cogsAmount === 18.00, 'Waterfall: COGS == $18.00');
+assert(waterfallTest.grossProfit === 58.50, 'Waterfall: Gross profit == $58.50');
+assert(waterfallTest.postFulfillmentProfit === 52.00, 'Waterfall: Post-fulfillment == $52.00');
+assert(waterfallTest.waterfallSteps.length === 9, 'Waterfall: Generates 9 discrete P&L stages');
+
+
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {
   process.exit(1);
