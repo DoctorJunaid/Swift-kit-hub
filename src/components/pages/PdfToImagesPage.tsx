@@ -108,7 +108,7 @@ export const PdfToImagesPage: React.FC<PdfToImagesPageProps> = ({
       p2.drawText('Ready for Instant PNG / JPG Extraction and ZIP Download', { x: 50, y: 300, size: 12, font: regular });
 
       const bytes = await sampleDoc.save();
-      const file = new File([bytes], 'Sample_Document_Pages.pdf', { type: 'application/pdf' });
+      const file = new File([bytes as any], 'Sample_Document_Pages.pdf', { type: 'application/pdf' });
       setPdfFile(file);
       await processPdf(file, format, scale);
     } catch (err: any) {

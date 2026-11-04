@@ -134,7 +134,7 @@ export const ThermalLabelBarcodeStudioPage: React.FC<ThermalLabelBarcodeStudioPa
   const handleDownloadZplPdf = async () => {
     if (!zplCanvasRef.current) return;
     const pdfBytes = await createZplPdf(zplCanvasRef.current);
-    const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+    const blob = new Blob([pdfBytes as any], { type: 'application/pdf' });
     const link = document.createElement('a');
     link.download = `thermal-label-4x6.pdf`;
     link.href = URL.createObjectURL(blob);
@@ -175,7 +175,7 @@ export const ThermalLabelBarcodeStudioPage: React.FC<ThermalLabelBarcodeStudioPa
       pdfBytes = await generateThermalRollPdf(barcodeItems);
     }
 
-    const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+    const blob = new Blob([pdfBytes as any], { type: 'application/pdf' });
     const link = document.createElement('a');
     link.download = sheetTemplate === 'avery-5160' ? 'avery-5160-30up-labels.pdf' : 'thermal-roll-labels.pdf';
     link.href = URL.createObjectURL(blob);

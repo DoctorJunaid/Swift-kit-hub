@@ -98,23 +98,23 @@ export const PolarVsLemonSqueezyPage: React.FC<PolarVsLemonSqueezyPageProps> = (
   const [activePresetId, setActivePresetId] = useState<string>('mrr-10k-ai');
   const [monthlyMrr, setMonthlyMrr] = useState<number>(() => {
     const p = initialParams?.get('mrr');
-    return p !== null ? Math.max(0, parseFloat(p) || 10000) : 10000.00;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 10000) : 10000.00;
   });
   const [averageTicketPrice, setAverageTicketPrice] = useState<number>(() => {
     const p = initialParams?.get('ticket');
-    return p !== null ? Math.max(0.50, parseFloat(p) || 29) : 29.00;
+    return typeof p === 'string' ? Math.max(0.50, parseFloat(p) || 29) : 29.00;
   });
   const [internationalCardPercent, setInternationalCardPercent] = useState<number>(() => {
     const p = initialParams?.get('intl');
-    return p !== null ? Math.max(0, Math.min(100, parseFloat(p) || 35)) : 35;
+    return typeof p === 'string' ? Math.max(0, Math.min(100, parseFloat(p) || 35)) : 35;
   });
   const [paypalCheckoutPercent, setPaypalCheckoutPercent] = useState<number>(() => {
     const p = initialParams?.get('paypal');
-    return p !== null ? Math.max(0, Math.min(100, parseFloat(p) || 20)) : 20;
+    return typeof p === 'string' ? Math.max(0, Math.min(100, parseFloat(p) || 20)) : 20;
   });
   const [monthlyPayoutsCount, setMonthlyPayoutsCount] = useState<number>(() => {
     const p = initialParams?.get('payouts');
-    return p !== null ? Math.max(1, parseInt(p, 10) || 2) : 2;
+    return typeof p === 'string' ? Math.max(1, parseInt(p, 10) || 2) : 2;
   });
 
   const [copiedLink, setCopiedLink] = useState<boolean>(false);

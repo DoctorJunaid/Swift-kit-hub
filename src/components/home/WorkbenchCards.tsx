@@ -339,20 +339,31 @@ export const MostUsedCard: React.FC<MostUsedCardProps> = ({
   const isLive = tool.status === 'live';
   const rankFormatted = String(rank).padStart(2, '0');
 
+  // Friendly pastel palette matching tablet card design
+  const PASTEL_CYCLE = [
+    { hoverBg: 'hover:bg-[#FEFCE8]', hoverBorder: 'hover:border-[#FDE047]', tag: 'bg-[#FEF9C3] text-[#854D0E] border-[#FEF08A]' },
+    { hoverBg: 'hover:bg-[#FFF7ED]', hoverBorder: 'hover:border-[#FDBA74]', tag: 'bg-[#FFEDD5] text-[#9A3412] border-[#FED7AA]' },
+    { hoverBg: 'hover:bg-[#FFF1F2]', hoverBorder: 'hover:border-[#FDA4AF]', tag: 'bg-[#FFE4E6] text-[#9F1239] border-[#FECDD3]' },
+    { hoverBg: 'hover:bg-[#F0F9FF]', hoverBorder: 'hover:border-[#7DD3FC]', tag: 'bg-[#E0F2FE] text-[#075985] border-[#BAE6FD]' },
+    { hoverBg: 'hover:bg-[#F5F3FF]', hoverBorder: 'hover:border-[#C4B5FD]', tag: 'bg-[#EDE9FE] text-[#5B21B6] border-[#DDD6FE]' },
+    { hoverBg: 'hover:bg-[#F0FDF4]', hoverBorder: 'hover:border-[#86EFAC]', tag: 'bg-[#DCFCE7] text-[#166534] border-[#BBF7D0]' },
+  ];
+  const p = PASTEL_CYCLE[(rank - 1) % PASTEL_CYCLE.length];
+
   return (
     <article
-      className="group/most relative min-h-[184px] p-5 rounded-[var(--r-card)] bg-[var(--card-bg)] hover:bg-[#FFC21A] border border-[var(--card-border)] hover:border-[#E5CE52] shadow-[var(--shadow-rest)] hover:shadow-[var(--shadow-hover)] transition-colors duration-200 flex flex-col justify-between overflow-hidden"
+      className={`group/most relative min-h-[188px] p-5 rounded-[22px] bg-white ${p.hoverBg} border border-slate-200/90 ${p.hoverBorder} shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden`}
     >
-      {/* Row 1: Rank Number Left | Grey/Black Badge + Pin Right */}
+      {/* Row 1: Rank Number Left | Friendly Tag Pill + Pin Right */}
       <div className="flex items-center justify-between gap-2">
         <div className="inline-flex items-center gap-2">
-          <span className="font-display font-bold text-[32px] sm:text-[38px] leading-none tracking-[-0.04em] tabular-nums text-[var(--ink)] group-hover/most:text-[#14120A] transition-colors duration-200">
+          <span className="font-display font-extrabold text-[32px] sm:text-[36px] leading-none tracking-[-0.04em] tabular-nums text-slate-800">
             {rankFormatted}
           </span>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="h-6 px-2.5 rounded-[var(--r-pill)] bg-[#1B1B1F]/10 text-[#1B1B1F] dark:bg-white/10 dark:text-white group-hover/most:bg-[#14120A]/12 group-hover/most:text-[#14120A] inline-flex items-center font-mono text-[11px] font-semibold leading-none uppercase tracking-[0.06em] transition-colors duration-200">
+          <span className={`h-6 px-2.5 rounded-full inline-flex items-center font-mono text-[10px] font-bold leading-none uppercase tracking-[0.06em] border ${p.tag}`}>
             {tool.shortTag}
           </span>
 
@@ -366,14 +377,14 @@ export const MostUsedCard: React.FC<MostUsedCardProps> = ({
         </div>
       </div>
 
-      {/* Row 2: Title (Clamped to 2 lines, Stretched Link covers whole card if live) */}
-      <div className="mt-auto pt-1">
-        <h3 className="font-display font-bold text-[18px] lg:text-[20px] leading-[1.2] tracking-[-0.02em] text-[var(--ink)] group-hover/most:text-[#14120A] line-clamp-2 [text-wrap:balance] transition-colors duration-200">
+      {/* Row 2: Title */}
+      <div className="mt-auto pt-2">
+        <h3 className="font-display font-bold text-[17px] lg:text-[19px] leading-[1.25] tracking-[-0.02em] text-slate-900 line-clamp-2 [text-wrap:balance]">
           {isLive ? (
             <a
               href={tool.path}
               onClick={() => recordRecentTool(tool.id)}
-              className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none text-inherit"
+              className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none text-inherit hover:underline"
             >
               {tool.name}
             </a>
@@ -383,17 +394,17 @@ export const MostUsedCard: React.FC<MostUsedCardProps> = ({
         </h3>
       </div>
 
-      {/* Hairline Divider + Row 3: Formula Chip (2-line capable on tablet, no truncation) + Arrow Button or Soon Pill */}
+      {/* Hairline Divider + Row 3: Formula Chip + Arrow Button */}
       <div>
-        <div className="h-px w-full bg-[var(--card-border)] group-hover/most:bg-[#14120A]/15 my-2.5 transition-colors duration-200" />
+        <div className="h-px w-full bg-slate-100 my-2.5" />
         <div className="flex items-center justify-between gap-2.5">
-          <code className="flex-1 min-w-0 line-clamp-2 lg:truncate min-h-[28px] px-2.5 py-1 rounded-[var(--r-row)] bg-[var(--chip-bg)] group-hover/most:bg-[#14120A]/10 inline-flex items-center font-mono text-[12px] font-medium leading-[1.3] text-[var(--ink-2)] group-hover/most:text-[#14120A] tabular-nums transition-colors duration-200">
+          <code className="flex-1 min-w-0 line-clamp-1 lg:truncate min-h-[28px] px-2.5 py-1 rounded-full bg-slate-100/90 border border-slate-200/60 inline-flex items-center font-mono text-[11px] font-medium leading-[1.3] text-slate-600 tabular-nums">
             {isLive ? tool.formula : 'Specification In Dev'}
           </code>
           {isLive ? (
             <ArrowButton size={32} variant="chip" />
           ) : (
-            <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-[var(--r-row)] bg-[var(--chip-bg)] text-[var(--ink-3)]">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full bg-slate-100 text-slate-400">
               Soon
             </span>
           )}

@@ -66,14 +66,34 @@
     <meta property="og:image" content="/og/default.png" />
     <meta name="twitter:card" content="summary_large_image" />
 
-        <!-- JSON-LD Structured Data (WebSite for Google Site Name) -->
+    <!-- Global Knowledge Graph Entity Disambiguation Schema (WebSite & Organization) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Swift Kit Hub",
-      "alternateName": ["SwiftKitHub", "SwiftKit Hub", "SwiftKit"],
-      "url": "https://swiftkithub.com/"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://swiftkithub.com/#website",
+          "url": "https://swiftkithub.com/",
+          "name": "SwiftKitHub",
+          "alternateName": [
+            "SwiftKit Hub",
+            "SwiftKitHub Workbench",
+            "swiftkithub",
+            "swiftkithub.com",
+            "SwiftKit"
+          ],
+          "description": "100% Client-Side E-Commerce Profit Calculators, 2026 Tariff & TikTok Shop Fee Simulators, Marketing Attribution Builders, and Privacy-First Browser Utilities."
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://swiftkithub.com/#organization",
+          "name": "SwiftKitHub",
+          "alternateName": "SwiftKit Hub",
+          "url": "https://swiftkithub.com/",
+          "logo": "https://swiftkithub.com/logo.png"
+        }
+      ]
     }
     </script>
     <!-- JSON-LD Structured Data (SoftwareApplication) -->

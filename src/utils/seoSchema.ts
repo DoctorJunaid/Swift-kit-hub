@@ -9,6 +9,16 @@ import { ALL_REGISTRY_TOOLS } from '../lib/tools-registry';
 
 export const SITE_ORIGIN = 'https://swiftkithub.com';
 
+export const NOINDEX_SCRAPER_TRAP_SLUGS = new Set([
+  'unit-converter',
+  'tip-calculator',
+  'age-calculator',
+  'percentage-calculator',
+  'random-number-generator',
+  'lorem-ipsum-generator',
+  'discount-calculator',
+]);
+
 export const BRAND_ALTERNATE_NAMES = [
   'SwiftKitHub',
   'Swift Kit Hub',
@@ -192,10 +202,14 @@ export function syncDocumentHeadForPath(currentPath: string) {
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', description);
 
-  // Set robots meta: noindex, nofollow for any unreleased/coming-soon tool placeholder or 404
+  // Set robots meta: noindex for coming soon, 404, or generic scraper traps
+  const routeSlug = cleanPath.replace(/^\//, '');
   const isComingSoon = matchedTool ? matchedTool.status !== 'live' : false;
+  const isScraperTrap = NOINDEX_SCRAPER_TRAP_SLUGS.has(routeSlug);
   if (isComingSoon || is404) {
     setMeta('name', 'robots', 'noindex, nofollow');
+  } else if (isScraperTrap) {
+    setMeta('name', 'robots', 'noindex, follow, nocache');
   } else {
     setMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   }

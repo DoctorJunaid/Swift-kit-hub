@@ -9,18 +9,92 @@ import {
 } from 'lucide-react';
 import { ALL_REGISTRY_TOOLS, getSiloedRelatedTools, RegistryTool } from '../../lib/tools-registry';
 
-interface BentoSeoSectionProps {
-  route: RouteDefinition;
+export interface BentoCardItem {
+  title: string;
+  content: string;
+  tag?: string;
+}
+
+export interface BentoSeoSectionProps {
+  route?: RouteDefinition;
   currencySymbol?: string;
   showRelatedLinks?: boolean;
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+  cards?: BentoCardItem[];
 }
 
 export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
   route,
   currencySymbol = '$',
   showRelatedLinks = true,
+  badge,
+  title,
+  subtitle,
+  cards,
 }) => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+
+  // If custom cards are passed directly (e.g. specialized media or audio studio tools)
+  if (cards && cards.length > 0) {
+    const PASTEL_ACCENTS = [
+      { bg: 'bg-[#FEFCE8]', border: 'border-[#FEF08A]', tag: 'bg-[#FEF9C3] text-[#854D0E] border-[#FEF08A]' },
+      { bg: 'bg-[#FFF7ED]', border: 'border-[#FED7AA]', tag: 'bg-[#FFEDD5] text-[#9A3412] border-[#FED7AA]' },
+      { bg: 'bg-[#FFF1F2]', border: 'border-[#FECDD3]', tag: 'bg-[#FFE4E6] text-[#9F1239] border-[#FECDD3]' },
+      { bg: 'bg-[#F0F9FF]', border: 'border-[#BAE6FD]', tag: 'bg-[#E0F2FE] text-[#075985] border-[#BAE6FD]' },
+    ];
+
+    return (
+      <div className="w-full mt-10 pt-8 border-t border-slate-200/80 space-y-6 text-left">
+        {badge && (
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-mono text-[11px] font-bold uppercase tracking-wider">
+            {badge}
+          </div>
+        )}
+        {title && (
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            {title}
+          </h2>
+        )}
+        {subtitle && (
+          <p className="text-sm text-slate-600 leading-relaxed max-w-3xl">
+            {subtitle}
+          </p>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          {cards.map((card, idx) => {
+            const p = PASTEL_ACCENTS[idx % PASTEL_ACCENTS.length];
+            return (
+              <div
+                key={idx}
+                className={`p-5 rounded-[22px] ${p.bg} border ${p.border} shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between`}
+              >
+                <div>
+                  {card.tag && (
+                    <span className={`inline-flex px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider mb-2.5 border ${p.tag}`}>
+                      {card.tag}
+                    </span>
+                  )}
+                  <h3 className="font-display font-bold text-base text-slate-900 mb-1.5">
+                    {card.title}
+                  </h3>
+                  <p className="font-sans text-xs text-slate-600 leading-relaxed">
+                    {card.content}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  if (!route) {
+    return null;
+  }
 
   const currentTool: RegistryTool | undefined = ALL_REGISTRY_TOOLS.find(
     (t) => t.slug === route.slug || t.id === route.slug
@@ -116,7 +190,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
           </h2>
 
           <div className="rounded-xl border border-stone-200/80 bg-white divide-y divide-stone-100 p-1">
-            {tacticsList.map((tactic, idx) => (
+            {tacticsList.map((tactic: any, idx: number) => (
               <div key={idx} className="p-3 sm:p-4 text-xs space-y-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-stone-900 text-sm">

@@ -123,7 +123,11 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
   const [targetMargin, setTargetMargin] = useState<number>(35.0); // Required net margin goal %
 
   // Secondary Controls
-  const [activeTab, setActiveTab] = useState<'funnel' | 'matrix' | 'benchmarks' | 'scale'>('funnel');
+  const [activeTab, setActiveTab] = useState<'funnel' | 'matrix' | 'benchmarks' | 'scale' | 'reverse'>('funnel');
+  const [reverseTargetCac, setReverseTargetCac] = useState<number>(500);
+  const [reverseMqlRate, setReverseMqlRate] = useState<number>(50);
+  const [reverseSqlCloseRate, setReverseSqlCloseRate] = useState<number>(20);
+  const [reverseCpc, setReverseCpc] = useState<number>(3.50);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const [copiedBrief, setCopiedBrief] = useState<boolean>(false);
   const [isHudExpanded, setIsHudExpanded] = useState<boolean>(false);
@@ -199,6 +203,11 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
   const netMarginPercent = grossRevenue > 0 ? (netProfit / grossRevenue) * 100 : 0;
   const roas = adSpend > 0 ? grossRevenue / adSpend : 0;
   const breakEvenRoas = unitContributionBeforeAds > 0 ? safeDealValue / unitContributionBeforeAds : null;
+
+  // 5. Funnel Reverse-Engineering Mode Metrics
+  const reverseCombinedConversionRate = (reverseMqlRate / 100) * (reverseSqlCloseRate / 100);
+  const reverseMaxAllowableCpl = reverseTargetCac * reverseCombinedConversionRate;
+  const reverseRequiredCvr = reverseMaxAllowableCpl > 0 ? (reverseCpc / reverseMaxAllowableCpl) * 100 : 0;
 
   const isLoss = netProfit < -0.05;
   const isBreakEven = Math.abs(netProfit) <= 0.05;
@@ -587,6 +596,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
       <div className="flex items-center gap-1 p-2 sm:p-3 border-b border-[var(--line)] overflow-x-auto bg-[var(--surface-2)]">
         {[
           { id: 'funnel', label: 'Funnel Drop-Off', icon: Layers },
+          { id: 'reverse', label: 'Reverse CAC Mode', icon: Target },
           { id: 'matrix', label: 'Close Rate Matrix', icon: BarChart3 },
           { id: 'benchmarks', label: 'Industry CPL Ceilings', icon: Building2 },
           { id: 'scale', label: 'Volume Simulator', icon: TrendingUp },
@@ -637,6 +647,137 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
           </div>
         )}
 
+        {activeTab === 'reverse' && (
+          <div className="space-y-4 font-mono">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[var(--line)]">
+              <div>
+                <h4 className="text-sm font-bold text-[var(--ink)] uppercase tracking-wide">
+                  Reverse CAC-to-CPL Engine: Target Customer Acquisition Cost to Allowable Lead Cost
+                </h4>
+                <p className="text-xs text-[var(--ink-2)] font-sans">
+                  Determine your allowable Cost Per Lead and required landing page conversion rate from target customer acquisition cost.
+                </p>
+              </div>
+            </div>
+
+            {/* Reverse Inputs Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                <label className="text-[10px] uppercase font-bold text-[var(--ink-3)] block mb-1">
+                  Target CAC Ceiling
+                </label>
+                <div className="flex items-center">
+                  <span className="text-xs text-slate-400 mr-1">{currencySymbol}</span>
+                  <input
+                    type="number"
+                    value={reverseTargetCac}
+                    onChange={(e) => setReverseTargetCac(Math.max(1, parseFloat(e.target.value) || 0))}
+                    className="w-full bg-transparent font-bold text-sm text-[var(--ink)] outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                <label className="text-[10px] uppercase font-bold text-[var(--ink-3)] block mb-1">
+                  Lead-to-MQL Rate (%)
+                </label>
+                <input
+                  type="number"
+                  value={reverseMqlRate}
+                  onChange={(e) => setReverseMqlRate(Math.max(1, parseFloat(e.target.value) || 0))}
+                  className="w-full bg-transparent font-bold text-sm text-[var(--ink)] outline-none"
+                />
+              </div>
+
+              <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                <label className="text-[10px] uppercase font-bold text-[var(--ink-3)] block mb-1">
+                  SQL Close Rate (%)
+                </label>
+                <input
+                  type="number"
+                  value={reverseSqlCloseRate}
+                  onChange={(e) => setReverseSqlCloseRate(Math.max(0.1, parseFloat(e.target.value) || 0))}
+                  className="w-full bg-transparent font-bold text-sm text-[var(--ink)] outline-none"
+                />
+              </div>
+
+              <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                <label className="text-[10px] uppercase font-bold text-[var(--ink-3)] block mb-1">
+                  Average Ad CPC
+                </label>
+                <div className="flex items-center">
+                  <span className="text-xs text-slate-400 mr-1">{currencySymbol}</span>
+                  <input
+                    type="number"
+                    value={reverseCpc}
+                    step={0.25}
+                    onChange={(e) => setReverseCpc(Math.max(0.01, parseFloat(e.target.value) || 0))}
+                    className="w-full bg-transparent font-bold text-sm text-[var(--ink)] outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Reverse Outputs Summary */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                <span className="text-[10px] uppercase font-bold text-emerald-800 block mb-1">Max Allowable CPL</span>
+                <div className="text-2xl font-bold text-emerald-700">{formatCurrency(reverseMaxAllowableCpl)}</div>
+                <div className="text-xs text-emerald-800/80 mt-1">CAC × MQL% × Close%</div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20">
+                <span className="text-[10px] uppercase font-bold text-blue-800 block mb-1">Required LP Conversion Rate</span>
+                <div className="text-2xl font-bold text-blue-700">{reverseRequiredCvr.toFixed(2)}%</div>
+                <div className="text-xs text-blue-800/80 mt-1">CPC ({formatCurrency(reverseCpc)}) ÷ Max CPL</div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                <span className="text-[10px] uppercase font-bold text-amber-800 block mb-1">Combined Funnel Efficiency</span>
+                <div className="text-2xl font-bold text-amber-700">{(reverseCombinedConversionRate * 100).toFixed(2)}%</div>
+                <div className="text-xs text-amber-800/80 mt-1">1 paying client per {reverseCombinedConversionRate > 0 ? Math.round(1 / reverseCombinedConversionRate) : 0} raw leads</div>
+              </div>
+            </div>
+
+            {/* Sensitivity Matrix across CPCs */}
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-2)] block mb-2">
+                Sensitivity Matrix: Allowable CVR across CPCs ($0.50 to $15.00)
+              </span>
+              <div className="overflow-x-auto border border-[var(--line)] rounded-xl">
+                <table className="w-full text-xs text-left">
+                  <thead className="bg-[var(--surface-2)] text-[var(--ink-2)] border-b border-[var(--line)]">
+                    <tr>
+                      <th className="py-2.5 px-3">Ad CPC</th>
+                      <th className="py-2.5 px-3">Max Allowable CPL</th>
+                      <th className="py-2.5 px-3">Required Landing Page CVR</th>
+                      <th className="py-2.5 px-3">Target CPA Outcome</th>
+                      <th className="py-2.5 px-3 text-right">Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
+                    {[0.50, 1.00, 2.00, 3.50, 5.00, 7.50, 10.00, 15.00].map((cpcVal) => {
+                      const reqCvr = reverseMaxAllowableCpl > 0 ? (cpcVal / reverseMaxAllowableCpl) * 100 : 0;
+                      const achievable = reqCvr <= 25;
+                      return (
+                        <tr key={cpcVal} className={cpcVal === reverseCpc ? 'bg-[#FFC21A]/10 font-bold' : ''}>
+                          <td className="py-2 px-3">{formatCurrency(cpcVal)}</td>
+                          <td className="py-2 px-3">{formatCurrency(reverseMaxAllowableCpl)}</td>
+                          <td className="py-2 px-3 font-mono font-bold text-blue-600">{reqCvr.toFixed(2)}%</td>
+                          <td className="py-2 px-3">{formatCurrency(reverseTargetCac)}</td>
+                          <td className={`py-2 px-3 text-right font-bold ${achievable ? 'text-emerald-600' : 'text-rose-600'}`}>
+                            {achievable ? 'Achievable' : 'Unrealistic CVR (>25%)'}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
         {activeTab === 'matrix' && (
           <div className="space-y-3 font-mono">
             <h4 className="text-sm font-bold text-[var(--ink)] uppercase tracking-wide">
@@ -677,6 +818,137 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
           </div>
         )}
 
+        {activeTab === 'reverse' && (
+          <div className="space-y-4 font-mono">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[var(--line)]">
+              <div>
+                <h4 className="text-sm font-bold text-[var(--ink)] uppercase tracking-wide">
+                  Reverse CAC-to-CPL Engine: Target Customer Acquisition Cost to Allowable Lead Cost
+                </h4>
+                <p className="text-xs text-[var(--ink-2)] font-sans">
+                  Determine your allowable Cost Per Lead and required landing page conversion rate from target customer acquisition cost.
+                </p>
+              </div>
+            </div>
+
+            {/* Reverse Inputs Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                <label className="text-[10px] uppercase font-bold text-[var(--ink-3)] block mb-1">
+                  Target CAC Ceiling
+                </label>
+                <div className="flex items-center">
+                  <span className="text-xs text-slate-400 mr-1">{currencySymbol}</span>
+                  <input
+                    type="number"
+                    value={reverseTargetCac}
+                    onChange={(e) => setReverseTargetCac(Math.max(1, parseFloat(e.target.value) || 0))}
+                    className="w-full bg-transparent font-bold text-sm text-[var(--ink)] outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                <label className="text-[10px] uppercase font-bold text-[var(--ink-3)] block mb-1">
+                  Lead-to-MQL Rate (%)
+                </label>
+                <input
+                  type="number"
+                  value={reverseMqlRate}
+                  onChange={(e) => setReverseMqlRate(Math.max(1, parseFloat(e.target.value) || 0))}
+                  className="w-full bg-transparent font-bold text-sm text-[var(--ink)] outline-none"
+                />
+              </div>
+
+              <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                <label className="text-[10px] uppercase font-bold text-[var(--ink-3)] block mb-1">
+                  SQL Close Rate (%)
+                </label>
+                <input
+                  type="number"
+                  value={reverseSqlCloseRate}
+                  onChange={(e) => setReverseSqlCloseRate(Math.max(0.1, parseFloat(e.target.value) || 0))}
+                  className="w-full bg-transparent font-bold text-sm text-[var(--ink)] outline-none"
+                />
+              </div>
+
+              <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                <label className="text-[10px] uppercase font-bold text-[var(--ink-3)] block mb-1">
+                  Average Ad CPC
+                </label>
+                <div className="flex items-center">
+                  <span className="text-xs text-slate-400 mr-1">{currencySymbol}</span>
+                  <input
+                    type="number"
+                    value={reverseCpc}
+                    step={0.25}
+                    onChange={(e) => setReverseCpc(Math.max(0.01, parseFloat(e.target.value) || 0))}
+                    className="w-full bg-transparent font-bold text-sm text-[var(--ink)] outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Reverse Outputs Summary */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                <span className="text-[10px] uppercase font-bold text-emerald-800 block mb-1">Max Allowable CPL</span>
+                <div className="text-2xl font-bold text-emerald-700">{formatCurrency(reverseMaxAllowableCpl)}</div>
+                <div className="text-xs text-emerald-800/80 mt-1">CAC × MQL% × Close%</div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20">
+                <span className="text-[10px] uppercase font-bold text-blue-800 block mb-1">Required LP Conversion Rate</span>
+                <div className="text-2xl font-bold text-blue-700">{reverseRequiredCvr.toFixed(2)}%</div>
+                <div className="text-xs text-blue-800/80 mt-1">CPC ({formatCurrency(reverseCpc)}) ÷ Max CPL</div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                <span className="text-[10px] uppercase font-bold text-amber-800 block mb-1">Combined Funnel Efficiency</span>
+                <div className="text-2xl font-bold text-amber-700">{(reverseCombinedConversionRate * 100).toFixed(2)}%</div>
+                <div className="text-xs text-amber-800/80 mt-1">1 paying client per {reverseCombinedConversionRate > 0 ? Math.round(1 / reverseCombinedConversionRate) : 0} raw leads</div>
+              </div>
+            </div>
+
+            {/* Sensitivity Matrix across CPCs */}
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-2)] block mb-2">
+                Sensitivity Matrix: Allowable CVR across CPCs ($0.50 to $15.00)
+              </span>
+              <div className="overflow-x-auto border border-[var(--line)] rounded-xl">
+                <table className="w-full text-xs text-left">
+                  <thead className="bg-[var(--surface-2)] text-[var(--ink-2)] border-b border-[var(--line)]">
+                    <tr>
+                      <th className="py-2.5 px-3">Ad CPC</th>
+                      <th className="py-2.5 px-3">Max Allowable CPL</th>
+                      <th className="py-2.5 px-3">Required Landing Page CVR</th>
+                      <th className="py-2.5 px-3">Target CPA Outcome</th>
+                      <th className="py-2.5 px-3 text-right">Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
+                    {[0.50, 1.00, 2.00, 3.50, 5.00, 7.50, 10.00, 15.00].map((cpcVal) => {
+                      const reqCvr = reverseMaxAllowableCpl > 0 ? (cpcVal / reverseMaxAllowableCpl) * 100 : 0;
+                      const achievable = reqCvr <= 25;
+                      return (
+                        <tr key={cpcVal} className={cpcVal === reverseCpc ? 'bg-[#FFC21A]/10 font-bold' : ''}>
+                          <td className="py-2 px-3">{formatCurrency(cpcVal)}</td>
+                          <td className="py-2 px-3">{formatCurrency(reverseMaxAllowableCpl)}</td>
+                          <td className="py-2 px-3 font-mono font-bold text-blue-600">{reqCvr.toFixed(2)}%</td>
+                          <td className="py-2 px-3">{formatCurrency(reverseTargetCac)}</td>
+                          <td className={`py-2 px-3 text-right font-bold ${achievable ? 'text-emerald-600' : 'text-rose-600'}`}>
+                            {achievable ? 'Achievable' : 'Unrealistic CVR (>25%)'}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
         {activeTab === 'benchmarks' && (
           <div className="space-y-3 font-mono">
             <h4 className="text-sm font-bold text-[var(--ink)] uppercase tracking-wide">
@@ -698,6 +970,137 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
                   <div className="text-[10px] text-[var(--ink-3)] mt-1">{bench.note}</div>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'reverse' && (
+          <div className="space-y-4 font-mono">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[var(--line)]">
+              <div>
+                <h4 className="text-sm font-bold text-[var(--ink)] uppercase tracking-wide">
+                  Reverse CAC-to-CPL Engine: Target Customer Acquisition Cost to Allowable Lead Cost
+                </h4>
+                <p className="text-xs text-[var(--ink-2)] font-sans">
+                  Determine your allowable Cost Per Lead and required landing page conversion rate from target customer acquisition cost.
+                </p>
+              </div>
+            </div>
+
+            {/* Reverse Inputs Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                <label className="text-[10px] uppercase font-bold text-[var(--ink-3)] block mb-1">
+                  Target CAC Ceiling
+                </label>
+                <div className="flex items-center">
+                  <span className="text-xs text-slate-400 mr-1">{currencySymbol}</span>
+                  <input
+                    type="number"
+                    value={reverseTargetCac}
+                    onChange={(e) => setReverseTargetCac(Math.max(1, parseFloat(e.target.value) || 0))}
+                    className="w-full bg-transparent font-bold text-sm text-[var(--ink)] outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                <label className="text-[10px] uppercase font-bold text-[var(--ink-3)] block mb-1">
+                  Lead-to-MQL Rate (%)
+                </label>
+                <input
+                  type="number"
+                  value={reverseMqlRate}
+                  onChange={(e) => setReverseMqlRate(Math.max(1, parseFloat(e.target.value) || 0))}
+                  className="w-full bg-transparent font-bold text-sm text-[var(--ink)] outline-none"
+                />
+              </div>
+
+              <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                <label className="text-[10px] uppercase font-bold text-[var(--ink-3)] block mb-1">
+                  SQL Close Rate (%)
+                </label>
+                <input
+                  type="number"
+                  value={reverseSqlCloseRate}
+                  onChange={(e) => setReverseSqlCloseRate(Math.max(0.1, parseFloat(e.target.value) || 0))}
+                  className="w-full bg-transparent font-bold text-sm text-[var(--ink)] outline-none"
+                />
+              </div>
+
+              <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                <label className="text-[10px] uppercase font-bold text-[var(--ink-3)] block mb-1">
+                  Average Ad CPC
+                </label>
+                <div className="flex items-center">
+                  <span className="text-xs text-slate-400 mr-1">{currencySymbol}</span>
+                  <input
+                    type="number"
+                    value={reverseCpc}
+                    step={0.25}
+                    onChange={(e) => setReverseCpc(Math.max(0.01, parseFloat(e.target.value) || 0))}
+                    className="w-full bg-transparent font-bold text-sm text-[var(--ink)] outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Reverse Outputs Summary */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                <span className="text-[10px] uppercase font-bold text-emerald-800 block mb-1">Max Allowable CPL</span>
+                <div className="text-2xl font-bold text-emerald-700">{formatCurrency(reverseMaxAllowableCpl)}</div>
+                <div className="text-xs text-emerald-800/80 mt-1">CAC × MQL% × Close%</div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20">
+                <span className="text-[10px] uppercase font-bold text-blue-800 block mb-1">Required LP Conversion Rate</span>
+                <div className="text-2xl font-bold text-blue-700">{reverseRequiredCvr.toFixed(2)}%</div>
+                <div className="text-xs text-blue-800/80 mt-1">CPC ({formatCurrency(reverseCpc)}) ÷ Max CPL</div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                <span className="text-[10px] uppercase font-bold text-amber-800 block mb-1">Combined Funnel Efficiency</span>
+                <div className="text-2xl font-bold text-amber-700">{(reverseCombinedConversionRate * 100).toFixed(2)}%</div>
+                <div className="text-xs text-amber-800/80 mt-1">1 paying client per {reverseCombinedConversionRate > 0 ? Math.round(1 / reverseCombinedConversionRate) : 0} raw leads</div>
+              </div>
+            </div>
+
+            {/* Sensitivity Matrix across CPCs */}
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-2)] block mb-2">
+                Sensitivity Matrix: Allowable CVR across CPCs ($0.50 to $15.00)
+              </span>
+              <div className="overflow-x-auto border border-[var(--line)] rounded-xl">
+                <table className="w-full text-xs text-left">
+                  <thead className="bg-[var(--surface-2)] text-[var(--ink-2)] border-b border-[var(--line)]">
+                    <tr>
+                      <th className="py-2.5 px-3">Ad CPC</th>
+                      <th className="py-2.5 px-3">Max Allowable CPL</th>
+                      <th className="py-2.5 px-3">Required Landing Page CVR</th>
+                      <th className="py-2.5 px-3">Target CPA Outcome</th>
+                      <th className="py-2.5 px-3 text-right">Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
+                    {[0.50, 1.00, 2.00, 3.50, 5.00, 7.50, 10.00, 15.00].map((cpcVal) => {
+                      const reqCvr = reverseMaxAllowableCpl > 0 ? (cpcVal / reverseMaxAllowableCpl) * 100 : 0;
+                      const achievable = reqCvr <= 25;
+                      return (
+                        <tr key={cpcVal} className={cpcVal === reverseCpc ? 'bg-[#FFC21A]/10 font-bold' : ''}>
+                          <td className="py-2 px-3">{formatCurrency(cpcVal)}</td>
+                          <td className="py-2 px-3">{formatCurrency(reverseMaxAllowableCpl)}</td>
+                          <td className="py-2 px-3 font-mono font-bold text-blue-600">{reqCvr.toFixed(2)}%</td>
+                          <td className="py-2 px-3">{formatCurrency(reverseTargetCac)}</td>
+                          <td className={`py-2 px-3 text-right font-bold ${achievable ? 'text-emerald-600' : 'text-rose-600'}`}>
+                            {achievable ? 'Achievable' : 'Unrealistic CVR (>25%)'}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         )}

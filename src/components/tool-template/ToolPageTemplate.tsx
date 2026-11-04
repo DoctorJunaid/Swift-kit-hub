@@ -6,8 +6,14 @@ import { Breadcrumbs } from '../common/Breadcrumbs';
 import { ALL_REGISTRY_TOOLS } from '../../lib/tools-registry';
 import { EmbedModal } from '../calculator/EmbedModal';
 
-interface ToolPageTemplateProps {
-  route: RouteDefinition;
+export interface ToolPageTemplateProps {
+  route?: RouteDefinition;
+  title?: string;
+  subtitle?: string;
+  badge?: string;
+  categoryName?: string;
+  categorySlug?: string;
+  takeaways?: string[];
   mode?: CalculationMode | 'unit' | 'campaign';
   onModeChange?: (mode: CalculationMode) => void;
   onReset?: () => void;
@@ -33,6 +39,11 @@ interface ToolPageTemplateProps {
 
 export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   route,
+  title,
+  subtitle,
+  categoryName,
+  categorySlug,
+  takeaways,
   mode = 'unit-order',
   onModeChange,
   onReset,
@@ -64,19 +75,30 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
     new URLSearchParams(window.location.search).get('embed') === 'true'
   );
 
+  const safeRoute: RouteDefinition = route || ({
+    path: '',
+    slug: '',
+    title: title || 'Tool',
+    shortTitle: title || 'Tool',
+    h1: title || 'Tool',
+    subtitle: subtitle || '',
+    category: (categorySlug as any) || 'tools',
+    faqs: [],
+  } as any);
+
   const currentTool = ALL_REGISTRY_TOOLS.find(
-    (t) => t.slug === route.slug || t.id === route.slug
+    (t) => t.slug === safeRoute.slug || t.id === safeRoute.slug
   );
-  const categoryName = currentTool?.categoryName || 'Marketing & Advertising Calculators';
-  const categorySlug = currentTool?.categorySlug || 'marketing-advertising-calculators';
-  const toolDisplayName = currentTool?.name || route.shortTitle || route.h1 || 'Calculator';
+  const resolvedCategoryName = categoryName || currentTool?.categoryName || 'Marketing & Advertising Calculators';
+  const resolvedCategorySlug = categorySlug || currentTool?.categorySlug || 'marketing-advertising-calculators';
+  const toolDisplayName = title || currentTool?.name || safeRoute.shortTitle || safeRoute.h1 || 'Calculator';
 
   const isFinancialOrCommerce =
-    categorySlug === 'marketing-advertising-calculators' ||
-    categorySlug === 'ecommerce-shopify-calculators' ||
-    route.category === 'marketing' ||
-    route.category === 'commerce' ||
-    route.category === 'platform';
+    resolvedCategorySlug === 'marketing-advertising-calculators' ||
+    resolvedCategorySlug === 'ecommerce-shopify-calculators' ||
+    safeRoute.category === 'marketing' ||
+    safeRoute.category === 'commerce' ||
+    safeRoute.category === 'platform';
 
   return (
     <div className={`w-full min-h-screen relative flex flex-col font-sans antialiased text-left ${
@@ -95,7 +117,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           <div className="min-w-0">
             <Breadcrumbs
               items={[
-                { label: categoryName, path: `/category/${categorySlug}` },
+                { label: resolvedCategoryName, path: `/category/${resolvedCategorySlug}` },
                 { label: toolDisplayName },
               ]}
               className={`text-[11px] mb-0.5 truncate ${isDark ? 'text-stone-400' : 'text-stone-400'}`}
@@ -105,7 +127,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               isDark ? 'text-white' : 'text-stone-900'
             }`}>
               {toolDisplayName}
-              <span className="sr-only">: {route.h1 || toolDisplayName}</span>
+              <span className="sr-only">: {safeRoute.h1 || toolDisplayName}</span>
             </h1>
           </div>
 
@@ -301,11 +323,11 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                   : 'SwiftKitHub Official Technical Specification Report'}
               </div>
               <h1 className="font-display font-bold text-xl text-black">
-                {route.h1 || route.title}
+                {safeRoute.h1 || safeRoute.title}
               </h1>
             </div>
             <div className="text-right font-mono text-[11px] text-slate-600">
-              <div>URL: https://swiftkithub.com{route.path}</div>
+              <div>URL: https://swiftkithub.com{safeRoute.path}</div>
               <div>Security: 100% In-Browser Execution • Zero Server Transmission</div>
             </div>
           </div>
@@ -350,7 +372,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           <div className="mt-2 py-2 px-3 rounded-xl bg-slate-100 border border-slate-200/80 text-xs text-slate-500 flex items-center justify-between">
             <span className="font-semibold text-slate-700">Powered by SwiftKitHub</span>
             <a
-              href={`https://swiftkithub.com${route.path}`}
+              href={`https://swiftkithub.com${safeRoute.path}`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-600 hover:text-blue-800 font-semibold inline-flex items-center gap-1"
@@ -389,7 +411,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
         isOpen={isEmbedOpen}
         onClose={() => setIsEmbedOpen(false)}
         toolName={toolDisplayName}
-        toolPath={route.path}
+        toolPath={safeRoute.path}
         currencySymbol={currencySymbol}
       />
     </div>

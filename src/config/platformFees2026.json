@@ -21,8 +21,10 @@
       "currencySymbol": "$",
       "referralFeePercent": 8.0,
       "altPresets": [
-        { "id": "standard", "label": "Standard US Categories (8%)", "referralFeePercent": 8.0 },
-        { "id": "jewelry", "label": "US Jewelry & Pre-Owned (5%)", "referralFeePercent": 5.0 }
+        { "id": "standard", "label": "Standard US Categories (8.0%)", "referralFeePercent": 8.0 },
+        { "id": "electronics", "label": "Electronics & Pre-Owned (9.5%)", "referralFeePercent": 9.5 },
+        { "id": "grocery", "label": "Grocery & Food (5.0%)", "referralFeePercent": 5.0 },
+        { "id": "new_seller", "label": "New Seller 30-Day Promo (3.0%)", "referralFeePercent": 3.0 }
       ],
       "listingFeeFixed": 0.00,
       "processingFeePercent": 0.0,

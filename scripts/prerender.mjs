@@ -21,6 +21,16 @@ runCat(catModule, catModule.exports);
 const { CATEGORIES: CATEGORIES_FULL, ALL_TOOLS: CENTRAL_REGISTRY_TOOLS } = catModule.exports;
 const ALL_TOOLS_COUNT = CENTRAL_REGISTRY_TOOLS.length;
 
+export const NOINDEX_SCRAPER_TRAP_SLUGS = new Set([
+  'unit-converter',
+  'tip-calculator',
+  'age-calculator',
+  'percentage-calculator',
+  'random-number-generator',
+  'lorem-ipsum-generator',
+  'discount-calculator',
+]);
+
 const CATEGORIES_DATA = CATEGORIES_FULL.map((c) => ({
   id: c.id,
   slug: c.slug,
@@ -2840,6 +2850,303 @@ function generateEcommerceFormulasGuideStaticContent(route, allRoutes) {
   `;
 }
 
+function generateUtmLinkBuilderStaticContent(route, allRoutes) {
+  const seoSiblings = [
+    { name: 'Robots.txt Validator & Directives Generator', path: '/robots-txt-validator', desc: 'Test crawler permissions, sitemap declarations, and user-agent rules.' },
+    { name: 'XML Sitemap Validator & Builder', path: '/sitemap-xml-validator', desc: 'Validate syntax, canonical URL limits, and XML namespace compliance.' },
+    { name: 'Open Graph & Social Card Previewer', path: '/open-graph-preview', desc: 'Audit social share thumbnails, og:image dimensions, and title rendering.' },
+    { name: 'Google SERP Snippet Simulator', path: '/serp-preview', desc: 'Test pixel width truncation and mobile search snippet appearance.' },
+  ];
+
+  return `
+    <div class="w-full min-h-screen bg-slate-50 text-slate-900 font-sans antialiased text-left flex flex-col">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20 flex-1 flex flex-col gap-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-1">
+          <ol class="flex items-center space-x-1.5">
+            <li><a href="/" class="hover:text-slate-700 transition-colors">Home</a></li>
+            <li><span class="text-slate-400">/</span></li>
+            <li><a href="/category/seo-website-tools" class="hover:text-slate-700 transition-colors">SEO &amp; Website Tools</a></li>
+            <li><span class="text-slate-400">/</span></li>
+            <li><span class="text-slate-800 font-semibold" aria-current="page">UTM Link Builder</span></li>
+          </ol>
+        </nav>
+
+        <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-subtle">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-bold text-xs mb-3">
+            Updated for 2026 Rules • 100% Local Browser Execution
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
+            ${route.h1 || 'Free UTM Link Builder & Bulk GA4 URL Generator'}
+          </h1>
+          <p class="text-base text-slate-600 leading-relaxed mb-6 font-normal">
+            ${route.subtitle || 'Generate standard Google Analytics 4 (GA4) campaign tracking URLs with live channel grouping validation and bulk spreadsheet mode.'}
+          </p>
+
+          <article class="space-y-6 border-t border-slate-100 pt-6">
+            <section>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">Bulk UTM Link Builder &amp; GA4 Channel Grouping Validator</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                SwiftKitHub's UTM Link Builder executes entirely inside your browser's local JavaScript memory with 0 KB server telemetry. Using our Bulk CSV mode, media buyers and marketing teams can generate and validate up to 100 campaign tracking links simultaneously without third-party redirects or API rate limits. The real-time validator inspects source and medium parameters against official Google Analytics 4 (GA4) default channel rules to prevent misattributed &quot;Unassigned&quot; traffic.
+              </p>
+            </section>
+
+            <section>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">Dynamic UTM Parameters Cheat Sheet (Google Ads, Meta Ads &amp; TikTok Ads)</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                Modern advertising platforms automatically inject campaign IDs, ad set titles, and placement tokens into landing page query strings. Below are verified dynamic token parameters:
+              </p>
+              <div class="overflow-x-auto border border-slate-200 rounded-xl my-4">
+                <table class="w-full text-xs text-left border-collapse">
+                  <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+                    <tr>
+                      <th class="p-3">Advertising Platform</th>
+                      <th class="p-3">Standard Source</th>
+                      <th class="p-3">Standard Medium</th>
+                      <th class="p-3">Dynamic Campaign Macro</th>
+                      <th class="p-3">Ad Set / Creative Token</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 font-mono">
+                    <tr>
+                      <td class="p-3 font-sans font-bold">Google Ads (ValueTrack)</td>
+                      <td class="p-3">google</td>
+                      <td class="p-3">cpc</td>
+                      <td class="p-3">{campaignid}</td>
+                      <td class="p-3">{creative} / {keyword}</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-sans font-bold">Meta / Facebook Ads</td>
+                      <td class="p-3">{{site_source_name}}</td>
+                      <td class="p-3">paid_social</td>
+                      <td class="p-3">{{campaign.name}}</td>
+                      <td class="p-3">{{adset.name}} / {{ad.name}}</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-sans font-bold">TikTok Ads</td>
+                      <td class="p-3">tiktok</td>
+                      <td class="p-3">paid_social</td>
+                      <td class="p-3">__CAMPAIGN_NAME__</td>
+                      <td class="p-3">__AID_NAME__ / __CID_NAME__</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-sans font-bold">Google Business Profile (GMB)</td>
+                      <td class="p-3">google</td>
+                      <td class="p-3">organic</td>
+                      <td class="p-3">gbp_listing</td>
+                      <td class="p-3">website_button</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-sans font-bold">Email / Newsletter</td>
+                      <td class="p-3">newsletter</td>
+                      <td class="p-3">email</td>
+                      <td class="p-3">weekly_digest</td>
+                      <td class="p-3">header_cta</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">How to Create UTM Tracking Links for Google Business Profile (GMB)</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                Visits from Google Maps and Local 3-Pack listings default to generic organic search in Google Analytics unless explicitly tagged. By adding <code>utm_source=google&amp;utm_medium=organic&amp;utm_campaign=gbp_listing</code> to your primary website URL and appointment buttons, you can measure local customer calls, directions, and booked revenue with exact attribution in GA4 reports.
+              </p>
+            </section>
+
+            <section>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">UTM Source vs. UTM Medium vs. UTM Campaign: Official GA4 Mapping Rules</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                GA4 uses strict channel definitions to categorize inbound traffic. Violating these rules pushes traffic into &quot;Unassigned&quot;:
+              </p>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600">
+                <li><strong>Paid Search:</strong> Requires <code>utm_medium</code> = <code>cpc</code>, <code>ppc</code>, or <code>paidsearch</code>.</li>
+                <li><strong>Paid Social:</strong> Requires <code>utm_medium</code> = <code>paid_social</code> or <code>paidsocial</code>, OR a recognized social network source with medium containing <code>paid</code> or <code>cpc</code>.</li>
+                <li><strong>Email:</strong> Requires <code>utm_source</code> or <code>utm_medium</code> to contain <code>email</code> or <code>newsletter</code>.</li>
+                <li><strong>Lowercase Normalization:</strong> GA4 is strictly case-sensitive. Always enforce lowercase strings to prevent fragmented attribution.</li>
+              </ul>
+            </section>
+          </article>
+        </section>
+
+        <!-- FAQs Section -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-subtle">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+          <div class="space-y-4">
+            ${route.faqs.map(faq => `
+              <div class="border-b border-slate-100 pb-3.5">
+                <h3 class="font-bold text-slate-900 text-sm mb-1.5">${faq.question}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${faq.answer}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Siloed Internal Links (Friendly Pastel Cards) -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-subtle text-left">
+          <h2 class="text-lg font-bold text-slate-900 mb-3">Related SEO &amp; Website Instruments</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${seoSiblings.map((s, idx) => {
+              const bgColors = ['bg-[#FEFCE8] border-[#FEF08A]', 'bg-[#FFF7ED] border-[#FED7AA]', 'bg-[#FFF1F2] border-[#FECDD3]', 'bg-[#F0F9FF] border-[#BAE6FD]'];
+              const c = bgColors[idx % bgColors.length];
+              return `
+              <a href="${s.path}" class="p-4 rounded-[20px] ${c} border shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all block text-left">
+                <span class="font-bold text-slate-900 text-sm block mb-1">${s.name}</span>
+                <span class="text-xs text-slate-600 block leading-relaxed">${s.desc}</span>
+              </a>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
+function generateDeMinimisTariffStaticContent(route, allRoutes) {
+  const ecommerceSiblings = [
+    { name: 'TikTok Shop US Fee Calculator', path: '/tiktok-shop-fee-calculator-us', desc: 'Calculate official 2026 TikTok Shop US referral and FBT fees.' },
+    { name: 'Shopify Payments Fee Calculator', path: '/shopify-fee-calculator', desc: 'Determine credit card processing cuts and international FX spreads.' },
+    { name: 'Etsy Seller Fee Calculator', path: '/etsy-fee-calculator', desc: 'Reconcile 6.5% transaction fees and offsite ad commissions.' },
+    { name: 'Product Margin & Markup Calculator', path: '/product-margin-calculator', desc: 'Calculate retail gross margin and wholesale keystone pricing.' },
+  ];
+
+  return `
+    <div class="w-full min-h-screen bg-slate-50 text-slate-900 font-sans antialiased text-left flex flex-col">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20 flex-1 flex flex-col gap-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-1">
+          <ol class="flex items-center space-x-1.5">
+            <li><a href="/" class="hover:text-slate-700 transition-colors">Home</a></li>
+            <li><span class="text-slate-400">/</span></li>
+            <li><a href="/category/ecommerce-shopify-calculators" class="hover:text-slate-700 transition-colors">E-Commerce &amp; Shopify Calculators</a></li>
+            <li><span class="text-slate-400">/</span></li>
+            <li><span class="text-slate-800 font-semibold" aria-current="page">De Minimis Tariff Calculator</span></li>
+          </ol>
+        </nav>
+
+        <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-subtle">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-bold text-xs mb-3">
+            Updated for 2026 Rules • 100% Local Browser Execution
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
+            ${route.h1 || '2026 De Minimis Tariff & Landed Cost Calculator'}
+          </h1>
+          <p class="text-base text-slate-600 leading-relaxed mb-6 font-normal">
+            ${route.subtitle || 'Calculate landed unit economics under Section 321 de minimis suspension, Section 301 China tariffs, and post-de minimis postal clearance fees.'}
+          </p>
+
+          <article class="space-y-6 border-t border-slate-100 pt-6">
+            <section>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">US Tariff Exclusion Changes &amp; HTS Chapters 84 and 85</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                Under updated U.S. customs regulations and trade enforcement actions under 19 U.S.C. § 1321, commercial parcels subject to Section 301 trade remedies no longer qualify for the historic $800 duty-free de minimis exemption. For consumer electronics, mobile accessories, audio hardware, and PCBs classified under Harmonized Tariff Schedule (HTS) Chapter 84 and Chapter 85, direct-from-China shipments now incur mandatory base MFN duties, Section 301 List 3/4A tariffs (7.5%–25%), and carrier postal handling fees.
+              </p>
+            </section>
+
+            <section>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">Country of Origin Diversification: China vs. Vietnam vs. Mexico vs. India</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                Section 301 tariffs apply specifically to merchandise originating from China. Shifting assembly or packaging to partner countries dramatically alters landed cost structures:
+              </p>
+              <div class="overflow-x-auto border border-slate-200 rounded-xl my-4">
+                <table class="w-full text-xs text-left border-collapse">
+                  <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+                    <tr>
+                      <th class="p-3">Country of Origin</th>
+                      <th class="p-3">Base MFN Duty</th>
+                      <th class="p-3">Section 301 Surcharge</th>
+                      <th class="p-3">2026 Trade Layer</th>
+                      <th class="p-3">Trade Agreement Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 font-mono">
+                    <tr>
+                      <td class="p-3 font-sans font-bold">China (CN)</td>
+                      <td class="p-3">Category Standard</td>
+                      <td class="p-3 text-rose-600">7.5% – 25.0%</td>
+                      <td class="p-3 text-rose-600">12.5% (HTS 9903.05.31)</td>
+                      <td class="p-3 font-sans">Full Section 301 Scope</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-sans font-bold">Vietnam (VN)</td>
+                      <td class="p-3">Category Standard</td>
+                      <td class="p-3 text-emerald-600">0.0%</td>
+                      <td class="p-3 text-emerald-600">0.0%</td>
+                      <td class="p-3 font-sans">MFN Partner (0% S301)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-sans font-bold">Mexico (MX)</td>
+                      <td class="p-3 text-emerald-600">0.0% (USMCA)</td>
+                      <td class="p-3 text-emerald-600">0.0%</td>
+                      <td class="p-3 text-emerald-600">0.0%</td>
+                      <td class="p-3 font-sans">Duty-Free USMCA Qualifying</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-sans font-bold">India (IN)</td>
+                      <td class="p-3">Category Standard</td>
+                      <td class="p-3 text-emerald-600">0.0%</td>
+                      <td class="p-3 text-emerald-600">0.0%</td>
+                      <td class="p-3 font-sans">MFN Partner (0% S301)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">EU July 2026 Customs Reform on Low-Value Parcels (&lt;€150)</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                The European Union has introduced a parallel customs overhaul eliminating the €150 duty-free threshold on consumer consignments. Direct imports into EU member states now face a €3.00 flat customs duty per tariff subheading plus destination VAT (19%–27%) remitted through the Import One-Stop Shop (IOSS). Sellers shipping directly to European customers must collect VAT at checkout to ensure seamless customs clearance.
+              </p>
+            </section>
+
+            <section>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">Direct Air Dropshipping vs. Domestic US 3PL Bulk Ocean Arbitrage</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                Air express freight ($6–$11 per parcel) compounded by postal clearance fees ($2.77–$5.00) severely degrades unit margins. Consolidating inventory into bulk ocean containers ($1.00–$1.80 per unit freight) and fulfilling via a domestic US 3PL ($5.00–$6.50 pick-and-pack) typically recaptures $2.50 to $6.00 in net profit per order while providing 2-to-4 day domestic delivery.
+              </p>
+            </section>
+          </article>
+        </section>
+
+        <!-- FAQs Section -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-subtle">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+          <div class="space-y-4">
+            ${route.faqs.map(faq => `
+              <div class="border-b border-slate-100 pb-3.5">
+                <h3 class="font-bold text-slate-900 text-sm mb-1.5">${faq.question}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${faq.answer}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Siloed Internal Links -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-subtle">
+          <h2 class="text-lg font-bold text-slate-900 mb-3">Related E-Commerce &amp; Fee Calculators</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${ecommerceSiblings.map(s => `
+              <a href="${s.path}" class="p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors block text-left">
+                <span class="font-bold text-slate-900 text-xs sm:text-sm block mb-1">${s.name}</span>
+                <span class="text-xs text-slate-500 block">${s.desc}</span>
+              </a>
+            `).join('')}
+          </div>
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
 async function runPrerender() {
   const routesModule = await import('../src/config/routesData.js');
   const ALL_ROUTES = routesModule.ALL_ROUTES;
@@ -2927,35 +3234,33 @@ async function runPrerender() {
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "Organization",
-          "@id": "https://swiftkithub.com/#organization",
-          "name": "SwiftKitHub",
-          "alternateName": [
-            "Swift Kit Hub",
-            "SwiftKit Hub",
-            "Swift KitHub",
-            "SwiftKit",
-            "Swift Kit Tools",
-            "SwiftKit Calculators",
-            "Swift Hub Calculators",
-            "SwifKitHub",
-            "SwiftKithub"
-          ],
-          "url": "https://swiftkithub.com/",
-          "areaServed": ["United States", "United Kingdom", "European Union", "Canada", "Australia", "Global"]
-        },
-        {
           "@type": "WebSite",
           "@id": "https://swiftkithub.com/#website",
           "url": "https://swiftkithub.com/",
-          "name": "Swift Kit Hub",
-          "alternateName": ["SwiftKitHub", "SwiftKit Hub", "SwiftKit"],
+          "name": "SwiftKitHub",
+          "alternateName": [
+            "SwiftKit Hub",
+            "SwiftKitHub Workbench",
+            "swiftkithub",
+            "swiftkithub.com",
+            "SwiftKit"
+          ],
+          "description": "100% Client-Side E-Commerce Profit Calculators, 2026 Tariff & TikTok Shop Fee Simulators, Marketing Attribution Builders, and Privacy-First Browser Utilities.",
           "publisher": { "@id": "https://swiftkithub.com/#organization" },
           "potentialAction": {
             "@type": "SearchAction",
             "target": "https://swiftkithub.com/tools?q={search_term_string}",
             "query-input": "required name=search_term_string"
           }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://swiftkithub.com/#organization",
+          "name": "SwiftKitHub",
+          "alternateName": "SwiftKit Hub",
+          "url": "https://swiftkithub.com/",
+          "logo": "https://swiftkithub.com/logo.png",
+          "areaServed": ["United States", "United Kingdom", "European Union", "Canada", "Australia", "Global"]
         },
         ...(slug === 'tools'
           ? [
@@ -3053,6 +3358,10 @@ async function runPrerender() {
       ? generateComparePlatformFeesStaticContent(route, ALL_ROUTES)
       : slug === 'ecommerce-formulas-guide'
       ? generateEcommerceFormulasGuideStaticContent(route, ALL_ROUTES)
+      : slug === 'utm-link-builder'
+      ? generateUtmLinkBuilderStaticContent(route, ALL_ROUTES)
+      : slug === 'de-minimis-tariff-dropshipping-calculator'
+      ? generateDeMinimisTariffStaticContent(route, ALL_ROUTES)
       : generateCalculatorStaticContent(route, ALL_ROUTES);
 
     // Construct the customized HTML
@@ -3066,6 +3375,13 @@ async function runPrerender() {
 
     // Replace Canonical
     routeHtml = routeHtml.replace(/<link rel="canonical" href="[\s\S]*?" \/>/i, `<link rel="canonical" href="${routeUrl}" />`);
+
+    // Replace Robots Meta for generic SERP-widget & scraper trap pruning
+    if (NOINDEX_SCRAPER_TRAP_SLUGS.has(slug)) {
+      routeHtml = routeHtml.replace(/<meta name="robots" content="[\s\S]*?" \/>/i, '<meta name="robots" content="noindex, follow" />');
+    } else {
+      routeHtml = routeHtml.replace(/<meta name="robots" content="[\s\S]*?" \/>/i, '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />');
+    }
 
     // Replace OpenGraph & Twitter tags
     const ogImageFilename = isHome ? 'default.png' : `${slug}.png`;
@@ -3442,6 +3758,7 @@ async function runPrerender() {
     const slug = route.slug;
     if (!slug) continue; // home handled above
     if (slug === 'popular' || slug === 'new') continue; // non-canonical filter routes excluded
+    if (NOINDEX_SCRAPER_TRAP_SLUGS.has(slug)) continue; // Step 1.3: Topical authority pruning (excluded from sitemap)
 
     if (trustAndGuideSlugs.has(slug) || route.category === 'legal') {
       sitemapEntries.push({

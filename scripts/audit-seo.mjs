@@ -20,6 +20,16 @@ const runCat = new Function('module', 'exports', catTranspiled);
 runCat(catModule, catModule.exports);
 const { CATEGORIES, ALL_TOOLS } = catModule.exports;
 
+const NOINDEX_SCRAPER_TRAP_SLUGS = new Set([
+  'unit-converter',
+  'tip-calculator',
+  'age-calculator',
+  'percentage-calculator',
+  'random-number-generator',
+  'lorem-ipsum-generator',
+  'discount-calculator',
+]);
+
 let passed = 0;
 let failed = 0;
 
@@ -50,6 +60,11 @@ if (fs.existsSync(sitemapPath)) {
   // Verify non-canonical routes are excluded
   assert(!sitemapContent.includes('https://swiftkithub.com/popular'), 'sitemap.xml strictly excludes non-canonical /popular route');
   assert(!sitemapContent.includes('https://swiftkithub.com/new'), 'sitemap.xml strictly excludes non-canonical /new route');
+
+  // Verify generic SERP-widget & scraper trap routes are excluded from sitemap (Step 1.3)
+  for (const trapSlug of NOINDEX_SCRAPER_TRAP_SLUGS) {
+    assert(!sitemapContent.includes(`https://swiftkithub.com/${trapSlug}`), `sitemap.xml strictly excludes scraper trap: /${trapSlug}`);
+  }
 
   // Verify priority hierarchy
   assert(sitemapContent.includes('<priority>1.0</priority>'), 'sitemap.xml contains 1.0 priority for root homepage');
@@ -108,6 +123,13 @@ for (const route of ALL_ROUTES) {
     const canon = canonicalMatch[1].trim();
     assert(!canonicalsSeen.has(canon), `Route ${route.path} has UNIQUE canonical URL`);
     canonicalsSeen.add(canon);
+  }
+
+  // Robots meta tag audit (Step 1.3: noindex on scraper traps, index on money pages)
+  if (NOINDEX_SCRAPER_TRAP_SLUGS.has(route.slug)) {
+    assert(html.includes('<meta name="robots" content="noindex, follow"'), `Scraper trap route ${route.path} has noindex, follow meta tag`);
+  } else if (route.slug !== '404') {
+    assert(html.includes('<meta name="robots" content="index, follow'), `Indexable route ${route.path} has index, follow meta tag`);
   }
 
   // H1 audit (single H1 per page)

@@ -91,11 +91,11 @@ export const SkoolVsKajabiPage: React.FC<SkoolVsKajabiPageProps> = ({
   const [activePresetId, setActivePresetId] = useState<string>('growing-100');
   const [memberCount, setMemberCount] = useState<number>(() => {
     const p = initialParams?.get('members');
-    return p !== null ? Math.max(0, parseInt(p, 10) || 50) : 50;
+    return typeof p === 'string' ? Math.max(0, parseInt(p, 10) || 50) : 50;
   });
   const [monthlyPricePerMember, setMonthlyPricePerMember] = useState<number>(() => {
     const p = initialParams?.get('price');
-    return p !== null ? Math.max(0, parseFloat(p) || 49) : 49.00;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 49) : 49.00;
   });
   const [skoolPlan, setSkoolPlan] = useState<'hobby' | 'pro'>(() => {
     const p = initialParams?.get('skoolPlan');

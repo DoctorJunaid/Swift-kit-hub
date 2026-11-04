@@ -123,11 +123,11 @@ export const WhatnotFeeCalculatorPage: React.FC<WhatnotFeeCalculatorPageProps> =
   });
   const [sellingPrice, setSellingPrice] = useState<number>(() => {
     const p = initialParams?.get('price');
-    return p !== null ? Math.max(0, parseFloat(p) || 40) : 40.00;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 40) : 40.00;
   });
   const [itemCogs, setItemCogs] = useState<number>(() => {
     const p = initialParams?.get('cogs');
-    return p !== null ? Math.max(0, parseFloat(p) || 15) : 15.00;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 15) : 15.00;
   });
   const [shippingMode, setShippingMode] = useState<'buyer_paid' | 'seller_subsidized'>(() => {
     const p = initialParams?.get('shipMode');
@@ -135,23 +135,23 @@ export const WhatnotFeeCalculatorPage: React.FC<WhatnotFeeCalculatorPageProps> =
   });
   const [sellerShippingCost, setSellerShippingCost] = useState<number>(() => {
     const p = initialParams?.get('shipCost');
-    return p !== null ? Math.max(0, parseFloat(p) || 0) : 0;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 0) : 0;
   });
   const [giveawaysCount, setGiveawaysCount] = useState<number>(() => {
     const p = initialParams?.get('gives');
-    return p !== null ? Math.max(0, parseInt(p, 10) || 3) : 3;
+    return typeof p === 'string' ? Math.max(0, parseInt(p, 10) || 3) : 3;
   });
   const [giveawayItemCost, setGiveawayItemCost] = useState<number>(() => {
     const p = initialParams?.get('giveItem');
-    return p !== null ? Math.max(0, parseFloat(p) || 5) : 5.00;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 5) : 5.00;
   });
   const [giveawayShippingCost, setGiveawayShippingCost] = useState<number>(() => {
     const p = initialParams?.get('giveShip');
-    return p !== null ? Math.max(0, parseFloat(p) || 4) : 4.00;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 4) : 4.00;
   });
   const [totalLotsSoldInStream, setTotalLotsSoldInStream] = useState<number>(() => {
     const p = initialParams?.get('lots');
-    return p !== null ? Math.max(1, parseInt(p, 10) || 25) : 25;
+    return typeof p === 'string' ? Math.max(1, parseInt(p, 10) || 25) : 25;
   });
 
   const [copiedLink, setCopiedLink] = useState<boolean>(false);

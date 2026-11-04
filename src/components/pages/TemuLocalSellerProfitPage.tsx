@@ -121,19 +121,19 @@ export const TemuLocalSellerProfitPage: React.FC<TemuLocalSellerProfitPageProps>
   });
   const [sellingPrice, setSellingPrice] = useState<number>(() => {
     const p = initialParams?.get('price');
-    return p !== null ? Math.max(0, parseFloat(p) || 22) : 22.00;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 22) : 22.00;
   });
   const [factoryCogs, setFactoryCogs] = useState<number>(() => {
     const p = initialParams?.get('cogs');
-    return p !== null ? Math.max(0, parseFloat(p) || 5) : 5.00;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 5) : 5.00;
   });
   const [bulkFreightPerUnit, setBulkFreightPerUnit] = useState<number>(() => {
     const p = initialParams?.get('freight');
-    return p !== null ? Math.max(0, parseFloat(p) || 1.20) : 1.20;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 1.20) : 1.20;
   });
   const [dutyRatePercent, setDutyRatePercent] = useState<number>(() => {
     const p = initialParams?.get('duty');
-    return p !== null ? Math.max(0, parseFloat(p) || 6.5) : 6.5;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 6.5) : 6.5;
   });
   const [isUkVatRegistered, setIsUkVatRegistered] = useState<boolean>(() => {
     const p = initialParams?.get('vatReg');
@@ -141,15 +141,15 @@ export const TemuLocalSellerProfitPage: React.FC<TemuLocalSellerProfitPageProps>
   });
   const [domesticFulfillmentCost, setDomesticFulfillmentCost] = useState<number>(() => {
     const p = initialParams?.get('fulf');
-    return p !== null ? Math.max(0, parseFloat(p) || 3.50) : 3.50;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 3.50) : 3.50;
   });
   const [temuCommissionPercent, setTemuCommissionPercent] = useState<number>(() => {
     const p = initialParams?.get('comm');
-    return p !== null ? Math.max(0, parseFloat(p) || 5.0) : 5.0;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 5.0) : 5.0;
   });
   const [amazonPriceCeiling, setAmazonPriceCeiling] = useState<number>(() => {
     const p = initialParams?.get('amz');
-    return p !== null ? Math.max(0, parseFloat(p) || 28.00) : 28.00;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 28.00) : 28.00;
   });
 
   const activeSym = region === 'UK' ? '£' : '$';

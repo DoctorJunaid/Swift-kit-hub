@@ -114,35 +114,35 @@ export const TikTokShopSampleRoiPage: React.FC<TikTokShopSampleRoiPageProps> = (
   const [activePresetId, setActivePresetId] = useState<string>('standard-seeding');
   const [samplesSent, setSamplesSent] = useState<number>(() => {
     const p = initialParams?.get('samples');
-    return p !== null ? Math.max(1, parseInt(p, 10) || 100) : 100;
+    return typeof p === 'string' ? Math.max(1, parseInt(p, 10) || 100) : 100;
   });
   const [creatorPostRatePercent, setCreatorPostRatePercent] = useState<number>(() => {
     const p = initialParams?.get('postRate');
-    return p !== null ? Math.max(1, Math.min(100, parseFloat(p) || 40)) : 40;
+    return typeof p === 'string' ? Math.max(1, Math.min(100, parseFloat(p) || 40)) : 40;
   });
   const [sampleUnitCogs, setSampleUnitCogs] = useState<number>(() => {
     const p = initialParams?.get('cogs');
-    return p !== null ? Math.max(0, parseFloat(p) || 0) : 8.00;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 0) : 8.00;
   });
   const [samplePostage, setSamplePostage] = useState<number>(() => {
     const p = initialParams?.get('postage');
-    return p !== null ? Math.max(0, parseFloat(p) || 0) : 4.50;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 0) : 4.50;
   });
   const [retailPrice, setRetailPrice] = useState<number>(() => {
     const p = initialParams?.get('price');
-    return p !== null ? Math.max(0, parseFloat(p) || 0) : 35.00;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 0) : 35.00;
   });
   const [affiliateCommissionPercent, setAffiliateCommissionPercent] = useState<number>(() => {
     const p = initialParams?.get('affiliate');
-    return p !== null ? Math.max(0, parseFloat(p) || 0) : 15.0;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 0) : 15.0;
   });
   const [expectedViewsPerVideo, setExpectedViewsPerVideo] = useState<number>(() => {
     const p = initialParams?.get('views');
-    return p !== null ? Math.max(0, parseInt(p, 10) || 0) : 5000;
+    return typeof p === 'string' ? Math.max(0, parseInt(p, 10) || 0) : 5000;
   });
   const [videoConversionRatePercent, setVideoConversionRatePercent] = useState<number>(() => {
     const p = initialParams?.get('cvr');
-    return p !== null ? Math.max(0, parseFloat(p) || 0) : 0.15;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 0) : 0.15;
   });
 
   const [copiedLink, setCopiedLink] = useState<boolean>(false);

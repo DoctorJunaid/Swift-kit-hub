@@ -7,87 +7,79 @@ interface CategoryHubPageProps {
   category: CategoryDefinition;
 }
 
-// 12 Curated Luxury Gradients for Maximum Visual Contrast and Vibrancy
+// 6 Curated Friendly Pastel Themes directly inspired by tablet squircle card reference
 const TOOL_PALETTES = [
-  // 0. Electric Purple / Violet (Image Compressor)
+  // 0. Soft Butter / Cream Yellow ("Draw landing" in reference)
   {
-    gradient: 'from-[#7c3aed] via-[#6d28d9] to-[#3b0764]',
-    border: 'border-purple-400/30',
-    badgeBg: 'bg-white/20 text-white',
-    glow: 'bg-purple-500/25',
-    kicker: 'COMPRESSION ENGINE',
-  },
-  // 1. Hot Rose / Sunset (Batch Resizer)
-  {
-    gradient: 'from-[#ff5875] via-[#f43f5e] to-[#9f1239]',
-    border: 'border-rose-400/30',
-    badgeBg: 'bg-white/20 text-white',
-    glow: 'bg-rose-500/25',
-    kicker: 'DIMENSION SCALER',
-  },
-  // 2. Vivid Ocean / Sky Blue (JPG to WebP)
-  {
-    gradient: 'from-[#0284c7] via-[#0369a1] to-[#082f49]',
-    border: 'border-sky-400/30',
-    badgeBg: 'bg-white/20 text-white',
-    glow: 'bg-sky-500/25',
-    kicker: 'NEXT-GEN WEBP',
-  },
-  // 3. Royal Indigo / Night (PNG to JPG)
-  {
-    gradient: 'from-[#4f46e5] via-[#4338ca] to-[#1e1b4b]',
-    border: 'border-indigo-400/30',
-    badgeBg: 'bg-white/20 text-white',
-    glow: 'bg-indigo-500/25',
-    kicker: 'ALPHA CONVERTER',
-  },
-  // 4. Matte Black / Slate (was Emerald)
-  {
-    gradient: 'from-[#1B1B1B] via-[#2A2A2A] to-[#141414]',
-    border: 'border-[#3D3D3D]',
-    badgeBg: 'bg-[#3D3D3D] text-[#FFFFFF]',
-    glow: 'bg-white/10',
-    kicker: 'COMPOSITION CROP',
-  },
-  // 5. Rich Fuchsia / Berry (Social Resizer)
-  {
-    gradient: 'from-[#c026d3] via-[#a21caf] to-[#581c87]',
-    border: 'border-fuchsia-400/30',
-    badgeBg: 'bg-white/20 text-white',
-    glow: 'bg-fuchsia-500/25',
-    kicker: 'SOCIAL MULTI-FORMAT',
-  },
-  // 6. Warm Amber / Bronze
-  {
-    gradient: 'from-[#d97706] via-[#b45309] to-[#78350f]',
-    border: 'border-amber-400/30',
-    badgeBg: 'bg-white/20 text-white',
-    glow: 'bg-amber-500/25',
-    kicker: 'PRECISION ENGINE',
-  },
-  // 7. Dark Teal / Mint
-  {
-    gradient: 'from-[#0d9488] via-[#0f766e] to-[#115e59]',
-    border: 'border-teal-400/30',
-    badgeBg: 'bg-white/20 text-white',
-    glow: 'bg-teal-500/25',
-    kicker: 'MEDIA UTILITY',
-  },
-  // 8. Flame Orange
-  {
-    gradient: 'from-[#ea580c] via-[#c2410c] to-[#7c2d12]',
-    border: 'border-orange-400/30',
-    badgeBg: 'bg-white/20 text-white',
-    glow: 'bg-orange-500/25',
-    kicker: 'HIGH SPEED',
-  },
-  // 9. Midnight Cyan / Slate
-  {
-    gradient: 'from-[#1e293b] via-[#0f172a] to-[#020617]',
-    border: 'border-cyan-500/30',
-    badgeBg: 'bg-cyan-500/20 text-cyan-200',
-    glow: 'bg-cyan-500/25',
+    bg: 'bg-[#FEFCE8]',
+    border: 'border-[#FEF08A]',
+    hoverBorder: 'hover:border-[#FDE047]',
+    badgeBg: 'bg-white/90 text-[#854D0E] border border-[#FEF08A]',
+    titleColor: 'text-[#713F12]',
+    descColor: 'text-[#854D0E]/85',
+    pillBtn: 'bg-white text-[#713F12] border border-[#FEF08A] hover:bg-[#FEF9C3]',
+    glow: 'bg-amber-400/15',
     kicker: 'CORE UTILITY',
+  },
+  // 1. Soft Warm Peach / Apricot ("Download app" in reference)
+  {
+    bg: 'bg-[#FFF7ED]',
+    border: 'border-[#FED7AA]',
+    hoverBorder: 'hover:border-[#FDBA74]',
+    badgeBg: 'bg-white/90 text-[#9A3412] border border-[#FED7AA]',
+    titleColor: 'text-[#7C2D12]',
+    descColor: 'text-[#9A3412]/85',
+    pillBtn: 'bg-white text-[#7C2D12] border border-[#FED7AA] hover:bg-[#FFEDD5]',
+    glow: 'bg-orange-400/15',
+    kicker: 'MEDIA ENGINE',
+  },
+  // 2. Soft Blush Rose / Coral Pink ("Write an article" in reference)
+  {
+    bg: 'bg-[#FFF1F2]',
+    border: 'border-[#FECDD3]',
+    hoverBorder: 'hover:border-[#FDA4AF]',
+    badgeBg: 'bg-white/90 text-[#9F1239] border border-[#FECDD3]',
+    titleColor: 'text-[#881337]',
+    descColor: 'text-[#9F1239]/85',
+    pillBtn: 'bg-white text-[#881337] border border-[#FECDD3] hover:bg-[#FFE4E6]',
+    glow: 'bg-rose-400/15',
+    kicker: 'PRECISION SCALER',
+  },
+  // 3. Powder Sky Blue ("Website design" in reference)
+  {
+    bg: 'bg-[#F0F9FF]',
+    border: 'border-[#BAE6FD]',
+    hoverBorder: 'hover:border-[#7DD3FC]',
+    badgeBg: 'bg-white/90 text-[#075985] border border-[#BAE6FD]',
+    titleColor: 'text-[#0C4A6E]',
+    descColor: 'text-[#075985]/85',
+    pillBtn: 'bg-white text-[#0C4A6E] border border-[#BAE6FD] hover:bg-[#E0F2FE]',
+    glow: 'bg-sky-400/15',
+    kicker: 'CONVERSION RUNTIME',
+  },
+  // 4. Soft Lavender / Lilac ("Create user flow" in reference)
+  {
+    bg: 'bg-[#F5F3FF]',
+    border: 'border-[#DDD6FE]',
+    hoverBorder: 'hover:border-[#C4B5FD]',
+    badgeBg: 'bg-white/90 text-[#5B21B6] border border-[#DDD6FE]',
+    titleColor: 'text-[#4C1D95]',
+    descColor: 'text-[#5B21B6]/85',
+    pillBtn: 'bg-white text-[#4C1D95] border border-[#DDD6FE] hover:bg-[#EDE9FE]',
+    glow: 'bg-purple-400/15',
+    kicker: 'WORKSPACE PROTOCOL',
+  },
+  // 5. Fresh Mint / Aqua Teal ("Client meeting" in reference)
+  {
+    bg: 'bg-[#F0FDF4]',
+    border: 'border-[#BBF7D0]',
+    hoverBorder: 'hover:border-[#86EFAC]',
+    badgeBg: 'bg-white/90 text-[#166534] border border-[#BBF7D0]',
+    titleColor: 'text-[#14532D]',
+    descColor: 'text-[#166534]/85',
+    pillBtn: 'bg-white text-[#14532D] border border-[#BBF7D0] hover:bg-[#DCFCE7]',
+    glow: 'bg-emerald-400/15',
+    kicker: 'FINANCIAL AUDITOR',
   },
 ];
 
@@ -1426,30 +1418,30 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
                 <a
                   key={tool.id}
                   href={tool.path}
-                  className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[30px] sm:rounded-[34px] bg-gradient-to-br ${theme.gradient} border ${theme.border} min-h-[440px] sm:min-h-[460px] shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group overflow-hidden text-left cursor-pointer no-underline block`}
+                  className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[28px] sm:rounded-[32px] ${theme.bg} border ${theme.border} ${theme.hoverBorder} min-h-[440px] sm:min-h-[460px] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_36px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 transition-all duration-300 group overflow-hidden text-left cursor-pointer no-underline block`}
                 >
                   <div className={`absolute -top-14 -right-14 w-44 h-44 rounded-full ${theme.glow} blur-2xl pointer-events-none`} />
                   <div className="relative z-10">
                     <div className="flex items-center justify-between mb-3.5">
-                      <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${theme.badgeBg}`}>
+                      <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${theme.badgeBg}`}>
                         {kicker}
                       </span>
                       <div className="flex items-center space-x-2">
-                        <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-[#FFC21A]/20 text-[#FFC21A] border border-[#FFC21A]/35 text-[9px] font-bold">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#FFC21A] animate-pulse" />
+                        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-white/90 border border-emerald-300 text-emerald-800 text-[9px] font-bold shadow-2xs">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                           <span>Live</span>
                         </span>
-                        <span className="text-[11px] font-mono font-bold text-white/50">
+                        <span className="text-[11px] font-mono font-bold text-slate-400">
                           #{String(index + 1).padStart(2, '0')}
                         </span>
                       </div>
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug group-hover:underline">
+                    <h3 className={`text-xl sm:text-2xl font-bold ${theme.titleColor} tracking-tight leading-snug group-hover:underline`}>
                       {tool.name}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-white/80 font-normal leading-relaxed mt-2.5 line-clamp-3">
+                    <p className={`text-xs sm:text-sm ${theme.descColor} font-normal leading-relaxed mt-2.5 line-clamp-3`}>
                       {tool.description}
                     </p>
                   </div>
@@ -1459,7 +1451,7 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
                   </div>
 
                   <div className="relative z-10 pt-2">
-                    <div className="w-full py-3.5 px-6 rounded-full bg-white text-slate-900 group-hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-md group-hover:shadow-lg transition-all duration-200 flex items-center justify-center space-x-2 group-hover:shadow-white/20">
+                    <div className={`w-full py-3.5 px-6 rounded-full font-bold text-xs sm:text-sm shadow-2xs group-hover:shadow-md transition-all duration-200 flex items-center justify-center space-x-2 ${theme.pillBtn}`}>
                       <span>{getToolCtaLabel(tool, category.id)}</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -1488,29 +1480,29 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
               return (
                 <div
                   key={tool.id}
-                  className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[30px] sm:rounded-[34px] bg-gradient-to-br ${theme.gradient} border ${theme.border} min-h-[440px] sm:min-h-[460px] shadow-lg opacity-85 overflow-hidden text-left cursor-default select-none block`}
+                  className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[28px] sm:rounded-[32px] ${theme.bg} border ${theme.border} min-h-[440px] sm:min-h-[460px] shadow-sm opacity-90 overflow-hidden text-left cursor-default select-none block`}
                 >
                   <div className={`absolute -top-14 -right-14 w-44 h-44 rounded-full ${theme.glow} blur-2xl pointer-events-none`} />
                   <div className="relative z-10">
                     <div className="flex items-center justify-between mb-3.5">
-                      <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${theme.badgeBg}`}>
+                      <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${theme.badgeBg}`}>
                         {kicker}
                       </span>
                       <div className="flex items-center space-x-2">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-white/10 text-white/70 text-[9px] font-mono font-semibold uppercase">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-700 text-[9px] font-mono font-semibold uppercase">
                           Coming Soon
                         </span>
-                        <span className="text-[11px] font-mono font-bold text-white/50">
+                        <span className="text-[11px] font-mono font-bold text-slate-400">
                           #{String(index + 1 + liveTools.length).padStart(2, '0')}
                         </span>
                       </div>
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+                    <h3 className={`text-xl sm:text-2xl font-bold ${theme.titleColor} tracking-tight leading-snug`}>
                       {tool.name}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-white/80 font-normal leading-relaxed mt-2.5 line-clamp-3">
+                    <p className={`text-xs sm:text-sm ${theme.descColor} font-normal leading-relaxed mt-2.5 line-clamp-3`}>
                       {tool.description}
                     </p>
                   </div>
@@ -1520,7 +1512,7 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
                   </div>
 
                   <div className="relative z-10 pt-2">
-                    <div className="w-full py-3 px-6 rounded-full bg-black/25 text-white/80 font-mono text-[11px] font-semibold flex items-center justify-center select-none">
+                    <div className="w-full py-3 px-6 rounded-full bg-slate-200/70 border border-slate-300/80 text-slate-600 font-mono text-[11px] font-semibold flex items-center justify-center select-none">
                       <span>Coming Soon • In Development</span>
                     </div>
                   </div>

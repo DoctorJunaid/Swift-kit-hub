@@ -1117,8 +1117,77 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
 
       {/* Tab 3: Wholesale Matrix */}
       {activeTab === 'wholesale' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+        <div className="space-y-6">
+          {/* Unified Retail vs Wholesale Price & Margin Structure Table */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+              <div>
+                <h3 className="font-display font-bold text-base text-[var(--ink)]">
+                  Retail vs. Wholesale Keystone &amp; Distributor Pricing Structure
+                </h3>
+                <p className="text-xs text-[var(--ink-2)] font-sans">
+                  Unified comparison of Distributor (30% margin), Wholesale Keystone (50% margin / 2x cost), and Retail MSRP pricing tiers.
+                </p>
+              </div>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-3)] shrink-0">
+                Factory Cost: {formatCurrency(cost, currencySymbol)}
+              </span>
+            </div>
+
+            <div className="overflow-x-auto border border-[var(--line)] rounded-xl">
+              <table className="w-full text-xs text-left border-collapse font-mono">
+                <thead className="bg-[var(--surface-2)] text-[var(--ink-3)] text-[11px] uppercase tracking-wider border-b border-[var(--line)]">
+                  <tr>
+                    <th className="py-2.5 px-3">Channel Tier</th>
+                    <th className="py-2.5 px-3">Selling Price</th>
+                    <th className="py-2.5 px-3">Gross Margin %</th>
+                    <th className="py-2.5 px-3">Markup %</th>
+                    <th className="py-2.5 px-3">Break-Even ROAS</th>
+                    <th className="py-2.5 px-3">Channel Role</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
+                  {[
+                    {
+                      tier: 'Distributor Tier (30% Margin)',
+                      price: cost / 0.7,
+                      margin: 30.0,
+                      markup: 42.86,
+                      beRoas: '1.43x',
+                      role: 'High-volume regional master distributors',
+                    },
+                    {
+                      tier: 'Wholesale Keystone (50% Margin)',
+                      price: cost * 2,
+                      margin: 50.0,
+                      markup: 100.0,
+                      beRoas: '2.00x',
+                      role: 'Traditional retailer wholesale purchase price',
+                    },
+                    {
+                      tier: 'Direct-to-Consumer / Retail MSRP',
+                      price: metrics.price,
+                      margin: metrics.grossMarginPercent,
+                      markup: metrics.markupPercent,
+                      beRoas: `${metrics.grossProfit > 0 ? (metrics.price / metrics.grossProfit).toFixed(2) : '—'}x`,
+                      role: 'Final consumer sticker price (Shopify, TikTok Shop, Store)',
+                    },
+                  ].map((row, rIdx) => (
+                    <tr key={rIdx} className="hover:bg-[var(--surface-2)] transition-colors">
+                      <td className="py-2.5 px-3 font-bold text-[var(--ink)]">{row.tier}</td>
+                      <td className="py-2.5 px-3 font-bold text-slate-900">{formatCurrency(row.price, currencySymbol)}</td>
+                      <td className="py-2.5 px-3 font-semibold text-emerald-600">{row.margin.toFixed(1)}%</td>
+                      <td className="py-2.5 px-3 font-semibold text-blue-600">{row.markup.toFixed(1)}%</td>
+                      <td className="py-2.5 px-3 font-bold text-amber-600">{row.beRoas}</td>
+                      <td className="py-2.5 px-3 text-[var(--ink-2)] font-sans text-[11px]">{row.role}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between pb-2 border-b border-[var(--line)] pt-3">
             <div>
               <h3 className="font-display font-bold text-base text-[var(--ink)]">Tiered Wholesale &amp; Volume Pricing Matrix</h3>
               <p className="text-xs text-[var(--ink-2)]">Model wholesale bulk discounts, B2B price breaks, and total batch revenue.</p>

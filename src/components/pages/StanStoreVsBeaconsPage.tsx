@@ -92,11 +92,11 @@ export const StanStoreVsBeaconsPage: React.FC<StanStoreVsBeaconsPageProps> = ({
   const [activePresetId, setActivePresetId] = useState<string>('growing-1500');
   const [monthlySalesRevenue, setMonthlySalesRevenue] = useState<number>(() => {
     const p = initialParams?.get('sales');
-    return p !== null ? Math.max(0, parseFloat(p) || 1500) : 1500.00;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 1500) : 1500.00;
   });
   const [averageOrderValue, setAverageOrderValue] = useState<number>(() => {
     const p = initialParams?.get('aov');
-    return p !== null ? Math.max(1.00, parseFloat(p) || 35) : 35.00;
+    return typeof p === 'string' ? Math.max(1.00, parseFloat(p) || 35) : 35.00;
   });
   const [stanTier, setStanTier] = useState<'creator' | 'pro'>(() => {
     const p = initialParams?.get('stan');

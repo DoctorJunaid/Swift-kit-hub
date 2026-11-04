@@ -102,7 +102,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
   const [activePresetId, setActivePresetId] = useState<string>('severe-stockout');
   const [monthlyUnitsSold, setMonthlyUnitsSold] = useState<number>(() => {
     const p = initialParams?.get('units');
-    return p !== null ? Math.max(0, parseInt(p, 10) || 500) : 500;
+    return typeof p === 'string' ? Math.max(0, parseInt(p, 10) || 500) : 500;
   });
   const [sizeTier, setSizeTier] = useState<'small_standard' | 'large_standard_under_3lb' | 'large_standard_over_3lb' | 'large_bulky'>(() => {
     const p = initialParams?.get('tier');
@@ -118,11 +118,11 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
   });
   const [productPrice, setProductPrice] = useState<number>(() => {
     const p = initialParams?.get('price');
-    return p !== null ? Math.max(0, parseFloat(p) || 29.99) : 29.99;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 29.99) : 29.99;
   });
   const [standardFbaFee, setStandardFbaFee] = useState<number>(() => {
     const p = initialParams?.get('fba');
-    return p !== null ? Math.max(0, parseFloat(p) || 3.75) : 3.75;
+    return typeof p === 'string' ? Math.max(0, parseFloat(p) || 3.75) : 3.75;
   });
 
   const [copiedLink, setCopiedLink] = useState<boolean>(false);

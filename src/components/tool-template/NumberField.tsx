@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Plus, Minus } from 'lucide-react';
 
-interface NumberFieldProps {
+export interface NumberFieldProps {
   id?: string;
   label: string;
   value: number;
@@ -12,6 +12,7 @@ interface NumberFieldProps {
   min?: number;
   max?: number;
   helpText?: string;
+  helperText?: string;
   className?: string;
 }
 
@@ -26,8 +27,10 @@ export const NumberField: React.FC<NumberFieldProps> = ({
   min = 0,
   max = 1000000,
   helpText,
+  helperText,
   className = '',
 }) => {
+  const displayHelpText = helpText || helperText;
   const inputId = id || label.toLowerCase().replace(/[^a-z0-9]/g, '-');
   const [text, setText] = useState<string>(() => (value !== undefined && !isNaN(value) ? value.toString() : '0'));
   const [isFocused, setIsFocused] = useState<boolean>(false);
@@ -171,9 +174,9 @@ export const NumberField: React.FC<NumberFieldProps> = ({
         </div>
       </div>
 
-      {helpText && (
+      {displayHelpText && (
         <span className="font-mono text-[10px] text-[var(--ink-3)] mt-0.5 truncate block">
-          {helpText}
+          {displayHelpText}
         </span>
       )}
     </div>

@@ -7501,8 +7501,8 @@ export const ALL_ROUTES = [
   {
     "slug": "utm-link-builder",
     "path": "/utm-link-builder",
-    "title": "UTM Builder • Instant Tracking Link Maker • No Ads",
-    "metaDescription": "Generate clean UTM tracking links for Google Ads, Meta, TikTok & email campaigns in seconds. Includes live URL preview with zero ads and no registration.",
+    "title": "Free UTM Link Builder & Bulk GA4 URL Generator | SwiftKitHub",
+    "metaDescription": "Generate clean UTM tracking links for Google Ads, Meta, TikTok & email campaigns in seconds. Includes bulk CSV mode, GA4 grouping validator, and zero ads.",
     "h1": "UTM Campaign Link Builder — Clean URL Tracking Generator",
     "subtitle": "Build consistent, standard Google Analytics 4 (GA4) campaign tracking links. Automatically sanitize spaces, encode parameters, and preview tracking URLs instantly.",
     "targetKeyword": "utm link builder online free campaign url generator ga4",

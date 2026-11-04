@@ -316,7 +316,7 @@ export const PdfRedactionSanitizerPage: React.FC<PdfRedactionSanitizerPageProps>
 
     const bytes = await pdfDoc.save();
     setPdfBytes(bytes);
-    setPdfFile(new File([bytes], 'Confidential_Settlement_Sample.pdf', { type: 'application/pdf' }));
+    setPdfFile(new File([bytes as any], 'Confidential_Settlement_Sample.pdf', { type: 'application/pdf' }));
     await inspectAndLoadPdf(bytes);
 
     // Pre-populate sample redaction over the SSN and Bank Account
@@ -405,7 +405,7 @@ export const PdfRedactionSanitizerPage: React.FC<PdfRedactionSanitizerPageProps>
       cleanDoc.setCreator('');
 
       const cleanBytes = await cleanDoc.save();
-      const cleanBlob = new Blob([cleanBytes], { type: 'application/pdf' });
+      const cleanBlob = new Blob([cleanBytes as any], { type: 'application/pdf' });
       const cleanUrl = URL.createObjectURL(cleanBlob);
 
       setSanitizedPdfUrl(cleanUrl);

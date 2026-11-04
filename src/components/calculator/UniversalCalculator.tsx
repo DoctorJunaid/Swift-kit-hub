@@ -927,7 +927,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
                   You surrender <span className="text-[#F04438]">{formatCurrency(outputs.totalPlatformFees * 6000, currencySymbol)}</span>/yr to platform &amp; gateway cuts
                 </div>
                 <p className="text-xs text-slate-600 mt-0.5 leading-snug">
-                  Every order loses <strong>{formatCurrency(outputs.totalPlatformFees, currencySymbol)}</strong> ({formatPercent(outputs.totalFeesPercent)} of revenue). Raising AOV with product bundles recaptures this margin directly into net profit.
+                  Every order loses <strong>{formatCurrency(outputs.totalPlatformFees, currencySymbol)}</strong> ({formatPercent(outputs.effectiveTakeRatePercent)} of revenue). Raising AOV with product bundles recaptures this margin directly into net profit.
                 </p>
               </div>
             </div>
