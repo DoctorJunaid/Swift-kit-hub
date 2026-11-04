@@ -91,6 +91,9 @@ const canonicalsSeen = new Set();
 
 for (const route of ALL_ROUTES) {
   const isHome = route.slug === '';
+  const expectedPath = isHome ? '/' : `/${route.slug}`;
+  assert(route.path === expectedPath, `Route ${route.slug || 'home'} has synchronized path (${route.path} === ${expectedPath})`);
+
   const filePath = isHome ? path.resolve(distDir, 'index.html') : path.resolve(distDir, `${route.slug}.html`);
 
   assert(fs.existsSync(filePath), `HTML file exists for route: ${route.path} (${path.basename(filePath)})`);

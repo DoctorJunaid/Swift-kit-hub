@@ -1,7 +1,8 @@
 export interface ProgrammaticRouteConfig {
   slug: string;
   path: string;
-  vertical: 'utm' | 'tariff' | 'aspect-ratio' | 'payment-fees';
+  legacyAliasPath?: string;
+  vertical: 'utm' | 'tariff' | 'aspect-ratio' | 'payment-fees' | 'roas' | 'uk-vat' | 'pricing' | 'creator-metrics';
   categorySlug: string;
   categoryName: string;
   title: string;
@@ -41,7 +42,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   // =========================================================================
   {
     slug: 'google-ads-valuetrack-generator',
-    path: '/utm-link-builder/google-ads-valuetrack-generator',
+    path: '/google-ads-valuetrack-generator',
+    legacyAliasPath: '/utm-link-builder/google-ads-valuetrack-generator',
     vertical: 'utm',
     categorySlug: 'seo-website-tools',
     categoryName: 'SEO & Website Tools',
@@ -131,7 +133,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   },
   {
     slug: 'meta-facebook-instagram-ads',
-    path: '/utm-link-builder/meta-facebook-instagram-ads',
+    path: '/meta-facebook-instagram-ads',
+    legacyAliasPath: '/utm-link-builder/meta-facebook-instagram-ads',
     vertical: 'utm',
     categorySlug: 'seo-website-tools',
     categoryName: 'SEO & Website Tools',
@@ -221,7 +224,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   },
   {
     slug: 'google-business-profile-gmb',
-    path: '/utm-link-builder/google-business-profile-gmb',
+    path: '/google-business-profile-gmb',
+    legacyAliasPath: '/utm-link-builder/google-business-profile-gmb',
     vertical: 'utm',
     categorySlug: 'seo-website-tools',
     categoryName: 'SEO & Website Tools',
@@ -304,7 +308,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   },
   {
     slug: 'tiktok-ads-dynamic-macros',
-    path: '/utm-link-builder/tiktok-ads-dynamic-macros',
+    path: '/tiktok-ads-dynamic-macros',
+    legacyAliasPath: '/utm-link-builder/tiktok-ads-dynamic-macros',
     vertical: 'utm',
     categorySlug: 'seo-website-tools',
     categoryName: 'SEO & Website Tools',
@@ -381,7 +386,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   },
   {
     slug: 'email-newsletter-klaviyo-ga4',
-    path: '/utm-link-builder/email-newsletter-klaviyo-ga4',
+    path: '/email-newsletter-klaviyo-ga4',
+    legacyAliasPath: '/utm-link-builder/email-newsletter-klaviyo-ga4',
     vertical: 'utm',
     categorySlug: 'seo-website-tools',
     categoryName: 'SEO & Website Tools',
@@ -468,7 +474,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   // =========================================================================
   {
     slug: 'china-vs-vietnam-electronics-hts-84-85',
-    path: '/tariff-calculator/china-vs-vietnam-electronics-hts-84-85',
+    path: '/china-vs-vietnam-electronics-hts-84-85',
+    legacyAliasPath: '/tariff-calculator/china-vs-vietnam-electronics-hts-84-85',
     vertical: 'tariff',
     categorySlug: 'ecommerce-shopify-calculators',
     categoryName: 'E-Commerce & Shopify Calculators',
@@ -554,7 +561,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   },
   {
     slug: 'us-cbp-de-minimis-800-suspension-calculator',
-    path: '/tariff-calculator/us-cbp-de-minimis-800-suspension-calculator',
+    path: '/us-cbp-de-minimis-800-suspension-calculator',
+    legacyAliasPath: '/tariff-calculator/us-cbp-de-minimis-800-suspension-calculator',
     vertical: 'tariff',
     categorySlug: 'ecommerce-shopify-calculators',
     categoryName: 'E-Commerce & Shopify Calculators',
@@ -638,7 +646,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   },
   {
     slug: 'eu-3-euro-low-value-parcel-duty-ioss',
-    path: '/tariff-calculator/eu-3-euro-low-value-parcel-duty-ioss',
+    path: '/eu-3-euro-low-value-parcel-duty-ioss',
+    legacyAliasPath: '/tariff-calculator/eu-3-euro-low-value-parcel-duty-ioss',
     vertical: 'tariff',
     categorySlug: 'ecommerce-shopify-calculators',
     categoryName: 'E-Commerce & Shopify Calculators',
@@ -719,7 +728,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   },
   {
     slug: 'apparel-textiles-hts-61-62-landed-cost',
-    path: '/tariff-calculator/apparel-textiles-hts-61-62-landed-cost',
+    path: '/apparel-textiles-hts-61-62-landed-cost',
+    legacyAliasPath: '/tariff-calculator/apparel-textiles-hts-61-62-landed-cost',
     vertical: 'tariff',
     categorySlug: 'ecommerce-shopify-calculators',
     categoryName: 'E-Commerce & Shopify Calculators',
@@ -808,7 +818,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   // =========================================================================
   {
     slug: '4-3-to-16-9-converter',
-    path: '/aspect-ratio-calculator/4-3-to-16-9-converter',
+    path: '/4-3-to-16-9-converter',
+    legacyAliasPath: '/aspect-ratio-calculator/4-3-to-16-9-converter',
     vertical: 'aspect-ratio',
     categorySlug: 'social-media-utilities',
     categoryName: 'Social Media Utilities',
@@ -888,7 +899,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   },
   {
     slug: '16-9-to-9-16-vertical-video-crop',
-    path: '/aspect-ratio-calculator/16-9-to-9-16-vertical-video-crop',
+    path: '/16-9-to-9-16-vertical-video-crop',
+    legacyAliasPath: '/aspect-ratio-calculator/16-9-to-9-16-vertical-video-crop',
     vertical: 'aspect-ratio',
     categorySlug: 'social-media-utilities',
     categoryName: 'Social Media Utilities',
@@ -967,7 +979,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   },
   {
     slug: '16-9-resolution-table-4k-1080p-720p',
-    path: '/aspect-ratio-calculator/16-9-resolution-table-4k-1080p-720p',
+    path: '/16-9-resolution-table-4k-1080p-720p',
+    legacyAliasPath: '/aspect-ratio-calculator/16-9-resolution-table-4k-1080p-720p',
     vertical: 'aspect-ratio',
     categorySlug: 'social-media-utilities',
     categoryName: 'Social Media Utilities',
@@ -1047,7 +1060,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   // =========================================================================
   {
     slug: 'reverse-stripe-fee-invoice-calculator',
-    path: '/payment-fees/reverse-stripe-fee-invoice-calculator',
+    path: '/reverse-stripe-fee-invoice-calculator',
+    legacyAliasPath: '/payment-fees/reverse-stripe-fee-invoice-calculator',
     vertical: 'payment-fees',
     categorySlug: 'ecommerce-shopify-calculators',
     categoryName: 'E-Commerce & Shopify Calculators',
@@ -1128,7 +1142,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   },
   {
     slug: 'stripe-vs-lemon-squeezy-vs-polar-mor',
-    path: '/payment-fees/stripe-vs-lemon-squeezy-vs-polar-mor',
+    path: '/stripe-vs-lemon-squeezy-vs-polar-mor',
+    legacyAliasPath: '/payment-fees/stripe-vs-lemon-squeezy-vs-polar-mor',
     vertical: 'payment-fees',
     categorySlug: 'ecommerce-shopify-calculators',
     categoryName: 'E-Commerce & Shopify Calculators',
@@ -1208,7 +1223,8 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
   },
   {
     slug: 'paypal-business-international-fee-calculator',
-    path: '/payment-fees/paypal-business-international-fee-calculator',
+    path: '/paypal-business-international-fee-calculator',
+    legacyAliasPath: '/payment-fees/paypal-business-international-fee-calculator',
     vertical: 'payment-fees',
     categorySlug: 'ecommerce-shopify-calculators',
     categoryName: 'E-Commerce & Shopify Calculators',
@@ -1294,4 +1310,610 @@ export const PROGRAMMATIC_ROUTES: ProgrammaticRouteConfig[] = [
     ],
     relatedSlugs: ['paypal-fee-calculator', 'stripe-fee-calculator', 'compare-platform-fees', 'product-margin-calculator'],
   },
+
+  // =========================================================================
+  // VERTICAL E: WAVE 2 GSC-DRIVEN LONG-TAIL ROUTES
+  // =========================================================================
+  {
+    slug: 'dropshipping-break-even-roas-calculator',
+    path: '/dropshipping-break-even-roas-calculator',
+    vertical: 'roas',
+    categorySlug: 'marketing-advertising-calculators',
+    categoryName: 'Marketing & Advertising Calculators',
+    title: 'Dropshipping Break-Even ROAS Calculator • BEROAS Floor Formula',
+    metaDescription: 'Calculate true dropshipping break-even ROAS (BEROAS) after AliExpress/CJ supplier COGS, ePacket shipping, gateway cuts, and refund drag. 100% free with 0 ads.',
+    h1: 'Dropshipping Break-Even ROAS Calculator (BEROAS)',
+    subtitle: 'Determine the exact minimum ROAS multiplier needed to break even on dropshipping paid ad campaigns after product cost, overseas shipping, payment processing, and return allowance.',
+    presetData: {
+      productPrice: 45.00,
+      supplierCogs: 14.00,
+      shippingCost: 6.50,
+      gatewayFeePercent: 2.9,
+      gatewayFixedFee: 0.30,
+      refundRatePercent: 5.0,
+      currentAdCpa: 15.00,
+    },
+    formulaBreakdown: [
+      {
+        title: 'Total Landed Non-Ad Cost',
+        symbol: 'COST_DROPSHIP',
+        formula: 'Supplier COGS + Overseas Shipping + Gateway Fee + (Revenue × Refund Drag %)',
+        explanation: 'In overseas dropshipping, refund drag and payment gateway cuts must be amortized against successful orders before determining advertising contribution.',
+      },
+      {
+        title: 'Break-Even ROAS (BEROAS)',
+        symbol: 'BEROAS',
+        formula: 'Retail Selling Price ÷ Net Contribution Margin Before Ads',
+        explanation: 'The operational floor multiplier. Running campaigns below this figure results in cash-flow deficits on every delivered parcel.',
+      },
+      {
+        title: 'Max Allowable CPA Floor',
+        symbol: 'CPA_MAX',
+        formula: 'Retail Selling Price - Total Non-Ad Landed Cost',
+        explanation: 'The absolute ceiling for customer acquisition cost on Meta, TikTok, or Google Ads before the campaign enters operating losses.',
+      },
+    ],
+    workedExample: {
+      scenarioTitle: 'AliExpress Direct-to-Consumer Beauty Dropshipping Order',
+      narrativeSteps: [
+        {
+          stepNumber: 1,
+          label: 'Collect Retail Price & Overseas COGS',
+          calculation: 'Retail Price = $45.00, Landed Product COGS = $14.00',
+          result: 'Starting gross inventory baseline',
+        },
+        {
+          stepNumber: 2,
+          label: 'Account for Express Air Parcel Shipping',
+          calculation: 'YunExpress / CJ Packet = $6.50',
+          result: 'Landed fulfillment expense',
+        },
+        {
+          stepNumber: 3,
+          label: 'Calculate Gateway Cut & Return Drag',
+          calculation: '(45 × 2.9% + $0.30) + (45 × 5.0% return rate) = $1.61 + $2.25',
+          result: '$3.86 in transaction and customer dispute drag',
+        },
+        {
+          stepNumber: 4,
+          label: 'Compute Break-Even ROAS Floor',
+          calculation: '$45.00 ÷ ($45.00 - 14.00 - 6.50 - 3.86) = $45.00 ÷ $20.64',
+          result: '2.18x BEROAS Floor ($20.64 Max CPA)',
+        },
+      ],
+    },
+    benchmarkTable: {
+      headers: ['Dropshipping Category', 'Typical COGS %', 'Refund Drag %', 'Average BEROAS Floor', 'Target Scaling ROAS'],
+      rows: [
+        ['Consumer Electronics / Gadgets', '35% - 42%', '6.0% - 8.5%', '2.40x - 2.85x', '3.40x+'],
+        ['Beauty & Personal Care', '22% - 28%', '3.5% - 5.0%', '1.85x - 2.20x', '2.75x+'],
+        ['Apparel & Footwear (High Sizing Returns)', '30% - 38%', '10.0% - 15.0%', '2.65x - 3.20x', '3.80x+'],
+        ['Home Goods & Kitchen Organizers', '25% - 32%', '4.0% - 5.5%', '2.05x - 2.35x', '2.90x+'],
+        ['Jewelry & Lightweight Accessories', '15% - 20%', '2.5% - 4.0%', '1.55x - 1.80x', '2.40x+'],
+      ],
+    },
+    faqs: [
+      {
+        question: 'What is the difference between Break-Even ROAS and Target ROAS in dropshipping?',
+        answer: 'Break-Even ROAS (BEROAS) represents the exact mathematical point where advertising revenue equals total costs with exactly $0.00 net profit. Target ROAS builds in your required commercial net profit margin (e.g. 15% to 25%) to ensure your dropshipping store remains cash-flow positive after scaling ad spend.',
+      },
+      {
+        question: 'Why do dropshipping stores fail when scaling at 2.0x ROAS?',
+        answer: 'A 2.0x ROAS means advertising consumed 50% of revenue. If product supplier cost is 30%, international air shipping is 12%, payment processing is 3.5%, and customer returns consume 5%, total operating expenses reach 100.5% of revenue, producing a net loss on every order despite a seemingly positive ad manager ROAS.',
+      },
+      {
+        question: 'How does return rate affect dropshipping break-even ROAS?',
+        answer: 'Because returning items back to overseas supplier warehouses is often economically unfeasible, customer refunds typically result in a 100% loss of both COGS and outbound shipping. A 5% refund drag requires increasing your break-even ROAS by approximately 0.15x to 0.25x across the board.',
+      },
+      {
+        question: 'What payment processor fees should be included in BEROAS calculations?',
+        answer: 'Standard domestic card processing is 2.9% + $0.30, but cross-border cards frequently incur an additional 1.0% to 1.5% international fee, plus a 1% to 2% currency conversion spread if selling in foreign denominations.',
+      },
+      {
+        question: 'Can I use this calculator for TikTok Shop dropshipping?',
+        answer: 'Yes. Simply adjust the platform fee to 6.0% (standard TikTok Shop US merchant fee) or 9.0% (TikTok Shop UK) and enter your agreed creator affiliate commission percentage.',
+      },
+    ],
+    relatedSlugs: ['break-even-roas-calculator', 'roas-calculator', 'dropshipping-profit-calculator', 'cpm-cpc-ctr-calculator', 'meta-ads-profit-calculator'],
+  },
+  {
+    slug: 'target-roas-poas-bid-calculator',
+    path: '/target-roas-poas-bid-calculator',
+    vertical: 'roas',
+    categorySlug: 'marketing-advertising-calculators',
+    categoryName: 'Marketing & Advertising Calculators',
+    title: 'Target ROAS & POAS Bid Calculator • Ad Profit Ceiling Formula',
+    metaDescription: 'Calculate required Meta & Google Ads Target ROAS bid caps to guarantee a 20% or 30% net profit margin. Reconcile POAS (Profit On Ad Spend) with zero ads.',
+    h1: 'Target ROAS & POAS Profit Bid Calculator',
+    subtitle: 'Convert desired business net profit margins into exact Google Ads Target ROAS bid limits, Meta target cost floors, and true Profit On Ad Spend (POAS) thresholds.',
+    presetData: {
+      targetAov: 75.00,
+      cogs: 18.00,
+      operatingExpensesPerOrder: 7.50,
+      targetNetMarginPct: 20.0,
+      adSpendPerOrder: 22.00,
+    },
+    formulaBreakdown: [
+      {
+        title: 'Target Net Profit Reservation',
+        symbol: 'PROFIT_TARGET',
+        formula: 'Target AOV × (Target Net Margin % ÷ 100)',
+        explanation: 'Locks in your required bottom-line profit before calculating allowable paid media acquisition budget.',
+      },
+      {
+        title: 'Target ROAS (tROAS) Bid Cap',
+        symbol: 'tROAS',
+        formula: 'Target AOV ÷ (Target AOV - COGS - Operating Expenses - Target Profit)',
+        explanation: 'The minimum return on ad spend you must input into Google Performance Max or Meta Cost Cap bidding to hit your profit goal.',
+      },
+      {
+        title: 'Profit On Ad Spend (POAS)',
+        symbol: 'POAS',
+        formula: 'Gross Profit Dollars Before Ads ÷ Total Ad Spend Dollars',
+        explanation: 'Unlike ROAS, POAS reflects true gross dollar contribution generated per dollar invested in paid media. A POAS above 1.0x indicates cash-accretive scaling.',
+      },
+    ],
+    workedExample: {
+      scenarioTitle: 'E-Commerce Brand Setting Google PMax Target ROAS for 20% Net Margin',
+      narrativeSteps: [
+        {
+          stepNumber: 1,
+          label: 'Establish Order Economics',
+          calculation: 'AOV = $75.00, Landed COGS = $18.00, Variable Logistics & Gateway = $7.50',
+          result: 'Gross contribution before ads = $49.50',
+        },
+        {
+          stepNumber: 2,
+          label: 'Reserve 20% Target Profit',
+          calculation: '$75.00 × 20% = $15.00 net profit per order',
+          result: 'Mandatory bottom-line profit allocation',
+        },
+        {
+          stepNumber: 3,
+          label: 'Derive Maximum Allowable Ad Spend',
+          calculation: '$49.50 Gross Profit - $15.00 Target Profit = $34.50 Max CPA',
+          result: 'Maximum ad acquisition cost',
+        },
+        {
+          stepNumber: 4,
+          label: 'Calculate Target ROAS Bid Multiplier',
+          calculation: '$75.00 ÷ $34.50 = 2.17x Target ROAS',
+          result: 'Input 217% tROAS into Google Ads / Meta Bidding',
+        },
+      ],
+    },
+    benchmarkTable: {
+      headers: ['Target Net Margin', 'Allowable Ad Spend %', 'Required Target ROAS (40% COGS)', 'Required Target ROAS (25% COGS)', 'POAS Threshold'],
+      rows: [
+        ['10% Net Margin', '45% of Revenue', '2.22x tROAS', '1.67x tROAS', '1.30x POAS'],
+        ['15% Net Margin', '40% of Revenue', '2.50x tROAS', '1.82x tROAS', '1.45x POAS'],
+        ['20% Net Margin', '35% of Revenue', '2.86x tROAS', '2.00x tROAS', '1.65x POAS'],
+        ['25% Net Margin', '30% of Revenue', '3.33x tROAS', '2.22x tROAS', '1.90x POAS'],
+        ['30% Net Margin', '25% of Revenue', '4.00x tROAS', '2.50x tROAS', '2.25x POAS'],
+      ],
+    },
+    faqs: [
+      {
+        question: 'Why is POAS superior to ROAS for paid media scaling?',
+        answer: 'ROAS (Revenue ÷ Ad Spend) creates illusions of profitability when scaling products with different gross margins. POAS (Gross Profit ÷ Ad Spend) tracks true cash generated. If POAS is 1.40x, every $1.00 spent on ads generated $1.40 in gross profit after product costs, ensuring cash accumulation.',
+      },
+      {
+        question: 'How do I translate Target ROAS into Google Ads smart bidding?',
+        answer: 'In Google Ads campaigns utilizing Target ROAS bidding, convert the decimal multiplier to a percentage. For example, a 2.17x target multiplier is entered as 217% in the campaign bid settings.',
+      },
+      {
+        question: 'What happens if our actual ROAS matches our Target ROAS exactly?',
+        answer: 'If your actual ad campaign delivers exactly at your Target ROAS threshold, your business realizes its intended target net profit margin percentage (e.g. 20%) on every order.',
+      },
+      {
+        question: 'How should agency fees be factored into Target ROAS?',
+        answer: 'Add agency retainers or percentage-of-ad-spend commissions into the operating expenses per order field to ensure that client net margins are protected after agency management cuts.',
+      },
+      {
+        question: 'Can Target ROAS be set uniformly across all product catalogs?',
+        answer: 'No. High-margin SKUs (e.g. 80% gross margin) can scale aggressively at a lower Target ROAS (e.g. 1.8x), while lower-margin items (40% gross margin) require higher targets (2.8x+) to avoid operating deficits.',
+      },
+    ],
+    relatedSlugs: ['break-even-roas-calculator', 'roas-calculator', 'ad-budget-conversion-forecast', 'ltv-cac-ratio-calculator', 'meta-ads-profit-calculator'],
+  },
+  {
+    slug: 'tiktok-shop-uk-vat-profit-calculator',
+    path: '/tiktok-shop-uk-vat-profit-calculator',
+    vertical: 'uk-vat',
+    categorySlug: 'ecommerce-shopify-calculators',
+    categoryName: 'E-Commerce & Shopify Calculators',
+    title: 'TikTok Shop UK VAT & Profit Calculator • 2026 Seller Payout Math',
+    metaDescription: 'Calculate 2026 TikTok Shop UK seller profits after 20% standard VAT, 9% referral commissions, affiliate creator cuts, and FBT logistics. Free with zero ads.',
+    h1: 'TikTok Shop UK VAT & Net Payout Calculator',
+    subtitle: 'Reconcile UK HMRC 20% standard VAT obligations, TikTok Shop UK 9% referral fees, affiliate cuts, and FBT shipping to model true take-home GBP seller profits.',
+    presetData: {
+      retailPriceIncVat: 36.00,
+      landedCostExVat: 9.50,
+      fbtShippingExVat: 2.50,
+      isVatRegistered: true,
+      referralFeePct: 9.0,
+      affiliateCommissionPct: 10.0,
+    },
+    formulaBreakdown: [
+      {
+        title: 'UK 20% Standard Output VAT Extraction',
+        symbol: 'VAT_OUTPUT',
+        formula: 'Retail Price Inc VAT - (Retail Price Inc VAT ÷ 1.20)',
+        explanation: 'HMRC standard-rated VAT requires extracting 1/6th of total retail checkout value for VAT-registered merchants.',
+      },
+      {
+        title: 'TikTok UK Marketplace Cut',
+        symbol: 'FEES_TTS_UK',
+        formula: 'Gross Checkout Price × (Referral Fee % + Affiliate Commission %)',
+        explanation: 'TikTok Shop UK computes marketplace commissions on the total customer gross order value including tax.',
+      },
+      {
+        title: 'Net Payout Profit',
+        symbol: 'PROFIT_NET_GBP',
+        formula: 'Net Revenue Ex VAT - Landed Product COGS - FBT Fulfillment - TikTok Marketplace Fees',
+        explanation: 'The actual GBP cash deposited into your UK bank account after tax obligations and platform deductions.',
+      },
+    ],
+    workedExample: {
+      scenarioTitle: 'UK Merchant Selling £36.00 Trending Skincare Bundle',
+      narrativeSteps: [
+        {
+          stepNumber: 1,
+          label: 'Extract Standard 20% UK Output VAT',
+          calculation: '£36.00 ÷ 1.20 = £30.00 Net Revenue (Output VAT = £6.00)',
+          result: 'HMRC tax reserve segregated',
+        },
+        {
+          stepNumber: 2,
+          label: 'Compute TikTok Shop UK Marketplace Commissions',
+          calculation: '9% Referral (£3.24) + 10% Creator Affiliate (£3.60) = £6.84',
+          result: 'Combined TikTok platform deductions',
+        },
+        {
+          stepNumber: 3,
+          label: 'Deduct Landed Inventory & UK FBT Warehouse Logistics',
+          calculation: '£9.50 Landed COGS + £2.50 FBT Shipping = £12.00',
+          result: 'Landed product and domestic fulfillment cost',
+        },
+        {
+          stepNumber: 4,
+          label: 'Determine Net Take-Home Merchant Profit',
+          calculation: '£30.00 Net Ex VAT - £12.00 Costs - £6.84 Fees = £11.16',
+          result: '£11.16 Net Profit (31.00% Net Margin on £36 checkout)',
+        },
+      ],
+    },
+    benchmarkTable: {
+      headers: ['Order Checkout Tier (GBP)', '20% Output VAT', 'TikTok 9% Fee', '10% Affiliate', 'Average Net Margin Range'],
+      rows: [
+        ['£15.00 Low-AOV Impulse Item', '£2.50', '£1.35', '£1.50', '18% - 25%'],
+        ['£30.00 Standard Beauty / Apparel', '£5.00', '£2.70', '£3.00', '28% - 35%'],
+        ['£50.00 Bundled Multi-Pack', '£8.33', '£4.50', '£5.00', '32% - 40%'],
+        ['£85.00 High-Ticket Electronics', '£14.17', '£7.65', '£8.50', '22% - 30%'],
+        ['£120.00 Premium Luxury Kit', '£20.00', '£10.80', '£12.00', '25% - 34%'],
+      ],
+    },
+    faqs: [
+      {
+        question: 'Does TikTok Shop UK charge referral fees on the VAT amount?',
+        answer: 'Yes. TikTok Shop UK referral fees (standard 9% rate for mature categories) are calculated on the gross customer checkout total, which includes 20% UK VAT and customer-paid shipping charges.',
+      },
+      {
+        question: 'What is the difference for non-VAT registered UK sellers under the £90,000 threshold?',
+        answer: 'Sellers below the UK VAT threshold (£90,000 turnover) do not remit 20% output VAT to HMRC, increasing their immediate retained margin. However, they cannot reclaim input VAT paid on inventory manufacturing and UK shipping services.',
+      },
+      {
+        question: 'How does Fulfilled by TikTok (FBT) billing operate in the UK?',
+        answer: 'FBT charges pick-and-pack fulfillment fees typically ranging from £1.80 to £3.50 depending on parcel weight and dimensions, with standard 48-hour tracked domestic delivery across mainland Britain.',
+      },
+      {
+        question: 'Are creator affiliate commissions subject to VAT?',
+        answer: 'Affiliate commissions are paid from gross order proceeds. If the creator is UK VAT registered, reverse charge or standard B2B VAT invoicing rules may apply depending on your corporate tax classification.',
+      },
+      {
+        question: 'How do UK shipping subsidies affect final payouts?',
+        answer: 'When TikTok funds free shipping promotions for UK buyers, the platform reimburses the courier cost directly to the seller account, ensuring gross seller payouts remain unaffected by consumer freight discounts.',
+      },
+    ],
+    relatedSlugs: ['tiktok-shop-fee-calculator-uk', 'tiktok-shop-fee-calculator-us', 'shopify-fee-calculator', 'product-margin-calculator', 'compare-platform-fees'],
+  },
+  {
+    slug: 'dropshipping-selling-price-markup-calculator',
+    path: '/dropshipping-selling-price-markup-calculator',
+    vertical: 'pricing',
+    categorySlug: 'ecommerce-shopify-calculators',
+    categoryName: 'E-Commerce & Shopify Calculators',
+    title: 'Dropshipping Selling Price & Markup Calculator • Retail Anchor Math',
+    metaDescription: 'Calculate optimal dropshipping retail prices, compare-at anchor discounts, and markup multipliers from landed supplier cost, ad CPA, and target net profit margin.',
+    h1: 'Dropshipping Selling Price & Markup Calculator',
+    subtitle: 'Solve backwards from your supplier landed cost, expected customer acquisition cost (CPA), and target net margin to generate optimal retail and perceived anchor prices.',
+    presetData: {
+      supplierLandedCost: 12.50,
+      desiredNetMarginPct: 25.0,
+      expectedAdCpa: 18.00,
+      platformFeePct: 2.9,
+      platformFixedFee: 0.30,
+    },
+    formulaBreakdown: [
+      {
+        title: 'Reverse Margin Price Solver',
+        symbol: 'PRICE_TARGET',
+        formula: '(Supplier COGS + Ad CPA + Gateway Fixed) ÷ (1 - (Target Net Margin % + Gateway %) ÷ 100)',
+        explanation: 'Solves for the exact selling price required to deliver your target net profit percentage after accounting for gateway percentage drag.',
+      },
+      {
+        title: 'Perceived Anchor (Compare-At) Price',
+        symbol: 'PRICE_ANCHOR',
+        formula: 'Target Selling Price × 1.60',
+        explanation: 'Generates a realistic 37.5% psychological discount anchor for product page conversion rate optimization.',
+      },
+      {
+        title: 'Markup Multiple',
+        symbol: 'MARKUP_MULT',
+        formula: 'Target Selling Price ÷ Supplier Landed Cost',
+        explanation: 'The ratio of retail price to inventory cost. Healthy dropshipping models typically require a 3.0x to 4.5x multiple to absorb paid acquisition.',
+      },
+    ],
+    workedExample: {
+      scenarioTitle: 'Pricing a $12.50 Landed Viral Home Accessory for 25% Net Margin',
+      narrativeSteps: [
+        {
+          stepNumber: 1,
+          label: 'Aggregate Direct Unit Costs',
+          calculation: '$12.50 Landed COGS + $18.00 Expected Meta CPA + $0.30 Gateway Fixed = $30.80',
+          result: 'Combined fixed unit outlay',
+        },
+        {
+          stepNumber: 2,
+          label: 'Calculate Retained Margin Denominator',
+          calculation: '1.00 - (25% Net Margin + 2.9% Gateway Fee) = 0.721',
+          result: '72.1% net retention ratio',
+        },
+        {
+          stepNumber: 3,
+          label: 'Solve Target Retail Selling Price',
+          calculation: '$30.80 ÷ 0.721 = $42.72 (Round to $42.99 consumer price)',
+          result: '$42.72 Target Selling Price (3.42x Markup)',
+        },
+        {
+          stepNumber: 4,
+          label: 'Generate Compare-At Anchor Price',
+          calculation: '$42.72 × 1.60 = $68.35 (Display as $68.00 or $69.00 anchor)',
+          result: 'Psychological CRO discount anchor',
+        },
+      ],
+    },
+    benchmarkTable: {
+      headers: ['Landed Supplier Cost', 'Recommended Markup', 'Retail Selling Price', 'Compare-At Anchor', 'Allowable Ad CPA (@ 20% Net)'],
+      rows: [
+        ['$5.00 - $8.00 Small Accessory', '4.0x - 5.0x', '$24.99 - $34.99', '$39.99 - $54.99', '$10.00 - $15.00'],
+        ['$10.00 - $15.00 Core Dropship Item', '3.2x - 4.0x', '$39.99 - $49.99', '$64.99 - $79.99', '$16.00 - $22.00'],
+        ['$20.00 - $30.00 Home / Electronics', '2.8x - 3.4x', '$59.99 - $89.99', '$99.99 - $149.99', '$25.00 - $38.00'],
+        ['$40.00 - $60.00 Premium Gadget', '2.4x - 2.8x', '$99.99 - $159.99', '$169.99 - $249.99', '$42.00 - $65.00'],
+        ['$80.00+ High-Ticket Dropshipping', '2.0x - 2.4x', '$179.99 - $219.99', '$279.99 - $349.99', '$75.00 - $95.00'],
+      ],
+    },
+    faqs: [
+      {
+        question: 'Why is a standard 2x (keystone) markup insufficient for dropshipping?',
+        answer: 'A traditional 2x markup leaves only a 50% gross margin. In paid-traffic e-commerce, customer acquisition costs on Meta and TikTok frequently consume 35% to 45% of revenue alone. Adding payment processing (3%) and refunds (5%) wipes out all profit unless markups exceed 3.0x.',
+      },
+      {
+        question: 'What is the difference between markup and margin?',
+        answer: 'Markup is the percentage added to unit cost to determine the selling price ((Price - Cost) ÷ Cost). Margin is the percentage of selling price that represents profit ((Price - Cost) ÷ Price). A 300% markup corresponds to a 75% gross margin.',
+      },
+      {
+        question: 'How should psychological pricing (.99 vs .95) be incorporated?',
+        answer: 'After calculating your mathematical target price, round up to the nearest psychological consumer tier such as .99, .95, or a clean integer for premium luxury goods.',
+      },
+      {
+        question: 'Can I lower my retail price if my creative ad CPA drops?',
+        answer: 'Rather than lowering retail price when ad performance improves, maintain price to build cash reserves and customer lifetime value (LTV), testing tiered promotional discounts for bundle orders instead.',
+      },
+      {
+        question: 'How does the Break-Even Floor Price protect advertising budgets?',
+        answer: 'The Break-Even Floor Price represents the absolute lowest price you can charge to recover supplier cost, shipping, and expected ad CPA with zero net profit. Never discount below this floor during promotional flash sales.',
+      },
+    ],
+    relatedSlugs: ['dropshipping-profit-calculator', 'product-margin-calculator', 'break-even-roas-calculator', 'average-order-value-calculator', 'discount-sale-price-calculator'],
+  },
+  {
+    slug: 'tiktok-average-views-engagement-calculator',
+    path: '/tiktok-average-views-engagement-calculator',
+    vertical: 'creator-metrics',
+    categorySlug: 'social-media-utilities',
+    categoryName: 'Social Media Utilities',
+    title: 'TikTok Average Views & Engagement Calculator • Median & Outlier Math',
+    metaDescription: 'Calculate median views, mean views, viral outlier multipliers, and weighted engagement rates across TikTok video batches. Benchmark FYP performance with 0 ads.',
+    h1: 'TikTok Average Views & Batch Engagement Calculator',
+    subtitle: 'Analyze video performance batches to separate baseline account traction from viral algorithmic spikes. Computes true median views and weighted save/share engagement.',
+    presetData: {
+      viewsBatch: [1200, 2500, 1800, 15000, 3100, 2900, 4200],
+      totalEngagements: 1850,
+    },
+    formulaBreakdown: [
+      {
+        title: 'Outlier-Resistant Median Views',
+        symbol: 'VIEWS_MEDIAN',
+        formula: 'Middle value of sorted video view array [v1, v2, ... vn]',
+        explanation: 'Mean averages are distorted by single 1M+ viral videos. The median accurately reflects expected baseline reach for new uploads.',
+      },
+      {
+        title: 'Viral Outlier Multiplier',
+        symbol: 'OUTLIER_MULT',
+        formula: 'Peak Video Views ÷ Median Video Views',
+        explanation: 'Measures algorithmic ceiling. A multiplier above 5.0x indicates strong FYP distribution potential beyond follower counts.',
+      },
+      {
+        title: 'Weighted Engagement Rate',
+        symbol: 'ER_WEIGHTED',
+        formula: '(Total Engagements ÷ Total Batch Views) × 100',
+        explanation: 'Evaluates interaction density across the entire sample batch rather than unweighted video averages.',
+      },
+    ],
+    workedExample: {
+      scenarioTitle: 'Evaluating 7 Recent TikTok Uploads for Brand Sponsorship',
+      narrativeSteps: [
+        {
+          stepNumber: 1,
+          label: 'Input View Counts of Last 7 Videos',
+          calculation: '[1,200, 2,500, 1,800, 15,000, 3,100, 2,900, 4,200]',
+          result: 'Total batch volume = 30,700 views',
+        },
+        {
+          stepNumber: 2,
+          label: 'Compute Arithmetic Mean Views',
+          calculation: '30,700 ÷ 7 videos = 4,386 mean views',
+          result: 'Heavily skewed by single 15,000 outlier',
+        },
+        {
+          stepNumber: 3,
+          label: 'Extract Outlier-Adjusted Median Views',
+          calculation: 'Sorted: [1200, 1800, 2500, 2900, 3100, 4200, 15000] -> Middle value = 2,900',
+          result: '2,900 Realistic Baseline Views',
+        },
+        {
+          stepNumber: 4,
+          label: 'Calculate Viral Multiplier & Batch ER',
+          calculation: '15,000 ÷ 2,900 = 5.17x Outlier Multiplier | (1,850 ÷ 30,700) × 100 = 6.03% ER',
+          result: 'Healthy algorithmic tier with 6.03% interaction rate',
+        },
+      ],
+    },
+    benchmarkTable: {
+      headers: ['Account Follower Tier', 'Typical Median Views', 'Expected Mean Views', 'Viral Outlier Multiple', 'Good Engagement Rate %'],
+      rows: [
+        ['1k - 10k Nano Creator', '500 - 1,500', '800 - 3,000', '4.0x - 8.0x', '7.0% - 12.0%'],
+        ['10k - 50k Micro Creator', '2,000 - 6,000', '4,000 - 15,000', '3.5x - 7.0x', '5.0% - 8.5%'],
+        ['50k - 200k Mid-Tier', '8,000 - 25,000', '15,000 - 60,000', '3.0x - 6.0x', '4.0% - 6.5%'],
+        ['200k - 1M Macro Creator', '35,000 - 120,000', '75,000 - 300,000', '2.5x - 5.0x', '3.0% - 5.0%'],
+        ['1M+ Mega Creator', '150,000 - 500,000', '300,000 - 1,500,000', '2.0x - 4.5x', '2.0% - 4.0%'],
+      ],
+    },
+    faqs: [
+      {
+        question: 'Why should brands look at median views instead of mean views?',
+        answer: 'A single video that gained 2,000,000 views can inflate an account\'s average views to 200,000, even if the other 9 videos struggled to reach 5,000 views. Median views show what a sponsor can realistically expect on a typical partnership post.',
+      },
+      {
+        question: 'How many videos should be included in an average views audit?',
+        answer: 'Auditing between 7 and 15 recent non-pinned video uploads provides a reliable statistical representation of current algorithmic standing.',
+      },
+      {
+        question: 'What is considered a healthy TikTok engagement rate in 2026?',
+        answer: 'Across view-based calculations, an engagement rate between 4% and 8% is healthy. Accounts above 8% demonstrate high audience affinity and comments-to-views conversion.',
+      },
+      {
+        question: 'Why does the TikTok algorithm prioritize saves and shares over likes?',
+        answer: 'Saves signal high reference utility, and shares drive external traffic back into the TikTok ecosystem. Both signals carry significantly higher algorithmic ranking weight than simple double-tap likes.',
+      },
+      {
+        question: 'How can creators eliminate the 200-view algorithmic sandbox?',
+        answer: 'Initial 200-view tests measure 3-second hook retention and completion rates. Improving video opening pacing and sound design to keep over 65% of viewers past second 3 unlocks broader FYP distribution pools.',
+      },
+    ],
+    relatedSlugs: ['tiktok-engagement-rate-calculator', 'social-media-engagement-calculator', 'youtube-engagement-calculator', 'caption-character-counter', 'video-aspect-ratio-calculator'],
+  },
+  {
+    slug: 'youtube-shorts-engagement-retention-calculator',
+    path: '/youtube-shorts-engagement-retention-calculator',
+    vertical: 'creator-metrics',
+    categorySlug: 'social-media-utilities',
+    categoryName: 'Social Media Utilities',
+    title: 'YouTube Shorts Retention & Engagement Calculator • Swipe-Away Math',
+    metaDescription: 'Calculate YouTube Shorts Viewed vs Swiped Away percentage, loop completion rates, and engagements per 1,000 views. Benchmark 2026 Shorts feed algorithm scores.',
+    h1: 'YouTube Shorts Retention & Algorithm Score Calculator',
+    subtitle: 'Audit YouTube Shorts viewer retention metrics against verified 2026 algorithm thresholds. Evaluates stayed-to-watch percentage and average percentage viewed.',
+    presetData: {
+      views: 50000,
+      stayedToWatchPct: 76.5,
+      avgPercentageViewed: 115.0,
+      likes: 3200,
+      comments: 240,
+      shares: 480,
+    },
+    formulaBreakdown: [
+      {
+        title: 'Viewed vs. Swiped Away Threshold',
+        symbol: 'STAYED_RATIO',
+        formula: 'Viewed In Feed ÷ (Viewed In Feed + Swiped Away) × 100',
+        explanation: 'The primary initial gatekeeper in YouTube Shorts Studio analytics. Sustained virality requires exceeding 70% to 75% stayed-to-watch.',
+      },
+      {
+        title: 'Average Percentage Viewed (APV)',
+        symbol: 'APV_LOOP',
+        formula: '(Total Duration Watched ÷ Video Length) × 100',
+        explanation: 'Short-form videos that loop seamlessly can achieve APV scores above 100%, triggering exponential recommendation momentum.',
+      },
+      {
+        title: 'Shorts Composite Retention Score',
+        symbol: 'SCORE_SHORTS',
+        formula: '(Stayed % × 0.60) + (Min(APV %, 150) × 0.40)',
+        explanation: 'Weighted composite benchmark evaluating both initial hook appeal and full-video narrative holding power.',
+      },
+    ],
+    workedExample: {
+      scenarioTitle: 'Auditing 45-Second Educational YouTube Short',
+      narrativeSteps: [
+        {
+          stepNumber: 1,
+          label: 'Extract Analytics from YouTube Studio',
+          calculation: '50,000 Views, 76.5% Stayed to Watch, 115% Average Percentage Viewed',
+          result: 'High hook conversion with recurring loop replay',
+        },
+        {
+          stepNumber: 2,
+          label: 'Evaluate Feed Algorithmic Threshold',
+          calculation: '76.5% Stayed >= 72.0% Benchmark Threshold',
+          result: 'Strong Viral Loop status confirmed',
+        },
+        {
+          stepNumber: 3,
+          label: 'Sum Social Interactions',
+          calculation: '3,200 Likes + 240 Comments + 480 Shares = 3,920 Engagements',
+          result: '78.4 Engagements per 1,000 Views',
+        },
+        {
+          stepNumber: 4,
+          label: 'Calculate Composite Algorithm Score',
+          calculation: '(76.5 × 0.60) + (115 × 0.40) = 45.9 + 46.0 = 91.9',
+          result: '91.9 Composite Score (Top 5% YouTube Shorts bracket)',
+        },
+      ],
+    },
+    benchmarkTable: {
+      headers: ['Algorithm Tier', 'Stayed vs Swiped Away %', 'Average Percentage Viewed', 'Views Expectation', 'Algorithmic Verdict'],
+      rows: [
+        ['Viral Scale Tier', '78.0%+ Stayed', '120.0%+ Loop APV', '500k - 10M+ Views', 'Full Homepage & Shorts Feed Velocity'],
+        ['Strong Reach Tier', '70.0% - 77.9%', '95.0% - 119.0%', '50k - 500k Views', 'Steady Ongoing Recommendation Browse'],
+        ['Average Performance', '60.0% - 69.9%', '75.0% - 94.0%', '5k - 50k Views', 'Limited Feed Lifespan (Subsides in 48h)'],
+        ['Low Retention', '50.0% - 59.9%', '55.0% - 74.0%', '1k - 5k Views', 'Feed Distribution Capped Post-Sampling'],
+        ['High Swipe-Away', '< 50.0% Stayed', '< 55.0% APV', '< 1k Views', 'Algorithm Halts Impression Delivery'],
+      ],
+    },
+    faqs: [
+      {
+        question: 'What is the single most important metric for YouTube Shorts?',
+        answer: 'The Viewed vs. Swiped Away metric in YouTube Studio is the initial gatekeeper. If fewer than 65% of feed impressions choose to watch past the first second, YouTube will not expand sampling regardless of overall video quality.',
+      },
+      {
+        question: 'How can a Short achieve over 100% Average Percentage Viewed?',
+        answer: 'When viewers watch a video multiple times consecutively or re-watch segments, total duration watched exceeds total video length, producing APV metrics of 110% to 150%+.',
+      },
+      {
+        question: 'What is an ideal length for YouTube Shorts in 2026?',
+        answer: 'While YouTube supports up to 3 minutes, videos between 25 and 45 seconds that maintain intense information density achieve the highest balance of high APV and total watch time volume.',
+      },
+      {
+        question: 'Do comments and shares impact YouTube Shorts recommendations?',
+        answer: 'Yes. Comments indicate viewer engagement time, while external shares bring off-platform users into YouTube, both of which serve as strong secondary signals to the recommendation neural network.',
+      },
+      {
+        question: 'How long does it take for a YouTube Short to take off?',
+        answer: 'Shorts can take off immediately during the initial 2-hour seed test or remain dormant for 3 to 7 days before the recommendation algorithm finds the optimal target interest cluster.',
+      },
+    ],
+    relatedSlugs: ['youtube-engagement-calculator', 'youtube-thumbnail-preview-tester', 'social-media-engagement-calculator', 'video-aspect-ratio-calculator', 'youtube-shorts-tiktok-rpm-calculator'],
+  },
+
 ];

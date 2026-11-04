@@ -37,6 +37,12 @@ import {
   calculateAmazonFbaLowInventoryMetrics,
   calculateTemuLocalSellerMetrics,
   calculateWhatnotFeeMetrics,
+  calculateDropshippingBreakEvenRoas,
+  calculateTargetRoasPoasMetrics,
+  calculateTikTokUkVatProfit,
+  calculateDropshippingMarkupPrice,
+  calculateTikTokAverageViews,
+  calculateShortsRetentionMetrics,
 } from '../src/utils/calculatorMath.js';
 
 
@@ -1231,6 +1237,65 @@ assert(waterfallTest.grossProfit === 58.50, 'Waterfall: Gross profit == $58.50')
 assert(waterfallTest.postFulfillmentProfit === 52.00, 'Waterfall: Post-fulfillment == $52.00');
 assert(waterfallTest.waterfallSteps.length === 9, 'Waterfall: Generates 9 discrete P&L stages');
 
+
+
+// --- VERIFYING WAVE 2 GSC-DRIVEN LONG-TAIL MATH ENGINES ---
+
+// 1. Dropshipping Break-Even ROAS Test
+const dropRoas = calculateDropshippingBreakEvenRoas(45.00, 14.00, 6.50, 2.9, 0.30, 5.0, 15.00);
+assert(dropRoas.grossRevenue === 45.00, "Drop ROAS: Gross Revenue == $45.00");
+assert(dropRoas.gatewayFee === 1.61, "Drop ROAS: Gateway Fee (2.9% + $0.30) == $1.61");
+assert(dropRoas.refundLoss === 2.25, "Drop ROAS: 5% Refund Loss == $2.25");
+assert(dropRoas.totalCostBeforeAds === 24.36, "Drop ROAS: Total Cost Before Ads == $24.36");
+assert(dropRoas.netContributionBeforeAds === 20.64, "Drop ROAS: Net Contribution Before Ads == $20.64");
+assert(dropRoas.breakEvenRoas === 2.18, "Drop ROAS: Break-Even ROAS (45 / 20.64) == 2.18x");
+assert(dropRoas.maxCpaFloor === 20.64, "Drop ROAS: Max CPA floor == $20.64");
+assert(dropRoas.currentNetProfit === 5.64, "Drop ROAS: Net profit @ $15 CPA == $5.64");
+assert(dropRoas.currentNetMarginPercent === 12.53, "Drop ROAS: Net margin % == 12.53%");
+
+// 2. Target ROAS & POAS Test
+const targetRoas = calculateTargetRoasPoasMetrics(75.00, 18.00, 7.50, 20, 22.00);
+assert(targetRoas.targetAov === 75.00, "Target ROAS: AOV == $75.00");
+assert(targetRoas.targetNetMarginDollar === 15.00, "Target ROAS: 20% target margin == $15.00");
+assert(targetRoas.maxAllowableAdSpend === 34.50, "Target ROAS: Max allowable ad spend == $34.50");
+assert(targetRoas.targetRoasBidCap === 2.17, "Target ROAS: Required Target ROAS bid cap == 2.17x");
+assert(targetRoas.grossProfitBeforeAds === 49.50, "Target ROAS: Gross profit before ads == $49.50");
+assert(targetRoas.breakEvenRoasFloor === 1.52, "Target ROAS: Break-even ROAS floor == 1.52x");
+assert(targetRoas.realizedPoas === 2.25, "Target ROAS: Realized POAS (49.50 / 22) == 2.25x");
+
+// 3. TikTok UK VAT Profit Test
+const ukVat = calculateTikTokUkVatProfit(36.00, 9.50, 2.50, true, 9.0, 10.0);
+assert(ukVat.retailPriceIncVat === 36.00, "TikTok UK VAT: Retail Price == £36.00");
+assert(ukVat.outputVat === 6.00, "TikTok UK VAT: 20% Standard Output VAT == £6.00");
+assert(ukVat.netRevenueExVat === 30.00, "TikTok UK VAT: Net Revenue Ex VAT == £30.00");
+assert(ukVat.tiktokReferralFee === 3.24, "TikTok UK VAT: 9% Referral Fee == £3.24");
+assert(ukVat.tiktokAffiliateFee === 3.60, "TikTok UK VAT: 10% Affiliate Commission == £3.60");
+assert(ukVat.totalMarketplaceFees === 6.84, "TikTok UK VAT: Combined Marketplace Cuts == £6.84");
+assert(ukVat.totalLandedCost === 12.00, "TikTok UK VAT: Total Landed COGS + Shipping == £12.00");
+assert(ukVat.netProfit === 11.16, "TikTok UK VAT: Net Profit == £11.16");
+assert(ukVat.netMarginPercent === 31.00, "TikTok UK VAT: Net Margin == 31.00%");
+
+// 4. Dropshipping Markup & Pricing Test
+const markup = calculateDropshippingMarkupPrice(12.50, 25, 18.00, 2.9, 0.30);
+assert(markup.targetSellingPrice === 42.72, "Dropshipping Markup: Recommended Target Price == $42.72");
+assert(markup.compareAtAnchorPrice === 68.35, "Dropshipping Markup: Perceived Anchor Price == $68.35");
+assert(markup.markupMultiple === 3.42, "Dropshipping Markup: Markup Multiple == 3.42x");
+assert(markup.netProfitDollars === 10.68, "Dropshipping Markup: Net Profit Dollars @ 25% == $10.68");
+assert(markup.breakEvenFloorPrice === 31.72, "Dropshipping Markup: Break-Even Floor Price == $31.72");
+
+// 5. TikTok Average Views Test
+const avgViews = calculateTikTokAverageViews([1200, 2500, 1800, 15000, 3100, 2900, 4200], 1850);
+assert(avgViews.meanViews === 4386, "TikTok Avg Views: Mean Views == 4,386");
+assert(avgViews.medianViews === 2900, "TikTok Avg Views: Median Views == 2,900");
+assert(avgViews.viralOutlierMultiplier === 5.17, "TikTok Avg Views: Outlier Multiplier == 5.17x");
+assert(avgViews.averageEngagementRatePercent === 6.03, "TikTok Avg Views: Weighted ER == 6.03%");
+
+// 6. YouTube Shorts Retention Test
+const shorts = calculateShortsRetentionMetrics(50000, 76.5, 115.0, 3200, 240, 480);
+assert(shorts.algorithmVerdict === "Strong Viral Loop", "Shorts Retention: Verdict == Strong Viral Loop (>72%)");
+assert(shorts.totalEngagements === 3920, "Shorts Retention: Total Engagements == 3,920");
+assert(shorts.engagementsPer1kViews === 78.4, "Shorts Retention: Engagements per 1k == 78.4");
+assert(shorts.retentionScore === 91.9, "Shorts Retention: Retention Score == 91.9");
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {

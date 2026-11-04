@@ -24,7 +24,9 @@ export const EmbedModal: React.FC<EmbedModalProps> = ({
 
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://swiftkithub.com';
   const cleanPath = toolPath.startsWith('/') ? toolPath : `/${toolPath}`;
-  const embedUrl = `${origin}${cleanPath}?embed=1`;
+  const searchParams = typeof window !== 'undefined' ? window.location.search.replace(/^\?/, '').replace(/embed=[^&]*&?/, '').replace(/&$/, '') : '';
+  const embedQuery = searchParams ? `embed=1&${searchParams}` : 'embed=1';
+  const embedUrl = `${origin}${cleanPath}?${embedQuery}`;
   const canonicalUrl = `https://swiftkithub.com${cleanPath}`;
 
   const borderRadius = borderStyle === 'rounded' ? '16px' : '0px';

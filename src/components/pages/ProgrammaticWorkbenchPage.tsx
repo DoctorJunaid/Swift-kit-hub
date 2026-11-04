@@ -10,6 +10,12 @@ import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { UtmLinkBuilderPage } from './UtmLinkBuilderPage';
 import { DeMinimisTariffCalculatorPage } from './DeMinimisTariffCalculatorPage';
 import {
+  RoasWorkbench,
+  UkVatCommerceWorkbench,
+  PricingMarkupWorkbench,
+  CreatorMetricsWorkbench,
+} from '../calculator/Wave2ProgrammaticWorkbenches';
+import {
   Sparkles,
   Share2,
   Check,
@@ -592,6 +598,39 @@ export const ProgrammaticWorkbenchPage: React.FC<ProgrammaticWorkbenchPageProps>
             preset={routeConfig.presetData}
             title={routeConfig.title}
             currencySymbol={currencySymbol}
+          />
+        );
+      case 'roas':
+        return (
+          <RoasWorkbench
+            preset={routeConfig.presetData}
+            title={routeConfig.title}
+            currencySymbol={currencySymbol}
+            slug={routeConfig.slug}
+          />
+        );
+      case 'uk-vat':
+        return (
+          <UkVatCommerceWorkbench
+            preset={routeConfig.presetData}
+            title={routeConfig.title}
+            currencySymbol="£"
+          />
+        );
+      case 'pricing':
+        return (
+          <PricingMarkupWorkbench
+            preset={routeConfig.presetData}
+            title={routeConfig.title}
+            currencySymbol={currencySymbol}
+          />
+        );
+      case 'creator-metrics':
+        return (
+          <CreatorMetricsWorkbench
+            preset={routeConfig.presetData}
+            title={routeConfig.title}
+            slug={routeConfig.slug}
           />
         );
       default:

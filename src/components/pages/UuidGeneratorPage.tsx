@@ -34,7 +34,7 @@ interface UuidGeneratorPageProps {
   currencySymbol?: string;
 }
 
-export type UuidVersion = 'v4' | 'v1' | 'nil';
+export type UuidVersion = 'v4' | 'v7' | 'v1' | 'nil';
 export type CaseFormat = 'lowercase' | 'uppercase';
 export type EncodingFormat = 'hex' | 'base64' | 'base64url';
 export type QuoteStyle = 'none' | 'single' | 'double';
@@ -105,6 +105,32 @@ function generateUuidV4(): RawUuidItem {
     id: formatStandardHex(bytes) + '-' + bytesToHex(getSecureRandomBytes(4)),
     bytes,
     version: 'v4'
+  };
+}
+
+// Generate RFC 9562 Version 7 UUID (Time-ordered 48-bit Unix Epoch ms + random bits)
+function generateUuidV7(): RawUuidItem {
+  const bytes = getSecureRandomBytes(16);
+  const nowMs = BigInt(Date.now());
+
+  // 48-bit timestamp in milliseconds (bytes 0..5)
+  bytes[0] = Number((nowMs >> 40n) & 0xffn);
+  bytes[1] = Number((nowMs >> 32n) & 0xffn);
+  bytes[2] = Number((nowMs >> 24n) & 0xffn);
+  bytes[3] = Number((nowMs >> 16n) & 0xffn);
+  bytes[4] = Number((nowMs >> 8n) & 0xffn);
+  bytes[5] = Number(nowMs & 0xffn);
+
+  // version 7 in high nibble of byte 6
+  bytes[6] = (bytes[6] & 0x0f) | 0x70;
+  // variant 10xxxxxx in bits 6-7 of byte 8
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+
+  return {
+    id: formatStandardHex(bytes) + '-' + bytesToHex(getSecureRandomBytes(4)),
+    bytes,
+    version: 'v7',
+    timestampMs: Number(nowMs)
   };
 }
 
@@ -413,6 +439,8 @@ export const UuidGeneratorPage: React.FC<UuidGeneratorPageProps> = ({
     for (let i = 0; i < count; i++) {
       if (version === 'v4') {
         newItems.push(generateUuidV4());
+      } else if (version === 'v7') {
+        newItems.push(generateUuidV7());
       } else if (version === 'v1') {
         newItems.push(generateUuidV1());
       } else {
@@ -764,7 +792,7 @@ export const UuidGeneratorPage: React.FC<UuidGeneratorPageProps> = ({
             <label className="text-[11px] font-bold text-[var(--ink-3)] uppercase tracking-wider block">
               UUID Algorithm / Version
             </label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button
                 type="button"
                 onClick={() => setVersion('v4')}
@@ -780,6 +808,24 @@ export const UuidGeneratorPage: React.FC<UuidGeneratorPageProps> = ({
                 </div>
                 <p className="text-[10px] text-[var(--ink-3)] leading-tight">
                   Cryptographically secure random (RFC 4122)
+                </p>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setVersion('v7')}
+                className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                  version === 'v7'
+                    ? 'border-amber-500 bg-amber-50/50 dark:bg-amber-950/20 shadow-sm'
+                    : 'border-[var(--line)] hover:border-amber-300'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-xs font-bold text-[var(--ink)]">UUID v7</span>
+                  <span className="w-2 h-2 rounded-full bg-sky-500"></span>
+                </div>
+                <p className="text-[10px] text-[var(--ink-3)] leading-tight">
+                  Unix Epoch time-ordered (RFC 9562)
                 </p>
               </button>
 

@@ -267,6 +267,75 @@ export const HomePage: React.FC<HomePageProps> = ({
       />
 
       {/* =====================================================================
+          TRENDING 2026 WORKBENCHES (HIGH-INTENT COMMERCIAL CONCENTRATOR)
+      ===================================================================== */}
+      <section
+        aria-label="Most Audited 2026 Calculators"
+        className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-4 pb-2"
+      >
+        <div className="rounded-[var(--r-card)] bg-gradient-to-r from-amber-50/70 via-indigo-50/50 to-emerald-50/70 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 border border-[var(--card-border)] p-4 sm:p-5 shadow-xs">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-slate-800 dark:text-slate-200">
+                Trending 2026 Workbenches:
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <a
+                href="/break-even-roas-calculator"
+                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs"
+              >
+                Break-Even ROAS
+              </a>
+              <a
+                href="/dropshipping-break-even-roas-calculator"
+                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs"
+              >
+                Dropshipping BEROAS
+              </a>
+              <a
+                href="/target-roas-poas-bid-calculator"
+                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs"
+              >
+                Target ROAS / POAS
+              </a>
+              <a
+                href="/tiktok-shop-uk-vat-profit-calculator"
+                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-700 transition-colors shadow-2xs"
+              >
+                TikTok UK VAT
+              </a>
+              <a
+                href="/dropshipping-selling-price-markup-calculator"
+                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-700 transition-colors shadow-2xs"
+              >
+                Dropshipping Markup
+              </a>
+              <a
+                href="/payout-statement-auditor"
+                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition-colors shadow-2xs"
+              >
+                Payout Fee Auditor
+              </a>
+              <a
+                href="/c2pa-ai-credentials-inspector"
+                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition-colors shadow-2xs"
+              >
+                C2PA AI Inspector
+              </a>
+              <a
+                href="/ecommerce-formulas-guide"
+                className="px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 transition-colors shadow-2xs"
+              >
+                2026 Formulas Guide →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
           1. CONTINUE WHERE YOU LEFT OFF (RECENTS / PINNED / RECOMMENDED STRIP)
       ===================================================================== */}
       <section

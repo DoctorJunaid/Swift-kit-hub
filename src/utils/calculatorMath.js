@@ -2912,3 +2912,186 @@ export function calculateUnitEconomicsWaterfallMetrics(inputs) {
     waterfallSteps,
   };
 }
+
+// =========================================================================
+// WAVE 2 GSC-DRIVEN LONG-TAIL MATH ENGINES
+// =========================================================================
+
+
+
+export function calculateDropshippingBreakEvenRoas(
+  price,
+  cogs,
+  shipping,
+  gatewayFeePct = 2.9,
+  gatewayFixed = 0.30,
+  refundDragPct = 5.0,
+  currentAdCpa = 0
+) {
+  const grossRevenue = round2(price);
+  const gatewayFee = round2(grossRevenue * (gatewayFeePct / 100) + gatewayFixed);
+  const refundLoss = round2(grossRevenue * (refundDragPct / 100));
+  const totalCostBeforeAds = round2(cogs + shipping + gatewayFee + refundLoss);
+  const netContributionBeforeAds = round2(grossRevenue - totalCostBeforeAds);
+  const breakEvenRoas = netContributionBeforeAds > 0 ? round2(grossRevenue / netContributionBeforeAds) : null;
+  const maxCpaFloor = Math.max(0, netContributionBeforeAds);
+  const currentNetProfit = round2(netContributionBeforeAds - currentAdCpa);
+  const currentNetMarginPercent = grossRevenue > 0 ? round2((currentNetProfit / grossRevenue) * 100) : 0;
+
+  return {
+    grossRevenue,
+    gatewayFee,
+    refundLoss,
+    totalCostBeforeAds,
+    netContributionBeforeAds,
+    breakEvenRoas,
+    maxCpaFloor,
+    currentNetProfit,
+    currentNetMarginPercent,
+  };
+}
+
+
+
+export function calculateTargetRoasPoasMetrics(
+  targetAov,
+  cogs,
+  operatingExpensesPerOrder,
+  targetNetMarginPct,
+  adSpendPerOrder
+) {
+  const aov = round2(targetAov);
+  const targetNetMarginDollar = round2(aov * (targetNetMarginPct / 100));
+  const maxAllowableAdSpend = Math.max(0, round2(aov - cogs - operatingExpensesPerOrder - targetNetMarginDollar));
+  const targetRoasBidCap = maxAllowableAdSpend > 0 ? round2(aov / maxAllowableAdSpend) : null;
+  const grossProfitBeforeAds = round2(aov - cogs - operatingExpensesPerOrder);
+  const breakEvenRoasFloor = grossProfitBeforeAds > 0 ? round2(aov / grossProfitBeforeAds) : null;
+  const realizedPoas = adSpendPerOrder > 0 ? round2(grossProfitBeforeAds / adSpendPerOrder) : null;
+
+  return {
+    targetAov: aov,
+    cogs,
+    operatingExpenses: operatingExpensesPerOrder,
+    targetNetMarginDollar,
+    maxAllowableAdSpend,
+    targetRoasBidCap,
+    grossProfitBeforeAds,
+    breakEvenRoasFloor,
+    realizedPoas,
+  };
+}
+
+
+
+export function calculateTikTokUkVatProfit(
+  retailPriceIncVat,
+  landedCostExVat,
+  fbtShippingExVat = 2.50,
+  isVatRegistered = true,
+  referralFeePct = 9.0,
+  affiliateCommissionPct = 10.0
+) {
+  const price = round2(retailPriceIncVat);
+  const outputVat = isVatRegistered ? round2(price - (price / 1.2)) : 0;
+  const netRevenueExVat = isVatRegistered ? round2(price / 1.2) : price;
+  const tiktokReferralFee = round2(price * (referralFeePct / 100));
+  const tiktokAffiliateFee = round2(price * (affiliateCommissionPct / 100));
+  const totalMarketplaceFees = round2(tiktokReferralFee + tiktokAffiliateFee);
+  const totalLandedCost = round2(landedCostExVat + fbtShippingExVat);
+  const netProfit = round2(netRevenueExVat - totalLandedCost - totalMarketplaceFees);
+  const netMarginPercent = price > 0 ? round2((netProfit / price) * 100) : 0;
+
+  return {
+    retailPriceIncVat: price,
+    netRevenueExVat,
+    outputVat,
+    totalMarketplaceFees,
+    tiktokReferralFee,
+    tiktokAffiliateFee,
+    totalLandedCost,
+    netProfit,
+    netMarginPercent,
+  };
+}
+
+
+
+export function calculateDropshippingMarkupPrice(
+  supplierLandedCost,
+  desiredNetMarginPct = 25,
+  expectedAdCpa = 18,
+  platformFeePct = 2.9,
+  platformFixed = 0.30
+) {
+  const marginFraction = (desiredNetMarginPct + platformFeePct) / 100;
+  const targetSellingPrice = marginFraction < 1
+    ? round2((supplierLandedCost + expectedAdCpa + platformFixed) / (1 - marginFraction))
+    : round2((supplierLandedCost + expectedAdCpa + platformFixed) * 1.5);
+  const compareAtAnchorPrice = round2(targetSellingPrice * 1.6);
+  const markupMultiple = supplierLandedCost > 0 ? round2(targetSellingPrice / supplierLandedCost) : 0;
+  const netProfitDollars = round2(targetSellingPrice * (desiredNetMarginPct / 100));
+  const breakEvenFraction = platformFeePct / 100;
+  const breakEvenFloorPrice = round2((supplierLandedCost + expectedAdCpa + platformFixed) / (1 - breakEvenFraction));
+
+  return {
+    targetSellingPrice,
+    compareAtAnchorPrice,
+    markupMultiple,
+    netProfitDollars,
+    breakEvenFloorPrice,
+  };
+}
+
+
+
+export function calculateTikTokAverageViews(
+  viewsList,
+  totalEngagements = 0
+) {
+  const valid = viewsList.filter(v => typeof v === "number" && !isNaN(v) && v > 0);
+  if (valid.length === 0) {
+    return { meanViews: 0, medianViews: 0, viralOutlierMultiplier: 0, averageEngagementRatePercent: 0 };
+  }
+  const sumViews = valid.reduce((a, b) => a + b, 0);
+  const meanViews = Math.round(sumViews / valid.length);
+  const sorted = [...valid].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  const medianViews = sorted.length % 2 !== 0 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+  const maxViews = sorted[sorted.length - 1];
+  const viralOutlierMultiplier = medianViews > 0 ? round2(maxViews / medianViews) : 1;
+  const averageEngagementRatePercent = sumViews > 0 ? round2((totalEngagements / sumViews) * 100) : 0;
+
+  return {
+    meanViews,
+    medianViews,
+    viralOutlierMultiplier,
+    averageEngagementRatePercent,
+  };
+}
+
+
+
+export function calculateShortsRetentionMetrics(
+  views,
+  stayedToWatchPct,
+  avgPercentageViewed,
+  likes,
+  comments,
+  shares
+) {
+  const algorithmVerdict = stayedToWatchPct >= 72
+    ? "Strong Viral Loop"
+    : stayedToWatchPct >= 60
+    ? "Moderate Browse Reach"
+    : "High Swipe-Away Risk";
+  const totalEngagements = likes + comments + shares;
+  const engagementsPer1kViews = views > 0 ? round2((totalEngagements / views) * 1000) : 0;
+  const retentionScore = round2((stayedToWatchPct * 0.6) + (Math.min(avgPercentageViewed, 150) * 0.4));
+
+  return {
+    algorithmVerdict,
+    totalEngagements,
+    engagementsPer1kViews,
+    retentionScore,
+  };
+}

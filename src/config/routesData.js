@@ -146,8 +146,8 @@ export const ALL_ROUTES = [
   {
     "slug": "break-even-roas-calculator",
     "path": "/break-even-roas-calculator",
-    "title": "Break-Even ROAS Calculator • Max CPA Floor • Zero Ads",
-    "metaDescription": "Calculate your exact break-even ROAS floor and maximum allowable CPA after COGS, merchant processing, and shipping fees. 100% free with zero ads or signup.",
+    "title": "Break-Even ROAS Calculator (BEROAS) • Dropshipping & Target CPA",
+    "metaDescription": "Calculate exact Break-Even ROAS (BEROAS), Target ROAS for 20% net profit, and max CPA after COGS, shipping & Shopify/TikTok fees. Instant presets, zero signup.",
     "h1": "Break-Even ROAS & Profit Calculator",
     "subtitle": "Free unit economics simulator. Calculate your exact break-even ROAS floor, max CPA, and net margin. No signup. Works for Shopify, Meta, Google & TikTok ads.",
     "targetKeyword": "Break-Even ROAS Calculator Online Free",
@@ -423,8 +423,8 @@ export const ALL_ROUTES = [
   {
     "slug": "dropshipping-profit-calculator",
     "path": "/dropshipping-profit-calculator",
-    "title": "Dropshipping Profit Calculator • Landed Margin Math",
-    "metaDescription": "Calculate dropshipping product margins, supplier pricing, ad CPA ceilings, and net order profit after platform fees. Free tool with zero ads or signup.",
+    "title": "Dropshipping Profit & Price Calculator • ROAS, COGS & Tariffs",
+    "metaDescription": "Calculate ideal dropshipping selling price, supplier markup, break-even ROAS, and net order margin after shipping, ad CPA, and 2026 tariff fees.",
     "h1": "Dropshipping Net Margin & Supplier Cost Calculator — Free Online",
     "subtitle": "Stress-test dropshipping unit economics against supplier cost spikes, shipping surcharges, and ad fatigue. Fast, private, no signup.",
     "targetKeyword": "Dropshipping Profit Margin Calculator",
@@ -919,8 +919,8 @@ export const ALL_ROUTES = [
   {
     "slug": "tiktok-shop-fee-calculator-uk",
     "path": "/tiktok-shop-fee-calculator-uk",
-    "title": "TikTok Shop UK Fee Calculator • 2026 Seller Commission",
-    "metaDescription": "Calculate 2026 TikTok Shop UK seller referral fees, payment processing charges, and net profit per order. Model VAT impact instantly with zero ads or signup.",
+    "title": "TikTok Shop Fees UK Calculator (2026) • 9% Commission & 20% VAT",
+    "metaDescription": "Calculate 2026 TikTok Shop UK seller fees (5%–9% commission), 20% UK VAT deductions, FBT shipping, and affiliate cuts to reveal true net GBP profit per order.",
     "h1": "TikTok Shop UK & EU Commission Calculator — Free Online",
     "subtitle": "2026 UK fee schedules: 9.0% standard referral fee, UK VAT toggle, and creator affiliate profit margins. Fast, private, no signup.",
     "targetKeyword": "TikTok Shop UK Commission Calculator",
@@ -2007,8 +2007,8 @@ export const ALL_ROUTES = [
   {
     "slug": "payout-statement-auditor",
     "path": "/payout-statement-auditor",
-    "title": "Payout Statement Auditor • Reconcile Platform Fees",
-    "metaDescription": "Audit and reconcile e-commerce marketplace payout statements against actual bank deposits. Detect hidden fees and discrepancies with zero ads or signup.",
+    "title": "Shopify, TikTok & Stripe Payout Auditor • CSV Fee Reconciler",
+    "metaDescription": "Reconcile Shopify, TikTok Shop, Stripe & Amazon CSV payout statements against bank deposits client-side. Catch hidden fee leaks & reserve holds with 0 uploads.",
     "h1": "CSV Payout Statement Auditor & Fee Reconciler",
     "subtitle": "100% In-Browser Reconciliation for Shopify, TikTok Shop, Stripe, and Etsy. Drag and drop your monthly payout export to instantly flag underwater orders and hidden fee leaks.",
     "shortTitle": "CSV Payout Auditor",
@@ -5775,8 +5775,8 @@ export const ALL_ROUTES = [
   {
     "slug": "uuid-generator",
     "path": "/uuid-generator",
-    "title": "UUID Generator • Bulk RFC4122 v4 & v1 GUIDs • Instant",
-    "metaDescription": "Generate cryptographically secure RFC4122 version 4 and version 1 UUIDs/GUIDs in bulk. Copy formatted identifiers instantly with zero ads and no registration.",
+    "title": "UUID v4 & v7 Generator • 8-4-4-4-12 Format & Bulk GUIDs",
+    "metaDescription": "Generate cryptographically secure UUID v4 & time-sortable v7 GUIDs in bulk. Inspect the 8-4-4-4-12 hex format (36 chars, 128 bits) & validate RFC 9562 online.",
     "h1": "UUID Generator — Cryptographically Secure UUID v4 & v1 Online",
     "subtitle": "Generate random, collision-resistant UUIDs (Universally Unique Identifiers) instantly. Powered by hardware-level crypto.randomUUID with batch generation, formatting options, and built-in validator.",
     "targetKeyword": "uuid generator online free guid rfc4122 v4 batch",
@@ -7185,8 +7185,8 @@ export const ALL_ROUTES = [
   {
     "slug": "video-aspect-ratio-calculator",
     "path": "/video-aspect-ratio-calculator",
-    "title": "Video Aspect Ratio Calculator • 16:9, 9:16, 4:3 Scaling",
-    "metaDescription": "Calculate exact video pixel dimensions for 16:9 widescreen, 9:16 vertical Reels & 4:3 formats. Scale resolutions instantly with zero ads and no signup.",
+    "title": "16:9 Aspect Ratio & Video Dimension Calculator • 4K, 1080p, 9:16",
+    "metaDescription": "Calculate exact 16:9, 9:16, 4:3, and 1:1 video dimensions and pixel resolutions. Resize 4K, 1440p, 1080p, and 720p frames without cropping distortion.",
     "h1": "Video Aspect Ratio Calculator — 16:9, 9:16 Shorts, 4:5 Dimensions",
     "subtitle": "Calculate pixel-perfect video resolutions, aspect ratios, and crop boundaries. Optimize dimensions for YouTube, TikTok, Instagram Reels, and Premiere Pro exports with zero ads.",
     "targetKeyword": "video aspect ratio calculator dimensions resolution 16 9 9 16 online",
@@ -8288,8 +8288,8 @@ export const ALL_ROUTES = [
   {
     "slug": "website-status-checker",
     "path": "/website-status-checker",
-    "title": "Website HTTP Status Checker & Response Inspector — Free Online Tool",
-    "metaDescription": "Test website availability, HTTP status codes (200, 301, 302, 404, 500), response latency, and SSL connectivity directly in your browser. Free & instant.",
+    "title": "Check Site Response & Website Status Checker • HTTP Latency",
+    "metaDescription": "Check site response time, HTTP status codes, SSL reachability, and server latency directly from your browser. Instant up-or-down diagnostics with zero signup.",
     "h1": "Website HTTP Status Checker — Check Server Response Codes",
     "subtitle": "Diagnose site reachability, latency times, and HTTP status code definitions. Understand redirect chains and server errors instantly.",
     "targetKeyword": "website status checker online http status code tester redirect checker",
@@ -9100,8 +9100,8 @@ export const ALL_ROUTES = [
   {
     "slug": "polar-vs-lemon-squeezy-fee-calculator",
     "path": "/polar-vs-lemon-squeezy-fee-calculator",
-    "title": "Polar vs Lemon Squeezy Fee Calculator • MoR Payout Math",
-    "metaDescription": "Compare Merchant of Record payment fees between Polar.sh and Lemon Squeezy. Calculate net developer payouts and sales tax handling with zero ads.",
+    "title": "Polar.sh vs Lemon Squeezy vs Stripe Fee Calculator (2026 MoR)",
+    "metaDescription": "Compare 2026 take-home payouts across Polar.sh (4% + $0.40), Lemon Squeezy (5% + $0.50 + payout fees), Paddle, and Stripe Tax. Model SaaS MRR savings instantly.",
     "h1": "Polar.sh vs Lemon Squeezy vs Paddle MoR Fee Comparator",
     "subtitle": "Side-by-side SaaS and digital product MoR showdown: base percentages, international card surcharges, PayPal splits, and net payout differences.",
     "targetKeyword": "polar vs lemon squeezy fee calculator",
@@ -10647,8 +10647,8 @@ export const ALL_ROUTES = [
   {
     "slug": "c2pa-ai-credentials-inspector",
     "path": "/c2pa-ai-credentials-inspector",
-    "title": "C2PA AI Credentials Inspector • Content Provenance Tool",
-    "metaDescription": "Inspect C2PA Content Credentials, AI metadata, and digital provenance manifests in images and media client-side. Free inspection with zero ads or signup.",
+    "title": "C2PA Checker & AI Content Credentials Viewer • Verify Metadata",
+    "metaDescription": "Free client-side C2PA checker and Content Credentials inspector. Verify AI generation signatures (OpenAI, Midjourney, Adobe, Leica) in browser with 0 uploads.",
     "h1": "C2PA Viewer & AI Content Credentials Inspector & Stripper",
     "subtitle": "Verify Generative AI Provenance Claims, Assertions, and Cryptographically Strip Metadata Locally in Your Browser.",
     "targetKeyword": "c2pa viewer online remove c2pa metadata",
@@ -11986,7 +11986,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "google-ads-valuetrack-generator",
-  "path": "/utm-link-builder/google-ads-valuetrack-generator",
+    "path": "/google-ads-valuetrack-generator",
   "title": "Google Ads ValueTrack UTM Generator & URL Parameter Builder | SwiftKitHub",
   "metaDescription": "Generate compliant Google Ads tracking URLs with official ValueTrack parameter tokens ({campaignid}, {creative}, {keyword}) and GA4 paid search mapping.",
   "h1": "Google Ads ValueTrack UTM Parameter Generator",
@@ -12101,7 +12101,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "meta-facebook-instagram-ads",
-  "path": "/utm-link-builder/meta-facebook-instagram-ads",
+    "path": "/meta-facebook-instagram-ads",
   "title": "Meta Facebook & Instagram Ads Dynamic UTM Builder | SwiftKitHub",
   "metaDescription": "Generate dynamic UTM links for Meta Ads Manager using official {{site_source_name}}, {{campaign.name}}, and {{ad.name}} placement tokens.",
   "h1": "Meta Ads (Facebook & Instagram) Dynamic UTM Builder",
@@ -12216,7 +12216,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "google-business-profile-gmb",
-  "path": "/utm-link-builder/google-business-profile-gmb",
+    "path": "/google-business-profile-gmb",
   "title": "Google Business Profile (GMB) UTM Link Builder & Tracking Guide | SwiftKitHub",
   "metaDescription": "Create custom UTM tracking links for Google Business Profile (formerly GMB) website, appointment, and menu links to separate local search from organic in GA4.",
   "h1": "Google Business Profile (GMB) UTM Tracking Generator",
@@ -12320,7 +12320,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "tiktok-ads-dynamic-macros",
-  "path": "/utm-link-builder/tiktok-ads-dynamic-macros",
+    "path": "/tiktok-ads-dynamic-macros",
   "title": "TikTok Ads Dynamic Macro UTM Generator | SwiftKitHub",
   "metaDescription": "Build TikTok Ads tracking URLs with official dynamic macros (__CAMPAIGN_NAME__, __AID_NAME__, __CID_NAME__) for exact GA4 Paid Social reporting.",
   "h1": "TikTok Ads Dynamic Macro UTM Generator",
@@ -12419,7 +12419,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "email-newsletter-klaviyo-ga4",
-  "path": "/utm-link-builder/email-newsletter-klaviyo-ga4",
+    "path": "/email-newsletter-klaviyo-ga4",
   "title": "Klaviyo & Email Newsletter UTM Generator (GA4 Compliant) | SwiftKitHub",
   "metaDescription": "Generate GA4-compliant UTM campaign URLs for Klaviyo, Mailchimp, Substack, and Beehiiv email flows, newsletters, and promotional broadcasts.",
   "h1": "Email Newsletter & Klaviyo UTM Campaign Builder",
@@ -12523,7 +12523,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "china-vs-vietnam-electronics-hts-84-85",
-  "path": "/tariff-calculator/china-vs-vietnam-electronics-hts-84-85",
+    "path": "/china-vs-vietnam-electronics-hts-84-85",
   "title": "China vs. Vietnam Electronics Tariff Calculator (HTS 84 & 85) | SwiftKitHub",
   "metaDescription": "Compare 2026 landed import costs and Section 301 tariff exposure between China and Vietnam for consumer electronics, chargers, and audio hardware.",
   "h1": "China vs. Vietnam Electronics Tariff & Landed Cost Simulator",
@@ -12630,7 +12630,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "us-cbp-de-minimis-800-suspension-calculator",
-  "path": "/tariff-calculator/us-cbp-de-minimis-800-suspension-calculator",
+    "path": "/us-cbp-de-minimis-800-suspension-calculator",
   "title": "US CBP De Minimis ($800) Suspension & Informal Entry Fee Calculator | SwiftKitHub",
   "metaDescription": "Calculate import duty exposure under the US CBP Section 321 de minimis exemption suspension for low-value parcels entering the United States.",
   "h1": "US CBP De Minimis ($800) Suspension & Landed Cost Simulator",
@@ -12731,7 +12731,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "eu-3-euro-low-value-parcel-duty-ioss",
-  "path": "/tariff-calculator/eu-3-euro-low-value-parcel-duty-ioss",
+    "path": "/eu-3-euro-low-value-parcel-duty-ioss",
   "title": "EU Customs Reform (€3 Duty & IOSS VAT) Calculator | SwiftKitHub",
   "metaDescription": "Model the EU July 2026 customs reform impact: €3 flat customs duty on parcels under €150 and mandatory IOSS VAT collection for cross-border e-commerce.",
   "h1": "EU €3 Flat Duty & IOSS VAT Landed Cost Calculator",
@@ -12833,7 +12833,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "apparel-textiles-hts-61-62-landed-cost",
-  "path": "/tariff-calculator/apparel-textiles-hts-61-62-landed-cost",
+    "path": "/apparel-textiles-hts-61-62-landed-cost",
   "title": "Apparel & Textiles Landed Cost Tariff Calculator (HTS 61 & 62) | SwiftKitHub",
   "metaDescription": "Calculate landed costs for apparel and garment imports under HTS Chapters 61 and 62, factoring in 16%-32% MFN duties and Section 301 China tariffs.",
   "h1": "Apparel & Textiles (HTS 61 & 62) Landed Cost Calculator",
@@ -12939,7 +12939,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "4-3-to-16-9-converter",
-  "path": "/aspect-ratio-calculator/4-3-to-16-9-converter",
+    "path": "/4-3-to-16-9-converter",
   "title": "4:3 to 16:9 Aspect Ratio Converter & Pixel Calculator | SwiftKitHub",
   "metaDescription": "Convert 4:3 video and photo dimensions to 16:9 widescreen format without stretching. Calculate exact crop, pillarbox, and resolution scaling in pixels.",
   "h1": "4:3 to 16:9 Aspect Ratio Converter & Resolution Calculator",
@@ -13040,7 +13040,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "16-9-to-9-16-vertical-video-crop",
-  "path": "/aspect-ratio-calculator/16-9-to-9-16-vertical-video-crop",
+    "path": "/16-9-to-9-16-vertical-video-crop",
   "title": "16:9 to 9:16 Vertical Video Crop Calculator (TikTok & Reels) | SwiftKitHub",
   "metaDescription": "Calculate exact center crop dimensions to convert 16:9 horizontal video into 9:16 full-screen vertical video for TikTok, Instagram Reels, and YouTube Shorts.",
   "h1": "16:9 to 9:16 Vertical Video Crop Calculator",
@@ -13136,7 +13136,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "16-9-resolution-table-4k-1080p-720p",
-  "path": "/aspect-ratio-calculator/16-9-resolution-table-4k-1080p-720p",
+    "path": "/16-9-resolution-table-4k-1080p-720p",
   "title": "16:9 Widescreen Resolution Table & Dimension Guide | SwiftKitHub",
   "metaDescription": "Complete reference table for 16:9 widescreen video and display resolutions from 4320p (8K) and 2160p (4K) down to 1080p, 720p, and standard definition.",
   "h1": "16:9 Widescreen Resolution Cheat Sheet & Calculator",
@@ -13242,7 +13242,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "reverse-stripe-fee-invoice-calculator",
-  "path": "/payment-fees/reverse-stripe-fee-invoice-calculator",
+    "path": "/reverse-stripe-fee-invoice-calculator",
   "title": "Reverse Stripe Fee Calculator (Gross Invoice Amount) | SwiftKitHub",
   "metaDescription": "Calculate the exact invoice amount to bill clients so that credit card processing fees are covered and you receive 100% of your target net payout.",
   "h1": "Reverse Stripe Fee & Invoice Markup Calculator",
@@ -13348,7 +13348,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "stripe-vs-lemon-squeezy-vs-polar-mor",
-  "path": "/payment-fees/stripe-vs-lemon-squeezy-vs-polar-mor",
+    "path": "/stripe-vs-lemon-squeezy-vs-polar-mor",
   "title": "Stripe vs. Lemon Squeezy vs. Polar Fee Comparison | SwiftKitHub",
   "metaDescription": "Compare Merchant of Record (MoR) fees between Stripe Direct, Lemon Squeezy (5%+$0.50), and Polar (4%+$0.40) including global sales tax compliance costs.",
   "h1": "Stripe vs. Lemon Squeezy vs. Polar MoR Fee Showdown",
@@ -13449,7 +13449,7 @@ export const ALL_ROUTES = [
 },
 {
   "slug": "paypal-business-international-fee-calculator",
-  "path": "/payment-fees/paypal-business-international-fee-calculator",
+    "path": "/paypal-business-international-fee-calculator",
   "title": "PayPal Business International & Cross-Border Fee Calculator | SwiftKitHub",
   "metaDescription": "Calculate total deductions on cross-border PayPal transactions including 3.49%+$0.49 checkout fee, 1.50% international surcharge, and 3%-4% currency FX spread.",
   "h1": "PayPal Business International & Cross-Border Fee Calculator",
@@ -13554,5 +13554,215 @@ export const ALL_ROUTES = [
       "answer": "No. All calculations run strictly in your web browser with zero server storage."
     }
   ]
-}
+},
+  {
+  "slug": "dropshipping-break-even-roas-calculator",
+  "path": "/dropshipping-break-even-roas-calculator",
+  "category": "marketing",
+  "categorySlug": "marketing-advertising-calculators",
+  "categoryName": "Marketing & Advertising Calculators",
+  "title": "Dropshipping Break-Even ROAS Calculator • BEROAS Floor Formula",
+  "metaDescription": "Calculate true dropshipping break-even ROAS (BEROAS) after AliExpress/CJ supplier COGS, ePacket shipping, gateway cuts, and refund drag. 100% free with 0 ads.",
+  "h1": "Dropshipping Break-Even ROAS Calculator (BEROAS)",
+  "shortTitle": "Dropshipping Break-Even ROAS Calculator",
+  "subtitle": "Determine the exact minimum ROAS multiplier needed to break even on dropshipping paid ad campaigns after product cost, overseas shipping, payment processing, and return allowance.",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "faqs": [
+    {
+      "question": "What is the difference between Break-Even ROAS and Target ROAS in dropshipping?",
+      "answer": "Break-Even ROAS (BEROAS) represents the exact mathematical point where advertising revenue equals total costs with exactly $0.00 net profit. Target ROAS builds in your required commercial net profit margin (e.g. 15% to 25%) to ensure your dropshipping store remains cash-flow positive after scaling ad spend."
+    },
+    {
+      "question": "Why do dropshipping stores fail when scaling at 2.0x ROAS?",
+      "answer": "A 2.0x ROAS means advertising consumed 50% of revenue. If product supplier cost is 30%, international air shipping is 12%, payment processing is 3.5%, and customer returns consume 5%, total operating expenses reach 100.5% of revenue, producing a net loss on every order despite a seemingly positive ad manager ROAS."
+    },
+    {
+      "question": "How does return rate affect dropshipping break-even ROAS?",
+      "answer": "Because returning items back to overseas supplier warehouses is often economically unfeasible, customer refunds typically result in a 100% loss of both COGS and outbound shipping. A 5% refund drag requires increasing your break-even ROAS by approximately 0.15x to 0.25x across the board."
+    },
+    {
+      "question": "What payment processor fees should be included in BEROAS calculations?",
+      "answer": "Standard domestic card processing is 2.9% + $0.30, but cross-border cards frequently incur an additional 1.0% to 1.5% international fee, plus a 1% to 2% currency conversion spread if selling in foreign denominations."
+    },
+    {
+      "question": "Can I use this calculator for TikTok Shop dropshipping?",
+      "answer": "Yes. Simply adjust the platform fee to 6.0% (standard TikTok Shop US merchant fee) or 9.0% (TikTok Shop UK) and enter your agreed creator affiliate commission percentage."
+    }
+  ]
+},
+  {
+  "slug": "target-roas-poas-bid-calculator",
+  "path": "/target-roas-poas-bid-calculator",
+  "category": "marketing",
+  "categorySlug": "marketing-advertising-calculators",
+  "categoryName": "Marketing & Advertising Calculators",
+  "title": "Target ROAS & POAS Bid Calculator • Ad Profit Ceiling Formula",
+  "metaDescription": "Calculate required Meta & Google Ads Target ROAS bid caps to guarantee a 20% or 30% net profit margin. Reconcile POAS (Profit On Ad Spend) with zero ads.",
+  "h1": "Target ROAS & POAS Profit Bid Calculator",
+  "shortTitle": "Target ROAS & POAS Bid Calculator",
+  "subtitle": "Convert desired business net profit margins into exact Google Ads Target ROAS bid limits, Meta target cost floors, and true Profit On Ad Spend (POAS) thresholds.",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "faqs": [
+    {
+      "question": "Why is POAS superior to ROAS for paid media scaling?",
+      "answer": "ROAS (Revenue ÷ Ad Spend) creates illusions of profitability when scaling products with different gross margins. POAS (Gross Profit ÷ Ad Spend) tracks true cash generated. If POAS is 1.40x, every $1.00 spent on ads generated $1.40 in gross profit after product costs, ensuring cash accumulation."
+    },
+    {
+      "question": "How do I translate Target ROAS into Google Ads smart bidding?",
+      "answer": "In Google Ads campaigns utilizing Target ROAS bidding, convert the decimal multiplier to a percentage. For example, a 2.17x target multiplier is entered as 217% in the campaign bid settings."
+    },
+    {
+      "question": "What happens if our actual ROAS matches our Target ROAS exactly?",
+      "answer": "If your actual ad campaign delivers exactly at your Target ROAS threshold, your business realizes its intended target net profit margin percentage (e.g. 20%) on every order."
+    },
+    {
+      "question": "How should agency fees be factored into Target ROAS?",
+      "answer": "Add agency retainers or percentage-of-ad-spend commissions into the operating expenses per order field to ensure that client net margins are protected after agency management cuts."
+    },
+    {
+      "question": "Can Target ROAS be set uniformly across all product catalogs?",
+      "answer": "No. High-margin SKUs (e.g. 80% gross margin) can scale aggressively at a lower Target ROAS (e.g. 1.8x), while lower-margin items (40% gross margin) require higher targets (2.8x+) to avoid operating deficits."
+    }
+  ]
+},
+  {
+  "slug": "tiktok-shop-uk-vat-profit-calculator",
+  "path": "/tiktok-shop-uk-vat-profit-calculator",
+  "category": "commerce",
+  "categorySlug": "ecommerce-shopify-calculators",
+  "categoryName": "E-Commerce & Shopify Calculators",
+  "title": "TikTok Shop UK VAT & Profit Calculator • 2026 Seller Payout Math",
+  "metaDescription": "Calculate 2026 TikTok Shop UK seller profits after 20% standard VAT, 9% referral commissions, affiliate creator cuts, and FBT logistics. Free with zero ads.",
+  "h1": "TikTok Shop UK VAT & Net Payout Calculator",
+  "shortTitle": "TikTok Shop UK VAT & Profit Calculator",
+  "subtitle": "Reconcile UK HMRC 20% standard VAT obligations, TikTok Shop UK 9% referral fees, affiliate cuts, and FBT shipping to model true take-home GBP seller profits.",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "faqs": [
+    {
+      "question": "Does TikTok Shop UK charge referral fees on the VAT amount?",
+      "answer": "Yes. TikTok Shop UK referral fees (standard 9% rate for mature categories) are calculated on the gross customer checkout total, which includes 20% UK VAT and customer-paid shipping charges."
+    },
+    {
+      "question": "What is the difference for non-VAT registered UK sellers under the £90,000 threshold?",
+      "answer": "Sellers below the UK VAT threshold (£90,000 turnover) do not remit 20% output VAT to HMRC, increasing their immediate retained margin. However, they cannot reclaim input VAT paid on inventory manufacturing and UK shipping services."
+    },
+    {
+      "question": "How does Fulfilled by TikTok (FBT) billing operate in the UK?",
+      "answer": "FBT charges pick-and-pack fulfillment fees typically ranging from £1.80 to £3.50 depending on parcel weight and dimensions, with standard 48-hour tracked domestic delivery across mainland Britain."
+    },
+    {
+      "question": "Are creator affiliate commissions subject to VAT?",
+      "answer": "Affiliate commissions are paid from gross order proceeds. If the creator is UK VAT registered, reverse charge or standard B2B VAT invoicing rules may apply depending on your corporate tax classification."
+    },
+    {
+      "question": "How do UK shipping subsidies affect final payouts?",
+      "answer": "When TikTok funds free shipping promotions for UK buyers, the platform reimburses the courier cost directly to the seller account, ensuring gross seller payouts remain unaffected by consumer freight discounts."
+    }
+  ]
+},
+  {
+  "slug": "dropshipping-selling-price-markup-calculator",
+  "path": "/dropshipping-selling-price-markup-calculator",
+  "category": "commerce",
+  "categorySlug": "ecommerce-shopify-calculators",
+  "categoryName": "E-Commerce & Shopify Calculators",
+  "title": "Dropshipping Selling Price & Markup Calculator • Retail Anchor Math",
+  "metaDescription": "Calculate optimal dropshipping retail prices, compare-at anchor discounts, and markup multipliers from landed supplier cost, ad CPA, and target net profit margin.",
+  "h1": "Dropshipping Selling Price & Markup Calculator",
+  "shortTitle": "Dropshipping Selling Price & Markup Calculator",
+  "subtitle": "Solve backwards from your supplier landed cost, expected customer acquisition cost (CPA), and target net margin to generate optimal retail and perceived anchor prices.",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "faqs": [
+    {
+      "question": "Why is a standard 2x (keystone) markup insufficient for dropshipping?",
+      "answer": "A traditional 2x markup leaves only a 50% gross margin. In paid-traffic e-commerce, customer acquisition costs on Meta and TikTok frequently consume 35% to 45% of revenue alone. Adding payment processing (3%) and refunds (5%) wipes out all profit unless markups exceed 3.0x."
+    },
+    {
+      "question": "What is the difference between markup and margin?",
+      "answer": "Markup is the percentage added to unit cost to determine the selling price ((Price - Cost) ÷ Cost). Margin is the percentage of selling price that represents profit ((Price - Cost) ÷ Price). A 300% markup corresponds to a 75% gross margin."
+    },
+    {
+      "question": "How should psychological pricing (.99 vs .95) be incorporated?",
+      "answer": "After calculating your mathematical target price, round up to the nearest psychological consumer tier such as .99, .95, or a clean integer for premium luxury goods."
+    },
+    {
+      "question": "Can I lower my retail price if my creative ad CPA drops?",
+      "answer": "Rather than lowering retail price when ad performance improves, maintain price to build cash reserves and customer lifetime value (LTV), testing tiered promotional discounts for bundle orders instead."
+    },
+    {
+      "question": "How does the Break-Even Floor Price protect advertising budgets?",
+      "answer": "The Break-Even Floor Price represents the absolute lowest price you can charge to recover supplier cost, shipping, and expected ad CPA with zero net profit. Never discount below this floor during promotional flash sales."
+    }
+  ]
+},
+  {
+  "slug": "tiktok-average-views-engagement-calculator",
+  "path": "/tiktok-average-views-engagement-calculator",
+  "category": "social",
+  "categorySlug": "social-media-utilities",
+  "categoryName": "Social Media Utilities",
+  "title": "TikTok Average Views & Engagement Calculator • Median & Outlier Math",
+  "metaDescription": "Calculate median views, mean views, viral outlier multipliers, and weighted engagement rates across TikTok video batches. Benchmark FYP performance with 0 ads.",
+  "h1": "TikTok Average Views & Batch Engagement Calculator",
+  "shortTitle": "TikTok Average Views & Engagement Calculator",
+  "subtitle": "Analyze video performance batches to separate baseline account traction from viral algorithmic spikes. Computes true median views and weighted save/share engagement.",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "faqs": [
+    {
+      "question": "Why should brands look at median views instead of mean views?",
+      "answer": "A single video that gained 2,000,000 views can inflate an account's average views to 200,000, even if the other 9 videos struggled to reach 5,000 views. Median views show what a sponsor can realistically expect on a typical partnership post."
+    },
+    {
+      "question": "How many videos should be included in an average views audit?",
+      "answer": "Auditing between 7 and 15 recent non-pinned video uploads provides a reliable statistical representation of current algorithmic standing."
+    },
+    {
+      "question": "What is considered a healthy TikTok engagement rate in 2026?",
+      "answer": "Across view-based calculations, an engagement rate between 4% and 8% is healthy. Accounts above 8% demonstrate high audience affinity and comments-to-views conversion."
+    },
+    {
+      "question": "Why does the TikTok algorithm prioritize saves and shares over likes?",
+      "answer": "Saves signal high reference utility, and shares drive external traffic back into the TikTok ecosystem. Both signals carry significantly higher algorithmic ranking weight than simple double-tap likes."
+    },
+    {
+      "question": "How can creators eliminate the 200-view algorithmic sandbox?",
+      "answer": "Initial 200-view tests measure 3-second hook retention and completion rates. Improving video opening pacing and sound design to keep over 65% of viewers past second 3 unlocks broader FYP distribution pools."
+    }
+  ]
+},
+  {
+  "slug": "youtube-shorts-engagement-retention-calculator",
+  "path": "/youtube-shorts-engagement-retention-calculator",
+  "category": "social",
+  "categorySlug": "social-media-utilities",
+  "categoryName": "Social Media Utilities",
+  "title": "YouTube Shorts Retention & Engagement Calculator • Swipe-Away Math",
+  "metaDescription": "Calculate YouTube Shorts Viewed vs Swiped Away percentage, loop completion rates, and engagements per 1,000 views. Benchmark 2026 Shorts feed algorithm scores.",
+  "h1": "YouTube Shorts Retention & Algorithm Score Calculator",
+  "shortTitle": "YouTube Shorts Retention & Engagement Calculator",
+  "subtitle": "Audit YouTube Shorts viewer retention metrics against verified 2026 algorithm thresholds. Evaluates stayed-to-watch percentage and average percentage viewed.",
+  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "faqs": [
+    {
+      "question": "What is the single most important metric for YouTube Shorts?",
+      "answer": "The Viewed vs. Swiped Away metric in YouTube Studio is the initial gatekeeper. If fewer than 65% of feed impressions choose to watch past the first second, YouTube will not expand sampling regardless of overall video quality."
+    },
+    {
+      "question": "How can a Short achieve over 100% Average Percentage Viewed?",
+      "answer": "When viewers watch a video multiple times consecutively or re-watch segments, total duration watched exceeds total video length, producing APV metrics of 110% to 150%+."
+    },
+    {
+      "question": "What is an ideal length for YouTube Shorts in 2026?",
+      "answer": "While YouTube supports up to 3 minutes, videos between 25 and 45 seconds that maintain intense information density achieve the highest balance of high APV and total watch time volume."
+    },
+    {
+      "question": "Do comments and shares impact YouTube Shorts recommendations?",
+      "answer": "Yes. Comments indicate viewer engagement time, while external shares bring off-platform users into YouTube, both of which serve as strong secondary signals to the recommendation neural network."
+    },
+    {
+      "question": "How long does it take for a YouTube Short to take off?",
+      "answer": "Shorts can take off immediately during the initial 2-hour seed test or remain dormant for 3 to 7 days before the recommendation algorithm finds the optimal target interest cluster."
+    }
+  ]
+},
 ];

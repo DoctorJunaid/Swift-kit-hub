@@ -5,6 +5,8 @@ import { CalculationMode } from '../../stores/roasStore';
 import { Breadcrumbs } from '../common/Breadcrumbs';
 import { ALL_REGISTRY_TOOLS } from '../../lib/tools-registry';
 import { EmbedModal } from '../calculator/EmbedModal';
+import { getPartnerOfferForSlug } from '../../config/partnerOffers';
+import { ContextualPartnerCard } from '../common/ContextualPartnerCard';
 
 export interface ToolPageTemplateProps {
   route?: RouteDefinition;
@@ -94,6 +96,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
   const resolvedCategoryName = categoryName || currentTool?.categoryName || 'Marketing & Advertising Calculators';
   const resolvedCategorySlug = categorySlug || currentTool?.categorySlug || 'marketing-advertising-calculators';
   const toolDisplayName = title || currentTool?.name || safeRoute.shortTitle || safeRoute.h1 || 'Calculator';
+  const partnerOffer = safeRoute?.slug ? getPartnerOfferForSlug(safeRoute.slug) : null;
 
   const isFinancialOrCommerce =
     resolvedCategorySlug === 'marketing-advertising-calculators' ||
@@ -388,6 +391,13 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
 
         {/* Sentinel boundary marking the end of calculator inputs and outputs (HUD disappears past this point) */}
         <div id="calculator-workbench-boundary" className="w-full h-px pointer-events-none" aria-hidden="true" />
+
+        {/* Contextual B2B Partner Recommendation (Respectful Zero-Ad Monetization) */}
+        {!isEmbedMode && partnerOffer && (
+          <section aria-label="Partner Recommendation" className="w-full">
+            <ContextualPartnerCard offer={partnerOffer} />
+          </section>
+        )}
 
         {/* Recommended Sibling Tools Rail (Hidden in Embed Mode) */}
         {!isEmbedMode && recommendedRail && (

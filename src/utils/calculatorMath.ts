@@ -3433,3 +3433,232 @@ export function calculateUnitEconomicsWaterfallMetrics(
     waterfallSteps,
   };
 }
+
+// =========================================================================
+// WAVE 2 GSC-DRIVEN LONG-TAIL MATH ENGINES
+// =========================================================================
+
+export interface DropshippingBreakEvenRoasResult {
+  grossRevenue: number;
+  gatewayFee: number;
+  refundLoss: number;
+  totalCostBeforeAds: number;
+  netContributionBeforeAds: number;
+  breakEvenRoas: number | null;
+  maxCpaFloor: number;
+  currentNetProfit: number;
+  currentNetMarginPercent: number;
+}
+
+export function calculateDropshippingBreakEvenRoas(
+  price: number,
+  cogs: number,
+  shipping: number,
+  gatewayFeePct: number = 2.9,
+  gatewayFixed: number = 0.30,
+  refundDragPct: number = 5.0,
+  currentAdCpa: number = 0
+): DropshippingBreakEvenRoasResult {
+  const grossRevenue = round2(price);
+  const gatewayFee = round2(grossRevenue * (gatewayFeePct / 100) + gatewayFixed);
+  const refundLoss = round2(grossRevenue * (refundDragPct / 100));
+  const totalCostBeforeAds = round2(cogs + shipping + gatewayFee + refundLoss);
+  const netContributionBeforeAds = round2(grossRevenue - totalCostBeforeAds);
+  const breakEvenRoas = netContributionBeforeAds > 0 ? round2(grossRevenue / netContributionBeforeAds) : null;
+  const maxCpaFloor = Math.max(0, netContributionBeforeAds);
+  const currentNetProfit = round2(netContributionBeforeAds - currentAdCpa);
+  const currentNetMarginPercent = grossRevenue > 0 ? round2((currentNetProfit / grossRevenue) * 100) : 0;
+
+  return {
+    grossRevenue,
+    gatewayFee,
+    refundLoss,
+    totalCostBeforeAds,
+    netContributionBeforeAds,
+    breakEvenRoas,
+    maxCpaFloor,
+    currentNetProfit,
+    currentNetMarginPercent,
+  };
+}
+
+export interface TargetRoasPoasResult {
+  targetAov: number;
+  cogs: number;
+  operatingExpenses: number;
+  targetNetMarginDollar: number;
+  maxAllowableAdSpend: number;
+  targetRoasBidCap: number | null;
+  grossProfitBeforeAds: number;
+  breakEvenRoasFloor: number | null;
+  realizedPoas: number | null;
+}
+
+export function calculateTargetRoasPoasMetrics(
+  targetAov: number,
+  cogs: number,
+  operatingExpensesPerOrder: number,
+  targetNetMarginPct: number,
+  adSpendPerOrder: number
+): TargetRoasPoasResult {
+  const aov = round2(targetAov);
+  const targetNetMarginDollar = round2(aov * (targetNetMarginPct / 100));
+  const maxAllowableAdSpend = Math.max(0, round2(aov - cogs - operatingExpensesPerOrder - targetNetMarginDollar));
+  const targetRoasBidCap = maxAllowableAdSpend > 0 ? round2(aov / maxAllowableAdSpend) : null;
+  const grossProfitBeforeAds = round2(aov - cogs - operatingExpensesPerOrder);
+  const breakEvenRoasFloor = grossProfitBeforeAds > 0 ? round2(aov / grossProfitBeforeAds) : null;
+  const realizedPoas = adSpendPerOrder > 0 ? round2(grossProfitBeforeAds / adSpendPerOrder) : null;
+
+  return {
+    targetAov: aov,
+    cogs,
+    operatingExpenses: operatingExpensesPerOrder,
+    targetNetMarginDollar,
+    maxAllowableAdSpend,
+    targetRoasBidCap,
+    grossProfitBeforeAds,
+    breakEvenRoasFloor,
+    realizedPoas,
+  };
+}
+
+export interface TikTokUkVatProfitResult {
+  retailPriceIncVat: number;
+  netRevenueExVat: number;
+  outputVat: number;
+  totalMarketplaceFees: number;
+  tiktokReferralFee: number;
+  tiktokAffiliateFee: number;
+  totalLandedCost: number;
+  netProfit: number;
+  netMarginPercent: number;
+}
+
+export function calculateTikTokUkVatProfit(
+  retailPriceIncVat: number,
+  landedCostExVat: number,
+  fbtShippingExVat: number = 2.50,
+  isVatRegistered: boolean = true,
+  referralFeePct: number = 9.0,
+  affiliateCommissionPct: number = 10.0
+): TikTokUkVatProfitResult {
+  const price = round2(retailPriceIncVat);
+  const outputVat = isVatRegistered ? round2(price - (price / 1.2)) : 0;
+  const netRevenueExVat = isVatRegistered ? round2(price / 1.2) : price;
+  const tiktokReferralFee = round2(price * (referralFeePct / 100));
+  const tiktokAffiliateFee = round2(price * (affiliateCommissionPct / 100));
+  const totalMarketplaceFees = round2(tiktokReferralFee + tiktokAffiliateFee);
+  const totalLandedCost = round2(landedCostExVat + fbtShippingExVat);
+  const netProfit = round2(netRevenueExVat - totalLandedCost - totalMarketplaceFees);
+  const netMarginPercent = price > 0 ? round2((netProfit / price) * 100) : 0;
+
+  return {
+    retailPriceIncVat: price,
+    netRevenueExVat,
+    outputVat,
+    totalMarketplaceFees,
+    tiktokReferralFee,
+    tiktokAffiliateFee,
+    totalLandedCost,
+    netProfit,
+    netMarginPercent,
+  };
+}
+
+export interface DropshippingMarkupPriceResult {
+  targetSellingPrice: number;
+  compareAtAnchorPrice: number;
+  markupMultiple: number;
+  netProfitDollars: number;
+  breakEvenFloorPrice: number;
+}
+
+export function calculateDropshippingMarkupPrice(
+  supplierLandedCost: number,
+  desiredNetMarginPct: number = 25,
+  expectedAdCpa: number = 18,
+  platformFeePct: number = 2.9,
+  platformFixed: number = 0.30
+): DropshippingMarkupPriceResult {
+  const marginFraction = (desiredNetMarginPct + platformFeePct) / 100;
+  const targetSellingPrice = marginFraction < 1
+    ? round2((supplierLandedCost + expectedAdCpa + platformFixed) / (1 - marginFraction))
+    : round2((supplierLandedCost + expectedAdCpa + platformFixed) * 1.5);
+  const compareAtAnchorPrice = round2(targetSellingPrice * 1.6);
+  const markupMultiple = supplierLandedCost > 0 ? round2(targetSellingPrice / supplierLandedCost) : 0;
+  const netProfitDollars = round2(targetSellingPrice * (desiredNetMarginPct / 100));
+  const breakEvenFraction = platformFeePct / 100;
+  const breakEvenFloorPrice = round2((supplierLandedCost + expectedAdCpa + platformFixed) / (1 - breakEvenFraction));
+
+  return {
+    targetSellingPrice,
+    compareAtAnchorPrice,
+    markupMultiple,
+    netProfitDollars,
+    breakEvenFloorPrice,
+  };
+}
+
+export interface TikTokAverageViewsResult {
+  meanViews: number;
+  medianViews: number;
+  viralOutlierMultiplier: number;
+  averageEngagementRatePercent: number;
+}
+
+export function calculateTikTokAverageViews(
+  viewsList: number[],
+  totalEngagements: number = 0
+): TikTokAverageViewsResult {
+  const valid = viewsList.filter(v => typeof v === "number" && !isNaN(v) && v > 0);
+  if (valid.length === 0) {
+    return { meanViews: 0, medianViews: 0, viralOutlierMultiplier: 0, averageEngagementRatePercent: 0 };
+  }
+  const sumViews = valid.reduce((a, b) => a + b, 0);
+  const meanViews = Math.round(sumViews / valid.length);
+  const sorted = [...valid].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  const medianViews = sorted.length % 2 !== 0 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+  const maxViews = sorted[sorted.length - 1];
+  const viralOutlierMultiplier = medianViews > 0 ? round2(maxViews / medianViews) : 1;
+  const averageEngagementRatePercent = sumViews > 0 ? round2((totalEngagements / sumViews) * 100) : 0;
+
+  return {
+    meanViews,
+    medianViews,
+    viralOutlierMultiplier,
+    averageEngagementRatePercent,
+  };
+}
+
+export interface ShortsRetentionResult {
+  algorithmVerdict: "Strong Viral Loop" | "Moderate Browse Reach" | "High Swipe-Away Risk";
+  totalEngagements: number;
+  engagementsPer1kViews: number;
+  retentionScore: number;
+}
+
+export function calculateShortsRetentionMetrics(
+  views: number,
+  stayedToWatchPct: number,
+  avgPercentageViewed: number,
+  likes: number,
+  comments: number,
+  shares: number
+): ShortsRetentionResult {
+  const algorithmVerdict = stayedToWatchPct >= 72
+    ? "Strong Viral Loop"
+    : stayedToWatchPct >= 60
+    ? "Moderate Browse Reach"
+    : "High Swipe-Away Risk";
+  const totalEngagements = likes + comments + shares;
+  const engagementsPer1kViews = views > 0 ? round2((totalEngagements / views) * 1000) : 0;
+  const retentionScore = round2((stayedToWatchPct * 0.6) + (Math.min(avgPercentageViewed, 150) * 0.4));
+
+  return {
+    algorithmVerdict,
+    totalEngagements,
+    engagementsPer1kViews,
+    retentionScore,
+  };
+}

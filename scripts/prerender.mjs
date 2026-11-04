@@ -21,6 +21,14 @@ runCat(catModule, catModule.exports);
 const { CATEGORIES: CATEGORIES_FULL, ALL_TOOLS: CENTRAL_REGISTRY_TOOLS } = catModule.exports;
 const ALL_TOOLS_COUNT = CENTRAL_REGISTRY_TOOLS.length;
 
+// Load programmatic routes matrix dynamically using esbuild
+const progSource = fs.readFileSync(path.resolve(rootDir, "src/data/programmatic-seo-matrix.ts"), "utf-8");
+const progTranspiled = esbuild.transformSync(progSource, { loader: "ts", format: "cjs" }).code;
+const progModule = { exports: {} };
+const runProg = new Function("module", "exports", progTranspiled);
+runProg(progModule, progModule.exports);
+const { PROGRAMMATIC_ROUTES } = progModule.exports;
+
 export const NOINDEX_SCRAPER_TRAP_SLUGS = new Set([
   'unit-converter',
   'tip-calculator',
@@ -722,6 +730,46 @@ function generateHomeStaticContent(route) {
               <span>NO SIGNUP</span>
               <span>2026 FEE SCHEDULES</span>
               <span>${ALL_TOOLS_COUNT} TOOLS</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Trending 2026 Workbenches (High-Intent Commercial Concentrator) -->
+        <section aria-label="Most Audited 2026 Calculators" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+          <div class="rounded-2xl bg-gradient-to-r from-amber-50/70 via-indigo-50/50 to-emerald-50/70 border border-slate-200/80 p-4 sm:p-5 shadow-xs">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-slate-800">
+                  Trending 2026 Workbenches:
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <a href="/break-even-roas-calculator" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs">
+                  Break-Even ROAS
+                </a>
+                <a href="/dropshipping-break-even-roas-calculator" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs">
+                  Dropshipping BEROAS
+                </a>
+                <a href="/target-roas-poas-bid-calculator" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs">
+                  Target ROAS / POAS
+                </a>
+                <a href="/tiktok-shop-uk-vat-profit-calculator" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-indigo-400 hover:text-indigo-700 transition-colors shadow-2xs">
+                  TikTok UK VAT
+                </a>
+                <a href="/dropshipping-selling-price-markup-calculator" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-indigo-400 hover:text-indigo-700 transition-colors shadow-2xs">
+                  Dropshipping Markup
+                </a>
+                <a href="/payout-statement-auditor" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-emerald-400 hover:text-emerald-700 transition-colors shadow-2xs">
+                  Payout Fee Auditor
+                </a>
+                <a href="/c2pa-ai-credentials-inspector" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-emerald-400 hover:text-emerald-700 transition-colors shadow-2xs">
+                  C2PA AI Inspector
+                </a>
+                <a href="/ecommerce-formulas-guide" class="px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 font-bold text-indigo-700 hover:bg-indigo-100 transition-colors shadow-2xs">
+                  2026 Formulas Guide &rarr;
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -2748,42 +2796,63 @@ function generateEcommerceFormulasGuideStaticContent(route, allRoutes) {
       symbol: "ROAS_BE",
       formula: "Gross Revenue ÷ Gross Profit Before Ads (Max Allowable CPA)",
       example: "$50.00 Revenue ÷ $21.00 Gross Profit = 2.38x Break-Even ROAS",
-      explanation: "The minimum return required on advertising spend so that net order profit is exactly $0.00. Any campaign performance above this floor generates positive cash flow."
+      explanation: "The minimum return required on advertising spend so that net order profit is exactly $0.00. Any campaign performance above this floor generates positive cash flow.",
+      tools: [
+        { label: "Break-Even ROAS Calculator", href: "/break-even-roas-calculator" },
+        { label: "Dropshipping BEROAS Calculator", href: "/dropshipping-break-even-roas-calculator" },
+      ]
     },
     {
       title: "2. Gross Profit Before Ads (Max Allowable CPA)",
       symbol: "Π_gross",
       formula: "Gross Revenue - Total Landed COGS - Total Platform & Payment Fees",
       example: "$50.00 - $20.00 (COGS+Ship) - $9.00 (Fees) = $21.00 Max Allowable CPA",
-      explanation: "The maximum dollar amount a media buyer can spend to acquire one paying customer before losing money on the transaction."
+      explanation: "The maximum dollar amount a media buyer can spend to acquire one paying customer before losing money on the transaction.",
+      tools: [
+        { label: "Target ROAS & POAS Bid Calculator", href: "/target-roas-poas-bid-calculator" },
+      ]
     },
     {
       title: "3. Net Profit Margin (%)",
       symbol: "Net Margin %",
       formula: "(Net Profit ÷ Gross Revenue) × 100",
       example: "($11.00 Net Profit ÷ $50.00 Gross Revenue) × 100 = 22.00% Net Margin",
-      explanation: "The final percentage of each customer dollar retained as net profit after all inventory, shipping, platform fees, affiliate commissions, and advertising costs."
+      explanation: "The final percentage of each customer dollar retained as net profit after all inventory, shipping, platform fees, affiliate commissions, and advertising costs.",
+      tools: [
+        { label: "Dropshipping Profit Calculator", href: "/dropshipping-profit-calculator" },
+        { label: "Shopify COD / RTO Profit Calculator", href: "/shopify-cod-rto-profit-calculator" },
+      ]
     },
     {
       title: "4. Effective Platform Take-Rate (%)",
       symbol: "Take-Rate %",
       formula: "(Total Platform & Processing Fees ÷ Gross Revenue) × 100",
       example: "($9.00 Total Fees ÷ $50.00 Gross Revenue) × 100 = 18.00% Take-Rate",
-      explanation: "The blended percentage deduction claimed by marketplace commissions, payment gateways, and third-party checkout software."
+      explanation: "The blended percentage deduction claimed by marketplace commissions, payment gateways, and third-party checkout software.",
+      tools: [
+        { label: "TikTok Shop UK VAT Profit Calculator", href: "/tiktok-shop-uk-vat-profit-calculator" },
+        { label: "Polar vs Lemon Squeezy Fee Calculator", href: "/polar-vs-lemon-squeezy-fee-calculator" },
+      ]
     },
     {
       title: "5. Marketing Efficiency Ratio (MER / Blended ROAS)",
       symbol: "MER",
       formula: "Total Store Revenue ÷ Total Marketing Ad Spend Across All Channels",
       example: "$100,000 Total Store Revenue ÷ $30,000 Total Blended Ad Spend = 3.33x MER",
-      explanation: "Macro-level measure of true store efficiency that avoids ad network attribution overlap (Meta vs TikTok vs Google Ads)."
+      explanation: "Macro-level measure of true store efficiency that avoids ad network attribution overlap (Meta vs TikTok vs Google Ads).",
+      tools: [
+        { label: "E-Commerce Unit Economics Waterfall", href: "/ecommerce-unit-economics-waterfall" },
+      ]
     },
     {
       title: "6. Reverse Invoice Amount (Gross Billing Target)",
       symbol: "G_target",
       formula: "(Desired Net Payout + Fixed Fee) ÷ (1 - Processing Fee Rate)",
       example: "($1,000 Net + $0.30 Fixed) ÷ (1 - 0.029) = $1,030.18 Billed Gross",
-      explanation: "The exact amount you must charge or invoice a client so that after percentage and fixed credit card processing deductions, your bank receives your desired net payout."
+      explanation: "The exact amount you must charge or invoice a client so that after percentage and fixed credit card processing deductions, your bank receives your desired net payout.",
+      tools: [
+        { label: "Payout Statement Auditor", href: "/payout-statement-auditor" },
+      ]
     }
   ];
 
@@ -2823,9 +2892,18 @@ function generateEcommerceFormulasGuideStaticContent(route, allRoutes) {
                 <div class="text-xs text-emerald-700 font-mono font-medium mb-2">
                   Example: ${f.example}
                 </div>
-                <p class="text-xs text-slate-600 leading-relaxed">
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">
                   ${f.explanation}
                 </p>
+                ${f.tools ? `
+                  <div class="mt-3 pt-2.5 border-t border-slate-200/80 flex flex-wrap gap-2">
+                    ${f.tools.map(t => `
+                      <a href="${t.href}" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-md transition-colors border border-indigo-200/60">
+                        <span>Launch ${t.label} &rarr;</span>
+                      </a>
+                    `).join('')}
+                  </div>
+                ` : ''}
               </div>
             `).join('')}
           </div>
@@ -3147,6 +3225,204 @@ function generateDeMinimisTariffStaticContent(route, allRoutes) {
   `;
 }
 
+
+function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
+  const parentCat = CATEGORIES_FULL.find((c) => c.slug === progConfig.categorySlug);
+  const siblingTools = (parentCat ? parentCat.tools : [])
+    .filter((t) => t.slug !== route.slug && t.status === "live");
+  const relatedTools = siblingTools.length > 0
+    ? siblingTools.slice(0, 6)
+    : allRoutes.filter((r) => r.slug !== route.slug && r.categorySlug === progConfig.categorySlug).slice(0, 6);
+
+  return `
+    <div class="w-full min-h-screen bg-[#FAFAF9] text-stone-900 font-sans antialiased flex flex-col">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1 flex flex-col gap-6">
+        <!-- Breadcrumbs -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-stone-500">
+          <a href="/" class="hover:text-stone-900 transition-colors">Home</a>
+          <span class="text-stone-300">/</span>
+          <a href="/category/${progConfig.categorySlug}" class="hover:text-stone-900 transition-colors">${progConfig.categoryName}</a>
+          <span class="text-stone-300">/</span>
+          <span class="text-stone-800 font-medium truncate">${progConfig.h1}</span>
+        </nav>
+
+        <!-- Header -->
+        <section class="border-b border-stone-200/80 pb-4">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-200/70">
+              2026 Verified Workbench
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-900 border border-emerald-200/70">
+              100% In-Browser Privacy
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 mb-2">
+            ${progConfig.h1}
+          </h1>
+          <p class="text-sm sm:text-base text-stone-600 max-w-3xl leading-relaxed">
+            ${progConfig.subtitle}
+          </p>
+        </section>
+
+        <!-- Interactive Workbench Container -->
+        <section class="bg-white rounded-[20px] border border-stone-200/80 shadow-xs p-5 sm:p-7">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-stone-900">Live Calculation Workbench</h2>
+              <p class="text-xs text-stone-500">Inputs execute client-side in browser memory with zero cloud transmission.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-stone-100 text-stone-800">
+              Instant Mode
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-3 bg-stone-50/60 p-4 rounded-xl border border-stone-200/60">
+              <span class="text-xs font-bold text-stone-700 uppercase tracking-wider block">Standard Parameters</span>
+              ${Object.entries(progConfig.presetData).map(([key, val]) => `
+                <div class="flex items-center justify-between text-xs py-1 border-b border-stone-200/40">
+                  <span class="text-stone-600 font-medium">${key.replace(/([A-Z])/g, " $1").replace(/^./, str => str.toUpperCase())}</span>
+                  <span class="font-mono text-stone-900 font-semibold">${typeof val === "boolean" ? (val ? "Active" : "Disabled") : val}</span>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="space-y-3 bg-emerald-50/40 p-4 rounded-xl border border-emerald-200/60">
+              <span class="text-xs font-bold text-emerald-900 uppercase tracking-wider block">Audited Output Summary</span>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                Deterministic calculations execute instantaneously in your browser. Use the share button in the application to generate reproducible state URLs for colleagues and audit reports.
+              </p>
+              <div class="p-3 bg-white rounded-lg border border-emerald-200 text-xs font-mono text-emerald-800 font-bold">
+                ✓ 2026 Audit Ready • Verified Formulas • 0 KB Remote Upload
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mathematical Formulas & Variables -->
+        <section class="bg-white rounded-[20px] border border-stone-200/80 shadow-xs p-5 sm:p-7">
+          <h2 class="text-lg font-bold text-stone-900 mb-2">Mathematical Formulas &amp; Variable Breakdown</h2>
+          <p class="text-xs sm:text-sm text-stone-600 mb-4">
+            Standardized mathematical definitions and variable relationships utilized in this calculator:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${progConfig.formulaBreakdown.map(f => `
+              <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-bold text-stone-800">${f.title}</span>
+                  <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-stone-200/80 text-stone-700">${f.symbol}</span>
+                </div>
+                <div class="font-mono text-xs text-sky-800 bg-sky-50/80 border border-sky-200/60 p-2 rounded-md mb-2 break-all">
+                  ${f.formula}
+                </div>
+                <p class="text-xs text-stone-600 leading-relaxed">${f.explanation}</p>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- Step-by-Step Worked Example -->
+        <section class="bg-white rounded-[20px] border border-stone-200/80 shadow-xs p-5 sm:p-7">
+          <h2 class="text-lg font-bold text-stone-900 mb-1">Step-by-Step Worked Real-World Example</h2>
+          <p class="text-xs font-medium text-stone-500 mb-4">Scenario: ${progConfig.workedExample.scenarioTitle}</p>
+          <ol class="space-y-3">
+            ${progConfig.workedExample.narrativeSteps.map(step => `
+              <li class="flex items-start gap-3 p-3.5 rounded-xl bg-stone-50/70 border border-stone-200/70">
+                <span class="w-6 h-6 rounded-full bg-stone-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  ${step.stepNumber}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900 block mb-1">${step.label}</span>
+                  <div class="font-mono text-xs text-stone-700 bg-white px-2.5 py-1.5 rounded border border-stone-200 mb-1">
+                    ${step.calculation}
+                  </div>
+                  <span class="text-xs text-emerald-700 font-medium block">→ Result: ${step.result}</span>
+                </div>
+              </li>
+            `).join("")}
+          </ol>
+        </section>
+
+        <!-- 2026 Industry Benchmarks Table -->
+        <section class="bg-white rounded-[20px] border border-stone-200/80 shadow-xs p-5 sm:p-7 overflow-x-auto">
+          <h2 class="text-lg font-bold text-stone-900 mb-2">2026 Industry Benchmarks &amp; Reference Schedule</h2>
+          <p class="text-xs sm:text-sm text-stone-600 mb-4">Verified operating rates, thresholds, and performance tiers:</p>
+          <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[500px]">
+            <thead>
+              <tr class="border-b border-stone-200 bg-stone-50/80">
+                ${progConfig.benchmarkTable.headers.map(h => `
+                  <th class="py-2.5 px-3 font-bold text-stone-900">${h}</th>
+                `).join("")}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100">
+              ${progConfig.benchmarkTable.rows.map(row => `
+                <tr class="hover:bg-stone-50/50 transition-colors">
+                  ${row.map((cell, idx) => `
+                    <td class="py-2.5 px-3 text-stone-700 ${idx === 0 ? "font-semibold text-stone-900" : ""}">${cell}</td>
+                  `).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Technical Implementation & Execution Standards -->
+        <section class="bg-white rounded-[20px] border border-stone-200/80 shadow-xs p-5 sm:p-7">
+          <h2 class="text-lg font-bold text-stone-900 mb-2">Technical Implementation &amp; Execution Standards</h2>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+            Executing deterministic calculations client-side ensures 100% operational privacy and instantaneous scenario evaluation. In production environments, parameter verification, fee reconciliation, and algorithmic calibration should adhere to modern digital standards.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-stone-600 leading-relaxed">
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
+              <h3 class="font-bold text-stone-900 text-sm mb-1.5">Zero Data Leakage &amp; Browser Sandbox</h3>
+              <p>
+                Unlike server-dependent cloud utilities, all arithmetic models execute locally within modern browser JavaScript memory registers. Proprietary business variables, customer acquisition metrics, and internal profit margins remain strictly private on the user device without network transit.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
+              <h3 class="font-bold text-stone-900 text-sm mb-1.5">Stateless Scenario Permalinks</h3>
+              <p>
+                Shareable calculation states encode active variables directly into URL query parameters. This allows distributed media buying teams, growth marketers, and engineering leaders to collaborate, audit edge cases, and reproduce exact quantitative outcomes in real time.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Niche FAQs -->
+        <section class="bg-white rounded-[20px] border border-stone-200/80 shadow-xs p-5 sm:p-7">
+          <h2 class="text-lg font-bold text-stone-900 mb-4">Frequently Asked Questions</h2>
+          <div class="space-y-3.5">
+            ${progConfig.faqs.map(faq => `
+              <div class="border-b border-stone-100 pb-3">
+                <h3 class="font-bold text-stone-900 text-sm mb-1">${faq.question}</h3>
+                <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${faq.answer}</p>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- Siloed Related Tools -->
+        <section class="bg-white rounded-[20px] border border-stone-200/80 shadow-xs p-5 sm:p-7">
+          <h2 class="text-lg font-bold text-stone-900 mb-3">Related ${progConfig.categoryName}</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            ${relatedTools.map(s => `
+              <a href="${s.path}" class="p-3.5 rounded-xl bg-stone-50/80 hover:bg-stone-100 border border-stone-200 transition-colors block text-left">
+                <span class="font-bold text-stone-900 text-xs sm:text-sm block mb-1">${s.name}</span>
+                <span class="text-xs text-stone-500 block line-clamp-2">${s.desc}</span>
+              </a>
+            `).join("")}
+          </div>
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
 async function runPrerender() {
   const routesModule = await import('../src/config/routesData.js');
   const ALL_ROUTES = routesModule.ALL_ROUTES;
@@ -3362,6 +3638,8 @@ async function runPrerender() {
       ? generateUtmLinkBuilderStaticContent(route, ALL_ROUTES)
       : slug === 'de-minimis-tariff-dropshipping-calculator'
       ? generateDeMinimisTariffStaticContent(route, ALL_ROUTES)
+      : PROGRAMMATIC_ROUTES.find((p) => p.slug === slug)
+      ? generateProgrammaticStaticContent(PROGRAMMATIC_ROUTES.find((p) => p.slug === slug), route, ALL_ROUTES)
       : generateCalculatorStaticContent(route, ALL_ROUTES);
 
     // Construct the customized HTML

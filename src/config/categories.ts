@@ -44,6 +44,80 @@ export const CATEGORIES: CategoryDefinition[] = [
     "badge": "High Demand",
     "tools": [
       {
+        "id": "target-roas-poas-bid-calculator",
+        "name": "Target ROAS & POAS Bid Calculator",
+        "slug": "target-roas-poas-bid-calculator",
+        "path": "/target-roas-poas-bid-calculator",
+        "categorySlug": "marketing-advertising-calculators",
+        "categoryName": "Marketing & Advertising Calculators",
+        "status": "live",
+        "shortDescription": "Convert desired business net profit margins into exact Google Ads Target ROAS bid limits, Meta target cost floors, and true Profit On Ad Spend (POAS) thresholds.",
+        "metaDescription": "Calculate required Meta & Google Ads Target ROAS bid caps to guarantee a 20% or 30% net profit margin. Reconcile POAS (Profit On Ad Spend) with zero ads.",
+        "formulaOrSpecs": "Target ROAS = 1 ÷ (Gross Margin % − Target Net Margin %); POAS = Gross Profit ÷ Ad Spend",
+        "faqs": [
+          {
+                    "question": "Why is POAS superior to ROAS for paid media scaling?",
+                    "answer": "ROAS (Revenue ÷ Ad Spend) creates illusions of profitability when scaling products with different gross margins. POAS (Gross Profit ÷ Ad Spend) tracks true cash generated. If POAS is 1.40x, every $1.00 spent on ads generated $1.40 in gross profit after product costs, ensuring cash accumulation."
+          },
+          {
+                    "question": "How do I translate Target ROAS into Google Ads smart bidding?",
+                    "answer": "In Google Ads campaigns utilizing Target ROAS bidding, convert the decimal multiplier to a percentage. For example, a 2.17x target multiplier is entered as 217% in the campaign bid settings."
+          },
+          {
+                    "question": "What happens if our actual ROAS matches our Target ROAS exactly?",
+                    "answer": "If your actual ad campaign delivers exactly at your Target ROAS threshold, your business realizes its intended target net profit margin percentage (e.g. 20%) on every order."
+          },
+          {
+                    "question": "How should agency fees be factored into Target ROAS?",
+                    "answer": "Add agency retainers or percentage-of-ad-spend commissions into the operating expenses per order field to ensure that client net margins are protected after agency management cuts."
+          },
+          {
+                    "question": "Can Target ROAS be set uniformly across all product catalogs?",
+                    "answer": "No. High-margin SKUs (e.g. 80% gross margin) can scale aggressively at a lower Target ROAS (e.g. 1.8x), while lower-margin items (40% gross margin) require higher targets (2.8x+) to avoid operating deficits."
+          }
+],
+        "relatedToolSlugs": [],
+        "badge": "2026 Verified",
+        "description": "Convert desired business net profit margins into exact Google Ads Target ROAS bid limits, Meta target cost floors, and true Profit On Ad Spend (POAS) thresholds."
+      },
+      {
+        "id": "dropshipping-break-even-roas-calculator",
+        "name": "Dropshipping Break-Even ROAS Calculator",
+        "slug": "dropshipping-break-even-roas-calculator",
+        "path": "/dropshipping-break-even-roas-calculator",
+        "categorySlug": "marketing-advertising-calculators",
+        "categoryName": "Marketing & Advertising Calculators",
+        "status": "live",
+        "shortDescription": "Determine the exact minimum ROAS multiplier needed to break even on dropshipping paid ad campaigns after product cost, overseas shipping, payment processing, and return allowance.",
+        "metaDescription": "Calculate true dropshipping break-even ROAS (BEROAS) after AliExpress/CJ supplier COGS, ePacket shipping, gateway cuts, and refund drag. 100% free with 0 ads.",
+        "formulaOrSpecs": "Break-Even ROAS = Price ÷ (Price − COGS − Shipping − PaymentFee − (Price × RefundRate%))",
+        "faqs": [
+          {
+                    "question": "What is the difference between Break-Even ROAS and Target ROAS in dropshipping?",
+                    "answer": "Break-Even ROAS (BEROAS) represents the exact mathematical point where advertising revenue equals total costs with exactly $0.00 net profit. Target ROAS builds in your required commercial net profit margin (e.g. 15% to 25%) to ensure your dropshipping store remains cash-flow positive after scaling ad spend."
+          },
+          {
+                    "question": "Why do dropshipping stores fail when scaling at 2.0x ROAS?",
+                    "answer": "A 2.0x ROAS means advertising consumed 50% of revenue. If product supplier cost is 30%, international air shipping is 12%, payment processing is 3.5%, and customer returns consume 5%, total operating expenses reach 100.5% of revenue, producing a net loss on every order despite a seemingly positive ad manager ROAS."
+          },
+          {
+                    "question": "How does return rate affect dropshipping break-even ROAS?",
+                    "answer": "Because returning items back to overseas supplier warehouses is often economically unfeasible, customer refunds typically result in a 100% loss of both COGS and outbound shipping. A 5% refund drag requires increasing your break-even ROAS by approximately 0.15x to 0.25x across the board."
+          },
+          {
+                    "question": "What payment processor fees should be included in BEROAS calculations?",
+                    "answer": "Standard domestic card processing is 2.9% + $0.30, but cross-border cards frequently incur an additional 1.0% to 1.5% international fee, plus a 1% to 2% currency conversion spread if selling in foreign denominations."
+          },
+          {
+                    "question": "Can I use this calculator for TikTok Shop dropshipping?",
+                    "answer": "Yes. Simply adjust the platform fee to 6.0% (standard TikTok Shop US merchant fee) or 9.0% (TikTok Shop UK) and enter your agreed creator affiliate commission percentage."
+          }
+],
+        "relatedToolSlugs": [],
+        "badge": "2026 Verified",
+        "description": "Determine the exact minimum ROAS multiplier needed to break even on dropshipping paid ad campaigns after product cost, overseas shipping, payment processing, and return allowance."
+      },
+      {
         "id": "tiktok-gmv-max-vs-meta-ads-simulator",
         "name": "TikTok GMV Max vs. Meta Ads Profit Simulator",
         "slug": "tiktok-gmv-max-vs-meta-ads-simulator",
@@ -577,6 +651,80 @@ export const CATEGORIES: CategoryDefinition[] = [
     "iconName": "ShoppingCart",
     "badge": "Popular",
     "tools": [
+      {
+        "id": "dropshipping-selling-price-markup-calculator",
+        "name": "Dropshipping Selling Price & Markup Calculator",
+        "slug": "dropshipping-selling-price-markup-calculator",
+        "path": "/dropshipping-selling-price-markup-calculator",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "Solve backwards from your supplier landed cost, expected customer acquisition cost (CPA), and target net margin to generate optimal retail and perceived anchor prices.",
+        "metaDescription": "Calculate optimal dropshipping retail prices, compare-at anchor discounts, and markup multipliers from landed supplier cost, ad CPA, and target net profit margin.",
+        "formulaOrSpecs": "Target Selling Price = (Landed COGS + Expected Ad CPA) ÷ (1 − (Target Net Margin% + Gateway% + Platform%))",
+        "faqs": [
+          {
+                    "question": "Why is a standard 2x (keystone) markup insufficient for dropshipping?",
+                    "answer": "A traditional 2x markup leaves only a 50% gross margin. In paid-traffic e-commerce, customer acquisition costs on Meta and TikTok frequently consume 35% to 45% of revenue alone. Adding payment processing (3%) and refunds (5%) wipes out all profit unless markups exceed 3.0x."
+          },
+          {
+                    "question": "What is the difference between markup and margin?",
+                    "answer": "Markup is the percentage added to unit cost to determine the selling price ((Price - Cost) ÷ Cost). Margin is the percentage of selling price that represents profit ((Price - Cost) ÷ Price). A 300% markup corresponds to a 75% gross margin."
+          },
+          {
+                    "question": "How should psychological pricing (.99 vs .95) be incorporated?",
+                    "answer": "After calculating your mathematical target price, round up to the nearest psychological consumer tier such as .99, .95, or a clean integer for premium luxury goods."
+          },
+          {
+                    "question": "Can I lower my retail price if my creative ad CPA drops?",
+                    "answer": "Rather than lowering retail price when ad performance improves, maintain price to build cash reserves and customer lifetime value (LTV), testing tiered promotional discounts for bundle orders instead."
+          },
+          {
+                    "question": "How does the Break-Even Floor Price protect advertising budgets?",
+                    "answer": "The Break-Even Floor Price represents the absolute lowest price you can charge to recover supplier cost, shipping, and expected ad CPA with zero net profit. Never discount below this floor during promotional flash sales."
+          }
+],
+        "relatedToolSlugs": [],
+        "badge": "2026 Verified",
+        "description": "Solve backwards from your supplier landed cost, expected customer acquisition cost (CPA), and target net margin to generate optimal retail and perceived anchor prices."
+      },
+      {
+        "id": "tiktok-shop-uk-vat-profit-calculator",
+        "name": "TikTok Shop UK VAT & Profit Calculator",
+        "slug": "tiktok-shop-uk-vat-profit-calculator",
+        "path": "/tiktok-shop-uk-vat-profit-calculator",
+        "categorySlug": "ecommerce-shopify-calculators",
+        "categoryName": "E-Commerce & Shopify Calculators",
+        "status": "live",
+        "shortDescription": "Reconcile UK HMRC 20% standard VAT obligations, TikTok Shop UK 9% referral fees, affiliate cuts, and FBT shipping to model true take-home GBP seller profits.",
+        "metaDescription": "Calculate 2026 TikTok Shop UK seller profits after 20% standard VAT, 9% referral commissions, affiliate creator cuts, and FBT logistics. Free with zero ads.",
+        "formulaOrSpecs": "Net Profit = (Gross Retail ÷ 1.20) − Landed COGS − FBT Shipping − Referral Fee (9% ex-VAT) − Affiliate Cut",
+        "faqs": [
+          {
+                    "question": "Does TikTok Shop UK charge referral fees on the VAT amount?",
+                    "answer": "Yes. TikTok Shop UK referral fees (standard 9% rate for mature categories) are calculated on the gross customer checkout total, which includes 20% UK VAT and customer-paid shipping charges."
+          },
+          {
+                    "question": "What is the difference for non-VAT registered UK sellers under the £90,000 threshold?",
+                    "answer": "Sellers below the UK VAT threshold (£90,000 turnover) do not remit 20% output VAT to HMRC, increasing their immediate retained margin. However, they cannot reclaim input VAT paid on inventory manufacturing and UK shipping services."
+          },
+          {
+                    "question": "How does Fulfilled by TikTok (FBT) billing operate in the UK?",
+                    "answer": "FBT charges pick-and-pack fulfillment fees typically ranging from £1.80 to £3.50 depending on parcel weight and dimensions, with standard 48-hour tracked domestic delivery across mainland Britain."
+          },
+          {
+                    "question": "Are creator affiliate commissions subject to VAT?",
+                    "answer": "Affiliate commissions are paid from gross order proceeds. If the creator is UK VAT registered, reverse charge or standard B2B VAT invoicing rules may apply depending on your corporate tax classification."
+          },
+          {
+                    "question": "How do UK shipping subsidies affect final payouts?",
+                    "answer": "When TikTok funds free shipping promotions for UK buyers, the platform reimburses the courier cost directly to the seller account, ensuring gross seller payouts remain unaffected by consumer freight discounts."
+          }
+],
+        "relatedToolSlugs": [],
+        "badge": "2026 Verified",
+        "description": "Reconcile UK HMRC 20% standard VAT obligations, TikTok Shop UK 9% referral fees, affiliate cuts, and FBT shipping to model true take-home GBP seller profits."
+      },
       {
         "id": "ecommerce-unit-economics-waterfall",
         "name": "E-Commerce Unit Economics P&L Waterfall",
@@ -3045,6 +3193,80 @@ export const CATEGORIES: CategoryDefinition[] = [
     "iconName": "Share2",
     "badge": "Trending",
     "tools": [
+      {
+        "id": "youtube-shorts-engagement-retention-calculator",
+        "name": "YouTube Shorts Retention & Engagement Calculator",
+        "slug": "youtube-shorts-engagement-retention-calculator",
+        "path": "/youtube-shorts-engagement-retention-calculator",
+        "categorySlug": "social-media-utilities",
+        "categoryName": "Social Media Utilities",
+        "status": "live",
+        "shortDescription": "Audit YouTube Shorts viewer retention metrics against verified 2026 algorithm thresholds. Evaluates stayed-to-watch percentage and average percentage viewed.",
+        "metaDescription": "Calculate YouTube Shorts Viewed vs Swiped Away percentage, loop completion rates, and engagements per 1,000 views. Benchmark 2026 Shorts feed algorithm scores.",
+        "formulaOrSpecs": "Retention Score = (StayedToWatch% × 0.6) + (AveragePercentageViewed% × 0.4); Viral Threshold ≥ 70% Stayed, ≥ 110% APV",
+        "faqs": [
+          {
+                    "question": "What is the single most important metric for YouTube Shorts?",
+                    "answer": "The Viewed vs. Swiped Away metric in YouTube Studio is the initial gatekeeper. If fewer than 65% of feed impressions choose to watch past the first second, YouTube will not expand sampling regardless of overall video quality."
+          },
+          {
+                    "question": "How can a Short achieve over 100% Average Percentage Viewed?",
+                    "answer": "When viewers watch a video multiple times consecutively or re-watch segments, total duration watched exceeds total video length, producing APV metrics of 110% to 150%+."
+          },
+          {
+                    "question": "What is an ideal length for YouTube Shorts in 2026?",
+                    "answer": "While YouTube supports up to 3 minutes, videos between 25 and 45 seconds that maintain intense information density achieve the highest balance of high APV and total watch time volume."
+          },
+          {
+                    "question": "Do comments and shares impact YouTube Shorts recommendations?",
+                    "answer": "Yes. Comments indicate viewer engagement time, while external shares bring off-platform users into YouTube, both of which serve as strong secondary signals to the recommendation neural network."
+          },
+          {
+                    "question": "How long does it take for a YouTube Short to take off?",
+                    "answer": "Shorts can take off immediately during the initial 2-hour seed test or remain dormant for 3 to 7 days before the recommendation algorithm finds the optimal target interest cluster."
+          }
+],
+        "relatedToolSlugs": [],
+        "badge": "2026 Verified",
+        "description": "Audit YouTube Shorts viewer retention metrics against verified 2026 algorithm thresholds. Evaluates stayed-to-watch percentage and average percentage viewed."
+      },
+      {
+        "id": "tiktok-average-views-engagement-calculator",
+        "name": "TikTok Average Views & Engagement Calculator",
+        "slug": "tiktok-average-views-engagement-calculator",
+        "path": "/tiktok-average-views-engagement-calculator",
+        "categorySlug": "social-media-utilities",
+        "categoryName": "Social Media Utilities",
+        "status": "live",
+        "shortDescription": "Analyze video performance batches to separate baseline account traction from viral algorithmic spikes. Computes true median views and weighted save/share engagement.",
+        "metaDescription": "Calculate median views, mean views, viral outlier multipliers, and weighted engagement rates across TikTok video batches. Benchmark FYP performance with 0 ads.",
+        "formulaOrSpecs": "Median Views = Middle value of sorted views batch; Weighted Engagement % = ((Likes + Comments×2 + Shares×3 + Saves×3) ÷ Views) × 100",
+        "faqs": [
+          {
+                    "question": "Why should brands look at median views instead of mean views?",
+                    "answer": "A single video that gained 2,000,000 views can inflate an account's average views to 200,000, even if the other 9 videos struggled to reach 5,000 views. Median views show what a sponsor can realistically expect on a typical partnership post."
+          },
+          {
+                    "question": "How many videos should be included in an average views audit?",
+                    "answer": "Auditing between 7 and 15 recent non-pinned video uploads provides a reliable statistical representation of current algorithmic standing."
+          },
+          {
+                    "question": "What is considered a healthy TikTok engagement rate in 2026?",
+                    "answer": "Across view-based calculations, an engagement rate between 4% and 8% is healthy. Accounts above 8% demonstrate high audience affinity and comments-to-views conversion."
+          },
+          {
+                    "question": "Why does the TikTok algorithm prioritize saves and shares over likes?",
+                    "answer": "Saves signal high reference utility, and shares drive external traffic back into the TikTok ecosystem. Both signals carry significantly higher algorithmic ranking weight than simple double-tap likes."
+          },
+          {
+                    "question": "How can creators eliminate the 200-view algorithmic sandbox?",
+                    "answer": "Initial 200-view tests measure 3-second hook retention and completion rates. Improving video opening pacing and sound design to keep over 65% of viewers past second 3 unlocks broader FYP distribution pools."
+          }
+],
+        "relatedToolSlugs": [],
+        "badge": "2026 Verified",
+        "description": "Analyze video performance batches to separate baseline account traction from viral algorithmic spikes. Computes true median views and weighted save/share engagement."
+      },
       {
         "id": "youtube-shorts-tiktok-rpm-calculator",
         "name": "YouTube Shorts vs. TikTok Creator RPM Calculator",

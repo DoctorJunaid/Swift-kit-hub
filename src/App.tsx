@@ -204,8 +204,15 @@ export const App: React.FC = () => {
   });
 
   const matchedProgrammatic = PROGRAMMATIC_ROUTES.find(
-    (p) => p.path === currentPath || p.slug === currentPath.replace(/^\//, '')
+    (p) => p.path === currentPath || p.legacyAliasPath === currentPath || p.slug === currentPath.replace(/^\//, '')
   );
+
+  // Normalize legacy nested alias paths to flat canonical URLs without reloading
+  useEffect(() => {
+    if (matchedProgrammatic && matchedProgrammatic.legacyAliasPath && currentPath === matchedProgrammatic.legacyAliasPath) {
+      window.history.replaceState(null, '', matchedProgrammatic.path);
+    }
+  }, [matchedProgrammatic, currentPath]);
 
   const isSpecialPath =
     currentPath === '/' ||
