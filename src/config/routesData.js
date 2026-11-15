@@ -1031,10 +1031,10 @@ export const ALL_ROUTES = [
   {
     "slug": "etsy-fee-calculator",
     "path": "/etsy-fee-calculator",
-    "title": "Etsy Fee Calculator 2026 • Seller Net Profit & Fees",
-    "metaDescription": "Calculate 2026 Etsy listing fees ($0.20), transaction cuts (6.5%), payment processing (3% + $0.25), and Offsite Ads profit. Free tool with zero ads.",
-    "h1": "Etsy Seller Fee & Profit Calculator — Free Online",
-    "subtitle": "Complete 2026 fee breakdown: $0.20 listing fee, 6.5% transaction fee on item + shipping, and Etsy Payments processing. Fast, private, no signup.",
+    "title": "Etsy Fee Calculator 2026 • Profit, Offsite Ads & Regional Fees",
+    "metaDescription": "Calculate 2026 Etsy fees ($0.20 listing, 6.5% transaction, US/UK/EU/CA/AU Etsy Payments, regulatory fees & $100-capped Offsite Ads) plus reverse pricing.",
+    "h1": "Etsy Seller Fee & Profit Calculator (2026)",
+    "subtitle": "Audit every 2026 Etsy deduction—$0.20 listing auto-renew, 6.5% item + shipping transaction cut, regional Etsy Payments & Regulatory Operating Fees, 12%/15% Offsite Ads ($100 cap), Maker labor, and $35+ Free Shipping scenarios.",
     "targetKeyword": "Etsy Seller Fee Calculator",
     "badge": "Documented Fee Schedule • Handcrafted Seller Suite",
     "category": "platform",
@@ -1090,29 +1090,44 @@ export const ALL_ROUTES = [
     },
     "feeScheduleTable": [
       {
-        "feeType": "Listing Fee",
-        "rate2026": "$0.20 per item",
-        "condition": "Renewed every 4 months or upon each sale"
+        "feeType": "Listing Fee (New or Auto-Renew)",
+        "rate2026": "$0.20 per unit sold",
+        "condition": "Charged every 4 months and upon each unit in multi-quantity orders ($0.00 during free credits; Etsy Plus includes 15 monthly credits)"
       },
       {
         "feeType": "Transaction Fee",
-        "rate2026": "6.5% of total",
-        "condition": "Applied to item price, gift wrap, and shipping charged"
+        "rate2026": "6.5% of checkout total",
+        "condition": "Applies to item price after discounts, shipping charged to buyer, and gift wrap"
       },
       {
-        "feeType": "Payment Processing (US)",
-        "rate2026": "3.0% + $0.25",
-        "condition": "Deducted on total buyer payment via Etsy Payments"
+        "feeType": "Etsy Payments Processing (US / CA / AU)",
+        "rate2026": "3.0% + $0.25 per order",
+        "condition": "Deducted once per checkout on total buyer payment including shipping"
       },
       {
-        "feeType": "Offsite Ads (Mandatory >$10k)",
-        "rate2026": "12.0% on sale",
-        "condition": "Applies when sale originates from Google/Meta ads"
+        "feeType": "Etsy Payments Processing (UK / EU)",
+        "rate2026": "4.0% + £0.20 (UK) / €0.30 (EU)",
+        "condition": "Higher regional processing rate applied to UK & Eurozone seller shops"
       },
       {
-        "feeType": "Offsite Ads (Optional <$10k)",
-        "rate2026": "15.0% on sale",
-        "condition": "Default setting unless toggled off in settings"
+        "feeType": "Regulatory Operating Fee (UK / EU)",
+        "rate2026": "0.32% (UK) / 0.35%–0.40% (EU)",
+        "condition": "Regional digital services tax passed through on item + buyer shipping total"
+      },
+      {
+        "feeType": "Currency Conversion Fee",
+        "rate2026": "2.5% on settlement",
+        "condition": "Charged only when listing currency differs from Etsy shop bank account currency"
+      },
+      {
+        "feeType": "Offsite Ads (Mandatory >$10k/yr)",
+        "rate2026": "12.0% (Capped at $100/order)",
+        "condition": "Charged only on Offsite Ad clicks; permanently unlocked above $10,000 trailing 365-day sales"
+      },
+      {
+        "feeType": "Offsite Ads (Optional <$10k/yr)",
+        "rate2026": "15.0% (Capped at $100/order)",
+        "condition": "Enabled by default for shops under $10,000 USD/yr; can be opted out in Shop Settings"
       }
     ],
     "tacticsList": [

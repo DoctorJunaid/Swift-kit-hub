@@ -1126,6 +1126,8 @@ import {
   calculateWcagApcaContrastMetrics,
   calculateShortsTikTokRpmMetrics,
   calculateUnitEconomicsWaterfallMetrics,
+  calculateEtsyFeeMetrics,
+  solveEtsyPriceForTargetProfit,
 } from '../src/utils/calculatorMath.js';
 
 console.log('\n--- VERIFYING 2026 FLAGSHIP WORKBENCH MATH ENGINES ---');
@@ -1296,6 +1298,75 @@ assert(shorts.algorithmVerdict === "Strong Viral Loop", "Shorts Retention: Verdi
 assert(shorts.totalEngagements === 3920, "Shorts Retention: Total Engagements == 3,920");
 assert(shorts.engagementsPer1kViews === 78.4, "Shorts Retention: Engagements per 1k == 78.4");
 assert(shorts.retentionScore === 91.9, "Shorts Retention: Retention Score == 91.9");
+
+// 17. Flagship 2026 Etsy Seller Fee & Profit Calculator
+const etsyStd = calculateEtsyFeeMetrics({
+  region: 'US',
+  itemPrice: 45,
+  shippingCharged: 5,
+  giftWrapCharged: 0,
+  discountPercent: 0,
+  quantity: 1,
+  isDigitalItem: false,
+  unitMaterialCost: 12,
+  laborMinutesPerUnit: 0,
+  hourlyLaborRate: 0,
+  sellerShippingCost: 4.5,
+  offsiteAdsTier: 'none',
+  etsyAdsSpendPerOrder: 8,
+  currencyConversionEnabled: false,
+  etsyPlusEnabled: false,
+});
+assert(etsyStd.grossBuyerCheckout === 50, "Etsy US Standard: Gross Buyer Checkout == $50.00");
+assert(etsyStd.listingFeeTotal === 0.20, "Etsy US Standard: Listing Fee == $0.20");
+assert(etsyStd.transactionFeeTotal === 3.25, "Etsy US Standard: 6.5% Transaction Fee == $3.25");
+assert(etsyStd.transactionFeeOnItem === 2.92 && etsyStd.transactionFeeOnShipping === 0.33, "Etsy US Standard: Item ($2.92) + Ship ($0.33) Tx Fee == $3.25");
+assert(etsyStd.processingFeeTotal === 1.75, "Etsy US Standard: US Payments Processing (3% + $0.25) == $1.75");
+assert(etsyStd.totalEtsyFees === 5.20, "Etsy US Standard: Total Etsy Fees == $5.20");
+assert(etsyStd.profitBeforeAds === 28.30, "Etsy US Standard: Profit Before Ads == $28.30");
+assert(etsyStd.netProfit === 20.30, "Etsy US Standard: Net Profit After $8 Ads == $20.30");
+
+const etsyCap = calculateEtsyFeeMetrics({
+  region: 'US',
+  itemPrice: 1000,
+  shippingCharged: 0,
+  quantity: 1,
+  offsiteAdsTier: 'mandatory_12',
+  unitMaterialCost: 300,
+});
+assert(etsyCap.offsiteAdsCapApplied === true, "Etsy Offsite Ads: $100 cap triggered on $1,000 order @ 12%");
+assert(etsyCap.offsiteAdsFeeTotal === 100, "Etsy Offsite Ads: Fee capped at $100.00 (not $120.00)");
+
+const etsyQty3 = calculateEtsyFeeMetrics({
+  region: 'US',
+  itemPrice: 25,
+  shippingCharged: 0,
+  quantity: 3,
+  unitMaterialCost: 8,
+});
+assert(etsyQty3.listingFeeTotal === 0.60, "Etsy Multi-Quantity (3x): Auto-Renew Listing Fee == $0.60");
+
+const etsyUk = calculateEtsyFeeMetrics({
+  region: 'UK',
+  itemPrice: 40,
+  shippingCharged: 5,
+  quantity: 1,
+  unitMaterialCost: 10,
+});
+assert(etsyUk.appliedRates.regulatoryFeePct === 0.32, "Etsy UK Region: Regulatory Operating Fee Rate == 0.32%");
+assert(etsyUk.regulatoryFeeTotal > 0, "Etsy UK Region: Regulatory Operating Fee > 0");
+
+const etsyReverse = solveEtsyPriceForTargetProfit(20, {
+  region: 'US',
+  itemPrice: 45,
+  shippingCharged: 5,
+  quantity: 1,
+  unitMaterialCost: 12,
+  sellerShippingCost: 4.5,
+  etsyAdsSpendPerOrder: 8,
+});
+assert(etsyReverse.isAchievable === true, "Etsy Reverse Pricing: Target $20 Net Profit achievable");
+assert(Math.abs(etsyReverse.resultingMetrics.netProfit - 20) <= 0.02, "Etsy Reverse Pricing: Solved price yields $20.00 (+/- $0.02) net profit");
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {

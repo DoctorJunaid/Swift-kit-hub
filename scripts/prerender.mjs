@@ -3085,6 +3085,227 @@ function generateUtmLinkBuilderStaticContent(route, allRoutes) {
   `;
 }
 
+function generateEtsyFeeStaticContent(route, allRoutes) {
+  const relatedSlugs = [
+    'compare-platform-fees',
+    'ebay-fee-calculator',
+    'shopify-profit-calculator',
+    'amazon-fba-calculator',
+    'de-minimis-tariff-dropshipping-calculator',
+    'ecommerce-unit-economics-waterfall',
+  ];
+  const siblingRoutes = (allRoutes || []).filter((r) => relatedSlugs.includes(r.slug));
+
+  return `
+    <div class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="flex-1 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500">
+            <a href="/" class="hover:text-slate-900 transition-colors">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/compare-platform-fees" class="hover:text-slate-900 transition-colors">Marketplace &amp; E-Commerce</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-slate-800 font-medium">Etsy Fee Calculator</span>
+          </nav>
+        </div>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8">
+          <div class="max-w-4xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold tracking-wide uppercase mb-3">
+              2026 Etsy Fee Schedule • Regional Payments &amp; Offsite Ads Cap
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+              ${route.h1}
+            </h1>
+            <p class="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed">
+              ${route.subtitle}
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+          <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">Interactive Etsy Profit &amp; Reverse Pricing Workbench</h2>
+                <p class="text-sm text-slate-600">Select your shop country, Etsy Offsite Ads tier, maker labor hours, and $35+ Free Shipping Guarantee settings inside the live app.</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-700">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">US: 3.0% + $0.25</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">UK: 4.0% + £0.20 + 0.32% Reg</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">EU: 4.0% + €0.30 + 0.35% Reg</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">CA / AU Support</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+              <div class="p-4 rounded-lg bg-emerald-50 border border-emerald-200">
+                <div class="text-xs font-semibold uppercase tracking-wide text-emerald-800">Sample US Net Profit ($50 Checkout)</div>
+                <div class="mt-1 text-2xl font-extrabold text-emerald-950 tabular-nums">$28.30</div>
+                <div class="mt-1 text-xs text-emerald-700">56.60% margin before discretionary Etsy Ads ($20.30 net after $8.00 ads)</div>
+              </div>
+              <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="text-xs font-semibold uppercase tracking-wide text-slate-600">Total Etsy Platform Cut</div>
+                <div class="mt-1 text-2xl font-extrabold text-slate-900 tabular-nums">$5.20</div>
+                <div class="mt-1 text-xs text-slate-600">10.40% effective take rate ($0.20 listing + $3.25 transaction + $1.75 payment)</div>
+              </div>
+              <div class="p-4 rounded-lg bg-amber-50 border border-amber-200">
+                <div class="text-xs font-semibold uppercase tracking-wide text-amber-900">Offsite Ads Protection</div>
+                <div class="mt-1 text-2xl font-extrabold text-amber-950 tabular-nums">$100 Cap</div>
+                <div class="mt-1 text-xs text-amber-800">12% (&gt;$10k/yr) or 15% (&lt;$10k/yr) fee capped at $100 per single order</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10">
+          <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm">
+            <h2 class="text-2xl font-bold text-slate-900">2026 Etsy Fee Schedule by Seller Country</h2>
+            <p class="mt-2 text-sm text-slate-600">
+              Etsy deducts listing, transaction, regional payment processing, regulatory operating, and optional Offsite Ads fees directly from your Etsy Payment Account before payouts. Transaction fees (6.5%) always apply to your combined buyer checkout total: item price, shipping charged to the buyer, and gift wrap.
+            </p>
+            <div class="mt-5 overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                    <th class="py-3 pr-4 font-semibold">Shop Region</th>
+                    <th class="py-3 pr-4 font-semibold">Listing Fee</th>
+                    <th class="py-3 pr-4 font-semibold">Transaction Fee</th>
+                    <th class="py-3 pr-4 font-semibold">Etsy Payments Processing</th>
+                    <th class="py-3 pr-4 font-semibold">Regulatory Operating Fee</th>
+                    <th class="py-3 font-semibold">FX Conversion</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900">United States (USD)</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.20 / unit</td>
+                    <td class="py-3 pr-4 tabular-nums">6.5% on item + ship</td>
+                    <td class="py-3 pr-4 tabular-nums">3.0% + $0.25</td>
+                    <td class="py-3 pr-4 tabular-nums">0.00%</td>
+                    <td class="py-3 tabular-nums">2.5% if cross-currency</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900">United Kingdom (GBP)</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.20 USD equiv.</td>
+                    <td class="py-3 pr-4 tabular-nums">6.5% on item + ship</td>
+                    <td class="py-3 pr-4 tabular-nums">4.0% + £0.20</td>
+                    <td class="py-3 pr-4 tabular-nums">0.32% on item + ship</td>
+                    <td class="py-3 tabular-nums">2.5% if cross-currency</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900">Canada (CAD)</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.20 USD equiv.</td>
+                    <td class="py-3 pr-4 tabular-nums">6.5% on item + ship</td>
+                    <td class="py-3 pr-4 tabular-nums">3.0% + C$0.25</td>
+                    <td class="py-3 pr-4 tabular-nums">0.00%</td>
+                    <td class="py-3 tabular-nums">2.5% if cross-currency</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900">European Union (EUR)</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.20 USD equiv.</td>
+                    <td class="py-3 pr-4 tabular-nums">6.5% on item + ship</td>
+                    <td class="py-3 pr-4 tabular-nums">4.0% + €0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">0.35%–0.40% on order</td>
+                    <td class="py-3 tabular-nums">2.5% if cross-currency</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900">Australia (AUD)</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.20 USD equiv.</td>
+                    <td class="py-3 pr-4 tabular-nums">6.5% on item + ship</td>
+                    <td class="py-3 pr-4 tabular-nums">3.0% + A$0.25</td>
+                    <td class="py-3 pr-4 tabular-nums">0.00%</td>
+                    <td class="py-3 tabular-nums">2.5% if cross-currency</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <h2 class="text-xl font-bold text-slate-900">Worked US Order Example ($45 Item + $5 Shipping)</h2>
+              <p class="mt-2 text-sm text-slate-600">
+                Suppose a US ceramicist lists a handmade mug at $45.00 and charges $5.00 buyer shipping (gross checkout = $50.00), with $12.00 materials/box cost, $4.50 actual postage label cost, and $8.00 average Etsy Ads spend per attributed order.
+              </p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-700">
+                <li class="flex justify-between border-b border-slate-100 pb-1.5"><span>Listing &amp; Auto-Renew Fee (1 unit)</span><strong class="tabular-nums">-$0.20</strong></li>
+                <li class="flex justify-between border-b border-slate-100 pb-1.5"><span>Item Transaction Fee (6.5% of $45.00)</span><strong class="tabular-nums">-$2.92</strong></li>
+                <li class="flex justify-between border-b border-slate-100 pb-1.5"><span>Shipping Transaction Fee (6.5% of $5.00)</span><strong class="tabular-nums">-$0.33</strong></li>
+                <li class="flex justify-between border-b border-slate-100 pb-1.5"><span>Etsy Payments Processing (3.0% of $50.00 + $0.25)</span><strong class="tabular-nums">-$1.75</strong></li>
+                <li class="flex justify-between border-b border-slate-100 pb-1.5"><span>Materials + Actual Carrier Label ($12.00 + $4.50)</span><strong class="tabular-nums">-$16.50</strong></li>
+                <li class="flex justify-between border-b border-slate-100 pb-1.5"><span>Etsy Ads Spend (organic orders avoid this line)</span><strong class="tabular-nums">-$8.00</strong></li>
+                <li class="flex justify-between pt-1 text-emerald-800 font-bold"><span>Net Seller Profit (Before Ads: $28.30 / 56.60%)</span><strong class="tabular-nums">$20.30 (40.60%)</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
+              <h2 class="text-xl font-bold text-slate-900">Seller Margin Protections Built Into This Tool</h2>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">1. $100 Offsite Ads Maximum Cap</h3>
+                <p class="text-sm text-slate-600 mt-1">Etsy charges 15% on orders attributed to Offsite Ads (or 12% once your shop crosses $10,000 USD over 365 days, where enrollment is mandatory). Regardless of cart size, Offsite Ads fees are capped at exactly $100.00 per order—protecting luxury jewelry, custom furniture, and bridal listings above $666.67 (at 15%) or $833.33 (at 12%).</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">2. $35+ US Free Shipping Guarantee Simulator</h3>
+                <p class="text-sm text-slate-600 mt-1">Rolling a $6.00 shipping label into your item price to cross Etsy&apos;s $35 priority search threshold changes neither Etsy&apos;s 6.5% transaction fee nor 3% + $0.25 processing fee—they already apply to buyer-paid shipping. Our simulator compares separate shipping versus rolled-in free shipping side by side.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">3. Maker Labor + Multi-Quantity Auto-Renewals</h3>
+                <p class="text-sm text-slate-600 mt-1">Handmade makers often forget to price workshop minutes (for example, 25 minutes at $24/hr = $10.00 true COGS) or forget that selling 3 units in one cart charges $0.60 in listing auto-renewal fees—only one $0.25 processing flat fee.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm">
+            <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions About 2026 Etsy Seller Fees</h2>
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h3 class="font-semibold text-slate-900">Does Etsy charge its 6.5% transaction fee on shipping?</h3>
+                <p class="mt-1 text-sm text-slate-600">Yes. Etsy applies its 6.5% transaction fee to the entire buyer order subtotal before sales tax, including item price, shipping charged to the buyer, and gift wrap.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900">What is the $100 Offsite Ads fee cap?</h3>
+                <p class="mt-1 text-sm text-slate-600">If an Offsite Ads order totals $1,000, a 12% fee would theoretically be $120, but Etsy caps the Offsite Ads charge at $100.00 per single order.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900">What are Etsy Regulatory Operating Fees in UK and EU shops?</h3>
+                <p class="mt-1 text-sm text-slate-600">Etsy passes digital service taxes in eligible jurisdictions (such as 0.32% in the UK and 0.35%–0.40% across EU countries like France, Italy, and Spain) onto the order total.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900">How does Etsy charge fees on multi-quantity orders?</h3>
+                <p class="mt-1 text-sm text-slate-600">Etsy charges $0.20 per unit sold for auto-renewal on quantity 2+, while Etsy Payments only charges the flat per-order fee ($0.25 US) once per checkout.</p>
+              </div>
+            </div>
+          </div>
+
+          ${
+            siblingRoutes.length > 0
+              ? `<div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+                  <h2 class="text-lg font-bold text-slate-900">Related Marketplace &amp; E-Commerce Profit Tools</h2>
+                  <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${siblingRoutes
+                      .map(
+                        (item) => `
+                      <a href="${item.path}" class="block p-4 rounded-lg border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition-colors">
+                        <div class="font-semibold text-slate-900 text-sm">${item.h1}</div>
+                        <div class="mt-1 text-xs text-slate-600 line-clamp-2">${item.subtitle}</div>
+                      </a>`
+                      )
+                      .join('')}
+                  </div>
+                </div>`
+              : ''
+          }
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
 function generateDeMinimisTariffStaticContent(route, allRoutes) {
   const ecommerceSiblings = [
     { name: 'TikTok Shop US Fee Calculator', path: '/tiktok-shop-fee-calculator-us', desc: 'Calculate official 2026 TikTok Shop US referral and FBT fees.' },
@@ -3638,6 +3859,8 @@ async function runPrerender() {
       ? generateUtmLinkBuilderStaticContent(route, ALL_ROUTES)
       : slug === 'de-minimis-tariff-dropshipping-calculator'
       ? generateDeMinimisTariffStaticContent(route, ALL_ROUTES)
+      : slug === 'etsy-fee-calculator'
+      ? generateEtsyFeeStaticContent(route, ALL_ROUTES)
       : PROGRAMMATIC_ROUTES.find((p) => p.slug === slug)
       ? generateProgrammaticStaticContent(PROGRAMMATIC_ROUTES.find((p) => p.slug === slug), route, ALL_ROUTES)
       : generateCalculatorStaticContent(route, ALL_ROUTES);

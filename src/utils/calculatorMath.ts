@@ -3662,3 +3662,484 @@ export function calculateShortsRetentionMetrics(
     retentionScore,
   };
 }
+
+// =========================================================================
+// ETSY SELLER FEE & PROFIT CALCULATOR ENGINE (2026 SCHEDULES)
+// =========================================================================
+
+export type EtsyRegionCode = 'US' | 'UK' | 'CA' | 'EU' | 'AU';
+export type EtsyOffsiteAdsTier = 'none' | 'mandatory_12' | 'optional_15';
+
+export interface EtsyRegionSchedule {
+  code: EtsyRegionCode;
+  label: string;
+  shortLabel: string;
+  currencySymbol: string;
+  listingFeeUsd: number;
+  listingFeeLocal: number;
+  transactionFeePct: number;
+  processingFeePct: number;
+  processingFeeFixed: number;
+  regulatoryFeePct: number;
+  offsiteCapLocal: number;
+  notes: string;
+}
+
+export const ETSY_REGION_SCHEDULES: Record<EtsyRegionCode, EtsyRegionSchedule> = {
+  US: {
+    code: 'US',
+    label: 'United States (USD)',
+    shortLabel: 'US ($)',
+    currencySymbol: '$',
+    listingFeeUsd: 0.20,
+    listingFeeLocal: 0.20,
+    transactionFeePct: 6.5,
+    processingFeePct: 3.0,
+    processingFeeFixed: 0.25,
+    regulatoryFeePct: 0.0,
+    offsiteCapLocal: 100.0,
+    notes: 'US Etsy Payments: 3.0% + $0.25; 0% Regulatory Operating Fee; $100 Offsite Ads cap.',
+  },
+  UK: {
+    code: 'UK',
+    label: 'United Kingdom (GBP)',
+    shortLabel: 'UK (£)',
+    currencySymbol: '£',
+    listingFeeUsd: 0.20,
+    listingFeeLocal: 0.16,
+    transactionFeePct: 6.5,
+    processingFeePct: 4.0,
+    processingFeeFixed: 0.20,
+    regulatoryFeePct: 0.32,
+    offsiteCapLocal: 80.0,
+    notes: 'UK Etsy Payments: 4.0% + £0.20 + 0.32% UK Regulatory Operating Fee; £80 Offsite Ads cap equivalent.',
+  },
+  CA: {
+    code: 'CA',
+    label: 'Canada (CAD)',
+    shortLabel: 'CA (CA$)',
+    currencySymbol: 'CA$',
+    listingFeeUsd: 0.20,
+    listingFeeLocal: 0.27,
+    transactionFeePct: 6.5,
+    processingFeePct: 3.0,
+    processingFeeFixed: 0.25,
+    regulatoryFeePct: 0.0,
+    offsiteCapLocal: 135.0,
+    notes: 'Canada Etsy Payments: 3.0% + CA$0.25; CA$0.27 (~$0.20 USD) listing fee.',
+  },
+  EU: {
+    code: 'EU',
+    label: 'European Union (EUR)',
+    shortLabel: 'EU (€)',
+    currencySymbol: '€',
+    listingFeeUsd: 0.20,
+    listingFeeLocal: 0.19,
+    transactionFeePct: 6.5,
+    processingFeePct: 4.0,
+    processingFeeFixed: 0.30,
+    regulatoryFeePct: 0.40,
+    offsiteCapLocal: 95.0,
+    notes: 'Eurozone Etsy Payments: 4.0% + €0.30 + ~0.40% Regulatory Operating Fee (France/Italy/Spain).',
+  },
+  AU: {
+    code: 'AU',
+    label: 'Australia (AUD)',
+    shortLabel: 'AU (A$)',
+    currencySymbol: 'A$',
+    listingFeeUsd: 0.20,
+    listingFeeLocal: 0.30,
+    transactionFeePct: 6.5,
+    processingFeePct: 3.0,
+    processingFeeFixed: 0.25,
+    regulatoryFeePct: 0.0,
+    offsiteCapLocal: 150.0,
+    notes: 'Australia Etsy Payments: 3.0% + A$0.25; A$0.30 (~$0.20 USD) listing fee.',
+  },
+};
+
+export interface EtsyFeeInputs {
+  itemPrice: number;
+  shippingCharged: number;
+  giftWrapCharged?: number;
+  discountPercent?: number;
+  quantity?: number;
+  isDigitalItem?: boolean;
+  unitMaterialCost: number;
+  laborMinutesPerUnit?: number;
+  hourlyLaborRate?: number;
+  sellerShippingCost: number;
+  offsiteAdsTier: EtsyOffsiteAdsTier;
+  etsyAdsSpendPerOrder?: number;
+  currencyConversionEnabled?: boolean;
+  etsyPlusEnabled?: boolean;
+  region?: EtsyRegionCode;
+  customTransactionFeePct?: number;
+  customProcessingFeePct?: number;
+  customProcessingFeeFixed?: number;
+  customRegulatoryFeePct?: number;
+  customListingFeeLocal?: number;
+}
+
+export interface EtsyCoreMetrics {
+  region: EtsyRegionCode;
+  currencySymbol: string;
+  quantity: number;
+  grossItemSubtotal: number;
+  discountAmount: number;
+  discountedItemTotal: number;
+  shippingCharged: number;
+  giftWrapCharged: number;
+  grossBuyerCheckout: number;
+  listingFeeTotal: number;
+  transactionFeeOnItem: number;
+  transactionFeeOnShipping: number;
+  transactionFeeTotal: number;
+  processingFeeTotal: number;
+  regulatoryFeeTotal: number;
+  currencyConversionFeeTotal: number;
+  offsiteAdsRatePct: number;
+  offsiteAdsFeeTotal: number;
+  offsiteAdsCapApplied: boolean;
+  totalEtsyFees: number;
+  effectiveEtsyTakeRatePct: number;
+  unitLaborCost: number;
+  totalMaterialCost: number;
+  totalLaborCost: number;
+  totalProductAndLaborCost: number;
+  sellerShippingCost: number;
+  etsyAdsSpend: number;
+  totalSellerCosts: number;
+  profitBeforeAds: number;
+  netProfit: number;
+  netMarginPct: number;
+  returnOnCostPct: number;
+  breakEvenRoas: number | null;
+  appliedRates: {
+    listingFeePerUnit: number;
+    transactionFeePct: number;
+    processingFeePct: number;
+    processingFeeFixed: number;
+    regulatoryFeePct: number;
+    currencyConversionPct: number;
+    offsiteAdsCapLocal: number;
+  };
+}
+
+export interface EtsyOffsiteStressRow {
+  tier: EtsyOffsiteAdsTier;
+  label: string;
+  ratePct: number;
+  offsiteFee: number;
+  capApplied: boolean;
+  totalFees: number;
+  effectiveTakeRatePct: number;
+  netProfit: number;
+  netMarginPct: number;
+  isProfitable: boolean;
+  recommendedPriceToKeepSameProfit: number;
+}
+
+export interface EtsyFreeShippingOption {
+  id: 'separate' | 'rolled_in' | 'absorbed';
+  label: string;
+  itemPrice: number;
+  shippingCharged: number;
+  grossBuyerCheckout: number;
+  totalEtsyFees: number;
+  netProfit: number;
+  netMarginPct: number;
+  profitDeltaVsSeparate: number;
+  qualifiesForUsFreeShippingGuarantee: boolean;
+}
+
+export interface EtsyFeeOutputs extends EtsyCoreMetrics {
+  breakEvenItemPrice: number;
+  offsiteStressTest: EtsyOffsiteStressRow[];
+  freeShippingComparison: EtsyFreeShippingOption[];
+}
+
+function computeEtsyCore(inputs: EtsyFeeInputs, itemPriceOverride?: number): EtsyCoreMetrics {
+  const region: EtsyRegionCode =
+    inputs.region && ETSY_REGION_SCHEDULES[inputs.region] ? inputs.region : 'US';
+  const schedule = ETSY_REGION_SCHEDULES[region];
+
+  const isDigital = Boolean(inputs.isDigitalItem);
+  const quantity = Math.max(1, Math.round(Number(inputs.quantity) || 1));
+  const unitPrice = Math.max(
+    0,
+    Number(itemPriceOverride !== undefined ? itemPriceOverride : inputs.itemPrice) || 0
+  );
+  const discountPct = Math.min(90, Math.max(0, Number(inputs.discountPercent) || 0));
+
+  const grossItemSubtotal = round2(unitPrice * quantity);
+  const discountAmount = round2(grossItemSubtotal * (discountPct / 100));
+  const discountedItemTotal = round2(grossItemSubtotal - discountAmount);
+
+  const shippingCharged = isDigital ? 0 : round2(Math.max(0, Number(inputs.shippingCharged) || 0));
+  const giftWrapCharged = isDigital ? 0 : round2(Math.max(0, Number(inputs.giftWrapCharged) || 0));
+  const grossBuyerCheckout = round2(discountedItemTotal + shippingCharged + giftWrapCharged);
+
+  const baseListingFee =
+    inputs.customListingFeeLocal !== undefined
+      ? Math.max(0, Number(inputs.customListingFeeLocal) || 0)
+      : schedule.listingFeeLocal;
+  const listingFeePerUnit = inputs.etsyPlusEnabled
+    ? round2(baseListingFee * 0.6)
+    : round2(baseListingFee);
+
+  const txPct =
+    inputs.customTransactionFeePct !== undefined
+      ? Math.max(0, Number(inputs.customTransactionFeePct) || 0)
+      : schedule.transactionFeePct;
+  const procPct =
+    inputs.customProcessingFeePct !== undefined
+      ? Math.max(0, Number(inputs.customProcessingFeePct) || 0)
+      : schedule.processingFeePct;
+  const procFixed =
+    inputs.customProcessingFeeFixed !== undefined
+      ? Math.max(0, Number(inputs.customProcessingFeeFixed) || 0)
+      : schedule.processingFeeFixed;
+  const regPct =
+    inputs.customRegulatoryFeePct !== undefined
+      ? Math.max(0, Number(inputs.customRegulatoryFeePct) || 0)
+      : schedule.regulatoryFeePct;
+  const fxPct = inputs.currencyConversionEnabled ? 2.5 : 0;
+
+  const offsiteAdsRatePct =
+    inputs.offsiteAdsTier === 'mandatory_12'
+      ? 12.0
+      : inputs.offsiteAdsTier === 'optional_15'
+      ? 15.0
+      : 0.0;
+
+  const listingFeeTotal = grossBuyerCheckout > 0 ? round2(listingFeePerUnit * quantity) : 0;
+  const transactionFeeTotal = round2(grossBuyerCheckout * (txPct / 100));
+  const transactionFeeOnShipping = round2(shippingCharged * (txPct / 100));
+  const transactionFeeOnItem = round2(transactionFeeTotal - transactionFeeOnShipping);
+
+  const processingFeeTotal =
+    grossBuyerCheckout > 0 ? round2(grossBuyerCheckout * (procPct / 100) + procFixed) : 0;
+  const regulatoryFeeTotal = round2(grossBuyerCheckout * (regPct / 100));
+  const currencyConversionFeeTotal = round2(grossBuyerCheckout * (fxPct / 100));
+
+  const rawOffsiteFee = round2(grossBuyerCheckout * (offsiteAdsRatePct / 100));
+  const offsiteAdsCapApplied = rawOffsiteFee > schedule.offsiteCapLocal && offsiteAdsRatePct > 0;
+  const offsiteAdsFeeTotal = offsiteAdsCapApplied ? schedule.offsiteCapLocal : rawOffsiteFee;
+
+  const totalEtsyFees = round2(
+    listingFeeTotal +
+      transactionFeeTotal +
+      processingFeeTotal +
+      regulatoryFeeTotal +
+      currencyConversionFeeTotal +
+      offsiteAdsFeeTotal
+  );
+
+  const effectiveEtsyTakeRatePct =
+    grossBuyerCheckout > 0 ? round2((totalEtsyFees / grossBuyerCheckout) * 100) : 0;
+
+  const unitMatCost = Math.max(0, Number(inputs.unitMaterialCost) || 0);
+  const laborMins = Math.max(0, Number(inputs.laborMinutesPerUnit) || 0);
+  const hourlyWage = Math.max(0, Number(inputs.hourlyLaborRate) || 0);
+  const unitLaborCost = round2((laborMins / 60) * hourlyWage);
+
+  const totalMaterialCost = round2(unitMatCost * quantity);
+  const totalLaborCost = round2(unitLaborCost * quantity);
+  const totalProductAndLaborCost = round2(totalMaterialCost + totalLaborCost);
+
+  const sellerShippingCost = isDigital
+    ? 0
+    : round2(Math.max(0, Number(inputs.sellerShippingCost) || 0));
+  const etsyAdsSpend = round2(Math.max(0, Number(inputs.etsyAdsSpendPerOrder) || 0));
+  const totalSellerCosts = round2(totalProductAndLaborCost + sellerShippingCost + etsyAdsSpend);
+
+  const profitBeforeAds = round2(
+    grossBuyerCheckout - totalEtsyFees - totalProductAndLaborCost - sellerShippingCost
+  );
+  const netProfit = round2(grossBuyerCheckout - totalEtsyFees - totalSellerCosts);
+  const netMarginPct = grossBuyerCheckout > 0 ? round2((netProfit / grossBuyerCheckout) * 100) : 0;
+  const returnOnCostPct =
+    totalSellerCosts > 0 ? round2((netProfit / totalSellerCosts) * 100) : 0;
+  const breakEvenRoas =
+    profitBeforeAds > 0 && grossBuyerCheckout > 0
+      ? round2(grossBuyerCheckout / profitBeforeAds)
+      : null;
+
+  return {
+    region,
+    currencySymbol: schedule.currencySymbol,
+    quantity,
+    grossItemSubtotal,
+    discountAmount,
+    discountedItemTotal,
+    shippingCharged,
+    giftWrapCharged,
+    grossBuyerCheckout,
+    listingFeeTotal,
+    transactionFeeOnItem,
+    transactionFeeOnShipping,
+    transactionFeeTotal,
+    processingFeeTotal,
+    regulatoryFeeTotal,
+    currencyConversionFeeTotal,
+    offsiteAdsRatePct,
+    offsiteAdsFeeTotal,
+    offsiteAdsCapApplied,
+    totalEtsyFees,
+    effectiveEtsyTakeRatePct,
+    unitLaborCost,
+    totalMaterialCost,
+    totalLaborCost,
+    totalProductAndLaborCost,
+    sellerShippingCost,
+    etsyAdsSpend,
+    totalSellerCosts,
+    profitBeforeAds,
+    netProfit,
+    netMarginPct,
+    returnOnCostPct,
+    breakEvenRoas,
+    appliedRates: {
+      listingFeePerUnit,
+      transactionFeePct: txPct,
+      processingFeePct: procPct,
+      processingFeeFixed: procFixed,
+      regulatoryFeePct: regPct,
+      currencyConversionPct: fxPct,
+      offsiteAdsCapLocal: schedule.offsiteCapLocal,
+    },
+  };
+}
+
+function solveItemPriceCentsForNetProfit(targetProfit: number, inputs: EtsyFeeInputs): { price: number; isAchievable: boolean } {
+  const probeHigh = computeEtsyCore(inputs, 100000);
+  if (probeHigh.netProfit < targetProfit) {
+    return { price: 0, isAchievable: false };
+  }
+
+  let lo = 1; // min 0.01 so listing checkout > 0
+  let hi = 10000000; // $100,000.00
+  let best = hi;
+
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    const res = computeEtsyCore(inputs, mid / 100);
+    if (res.netProfit >= targetProfit) {
+      best = mid;
+      hi = mid - 1;
+    } else {
+      lo = mid + 1;
+    }
+  }
+
+  return { price: round2(best / 100), isAchievable: true };
+}
+
+export function solveEtsyPriceForTargetProfit(
+  targetNetProfit: number,
+  inputs: EtsyFeeInputs
+): { requiredItemPrice: number; isAchievable: boolean; resultingMetrics: EtsyCoreMetrics } {
+  const target = Number(targetNetProfit) || 0;
+  const solved = solveItemPriceCentsForNetProfit(target, inputs);
+  const resultingMetrics = computeEtsyCore(inputs, solved.isAchievable ? solved.price : inputs.itemPrice);
+  return {
+    requiredItemPrice: solved.price,
+    isAchievable: solved.isAchievable,
+    resultingMetrics,
+  };
+}
+
+export function calculateEtsyFeeMetrics(inputs: EtsyFeeInputs): EtsyFeeOutputs {
+  const core = computeEtsyCore(inputs);
+  const breakEvenSolved = solveItemPriceCentsForNetProfit(0, inputs);
+
+  const tierDefs: Array<{ tier: EtsyOffsiteAdsTier; label: string; ratePct: number }> = [
+    { tier: 'none', label: 'Direct / Etsy Search (0%)', ratePct: 0 },
+    { tier: 'mandatory_12', label: 'Offsite Ads — Mandatory >$10k (12%)', ratePct: 12 },
+    { tier: 'optional_15', label: 'Offsite Ads — Standard <$10k (15%)', ratePct: 15 },
+  ];
+
+  const offsiteStressTest: EtsyOffsiteStressRow[] = tierDefs.map((t) => {
+    const simInputs: EtsyFeeInputs = { ...inputs, offsiteAdsTier: t.tier };
+    const sim = computeEtsyCore(simInputs);
+    const rec = solveItemPriceCentsForNetProfit(core.netProfit, simInputs);
+    return {
+      tier: t.tier,
+      label: t.label,
+      ratePct: t.ratePct,
+      offsiteFee: sim.offsiteAdsFeeTotal,
+      capApplied: sim.offsiteAdsCapApplied,
+      totalFees: sim.totalEtsyFees,
+      effectiveTakeRatePct: sim.effectiveEtsyTakeRatePct,
+      netProfit: sim.netProfit,
+      netMarginPct: sim.netMarginPct,
+      isProfitable: sim.netProfit > 0,
+      recommendedPriceToKeepSameProfit: rec.isAchievable ? rec.price : inputs.itemPrice,
+    };
+  });
+
+  // $35+ Free Shipping Guarantee Simulator
+  const discountFraction = Math.min(90, Math.max(0, Number(inputs.discountPercent) || 0)) / 100;
+  const keepRatio = 1 - discountFraction;
+  const perUnitShippingRollIn =
+    core.quantity > 0 && keepRatio > 0 ? core.shippingCharged / (core.quantity * keepRatio) : 0;
+  const rolledItemPrice = round2(Math.max(0, Number(inputs.itemPrice) || 0) + perUnitShippingRollIn);
+
+  const separateCore = core;
+  const rolledCore = computeEtsyCore({
+    ...inputs,
+    itemPrice: rolledItemPrice,
+    shippingCharged: 0,
+  });
+  const absorbedCore = computeEtsyCore({
+    ...inputs,
+    shippingCharged: 0,
+  });
+
+  const freeShippingComparison: EtsyFreeShippingOption[] = [
+    {
+      id: 'separate',
+      label: 'Charge Shipping Separately',
+      itemPrice: round2(Math.max(0, Number(inputs.itemPrice) || 0)),
+      shippingCharged: separateCore.shippingCharged,
+      grossBuyerCheckout: separateCore.grossBuyerCheckout,
+      totalEtsyFees: separateCore.totalEtsyFees,
+      netProfit: separateCore.netProfit,
+      netMarginPct: separateCore.netMarginPct,
+      profitDeltaVsSeparate: 0,
+      qualifiesForUsFreeShippingGuarantee: !inputs.isDigitalItem && separateCore.shippingCharged === 0 && separateCore.grossBuyerCheckout >= 35,
+    },
+    {
+      id: 'rolled_in',
+      label: 'Free Shipping ($35+ Rolled-In Price)',
+      itemPrice: rolledItemPrice,
+      shippingCharged: 0,
+      grossBuyerCheckout: rolledCore.grossBuyerCheckout,
+      totalEtsyFees: rolledCore.totalEtsyFees,
+      netProfit: rolledCore.netProfit,
+      netMarginPct: rolledCore.netMarginPct,
+      profitDeltaVsSeparate: round2(rolledCore.netProfit - separateCore.netProfit),
+      qualifiesForUsFreeShippingGuarantee: !inputs.isDigitalItem && rolledCore.grossBuyerCheckout >= 35,
+    },
+    {
+      id: 'absorbed',
+      label: 'Free Shipping (Absorb Postage Yourself)',
+      itemPrice: round2(Math.max(0, Number(inputs.itemPrice) || 0)),
+      shippingCharged: 0,
+      grossBuyerCheckout: absorbedCore.grossBuyerCheckout,
+      totalEtsyFees: absorbedCore.totalEtsyFees,
+      netProfit: absorbedCore.netProfit,
+      netMarginPct: absorbedCore.netMarginPct,
+      profitDeltaVsSeparate: round2(absorbedCore.netProfit - separateCore.netProfit),
+      qualifiesForUsFreeShippingGuarantee: !inputs.isDigitalItem && absorbedCore.grossBuyerCheckout >= 35,
+    },
+  ];
+
+  return {
+    ...core,
+    breakEvenItemPrice: breakEvenSolved.isAchievable ? breakEvenSolved.price : 0,
+    offsiteStressTest,
+    freeShippingComparison,
+  };
+}
