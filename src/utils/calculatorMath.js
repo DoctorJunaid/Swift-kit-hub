@@ -3453,3 +3453,343 @@ export function calculateEtsyFeeMetrics(inputs) {
     freeShippingComparison,
   };
 }
+
+// ============================================================================
+// 2026 SHOPIFY FEE, GATEWAY PENALTY & PLAN UPGRADE CALCULATOR ENGINE
+// ============================================================================
+
+export const SHOPIFY_PLANS = {
+  basic: {
+    id: 'basic',
+    name: 'Basic',
+    monthlyPrice: 39,
+    annualMonthlyPrice: 29,
+    cardRatePct: 2.9,
+    cardFixedFee: 0.3,
+    thirdPartyFeePct: 2.0,
+    posRatePct: 2.5,
+    summary: 'Solo founders & new DTC stores',
+  },
+  grow: {
+    id: 'grow',
+    name: 'Grow (Shopify)',
+    monthlyPrice: 105,
+    annualMonthlyPrice: 79,
+    cardRatePct: 2.6,
+    cardFixedFee: 0.3,
+    thirdPartyFeePct: 1.0,
+    posRatePct: 2.5,
+    summary: 'Growing brands scaling past $22k/mo',
+  },
+  advanced: {
+    id: 'advanced',
+    name: 'Advanced',
+    monthlyPrice: 399,
+    annualMonthlyPrice: 299,
+    cardRatePct: 2.4,
+    cardFixedFee: 0.3,
+    thirdPartyFeePct: 0.6,
+    posRatePct: 2.4,
+    summary: 'High-volume teams needing lower rates',
+  },
+  plus: {
+    id: 'plus',
+    name: 'Shopify Plus',
+    monthlyPrice: 2300,
+    annualMonthlyPrice: 2300,
+    cardRatePct: 2.15,
+    cardFixedFee: 0.3,
+    thirdPartyFeePct: 0.2,
+    posRatePct: 2.15,
+    summary: 'Enterprise & multi-storefront checkout',
+  },
+};
+
+function getShopifyGatewayBaseRates(plan, gatewayMode, customRatePct, customFixed) {
+  if (gatewayMode === 'shopify_payments' || !gatewayMode) {
+    return {
+      pct: customRatePct !== undefined ? Math.max(0, Number(customRatePct) || 0) : plan.cardRatePct,
+      fixed: customFixed !== undefined ? Math.max(0, Number(customFixed) || 0) : plan.cardFixedFee,
+      thirdPartyEligible: false,
+    };
+  }
+  if (gatewayMode === 'external_paypal') {
+    return {
+      pct: customRatePct !== undefined ? Math.max(0, Number(customRatePct) || 0) : 3.49,
+      fixed: customFixed !== undefined ? Math.max(0, Number(customFixed) || 0) : 0.49,
+      thirdPartyEligible: true,
+    };
+  }
+  return {
+    pct: customRatePct !== undefined ? Math.max(0, Number(customRatePct) || 0) : 2.9,
+    fixed: customFixed !== undefined ? Math.max(0, Number(customFixed) || 0) : 0.3,
+    thirdPartyEligible: true,
+  };
+}
+
+function computeShopifyCore(inputs, itemPriceOverride) {
+  const plan = SHOPIFY_PLANS[inputs.planId] || SHOPIFY_PLANS.basic;
+  const rawItemPrice = Math.max(0, Number(itemPriceOverride !== undefined ? itemPriceOverride : inputs.itemPrice) || 0);
+  const discountPct = Math.min(90, Math.max(0, Number(inputs.discountPercent) || 0));
+  const discountAmount = round2(rawItemPrice * (discountPct / 100));
+  const discountedItemPrice = round2(rawItemPrice - discountAmount);
+  const shippingCharged = round2(Math.max(0, Number(inputs.shippingCharged) || 0));
+  const grossOrderTotal = round2(discountedItemPrice + shippingCharged);
+
+  const monthlySubscriptionCost =
+    inputs.billingCycle === 'annual' ? plan.annualMonthlyPrice : plan.monthlyPrice;
+  const monthlyOrders = Math.max(1, Math.round(Number(inputs.monthlyOrders) || 1));
+  const monthlyAppsCost = Math.max(0, Number(inputs.monthlyAppsCost) || 0);
+
+  const amortizedSubscriptionPerOrder = round2(monthlySubscriptionCost / monthlyOrders);
+  const amortizedAppsPerOrder = round2(monthlyAppsCost / monthlyOrders);
+
+  const gateway = getShopifyGatewayBaseRates(
+    plan,
+    inputs.gatewayMode || 'shopify_payments',
+    inputs.customCardRatePct,
+    inputs.customCardFixedFee
+  );
+
+  const cardProcessingFee =
+    grossOrderTotal > 0 ? round2(grossOrderTotal * (gateway.pct / 100) + gateway.fixed) : 0;
+
+  const thirdPartyPenaltyPct = gateway.thirdPartyEligible
+    ? inputs.customThirdPartyPct !== undefined
+      ? Math.max(0, Number(inputs.customThirdPartyPct) || 0)
+      : plan.thirdPartyFeePct
+    : 0;
+  const thirdPartyPenaltyFee = round2(grossOrderTotal * (thirdPartyPenaltyPct / 100));
+
+  const internationalCardFee = inputs.isInternationalCard ? round2(grossOrderTotal * 0.015) : 0;
+  const currencyConversionFee = inputs.isCurrencyConversion ? round2(grossOrderTotal * 0.02) : 0;
+
+  const totalTransactionFeesPerOrder = round2(
+    cardProcessingFee + thirdPartyPenaltyFee + internationalCardFee + currencyConversionFee
+  );
+  const effectiveTransactionFeePct =
+    grossOrderTotal > 0 ? round2((totalTransactionFeesPerOrder / grossOrderTotal) * 100) : 0;
+
+  const cogs = Math.max(0, Number(inputs.cogs) || 0);
+  const sellerShippingCost = Math.max(0, Number(inputs.sellerShippingCost) || 0);
+  const adSpendCpa = Math.max(0, Number(inputs.adSpendCpa) || 0);
+  const refundRatePct = Math.min(50, Math.max(0, Number(inputs.refundRatePercent) || 0));
+  const refundDragCost = round2(grossOrderTotal * (refundRatePct / 100));
+
+  const totalFulfillmentAndAdCost = round2(cogs + sellerShippingCost + refundDragCost + adSpendCpa);
+  const profitBeforeAdsAndSaas = round2(
+    grossOrderTotal - totalTransactionFeesPerOrder - cogs - sellerShippingCost - refundDragCost
+  );
+
+  const netProfitPerOrder = round2(
+    profitBeforeAdsAndSaas - adSpendCpa - amortizedSubscriptionPerOrder - amortizedAppsPerOrder
+  );
+  const netMarginPct =
+    grossOrderTotal > 0 ? round2((netProfitPerOrder / grossOrderTotal) * 100) : 0;
+  const breakEvenRoas =
+    profitBeforeAdsAndSaas > 0 && grossOrderTotal > 0
+      ? round2(grossOrderTotal / profitBeforeAdsAndSaas)
+      : null;
+
+  const monthlyGmv = round2(grossOrderTotal * monthlyOrders);
+  const monthlyTransactionFees = round2(totalTransactionFeesPerOrder * monthlyOrders);
+  const monthlyTotalShopifyCost = round2(monthlySubscriptionCost + monthlyTransactionFees);
+  const monthlyNetProfit = round2(
+    (profitBeforeAdsAndSaas - adSpendCpa) * monthlyOrders -
+      monthlySubscriptionCost -
+      monthlyAppsCost
+  );
+
+  return {
+    planId: plan.id,
+    planName: plan.name,
+    grossOrderTotal,
+    discountAmount,
+    discountedItemPrice,
+    shippingCharged,
+    monthlySubscriptionCost,
+    amortizedSubscriptionPerOrder,
+    amortizedAppsPerOrder,
+    cardProcessingRatePct: gateway.pct,
+    cardProcessingFixed: gateway.fixed,
+    cardProcessingFee,
+    thirdPartyPenaltyPct,
+    thirdPartyPenaltyFee,
+    internationalCardFee,
+    currencyConversionFee,
+    totalTransactionFeesPerOrder,
+    effectiveTransactionFeePct,
+    refundDragCost,
+    totalFulfillmentAndAdCost,
+    profitBeforeAdsAndSaas,
+    netProfitPerOrder,
+    netMarginPct,
+    breakEvenRoas,
+    monthlyGmv,
+    monthlyTransactionFees,
+    monthlyTotalShopifyCost,
+    monthlyNetProfit,
+  };
+}
+
+function solveShopifyItemPriceCentsForNetProfit(targetNetProfit, inputs) {
+  const probeHigh = computeShopifyCore(inputs, 100000);
+  if (probeHigh.netProfitPerOrder < targetNetProfit) {
+    return { price: 0, isAchievable: false };
+  }
+
+  let lo = 1;
+  let hi = 10000000;
+  let best = hi;
+
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    const res = computeShopifyCore(inputs, mid / 100);
+    if (res.netProfitPerOrder >= targetNetProfit) {
+      best = mid;
+      hi = mid - 1;
+    } else {
+      lo = mid + 1;
+    }
+  }
+
+  return { price: round2(best / 100), isAchievable: true };
+}
+
+export function solveShopifyPriceForTargetProfit(targetNetProfit, inputs) {
+  const target = Number(targetNetProfit) || 0;
+  const solved = solveShopifyItemPriceCentsForNetProfit(target, inputs);
+  const resultingMetrics = computeShopifyCore(
+    inputs,
+    solved.isAchievable ? solved.price : inputs.itemPrice
+  );
+  return {
+    requiredItemPrice: solved.price,
+    isAchievable: solved.isAchievable,
+    resultingMetrics,
+  };
+}
+
+export function calculateShopifyFeeMetrics(inputs) {
+  const core = computeShopifyCore(inputs);
+  const breakEvenSolved = solveShopifyItemPriceCentsForNetProfit(0, inputs);
+
+  const planOrder = ['basic', 'grow', 'advanced', 'plus'];
+  const rawPlanRows = planOrder.map((pid) =>
+    computeShopifyCore({
+      ...inputs,
+      planId: pid,
+      customCardRatePct: undefined,
+      customCardFixedFee: undefined,
+      customThirdPartyPct: undefined,
+    })
+  );
+
+  let cheapestCost = Infinity;
+  let cheapestId = core.planId;
+  for (const row of rawPlanRows) {
+    if (row.monthlyTotalShopifyCost < cheapestCost) {
+      cheapestCost = row.monthlyTotalShopifyCost;
+      cheapestId = row.planId;
+    }
+  }
+
+  const currentPlanRow = rawPlanRows.find((r) => r.planId === core.planId) || core;
+
+  const planComparison = rawPlanRows.map((row, idx) => {
+    const spec = SHOPIFY_PLANS[row.planId];
+    let upgradeBreakEvenGmv = null;
+    if (idx > 0) {
+      const prevSpec = SHOPIFY_PLANS[planOrder[idx - 1]];
+      const prevSub =
+        inputs.billingCycle === 'annual' ? prevSpec.annualMonthlyPrice : prevSpec.monthlyPrice;
+      const curSub =
+        inputs.billingCycle === 'annual' ? spec.annualMonthlyPrice : spec.monthlyPrice;
+      const subDiff = curSub - prevSub;
+      const rateDiffPct =
+        (inputs.gatewayMode || 'shopify_payments') === 'shopify_payments'
+          ? prevSpec.cardRatePct - spec.cardRatePct
+          : prevSpec.thirdPartyFeePct - spec.thirdPartyFeePct;
+      if (subDiff > 0 && rateDiffPct > 0) {
+        upgradeBreakEvenGmv = Math.round(subDiff / (rateDiffPct / 100));
+      }
+    }
+
+    return {
+      planId: row.planId,
+      planName: row.planName,
+      subscriptionCost: row.monthlySubscriptionCost,
+      cardRatePct: row.cardProcessingRatePct,
+      thirdPartyPenaltyPct: row.thirdPartyPenaltyPct,
+      monthlyProcessingAndPenaltyFees: row.monthlyTransactionFees,
+      totalMonthlyShopifyCost: row.monthlyTotalShopifyCost,
+      monthlyNetProfit: row.monthlyNetProfit,
+      isCurrentPlan: row.planId === core.planId,
+      isCheapestPlan: row.planId === cheapestId,
+      monthlyDeltaVsCurrent: round2(
+        currentPlanRow.monthlyTotalShopifyCost - row.monthlyTotalShopifyCost
+      ),
+      upgradeBreakEvenGmv,
+    };
+  });
+
+  const nativeCore = computeShopifyCore({
+    ...inputs,
+    gatewayMode: 'shopify_payments',
+    customCardRatePct: undefined,
+    customCardFixedFee: undefined,
+    customThirdPartyPct: undefined,
+  });
+
+  const gatewayDefs = [
+    {
+      mode: 'shopify_payments',
+      label: 'Native Shopify Payments',
+      rateLabel: `${SHOPIFY_PLANS[core.planId].cardRatePct}% + $0.30 (0% surcharge)`,
+    },
+    {
+      mode: 'external_stripe',
+      label: 'External Card Gateway (e.g. Stripe)',
+      rateLabel: `2.90% + $0.30 + ${SHOPIFY_PLANS[core.planId].thirdPartyFeePct}% Shopify surcharge`,
+    },
+    {
+      mode: 'external_paypal',
+      label: 'External Checkout (e.g. PayPal)',
+      rateLabel: `3.49% + $0.49 + ${SHOPIFY_PLANS[core.planId].thirdPartyFeePct}% Shopify surcharge`,
+    },
+  ];
+
+  const monthlyOrders = Math.max(1, Math.round(Number(inputs.monthlyOrders) || 1));
+  const gatewayComparison = gatewayDefs.map((g) => {
+    const sim = computeShopifyCore({
+      ...inputs,
+      gatewayMode: g.mode,
+      customCardRatePct: undefined,
+      customCardFixedFee: undefined,
+      customThirdPartyPct: undefined,
+    });
+    return {
+      gatewayMode: g.mode,
+      label: g.label,
+      gatewayRateLabel: g.rateLabel,
+      thirdPartySurchargeFee: sim.thirdPartyPenaltyFee,
+      totalProcessingFee: sim.totalTransactionFeesPerOrder,
+      netProfitPerOrder: sim.netProfitPerOrder,
+      monthlyExtraCostVsNative: round2(
+        (sim.totalTransactionFeesPerOrder - nativeCore.totalTransactionFeesPerOrder) * monthlyOrders
+      ),
+    };
+  });
+
+  const recommendedRow = planComparison.find((p) => p.isCheapestPlan) || planComparison[0];
+
+  return {
+    ...core,
+    breakEvenItemPrice: breakEvenSolved.isAchievable ? breakEvenSolved.price : 0,
+    recommendedPlanId: recommendedRow.planId,
+    recommendedPlanName: recommendedRow.planName,
+    potentialMonthlySavings: Math.max(0, recommendedRow.monthlyDeltaVsCurrent),
+    planComparison,
+    gatewayComparison,
+  };
+}

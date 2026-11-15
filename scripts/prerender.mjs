@@ -3306,6 +3306,219 @@ function generateEtsyFeeStaticContent(route, allRoutes) {
   `;
 }
 
+function generateShopifyFeeStaticContent(route, allRoutes) {
+  const relatedSlugs = [
+    'compare-platform-fees',
+    'stripe-fee-calculator',
+    'paypal-fee-calculator',
+    'etsy-fee-calculator',
+    'de-minimis-tariff-dropshipping-calculator',
+    'ecommerce-unit-economics-waterfall',
+  ];
+  const siblingRoutes = (allRoutes || []).filter((r) => relatedSlugs.includes(r.slug));
+
+  return `
+    <div class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="flex-1 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500">
+            <a href="/" class="hover:text-slate-900 transition-colors">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/compare-platform-fees" class="hover:text-slate-900 transition-colors">Marketplace &amp; E-Commerce</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-slate-800 font-medium">Shopify Fee Calculator</span>
+          </nav>
+        </div>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8">
+          <div class="max-w-4xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold tracking-wide uppercase mb-3">
+              2026 Shopify Pricing • Plan Upgrade Break-Even &amp; Gateway Audit
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+              ${route.h1}
+            </h1>
+            <p class="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed">
+              ${route.subtitle}
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+          <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">Interactive Shopify Plan &amp; Unit Economics Workbench</h2>
+                <p class="text-sm text-slate-600">Switch between Basic, Grow, Advanced, and Shopify Plus, toggle annual (-25%) billing, test 3rd-party gateway surcharges, and solve reverse target pricing.</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-700">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">Basic: 2.9% + $0.30</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">Grow: 2.6% + $0.30</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">Advanced: 2.4% + $0.30</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">Plus: ~2.15% + $0.30</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+              <div class="p-4 rounded-lg bg-emerald-50 border border-emerald-200">
+                <div class="text-xs font-semibold uppercase tracking-wide text-emerald-800">Sample DTC Order ($65 Basic Plan)</div>
+                <div class="mt-1 text-2xl font-extrabold text-emerald-950 tabular-nums">$21.84</div>
+                <div class="mt-1 text-xs text-emerald-700">Pre-SaaS unit profit after $2.18 processing, $18 COGS, $6 label, $0.98 refund drag, and $16 CPA</div>
+              </div>
+              <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="text-xs font-semibold uppercase tracking-wide text-slate-600">Basic → Grow Break-Even</div>
+                <div class="mt-1 text-2xl font-extrabold text-slate-900 tabular-nums">$22,000/mo</div>
+                <div class="mt-1 text-xs text-slate-600">0.30% card savings offsets the $66/mo plan gap ($16,667/mo on annual billing)</div>
+              </div>
+              <div class="p-4 rounded-lg bg-amber-50 border border-amber-200">
+                <div class="text-xs font-semibold uppercase tracking-wide text-amber-900">3rd-Party Gateway Penalty</div>
+                <div class="mt-1 text-2xl font-extrabold text-amber-950 tabular-nums">0.6% – 2.0%</div>
+                <div class="mt-1 text-xs text-amber-800">Extra Shopify surcharge added on every order using an external card gateway</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10">
+          <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm">
+            <h2 class="text-2xl font-bold text-slate-900">2026 Shopify Plan Fees &amp; Processing Schedule</h2>
+            <p class="mt-2 text-sm text-slate-600">
+              Shopify charges zero platform transaction fees when you use native Shopify Payments—you only pay card processing plus your monthly or annual subscription. Using an external payment gateway triggers an additional 0.2% to 2.0% third-party transaction fee on top of your processor&apos;s rate.
+            </p>
+            <div class="mt-5 overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                    <th class="py-3 pr-4 font-semibold">Shopify Plan</th>
+                    <th class="py-3 pr-4 font-semibold">Monthly Billing</th>
+                    <th class="py-3 pr-4 font-semibold">Annual Billing (-25%)</th>
+                    <th class="py-3 pr-4 font-semibold">Online Card Rate</th>
+                    <th class="py-3 pr-4 font-semibold">3rd-Party Penalty</th>
+                    <th class="py-3 font-semibold">Upgrade Break-Even GMV</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900">Basic</td>
+                    <td class="py-3 pr-4 tabular-nums">$39/mo</td>
+                    <td class="py-3 pr-4 tabular-nums">$29/mo</td>
+                    <td class="py-3 pr-4 tabular-nums">2.9% + $0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">2.0%</td>
+                    <td class="py-3">Starting baseline</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900">Grow (Shopify)</td>
+                    <td class="py-3 pr-4 tabular-nums">$105/mo</td>
+                    <td class="py-3 pr-4 tabular-nums">$79/mo</td>
+                    <td class="py-3 pr-4 tabular-nums">2.6% + $0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">1.0%</td>
+                    <td class="py-3 tabular-nums">$22,000/mo ($6,600/mo if 3rd-party)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900">Advanced</td>
+                    <td class="py-3 pr-4 tabular-nums">$399/mo</td>
+                    <td class="py-3 pr-4 tabular-nums">$299/mo</td>
+                    <td class="py-3 pr-4 tabular-nums">2.4% + $0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">0.6%</td>
+                    <td class="py-3 tabular-nums">$147,000/mo ($73,500/mo if 3rd-party)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900">Shopify Plus</td>
+                    <td class="py-3 pr-4 tabular-nums">$2,300/mo</td>
+                    <td class="py-3 pr-4 tabular-nums">$2,300/mo</td>
+                    <td class="py-3 pr-4 tabular-nums">~2.15% + $0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">0.2%</td>
+                    <td class="py-3 tabular-nums">$760,400/mo</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <h2 class="text-xl font-bold text-slate-900">Worked DTC Store Example ($65 Order on Basic)</h2>
+              <p class="mt-2 text-sm text-slate-600">
+                Suppose a US Shopify Basic store sells an apparel item for $65.00 with free shipping, $18.00 landed COGS, $6.00 shipping label cost, 1.5% refund drag ($0.98), and $16.00 blended Meta/Google CPA.
+              </p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-700">
+                <li class="flex justify-between border-b border-slate-100 pb-1.5"><span>Gross Order Total</span><strong class="tabular-nums">$65.00</strong></li>
+                <li class="flex justify-between border-b border-slate-100 pb-1.5"><span>Shopify Payments Basic (2.9% + $0.30)</span><strong class="tabular-nums">-$2.19</strong></li>
+                <li class="flex justify-between border-b border-slate-100 pb-1.5"><span>Third-Party Gateway Surcharge (Shopify Payments)</span><strong class="tabular-nums">$0.00</strong></li>
+                <li class="flex justify-between border-b border-slate-100 pb-1.5"><span>Product COGS + Shipping Label ($18.00 + $6.00)</span><strong class="tabular-nums">-$24.00</strong></li>
+                <li class="flex justify-between border-b border-slate-100 pb-1.5"><span>Refund / Return Drag (1.5% of $65.00)</span><strong class="tabular-nums">-$0.98</strong></li>
+                <li class="flex justify-between border-b border-slate-100 pb-1.5"><span>Blended Ad Spend (CPA)</span><strong class="tabular-nums">-$16.00</strong></li>
+                <li class="flex justify-between pt-1 text-emerald-800 font-bold"><span>Pre-SaaS Unit Profit (Break-Even ROAS: 1.72x)</span><strong class="tabular-nums">$21.83 (33.58%)</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
+              <h2 class="text-xl font-bold text-slate-900">Key Shopify Margin Levers Modeled</h2>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">1. Exact Plan Upgrade Break-Even GMV</h3>
+                <p class="text-sm text-slate-600 mt-1">Upgrading from Basic ($39/mo, 2.9%) to Grow ($105/mo, 2.6%) costs $66/mo more in subscription but saves 0.30% per order. Once monthly GMV passes $22,000 ($16,667 on annual billing), Grow saves net cash every month.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">2. Eliminating the 2.0% Third-Party Penalty</h3>
+                <p class="text-sm text-slate-600 mt-1">Stores running Stripe or external gateways on Shopify Basic pay 2.9% + $0.30 to the processor PLUS an extra 2.0% penalty to Shopify—nearly 5% total per order. Switching to Shopify Payments or upgrading to Grow (1.0% penalty) recovers immediate margin.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">3. Cross-Border Card &amp; FX Surcharges</h3>
+                <p class="text-sm text-slate-600 mt-1">International credit cards add +1.5% and Shopify Markets currency conversion adds +2.0%, pushing total Basic processing to 6.4% + $0.30 unless priced into international shipping or retail tiers.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm">
+            <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions About 2026 Shopify Fees</h2>
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h3 class="font-semibold text-slate-900">Does Shopify charge a transaction fee if I use Shopify Payments?</h3>
+                <p class="mt-1 text-sm text-slate-600">No. Shopify waives its 0.6%–2.0% platform transaction fee when you use Shopify Payments—you only pay the plan&apos;s credit card processing rate (2.9% + $0.30 on Basic, 2.6% on Grow, 2.4% on Advanced).</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900">When does upgrading from Shopify Basic to Grow pay off?</h3>
+                <p class="mt-1 text-sm text-slate-600">At $22,000/month GMV on monthly billing ($16,667/mo on annual billing). If you use a third-party gateway, upgrading pays off much earlier—at $6,600/month GMV—because the penalty drops from 2.0% to 1.0%.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900">How much does Shopify charge for international orders?</h3>
+                <p class="mt-1 text-sm text-slate-600">Shopify Payments adds +1.5% for international cards and +2.0% when converting currencies via Shopify Markets.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900">Does this calculator include monthly subscription and app costs?</h3>
+                <p class="mt-1 text-sm text-slate-600">Yes. It amortizes your monthly or annual Shopify subscription and app stack across your monthly order volume and displays full monthly store net profit.</p>
+              </div>
+            </div>
+          </div>
+
+          ${
+            siblingRoutes.length > 0
+              ? `<div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+                  <h2 class="text-lg font-bold text-slate-900">Related E-Commerce &amp; Payment Fee Tools</h2>
+                  <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${siblingRoutes
+                      .map(
+                        (item) => `
+                      <a href="${item.path}" class="block p-4 rounded-lg border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition-colors">
+                        <div class="font-semibold text-slate-900 text-sm">${item.h1}</div>
+                        <div class="mt-1 text-xs text-slate-600 line-clamp-2">${item.subtitle}</div>
+                      </a>`
+                      )
+                      .join('')}
+                  </div>
+                </div>`
+              : ''
+          }
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
 function generateDeMinimisTariffStaticContent(route, allRoutes) {
   const ecommerceSiblings = [
     { name: 'TikTok Shop US Fee Calculator', path: '/tiktok-shop-fee-calculator-us', desc: 'Calculate official 2026 TikTok Shop US referral and FBT fees.' },
@@ -3861,6 +4074,8 @@ async function runPrerender() {
       ? generateDeMinimisTariffStaticContent(route, ALL_ROUTES)
       : slug === 'etsy-fee-calculator'
       ? generateEtsyFeeStaticContent(route, ALL_ROUTES)
+      : slug === 'shopify-fee-calculator'
+      ? generateShopifyFeeStaticContent(route, ALL_ROUTES)
       : PROGRAMMATIC_ROUTES.find((p) => p.slug === slug)
       ? generateProgrammaticStaticContent(PROGRAMMATIC_ROUTES.find((p) => p.slug === slug), route, ALL_ROUTES)
       : generateCalculatorStaticContent(route, ALL_ROUTES);

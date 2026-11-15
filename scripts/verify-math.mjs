@@ -1128,6 +1128,8 @@ import {
   calculateUnitEconomicsWaterfallMetrics,
   calculateEtsyFeeMetrics,
   solveEtsyPriceForTargetProfit,
+  calculateShopifyFeeMetrics,
+  solveShopifyPriceForTargetProfit,
 } from '../src/utils/calculatorMath.js';
 
 console.log('\n--- VERIFYING 2026 FLAGSHIP WORKBENCH MATH ENGINES ---');
@@ -1367,6 +1369,87 @@ const etsyReverse = solveEtsyPriceForTargetProfit(20, {
 });
 assert(etsyReverse.isAchievable === true, "Etsy Reverse Pricing: Target $20 Net Profit achievable");
 assert(Math.abs(etsyReverse.resultingMetrics.netProfit - 20) <= 0.02, "Etsy Reverse Pricing: Solved price yields $20.00 (+/- $0.02) net profit");
+
+// 18. Flagship 2026 Shopify Fee & Plan Upgrade Calculator
+const shopifyBasic = calculateShopifyFeeMetrics({
+  planId: 'basic',
+  billingCycle: 'monthly',
+  gatewayMode: 'shopify_payments',
+  itemPrice: 65,
+  shippingCharged: 0,
+  discountPercent: 0,
+  cogs: 18,
+  sellerShippingCost: 6,
+  adSpendCpa: 16,
+  refundRatePercent: 1.5,
+  monthlyOrders: 200,
+  monthlyAppsCost: 0,
+  isInternationalCard: false,
+  isCurrencyConversion: false,
+});
+assert(shopifyBasic.grossOrderTotal === 65, "Shopify Basic: Gross Order == $65.00");
+assert(shopifyBasic.cardProcessingFee === 2.18, "Shopify Basic: Card Processing (2.9% + $0.30) == $2.18");
+assert(shopifyBasic.thirdPartyPenaltyFee === 0, "Shopify Basic: 0% 3rd-party surcharge with Shopify Payments");
+assert(shopifyBasic.profitBeforeAdsAndSaas === 37.84, "Shopify Basic: Pre-ad Unit Profit == $37.84");
+assert(shopifyBasic.netProfitPerOrder === 21.64, "Shopify Basic: Net Profit/Order incl. amortized SaaS == $21.64");
+assert(shopifyBasic.planComparison[1].upgradeBreakEvenGmv === 22000, "Shopify Basic -> Grow: Upgrade Break-Even GMV == $22,000/mo");
+
+const shopifyScale = calculateShopifyFeeMetrics({
+  planId: 'basic',
+  billingCycle: 'monthly',
+  gatewayMode: 'shopify_payments',
+  itemPrice: 100,
+  shippingCharged: 0,
+  discountPercent: 0,
+  cogs: 25,
+  sellerShippingCost: 7,
+  adSpendCpa: 20,
+  refundRatePercent: 1.5,
+  monthlyOrders: 300,
+  monthlyAppsCost: 50,
+  isInternationalCard: false,
+  isCurrencyConversion: false,
+});
+assert(shopifyScale.recommendedPlanId === 'grow', "Shopify $30k/mo GMV: Optimal Plan == Grow");
+
+const shopify3p = calculateShopifyFeeMetrics({
+  planId: 'basic',
+  billingCycle: 'monthly',
+  gatewayMode: 'external_stripe',
+  itemPrice: 100,
+  shippingCharged: 0,
+  discountPercent: 0,
+  cogs: 30,
+  sellerShippingCost: 5,
+  adSpendCpa: 15,
+  refundRatePercent: 0,
+  monthlyOrders: 100,
+  monthlyAppsCost: 0,
+  isInternationalCard: true,
+  isCurrencyConversion: true,
+});
+assert(shopify3p.thirdPartyPenaltyFee === 2.00, "Shopify 3rd-Party Gateway (Basic): 2.0% penalty == $2.00");
+assert(shopify3p.internationalCardFee === 1.50 && shopify3p.currencyConversionFee === 2.00, "Shopify Cross-Border: +1.5% Intl ($1.50) + 2.0% FX ($2.00)");
+assert(shopify3p.totalTransactionFeesPerOrder === 8.70, "Shopify 3P + Intl + FX Total Processing == $8.70");
+
+const shopifyReverse = solveShopifyPriceForTargetProfit(25, {
+  planId: 'basic',
+  billingCycle: 'monthly',
+  gatewayMode: 'shopify_payments',
+  itemPrice: 65,
+  shippingCharged: 0,
+  discountPercent: 0,
+  cogs: 18,
+  sellerShippingCost: 6,
+  adSpendCpa: 16,
+  refundRatePercent: 1.5,
+  monthlyOrders: 200,
+  monthlyAppsCost: 0,
+  isInternationalCard: false,
+  isCurrencyConversion: false,
+});
+assert(shopifyReverse.isAchievable === true, "Shopify Reverse Pricing: Target $25 Net Profit achievable");
+assert(Math.abs(shopifyReverse.resultingMetrics.netProfitPerOrder - 25) <= 0.02, "Shopify Reverse Pricing: Solved price yields $25.00 (+/- $0.02) net profit");
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {
