@@ -39,6 +39,57 @@ export const NOINDEX_SCRAPER_TRAP_SLUGS = new Set([
   'discount-calculator',
 ]);
 
+// Phase 1 Niche Consolidation: 35 keep routes + 1 category hub = 36 canonical indexable URLs
+export const INDEXABLE_KEEP_SLUGS = new Set([
+  '', // Homepage '/'
+  // Tariffs & Customs (4)
+  'us-cbp-de-minimis-800-suspension-calculator',
+  'apparel-textiles-hts-61-62-landed-cost',
+  'china-vs-vietnam-electronics-hts-84-85',
+  'eu-3-euro-low-value-parcel-duty-ioss',
+  // Platform Fees (10)
+  'etsy-fee-calculator',
+  'shopify-fee-calculator',
+  'stripe-fee-calculator',
+  'paypal-fee-calculator',
+  'tiktok-shop-fee-calculator-us',
+  'tiktok-shop-fee-calculator-uk',
+  'amazon-fba-low-inventory-fee-calculator',
+  'whatnot-fee-calculator',
+  'temu-local-seller-profit-calculator',
+  'compare-platform-fees',
+  // Digital Sellers / MoR (1)
+  'stripe-vs-lemon-squeezy-vs-polar-mor',
+  // Profit & Unit Economics (9)
+  'product-margin-calculator',
+  'dropshipping-profit-calculator',
+  'ecommerce-unit-economics-waterfall',
+  'shipping-cost-fee-calculator',
+  'discount-sale-price-calculator',
+  'average-order-value-calculator',
+  'ltv-cac-ratio-calculator',
+  'payout-statement-auditor',
+  'shopify-cod-rto-profit-calculator',
+  // Seller Ads (3)
+  'roas-calculator',
+  'break-even-roas-calculator',
+  'meta-ads-profit-calculator',
+  // Seller Compliance & Ops (2)
+  'eu-gpsr-label-generator',
+  'thermal-label-barcode-studio',
+  // Pillar Guide (1)
+  'ecommerce-formulas-guide',
+  // Trust & Legal (4)
+  'about',
+  'contact',
+  'privacy-policy',
+  'terms-of-service',
+]);
+
+export const INDEXABLE_CATEGORY_SLUGS = new Set([
+  'ecommerce-shopify-calculators',
+]);
+
 const CATEGORIES_DATA = CATEGORIES_FULL.map((c) => ({
   id: c.id,
   slug: c.slug,
@@ -544,7 +595,7 @@ function getPrerenderFooter() {
               <span class="font-display font-bold text-lg tracking-[-0.03em] text-white">SwiftKitHub</span>
             </a>
             <p class="text-xs text-[#8C8A83] leading-relaxed">
-              Zero-telemetry client-side computational workbench. Every tool executes directly in local V8/WebAssembly memory. Zero data logging.
+              Source-verified 2026 seller fee, tariff, and profit calculators. Every calculation runs strictly inside local V8 browser memory with zero remote storage.
             </p>
             <div class="flex items-center gap-2 text-[11px] font-mono text-[#12B76A] bg-[#12B76A]/10 border border-[#12B76A]/20 px-3 py-1.5 rounded-full w-fit">
               <span class="w-1.5 h-1.5 rounded-full bg-[#12B76A] animate-pulse"></span>
@@ -552,40 +603,44 @@ function getPrerenderFooter() {
             </div>
           </div>
 
-          <!-- Col 2: Core Utility Suites (1–5) -->
+          <!-- Col 2: Marketplace & Gateway Fees -->
           <div class="space-y-3">
-            <h4 class="font-mono text-xs font-semibold text-[#FFC21A] uppercase tracking-wider">Core Utility Suites (1–5)</h4>
+            <h4 class="font-mono text-xs font-semibold text-[#FFC21A] uppercase tracking-wider">Marketplace &amp; Gateway Fees</h4>
             <ul class="space-y-2 text-xs text-[#8C8A83]">
-              <li><a href="/category/marketing-advertising-calculators" class="hover:text-white transition-colors">Marketing &amp; Ad Calculators</a></li>
-              <li><a href="/category/ecommerce-shopify-calculators" class="hover:text-white transition-colors">E-Commerce &amp; Shopify Calculators</a></li>
-              <li><a href="/category/pdf-document-tools" class="hover:text-white transition-colors">PDF &amp; Document Tools</a></li>
-              <li><a href="/category/seo-website-tools" class="hover:text-white transition-colors">SEO &amp; Website Tools</a></li>
-              <li><a href="/category/image-media-tools" class="hover:text-white transition-colors">Image &amp; Media Tools</a></li>
+              <li><a href="/etsy-fee-calculator" class="hover:text-white transition-colors">Etsy Fee Calculator</a></li>
+              <li><a href="/shopify-fee-calculator" class="hover:text-white transition-colors">Shopify Fee Calculator</a></li>
+              <li><a href="/tiktok-shop-fee-calculator-us" class="hover:text-white transition-colors">TikTok Shop US Fees</a></li>
+              <li><a href="/tiktok-shop-fee-calculator-uk" class="hover:text-white transition-colors">TikTok Shop UK Fees</a></li>
+              <li><a href="/stripe-fee-calculator" class="hover:text-white transition-colors">Stripe Fee Calculator</a></li>
+              <li><a href="/paypal-fee-calculator" class="hover:text-white transition-colors">PayPal Fee Calculator</a></li>
             </ul>
           </div>
 
-          <!-- Col 3: Core Utility Suites (6–10) -->
+          <!-- Col 3: Tariffs, Profit & ROAS -->
           <div class="space-y-3">
-            <h4 class="font-mono text-xs font-semibold text-[#FFC21A] uppercase tracking-wider">Core Utility Suites (6–10)</h4>
+            <h4 class="font-mono text-xs font-semibold text-[#FFC21A] uppercase tracking-wider">Tariffs, Profit &amp; ROAS</h4>
             <ul class="space-y-2 text-xs text-[#8C8A83]">
-              <li><a href="/category/developer-utilities" class="hover:text-white transition-colors">Developer Utilities</a></li>
-              <li><a href="/category/social-media-utilities" class="hover:text-white transition-colors">Social Media Utilities</a></li>
-              <li><a href="/category/everyday-calculators" class="hover:text-white transition-colors">Everyday Calculators</a></li>
-              <li><a href="/category/text-writing-utilities" class="hover:text-white transition-colors">Text &amp; Writing Utilities</a></li>
-              <li><a href="/category/generators-converters" class="hover:text-white transition-colors">Generators &amp; Converters</a></li>
+              <li><a href="/us-cbp-de-minimis-800-suspension-calculator" class="hover:text-white transition-colors">US De Minimis ($800) Tariff</a></li>
+              <li><a href="/product-margin-calculator" class="hover:text-white transition-colors">Product Margin &amp; Markup</a></li>
+              <li><a href="/dropshipping-profit-calculator" class="hover:text-white transition-colors">Dropshipping Profit Margin</a></li>
+              <li><a href="/break-even-roas-calculator" class="hover:text-white transition-colors">Break-Even ROAS Calculator</a></li>
+              <li><a href="/roas-calculator" class="hover:text-white transition-colors">ROAS &amp; Ad Profit Calculator</a></li>
+              <li><a href="/ecommerce-unit-economics-waterfall" class="hover:text-white transition-colors">Unit Economics Waterfall</a></li>
             </ul>
           </div>
 
-          <!-- Col 4: Guides, Trust & Legal -->
+          <!-- Col 4: Guides, Hubs & Legal -->
           <div class="space-y-3">
-            <h4 class="font-mono text-xs font-semibold text-[#FFC21A] uppercase tracking-wider">Guides, Trust &amp; Legal</h4>
+            <h4 class="font-mono text-xs font-semibold text-[#FFC21A] uppercase tracking-wider">Guides, Hubs &amp; Legal</h4>
             <ul class="space-y-2 text-xs text-[#8C8A83]">
-              <li><a href="/tools" class="hover:text-white transition-colors">Universal Tools Directory</a></li>
-              <li><a href="/compare-platform-fees" class="hover:text-white transition-colors">Compare Platform Fees</a></li>
+              <li><a href="/category/ecommerce-shopify-calculators" class="hover:text-white transition-colors">E-Commerce &amp; Seller Suite</a></li>
+              <li><a href="/compare-platform-fees" class="hover:text-white transition-colors">Compare 2026 Platform Fees</a></li>
+              <li><a href="/amazon-fba-low-inventory-fee-calculator" class="hover:text-white transition-colors">Amazon FBA Fee Calculator</a></li>
               <li><a href="/about" class="hover:text-white transition-colors">About SwiftKitHub</a></li>
               <li><a href="/privacy-policy" class="hover:text-white transition-colors">Privacy Policy</a></li>
               <li><a href="/terms-of-service" class="hover:text-white transition-colors">Terms of Service</a></li>
               <li><a href="/contact" class="hover:text-white transition-colors">Contact</a></li>
+              <li><a href="/tools" rel="nofollow" class="hover:text-white transition-colors">More Free Utilities</a></li>
             </ul>
           </div>
         </div>
@@ -745,26 +800,26 @@ function generateHomeStaticContent(route) {
                 </span>
               </div>
               <div class="flex flex-wrap items-center gap-2 text-xs">
-                <a href="/break-even-roas-calculator" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs">
+                <a href="/us-cbp-de-minimis-800-suspension-calculator" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs">
+                  US De Minimis Tariff
+                </a>
+                <a href="/etsy-fee-calculator" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs">
+                  Etsy Seller Fees
+                </a>
+                <a href="/shopify-fee-calculator" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs">
+                  Shopify Plan Fees
+                </a>
+                <a href="/tiktok-shop-fee-calculator-us" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-indigo-400 hover:text-indigo-700 transition-colors shadow-2xs">
+                  TikTok Shop US
+                </a>
+                <a href="/break-even-roas-calculator" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-indigo-400 hover:text-indigo-700 transition-colors shadow-2xs">
                   Break-Even ROAS
-                </a>
-                <a href="/dropshipping-break-even-roas-calculator" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs">
-                  Dropshipping BEROAS
-                </a>
-                <a href="/target-roas-poas-bid-calculator" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs">
-                  Target ROAS / POAS
-                </a>
-                <a href="/tiktok-shop-uk-vat-profit-calculator" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-indigo-400 hover:text-indigo-700 transition-colors shadow-2xs">
-                  TikTok UK VAT
-                </a>
-                <a href="/dropshipping-selling-price-markup-calculator" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-indigo-400 hover:text-indigo-700 transition-colors shadow-2xs">
-                  Dropshipping Markup
                 </a>
                 <a href="/payout-statement-auditor" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-emerald-400 hover:text-emerald-700 transition-colors shadow-2xs">
                   Payout Fee Auditor
                 </a>
-                <a href="/c2pa-ai-credentials-inspector" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-emerald-400 hover:text-emerald-700 transition-colors shadow-2xs">
-                  C2PA AI Inspector
+                <a href="/ecommerce-unit-economics-waterfall" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-semibold text-slate-800 hover:border-emerald-400 hover:text-emerald-700 transition-colors shadow-2xs">
+                  Unit Economics
                 </a>
                 <a href="/ecommerce-formulas-guide" class="px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 font-bold text-indigo-700 hover:bg-indigo-100 transition-colors shadow-2xs">
                   2026 Formulas Guide &rarr;
@@ -774,24 +829,24 @@ function generateHomeStaticContent(route) {
           </div>
         </section>
 
-        <!-- 10 Curated Tool Suites Catalog -->
+        <!-- Focused Seller Hub + Curated Workbenches -->
         <section id="suites-catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <span class="text-xs uppercase font-medium tracking-wider text-slate-500">Universal Directory</span>
-              <h2 class="text-2xl sm:text-3xl font-medium tracking-tight text-slate-900 font-sans mt-1">10 Specialized Tool Suites</h2>
+              <span class="text-xs uppercase font-medium tracking-wider text-slate-500">Seller Workbench Directory</span>
+              <h2 class="text-2xl sm:text-3xl font-medium tracking-tight text-slate-900 font-sans mt-1">E-Commerce Fees, Tariffs &amp; Profit Calculators</h2>
             </div>
-            <a href="/tools" class="text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors">
-              View all ${ALL_TOOLS_COUNT} tools directory →
+            <a href="/category/ecommerce-shopify-calculators" class="text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors">
+              Explore Seller Suite →
             </a>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            ${CATEGORIES_DATA.map((cat, idx) => `
+            ${CATEGORIES_DATA.filter((cat) => INDEXABLE_CATEGORY_SLUGS.has(cat.slug)).map((cat) => `
               <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col justify-between hover:shadow-sm transition-all">
                 <div>
                   <div class="flex items-center justify-between mb-3">
-                    <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Suite #${idx + 1}</span>
+                    <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Primary Niche Suite</span>
                     <span class="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-600">Free & Instant</span>
                   </div>
                   <h3 class="text-lg font-medium text-slate-900 tracking-tight mb-2">
@@ -813,30 +868,31 @@ function generateHomeStaticContent(route) {
         <!-- Architectural Overview & Privacy Model -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200/80 text-slate-700 text-xs sm:text-sm">
           <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-xs">
-            <h2 class="text-xl sm:text-2xl font-medium text-slate-900 mb-3">About SwiftKitHub: Universal In-Browser Utility Architecture</h2>
+            <h2 class="text-xl sm:text-2xl font-medium text-slate-900 mb-3">About SwiftKitHub: Seller Fee, Tariff &amp; Profit Architecture</h2>
             <p class="leading-relaxed text-slate-600 mb-4">
-              SwiftKitHub (frequently searched as Swift Kit Hub, SwiftKit Hub, or the SwiftKit calculator workbench) provides a unified, enterprise-grade suite of digital financial calculators, marketing attribution models, media converters, and developer utilities designed with a strict zero-telemetry architecture. Unlike traditional web services that process customer orders, PDF documents, and proprietary media files on remote cloud servers, SwiftKitHub executes 100% of computational logic directly inside the local browser WebAssembly and JavaScript sandbox.
+              SwiftKitHub provides a focused, source-verified suite of e-commerce fee, import tariff, and paid advertising profit calculators engineered with zero server telemetry. Every mathematical simulation executes 100% locally in browser memory.
             </p>
             <p class="leading-relaxed text-slate-600 mb-4">
-              Whether you are auditing complex multi-channel e-commerce fees across TikTok Shop (US 6%–8% referral &amp; UK 5%–9% VAT-inclusive schedules), Shopify Payments, Stripe, PayPal, and Etsy across the United States (USD), United Kingdom (GBP), European Union (EUR), Canada (CAD), and Australia (AUD), computing exact Break-Even ROAS floors for paid advertising campaigns, or converting media assets, your financial inputs and proprietary business metrics never leave your local device.
+              Audit US CBP Section 321 de minimis tariffs, EU €3 parcel and IOSS duties, TikTok Shop US/UK fees, Shopify Payments plan upgrade break-even thresholds, Etsy Offsite Ads caps, Stripe, PayPal, and Break-Even ROAS across USD ($), GBP (&pound;), EUR (&euro;), CAD (C$), and AUD (A$).
             </p>
             <div class="mt-4 pt-4 border-t border-slate-100">
-              <h3 class="text-sm font-semibold text-slate-900 mb-2">Direct Calculator URLs &amp; Instant Permalinks</h3>
+              <h3 class="text-sm font-semibold text-slate-900 mb-2">Core Seller Calculators &amp; Instant Permalinks</h3>
               <div class="flex flex-wrap gap-3 text-xs">
-                <a href="/break-even-roas-calculator" class="underline text-slate-700">Break-Even ROAS Calculator</a>
-                <a href="/roas-calculator" class="underline text-slate-700">ROAS &amp; Ad Profit Calculator</a>
-                <a href="/meta-ads-profit-calculator" class="underline text-slate-700">Meta Ads Profit Calculator</a>
-                <a href="/cpm-cpc-ctr-calculator" class="underline text-slate-700">CPM, CPC &amp; CTR Calculator</a>
-                <a href="/product-margin-calculator" class="underline text-slate-700">Product Margin &amp; Markup Calculator</a>
-                <a href="/dropshipping-profit-calculator" class="underline text-slate-700">Dropshipping Profit Calculator</a>
+                <a href="/us-cbp-de-minimis-800-suspension-calculator" class="underline text-slate-700">US CBP De Minimis ($800) Calculator</a>
+                <a href="/apparel-textiles-hts-61-62-landed-cost" class="underline text-slate-700">Apparel &amp; Textiles HTS Tariff</a>
+                <a href="/china-vs-vietnam-electronics-hts-84-85" class="underline text-slate-700">China vs. Vietnam Electronics Tariff</a>
+                <a href="/eu-3-euro-low-value-parcel-duty-ioss" class="underline text-slate-700">EU €3 Parcel &amp; IOSS Duty</a>
+                <a href="/etsy-fee-calculator" class="underline text-slate-700">Etsy Seller Fee Calculator</a>
+                <a href="/shopify-fee-calculator" class="underline text-slate-700">Shopify Fee Calculator</a>
                 <a href="/tiktok-shop-fee-calculator-us" class="underline text-slate-700">TikTok Shop US Fee Calculator</a>
                 <a href="/tiktok-shop-fee-calculator-uk" class="underline text-slate-700">TikTok Shop UK Fee Calculator</a>
-                <a href="/tiktok-affiliate-profit-calculator" class="underline text-slate-700">TikTok Affiliate Profit Calculator</a>
-                <a href="/shopify-fee-calculator" class="underline text-slate-700">Shopify Fee Calculator</a>
-                <a href="/etsy-fee-calculator" class="underline text-slate-700">Etsy Seller Fee Calculator</a>
+                <a href="/amazon-fba-low-inventory-fee-calculator" class="underline text-slate-700">Amazon FBA Low-Inventory Fee</a>
                 <a href="/stripe-fee-calculator" class="underline text-slate-700">Stripe Fee Calculator</a>
                 <a href="/paypal-fee-calculator" class="underline text-slate-700">PayPal Fee Calculator</a>
-                <a href="/lemon-squeezy-vs-gumroad-calculator" class="underline text-slate-700">Lemon Squeezy vs Gumroad Calculator</a>
+                <a href="/stripe-vs-lemon-squeezy-vs-polar-mor" class="underline text-slate-700">Stripe vs. Lemon Squeezy vs. Polar</a>
+                <a href="/product-margin-calculator" class="underline text-slate-700">Product Margin &amp; Markup</a>
+                <a href="/dropshipping-profit-calculator" class="underline text-slate-700">Dropshipping Profit Calculator</a>
+                <a href="/break-even-roas-calculator" class="underline text-slate-700">Break-Even ROAS Calculator</a>
                 <a href="/compare-platform-fees" class="underline text-slate-700">2026 Platform Fee Comparison</a>
                 <a href="/ecommerce-formulas-guide" class="underline text-slate-700">E-Commerce Formulas Guide</a>
               </div>
@@ -1200,9 +1256,9 @@ function generateToolsDirectoryStaticContent(route) {
               <div>
                 <span class="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">INDEXED CRAWLABLE PERMALINKS</span>
                 <h3 class="font-display font-bold text-lg sm:text-xl text-[var(--ink)] tracking-tight">Direct Calculator &amp; Tool URL Directory</h3>
-                <p class="text-xs text-[var(--ink-2)] mt-0.5">Direct permalinks to audited production calculators and specialized suites with zero-latency client-side routing.</p>
+                <p class="text-xs text-[var(--ink-2)] mt-0.5">Direct permalinks to source-verified 2026 seller fee, tariff, and profit calculators.</p>
               </div>
-              <a href="/tools" class="font-mono text-xs font-semibold text-[var(--ink)] px-3.5 py-2 rounded-full bg-[var(--surface-2)] border border-[var(--line)]">Full ${ALL_TOOLS_COUNT}-Tool Sitemap &rarr;</a>
+              <a href="/category/ecommerce-shopify-calculators" class="font-mono text-xs font-semibold text-[var(--ink)] px-3.5 py-2 rounded-full bg-[var(--surface-2)] border border-[var(--line)]">E-Commerce Seller Suite &rarr;</a>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
@@ -1212,7 +1268,7 @@ function generateToolsDirectoryStaticContent(route) {
                   <li><a href="/break-even-roas-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Break-Even ROAS Calculator</a></li>
                   <li><a href="/roas-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">ROAS &amp; Ad Profit Calculator</a></li>
                   <li><a href="/meta-ads-profit-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Meta Ads Profit &amp; CPA</a></li>
-                  <li><a href="/cpm-cpc-ctr-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">CPM, CPC &amp; CTR Funnel</a></li>
+                  <li><a href="/ltv-cac-ratio-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">LTV : CAC Ratio Calculator</a></li>
                   <li><a href="/dropshipping-profit-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Dropshipping Profit Margin</a></li>
                 </ul>
               </div>
@@ -1222,8 +1278,8 @@ function generateToolsDirectoryStaticContent(route) {
                 <ul class="space-y-2">
                   <li><a href="/tiktok-shop-fee-calculator-us" class="text-[var(--ink-2)] hover:text-[var(--ink)]">TikTok Shop US Fee Calculator</a></li>
                   <li><a href="/tiktok-shop-fee-calculator-uk" class="text-[var(--ink-2)] hover:text-[var(--ink)]">TikTok Shop UK Commission</a></li>
-                  <li><a href="/tiktok-affiliate-profit-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">TikTok Creator Margin</a></li>
                   <li><a href="/etsy-fee-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Etsy Seller Fee &amp; Offsite Ads</a></li>
+                  <li><a href="/amazon-fba-low-inventory-fee-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Amazon FBA Low-Inventory Fee</a></li>
                   <li><a href="/compare-platform-fees" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Compare 2026 Platform Fees</a></li>
                 </ul>
               </div>
@@ -1234,18 +1290,18 @@ function generateToolsDirectoryStaticContent(route) {
                   <li><a href="/shopify-fee-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Shopify Payments Fee Calculator</a></li>
                   <li><a href="/stripe-fee-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Stripe Fee &amp; Net-to-Gross</a></li>
                   <li><a href="/paypal-fee-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">PayPal Merchant Fee Calculator</a></li>
-                  <li><a href="/lemon-squeezy-vs-gumroad-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Lemon Squeezy vs. Gumroad</a></li>
+                  <li><a href="/stripe-vs-lemon-squeezy-vs-polar-mor" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Stripe vs Lemon Squeezy vs Polar</a></li>
                   <li><a href="/product-margin-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Product Margin &amp; Markup</a></li>
                 </ul>
               </div>
 
               <div>
-                <div class="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)] mb-3 pb-2 border-b border-[var(--line)] flex justify-between"><span>Specialized Suites</span><span>04</span></div>
+                <div class="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)] mb-3 pb-2 border-b border-[var(--line)] flex justify-between"><span>Tariffs &amp; Seller Suites</span><span>04</span></div>
                 <ul class="space-y-2">
-                  <li><a href="/category/marketing-advertising-calculators" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Marketing &amp; Advertising Hub</a></li>
+                  <li><a href="/us-cbp-de-minimis-800-suspension-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">US CBP De Minimis ($800) Tariff</a></li>
+                  <li><a href="/eu-3-euro-low-value-parcel-duty-ioss" class="text-[var(--ink-2)] hover:text-[var(--ink)]">EU €3 Parcel &amp; IOSS Duty</a></li>
+                  <li><a href="/apparel-textiles-hts-61-62-landed-cost" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Apparel &amp; Textiles HTS Cost</a></li>
                   <li><a href="/category/ecommerce-shopify-calculators" class="text-[var(--ink-2)] hover:text-[var(--ink)]">E-Commerce &amp; Shopify Hub</a></li>
-                  <li><a href="/category/pdf-document-tools" class="text-[var(--ink-2)] hover:text-[var(--ink)]">PDF &amp; Document Tools Hub</a></li>
-                  <li><a href="/category/seo-website-tools" class="text-[var(--ink-2)] hover:text-[var(--ink)]">SEO &amp; Web Auditing Hub</a></li>
                   <li><a href="/ecommerce-formulas-guide" class="text-[var(--ink-2)] hover:text-[var(--ink)]">E-Commerce Formulas Guide</a></li>
                 </ul>
               </div>
@@ -4092,8 +4148,9 @@ async function runPrerender() {
     // Replace Canonical
     routeHtml = routeHtml.replace(/<link rel="canonical" href="[\s\S]*?" \/>/i, `<link rel="canonical" href="${routeUrl}" />`);
 
-    // Replace Robots Meta for generic SERP-widget & scraper trap pruning
-    if (NOINDEX_SCRAPER_TRAP_SLUGS.has(slug)) {
+    // Replace Robots Meta (Phase 1: index, follow on keep routes; noindex, follow on off-niche)
+    const isKeepRoute = INDEXABLE_KEEP_SLUGS.has(slug);
+    if (!isKeepRoute) {
       routeHtml = routeHtml.replace(/<meta name="robots" content="[\s\S]*?" \/>/i, '<meta name="robots" content="noindex, follow" />');
     } else {
       routeHtml = routeHtml.replace(/<meta name="robots" content="[\s\S]*?" \/>/i, '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />');
@@ -4109,11 +4166,12 @@ async function runPrerender() {
     // Clean any existing JSON-LD schemas from previous runs
     routeHtml = routeHtml.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, '');
 
-    // Inject JSON-LD schemas
+    // Inject JSON-LD schemas (omit SoftwareApplication on noindexed routes)
     const jsonLdBlock = `
+    ${isKeepRoute ? `
     <script type="application/ld+json">
     ${JSON.stringify(softwareSchema, null, 2)}
-    </script>
+    </script>` : ''}
     <script type="application/ld+json">
     ${JSON.stringify(faqSchema, null, 2)}
     </script>
@@ -4161,10 +4219,13 @@ async function runPrerender() {
     }
   }
 
-  // Pre-render all 10 Category Hub Pages with full indexable static HTML and rich JSON-LD schemas
+  // Pre-render all 10 Category Hub Pages with full static HTML (noindex off-niche hubs in Phase 1)
   for (const cat of CATEGORIES_FULL) {
     const catUrl = `https://swiftkithub.com/category/${cat.slug}`;
-    sitemapUrls.push(catUrl);
+    const isKeepCategory = INDEXABLE_CATEGORY_SLUGS.has(cat.slug);
+    if (isKeepCategory) {
+      sitemapUrls.push(catUrl);
+    }
 
     const catTools = cat.tools;
     const staticContent = generateCategoryStaticContent(cat, catTools);
@@ -4254,6 +4315,11 @@ async function runPrerender() {
     catHtml = catHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${cat.name} — Free 2026 Online Tools | SwiftKitHub</title>`);
     catHtml = catHtml.replace(/<meta name="description" content="[\s\S]*?" \/>/i, `<meta name="description" content="${cat.description} Explore ${catTools.length} in-browser utilities on SwiftKitHub with zero data logging." />`);
     catHtml = catHtml.replace(/<link rel="canonical" href="[\s\S]*?" \/>/i, `<link rel="canonical" href="${catUrl}" />`);
+    if (isKeepCategory) {
+      catHtml = catHtml.replace(/<meta name="robots" content="[\s\S]*?" \/>/i, '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />');
+    } else {
+      catHtml = catHtml.replace(/<meta name="robots" content="[\s\S]*?" \/>/i, '<meta name="robots" content="noindex, follow" />');
+    }
 
     // Clean existing JSON-LD scripts
     catHtml = catHtml.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, '');
@@ -4454,8 +4520,9 @@ async function runPrerender() {
     priority: '1.0'
   });
 
-  // 2. All 10 Category Hub Pages (priority 0.8, weekly)
+  // 2. Keep Category Hub Pages only (priority 0.8, weekly)
   for (const cat of CATEGORIES_FULL) {
+    if (!INDEXABLE_CATEGORY_SLUGS.has(cat.slug)) continue;
     sitemapEntries.push({
       url: `https://swiftkithub.com/category/${cat.slug}`,
       lastmod: today,
@@ -4468,19 +4535,19 @@ async function runPrerender() {
   const trustAndGuideSlugs = new Set([
     'compare-platform-fees',
     'ecommerce-formulas-guide',
-    'tools',
     'about',
     'privacy-policy',
     'terms-of-service',
     'contact'
   ]);
 
-  // 4. All Live Tool Pages (priority 0.9, weekly)
+  // 4. Phase 1 Keep Seller Tool & Trust Pages (priority 0.9 / 0.6)
   for (const route of ALL_ROUTES) {
     const slug = route.slug;
     if (!slug) continue; // home handled above
     if (slug === 'popular' || slug === 'new') continue; // non-canonical filter routes excluded
-    if (NOINDEX_SCRAPER_TRAP_SLUGS.has(slug)) continue; // Step 1.3: Topical authority pruning (excluded from sitemap)
+    if (NOINDEX_SCRAPER_TRAP_SLUGS.has(slug)) continue;
+    if (!INDEXABLE_KEEP_SLUGS.has(slug)) continue; // Phase 1: exclude noindexed off-niche routes
 
     if (trustAndGuideSlugs.has(slug) || route.category === 'legal') {
       sitemapEntries.push({

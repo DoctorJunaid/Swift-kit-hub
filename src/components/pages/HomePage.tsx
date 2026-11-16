@@ -283,34 +283,34 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <a
-                href="/break-even-roas-calculator"
+                href="/us-cbp-de-minimis-800-suspension-calculator"
                 className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs"
+              >
+                US De Minimis Tariff
+              </a>
+              <a
+                href="/etsy-fee-calculator"
+                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs"
+              >
+                Etsy Seller Fees
+              </a>
+              <a
+                href="/shopify-fee-calculator"
+                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs"
+              >
+                Shopify Plan Fees
+              </a>
+              <a
+                href="/tiktok-shop-fee-calculator-us"
+                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-700 transition-colors shadow-2xs"
+              >
+                TikTok Shop US
+              </a>
+              <a
+                href="/break-even-roas-calculator"
+                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-700 transition-colors shadow-2xs"
               >
                 Break-Even ROAS
-              </a>
-              <a
-                href="/dropshipping-break-even-roas-calculator"
-                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs"
-              >
-                Dropshipping BEROAS
-              </a>
-              <a
-                href="/target-roas-poas-bid-calculator"
-                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-amber-400 hover:text-amber-700 transition-colors shadow-2xs"
-              >
-                Target ROAS / POAS
-              </a>
-              <a
-                href="/tiktok-shop-uk-vat-profit-calculator"
-                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-700 transition-colors shadow-2xs"
-              >
-                TikTok UK VAT
-              </a>
-              <a
-                href="/dropshipping-selling-price-markup-calculator"
-                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-700 transition-colors shadow-2xs"
-              >
-                Dropshipping Markup
               </a>
               <a
                 href="/payout-statement-auditor"
@@ -319,10 +319,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Payout Fee Auditor
               </a>
               <a
-                href="/c2pa-ai-credentials-inspector"
+                href="/ecommerce-unit-economics-waterfall"
                 className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-800 dark:text-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition-colors shadow-2xs"
               >
-                C2PA AI Inspector
+                Unit Economics
               </a>
               <a
                 href="/ecommerce-formulas-guide"
@@ -635,9 +635,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
           <a
             href="/tools"
+            rel="nofollow"
             className="inline-flex items-center gap-2 min-h-[44px] font-mono text-xs font-semibold text-[var(--ink)] hover:underline"
           >
-            <span>View Full 72-Tool Directory</span>
+            <span>More Free Utilities</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -1330,10 +1331,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </p>
               </div>
               <a
-                href="/tools"
+                href="/category/ecommerce-shopify-calculators"
                 className="font-mono text-xs font-semibold text-[var(--ink)] hover:text-[#FFC21A] inline-flex items-center gap-1.5 transition-colors self-start sm:self-auto px-3.5 py-2 rounded-full bg-[var(--surface-2)] border border-[var(--line)] hover:border-[var(--ink)]"
               >
-                <span>Full 72-Tool Sitemap</span>
+                <span>E-Commerce Seller Suite</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -1352,7 +1353,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     { href: '/break-even-roas-calculator', label: 'Break-Even ROAS Calculator' },
                     { href: '/roas-calculator', label: 'ROAS & Ad Profit Calculator' },
                     { href: '/meta-ads-profit-calculator', label: 'Meta Ads Profit & CPA' },
-                    { href: '/cpm-cpc-ctr-calculator', label: 'CPM, CPC & CTR Funnel' },
+                    { href: '/ltv-cac-ratio-calculator', label: 'LTV : CAC Ratio Calculator' },
                     { href: '/dropshipping-profit-calculator', label: 'Dropshipping Profit Margin' },
                   ].map((item) => (
                     <a
@@ -1381,8 +1382,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {[
                     { href: '/tiktok-shop-fee-calculator-us', label: 'TikTok Shop US Fee Calculator' },
                     { href: '/tiktok-shop-fee-calculator-uk', label: 'TikTok Shop UK Commission' },
-                    { href: '/tiktok-affiliate-profit-calculator', label: 'TikTok Creator Margin' },
                     { href: '/etsy-fee-calculator', label: 'Etsy Seller Fee & Offsite Ads' },
+                    { href: '/amazon-fba-low-inventory-fee-calculator', label: 'Amazon FBA Low-Inventory Fee' },
                     { href: '/compare-platform-fees', label: 'Compare 2026 Platform Fees' },
                   ].map((item) => (
                     <a
@@ -1412,7 +1413,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     { href: '/shopify-fee-calculator', label: 'Shopify Payments Fee Calculator' },
                     { href: '/stripe-fee-calculator', label: 'Stripe Fee & Net-to-Gross' },
                     { href: '/paypal-fee-calculator', label: 'PayPal Merchant Fee Calculator' },
-                    { href: '/lemon-squeezy-vs-gumroad-calculator', label: 'Lemon Squeezy vs. Gumroad' },
+                    { href: '/stripe-vs-lemon-squeezy-vs-polar-mor', label: 'Stripe vs Lemon Squeezy vs Polar' },
                     { href: '/product-margin-calculator', label: 'Product Margin & Markup' },
                   ].map((item) => (
                     <a
@@ -1433,16 +1434,16 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="space-y-3">
                 <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
                   <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--ink)]">
-                    Specialized Suites
+                    Tariffs &amp; Seller Suites
                   </span>
                   <span className="font-mono text-[10px] text-[var(--ink-3)]">04</span>
                 </div>
                 <div className="space-y-1">
                   {[
-                    { href: '/category/marketing-advertising-calculators', label: 'Marketing & Advertising Hub' },
+                    { href: '/us-cbp-de-minimis-800-suspension-calculator', label: 'US CBP De Minimis ($800) Tariff' },
+                    { href: '/eu-3-euro-low-value-parcel-duty-ioss', label: 'EU €3 Parcel & IOSS Duty' },
+                    { href: '/apparel-textiles-hts-61-62-landed-cost', label: 'Apparel & Textiles HTS Cost' },
                     { href: '/category/ecommerce-shopify-calculators', label: 'E-Commerce & Shopify Hub' },
-                    { href: '/category/pdf-document-tools', label: 'PDF & Document Tools Hub' },
-                    { href: '/category/seo-website-tools', label: 'SEO & Web Auditing Hub' },
                     { href: '/ecommerce-formulas-guide', label: 'E-Commerce Formulas Guide' },
                   ].map((item) => (
                     <a
@@ -1483,10 +1484,10 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
               <a
-                href="/tools"
+                href="/category/ecommerce-shopify-calculators"
                 className="btn-swift-dark inline-flex items-center justify-center gap-2.5 min-h-[52px] sm:h-14 px-7 sm:px-8 rounded-full font-display font-bold text-[15px] sm:text-base cursor-pointer group"
               >
-                <span>Explore All 74 Tools</span>
+                <span>Explore Seller Suite</span>
                 <ArrowRight className="w-4 h-4 text-[#FFC21A] group-hover:text-[#14120A] group-hover:translate-x-0.5 transition-all" />
               </a>
               <button

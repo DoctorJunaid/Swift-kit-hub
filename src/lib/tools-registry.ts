@@ -1,4 +1,5 @@
 import { CATEGORIES, CategoryDefinition, ToolItem } from '../config/categories';
+import { INDEXABLE_KEEP_SLUGS } from '../config/indexableSlugs';
 
 export interface CategoryThemeToken {
   id: string;
@@ -530,22 +531,38 @@ export function getSiloedRelatedTools(
   const tool = ALL_REGISTRY_TOOLS.find((t) => t.slug === currentSlug || t.id === currentSlug);
   if (!tool) return [];
 
+  const isCurrentKeep = INDEXABLE_KEEP_SLUGS.has(tool.slug);
   const siblings = ALL_REGISTRY_TOOLS.filter(
-    (t) => t.categorySlug === tool.categorySlug && t.slug !== tool.slug && t.status === 'live'
+    (t) =>
+      t.categorySlug === tool.categorySlug &&
+      t.slug !== tool.slug &&
+      t.status === 'live' &&
+      (!isCurrentKeep || INDEXABLE_KEEP_SLUGS.has(t.slug))
   );
 
+  let picked: RegistryTool[] = [];
   if (tool.relatedToolSlugs && tool.relatedToolSlugs.length > 0) {
     const prioritized = tool.relatedToolSlugs
       .map((slug) => siblings.find((s) => s.slug === slug || s.id === slug))
       .filter((t): t is RegistryTool => Boolean(t));
-    if (prioritized.length >= limit) {
-      return prioritized.slice(0, limit);
-    }
     const remaining = siblings.filter((s) => !tool.relatedToolSlugs.includes(s.slug));
-    return [...prioritized, ...remaining].slice(0, limit);
+    picked = [...prioritized, ...remaining].slice(0, limit);
+  } else {
+    picked = siblings.slice(0, limit);
   }
 
-  return siblings.slice(0, limit);
+  if (picked.length < limit && isCurrentKeep) {
+    const fallbackKeep = ALL_REGISTRY_TOOLS.filter(
+      (t) =>
+        t.slug !== tool.slug &&
+        t.status === 'live' &&
+        INDEXABLE_KEEP_SLUGS.has(t.slug) &&
+        !picked.some((p) => p.slug === t.slug)
+    );
+    picked = [...picked, ...fallbackKeep].slice(0, limit);
+  }
+
+  return picked;
 }
 
 export function getRegistryTool(slug: string): RegistryTool | undefined {

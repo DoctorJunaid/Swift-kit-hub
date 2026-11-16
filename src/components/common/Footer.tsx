@@ -1,5 +1,4 @@
 import React from 'react';
-import { CATEGORIES } from '../../config/categories';
 import { ArrowRight, ArrowUp, Lock, Zap, Cpu } from 'lucide-react';
 
 export const Footer: React.FC = () => {
@@ -9,16 +8,33 @@ export const Footer: React.FC = () => {
     }
   };
 
-  const suites1to5 = CATEGORIES.slice(0, 5);
-  const suites6to10 = CATEGORIES.slice(5, 10);
+  const marketplaceFeeLinks = [
+    { label: 'Etsy Fee Calculator', path: '/etsy-fee-calculator' },
+    { label: 'Shopify Fee Calculator', path: '/shopify-fee-calculator' },
+    { label: 'TikTok Shop US Fees', path: '/tiktok-shop-fee-calculator-us' },
+    { label: 'TikTok Shop UK Fees', path: '/tiktok-shop-fee-calculator-uk' },
+    { label: 'Stripe Fee Calculator', path: '/stripe-fee-calculator' },
+    { label: 'PayPal Fee Calculator', path: '/paypal-fee-calculator' },
+  ];
+
+  const tariffAndProfitLinks = [
+    { label: 'US De Minimis ($800) Tariff', path: '/us-cbp-de-minimis-800-suspension-calculator' },
+    { label: 'Product Margin & Markup', path: '/product-margin-calculator' },
+    { label: 'Dropshipping Profit Margin', path: '/dropshipping-profit-calculator' },
+    { label: 'Break-Even ROAS Calculator', path: '/break-even-roas-calculator' },
+    { label: 'ROAS & Ad Profit Calculator', path: '/roas-calculator' },
+    { label: 'Unit Economics Waterfall', path: '/ecommerce-unit-economics-waterfall' },
+  ];
 
   const trustLinks = [
-    { label: 'Full Tool Directory', path: '/tools' },
-    { label: 'Platform Fee Comparison', path: '/compare-platform-fees' },
-    { label: 'About SwiftKitHub', path: '/about' },
-    { label: 'Privacy Policy', path: '/privacy-policy' },
-    { label: 'Terms of Use', path: '/terms-of-service' },
-    { label: 'Contact Us', path: '/contact' },
+    { label: 'E-Commerce & Seller Suite', path: '/category/ecommerce-shopify-calculators', nofollow: false },
+    { label: 'Compare 2026 Platform Fees', path: '/compare-platform-fees', nofollow: false },
+    { label: 'Amazon FBA Fee Calculator', path: '/amazon-fba-low-inventory-fee-calculator', nofollow: false },
+    { label: 'About SwiftKitHub', path: '/about', nofollow: false },
+    { label: 'Privacy Policy', path: '/privacy-policy', nofollow: false },
+    { label: 'Terms of Use', path: '/terms-of-service', nofollow: false },
+    { label: 'Contact Us', path: '/contact', nofollow: false },
+    { label: 'More Free Utilities', path: '/tools', nofollow: true },
   ];
 
   return (
@@ -32,20 +48,20 @@ export const Footer: React.FC = () => {
             </div>
             <div>
               <div className="font-display font-bold text-white text-base sm:text-lg tracking-tight flex flex-wrap items-center gap-2.5">
-                <span>SwiftKitHub • The Client-Side Workbench</span>
+                <span>SwiftKitHub • Seller Fee, Tariff &amp; Profit Workbench</span>
               </div>
               <p className="text-white/65 text-xs sm:text-sm mt-1 leading-relaxed max-w-2xl">
-                74 specialized instruments across 10 digital suites. 100% in-browser WebAssembly and V8 execution with zero cloud storage.
+                Source-verified 2026 marketplace fee, customs tariff, and unit economics calculators. 100% in-browser execution with zero cloud storage.
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0">
             <a
-              href="/tools"
+              href="/category/ecommerce-shopify-calculators"
               className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full bg-[#FFC21A] hover:bg-[#FFB300] text-[#14120A] font-display font-bold text-xs transition-colors"
             >
-              <span>All 74 Tools</span>
+              <span>Seller Hub</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
             <a
@@ -66,7 +82,7 @@ export const Footer: React.FC = () => {
               Brand &amp; Privacy Promise
             </h3>
             <p className="text-white/65 text-xs sm:text-sm leading-relaxed">
-              SwiftKitHub is engineered for speed, privacy, and mathematical certainty. Calculations and file transformations execute strictly in your local browser sandbox.
+              SwiftKitHub is engineered for speed, privacy, and mathematical certainty. Calculations execute strictly in your local browser sandbox.
             </p>
             <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2.5 font-mono text-[11px]">
               <div className="flex items-center gap-2 text-[#12B76A] font-bold">
@@ -83,54 +99,55 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Column 2: Core Utility Suites (1–5) */}
+          {/* Column 2: Marketplace & Gateway Fees */}
           <div>
             <h3 className="font-mono text-[11px] font-semibold text-white/90 uppercase tracking-[0.08em] mb-4">
-              Core Utility Suites (1–5)
+              Marketplace &amp; Gateway Fees
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
-              {suites1to5.map((cat) => (
-                <li key={cat.id}>
+              {marketplaceFeeLinks.map((item) => (
+                <li key={item.path}>
                   <a
-                    href={cat.path}
+                    href={item.path}
                     className="text-white/65 hover:text-white transition-colors block py-0.5"
                   >
-                    {cat.name}
+                    {item.label}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 3: Core Utility Suites (6–10) */}
+          {/* Column 3: Tariffs, Profit & ROAS */}
           <div>
             <h3 className="font-mono text-[11px] font-semibold text-white/90 uppercase tracking-[0.08em] mb-4">
-              Core Utility Suites (6–10)
+              Tariffs, Profit &amp; ROAS
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
-              {suites6to10.map((cat) => (
-                <li key={cat.id}>
+              {tariffAndProfitLinks.map((item) => (
+                <li key={item.path}>
                   <a
-                    href={cat.path}
+                    href={item.path}
                     className="text-white/65 hover:text-white transition-colors block py-0.5"
                   >
-                    {cat.name}
+                    {item.label}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 4: Guides, Trust & Legal */}
+          {/* Column 4: Guides, Hubs & Legal */}
           <div>
             <h3 className="font-mono text-[11px] font-semibold text-white/90 uppercase tracking-[0.08em] mb-4">
-              Guides, Trust &amp; Legal
+              Guides, Hubs &amp; Legal
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               {trustLinks.map((link) => (
                 <li key={link.path}>
                   <a
                     href={link.path}
+                    rel={link.nofollow ? 'nofollow' : undefined}
                     className="text-white/65 hover:text-white transition-colors block py-0.5"
                   >
                     {link.label}

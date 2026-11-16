@@ -6,6 +6,9 @@
 import { ALL_ROUTES, RouteDefinition } from '../config/routesData';
 import { CATEGORIES } from '../config/categories';
 import { ALL_REGISTRY_TOOLS } from '../lib/tools-registry';
+import { INDEXABLE_KEEP_SLUGS, INDEXABLE_CATEGORY_SLUGS } from '../config/indexableSlugs';
+
+export { INDEXABLE_KEEP_SLUGS, INDEXABLE_CATEGORY_SLUGS };
 
 export const SITE_ORIGIN = 'https://swiftkithub.com';
 
@@ -202,14 +205,18 @@ export function syncDocumentHeadForPath(currentPath: string) {
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', description);
 
-  // Set robots meta: noindex for coming soon, 404, or generic scraper traps
+  // Set robots meta: noindex for coming soon, 404, or non-keep Phase 1 routes/categories
   const routeSlug = cleanPath.replace(/^\//, '');
   const isComingSoon = matchedTool ? matchedTool.status !== 'live' : false;
-  const isScraperTrap = NOINDEX_SCRAPER_TRAP_SLUGS.has(routeSlug);
+  const isIndexable = isHome
+    ? true
+    : matchedCategory
+    ? INDEXABLE_CATEGORY_SLUGS.has(matchedCategory.slug)
+    : INDEXABLE_KEEP_SLUGS.has(routeSlug);
   if (isComingSoon || is404) {
     setMeta('name', 'robots', 'noindex, nofollow');
-  } else if (isScraperTrap) {
-    setMeta('name', 'robots', 'noindex, follow, nocache');
+  } else if (!isIndexable) {
+    setMeta('name', 'robots', 'noindex, follow');
   } else {
     setMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   }
@@ -293,25 +300,6 @@ export function syncDocumentHeadForPath(currentPath: string) {
           description: t.shortDescription || t.description,
           url: `${SITE_ORIGIN}${t.path}`,
         })),
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': ['WebApplication', 'SoftwareApplication'],
-        name: matchedRoute?.h1 || 'Universal Tools Directory',
-        url: canonicalUrl,
-        description,
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'All',
-        browserRequirements: 'Requires JavaScript. 100% client-side execution.',
-        dateModified: '2026-10-31',
-        isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
-        provider: { '@id': `${SITE_ORIGIN}/#organization` },
-        areaServed: SERVED_REGIONS,
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-        },
       }
     );
 
@@ -336,8 +324,8 @@ export function syncDocumentHeadForPath(currentPath: string) {
         matchedTool.categorySlug === 'ecommerce-shopify-calculators'
       : (matchedRoute?.category as string) === 'marketing' || matchedRoute?.category === 'commerce';
 
-    schemas.push(
-      {
+    if (INDEXABLE_KEEP_SLUGS.has(routeSlug) && !isComingSoon && !is404) {
+      schemas.push({
         '@context': 'https://schema.org',
         '@type': ['WebApplication', 'SoftwareApplication'],
         name: appName,
@@ -358,7 +346,10 @@ export function syncDocumentHeadForPath(currentPath: string) {
           price: '0',
           priceCurrency: 'USD',
         },
-      },
+      });
+    }
+
+    schemas.push(
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',

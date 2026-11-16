@@ -30,6 +30,48 @@ const NOINDEX_SCRAPER_TRAP_SLUGS = new Set([
   'discount-calculator',
 ]);
 
+const INDEXABLE_KEEP_SLUGS = new Set([
+  '',
+  'us-cbp-de-minimis-800-suspension-calculator',
+  'apparel-textiles-hts-61-62-landed-cost',
+  'china-vs-vietnam-electronics-hts-84-85',
+  'eu-3-euro-low-value-parcel-duty-ioss',
+  'etsy-fee-calculator',
+  'shopify-fee-calculator',
+  'stripe-fee-calculator',
+  'paypal-fee-calculator',
+  'tiktok-shop-fee-calculator-us',
+  'tiktok-shop-fee-calculator-uk',
+  'amazon-fba-low-inventory-fee-calculator',
+  'whatnot-fee-calculator',
+  'temu-local-seller-profit-calculator',
+  'compare-platform-fees',
+  'stripe-vs-lemon-squeezy-vs-polar-mor',
+  'product-margin-calculator',
+  'dropshipping-profit-calculator',
+  'ecommerce-unit-economics-waterfall',
+  'shipping-cost-fee-calculator',
+  'discount-sale-price-calculator',
+  'average-order-value-calculator',
+  'ltv-cac-ratio-calculator',
+  'payout-statement-auditor',
+  'shopify-cod-rto-profit-calculator',
+  'roas-calculator',
+  'break-even-roas-calculator',
+  'meta-ads-profit-calculator',
+  'eu-gpsr-label-generator',
+  'thermal-label-barcode-studio',
+  'ecommerce-formulas-guide',
+  'about',
+  'contact',
+  'privacy-policy',
+  'terms-of-service',
+]);
+
+const INDEXABLE_CATEGORY_SLUGS = new Set([
+  'ecommerce-shopify-calculators',
+]);
+
 let passed = 0;
 let failed = 0;
 
@@ -52,16 +94,33 @@ if (fs.existsSync(sitemapPath)) {
   const sitemapContent = fs.readFileSync(sitemapPath, 'utf-8');
   assert(sitemapContent.includes('<urlset') && sitemapContent.includes('https://swiftkithub.com/'), 'sitemap.xml contains valid XML and root URL');
 
-  // Verify all 10 Category Hubs are present in sitemap
+  // Verify only indexable Phase 1 categories are in sitemap (and off-niche categories excluded)
   for (const cat of CATEGORIES) {
-    assert(sitemapContent.includes(`https://swiftkithub.com/category/${cat.slug}`), `sitemap.xml includes category: /category/${cat.slug}`);
+    if (INDEXABLE_CATEGORY_SLUGS.has(cat.slug)) {
+      assert(sitemapContent.includes(`https://swiftkithub.com/category/${cat.slug}`), `sitemap.xml includes keep category: /category/${cat.slug}`);
+    } else {
+      assert(!sitemapContent.includes(`https://swiftkithub.com/category/${cat.slug}`), `sitemap.xml excludes off-niche category: /category/${cat.slug}`);
+    }
   }
 
   // Verify non-canonical routes are excluded
   assert(!sitemapContent.includes('https://swiftkithub.com/popular'), 'sitemap.xml strictly excludes non-canonical /popular route');
   assert(!sitemapContent.includes('https://swiftkithub.com/new'), 'sitemap.xml strictly excludes non-canonical /new route');
 
-  // Verify generic SERP-widget & scraper trap routes are excluded from sitemap (Step 1.3)
+  // Verify exact 36-URL Phase 1 keep allowlist contract
+  const locMatches = sitemapContent.match(/<loc>(.*?)<\/loc>/g) || [];
+  assert(locMatches.length === 36, `sitemap.xml contains exact 36 canonical Phase 1 URLs (found ${locMatches.length})`);
+  for (const r of ALL_ROUTES) {
+    if (!r.slug) continue;
+    const urlTag = `<loc>https://swiftkithub.com/${r.slug}</loc>`;
+    if (INDEXABLE_KEEP_SLUGS.has(r.slug)) {
+      assert(sitemapContent.includes(urlTag), `sitemap.xml includes keep route: /${r.slug}`);
+    } else {
+      assert(!sitemapContent.includes(urlTag), `sitemap.xml excludes noindex route: /${r.slug}`);
+    }
+  }
+
+  // Verify generic SERP-widget & scraper trap routes are excluded from sitemap
   for (const trapSlug of NOINDEX_SCRAPER_TRAP_SLUGS) {
     assert(!sitemapContent.includes(`https://swiftkithub.com/${trapSlug}`), `sitemap.xml strictly excludes scraper trap: /${trapSlug}`);
   }
@@ -128,19 +187,25 @@ for (const route of ALL_ROUTES) {
     canonicalsSeen.add(canon);
   }
 
-  // Robots meta tag audit (Step 1.3: noindex on scraper traps, index on money pages)
-  if (NOINDEX_SCRAPER_TRAP_SLUGS.has(route.slug)) {
-    assert(html.includes('<meta name="robots" content="noindex, follow"'), `Scraper trap route ${route.path} has noindex, follow meta tag`);
-  } else if (route.slug !== '404') {
-    assert(html.includes('<meta name="robots" content="index, follow'), `Indexable route ${route.path} has index, follow meta tag`);
+  // Robots meta tag audit (Phase 1: index on 35 keep routes, noindex, follow on off-niche)
+  if (route.slug !== '404') {
+    if (INDEXABLE_KEEP_SLUGS.has(route.slug)) {
+      assert(html.includes('<meta name="robots" content="index, follow'), `Keep route ${route.path} has index, follow meta tag`);
+    } else {
+      assert(html.includes('<meta name="robots" content="noindex, follow"'), `Off-niche route ${route.path} has noindex, follow meta tag`);
+    }
   }
 
   // H1 audit (single H1 per page)
   const h1Matches = html.match(/<h1[\s\S]*?>[\s\S]*?<\/h1>/gi);
   assert(h1Matches && h1Matches.length === 1, `Route ${route.path} has exactly 1 <h1> tag`);
 
-  // JSON-LD structured schemas
-  assert(html.includes('"@type": "SoftwareApplication"'), `Route ${route.path} contains SoftwareApplication JSON-LD schema`);
+  // JSON-LD structured schemas (SoftwareApplication reserved for indexable keep routes)
+  if (INDEXABLE_KEEP_SLUGS.has(route.slug)) {
+    assert(html.includes('"@type": "SoftwareApplication"'), `Keep route ${route.path} contains SoftwareApplication JSON-LD schema`);
+  } else {
+    assert(!html.includes('"@type": "SoftwareApplication"'), `Noindex route ${route.path} omits SoftwareApplication JSON-LD schema`);
+  }
   assert(html.includes('"@type": "FAQPage"'), `Route ${route.path} contains FAQPage JSON-LD schema`);
 
   // Verify all JSON-LD blocks parse cleanly as valid JSON
@@ -183,7 +248,7 @@ for (const route of ALL_ROUTES) {
     assert(html.includes('"@type": "BreadcrumbList"'), `Route ${route.path} contains BreadcrumbList structured data`);
   }
 
-  // Word count audit
+  // Minimum functional sanity check without forcing artificial word padding
   const textOnly = html
     .replace(/<script[\s\S]*?<\/script>/gi, '')
     .replace(/<style[\s\S]*?<\/style>/gi, '')
@@ -192,10 +257,9 @@ for (const route of ALL_ROUTES) {
     .trim();
 
   const wordCount = textOnly.split(' ').filter(w => w.length > 0).length;
-  const isLegalOrGuide = route.category === 'legal' || route.category === 'guide' || route.slug === 'ecommerce-formulas-guide';
-  const minWords = isLegalOrGuide ? 450 : 650;
+  const minWords = 250;
 
-  assert(wordCount >= minWords, `Route ${route.path} meets content depth requirement: ${wordCount} words (min ${minWords})`);
+  assert(wordCount >= minWords, `Route ${route.path} meets functional text minimum: ${wordCount} words (min ${minWords})`);
 }
 
 // Audit all 10 Category Hub Pages in dist/category/[slug]/index.html
@@ -206,6 +270,13 @@ for (const cat of CATEGORIES) {
   if (!fs.existsSync(catFilePath)) continue;
 
   const catHtml = fs.readFileSync(catFilePath, 'utf-8');
+
+  // Robots meta check: only ecommerce-shopify-calculators is indexable in Phase 1
+  if (INDEXABLE_CATEGORY_SLUGS.has(cat.slug)) {
+    assert(catHtml.includes('<meta name="robots" content="index, follow'), `Keep category /category/${cat.slug} has index, follow meta tag`);
+  } else {
+    assert(catHtml.includes('<meta name="robots" content="noindex, follow"'), `Off-niche category /category/${cat.slug} has noindex, follow meta tag`);
+  }
 
   // Breadcrumb check (2 levels)
   assert(catHtml.includes('aria-label="Breadcrumb"'), `Category /category/${cat.slug} has semantic breadcrumb nav`);
