@@ -6,8 +6,10 @@ import {
   ChevronDown,
   ChevronUp,
   ArrowRight,
+  ExternalLink,
 } from 'lucide-react';
 import { ALL_REGISTRY_TOOLS, getSiloedRelatedTools, RegistryTool } from '../../lib/tools-registry';
+import { OFFICIAL_SOURCES } from '../../config/officialSources';
 
 export interface BentoCardItem {
   id?: string;
@@ -117,8 +119,51 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
         (t) => t.categorySlug === categorySlug && t.slug !== route.slug && t.status === 'live'
       ).slice(0, 6);
 
+  const sourceRecord = OFFICIAL_SOURCES[route.slug];
+
   return (
     <div className="w-full mt-10 pt-8 border-t border-stone-200/80 space-y-8 text-left text-stone-800">
+      {sourceRecord && (
+        <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="font-mono font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+              Last verified: {sourceRecord.verifiedDate}
+            </span>
+            <span>
+              Primary source:{' '}
+              {sourceRecord.sourceUrl.startsWith('http') ? (
+                <a
+                  href={sourceRecord.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-slate-900 underline decoration-slate-300 hover:text-emerald-700 underline-offset-2"
+                >
+                  <span>{sourceRecord.sourceName}</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                </a>
+              ) : (
+                <a
+                  href={sourceRecord.sourceUrl}
+                  className="font-medium text-slate-900 underline decoration-slate-300 hover:text-emerald-700 underline-offset-2"
+                >
+                  {sourceRecord.sourceName}
+                </a>
+              )}
+            </span>
+            <span>
+              Maintained by{' '}
+              <a
+                href="/about"
+                className="font-medium text-slate-900 underline decoration-slate-300 hover:text-emerald-700 underline-offset-2"
+              >
+                Muhammad Junaid
+              </a>
+            </span>
+          </div>
+          <span className="text-[11px] text-slate-500">Note: {sourceRecord.changeNote}</span>
+        </div>
+      )}
+
       {/* 1. Simple Technical / Fee Reference Table (No Bento) */}
       {feeScheduleTable && feeScheduleTable.length > 0 && (
         <section className="space-y-3">

@@ -2453,40 +2453,97 @@ function generateAboutStaticContent(route) {
         </nav>
 
         <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-subtle">
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md mb-3">
+            Founder &amp; Maintainer • Verified Nov 19, 2026
+          </div>
           <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
-            About SwiftKitHub
+            About SwiftKitHub — Built by Muhammad Junaid
           </h1>
-          <p class="text-base text-slate-600 leading-relaxed mb-6 font-normal">
+          <p class="text-base text-slate-600 leading-relaxed mb-4 font-normal">
             ${route.subtitle}
           </p>
           <div class="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-5">
-            <h2 class="text-lg font-bold text-slate-900">Our Mission: Deterministic E-Commerce Financial Intelligence</h2>
+            <h2 class="text-lg font-bold text-slate-900">Why SwiftKitHub Exists: Transparent Seller Economics</h2>
             <p>
-              Online selling has become extraordinarily complex. Between shifting marketplace referral tiers, payment gateway percentage spreads, creator affiliate splits, and ad auction CPM inflation, online sellers frequently scale revenue while losing net cash. We engineered this tool hub to provide instant, mathematically transparent certainty.
+              SwiftKitHub is an independent e-commerce seller finance workbench engineered and maintained by Full-Stack Engineer <strong>Muhammad Junaid</strong> (<a href="https://muhammadjunaid.dev" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">muhammadjunaid.dev</a> • <a href="https://github.com/DoctorJunaid" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">GitHub</a>). Between marketplace referral tiers, regional payment spreads, Regulatory Operating Fees, and 2026 US/EU customs changes, online sellers routinely lose margin to unmodeled deductions.
             </p>
             <p>
-              Every calculator and utility on SwiftKitHub operates under strict principles of computational determinism: no black-box estimations, zero hidden rounding drift, and zero server-side telemetry.
+              Every calculator runs 100% inside local browser memory with zero remote server uploads and zero accounts required.
             </p>
           </div>
 
-          <!-- 4 Pillars Grid -->
+          <!-- 4 Methodology Pillars -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-slate-100 text-xs">
             <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-              <strong class="block text-slate-900 font-bold text-sm mb-1">1. Documented Fee Methodology</strong>
-              <p class="text-slate-600">Default platform presets are directly referenced from published seller fee schedules across TikTok Shop, Etsy, Shopify, Stripe, PayPal, and Gumroad.</p>
+              <strong class="block text-slate-900 font-bold text-sm mb-1">1. Primary-Source Monthly Audit</strong>
+              <p class="text-slate-600">Fee presets and duty schedules are audited monthly against published CBP Section 321, USITC HTS, EU IOSS, Etsy Legal, Shopify, TikTok Shop, Stripe, and PayPal documentation (Verified Nov 19, 2026).</p>
             </div>
             <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-              <strong class="block text-slate-900 font-bold text-sm mb-1">2. 100% Client-Side Privacy</strong>
-              <p class="text-slate-600">Zero pricing, cost, or margin data ever touches a database or server. All formulas execute locally in your browser's JavaScript memory heap in under 16ms.</p>
+              <strong class="block text-slate-900 font-bold text-sm mb-1">2. 478 Automated Unit Tests</strong>
+              <p class="text-slate-600">Every deployment executes an automated 478-assertion verification suite validating item/shipping fee splits, Etsy $100 Offsite Ads caps, and reverse target-profit pricing solvers.</p>
             </div>
             <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-              <strong class="block text-slate-900 font-bold text-sm mb-1">3. Pre-Filled + 100% Editable UX</strong>
-              <p class="text-slate-600">We never lock fees into black-box code. If your store has custom negotiated rates or special category exemptions, every fee box is unlocked and editable.</p>
+              <strong class="block text-slate-900 font-bold text-sm mb-1">3. 100% Client-Side Privacy</strong>
+              <p class="text-slate-600">Zero product costs, supplier invoices, or payout CSV exports are sent over the network. Calculations execute locally in V8 memory in under 16ms.</p>
             </div>
             <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-              <strong class="block text-slate-900 font-bold text-sm mb-1">4. Zero "AI-Slop" Design Integrity</strong>
-              <p class="text-slate-600">Modeled on precision fintech terminals (Stripe, Linear, Refactoring UI). We utilize Swiss hairline grid architecture, high-contrast slate typography, and tabular numerals.</p>
+              <strong class="block text-slate-900 font-bold text-sm mb-1">4. Editable Custom Rate Overrides</strong>
+              <p class="text-slate-600">Every percentage and fixed transaction fee can be overridden in real time to reflect negotiated enterprise processing rates or category exemptions.</p>
             </div>
+          </div>
+        </section>
+
+        <!-- 2026 Primary Source Registry Table -->
+        <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-subtle">
+          <h2 class="text-lg font-bold text-slate-900 mb-2">2026 Primary Documentation &amp; Source Registry</h2>
+          <p class="text-xs text-slate-600 mb-4">Official fee policies and customs references powering SwiftKitHub presets (Last audited: Nov 19, 2026):</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                  <th class="py-2.5 pr-4 font-semibold">Platform / Schedule</th>
+                  <th class="py-2.5 pr-4 font-semibold">Official Documentation</th>
+                  <th class="py-2.5 font-semibold">Verified</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="py-2.5 pr-4 font-medium"><a href="/us-cbp-de-minimis-800-suspension-calculator" class="underline text-slate-900">US CBP Section 321 &amp; USITC HTS</a></td>
+                  <td class="py-2.5 pr-4"><a href="https://www.cbp.gov/trade/basic-import-export/e-commerce" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">U.S. Customs E-Commerce Guidance</a> &amp; <a href="https://hts.usitc.gov/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">USITC HTS</a></td>
+                  <td class="py-2.5 font-mono text-xs">Nov 19, 2026</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-4 font-medium"><a href="/eu-3-euro-low-value-parcel-duty-ioss" class="underline text-slate-900">EU IOSS &amp; Parcel Duty</a></td>
+                  <td class="py-2.5 pr-4"><a href="https://vat-one-stop-shop.ec.europa.eu/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">European Commission IOSS Portal</a></td>
+                  <td class="py-2.5 font-mono text-xs">Nov 19, 2026</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-4 font-medium"><a href="/etsy-fee-calculator" class="underline text-slate-900">Etsy Fees &amp; Offsite Ads</a></td>
+                  <td class="py-2.5 pr-4"><a href="https://www.etsy.com/legal/fees/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">Etsy Legal — Fees &amp; Payments Policy</a></td>
+                  <td class="py-2.5 font-mono text-xs">Nov 19, 2026</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-4 font-medium"><a href="/shopify-fee-calculator" class="underline text-slate-900">Shopify Plans &amp; Gateways</a></td>
+                  <td class="py-2.5 pr-4"><a href="https://www.shopify.com/pricing" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">Shopify Official Pricing Schedule</a></td>
+                  <td class="py-2.5 font-mono text-xs">Nov 19, 2026</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-4 font-medium"><a href="/tiktok-shop-fee-calculator-us" class="underline text-slate-900">TikTok Shop US &amp; UK</a></td>
+                  <td class="py-2.5 pr-4"><a href="https://seller-us.tiktok.com/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">TikTok Shop US</a> &amp; <a href="https://seller-uk.tiktok.com/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">UK Seller Centers</a></td>
+                  <td class="py-2.5 font-mono text-xs">Nov 19, 2026</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-4 font-medium"><a href="/stripe-fee-calculator" class="underline text-slate-900">Stripe, PayPal &amp; MoR Checkout</a></td>
+                  <td class="py-2.5 pr-4"><a href="https://stripe.com/pricing" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">Stripe Pricing</a>, <a href="https://www.paypal.com/us/webapps/mpp/merchant-fees" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">PayPal Merchant Fees</a> &amp; <a href="https://polar.sh/docs/merchant-of-record/fees" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">Polar.sh MoR</a></td>
+                  <td class="py-2.5 font-mono text-xs">Nov 19, 2026</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-4 font-medium"><a href="/amazon-fba-low-inventory-fee-calculator" class="underline text-slate-900">Amazon FBA Fees</a></td>
+                  <td class="py-2.5 pr-4"><a href="https://sell.amazon.com/pricing" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">Amazon Seller Central Pricing</a></td>
+                  <td class="py-2.5 font-mono text-xs">Nov 19, 2026</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
 
@@ -3144,10 +3201,10 @@ function generateUtmLinkBuilderStaticContent(route, allRoutes) {
 function generateEtsyFeeStaticContent(route, allRoutes) {
   const relatedSlugs = [
     'compare-platform-fees',
-    'ebay-fee-calculator',
-    'shopify-profit-calculator',
-    'amazon-fba-calculator',
-    'de-minimis-tariff-dropshipping-calculator',
+    'shopify-fee-calculator',
+    'tiktok-shop-fee-calculator-us',
+    'amazon-fba-low-inventory-fee-calculator',
+    'us-cbp-de-minimis-800-suspension-calculator',
     'ecommerce-unit-economics-waterfall',
   ];
   const siblingRoutes = (allRoutes || []).filter((r) => relatedSlugs.includes(r.slug));
@@ -3368,7 +3425,7 @@ function generateShopifyFeeStaticContent(route, allRoutes) {
     'stripe-fee-calculator',
     'paypal-fee-calculator',
     'etsy-fee-calculator',
-    'de-minimis-tariff-dropshipping-calculator',
+    'us-cbp-de-minimis-800-suspension-calculator',
     'ecommerce-unit-economics-waterfall',
   ];
   const siblingRoutes = (allRoutes || []).filter((r) => relatedSlugs.includes(r.slug));

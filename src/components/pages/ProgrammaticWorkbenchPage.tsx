@@ -30,8 +30,10 @@ import {
   ShieldCheck,
   Scale,
   Percent,
+  ExternalLink,
 } from 'lucide-react';
 import { formatCurrency, formatPercent, round2 } from '../../utils/calculatorMath';
+import { OFFICIAL_SOURCES } from '../../config/officialSources';
 
 interface ProgrammaticWorkbenchPageProps {
   routeConfig: ProgrammaticRouteConfig;
@@ -357,6 +359,9 @@ const PaymentFeesWorkbench: React.FC<{
   const paypalGross = round2((targetNetPayout + 0.49) / (1 - 0.0449));
   const paypalFees = round2(paypalGross - targetNetPayout);
 
+  const gumroadGross = round2((targetNetPayout + 0.80) / (1 - 0.129));
+  const gumroadFees = round2(gumroadGross - targetNetPayout);
+
   const handleCopy = () => {
     const text = `To receive ${currencySymbol}${targetNetPayout.toFixed(2)} net: Bill ${currencySymbol}${requiredGrossInvoice.toFixed(2)} (${feePercentage}% + ${currencySymbol}${fixedFee.toFixed(2)} fee absorbs ${currencySymbol}${totalFeesAbsorbed.toFixed(2)})`;
     navigator.clipboard.writeText(text);
@@ -370,6 +375,7 @@ const PaymentFeesWorkbench: React.FC<{
     { label: 'Lemon Squeezy (MoR)', rate: 5.0, fixed: 0.50, desc: '5.0% + $0.50 (Includes tax handling)' },
     { label: 'Polar.sh (MoR)', rate: 4.0, fixed: 0.40, desc: '4.0% + $0.40 (Developer MoR)' },
     { label: 'PayPal Business (Intl)', rate: 4.49, fixed: 0.49, desc: '4.49% + $0.49' },
+    { label: 'Gumroad Direct', rate: 12.9, fixed: 0.80, desc: '10%+$0.50 + 2.9%+$0.30 card' },
   ];
 
   return (
@@ -549,6 +555,17 @@ const PaymentFeesWorkbench: React.FC<{
                   <span className="text-slate-600 dark:text-slate-400 font-semibold text-[11px]">Fee: {currencySymbol}{paypalFees.toFixed(2)}</span>
                 </div>
               </div>
+
+              <div className="flex items-center justify-between p-3 rounded-[16px] bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 text-xs">
+                <div>
+                  <span className="font-bold text-slate-900 dark:text-white block">Gumroad Direct</span>
+                  <span className="text-slate-500">10.0% + $0.50 platform + 2.9% + $0.30 card • High take-rate digital storefront</span>
+                </div>
+                <div className="text-right">
+                  <span className="font-mono font-bold text-slate-900 dark:text-white block">{currencySymbol}{gumroadGross.toFixed(2)}</span>
+                  <span className="text-slate-600 dark:text-slate-400 font-semibold text-[11px]">Fee: {currencySymbol}{gumroadFees.toFixed(2)}</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -641,6 +658,47 @@ export const ProgrammaticWorkbenchPage: React.FC<ProgrammaticWorkbenchPageProps>
   // If UTM or Tariff, they mount their own complete ToolPageTemplate with their interactive UI.
   // For aspect-ratio and payment-fees, we wrap them in ToolPageTemplate here.
   const isSelfTemplated = routeConfig.vertical === 'utm' || routeConfig.vertical === 'tariff';
+  const sourceRecord = OFFICIAL_SOURCES[routeConfig.slug];
+  const sourceVerificationBar = sourceRecord ? (
+    <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="font-mono font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+          Last verified: {sourceRecord.verifiedDate}
+        </span>
+        <span>
+          Primary source:{' '}
+          {sourceRecord.sourceUrl.startsWith('http') ? (
+            <a
+              href={sourceRecord.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-slate-900 underline decoration-slate-300 hover:text-emerald-700 underline-offset-2"
+            >
+              <span>{sourceRecord.sourceName}</span>
+              <ExternalLink className="w-3 h-3 shrink-0" />
+            </a>
+          ) : (
+            <a
+              href={sourceRecord.sourceUrl}
+              className="font-medium text-slate-900 underline decoration-slate-300 hover:text-emerald-700 underline-offset-2"
+            >
+              {sourceRecord.sourceName}
+            </a>
+          )}
+        </span>
+        <span>
+          Maintained by{' '}
+          <a
+            href="/about"
+            className="font-medium text-slate-900 underline decoration-slate-300 hover:text-emerald-700 underline-offset-2"
+          >
+            Muhammad Junaid
+          </a>
+        </span>
+      </div>
+      <span className="text-[11px] text-slate-500">Note: {sourceRecord.changeNote}</span>
+    </div>
+  ) : null;
 
   if (isSelfTemplated) {
     return (
@@ -649,6 +707,8 @@ export const ProgrammaticWorkbenchPage: React.FC<ProgrammaticWorkbenchPageProps>
 
         {/* Append Programmatic Niche SEO Content directly beneath the workbench */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-12">
+          {sourceVerificationBar}
+
           {/* Part 4: Formulas & Variable Breakdown */}
           {routeConfig.formulaBreakdown && routeConfig.formulaBreakdown.length > 0 && (
             <section className="bg-white dark:bg-slate-900 rounded-[28px] p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -783,6 +843,8 @@ export const ProgrammaticWorkbenchPage: React.FC<ProgrammaticWorkbenchPageProps>
     >
       <div className="space-y-12">
         {renderInteractiveEngine()}
+
+        {sourceVerificationBar}
 
         {/* Part 4: Formulas & Variable Breakdown */}
         {routeConfig.formulaBreakdown && routeConfig.formulaBreakdown.length > 0 && (

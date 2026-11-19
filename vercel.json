@@ -13,7 +13,16 @@
       ],
       "destination": "https://swiftkithub.com/$1",
       "permanent": true
-    }
+    },
+    { "source": "/de-minimis-tariff-dropshipping-calculator", "destination": "/us-cbp-de-minimis-800-suspension-calculator", "permanent": true },
+    { "source": "/tiktok-shop-uk-vat-profit-calculator", "destination": "/tiktok-shop-fee-calculator-uk", "permanent": true },
+    { "source": "/paypal-business-international-fee-calculator", "destination": "/paypal-fee-calculator", "permanent": true },
+    { "source": "/reverse-stripe-fee-invoice-calculator", "destination": "/stripe-fee-calculator", "permanent": true },
+    { "source": "/polar-vs-lemon-squeezy-fee-calculator", "destination": "/stripe-vs-lemon-squeezy-vs-polar-mor", "permanent": true },
+    { "source": "/lemon-squeezy-vs-gumroad-calculator", "destination": "/stripe-vs-lemon-squeezy-vs-polar-mor", "permanent": true },
+    { "source": "/dropshipping-selling-price-markup-calculator", "destination": "/product-margin-calculator", "permanent": true },
+    { "source": "/dropshipping-break-even-roas-calculator", "destination": "/break-even-roas-calculator", "permanent": true },
+    { "source": "/target-roas-poas-bid-calculator", "destination": "/roas-calculator", "permanent": true }
   ],
   "headers": [
     {
