@@ -191,29 +191,29 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
         </section>
       )}
 
-      {/* 2. Step-by-Step Execution (Clean Linear List, Aligned Two-Column, No Bento) */}
+      {/* 2. Step-by-Step Execution (Clean Linear List, Aligned Two-Column, Pure Typography Without Background Colors) */}
       {workedExample && workedExample.narrativeSteps && workedExample.narrativeSteps.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="text-xs sm:text-sm font-semibold text-[#110E1B] uppercase tracking-wider">
+        <section className="space-y-4">
+          <h2 className="text-sm sm:text-[15px] font-semibold text-[#110E1B] uppercase tracking-wider">
             How It Works (Step-by-Step)
           </h2>
 
           <div className="rounded-[16px] border border-[#110E1B]/[0.08] bg-white divide-y divide-[#110E1B]/[0.06] overflow-hidden shadow-[0_2px_8px_rgba(17,14,27,0.02)]">
             {workedExample.narrativeSteps.map((step, idx) => (
-              <div key={idx} className="p-4 sm:p-5 flex items-start gap-3.5 sm:gap-4">
-                <span className="font-mono text-[11px] font-semibold text-[#86829A] bg-[#F3F3F6] px-2 py-0.5 rounded-[6px] shrink-0 mt-0.5">
+              <div key={idx} className="p-5 sm:p-6 flex items-start gap-4 sm:gap-5">
+                <span className="font-mono text-[13px] sm:text-[14px] font-semibold text-[#86829A] tabular-nums shrink-0 mt-0.5">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <div className="space-y-1.5 flex-1 min-w-0">
-                  <h3 className="font-semibold text-[#110E1B] text-[14px] leading-snug">
+                <div className="space-y-2 flex-1 min-w-0">
+                  <h3 className="font-medium text-[#110E1B] text-[15px] sm:text-[16px] leading-snug">
                     {step.step}
                   </h3>
                   {step.math && (
-                    <div className="font-mono text-[11.5px] text-[#6929EC] bg-[#F7F5FC] px-2.5 py-1 rounded-[6px] inline-block">
+                    <div className="font-mono text-[13px] text-[#6929EC] font-medium">
                       {step.math}
                     </div>
                   )}
-                  <p className="text-[13px] text-[#5E5B70] leading-relaxed">
+                  <p className="text-[13.5px] sm:text-[14px] text-[#5E5B70] leading-relaxed">
                     {step.explanation}
                   </p>
                 </div>
@@ -223,31 +223,31 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
         </section>
       )}
 
-      {/* 3. Practical Guidelines (Simple Compact Clean List, No Bento) */}
+      {/* 3. Practical Guidelines (Simple Compact Clean List, Pure Typography Without Background Colors) */}
       {tacticsList && tacticsList.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="text-xs sm:text-sm font-semibold text-[#110E1B] uppercase tracking-wider">
+        <section className="space-y-4">
+          <h2 className="text-sm sm:text-[15px] font-semibold text-[#110E1B] uppercase tracking-wider">
             Optimization &amp; Practical Guidelines
           </h2>
 
           <div className="rounded-[16px] border border-[#110E1B]/[0.08] bg-white divide-y divide-[#110E1B]/[0.06] overflow-hidden shadow-[0_2px_8px_rgba(17,14,27,0.02)]">
             {tacticsList.map((tactic: any, idx: number) => (
-              <div key={idx} className="p-4 sm:p-5 flex items-start gap-3.5 sm:gap-4">
-                <span className="font-mono text-[11px] font-semibold text-[#86829A] bg-[#F3F3F6] px-2 py-0.5 rounded-[6px] shrink-0 mt-0.5">
+              <div key={idx} className="p-5 sm:p-6 flex items-start gap-4 sm:gap-5">
+                <span className="font-mono text-[13px] sm:text-[14px] font-semibold text-[#86829A] tabular-nums shrink-0 mt-0.5">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <div className="space-y-1 flex-1 min-w-0">
+                <div className="space-y-1.5 flex-1 min-w-0">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-semibold text-[#110E1B] text-[14px]">
+                    <h3 className="font-medium text-[#110E1B] text-[15px] sm:text-[16px]">
                       {tactic.title}
                     </h3>
                     {tactic.metricImpact && (
-                      <span className="font-mono text-[10px] font-semibold text-[#6929EC] bg-[#F7F5FC] px-2 py-0.5 rounded-[6px]">
+                      <span className="text-[12.5px] font-medium text-[#6929EC]">
                         {tactic.metricImpact}
                       </span>
                     )}
                   </div>
-                  <p className="text-[13px] text-[#5E5B70] leading-relaxed">
+                  <p className="text-[13.5px] sm:text-[14px] text-[#5E5B70] leading-relaxed">
                     {tactic.description}
                   </p>
                 </div>
