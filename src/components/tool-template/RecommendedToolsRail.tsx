@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowRight, Layers, Sparkles } from 'lucide-react';
 import { ALL_REGISTRY_TOOLS, getSiloedRelatedTools, RegistryTool } from '../../lib/tools-registry';
 
 export interface RecommendedToolsRailProps {
@@ -108,55 +107,38 @@ export const RecommendedToolsRail: React.FC<RecommendedToolsRailProps> = ({
 
   return (
     <div className="w-full text-left pt-8 pb-4">
-      <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[#110E1B]/[0.08]">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-full bg-[#6929EC] text-white flex items-center justify-center">
-            <Layers className="w-3.5 h-3.5" />
-          </div>
-          <span className="font-sans text-xs uppercase tracking-wider text-[#110E1B] font-bold">
-            Sibling Instruments • {categoryTitle}
-          </span>
-        </div>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-[#110E1B]/[0.08] text-[#5E5B70] font-mono text-[10px] font-medium shadow-2xs">
-          <Sparkles className="w-3 h-3 text-[#6929EC]" />
-          100% Client-Side Privacy
-        </span>
+      <div className="flex items-center justify-between pb-3 mb-5 border-b border-[#110E1B]/[0.08]">
+        <h3 className="font-display font-medium text-[16px] text-[#110E1B]">
+          Sibling Calculators • {categoryTitle}
+        </h3>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {siblingTools.map((tool, idx) => (
+        {siblingTools.map((tool) => (
           <a
             key={tool.id}
             href={tool.path}
-            className="group relative flex flex-col justify-between p-5 rounded-[20px] bg-white border border-[#110E1B]/[0.08] shadow-[0_2px_8px_rgba(17,14,27,0.03)] hover:shadow-[0_12px_28px_rgba(17,14,27,0.08)] hover:-translate-y-0.5 transition-all duration-200"
+            className="group flex flex-col justify-between p-6 rounded-[20px] bg-white border border-[#110E1B]/[0.08] shadow-[0_2px_8px_rgba(17,14,27,0.03)] hover:border-[#6929EC]/30 hover:shadow-[0_8px_24px_rgba(17,14,27,0.06)] transition-all"
           >
             <div>
-              <div className="flex items-center justify-between gap-2 mb-2.5">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold uppercase tracking-wider bg-[#F4F1FF] text-[#6929EC]">
-                  {tool.categoryShortName || tool.shortTag || 'Tool'}
-                </span>
-                <span className="font-mono text-[10px] font-semibold text-[#86829A]">
-                  #{String(idx + 1).padStart(2, '0')}
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[11px] font-medium text-[#86829A]">
+                  {tool.categoryShortName || tool.shortTag || 'Calculator'}
                 </span>
               </div>
 
-              <h4 className="font-display font-medium text-[16px] text-[#110E1B] leading-snug mb-1.5 group-hover:text-[#6929EC] transition-colors">
+              <h4 className="mt-3 font-display font-medium text-[16px] text-[#110E1B] group-hover:text-[#6929EC] transition-colors">
                 {tool.name}
               </h4>
 
-              <p className="font-sans text-xs text-[#5E5B70] leading-relaxed line-clamp-2">
+              <p className="mt-1.5 text-[13px] leading-[1.55] text-[#5E5B70] line-clamp-2">
                 {tool.shortDescription || tool.description}
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#110E1B]/[0.06] flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-sans text-[11px] font-medium bg-[#F7F5FC] text-[#110E1B] group-hover:bg-[#6929EC] group-hover:text-white transition-colors">
-                <span>Open Tool</span>
-                <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
-              </span>
-              <span className="font-mono text-[10px] text-[#86829A] uppercase tracking-wider">
-                Verified
-              </span>
+            <div className="mt-5 flex items-center gap-1.5 text-[13px] font-medium text-[#110E1B]/75 transition-colors group-hover:text-[#6929EC]">
+              <span>Open</span>
+              <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
             </div>
           </a>
         ))}

@@ -115,11 +115,10 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
   return (
     <div className="w-full mt-10 pt-8 border-t border-[#110E1B]/[0.08] space-y-8 text-left text-[#110E1B]">
       {sourceRecord && (
-        <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="font-mono font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
-              Last verified: {sourceRecord.verifiedDate}
-            </span>
+        <div className="pt-3 border-t border-[#110E1B]/[0.08] text-[12px] text-[#86829A] flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="font-medium text-[#110E1B]">Verified {sourceRecord.verifiedDate}</span>
+            <span className="text-[#86829A]/40">•</span>
             <span>
               Primary source:{' '}
               {sourceRecord.sourceUrl.startsWith('http') ? (
@@ -127,7 +126,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
                   href={sourceRecord.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-slate-900 underline decoration-slate-300 hover:text-emerald-700 underline-offset-2"
+                  className="text-[#110E1B] underline hover:text-[#6929EC] transition-colors inline-flex items-center gap-1"
                 >
                   <span>{sourceRecord.sourceName}</span>
                   <ExternalLink className="w-3 h-3 shrink-0" />
@@ -135,23 +134,24 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
               ) : (
                 <a
                   href={sourceRecord.sourceUrl}
-                  className="font-medium text-slate-900 underline decoration-slate-300 hover:text-emerald-700 underline-offset-2"
+                  className="text-[#110E1B] underline hover:text-[#6929EC] transition-colors"
                 >
                   {sourceRecord.sourceName}
                 </a>
               )}
             </span>
+            <span className="text-[#86829A]/40">•</span>
             <span>
               Maintained by{' '}
               <a
                 href="/about"
-                className="font-medium text-slate-900 underline decoration-slate-300 hover:text-emerald-700 underline-offset-2"
+                className="text-[#110E1B] underline hover:text-[#6929EC] transition-colors"
               >
                 Muhammad Junaid
               </a>
             </span>
           </div>
-          <span className="text-[11px] text-slate-500">Note: {sourceRecord.changeNote}</span>
+          <span className="text-[11px] text-[#86829A]">{sourceRecord.changeNote}</span>
         </div>
       )}
 

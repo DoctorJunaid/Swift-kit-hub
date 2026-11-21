@@ -3439,36 +3439,6 @@ function generateShopifyFeeStaticContent(route, allRoutes) {
               </div>
             </div>
           </div>
-              </div>
-              <div>
-                <h3 class="font-semibold text-slate-900">How much does Shopify charge for international orders?</h3>
-                <p class="mt-1 text-sm text-slate-600">Shopify Payments adds +1.5% for international cards and +2.0% when converting currencies via Shopify Markets.</p>
-              </div>
-              <div>
-                <h3 class="font-semibold text-slate-900">Does this calculator include monthly subscription and app costs?</h3>
-                <p class="mt-1 text-sm text-slate-600">Yes. It amortizes your monthly or annual Shopify subscription and app stack across your monthly order volume and displays full monthly store net profit.</p>
-              </div>
-            </div>
-          </div>
-
-          ${
-            siblingRoutes.length > 0
-              ? `<div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-                  <h2 class="text-lg font-bold text-slate-900">Related E-Commerce &amp; Payment Fee Tools</h2>
-                  <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    ${siblingRoutes
-                      .map(
-                        (item) => `
-                      <a href="${item.path}" class="block p-4 rounded-lg border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition-colors">
-                        <div class="font-semibold text-slate-900 text-sm">${item.h1}</div>
-                        <div class="mt-1 text-xs text-slate-600 line-clamp-2">${item.subtitle}</div>
-                      </a>`
-                      )
-                      .join('')}
-                  </div>
-                </div>`
-              : ''
-          }
         </section>
       </main>
 

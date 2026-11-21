@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
@@ -120,6 +120,98 @@ function formatMoney(value: number, symbol: string): string {
   });
   return value < 0 ? `-${symbol}${abs}` : `${symbol}${abs}`;
 }
+
+interface NumericInputProps {
+  id: string;
+  value: number;
+  onChange: (val: number) => void;
+  min?: number;
+  max?: number;
+  step?: number | string;
+  placeholder?: string;
+  className?: string;
+}
+
+/**
+ * Resilient NumericInput component that:
+ * 1. Auto-selects contents on focus so typing immediately replaces (no "01" bug).
+ * 2. Allows field to be empty while typing without forcing back to 0.
+ * 3. Strips unnecessary leading zeroes gracefully on blur.
+ */
+const NumericInput: React.FC<NumericInputProps> = ({
+  id,
+  value,
+  onChange,
+  min = 0,
+  max,
+  step = 1,
+  placeholder,
+  className = '',
+}) => {
+  const [localVal, setLocalVal] = useState<string>(() =>
+    value === 0 && placeholder ? '' : String(value)
+  );
+  const isFocusedRef = useRef(false);
+
+  useEffect(() => {
+    if (!isFocusedRef.current) {
+      setLocalVal(value === 0 && placeholder ? '' : String(value));
+    }
+  }, [value, placeholder]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const raw = e.target.value;
+    setLocalVal(raw);
+
+    if (raw === '' || raw === '.') {
+      onChange(0);
+      return;
+    }
+
+    const parsed = parseFloat(raw);
+    if (!isNaN(parsed) && isFinite(parsed)) {
+      onChange(parsed);
+    }
+  };
+
+  const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
+    isFocusedRef.current = true;
+    e.target.select();
+  };
+
+  const handleBlur = () => {
+    isFocusedRef.current = false;
+    if (localVal === '' || localVal === '.') {
+      if (!placeholder) {
+        setLocalVal(String(value));
+      }
+    } else {
+      const parsed = parseFloat(localVal);
+      if (!isNaN(parsed) && isFinite(parsed)) {
+        setLocalVal(String(parsed));
+        onChange(parsed);
+      } else {
+        setLocalVal(String(value));
+      }
+    }
+  };
+
+  return (
+    <input
+      id={id}
+      type="number"
+      min={min}
+      max={max}
+      step={step}
+      value={localVal}
+      onChange={handleChange}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+      placeholder={placeholder}
+      className={className}
+    />
+  );
+};
 
 export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> = ({
   route,
@@ -381,11 +473,6 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
     trackEvent('export_csv', { tool: 'shopify-fee-calculator' });
   };
 
-  const handleNumberInput = (setter: (v: number) => void, valStr: string) => {
-    const n = parseFloat(valStr);
-    setter(isNaN(n) || !isFinite(n) || n < 0 ? 0 : n);
-  };
-
   const multiplier = viewMode === 'monthly' ? monthlyOrders : 1;
   const displayShopifyFee = metrics.totalTransactionFeesPerOrder * multiplier;
   const displayProductCosts = (cogs + sellerShippingCost + metrics.refundDragCost) * multiplier;
@@ -514,18 +601,11 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                         ? `Target Net Profit / Order (${currencySymbol})`
                         : `Product Selling Price (${currencySymbol})`}
                     </label>
-                    <input
+                    <NumericInput
                       id="shop-item-price"
-                      type="number"
-                      min={0}
-                      step="1"
                       value={pricingMode === 'reverse' ? targetNetProfit : itemPrice}
-                      onChange={(e) =>
-                        handleNumberInput(
-                          pricingMode === 'reverse' ? setTargetNetProfit : setItemPrice,
-                          e.target.value
-                        )
-                      }
+                      onChange={pricingMode === 'reverse' ? setTargetNetProfit : setItemPrice}
+                      step={1}
                       className="w-full h-[52px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[18px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
@@ -534,13 +614,11 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                     <label htmlFor="shop-cogs" className="block text-[13px] font-medium text-[#4C485F] mb-1.5">
                       Product COGS ({currencySymbol})
                     </label>
-                    <input
+                    <NumericInput
                       id="shop-cogs"
-                      type="number"
-                      min={0}
-                      step="1"
                       value={cogs}
-                      onChange={(e) => handleNumberInput(setCogs, e.target.value)}
+                      onChange={setCogs}
+                      step={1}
                       className="w-full h-[52px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[18px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
@@ -549,13 +627,11 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                     <label htmlFor="shop-shipping" className="block text-[13px] font-medium text-[#4C485F] mb-1.5">
                       Shipping Label Cost ({currencySymbol})
                     </label>
-                    <input
+                    <NumericInput
                       id="shop-shipping"
-                      type="number"
-                      min={0}
-                      step="0.5"
                       value={sellerShippingCost}
-                      onChange={(e) => handleNumberInput(setSellerShippingCost, e.target.value)}
+                      onChange={setSellerShippingCost}
+                      step={0.5}
                       className="w-full h-[52px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[18px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
@@ -564,13 +640,11 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                     <label htmlFor="shop-cpa" className="block text-[13px] font-medium text-[#4C485F] mb-1.5">
                       Blended Ad Spend / CPA ({currencySymbol})
                     </label>
-                    <input
+                    <NumericInput
                       id="shop-cpa"
-                      type="number"
-                      min={0}
-                      step="1"
                       value={adSpendCpa}
-                      onChange={(e) => handleNumberInput(setAdSpendCpa, e.target.value)}
+                      onChange={setAdSpendCpa}
+                      step={1}
                       className="w-full h-[52px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[18px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
@@ -579,16 +653,12 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                     <label htmlFor="shop-orders" className="block text-[13px] font-medium text-[#4C485F] mb-1.5">
                       Monthly Order Volume
                     </label>
-                    <input
+                    <NumericInput
                       id="shop-orders"
-                      type="number"
                       min={1}
-                      step="10"
+                      step={10}
                       value={monthlyOrders}
-                      onChange={(e) => {
-                        const v = parseInt(e.target.value, 10);
-                        setMonthlyOrders(isNaN(v) || v < 1 ? 1 : v);
-                      }}
+                      onChange={(v) => setMonthlyOrders(Math.max(1, Math.round(v)))}
                       className="w-full h-[52px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[18px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
@@ -597,13 +667,11 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                     <label htmlFor="shop-ship-charge" className="block text-[13px] font-medium text-[#4C485F] mb-1.5">
                       Buyer Shipping Charged ({currencySymbol})
                     </label>
-                    <input
+                    <NumericInput
                       id="shop-ship-charge"
-                      type="number"
-                      min={0}
-                      step="0.5"
+                      step={0.5}
                       value={shippingCharged}
-                      onChange={(e) => handleNumberInput(setShippingCharged, e.target.value)}
+                      onChange={setShippingCharged}
                       placeholder="0.00 (Free Shipping)"
                       className="w-full h-[52px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[18px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
@@ -729,12 +797,11 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                         <label className="block text-[11px] font-medium text-[#4C485F] mb-1">
                           Monthly Apps Stack ({currencySymbol})
                         </label>
-                        <input
-                          type="number"
-                          min={0}
-                          step="5"
+                        <NumericInput
+                          id="shop-apps"
+                          step={5}
                           value={monthlyAppsCost}
-                          onChange={(e) => handleNumberInput(setMonthlyAppsCost, e.target.value)}
+                          onChange={setMonthlyAppsCost}
                           className="w-full h-[42px] rounded-[10px] bg-[#F3F3F6] px-3 border-0 text-[14px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-1 focus:ring-[#6929EC]/30 outline-none"
                         />
                       </div>
@@ -742,13 +809,12 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                         <label className="block text-[11px] font-medium text-[#4C485F] mb-1">
                           Discount / Promo Code (%)
                         </label>
-                        <input
-                          type="number"
-                          min={0}
+                        <NumericInput
+                          id="shop-disc"
                           max={90}
-                          step="1"
+                          step={1}
                           value={discountPercent}
-                          onChange={(e) => handleNumberInput(setDiscountPercent, e.target.value)}
+                          onChange={setDiscountPercent}
                           className="w-full h-[42px] rounded-[10px] bg-[#F3F3F6] px-3 border-0 text-[14px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-1 focus:ring-[#6929EC]/30 outline-none"
                         />
                       </div>
@@ -756,13 +822,12 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                         <label className="block text-[11px] font-medium text-[#4C485F] mb-1">
                           Refund / Return Drag (%)
                         </label>
-                        <input
-                          type="number"
-                          min={0}
+                        <NumericInput
+                          id="shop-refund"
                           max={50}
-                          step="0.5"
+                          step={0.5}
                           value={refundRatePercent}
-                          onChange={(e) => handleNumberInput(setRefundRatePercent, e.target.value)}
+                          onChange={setRefundRatePercent}
                           className="w-full h-[42px] rounded-[10px] bg-[#F3F3F6] px-3 border-0 text-[14px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-1 focus:ring-[#6929EC]/30 outline-none"
                         />
                       </div>
@@ -821,39 +886,39 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                           <div className="grid grid-cols-3 gap-2">
                             <div>
                               <label className="block text-[10px] text-[#86829A]">Card %</label>
-                              <input
-                                type="number"
-                                step="0.05"
+                              <NumericInput
+                                id="shop-custom-card"
+                                step={0.05}
                                 value={customCardRatePct}
-                                onChange={(e) => {
+                                onChange={(v) => {
                                   setUseCustomRates(true);
-                                  handleNumberInput(setCustomCardRatePct, e.target.value);
+                                  setCustomCardRatePct(v);
                                 }}
                                 className="w-full h-[36px] rounded-[8px] bg-[#F3F3F6] px-2 text-[13px] font-medium text-[#110E1B] tabular-nums"
                               />
                             </div>
                             <div>
                               <label className="block text-[10px] text-[#86829A]">Fixed ($)</label>
-                              <input
-                                type="number"
-                                step="0.05"
+                              <NumericInput
+                                id="shop-custom-fixed"
+                                step={0.05}
                                 value={customCardFixedFee}
-                                onChange={(e) => {
+                                onChange={(v) => {
                                   setUseCustomRates(true);
-                                  handleNumberInput(setCustomCardFixedFee, e.target.value);
+                                  setCustomCardFixedFee(v);
                                 }}
                                 className="w-full h-[36px] rounded-[8px] bg-[#F3F3F6] px-2 text-[13px] font-medium text-[#110E1B] tabular-nums"
                               />
                             </div>
                             <div>
                               <label className="block text-[10px] text-[#86829A]">3rd-Party %</label>
-                              <input
-                                type="number"
-                                step="0.1"
+                              <NumericInput
+                                id="shop-custom-3p"
+                                step={0.1}
                                 value={customThirdPartyPct}
-                                onChange={(e) => {
+                                onChange={(v) => {
                                   setUseCustomRates(true);
-                                  handleNumberInput(setCustomThirdPartyPct, e.target.value);
+                                  setCustomThirdPartyPct(v);
                                 }}
                                 className="w-full h-[36px] rounded-[8px] bg-[#F3F3F6] px-2 text-[13px] font-medium text-[#110E1B] tabular-nums"
                               />
@@ -1122,10 +1187,10 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
           </div>
         </section>
 
-        {/* Bento SEO Section */}
-        <BentoSeoSection route={route} />
+        {/* Bento SEO Section (Without duplicate Related Tools text block) */}
+        <BentoSeoSection route={route} showRelatedLinks={false} />
 
-        {/* Recommended Sibling Tools Rail */}
+        {/* Sibling Instruments Rail */}
         <RecommendedToolsRail currentSlug={route.slug} />
       </div>
     </ToolPageTemplate>
