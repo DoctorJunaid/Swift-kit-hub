@@ -1,11 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
-import { NumberField } from '../tool-template/NumberField';
-import { KpiTile } from '../tool-template/KpiTile';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
-import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
+import { OdometerNumber } from '../common/OdometerNumber';
 import {
   SHOPIFY_PLANS,
   ShopifyPlanId,
@@ -20,20 +18,16 @@ import {
 import { debouncedTrackCalculation, trackEvent } from '../../utils/analytics';
 import {
   Store,
-  CreditCard,
-  ShieldAlert,
-  Globe,
-  TrendingUp,
-  ArrowLeftRight,
+  ChevronDown,
+  ChevronUp,
+  SlidersHorizontal,
   Check,
   Copy,
   Download,
   Share2,
   RotateCcw,
-  SlidersHorizontal,
-  ChevronDown,
-  ChevronUp,
-  Layers,
+  TrendingUp,
+  ShieldAlert,
 } from 'lucide-react';
 
 interface ShopifyFeeCalculatorPageProps {
@@ -63,7 +57,7 @@ interface ShopifyPreset {
 const SHOPIFY_PRESETS: ShopifyPreset[] = [
   {
     id: 'dtc-apparel',
-    label: 'DTC Apparel ($65 AOV)',
+    label: 'DTC Apparel ($65)',
     planId: 'basic',
     billingCycle: 'monthly',
     gatewayMode: 'shopify_payments',
@@ -81,8 +75,8 @@ const SHOPIFY_PRESETS: ShopifyPreset[] = [
   },
   {
     id: 'scaling-brand',
-    label: 'Scaling Brand ($30k/mo)',
-    planId: 'basic',
+    label: 'Scaling Brand ($95)',
+    planId: 'grow',
     billingCycle: 'annual',
     gatewayMode: 'shopify_payments',
     itemPrice: 95,
@@ -92,50 +86,40 @@ const SHOPIFY_PRESETS: ShopifyPreset[] = [
     sellerShippingCost: 8,
     adSpendCpa: 22,
     refundRatePercent: 2.0,
-    monthlyOrders: 300,
+    monthlyOrders: 350,
     monthlyAppsCost: 120,
     isInternationalCard: false,
     isCurrencyConversion: false,
   },
   {
-    id: 'gateway-penalty',
-    label: '3rd-Party Gateway Trap',
-    planId: 'basic',
-    billingCycle: 'monthly',
-    gatewayMode: 'external_stripe',
-    itemPrice: 80,
-    shippingCharged: 0,
-    discountPercent: 0,
-    cogs: 22,
-    sellerShippingCost: 7,
-    adSpendCpa: 18,
-    refundRatePercent: 1.5,
-    monthlyOrders: 250,
-    monthlyAppsCost: 60,
-    isInternationalCard: false,
-    isCurrencyConversion: false,
-  },
-  {
-    id: 'cross-border',
-    label: 'Cross-Border ($85 + FX)',
-    planId: 'grow',
+    id: 'high-ticket',
+    label: 'High Ticket ($240)',
+    planId: 'advanced',
     billingCycle: 'annual',
     gatewayMode: 'shopify_payments',
-    itemPrice: 85,
-    shippingCharged: 12,
+    itemPrice: 240,
+    shippingCharged: 0,
     discountPercent: 0,
-    cogs: 25,
-    sellerShippingCost: 14,
-    adSpendCpa: 20,
-    refundRatePercent: 2.5,
-    monthlyOrders: 180,
-    monthlyAppsCost: 85,
-    isInternationalCard: true,
-    isCurrencyConversion: true,
+    cogs: 70,
+    sellerShippingCost: 15,
+    adSpendCpa: 55,
+    refundRatePercent: 1.0,
+    monthlyOrders: 500,
+    monthlyAppsCost: 250,
+    isInternationalCard: false,
+    isCurrencyConversion: false,
   },
 ];
 
 const PLAN_IDS: ShopifyPlanId[] = ['basic', 'grow', 'advanced', 'plus'];
+
+function formatMoney(value: number, symbol: string): string {
+  const abs = Math.abs(value).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  return value < 0 ? `-${symbol}${abs}` : `${symbol}${abs}`;
+}
 
 export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> = ({
   route,
@@ -197,7 +181,10 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
     () => initialParams?.get('fx') === '1'
   );
 
-  // Custom overrides
+  // Advanced section disclosure
+  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
+
+  // Custom rates overrides
   const [showCustomRates, setShowCustomRates] = useState<boolean>(false);
   const [useCustomRates, setUseCustomRates] = useState<boolean>(false);
   const [customCardRatePct, setCustomCardRatePct] = useState<number>(
@@ -210,14 +197,12 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
     SHOPIFY_PLANS[planId].thirdPartyFeePct
   );
 
-  // Modes & tabs
+  // Modes & view toggle
   const [pricingMode, setPricingMode] = useState<'forward' | 'reverse'>('forward');
   const [targetNetProfit, setTargetNetProfit] = useState<number>(25);
-  const [activeTab, setActiveTab] = useState<'plans' | 'gateway' | 'crossborder'>('plans');
+  const [viewMode, setViewMode] = useState<'single' | 'monthly'>('single');
   const [copiedSummary, setCopiedSummary] = useState<boolean>(false);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
-
-  const { isVisible: showStickyHud } = useStickyHudScroll();
 
   const handlePlanChange = (nextPlan: ShopifyPlanId) => {
     setPlanId(nextPlan);
@@ -254,6 +239,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
     applyPreset(SHOPIFY_PRESETS[0]);
     setPricingMode('forward');
     setTargetNetProfit(25);
+    setViewMode('single');
   };
 
   const inputs: ShopifyFeeInputs = useMemo(
@@ -303,28 +289,6 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
     () => solveShopifyPriceForTargetProfit(targetNetProfit, inputs),
     [targetNetProfit, inputs]
   );
-
-  const crossBorderMatrix = useMemo(() => {
-    const scenarios = [
-      { label: 'Domestic Card (Base)', intl: false, fx: false },
-      { label: 'International Card (+1.5%)', intl: true, fx: false },
-      { label: 'International + Markets FX (+3.5%)', intl: true, fx: true },
-    ];
-    return scenarios.map((s) => {
-      const res = calculateShopifyFeeMetrics({
-        ...inputs,
-        isInternationalCard: s.intl,
-        isCurrencyConversion: s.fx,
-      });
-      return {
-        ...s,
-        feesPerOrder: res.totalTransactionFeesPerOrder,
-        effectivePct: res.effectiveTransactionFeePct,
-        netProfitPerOrder: res.netProfitPerOrder,
-        netMarginPct: res.netMarginPct,
-      };
-    });
-  }, [inputs]);
 
   useEffect(() => {
     debouncedTrackCalculation('shopify-fee-calculator', {
@@ -417,844 +381,21 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
     trackEvent('export_csv', { tool: 'shopify-fee-calculator' });
   };
 
-  const stickyHud = showStickyHud ? (
-    <div className="bg-white/95 border-b border-slate-200 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
-        <div className="flex items-center gap-2 font-semibold text-slate-900">
-          <Store className="w-4 h-4 text-emerald-600" />
-          <span>{SHOPIFY_PLANS[planId].name} Plan</span>
-        </div>
-        <div className="flex flex-wrap items-center gap-4 sm:gap-6 tabular-nums">
-          <div>
-            <span className="text-slate-500 mr-1.5">Order:</span>
-            <strong className="text-slate-900">
-              {formatCurrency(metrics.grossOrderTotal, currencySymbol)}
-            </strong>
-          </div>
-          <div>
-            <span className="text-slate-500 mr-1.5">Shopify Cut:</span>
-            <strong className="text-rose-700">
-              -{formatCurrency(metrics.totalTransactionFeesPerOrder, currencySymbol)} (
-              {formatPercent(metrics.effectiveTransactionFeePct)})
-            </strong>
-          </div>
-          <div>
-            <span className="text-slate-500 mr-1.5">Net / Order:</span>
-            <strong className={metrics.netProfitPerOrder >= 0 ? 'text-emerald-700' : 'text-rose-700'}>
-              {formatCurrency(metrics.netProfitPerOrder, currencySymbol)}
-            </strong>
-          </div>
-          <div>
-            <span className="text-slate-500 mr-1.5">Best Plan:</span>
-            <strong className="text-slate-900">{metrics.recommendedPlanName}</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-  ) : null;
+  const handleNumberInput = (setter: (v: number) => void, valStr: string) => {
+    const n = parseFloat(valStr);
+    setter(isNaN(n) || !isFinite(n) || n < 0 ? 0 : n);
+  };
 
-  const presetRow = (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1">
-          Presets:
-        </span>
-        {SHOPIFY_PRESETS.map((preset) => {
-          const active = activePresetId === preset.id;
-          return (
-            <button
-              key={preset.id}
-              type="button"
-              onClick={() => applyPreset(preset)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
-                active
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
-              }`}
-            >
-              {preset.label}
-            </button>
-          );
-        })}
-      </div>
-
-      <button
-        type="button"
-        onClick={handleReset}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
-      >
-        <RotateCcw className="w-3.5 h-3.5" />
-        Reset
-      </button>
-    </div>
-  );
-
-  const inputsPanel = (
-    <div className="space-y-6">
-      {/* Plan & Billing */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-            <Store className="w-4 h-4 text-emerald-600" />
-            1. Shopify Plan &amp; Billing
-          </h2>
-          <div className="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
-            <button
-              type="button"
-              onClick={() => setBillingCycle('monthly')}
-              className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
-                billingCycle === 'monthly'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Monthly
-            </button>
-            <button
-              type="button"
-              onClick={() => setBillingCycle('annual')}
-              className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
-                billingCycle === 'annual'
-                  ? 'bg-white text-emerald-700 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Annual (-25%)
-            </button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          {PLAN_IDS.map((pid) => {
-            const spec = SHOPIFY_PLANS[pid];
-            const selected = planId === pid;
-            const price = billingCycle === 'annual' ? spec.annualMonthlyPrice : spec.monthlyPrice;
-            return (
-              <button
-                key={pid}
-                type="button"
-                onClick={() => handlePlanChange(pid)}
-                className={`p-2.5 rounded-lg border text-left transition-colors ${
-                  selected
-                    ? 'border-emerald-600 bg-emerald-50/70 ring-1 ring-emerald-600'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
-                }`}
-              >
-                <div className="text-xs font-bold text-slate-900">{spec.name}</div>
-                <div className="text-xs text-slate-600 tabular-nums mt-0.5">
-                  {formatCurrency(price, currencySymbol)}/mo
-                </div>
-                <div className="text-[11px] font-medium text-emerald-700 tabular-nums mt-0.5">
-                  {spec.cardRatePct}% + $0.30
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Forward / Reverse Mode */}
-        <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-            <ArrowLeftRight className="w-3.5 h-3.5 text-slate-500" />
-            Calculation Mode
-          </span>
-          <div className="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
-            <button
-              type="button"
-              onClick={() => setPricingMode('forward')}
-              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors ${
-                pricingMode === 'forward'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Forward Profit
-            </button>
-            <button
-              type="button"
-              onClick={() => setPricingMode('reverse')}
-              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors ${
-                pricingMode === 'reverse'
-                  ? 'bg-white text-emerald-700 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Reverse Target Price
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Order & Pricing Inputs */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
-        <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-          <CreditCard className="w-4 h-4 text-emerald-600" />
-          2. Order Revenue &amp; Costs
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {pricingMode === 'reverse' ? (
-            <NumberField
-              id="shopify-target-profit"
-              label="Target Net Profit / Order"
-              value={targetNetProfit}
-              onChange={setTargetNetProfit}
-              prefix={currencySymbol}
-              step={1}
-              min={0}
-              helpText="Desired net profit after all Shopify fees, COGS, shipping, ads & SaaS"
-            />
-          ) : (
-            <NumberField
-              id="shopify-item-price"
-              label="Product Selling Price"
-              value={itemPrice}
-              onChange={setItemPrice}
-              prefix={currencySymbol}
-              step={1}
-              min={0}
-            />
-          )}
-
-          <NumberField
-            id="shopify-shipping-charged"
-            label="Shipping Charged to Buyer"
-            value={shippingCharged}
-            onChange={setShippingCharged}
-            prefix={currencySymbol}
-            step={0.5}
-            min={0}
-            helpText="Set 0 if offering Free Shipping"
-          />
-
-          <NumberField
-            id="shopify-discount-pct"
-            label="Promo / Discount Code"
-            value={discountPercent}
-            onChange={setDiscountPercent}
-            suffix="%"
-            step={1}
-            min={0}
-            max={90}
-          />
-
-          <NumberField
-            id="shopify-cogs"
-            label="Product COGS"
-            value={cogs}
-            onChange={setCogs}
-            prefix={currencySymbol}
-            step={0.5}
-            min={0}
-          />
-
-          <NumberField
-            id="shopify-seller-ship"
-            label="Actual Shipping Label Cost"
-            value={sellerShippingCost}
-            onChange={setSellerShippingCost}
-            prefix={currencySymbol}
-            step={0.5}
-            min={0}
-          />
-
-          <NumberField
-            id="shopify-ad-cpa"
-            label="Blended Ad Spend (CPA)"
-            value={adSpendCpa}
-            onChange={setAdSpendCpa}
-            prefix={currencySymbol}
-            step={0.5}
-            min={0}
-          />
-
-          <NumberField
-            id="shopify-refund-pct"
-            label="Refund / Return Drag"
-            value={refundRatePercent}
-            onChange={setRefundRatePercent}
-            suffix="%"
-            step={0.5}
-            min={0}
-            max={50}
-          />
-
-          <NumberField
-            id="shopify-monthly-orders"
-            label="Monthly Order Volume"
-            value={monthlyOrders}
-            onChange={(v) => setMonthlyOrders(Math.max(1, Math.round(v)))}
-            step={10}
-            min={1}
-            helpText="Used to compute plan upgrade break-even"
-          />
-        </div>
-      </div>
-
-      {/* Payment Gateway & Cross-Border */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
-        <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-          <Globe className="w-4 h-4 text-emerald-600" />
-          3. Gateway, Apps &amp; Cross-Border Fees
-        </h2>
-
-        <div className="space-y-2">
-          <label className="block text-xs font-semibold text-slate-700">Payment Processor</label>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            {[
-              { id: 'shopify_payments' as const, label: 'Shopify Payments', sub: '0% penalty' },
-              {
-                id: 'external_stripe' as const,
-                label: 'External Gateway',
-                sub: `+${SHOPIFY_PLANS[planId].thirdPartyFeePct}% surcharge`,
-              },
-              {
-                id: 'external_paypal' as const,
-                label: 'External PayPal',
-                sub: `3.49% + ${SHOPIFY_PLANS[planId].thirdPartyFeePct}%`,
-              },
-            ].map((gw) => (
-              <button
-                key={gw.id}
-                type="button"
-                onClick={() => setGatewayMode(gw.id)}
-                className={`p-2.5 rounded-lg border text-left transition-colors ${
-                  gatewayMode === gw.id
-                    ? 'border-emerald-600 bg-emerald-50/70 text-slate-900'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
-                }`}
-              >
-                <div className="text-xs font-semibold">{gw.label}</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">{gw.sub}</div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <NumberField
-            id="shopify-apps-cost"
-            label="Monthly Apps Stack Cost"
-            value={monthlyAppsCost}
-            onChange={setMonthlyAppsCost}
-            prefix={currencySymbol}
-            step={5}
-            min={0}
-          />
-          <div className="flex flex-col justify-end gap-2 pb-1">
-            <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={isInternationalCard}
-                onChange={(e) => setIsInternationalCard(e.target.checked)}
-                className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
-              />
-              International Card (+1.5%)
-            </label>
-            <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={isCurrencyConversion}
-                onChange={(e) => setIsCurrencyConversion(e.target.checked)}
-                className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
-              />
-              Currency Conversion (+2.0%)
-            </label>
-          </div>
-        </div>
-
-        {/* Custom Overrides */}
-        <div className="pt-2 border-t border-slate-100">
-          <button
-            type="button"
-            onClick={() => setShowCustomRates(!showCustomRates)}
-            className="w-full flex items-center justify-between text-xs font-semibold text-slate-600 hover:text-slate-900 py-1"
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              Custom Negotiated Rates (Optional)
-            </span>
-            {showCustomRates ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-          </button>
-
-          {showCustomRates && (
-            <div className="mt-3 space-y-3 pt-3 border-t border-slate-100">
-              <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={useCustomRates}
-                  onChange={(e) => setUseCustomRates(e.target.checked)}
-                  className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
-                />
-                Override default plan card &amp; surcharge percentages
-              </label>
-              <div className="grid grid-cols-3 gap-3">
-                <NumberField
-                  id="shopify-custom-pct"
-                  label="Card %"
-                  value={customCardRatePct}
-                  onChange={(v) => {
-                    setUseCustomRates(true);
-                    setCustomCardRatePct(v);
-                  }}
-                  suffix="%"
-                  step={0.05}
-                  min={0}
-                />
-                <NumberField
-                  id="shopify-custom-fixed"
-                  label="Fixed Fee"
-                  value={customCardFixedFee}
-                  onChange={(v) => {
-                    setUseCustomRates(true);
-                    setCustomCardFixedFee(v);
-                  }}
-                  prefix={currencySymbol}
-                  step={0.05}
-                  min={0}
-                />
-                <NumberField
-                  id="shopify-custom-3p"
-                  label="3rd-Party %"
-                  value={customThirdPartyPct}
-                  onChange={(v) => {
-                    setUseCustomRates(true);
-                    setCustomThirdPartyPct(v);
-                  }}
-                  suffix="%"
-                  step={0.1}
-                  min={0}
-                />
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-
-  const resultPanel = (
-    <div className="space-y-5">
-      {pricingMode === 'reverse' && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
-              Reverse Target Price Solution
-            </div>
-            {reverseSolution.isAchievable ? (
-              <div className="mt-1 text-sm text-emerald-950">
-                List item at{' '}
-                <strong className="text-lg font-extrabold tabular-nums">
-                  {formatCurrency(reverseSolution.requiredItemPrice, currencySymbol)}
-                </strong>{' '}
-                to net{' '}
-                <strong className="tabular-nums">
-                  {formatCurrency(targetNetProfit, currencySymbol)}
-                </strong>{' '}
-                per order.
-              </div>
-            ) : (
-              <div className="mt-1 text-sm text-rose-700 font-medium">
-                Target net profit is unreachable with current fee/cost ratios.
-              </div>
-            )}
-          </div>
-          {reverseSolution.isAchievable && (
-            <button
-              type="button"
-              onClick={() => {
-                setItemPrice(reverseSolution.requiredItemPrice);
-                setPricingMode('forward');
-              }}
-              className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors"
-            >
-              Apply Price
-            </button>
-          )}
-        </div>
-      )}
-
-      {/* KPI Tiles */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <KpiTile
-          label="Net Profit / Order"
-          value={formatCurrency(metrics.netProfitPerOrder, currencySymbol)}
-          subnote={`${formatPercent(metrics.netMarginPct)} net margin (incl. SaaS & apps)`}
-          theme={metrics.netProfitPerOrder >= 0 ? 'emerald' : 'rose'}
-          tooltipText="Net profit after Shopify transaction fees, COGS, shipping, refund drag, ad CPA, and amortized plan + apps."
-        />
-        <KpiTile
-          label="Total Shopify Cut / Order"
-          value={formatCurrency(metrics.totalTransactionFeesPerOrder, currencySymbol)}
-          subnote={`${formatPercent(metrics.effectiveTransactionFeePct)} effective fee rate`}
-          theme="rose"
-          tooltipText="Includes card processing, 3rd-party gateway penalty (if active), and international/FX surcharges."
-        />
-        <KpiTile
-          label="Monthly Store Net Profit"
-          value={formatCurrency(metrics.monthlyNetProfit, currencySymbol)}
-          subnote={`On ${formatCurrency(metrics.monthlyGmv, currencySymbol)}/mo GMV (${monthlyOrders} orders)`}
-          theme={metrics.monthlyNetProfit >= 0 ? 'blue' : 'rose'}
-        />
-        <KpiTile
-          label="Optimal Plan Verdict"
-          value={metrics.recommendedPlanName}
-          subnote={
-            metrics.potentialMonthlySavings > 0
-              ? `Saves ${formatCurrency(metrics.potentialMonthlySavings, currencySymbol)}/mo vs ${metrics.planName}`
-              : `${metrics.planName} is optimal at this GMV`
-          }
-          theme={metrics.potentialMonthlySavings > 0 ? 'amber' : 'emerald'}
-        />
-      </div>
-
-      {/* Itemized Statement */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-          <h3 className="text-sm font-bold text-slate-900">Itemized Order &amp; Monthly Ledger</h3>
-          <span className="text-xs font-medium text-slate-500 tabular-nums">
-            Break-Even ROAS: {metrics.breakEvenRoas ? `${metrics.breakEvenRoas.toFixed(2)}x` : 'N/A'} • Break-Even Price:{' '}
-            {formatCurrency(metrics.breakEvenItemPrice, currencySymbol)}
-          </span>
-        </div>
-
-        <dl className="mt-3 space-y-2 text-sm tabular-nums">
-          <div className="flex justify-between text-slate-700">
-            <dt>Gross Order Total (After Discount + Shipping)</dt>
-            <dd className="font-semibold text-slate-900">
-              {formatCurrency(metrics.grossOrderTotal, currencySymbol)}
-            </dd>
-          </div>
-          <div className="flex justify-between text-slate-600">
-            <dt>
-              Card Processing ({metrics.cardProcessingRatePct}% +{' '}
-              {formatCurrency(metrics.cardProcessingFixed, currencySymbol)})
-            </dt>
-            <dd className="text-rose-700">-{formatCurrency(metrics.cardProcessingFee, currencySymbol)}</dd>
-          </div>
-          {metrics.thirdPartyPenaltyFee > 0 && (
-            <div className="flex justify-between text-amber-800 bg-amber-50/70 px-2 py-1 rounded">
-              <dt>3rd-Party Gateway Surcharge ({metrics.thirdPartyPenaltyPct}%)</dt>
-              <dd className="font-semibold">-{formatCurrency(metrics.thirdPartyPenaltyFee, currencySymbol)}</dd>
-            </div>
-          )}
-          {metrics.internationalCardFee > 0 && (
-            <div className="flex justify-between text-slate-600">
-              <dt>International Card Surcharge (+1.5%)</dt>
-              <dd className="text-rose-700">-{formatCurrency(metrics.internationalCardFee, currencySymbol)}</dd>
-            </div>
-          )}
-          {metrics.currencyConversionFee > 0 && (
-            <div className="flex justify-between text-slate-600">
-              <dt>Currency Conversion Fee (+2.0%)</dt>
-              <dd className="text-rose-700">-{formatCurrency(metrics.currencyConversionFee, currencySymbol)}</dd>
-            </div>
-          )}
-          <div className="flex justify-between text-slate-600 border-t border-slate-100 pt-2">
-            <dt>Product COGS + Shipping Label</dt>
-            <dd>-{formatCurrency(cogs + sellerShippingCost, currencySymbol)}</dd>
-          </div>
-          <div className="flex justify-between text-slate-600">
-            <dt>Refund / Return Drag ({refundRatePercent}%)</dt>
-            <dd>-{formatCurrency(metrics.refundDragCost, currencySymbol)}</dd>
-          </div>
-          <div className="flex justify-between text-slate-600">
-            <dt>Ad Spend (CPA)</dt>
-            <dd>-{formatCurrency(adSpendCpa, currencySymbol)}</dd>
-          </div>
-          <div className="flex justify-between text-slate-600">
-            <dt>
-              Amortized Plan ({formatCurrency(metrics.monthlySubscriptionCost, currencySymbol)}/mo) + Apps (
-              {formatCurrency(monthlyAppsCost, currencySymbol)}/mo)
-            </dt>
-            <dd>
-              -{formatCurrency(metrics.amortizedSubscriptionPerOrder + metrics.amortizedAppsPerOrder, currencySymbol)}
-            </dd>
-          </div>
-          <div className="flex justify-between border-t border-slate-200 pt-2.5 font-bold text-base">
-            <dt className="text-slate-900">Net Profit / Order</dt>
-            <dd className={metrics.netProfitPerOrder >= 0 ? 'text-emerald-700' : 'text-rose-700'}>
-              {formatCurrency(metrics.netProfitPerOrder, currencySymbol)} ({formatPercent(metrics.netMarginPct)})
-            </dd>
-          </div>
-        </dl>
-
-        {/* Actions */}
-        <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={handleCopySummary}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors"
-          >
-            {copiedSummary ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-            {copiedSummary ? 'Copied' : 'Copy Audit'}
-          </button>
-          <button
-            type="button"
-            onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors"
-          >
-            <Download className="w-3.5 h-3.5" />
-            Export CSV
-          </button>
-          <button
-            type="button"
-            onClick={handleShare}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors"
-          >
-            {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5" />}
-            {copiedLink ? 'Link Copied' : 'Share Scenario'}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-
-  const analysisTabs = (
-    <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-      <div className="flex flex-wrap border-b border-slate-200 bg-slate-50 px-4 pt-3 gap-2">
-        {[
-          { id: 'plans' as const, label: 'Plan Upgrade Break-Even', icon: TrendingUp },
-          { id: 'gateway' as const, label: 'Gateway Penalty Audit', icon: ShieldAlert },
-          { id: 'crossborder' as const, label: 'Cross-Border & FX Matrix', icon: Layers },
-        ].map((tab) => {
-          const Icon = tab.icon;
-          const active = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg border-b-2 transition-colors ${
-                active
-                  ? 'border-emerald-600 text-emerald-800 bg-white'
-                  : 'border-transparent text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Icon className="w-4 h-4" />
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="p-5 sm:p-6">
-        {activeTab === 'plans' && (
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm text-slate-600">
-                Comparing all 4 Shopify plans at your exact monthly volume:{' '}
-                <strong className="text-slate-900 tabular-nums">
-                  {formatCurrency(metrics.monthlyGmv, currencySymbol)}/mo
-                </strong>{' '}
-                ({monthlyOrders} orders, {billingCycle} billing).
-              </p>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm tabular-nums">
-                <thead>
-                  <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
-                    <th className="py-2.5 pr-4 font-semibold">Plan</th>
-                    <th className="py-2.5 pr-4 font-semibold">Subscription</th>
-                    <th className="py-2.5 pr-4 font-semibold">Card / 3rd-Party</th>
-                    <th className="py-2.5 pr-4 font-semibold">Monthly Fees</th>
-                    <th className="py-2.5 pr-4 font-semibold">Total Shopify Cost</th>
-                    <th className="py-2.5 pr-4 font-semibold">Upgrade Break-Even GMV</th>
-                    <th className="py-2.5 font-semibold">Monthly Net Profit</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {metrics.planComparison.map((row) => (
-                    <tr
-                      key={row.planId}
-                      className={row.isCheapestPlan ? 'bg-emerald-50/50' : ''}
-                    >
-                      <td className="py-3 pr-4 font-semibold text-slate-900">
-                        <div className="flex items-center gap-2">
-                          <span>{row.planName}</span>
-                          {row.isCheapestPlan && (
-                            <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800">
-                              Cheapest
-                            </span>
-                          )}
-                          {row.isCurrentPlan && (
-                            <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-200 text-slate-800">
-                              Selected
-                            </span>
-                          )}
-                        </div>
-                      </td>
-                      <td className="py-3 pr-4 text-slate-700">
-                        {formatCurrency(row.subscriptionCost, currencySymbol)}/mo
-                      </td>
-                      <td className="py-3 pr-4 text-slate-700">
-                        {row.cardRatePct}%{row.thirdPartyPenaltyPct > 0 ? ` + ${row.thirdPartyPenaltyPct}%` : ''}
-                      </td>
-                      <td className="py-3 pr-4 text-slate-700">
-                        {formatCurrency(row.monthlyProcessingAndPenaltyFees, currencySymbol)}
-                      </td>
-                      <td className="py-3 pr-4 font-semibold text-slate-900">
-                        {formatCurrency(row.totalMonthlyShopifyCost, currencySymbol)}
-                      </td>
-                      <td className="py-3 pr-4 text-slate-600">
-                        {row.upgradeBreakEvenGmv
-                          ? `${formatCurrency(row.upgradeBreakEvenGmv, currencySymbol)}/mo`
-                          : 'Baseline'}
-                      </td>
-                      <td
-                        className={`py-3 font-bold ${
-                          row.monthlyNetProfit >= 0 ? 'text-emerald-700' : 'text-rose-700'
-                        }`}
-                      >
-                        {formatCurrency(row.monthlyNetProfit, currencySymbol)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'gateway' && (
-          <div className="space-y-4">
-            <p className="text-sm text-slate-600">
-              Using an external payment gateway instead of native Shopify Payments adds a{' '}
-              <strong className="text-slate-900">
-                {SHOPIFY_PLANS[planId].thirdPartyFeePct}% surcharge
-              </strong>{' '}
-              on {SHOPIFY_PLANS[planId].name} on top of external processor fees.
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm tabular-nums">
-                <thead>
-                  <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
-                    <th className="py-2.5 pr-4 font-semibold">Processor Setup</th>
-                    <th className="py-2.5 pr-4 font-semibold">Combined Rate</th>
-                    <th className="py-2.5 pr-4 font-semibold">3rd-Party Penalty / Order</th>
-                    <th className="py-2.5 pr-4 font-semibold">Total Processing / Order</th>
-                    <th className="py-2.5 font-semibold">Extra Monthly Drag</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {metrics.gatewayComparison.map((row) => (
-                    <tr key={row.gatewayMode}>
-                      <td className="py-3 pr-4 font-semibold text-slate-900">{row.label}</td>
-                      <td className="py-3 pr-4 text-slate-600">{row.gatewayRateLabel}</td>
-                      <td className="py-3 pr-4 text-amber-800">
-                        {formatCurrency(row.thirdPartySurchargeFee, currencySymbol)}
-                      </td>
-                      <td className="py-3 pr-4 font-semibold text-slate-900">
-                        {formatCurrency(row.totalProcessingFee, currencySymbol)}
-                      </td>
-                      <td className="py-3 font-bold text-rose-700">
-                        {row.monthlyExtraCostVsNative > 0
-                          ? `+${formatCurrency(row.monthlyExtraCostVsNative, currencySymbol)}/mo`
-                          : '$0.00 (Baseline)'}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'crossborder' && (
-          <div className="space-y-4">
-            <p className="text-sm text-slate-600">
-              Cross-border Shopify Payments orders incur +1.5% for international cards and +2.0% when converting currencies via Shopify Markets.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 tabular-nums">
-              {crossBorderMatrix.map((item) => (
-                <div
-                  key={item.label}
-                  className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5"
-                >
-                  <div className="text-xs font-bold uppercase tracking-wide text-slate-700">
-                    {item.label}
-                  </div>
-                  <div className="text-xl font-extrabold text-slate-900">
-                    {formatCurrency(item.feesPerOrder, currencySymbol)}{' '}
-                    <span className="text-xs font-medium text-slate-500">
-                      ({formatPercent(item.effectivePct)})
-                    </span>
-                  </div>
-                  <div className="text-xs text-slate-600">
-                    Net Profit / Order:{' '}
-                    <strong
-                      className={item.netProfitPerOrder >= 0 ? 'text-emerald-700' : 'text-rose-700'}
-                    >
-                      {formatCurrency(item.netProfitPerOrder, currencySymbol)} (
-                      {formatPercent(item.netMarginPct)})
-                    </strong>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-
-  const guideSection = (
-    <div className="space-y-10">
-      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-        <h2 className="text-xl font-bold text-slate-900">
-          2026 Shopify Plan Rates &amp; Upgrade Break-Even Reference
-        </h2>
-        <p className="mt-2 text-sm text-slate-600">
-          Exact monthly/annual subscription fees, Shopify Payments online card rates, third-party gateway penalties, and the monthly GMV where upgrading becomes net-positive.
-        </p>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full text-left border-collapse text-sm tabular-nums">
-            <thead>
-              <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
-                <th className="py-2.5 pr-4 font-semibold">Plan</th>
-                <th className="py-2.5 pr-4 font-semibold">Monthly / Annual</th>
-                <th className="py-2.5 pr-4 font-semibold">Shopify Payments</th>
-                <th className="py-2.5 pr-4 font-semibold">3rd-Party Fee</th>
-                <th className="py-2.5 font-semibold">Upgrade Break-Even (Monthly Billing)</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700">
-              <tr>
-                <td className="py-3 pr-4 font-semibold text-slate-900">Basic</td>
-                <td className="py-3 pr-4">$39/mo ($29/mo annual)</td>
-                <td className="py-3 pr-4">2.9% + $0.30</td>
-                <td className="py-3 pr-4">2.0%</td>
-                <td className="py-3">Starting tier</td>
-              </tr>
-              <tr>
-                <td className="py-3 pr-4 font-semibold text-slate-900">Grow (Shopify)</td>
-                <td className="py-3 pr-4">$105/mo ($79/mo annual)</td>
-                <td className="py-3 pr-4">2.6% + $0.30</td>
-                <td className="py-3 pr-4">1.0%</td>
-                <td className="py-3">$22,000/mo GMV ($6,600/mo if 3rd-party)</td>
-              </tr>
-              <tr>
-                <td className="py-3 pr-4 font-semibold text-slate-900">Advanced</td>
-                <td className="py-3 pr-4">$399/mo ($299/mo annual)</td>
-                <td className="py-3 pr-4">2.4% + $0.30</td>
-                <td className="py-3 pr-4">0.6%</td>
-                <td className="py-3">$147,000/mo GMV ($73,500/mo if 3rd-party)</td>
-              </tr>
-              <tr>
-                <td className="py-3 pr-4 font-semibold text-slate-900">Shopify Plus</td>
-                <td className="py-3 pr-4">$2,300/mo</td>
-                <td className="py-3 pr-4">~2.15% + $0.30</td>
-                <td className="py-3 pr-4">0.2%</td>
-                <td className="py-3">$760,400/mo GMV</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <BentoSeoSection route={route} />
-    </div>
-  );
+  const multiplier = viewMode === 'monthly' ? monthlyOrders : 1;
+  const displayShopifyFee = metrics.totalTransactionFeesPerOrder * multiplier;
+  const displayProductCosts = (cogs + sellerShippingCost + metrics.refundDragCost) * multiplier;
+  const displayAdSpend = adSpendCpa * multiplier;
+  const displayOverhead =
+    viewMode === 'monthly'
+      ? metrics.monthlySubscriptionCost + monthlyAppsCost
+      : metrics.amortizedSubscriptionPerOrder + metrics.amortizedAppsPerOrder;
+  const displayNet =
+    viewMode === 'monthly' ? metrics.monthlyNetProfit : metrics.netProfitPerOrder;
 
   return (
     <ToolPageTemplate
@@ -1265,13 +406,728 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
       onReset={handleReset}
       onShare={handleShare}
       copiedLink={copiedLink}
-      stickyHud={stickyHud}
-      presetRow={presetRow}
-      inputsPanel={inputsPanel}
-      resultPanel={resultPanel}
-      analysisTabs={analysisTabs}
-      recommendedRail={<RecommendedToolsRail currentSlug={route.slug} />}
-      guideSection={guideSection}
-    />
+    >
+      <div className="space-y-10">
+        {/* Decluttered Dual-Card Calculator matching Home Page */}
+        <section aria-label="Shopify Profit & Fee Workbench" className="w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            {/* Left Card: Clean Input Studio */}
+            <div className="bg-white rounded-[24px] p-7 sm:p-9 shadow-[0_20px_50px_rgba(20,16,53,0.04)] border border-[#ECE9F6] flex flex-col justify-between">
+              <div>
+                {/* Header with Title & Quick Presets */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <Store className="w-5 h-5 text-[#110E1B] shrink-0" />
+                    <h2 className="text-[20px] font-medium tracking-[-0.02em] text-[#110E1B]">
+                      Order &amp; Plan Parameters
+                    </h2>
+                  </div>
+
+                  {/* Preset Selector */}
+                  <div className="inline-flex items-center gap-1.5">
+                    {SHOPIFY_PRESETS.map((preset) => {
+                      const active = activePresetId === preset.id;
+                      return (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => applyPreset(preset)}
+                          className={`px-2.5 py-1 rounded-[8px] text-[11px] font-medium transition-colors cursor-pointer border ${
+                            active
+                              ? 'bg-[#110E1B] text-white border-[#110E1B]'
+                              : 'bg-white text-[#5E5B70] border-[#110E1B]/[0.08] hover:border-[#110E1B]/[0.18] hover:bg-[#F7F5FC]'
+                          }`}
+                        >
+                          {preset.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Plan & Billing Selector */}
+                <div className="mt-6 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="block text-[13px] font-medium text-[#4C485F]">
+                      Shopify Plan Tier
+                    </label>
+                    <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#110E1B]/[0.06]">
+                      <button
+                        type="button"
+                        onClick={() => setBillingCycle('monthly')}
+                        className={`px-2.5 py-1 rounded-[6px] text-[11px] font-medium transition-colors cursor-pointer ${
+                          billingCycle === 'monthly'
+                            ? 'bg-white text-[#110E1B] shadow-2xs font-semibold'
+                            : 'text-[#5E5B70] hover:text-[#110E1B]'
+                        }`}
+                      >
+                        Monthly
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setBillingCycle('annual')}
+                        className={`px-2.5 py-1 rounded-[6px] text-[11px] font-medium transition-colors cursor-pointer ${
+                          billingCycle === 'annual'
+                            ? 'bg-white text-[#6929EC] shadow-2xs font-semibold'
+                            : 'text-[#5E5B70] hover:text-[#110E1B]'
+                        }`}
+                      >
+                        Annual (-25%)
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {PLAN_IDS.map((pid) => {
+                      const spec = SHOPIFY_PLANS[pid];
+                      const selected = planId === pid;
+                      const price = billingCycle === 'annual' ? spec.annualMonthlyPrice : spec.monthlyPrice;
+                      return (
+                        <button
+                          key={pid}
+                          type="button"
+                          onClick={() => handlePlanChange(pid)}
+                          className={`p-3 rounded-[12px] border text-left transition-colors cursor-pointer ${
+                            selected
+                              ? 'border-[#6929EC] bg-[#F7F5FC]'
+                              : 'border-[#110E1B]/[0.08] bg-[#F3F3F6]/50 hover:bg-[#F3F3F6] hover:border-[#110E1B]/[0.15]'
+                          }`}
+                        >
+                          <div className="text-[13px] font-semibold text-[#110E1B]">{spec.name}</div>
+                          <div className="text-[11px] text-[#5E5B70] tabular-nums mt-0.5">
+                            {formatCurrency(price, currencySymbol)}/mo
+                          </div>
+                          <div className="text-[11px] font-medium text-[#6929EC] tabular-nums mt-0.5">
+                            {spec.cardRatePct}% + $0.30
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Primary Roomy Borderless Inputs */}
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="shop-item-price" className="block text-[13px] font-medium text-[#4C485F] mb-1.5">
+                      {pricingMode === 'reverse'
+                        ? `Target Net Profit / Order (${currencySymbol})`
+                        : `Product Selling Price (${currencySymbol})`}
+                    </label>
+                    <input
+                      id="shop-item-price"
+                      type="number"
+                      min={0}
+                      step="1"
+                      value={pricingMode === 'reverse' ? targetNetProfit : itemPrice}
+                      onChange={(e) =>
+                        handleNumberInput(
+                          pricingMode === 'reverse' ? setTargetNetProfit : setItemPrice,
+                          e.target.value
+                        )
+                      }
+                      className="w-full h-[52px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[18px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="shop-cogs" className="block text-[13px] font-medium text-[#4C485F] mb-1.5">
+                      Product COGS ({currencySymbol})
+                    </label>
+                    <input
+                      id="shop-cogs"
+                      type="number"
+                      min={0}
+                      step="1"
+                      value={cogs}
+                      onChange={(e) => handleNumberInput(setCogs, e.target.value)}
+                      className="w-full h-[52px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[18px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="shop-shipping" className="block text-[13px] font-medium text-[#4C485F] mb-1.5">
+                      Shipping Label Cost ({currencySymbol})
+                    </label>
+                    <input
+                      id="shop-shipping"
+                      type="number"
+                      min={0}
+                      step="0.5"
+                      value={sellerShippingCost}
+                      onChange={(e) => handleNumberInput(setSellerShippingCost, e.target.value)}
+                      className="w-full h-[52px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[18px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="shop-cpa" className="block text-[13px] font-medium text-[#4C485F] mb-1.5">
+                      Blended Ad Spend / CPA ({currencySymbol})
+                    </label>
+                    <input
+                      id="shop-cpa"
+                      type="number"
+                      min={0}
+                      step="1"
+                      value={adSpendCpa}
+                      onChange={(e) => handleNumberInput(setAdSpendCpa, e.target.value)}
+                      className="w-full h-[52px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[18px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="shop-orders" className="block text-[13px] font-medium text-[#4C485F] mb-1.5">
+                      Monthly Order Volume
+                    </label>
+                    <input
+                      id="shop-orders"
+                      type="number"
+                      min={1}
+                      step="10"
+                      value={monthlyOrders}
+                      onChange={(e) => {
+                        const v = parseInt(e.target.value, 10);
+                        setMonthlyOrders(isNaN(v) || v < 1 ? 1 : v);
+                      }}
+                      className="w-full h-[52px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[18px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="shop-ship-charge" className="block text-[13px] font-medium text-[#4C485F] mb-1.5">
+                      Buyer Shipping Charged ({currencySymbol})
+                    </label>
+                    <input
+                      id="shop-ship-charge"
+                      type="number"
+                      min={0}
+                      step="0.5"
+                      value={shippingCharged}
+                      onChange={(e) => handleNumberInput(setShippingCharged, e.target.value)}
+                      placeholder="0.00 (Free Shipping)"
+                      className="w-full h-[52px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[18px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                    />
+                  </div>
+                </div>
+
+                {/* Reverse Price Mode Notice (when active) */}
+                {pricingMode === 'reverse' && (
+                  <div className="mt-4 p-3.5 rounded-[12px] bg-[#F7F5FC] border border-[#6929EC]/20 flex items-center justify-between gap-3 text-xs">
+                    <div>
+                      <span className="text-[#6929EC] font-semibold">Reverse Target Price: </span>
+                      {reverseSolution.isAchievable ? (
+                        <span className="text-[#110E1B]">
+                          List item at{' '}
+                          <strong className="text-sm font-bold tabular-nums">
+                            {formatCurrency(reverseSolution.requiredItemPrice, currencySymbol)}
+                          </strong>{' '}
+                          to net {formatCurrency(targetNetProfit, currencySymbol)}/order.
+                        </span>
+                      ) : (
+                        <span className="text-rose-600 font-medium">
+                          Target profit unreachable with current cost ratios.
+                        </span>
+                      )}
+                    </div>
+                    {reverseSolution.isAchievable && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setItemPrice(reverseSolution.requiredItemPrice);
+                          setPricingMode('forward');
+                        }}
+                        className="px-2.5 py-1 rounded-[6px] bg-[#6929EC] text-white text-[11px] font-medium cursor-pointer hover:bg-[#5B1FD6] transition-colors"
+                      >
+                        Apply Price
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Collapsible: Advanced Gateway & Overhead */}
+              <div className="mt-6 pt-4 border-t border-[#110E1B]/[0.06]">
+                <button
+                  type="button"
+                  onClick={() => setShowAdvanced(!showAdvanced)}
+                  className="w-full flex items-center justify-between text-[13px] font-medium text-[#5E5B70] hover:text-[#110E1B] py-1 cursor-pointer transition-colors"
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#86829A]" />
+                    <span>Advanced Options (Gateways, Cross-Border &amp; Reverse Pricing)</span>
+                  </span>
+                  {showAdvanced ? (
+                    <ChevronUp className="w-4 h-4 text-[#86829A]" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-[#86829A]" />
+                  )}
+                </button>
+
+                {showAdvanced && (
+                  <div className="mt-4 space-y-4 pt-3 border-t border-[#110E1B]/[0.06] text-xs">
+                    {/* Gateway Selector */}
+                    <div>
+                      <label className="block text-[12px] font-medium text-[#4C485F] mb-1.5">
+                        Payment Processor Gateway
+                      </label>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        {[
+                          { id: 'shopify_payments' as const, label: 'Shopify Payments', sub: '0% fee penalty' },
+                          {
+                            id: 'external_stripe' as const,
+                            label: 'External Gateway',
+                            sub: `+${SHOPIFY_PLANS[planId].thirdPartyFeePct}% penalty`,
+                          },
+                          {
+                            id: 'external_paypal' as const,
+                            label: 'External PayPal',
+                            sub: `3.49% + ${SHOPIFY_PLANS[planId].thirdPartyFeePct}%`,
+                          },
+                        ].map((gw) => (
+                          <button
+                            key={gw.id}
+                            type="button"
+                            onClick={() => setGatewayMode(gw.id)}
+                            className={`p-2.5 rounded-[10px] border text-left transition-colors cursor-pointer ${
+                              gatewayMode === gw.id
+                                ? 'border-[#6929EC] bg-[#F7F5FC] text-[#110E1B]'
+                                : 'border-[#110E1B]/[0.08] bg-[#F3F3F6]/40 text-[#5E5B70] hover:border-[#110E1B]/[0.15]'
+                            }`}
+                          >
+                            <div className="font-semibold text-[#110E1B]">{gw.label}</div>
+                            <div className="text-[11px] text-[#86829A] mt-0.5">{gw.sub}</div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Cross-Border Toggles */}
+                    <div className="flex flex-wrap gap-4 pt-1">
+                      <label className="inline-flex items-center gap-2 text-[#5E5B70] cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={isInternationalCard}
+                          onChange={(e) => setIsInternationalCard(e.target.checked)}
+                          className="w-4 h-4 rounded border-[#110E1B]/[0.20] accent-[#6929EC]"
+                        />
+                        <span>International card surcharge (+1.5%)</span>
+                      </label>
+                      <label className="inline-flex items-center gap-2 text-[#5E5B70] cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={isCurrencyConversion}
+                          onChange={(e) => setIsCurrencyConversion(e.target.checked)}
+                          className="w-4 h-4 rounded border-[#110E1B]/[0.20] accent-[#6929EC]"
+                        />
+                        <span>Currency conversion spread (+2.0%)</span>
+                      </label>
+                    </div>
+
+                    {/* Secondary Numeric Fields */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                      <div>
+                        <label className="block text-[11px] font-medium text-[#4C485F] mb-1">
+                          Monthly Apps Stack ({currencySymbol})
+                        </label>
+                        <input
+                          type="number"
+                          min={0}
+                          step="5"
+                          value={monthlyAppsCost}
+                          onChange={(e) => handleNumberInput(setMonthlyAppsCost, e.target.value)}
+                          className="w-full h-[42px] rounded-[10px] bg-[#F3F3F6] px-3 border-0 text-[14px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-1 focus:ring-[#6929EC]/30 outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-medium text-[#4C485F] mb-1">
+                          Discount / Promo Code (%)
+                        </label>
+                        <input
+                          type="number"
+                          min={0}
+                          max={90}
+                          step="1"
+                          value={discountPercent}
+                          onChange={(e) => handleNumberInput(setDiscountPercent, e.target.value)}
+                          className="w-full h-[42px] rounded-[10px] bg-[#F3F3F6] px-3 border-0 text-[14px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-1 focus:ring-[#6929EC]/30 outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-medium text-[#4C485F] mb-1">
+                          Refund / Return Drag (%)
+                        </label>
+                        <input
+                          type="number"
+                          min={0}
+                          max={50}
+                          step="0.5"
+                          value={refundRatePercent}
+                          onChange={(e) => handleNumberInput(setRefundRatePercent, e.target.value)}
+                          className="w-full h-[42px] rounded-[10px] bg-[#F3F3F6] px-3 border-0 text-[14px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-1 focus:ring-[#6929EC]/30 outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Calculation Mode Toggle */}
+                    <div className="pt-2 flex items-center justify-between">
+                      <span className="text-[12px] font-medium text-[#5E5B70]">Calculation Mode</span>
+                      <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#110E1B]/[0.06]">
+                        <button
+                          type="button"
+                          onClick={() => setPricingMode('forward')}
+                          className={`px-2.5 py-1 rounded-[6px] text-[11px] font-medium transition-colors cursor-pointer ${
+                            pricingMode === 'forward'
+                              ? 'bg-white text-[#110E1B] shadow-2xs font-semibold'
+                              : 'text-[#5E5B70] hover:text-[#110E1B]'
+                          }`}
+                        >
+                          Forward Profit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPricingMode('reverse')}
+                          className={`px-2.5 py-1 rounded-[6px] text-[11px] font-medium transition-colors cursor-pointer ${
+                            pricingMode === 'reverse'
+                              ? 'bg-white text-[#6929EC] shadow-2xs font-semibold'
+                              : 'text-[#5E5B70] hover:text-[#110E1B]'
+                          }`}
+                        >
+                          Reverse Target Price
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Custom Rates Toggle */}
+                    <div className="pt-2 border-t border-[#110E1B]/[0.06]">
+                      <button
+                        type="button"
+                        onClick={() => setShowCustomRates(!showCustomRates)}
+                        className="text-[11px] font-medium text-[#6929EC] hover:text-[#5B1FD6] cursor-pointer"
+                      >
+                        {showCustomRates ? '− Hide Negotiated Rate Overrides' : '+ Custom Negotiated Rates (Enterprise)'}
+                      </button>
+
+                      {showCustomRates && (
+                        <div className="mt-2.5 space-y-2">
+                          <label className="inline-flex items-center gap-2 text-[#5E5B70] cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={useCustomRates}
+                              onChange={(e) => setUseCustomRates(e.target.checked)}
+                              className="w-3.5 h-3.5 rounded border-[#110E1B]/[0.20] accent-[#6929EC]"
+                            />
+                            <span>Enable custom fee overrides</span>
+                          </label>
+                          <div className="grid grid-cols-3 gap-2">
+                            <div>
+                              <label className="block text-[10px] text-[#86829A]">Card %</label>
+                              <input
+                                type="number"
+                                step="0.05"
+                                value={customCardRatePct}
+                                onChange={(e) => {
+                                  setUseCustomRates(true);
+                                  handleNumberInput(setCustomCardRatePct, e.target.value);
+                                }}
+                                className="w-full h-[36px] rounded-[8px] bg-[#F3F3F6] px-2 text-[13px] font-medium text-[#110E1B] tabular-nums"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[10px] text-[#86829A]">Fixed ($)</label>
+                              <input
+                                type="number"
+                                step="0.05"
+                                value={customCardFixedFee}
+                                onChange={(e) => {
+                                  setUseCustomRates(true);
+                                  handleNumberInput(setCustomCardFixedFee, e.target.value);
+                                }}
+                                className="w-full h-[36px] rounded-[8px] bg-[#F3F3F6] px-2 text-[13px] font-medium text-[#110E1B] tabular-nums"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[10px] text-[#86829A]">3rd-Party %</label>
+                              <input
+                                type="number"
+                                step="0.1"
+                                value={customThirdPartyPct}
+                                onChange={(e) => {
+                                  setUseCustomRates(true);
+                                  handleNumberInput(setCustomThirdPartyPct, e.target.value);
+                                }}
+                                className="w-full h-[36px] rounded-[8px] bg-[#F3F3F6] px-2 text-[13px] font-medium text-[#110E1B] tabular-nums"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Right Card: Electric Violet Result Studio */}
+            <div className="bg-gradient-to-b from-[#6929EC] to-[#5B1FD6] rounded-[24px] p-7 sm:p-9 text-white shadow-[0_24px_54px_-16px_rgba(105,41,236,0.34)] flex flex-col justify-between">
+              <div>
+                {/* Header */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <TrendingUp className="w-5 h-5 text-white/90 shrink-0" />
+                    <h2 className="text-[20px] font-medium tracking-[-0.02em] text-white">
+                      Profit Calculation Results
+                    </h2>
+                  </div>
+
+                  <div className="inline-flex rounded-[8px] bg-white/15 p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setViewMode('single')}
+                      className={`px-3 py-1 rounded-[6px] text-[11px] font-medium transition-colors cursor-pointer ${
+                        viewMode === 'single'
+                          ? 'bg-white text-[#6929EC] shadow-2xs font-semibold'
+                          : 'text-white/80 hover:text-white'
+                      }`}
+                    >
+                      Per order
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setViewMode('monthly')}
+                      className={`px-3 py-1 rounded-[6px] text-[11px] font-medium transition-colors cursor-pointer ${
+                        viewMode === 'monthly'
+                          ? 'bg-white text-[#6929EC] shadow-2xs font-semibold'
+                          : 'text-white/80 hover:text-white'
+                      }`}
+                    >
+                      Monthly store
+                    </button>
+                  </div>
+                </div>
+
+                {/* Ruled Breakdown Rows */}
+                <div className="mt-7 divide-y divide-white/15 text-[14px]">
+                  <div className="py-4 flex items-center justify-between gap-4">
+                    <span className="text-white/85 font-normal">
+                      Shopify take rate ({metrics.effectiveTransactionFeePct.toFixed(1)}% cut)
+                    </span>
+                    <span className="text-[17px] font-medium text-white tabular-nums">
+                      <OdometerNumber value={`-${formatMoney(displayShopifyFee, currencySymbol)}`} />
+                    </span>
+                  </div>
+
+                  <div className="py-4 flex items-center justify-between gap-4">
+                    <span className="text-white/85 font-normal">
+                      Product COGS &amp; fulfillment
+                    </span>
+                    <span className="text-[17px] font-medium text-white tabular-nums">
+                      <OdometerNumber value={`-${formatMoney(displayProductCosts, currencySymbol)}`} />
+                    </span>
+                  </div>
+
+                  {displayAdSpend > 0 && (
+                    <div className="py-4 flex items-center justify-between gap-4">
+                      <span className="text-white/85 font-normal">Blended ad spend (CPA)</span>
+                      <span className="text-[17px] font-medium text-white tabular-nums">
+                        <OdometerNumber value={`-${formatMoney(displayAdSpend, currencySymbol)}`} />
+                      </span>
+                    </div>
+                  )}
+
+                  {displayOverhead > 0 && (
+                    <div className="py-4 flex items-center justify-between gap-4">
+                      <span className="text-white/85 font-normal">
+                        Plan subscription &amp; apps
+                      </span>
+                      <span className="text-[17px] font-medium text-white tabular-nums">
+                        <OdometerNumber value={`-${formatMoney(displayOverhead, currencySymbol)}`} />
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="py-4 flex items-center justify-between gap-4">
+                    <span className="text-white/85 font-normal">Break-even ROAS floor</span>
+                    <span className="text-[17px] font-medium text-white tabular-nums">
+                      {metrics.breakEvenRoas ? `${metrics.breakEvenRoas.toFixed(2)}x` : 'N/A'}
+                    </span>
+                  </div>
+
+                  <div className="py-4 flex items-center justify-between gap-4">
+                    <span className="text-white/85 font-normal">Plan optimization verdict</span>
+                    <span className="text-[13.5px] font-medium text-white/95 text-right">
+                      {metrics.potentialMonthlySavings > 0
+                        ? `${metrics.recommendedPlanName} (saves ${formatMoney(metrics.potentialMonthlySavings, currencySymbol)}/mo)`
+                        : `${metrics.planName} is optimal`}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                {/* Bottom Hero Callout */}
+                <div className="mt-6 flex items-baseline justify-between border-t border-white/15 pt-5">
+                  <div>
+                    <div className="text-[13px] text-white/80 font-normal">
+                      Net profit retained ({viewMode === 'monthly' ? `${monthlyOrders} orders/mo` : 'per order'})
+                    </div>
+                    <div className="text-[12px] text-white/70 mt-0.5">
+                      {formatPercent(metrics.netMarginPct)} net margin
+                    </div>
+                  </div>
+                  <div className="font-display text-[32px] sm:text-[38px] font-semibold tracking-[-0.02em] text-white tabular-nums">
+                    <OdometerNumber value={formatMoney(displayNet, currencySymbol)} />
+                  </div>
+                </div>
+
+                {/* Translucent Action Buttons */}
+                <div className="mt-6 pt-4 border-t border-white/15 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopySummary}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-white/15 hover:bg-white/25 text-white text-xs font-medium transition-colors cursor-pointer"
+                  >
+                    {copiedSummary ? <Check className="w-3.5 h-3.5 text-[#56D39A]" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedSummary ? 'Copied' : 'Copy Audit'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportCsv}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-white/15 hover:bg-white/25 text-white text-xs font-medium transition-colors cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Export CSV</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleShare}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-white/15 hover:bg-white/25 text-white text-xs font-medium transition-colors cursor-pointer"
+                  >
+                    {copiedLink ? <Check className="w-3.5 h-3.5 text-[#56D39A]" /> : <Share2 className="w-3.5 h-3.5" />}
+                    <span>{copiedLink ? 'Link Copied' : 'Share'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] bg-white/10 hover:bg-white/20 text-white/80 hover:text-white text-xs font-medium transition-colors cursor-pointer ml-auto"
+                    title="Reset to defaults"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Reset</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Clean Plan Break-Even & Take-Rate Schedule */}
+        <section aria-label="Shopify Plan Upgrade Analysis" className="w-full">
+          <div className="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#110E1B]/[0.06]">
+              <div>
+                <h3 className="text-lg font-display font-medium text-[#110E1B]">
+                  Shopify Plan Upgrade Break-Even Schedule
+                </h3>
+                <p className="text-xs sm:text-sm text-[#5E5B70] mt-0.5">
+                  Simulated across all 4 tiers at your monthly volume of {monthlyOrders} orders ({formatCurrency(metrics.monthlyGmv, currencySymbol)} GMV).
+                </p>
+              </div>
+              {metrics.potentialMonthlySavings > 0 && (
+                <div className="px-3 py-1.5 rounded-[8px] bg-[#F7F5FC] border border-[#6929EC]/20 text-[#6929EC] text-xs font-medium">
+                  Upgrading to {metrics.recommendedPlanName} saves {formatCurrency(metrics.potentialMonthlySavings, currencySymbol)}/mo
+                </div>
+              )}
+            </div>
+
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full text-left border-collapse text-sm tabular-nums">
+                <thead>
+                  <tr className="border-b border-[#110E1B]/[0.08] text-xs uppercase tracking-wider text-[#86829A]">
+                    <th className="py-2.5 pr-4 font-semibold">Plan</th>
+                    <th className="py-2.5 pr-4 font-semibold">Subscription</th>
+                    <th className="py-2.5 pr-4 font-semibold">Card Rate</th>
+                    <th className="py-2.5 pr-4 font-semibold">Monthly Shopify Fees</th>
+                    <th className="py-2.5 pr-4 font-semibold">Upgrade Break-Even GMV</th>
+                    <th className="py-2.5 font-semibold text-right">Monthly Net Profit</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#110E1B]/[0.04]">
+                  {metrics.planComparison.map((row) => {
+                    const isOptimal = row.isCheapestPlan;
+                    return (
+                      <tr
+                        key={row.planId}
+                        className={isOptimal ? 'bg-[#F7F5FC]' : ''}
+                      >
+                        <td className="py-3 pr-4 font-semibold text-[#110E1B]">
+                          <div className="flex items-center gap-2">
+                            <span>{row.planName}</span>
+                            {isOptimal && (
+                              <span className="px-2 py-0.5 rounded-[6px] text-[11px] font-bold bg-[#6929EC]/10 text-[#6929EC] border border-[#6929EC]/20">
+                                Optimal Tier
+                              </span>
+                            )}
+                            {row.isCurrentPlan && !isOptimal && (
+                              <span className="px-2 py-0.5 rounded-[6px] text-[11px] font-semibold bg-[#110E1B]/[0.06] text-[#110E1B]">
+                                Selected
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="py-3 pr-4 text-[#5E5B70]">
+                          {formatCurrency(row.subscriptionCost, currencySymbol)}/mo
+                        </td>
+                        <td className="py-3 pr-4 text-[#5E5B70]">
+                          {row.cardRatePct}%{row.thirdPartyPenaltyPct > 0 ? ` + ${row.thirdPartyPenaltyPct}% 3P` : ''}
+                        </td>
+                        <td className="py-3 pr-4 font-medium text-[#110E1B]">
+                          {formatCurrency(row.totalMonthlyShopifyCost, currencySymbol)}
+                        </td>
+                        <td className="py-3 pr-4 text-[#5E5B70]">
+                          {row.upgradeBreakEvenGmv
+                            ? `${formatCurrency(row.upgradeBreakEvenGmv, currencySymbol)}/mo`
+                            : 'Baseline'}
+                        </td>
+                        <td
+                          className={`py-3 font-semibold text-right ${
+                            row.monthlyNetProfit >= 0 ? 'text-[#059669]' : 'text-rose-600'
+                          }`}
+                        >
+                          {formatCurrency(row.monthlyNetProfit, currencySymbol)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Gateway & Cross-Border Insight Bar */}
+            <div className="mt-5 pt-4 border-t border-[#110E1B]/[0.06] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#5E5B70]">
+              <div className="flex items-start gap-2.5">
+                <ShieldAlert className="w-4 h-4 text-[#6929EC] shrink-0 mt-0.5" />
+                <div>
+                  <strong className="text-[#110E1B] font-semibold">Third-Party Gateway Surcharge:</strong>{' '}
+                  Shopify adds a {SHOPIFY_PLANS[planId].thirdPartyFeePct}% penalty fee on {SHOPIFY_PLANS[planId].name} when you bypass Shopify Payments with an external processor.
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Store className="w-4 h-4 text-[#6929EC] shrink-0 mt-0.5" />
+                <div>
+                  <strong className="text-[#110E1B] font-semibold">Cross-Border Card Drag:</strong>{' '}
+                  International cards incur +1.5% and currency conversion spreads via Shopify Markets incur +2.0% above standard domestic processing.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Bento SEO Section */}
+        <BentoSeoSection route={route} />
+
+        {/* Recommended Sibling Tools Rail */}
+        <RecommendedToolsRail currentSlug={route.slug} />
+      </div>
+    </ToolPageTemplate>
   );
 };
