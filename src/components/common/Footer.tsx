@@ -1,4 +1,5 @@
 import React from 'react';
+import { SwiftKitHubLockup } from './BrandIcons';
 
 const MARKETPLACE_LINKS = [
   { label: 'Etsy Fee Calculator', path: '/etsy-fee-calculator' },
@@ -86,18 +87,27 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] font-body text-[#86829A]">
-          <p>
-            &copy; 2026 SwiftKitHub · Built by{' '}
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[12px] font-body text-[#86829A]">
+          <div className="flex flex-wrap items-center gap-4">
             <a
-              href="https://muhammadjunaid.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#5E5B70] hover:text-[#6929EC] underline underline-offset-2 transition-colors"
+              href="/"
+              aria-label="SwiftKitHub Home"
+              className="inline-flex items-center hover:opacity-90 transition-opacity shrink-0"
             >
-              Muhammad Junaid
+              <SwiftKitHubLockup size="sm" />
             </a>
-          </p>
+            <p>
+              &copy; 2026 SwiftKitHub · Built by{' '}
+              <a
+                href="https://muhammadjunaid.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#5E5B70] hover:text-[#6929EC] underline underline-offset-2 transition-colors"
+              >
+                Muhammad Junaid
+              </a>
+            </p>
+          </div>
           <p>100% client-side calculations</p>
         </div>
       </div>

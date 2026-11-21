@@ -7,6 +7,7 @@ import { ALL_REGISTRY_TOOLS } from '../../lib/tools-registry';
 import { EmbedModal } from '../calculator/EmbedModal';
 import { getPartnerOfferForSlug } from '../../config/partnerOffers';
 import { ContextualPartnerCard } from '../common/ContextualPartnerCard';
+import { SwiftKitHubLockup, SwiftKitHubMark, SwiftKitHubWordmark } from '../common/BrandIcons';
 
 export interface ToolPageTemplateProps {
   route?: RouteDefinition;
@@ -324,6 +325,9 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
         <div className="hidden print:flex flex-col border-b-2 border-slate-900 pb-3 mb-6">
           <div className="flex items-center justify-between">
             <div>
+              <div className="mb-1.5">
+                <SwiftKitHubLockup size="sm" />
+              </div>
               <div className="font-mono text-[10px] uppercase font-bold text-slate-500 tracking-wider">
                 {isFinancialOrCommerce
                   ? 'SwiftKitHub Official Financial & Calculation Audit Report'
@@ -377,7 +381,11 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
         {/* Embedded Mode Attribution & Full App Pill */}
         {isEmbedMode && (
           <div className="mt-2 py-2 px-3 rounded-xl bg-slate-100 border border-slate-200/80 text-xs text-slate-500 flex items-center justify-between">
-            <span className="font-semibold text-slate-700">Powered by SwiftKitHub</span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700">
+              <span>Powered by</span>
+              <SwiftKitHubMark className="h-4 w-auto" />
+              <SwiftKitHubWordmark className="h-3.5 w-auto" />
+            </span>
             <a
               href={`https://swiftkithub.com${safeRoute.path}`}
               target="_blank"

@@ -592,8 +592,14 @@ function getPrerenderFooter() {
           </div>
         </div>
 
-        <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] font-body text-[#86829A]">
-          <p>&copy; 2026 SwiftKitHub · Built by <a href="https://muhammadjunaid.dev" target="_blank" rel="noopener noreferrer" class="text-[#5E5B70] hover:text-[#6929EC] underline underline-offset-2 transition-colors">Muhammad Junaid</a></p>
+        <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[12px] font-body text-[#86829A]">
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="/" aria-label="SwiftKitHub Home" class="inline-flex items-center gap-2 hover:opacity-90 transition-opacity shrink-0">
+              <img src="/brand-mark.png" alt="" width="41" height="36" class="h-7 w-auto object-contain shrink-0 select-none" />
+              <img src="/brand-wordmark.png" alt="SwiftKitHub" width="149" height="22" class="h-[17px] w-auto object-contain shrink-0 select-none" />
+            </a>
+            <p>&copy; 2026 SwiftKitHub · Built by <a href="https://muhammadjunaid.dev" target="_blank" rel="noopener noreferrer" class="text-[#5E5B70] hover:text-[#6929EC] underline underline-offset-2 transition-colors">Muhammad Junaid</a></p>
+          </div>
           <p>100% client-side calculations</p>
         </div>
       </div>
@@ -612,13 +618,9 @@ function getPrerenderHeader(activePath = '/') {
   return `
     <header class="sticky top-0 z-50 bg-[#F7F5FC] border-b border-[#110E1B]/[0.05] text-[#110E1B]">
       <div class="max-w-[1120px] mx-auto px-6 sm:px-10 h-20 flex items-center justify-between gap-4">
-        <a href="/" class="flex items-center gap-2.5 text-[#110E1B] shrink-0">
-          <span class="w-9 h-9 rounded-[10px] bg-[#6929EC] flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 24 24" class="w-4 h-4 text-white" fill="currentColor" aria-hidden="true">
-              <path d="M12 2L14.3 8.4L21 7.2L16.2 12L21 16.8L14.3 15.6L12 22L9.7 15.6L3 16.8L7.8 12L3 7.2L9.7 8.4L12 2Z" />
-            </svg>
-          </span>
-          <span class="text-[15px] font-semibold tracking-[-0.02em] text-[#110E1B]">SwiftKitHub</span>
+        <a href="/" aria-label="SwiftKitHub Home" class="inline-flex items-center gap-2.5 shrink-0">
+          <img src="/brand-mark.png" alt="" width="41" height="36" class="h-9 w-auto object-contain shrink-0 select-none" />
+          <img src="/brand-wordmark.png" alt="SwiftKitHub" width="149" height="22" class="h-[20px] sm:h-[22px] w-auto object-contain shrink-0 select-none" />
         </a>
         <nav class="hidden md:flex items-center gap-9" aria-label="Main Navigation">
           ${navItems
@@ -4252,12 +4254,12 @@ async function runPrerender() {
   notFoundHtml = notFoundHtml.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, '');
 
   const notFoundMarkup = `
-    <div class="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased">
-      <header class="border-b border-slate-200 bg-white sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
-          <a href="/" class="flex items-center gap-2 font-bold text-slate-900 tracking-tight text-base" aria-label="SwiftKitHub Home">
-            <span class="w-7 h-7 rounded-md bg-slate-900 flex items-center justify-center text-white font-bold text-sm">S</span>
-            <span>SwiftKitHub</span>
+    <div class="min-h-screen flex flex-col bg-[#F7F5FC] text-[#110E1B] font-sans antialiased">
+      <header class="border-b border-[#110E1B]/[0.06] bg-[#F7F5FC] sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <a href="/" class="inline-flex items-center gap-2.5 shrink-0" aria-label="SwiftKitHub Home">
+            <img src="/brand-mark.png" alt="" width="41" height="36" class="h-8 w-auto object-contain shrink-0 select-none" />
+            <img src="/brand-wordmark.png" alt="SwiftKitHub" width="149" height="22" class="h-[19px] w-auto object-contain shrink-0 select-none" />
           </a>
           <nav class="flex items-center gap-4 text-sm font-medium text-slate-600">
             <a href="/" class="hover:text-slate-900">Calculators</a>

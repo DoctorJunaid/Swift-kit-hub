@@ -1,11 +1,14 @@
-const CACHE_NAME = 'swiftkithub-shell-v1';
+const CACHE_NAME = 'swiftkithub-shell-v2';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/icon.svg',
   '/icon-192.png',
-  '/icon-512.png'
+  '/icon-512.png',
+  '/brand-mark.png',
+  '/brand-wordmark.png',
+  '/logo.png'
 ];
 
 self.addEventListener('install', (event) => {

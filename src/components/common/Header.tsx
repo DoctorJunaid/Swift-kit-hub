@@ -16,6 +16,7 @@ import {
   PayPalLogo,
   ShopifyLogo,
   StripeLogo,
+  SwiftKitHubLockup,
   TikTokLogo,
   UsFlagIcon,
 } from './BrandIcons';
@@ -175,16 +176,10 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="max-w-[1120px] mx-auto px-6 sm:px-10 h-20 flex items-center justify-between gap-4">
         <a
           href="/"
-          className="flex items-center gap-2.5 text-[#110E1B] hover:opacity-90 transition-opacity shrink-0"
+          aria-label="SwiftKitHub Home"
+          className="inline-flex items-center hover:opacity-90 transition-opacity shrink-0"
         >
-          <span className="w-9 h-9 rounded-[10px] bg-[#6929EC] flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 24 24" className="w-4 h-4 text-white" fill="currentColor" aria-hidden="true">
-              <path d="M12 2L14.3 8.4L21 7.2L16.2 12L21 16.8L14.3 15.6L12 22L9.7 15.6L3 16.8L7.8 12L3 7.2L9.7 8.4L12 2Z" />
-            </svg>
-          </span>
-          <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#110E1B]">
-            SwiftKitHub
-          </span>
+          <SwiftKitHubLockup size="md" />
         </a>
 
         <nav className="hidden md:flex items-center gap-8" aria-label="Main Navigation">

@@ -1,12 +1,12 @@
 {
-  "name": "SwiftKitHub — Free Online Calculators & Tools",
+  "name": "SwiftKitHub — 2026 Seller Fee, Tariff & Payout Calculators",
   "short_name": "SwiftKitHub",
-  "description": "74+ offline-ready online calculators, PDF document studio, image compressors, and developer utilities. 100% private, client-side, zero cloud telemetry.",
+  "description": "Free 2026 e-commerce seller fee, US CBP De Minimis & EU IOSS tariff, margin, ROAS, and CSV payout calculators. 100% client-side in your browser.",
   "start_url": "/",
   "id": "/",
   "display": "standalone",
-  "background_color": "#F5F5F7",
-  "theme_color": "#111113",
+  "background_color": "#F7F5FC",
+  "theme_color": "#6929EC",
   "orientation": "any",
   "scope": "/",
   "categories": ["utilities", "business", "productivity", "finance"],
@@ -38,30 +38,30 @@
   ],
   "shortcuts": [
     {
-      "name": "ROAS Calculator",
-      "short_name": "ROAS",
-      "description": "Calculate ROAS and break-even thresholds",
-      "url": "/roas-calculator",
+      "name": "Shopify Fee Calculator",
+      "short_name": "Shopify Fees",
+      "description": "Compare Basic, Grow, Advanced & Plus gateway fees",
+      "url": "/shopify-fee-calculator",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "Edit PDF Online",
-      "short_name": "Edit PDF",
-      "description": "Lossless client-side PDF document editor",
-      "url": "/edit-pdf-online",
+      "name": "Etsy Seller Fee Calculator",
+      "short_name": "Etsy Fees",
+      "description": "2026 Etsy listing, transaction, and Offsite Ads calculator",
+      "url": "/etsy-fee-calculator",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "Image Compressor",
-      "short_name": "Compress Image",
-      "description": "Lossless in-browser image compressor",
-      "url": "/image-compressor",
+      "name": "US De Minimis ($800) Tariff",
+      "short_name": "US Tariffs",
+      "description": "US CBP Section 301 and HTS import duty estimator",
+      "url": "/us-cbp-de-minimis-800-suspension-calculator",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "TikTok Shop Fee Calculator",
       "short_name": "TikTok Fees",
-      "description": "US and UK TikTok Shop fee margin estimator",
+      "description": "US 2026 TikTok Shop referral, FBT, and affiliate margin",
       "url": "/tiktok-shop-fee-calculator-us",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     }

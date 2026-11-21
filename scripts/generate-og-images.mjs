@@ -1,10 +1,11 @@
 // scripts/generate-og-images.mjs
-// Generates high-contrast, Swiss-grid OpenGraph 1200x630 social preview images for all 18 routes
+// Generates 1200x630 OpenGraph social preview images for the 18 canonical SwiftKitHub routes
 
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { execSync } from 'child_process';
+import esbuild from 'esbuild';
 import { ALL_ROUTES } from '../src/config/routesData.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -14,26 +15,52 @@ const publicOgDir = path.resolve(rootDir, 'public', 'og');
 const distOgDir = path.resolve(rootDir, 'dist', 'og');
 const tempDir = path.resolve(rootDir, '.og-temp');
 
-if (!fs.existsSync(publicOgDir)) fs.mkdirSync(publicOgDir, { recursive: true });
-if (!fs.existsSync(distOgDir)) fs.mkdirSync(distOgDir, { recursive: true });
-if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true });
+const slugSource = fs.readFileSync(path.resolve(rootDir, 'src/config/indexableSlugs.ts'), 'utf-8');
+const slugTranspiled = esbuild.transformSync(slugSource, { loader: 'ts', format: 'cjs' }).code;
+const slugModule = { exports: {} };
+new Function('module', 'exports', slugTranspiled)(slugModule, slugModule.exports);
+const { INDEXABLE_KEEP_SLUGS } = slugModule.exports;
+
+const markDataUri =
+  'data:image/png;base64,' +
+  fs.readFileSync(path.resolve(rootDir, 'public', 'brand-mark.png')).toString('base64');
+const wordmarkDataUri =
+  'data:image/png;base64,' +
+  fs.readFileSync(path.resolve(rootDir, 'public', 'brand-wordmark.png')).toString('base64');
+
+fs.mkdirSync(publicOgDir, { recursive: true });
+fs.mkdirSync(distOgDir, { recursive: true });
+fs.mkdirSync(tempDir, { recursive: true });
 
 console.log('--- GENERATING OPEN GRAPH ASSETS (1200x630) ---');
 
+function escHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 function createOgHtml(route) {
-  const isHome = route.slug === '';
-  const title = route.h1 || route.title;
-  const subtitle = route.subtitle || route.metaDescription;
-  const badge = route.badge || 'Verified Oct 2026 Official Fee Schedule';
-  
-  const metric1Label = route.workedExample ? 'Break-Even ROAS' : 'Simulation Engine';
-  const metric1Val = route.workedExample ? `${route.workedExample.breakEvenRoas.toFixed(2)}x` : '100% Client-Side';
+  const title = escHtml(route.h1 || route.title);
+  const subtitle = escHtml(route.subtitle || route.metaDescription);
+  const badge = escHtml(route.badge || '2026 Verified Seller Schedule');
 
-  const metric2Label = route.workedExample ? 'Sample Net Margin' : '2026 Schedule';
-  const metric2Val = route.workedExample ? `${route.workedExample.netMargin.toFixed(1)}%` : 'Verified Active';
+  const metric1Label = route.workedExample ? 'Break-Even ROAS' : 'Privacy Architecture';
+  const metric1Val = route.workedExample
+    ? `${route.workedExample.breakEvenRoas.toFixed(2)}x`
+    : '100% Local';
 
-  const metric3Label = route.workedExample ? 'Target Floor' : 'Privacy';
-  const metric3Val = route.workedExample ? 'Zero Loss Margin' : '0ms • Zero Tracking';
+  const metric2Label = route.workedExample ? 'Sample Net Margin' : 'Fee Schedules';
+  const metric2Val = route.workedExample
+    ? `${route.workedExample.netMargin.toFixed(1)}%`
+    : '2026 Audited';
+
+  const metric3Label = route.workedExample ? 'Benchmark Floor' : 'Server Uploads';
+  const metric3Val = route.workedExample ? 'Profit Verified' : 'Zero Telemetry';
+
+  const routePath = route.slug ? `swiftkithub.com/${route.slug}` : 'swiftkithub.com';
 
   return `<!DOCTYPE html>
 <html>
@@ -44,24 +71,23 @@ function createOgHtml(route) {
     body {
       width: 1200px;
       height: 630px;
-      background: #090D16;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #F8FAFC;
+      background: #F7F5FC;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #110E1B;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 64px;
+      padding: 56px 64px;
       overflow: hidden;
-      border: 1px solid #1E293B;
+      position: relative;
     }
-    .grid-bg {
+    .accent-bar {
       position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background-image: 
-        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #6929EC 0%, #0EA5E9 55%, #00CBA9 100%);
     }
     .header {
       display: flex;
@@ -73,63 +99,55 @@ function createOgHtml(route) {
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #FFFFFF;
+      gap: 14px;
     }
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      background: #0F172A;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: monospace;
-      font-size: 20px;
-      color: #38BDF8;
+    .brand-mark {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+    .brand-wordmark {
+      height: 28px;
+      width: auto;
+      display: block;
     }
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 6px 14px;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid #334155;
+      gap: 8px;
+      padding: 8px 16px;
+      background: #FFFFFF;
+      border: 1px solid #DDD6F3;
       border-radius: 9999px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
-      color: #10B981;
+      color: #6929EC;
     }
     .badge-dot {
       width: 8px;
       height: 8px;
-      background: #10B981;
+      background: #12B76A;
       border-radius: 50%;
-      margin-right: 8px;
     }
     .content {
       position: relative;
       z-index: 10;
-      margin-top: 10px;
+      margin-top: 8px;
     }
     .title {
-      font-size: 44px;
-      line-height: 1.15;
-      font-weight: 800;
+      font-size: 46px;
+      line-height: 1.14;
+      font-weight: 700;
       letter-spacing: -0.03em;
-      color: #FFFFFF;
-      max-width: 1000px;
+      color: #110E1B;
+      max-width: 1020px;
       margin-bottom: 16px;
     }
     .subtitle {
       font-size: 20px;
-      line-height: 1.4;
-      color: #94A3B8;
-      max-width: 900px;
+      line-height: 1.45;
+      color: #5E5B70;
+      max-width: 940px;
     }
     .metrics-grid {
       display: grid;
@@ -139,53 +157,64 @@ function createOgHtml(route) {
       z-index: 10;
     }
     .metric-card {
-      background: #0F172A;
-      border: 1px solid #1E293B;
-      border-radius: 10px;
-      padding: 18px 24px;
+      background: #FFFFFF;
+      border: 1px solid rgba(17, 14, 27, 0.07);
+      border-radius: 18px;
+      padding: 20px 24px;
+      box-shadow: 0 4px 16px rgba(17, 14, 27, 0.04);
+    }
+    .metric-card.primary {
+      background: #6929EC;
+      border-color: #6929EC;
     }
     .metric-label {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
-      color: #64748B;
+      color: #78748A;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       margin-bottom: 6px;
     }
+    .metric-card.primary .metric-label {
+      color: rgba(255, 255, 255, 0.78);
+    }
     .metric-val {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 700;
-      color: #F8FAFC;
+      letter-spacing: -0.02em;
+      color: #110E1B;
+    }
+    .metric-card.primary .metric-val {
+      color: #FFFFFF;
     }
     .footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-top: 1px solid #1E293B;
+      border-top: 1px solid #EAE7F5;
       padding-top: 16px;
-      font-size: 13px;
-      color: #64748B;
+      font-size: 14px;
+      color: #5E5B70;
       position: relative;
       z-index: 10;
     }
     .url {
-      font-family: "JetBrains Mono", monospace;
-      color: #38BDF8;
+      font-weight: 600;
+      color: #6929EC;
     }
   </style>
 </head>
 <body>
-  <div class="grid-bg"></div>
-  
+  <div class="accent-bar"></div>
+
   <div class="header">
     <div class="brand">
-      <div class="brand-icon">Σ</div>
-      <span>ROAS & Profit OS</span>
+      <img class="brand-mark" src="${markDataUri}" alt="" />
+      <img class="brand-wordmark" src="${wordmarkDataUri}" alt="SwiftKitHub" />
     </div>
     <div class="badge">
       <div class="badge-dot"></div>
-      ${badge}
+      <span>${badge}</span>
     </div>
   </div>
 
@@ -195,29 +224,31 @@ function createOgHtml(route) {
   </div>
 
   <div class="metrics-grid">
-    <div class="metric-card">
+    <div class="metric-card primary">
       <div class="metric-label">${metric1Label}</div>
-      <div class="metric-val" style="color: #38BDF8;">${metric1Val}</div>
+      <div class="metric-val">${metric1Val}</div>
     </div>
     <div class="metric-card">
       <div class="metric-label">${metric2Label}</div>
-      <div class="metric-val" style="color: #10B981;">${metric2Val}</div>
+      <div class="metric-val" style="color: #059669;">${metric2Val}</div>
     </div>
     <div class="metric-card">
       <div class="metric-label">${metric3Label}</div>
-      <div class="metric-val" style="color: #F59E0B;">${metric3Val}</div>
+      <div class="metric-val">${metric3Val}</div>
     </div>
   </div>
 
   <div class="footer">
-    <span>Instant Client-Side Financial Simulation • Zero Latency</span>
-    <span class="url">swiftkithub.com/${route.slug}</span>
+    <span>Instant Client-Side E-Commerce Financial Calculations</span>
+    <span class="url">${routePath}</span>
   </div>
 </body>
 </html>`;
 }
 
-for (const route of ALL_ROUTES) {
+const activeRoutes = ALL_ROUTES.filter((r) => INDEXABLE_KEEP_SLUGS.has(r.slug));
+
+for (const route of activeRoutes) {
   const filename = route.slug === '' ? 'default.png' : `${route.slug}.png`;
   const tempHtmlPath = path.resolve(tempDir, `${route.slug || 'home'}.html`);
   const publicImgPath = path.resolve(publicOgDir, filename);
@@ -225,24 +256,17 @@ for (const route of ALL_ROUTES) {
 
   fs.writeFileSync(tempHtmlPath, createOgHtml(route), 'utf-8');
 
-  try {
-    execSync(
-      `google-chrome --headless --disable-gpu --no-sandbox --window-size=1200,630 --hide-scrollbars --screenshot="${publicImgPath}" "file://${tempHtmlPath}"`,
-      { stdio: 'ignore' }
-    );
-    // Duplicate to dist/og
-    fs.copyFileSync(publicImgPath, distImgPath);
-    console.log(`✓ Generated OG image: ${filename}`);
-  } catch (err) {
-    console.error(`Failed to generate ${filename}:`, err);
-  }
+  execSync(
+    `google-chrome --headless --disable-gpu --no-sandbox --window-size=1200,630 --hide-scrollbars --screenshot="${publicImgPath}" "file://${tempHtmlPath}"`,
+    { stdio: 'pipe' }
+  );
+  fs.copyFileSync(publicImgPath, distImgPath);
+  console.log(`✓ Generated OG image: ${filename}`);
 }
 
-// Also make home.png alias
 fs.copyFileSync(path.resolve(publicOgDir, 'default.png'), path.resolve(publicOgDir, 'home.png'));
 fs.copyFileSync(path.resolve(distOgDir, 'default.png'), path.resolve(distOgDir, 'home.png'));
 
-// Clean temp directory
 fs.rmSync(tempDir, { recursive: true, force: true });
 
-console.log('All 18+ OG images generated successfully in public/og/ and dist/og/.');
+console.log(`Generated ${activeRoutes.length} active OG images (+ home.png) in public/og/ and dist/og/.`);

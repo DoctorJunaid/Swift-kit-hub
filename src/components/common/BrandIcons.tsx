@@ -89,3 +89,49 @@ export function getChannelBrandIcon(id: BrandChannelId, className = 'w-5 h-5'): 
       return <PayPalLogo className={className} />;
   }
 }
+
+export const SwiftKitHubMark: React.FC<IconProps> = ({ className = 'h-9 w-auto' }) => (
+  <img
+    src="/brand-mark.png"
+    alt=""
+    width={41}
+    height={36}
+    loading="eager"
+    decoding="async"
+    aria-hidden="true"
+    className={`object-contain shrink-0 select-none ${className}`}
+  />
+);
+
+export const SwiftKitHubWordmark: React.FC<IconProps> = ({ className = 'h-[21px] w-auto' }) => (
+  <img
+    src="/brand-wordmark.png"
+    alt="SwiftKitHub"
+    width={149}
+    height={22}
+    loading="eager"
+    decoding="async"
+    className={`object-contain shrink-0 select-none ${className}`}
+  />
+);
+
+interface LockupProps {
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+}
+
+export const SwiftKitHubLockup: React.FC<LockupProps> = ({ size = 'md', className = '' }) => {
+  const styles =
+    size === 'sm'
+      ? { gap: 'gap-2', mark: 'h-7 w-auto', wordmark: 'h-[17px] w-auto' }
+      : size === 'lg'
+        ? { gap: 'gap-3', mark: 'h-11 w-auto', wordmark: 'h-[26px] w-auto' }
+        : { gap: 'gap-2.5', mark: 'h-9 w-auto', wordmark: 'h-[20px] sm:h-[22px] w-auto' };
+
+  return (
+    <span className={`inline-flex items-center ${styles.gap} ${className}`}>
+      <SwiftKitHubMark className={styles.mark} />
+      <SwiftKitHubWordmark className={styles.wordmark} />
+    </span>
+  );
+};

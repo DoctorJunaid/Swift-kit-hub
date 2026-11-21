@@ -65,7 +65,9 @@ export function buildOrganizationAndWebsiteSchema() {
       url: `${SITE_ORIGIN}/`,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_ORIGIN}/og/default.png`,
+        url: `${SITE_ORIGIN}/logo.png`,
+        width: 512,
+        height: 512,
       },
       description:
         'SwiftKitHub is a free, no-ads, no-signup online workbench of 72 client-side calculators across 10 specialized suites. Includes ROAS calculator online free, break-even ROAS calculator, CPM/CPC/CTR calculator, Meta Ads profit calculator, Facebook ads ROAS calculator, TikTok Shop fee calculator 2026, Shopify fee calculator, Etsy fee calculator, PDF tools, and developer utilities — instant results, 100% private, client-side.',
