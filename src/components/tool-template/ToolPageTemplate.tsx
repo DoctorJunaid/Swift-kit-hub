@@ -122,7 +122,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           <div className="min-w-0">
             <Breadcrumbs
               items={[
-                { label: resolvedCategoryName, path: `/category/${resolvedCategorySlug}` },
+                { label: 'Seller Calculators', path: '/' },
                 { label: toolDisplayName },
               ]}
               className={`text-[11px] mb-0.5 truncate ${isDark ? 'text-stone-400' : 'text-stone-400'}`}

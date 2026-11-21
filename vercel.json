@@ -14,15 +14,76 @@
       "destination": "https://swiftkithub.com/$1",
       "permanent": true
     },
-    { "source": "/de-minimis-tariff-dropshipping-calculator", "destination": "/us-cbp-de-minimis-800-suspension-calculator", "permanent": true },
-    { "source": "/tiktok-shop-uk-vat-profit-calculator", "destination": "/tiktok-shop-fee-calculator-uk", "permanent": true },
-    { "source": "/paypal-business-international-fee-calculator", "destination": "/paypal-fee-calculator", "permanent": true },
-    { "source": "/reverse-stripe-fee-invoice-calculator", "destination": "/stripe-fee-calculator", "permanent": true },
-    { "source": "/polar-vs-lemon-squeezy-fee-calculator", "destination": "/stripe-vs-lemon-squeezy-vs-polar-mor", "permanent": true },
-    { "source": "/lemon-squeezy-vs-gumroad-calculator", "destination": "/stripe-vs-lemon-squeezy-vs-polar-mor", "permanent": true },
-    { "source": "/dropshipping-selling-price-markup-calculator", "destination": "/product-margin-calculator", "permanent": true },
-    { "source": "/dropshipping-break-even-roas-calculator", "destination": "/break-even-roas-calculator", "permanent": true },
-    { "source": "/target-roas-poas-bid-calculator", "destination": "/roas-calculator", "permanent": true }
+    {
+      "source": "/compare-platform-fees",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/de-minimis-tariff-dropshipping-calculator",
+      "destination": "/us-cbp-de-minimis-800-suspension-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/apparel-textiles-hts-61-62-landed-cost",
+      "destination": "/us-cbp-de-minimis-800-suspension-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/china-vs-vietnam-electronics-hts-84-85",
+      "destination": "/us-cbp-de-minimis-800-suspension-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tiktok-shop-uk-vat-profit-calculator",
+      "destination": "/tiktok-shop-fee-calculator-uk",
+      "permanent": true
+    },
+    {
+      "source": "/paypal-business-international-fee-calculator",
+      "destination": "/paypal-fee-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/reverse-stripe-fee-invoice-calculator",
+      "destination": "/stripe-fee-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/polar-vs-lemon-squeezy-fee-calculator",
+      "destination": "/stripe-vs-lemon-squeezy-vs-polar-mor",
+      "permanent": true
+    },
+    {
+      "source": "/lemon-squeezy-vs-gumroad-calculator",
+      "destination": "/stripe-vs-lemon-squeezy-vs-polar-mor",
+      "permanent": true
+    },
+    {
+      "source": "/dropshipping-selling-price-markup-calculator",
+      "destination": "/product-margin-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/dropshipping-break-even-roas-calculator",
+      "destination": "/break-even-roas-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/roas-calculator",
+      "destination": "/break-even-roas-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/target-roas-poas-bid-calculator",
+      "destination": "/break-even-roas-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/ecommerce-formulas-guide",
+      "destination": "/about",
+      "permanent": true
+    }
   ],
   "headers": [
     {
@@ -55,7 +116,435 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/category/:slug*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tools",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/popular",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/new",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/dropshipping-profit-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/cpm-cpc-ctr-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/meta-ads-profit-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tiktok-affiliate-profit-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/cpa-cost-per-lead-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/ltv-cac-ratio-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/average-order-value-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/ad-budget-conversion-forecast",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tiktok-ads-performance-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/percentage-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/discount-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/age-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/date-difference-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/unit-converter",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tip-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/compound-interest-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/serp-preview",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/open-graph-preview",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/meta-tag-checker",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/sitemap-xml-validator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/robots-txt-validator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/merge-split-pdf",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/compress-pdf",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/rotate-reorder-pdf",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/image-to-pdf",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/pdf-to-images",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/shipping-cost-fee-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/discount-sale-price-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/image-compressor",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/sign-pdf",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/social-media-image-resizer",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/qr-code-generator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/word-counter",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/json-formatter-validator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/password-generator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/base64-encoder-decoder",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/uuid-generator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/url-encoder-decoder",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/color-code-converter",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/jwt-decoder",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/text-diff-checker",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/image-cropper",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/jpg-to-webp-converter",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/png-to-jpg-converter",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/lorem-ipsum-generator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/random-number-generator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/duplicate-line-remover",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/whitespace-cleaner",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/social-media-engagement-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tiktok-engagement-rate-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/youtube-engagement-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/video-aspect-ratio-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/case-converter",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/unix-timestamp-converter",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/utm-link-builder",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/regex-tester",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/css-box-shadow-generator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/css-gradient-generator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/caption-character-counter",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/url-slug-generator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/image-resizer",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/website-status-checker",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/edit-pdf-online",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/image-steganography",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/ai-token-cost-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/px-to-rem-converter",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tiktok-shop-sample-roi-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/stan-store-vs-beacons-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/skool-vs-kajabi-fee-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/temu-local-seller-profit-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/whatnot-fee-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/background-remover",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/whisper-transcriber",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/pdf-redaction-metadata-sanitizer",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/thermal-label-barcode-studio",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tiktok-safe-zone-checker",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/instagram-reels-safe-zone-checker",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/youtube-shorts-safe-zone-checker",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/meta-ads-9x16-safe-zone-preview",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/c2pa-ai-credentials-inspector",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tiktok-reels-safe-zone-checker",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/whatsapp-chat-viewer-pdf-export",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/eu-gpsr-label-generator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/ats-resume-parser-debugger",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tailwind-v3-to-v4-converter",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/youtube-thumbnail-preview-tester",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/bulk-heic-avif-converter",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/shopify-cod-rto-profit-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/ecommerce-unit-economics-waterfall",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tiktok-gmv-max-vs-meta-ads-simulator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/wcag-apca-contrast-luminance-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/youtube-shorts-tiktok-rpm-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/pdf-bank-statement-invoice-redactor",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/google-ads-valuetrack-generator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/meta-facebook-instagram-ads",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/google-business-profile-gmb",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tiktok-ads-dynamic-macros",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/email-newsletter-klaviyo-ga4",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/4-3-to-16-9-converter",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/16-9-to-9-16-vertical-video-crop",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/16-9-resolution-table-4k-1080p-720p",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/tiktok-average-views-engagement-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/youtube-shorts-engagement-retention-calculator",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ]

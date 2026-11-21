@@ -101,34 +101,32 @@ export function buildOrganizationAndWebsiteSchema() {
       '@type': 'WebSite',
       '@id': `${SITE_ORIGIN}/#website`,
       url: `${SITE_ORIGIN}/`,
-      name: 'Swift Kit Hub',
+      name: 'SwiftKitHub',
       alternateName: BRAND_ALTERNATE_NAMES,
       publisher: {
         '@id': `${SITE_ORIGIN}/#organization`,
       },
       inLanguage: 'en-US',
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: `${SITE_ORIGIN}/tools?q={search_term_string}`,
-        },
-        'query-input': 'required name=search_term_string',
-      },
     },
   ];
 }
 
 export function buildHomeItemListSchema() {
-  const liveTools = ALL_REGISTRY_TOOLS.filter((t) => t.status === 'live');
+  const sellerTools = ALL_REGISTRY_TOOLS.filter(
+    (t) =>
+      t.status === 'live' &&
+      INDEXABLE_KEEP_SLUGS.has(t.slug) &&
+      t.slug !== '' &&
+      t.categorySlug !== 'legal'
+  );
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'SwiftKitHub Live Online Calculators & Direct Tool Links',
+    name: 'SwiftKitHub 2026 Seller Fee, Tariff & Payout Calculators',
     description:
-      'Direct canonical links to SwiftKitHub live e-commerce profit, break-even ROAS, and 2026 marketplace fee calculators.',
-    numberOfItems: liveTools.length,
-    itemListElement: liveTools.map((tool, index) => ({
+      'Direct canonical links to SwiftKitHub 2026 e-commerce seller fee, US/EU import tariff, margin, and CSV payout auditing calculators.',
+    numberOfItems: sellerTools.length,
+    itemListElement: sellerTools.map((tool, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: tool.name,
@@ -151,13 +149,12 @@ export function syncDocumentHeadForPath(currentPath: string) {
   const matchedCategory = CATEGORIES.find((c) => c.path === cleanPath);
   const matchedTool = ALL_REGISTRY_TOOLS.find((t) => t.path === cleanPath);
 
-  let title =
-    'SwiftKitHub — Free Tools for Marketers, Sellers & Builders';
+  let title = 'SwiftKitHub — 2026 Seller Fee, Tariff & Payout Calculators';
   let description =
-    '74+ calculators & converters. ROAS, TikTok Shop fees, unit converter, UTM builder, PDF tools & more. No login. No ads. Built for speed.';
+    'Compare 2026 Etsy, Shopify, TikTok Shop, Amazon FBA, Stripe, and PayPal fees alongside US $800 De Minimis and EU IOSS import tariffs. Runs locally in your browser.';
   let canonicalUrl = `${SITE_ORIGIN}${isHome ? '/' : cleanPath}`;
   let keywords =
-    'SwiftKitHub, Swift Kit Hub, free online calculators no ads, free online calculators no signup, ROAS calculator online free, ROAS calculator online free no ads, ROAS calculator online free no signup, break even ROAS calculator free, break even ROAS calculator online, target ROAS calculator, CPM calculator online free, CPC calculator online free no signup, CTR calculator online, cpm cpc ctr calculator free, meta ads profit calculator online free, facebook ads profit calculator free, facebook ROAS calculator free, meta ads CPA calculator, ecommerce profit calculator online free, ad profit calculator free no ads, TikTok Shop fee calculator 2026, Shopify fee calculator, Etsy fee calculator, Stripe fee calculator';
+    '2026 Etsy fee calculator, Shopify fee calculator, TikTok Shop fee calculator, US CBP De Minimis 800 tariff calculator, EU IOSS parcel duty calculator, Amazon FBA fee calculator, Stripe fee calculator, PayPal merchant fee calculator, payout statement CSV auditor, SwiftKitHub';
 
   const isSpecialNav = cleanPath === '/tools' || cleanPath === '/popular' || cleanPath === '/new';
   const is404 = !isHome && !isSpecialNav && !matchedRoute && !matchedCategory && !matchedTool;

@@ -5,12 +5,12 @@ export const ALL_ROUTES = [
   {
     "slug": "",
     "path": "/",
-    "title": "SwiftKitHub — Free Online Tools • Zero Ads • No Signup",
-    "metaDescription": "Access 74+ free online calculators and converters for marketers, sellers & builders. Calculate ROAS, TikTok fees, UTM links & units with zero ads or login.",
-    "h1": "Free Online Calculators. No Ads. No Signup.",
-    "subtitle": "Free, fast, and private online calculators. ROAS profit tools, CPM simulators, ecommerce fee calculators, and 74 specialized instruments — instant results, zero data collection, no ads.",
-    "targetKeyword": "Free Online Calculators No Ads No Signup",
-    "badge": "10 Specialized Suites • 74 Free Tools • Zero Ads • No Signup Required",
+    "title": "SwiftKitHub — 2026 Seller Fee, Tariff & Payout Calculators",
+    "metaDescription": "Compare 2026 Etsy, Shopify, TikTok Shop, Amazon FBA, Stripe, and PayPal fees alongside US $800 De Minimis and EU IOSS import tariffs. Runs locally in your browser.",
+    "h1": "Seller fee, tariff & payout calculators",
+    "subtitle": "Calculate exact 2026 marketplace deductions, US/EU import duties, and net profit per order locally in your browser.",
+    "targetKeyword": "E-Commerce Seller Fee & Tariff Calculators",
+    "badge": "2026 Fee & Tariff Schedules",
     "category": "core",
     "defaultInputs": {
       "price": 49.99,
