@@ -386,7 +386,7 @@ export const ImageCompressorPage: React.FC<ImageCompressorPageProps> = ({
         isHeaderHidden
           ? 'translate-y-0 opacity-100 pointer-events-auto'
           : '-translate-y-full opacity-0 pointer-events-none'
-      } bg-[var(--surface)]/95 backdrop-blur-md border-b border-[var(--line)] shadow-sm px-4 py-2.5`}
+      } bg-[var(--surface)]/95 border-b border-[var(--line)] shadow-sm px-4 py-2.5`}
     >
       <div className="flex items-center justify-between gap-3 max-w-7xl mx-auto">
         <div className="flex items-center gap-3">
@@ -777,7 +777,7 @@ export const ImageCompressorPage: React.FC<ImageCompressorPageProps> = ({
               alt="Compressed preview"
               className="absolute inset-0 w-full h-full object-contain pointer-events-none"
             />
-            <div className="absolute bottom-3 right-3 bg-slate-950/80 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm font-mono z-10">
+            <div className="absolute bottom-3 right-3 bg-slate-950/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm font-mono z-10">
               Compressed ({formatSize(activeCompareItem.compressedSize)})
             </div>
 

@@ -111,7 +111,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
   const stickyHud = (
     <div
       style={{ top: isHeaderHidden ? '0px' : 'var(--header-offset, 56px)' }}
-      className={`lg:hidden sticky z-40 w-full bg-white/95 text-slate-900 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`lg:hidden sticky z-40 w-full bg-white/95 text-slate-900 border-b border-slate-200 shadow-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isHudVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
       }`}
     >

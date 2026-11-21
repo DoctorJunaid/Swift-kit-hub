@@ -1470,7 +1470,7 @@ export const JsonFormatterValidatorPage: React.FC<JsonFormatterValidatorPageProp
   // Sticky Mobile HUD
   const stickyHud = (
     <div
-      className={`lg:hidden fixed z-40 left-0 right-0 p-3 bg-white/95 backdrop-blur-md border-b border-[var(--line)] shadow-md transition-all duration-300 ${
+      className={`lg:hidden fixed z-40 left-0 right-0 p-3 bg-white/95 border-b border-[var(--line)] shadow-md transition-all duration-300 ${
         isHeaderHidden ? 'top-0' : 'top-14'
       }`}
     >

@@ -48,7 +48,7 @@ export const OfflineBanner: React.FC = () => {
       className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] sm:max-w-md w-full animate-in fade-in slide-in-from-bottom-4 duration-300"
     >
       <div
-        className={`px-4 py-3 rounded-2xl shadow-2xl backdrop-blur-md border flex items-center justify-between gap-3 ${
+        className={`px-4 py-3 rounded-2xl shadow-2xl border flex items-center justify-between gap-3 ${
           !isOnline
             ? 'bg-[#18181B]/95 text-white border-amber-500/30 shadow-amber-950/20'
             : 'bg-emerald-950/95 text-emerald-100 border-emerald-500/30 shadow-emerald-950/20'

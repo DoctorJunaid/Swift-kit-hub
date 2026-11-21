@@ -1959,10 +1959,10 @@ function generateCalculatorStaticContent(route, allRoutes) {
   }
 
   return `
-    <div class="w-full min-h-screen bg-slate-50 relative flex flex-col text-slate-900 font-sans antialiased text-left">
+    <div class="w-full min-h-screen bg-[#F7F5FC] relative flex flex-col text-[#110E1B] font-sans antialiased text-left">
       ${getPrerenderHeader(route.path)}
 
-      <main class="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 md:py-6 pb-20 md:pb-12 flex-1 flex flex-col gap-3 md:gap-5">
+      <main class="relative z-10 w-full max-w-[1120px] mx-auto px-6 sm:px-10 py-4 md:py-6 pb-20 md:pb-12 flex-1 flex flex-col gap-3 md:gap-5">
         <!-- Title Row (Compact & Aligned: Breadcrumb + H1 on left, Actions on right) -->
         <section class="flex items-center justify-between gap-3 pb-2 sm:pb-3 border-b border-slate-200">
           <div class="min-w-0">
@@ -3613,14 +3613,14 @@ function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
   const siblingTools = (parentCat ? parentCat.tools : [])
     .filter((t) => t.slug !== route.slug && t.status === "live");
   const relatedTools = siblingTools.length > 0
-    ? siblingTools.slice(0, 6)
-    : allRoutes.filter((r) => r.slug !== route.slug && r.categorySlug === progConfig.categorySlug).slice(0, 6);
+    ? siblingTools.filter((t) => INDEXABLE_KEEP_SLUGS.has(t.slug)).slice(0, 6)
+    : allRoutes.filter((r) => r.slug !== route.slug && r.categorySlug === progConfig.categorySlug && INDEXABLE_KEEP_SLUGS.has(r.slug)).slice(0, 6);
 
   return `
-    <div class="w-full min-h-screen bg-[#FAFAF9] text-stone-900 font-sans antialiased flex flex-col">
+    <div class="w-full min-h-screen bg-[#F7F5FC] text-[#110E1B] font-sans antialiased flex flex-col">
       ${getPrerenderHeader(route.path)}
 
-      <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1 flex flex-col gap-6">
+      <main class="w-full max-w-[1120px] mx-auto px-6 sm:px-10 py-6 flex-1 flex flex-col gap-6">
         <!-- Breadcrumbs -->
         <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-stone-500">
           <a href="/" class="hover:text-stone-900 transition-colors">Home</a>

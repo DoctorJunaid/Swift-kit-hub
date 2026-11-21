@@ -639,7 +639,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
       {/* Mobile Sticky HUD */}
       <div
         style={{ top: isHeaderHidden ? '0px' : 'var(--header-offset, 56px)' }}
-        className={`lg:hidden sticky z-40 w-full bg-[#111113]/95 text-white backdrop-blur-md border-b border-white/10 shadow-lg transition-all duration-300 ${
+        className={`lg:hidden sticky z-40 w-full bg-[#111113]/95 text-white border-b border-white/10 shadow-lg transition-all duration-300 ${
           isHudVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
         }`}
       >

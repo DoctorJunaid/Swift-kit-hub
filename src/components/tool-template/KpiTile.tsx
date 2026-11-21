@@ -139,8 +139,8 @@ export const KpiTile: React.FC<KpiTileProps> = ({
 
       {/* Floating Formula Tooltip on hover/tap */}
       {showTooltip && (
-        <div className="absolute left-0 bottom-full mb-2 w-64 p-3 rounded-[16px] bg-[#111113] text-white text-[11px] shadow-2xl z-30 pointer-events-none animate-in fade-in zoom-in-95 duration-100 border border-white/10">
-          <div className="font-mono text-[9px] text-[#FFC21A] font-bold uppercase tracking-wider mb-0.5">
+        <div className="absolute left-0 bottom-full mb-2 w-64 p-3 rounded-[16px] bg-[#110C1D] text-white text-[11px] shadow-2xl z-30 pointer-events-none animate-in fade-in zoom-in-95 duration-100 border border-white/10">
+          <div className="font-mono text-[9px] text-[#C4B5FD] font-bold uppercase tracking-wider mb-0.5">
             Deterministic Formula
           </div>
           <div className="font-mono text-white/95 font-bold leading-snug">{displayFormula}</div>

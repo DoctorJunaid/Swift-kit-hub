@@ -455,7 +455,7 @@ export const SignPdfPage: React.FC<SignPdfPageProps> = ({
         isHeaderHidden
           ? 'translate-y-0 opacity-100 pointer-events-auto'
           : '-translate-y-full opacity-0 pointer-events-none'
-      } bg-[var(--surface)]/95 backdrop-blur-md border-b border-[var(--line)] shadow-sm px-4 py-2.5`}
+      } bg-[var(--surface)]/95 border-b border-[var(--line)] shadow-sm px-4 py-2.5`}
     >
       <div className="flex items-center justify-between gap-3 max-w-7xl mx-auto">
         <div className="flex items-center gap-3">

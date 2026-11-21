@@ -110,15 +110,15 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
     <div className={`w-full min-h-screen relative flex flex-col font-sans antialiased text-left ${
       isDark
         ? 'bg-[#12131D] text-slate-100 selection:bg-purple-500/30'
-        : 'bg-[#FAFAF9] text-stone-900 selection:bg-stone-200'
+        : 'bg-[#F7F5FC] text-[#110E1B] selection:bg-[#6929EC]/15'
     }`}>
       {/* Sticky Mobile HUD */}
       {stickyHud}
 
-      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-3.5 pb-16 md:pb-10 flex-1 flex flex-col gap-2.5 md:gap-4">
+      <div className="relative z-10 w-full max-w-[1120px] mx-auto px-6 sm:px-10 py-4 md:py-6 pb-16 md:pb-12 flex-1 flex flex-col gap-3 md:gap-5">
         {/* Title Row (Compact & Aligned: Breadcrumb + H1 on left, Actions on right) */}
         <section className={`flex items-center justify-between gap-3 pb-2 border-b ${
-          isDark ? 'border-white/10' : 'border-stone-200/80'
+          isDark ? 'border-white/10' : 'border-[#110E1B]/[0.08]'
         }`}>
           <div className="min-w-0">
             <Breadcrumbs
@@ -126,11 +126,11 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                 { label: 'Seller Calculators', path: '/' },
                 { label: toolDisplayName },
               ]}
-              className={`text-[11px] mb-0.5 truncate ${isDark ? 'text-stone-400' : 'text-stone-400'}`}
+              className={`text-[11px] mb-0.5 truncate ${isDark ? 'text-stone-400' : 'text-[#86829A]'}`}
             />
 
-            <h1 className={`font-sans font-bold text-xl sm:text-2xl tracking-[-0.02em] leading-tight truncate ${
-              isDark ? 'text-white' : 'text-stone-900'
+            <h1 className={`font-display font-medium text-2xl sm:text-[28px] tracking-[-0.03em] leading-tight truncate ${
+              isDark ? 'text-white' : 'text-[#110E1B]'
             }`}>
               {toolDisplayName}
               <span className="sr-only">: {safeRoute.h1 || toolDisplayName}</span>
@@ -143,16 +143,16 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
 
             {/* Mode Toggle (Segmented Control matching Home) */}
             {showModeToggle && Boolean(onModeChange) && (
-              <div className={`hidden sm:inline-flex p-0.5 rounded-lg border font-sans text-xs font-semibold gap-0.5 ${
-                isDark ? 'bg-white/10 border-white/10 text-white' : 'bg-stone-100 border-stone-200/80'
+              <div className={`hidden sm:inline-flex p-1 rounded-full border text-xs font-medium gap-1 ${
+                isDark ? 'bg-white/10 border-white/10 text-white' : 'bg-white border-[#110E1B]/[0.08] shadow-xs'
               }`}>
                 <button
                   type="button"
                   onClick={() => onModeChange?.('unit-order')}
-                  className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
                     mode === 'unit-order'
-                      ? isDark ? 'bg-white text-stone-900 shadow-2xs' : 'bg-stone-900 text-white shadow-2xs'
-                      : isDark ? 'text-stone-300 hover:text-white' : 'text-stone-600 hover:text-stone-900'
+                      ? 'bg-[#6929EC] text-white shadow-2xs font-semibold'
+                      : 'text-[#5E5B70] hover:text-[#110E1B]'
                   }`}
                 >
                   {modeLabels.unit}
@@ -160,10 +160,10 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                 <button
                   type="button"
                   onClick={() => onModeChange?.('total-campaign')}
-                  className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
                     mode === 'total-campaign'
-                      ? isDark ? 'bg-white text-stone-900 shadow-2xs' : 'bg-stone-900 text-white shadow-2xs'
-                      : isDark ? 'text-stone-300 hover:text-white' : 'text-stone-600 hover:text-stone-900'
+                      ? 'bg-[#6929EC] text-white shadow-2xs font-semibold'
+                      : 'text-[#5E5B70] hover:text-[#110E1B]'
                   }`}
                 >
                   {modeLabels.campaign}
@@ -176,56 +176,40 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <button
                 type="button"
                 onClick={onReset}
-                className={`inline-flex items-center gap-1 font-sans text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-2xs transition-all cursor-pointer border ${
-                  isDark
-                    ? 'bg-white/10 text-stone-200 hover:bg-white/15 border-white/10'
-                    : 'bg-white text-stone-700 border-stone-200/90 hover:bg-stone-50'
-                }`}
+                className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full shadow-2xs transition-colors cursor-pointer border bg-white text-[#3F3B52] border-[#110E1B]/[0.08] hover:bg-[#F7F5FC] hover:text-[#110E1B]"
                 title="Reset to defaults"
               >
-                <RotateCcw className="w-3.5 h-3.5 opacity-70" />
+                <RotateCcw className="w-3.5 h-3.5 text-[#86829A]" />
                 <span>Reset</span>
               </button>
 
               <button
                 type="button"
                 onClick={onShare}
-                className={`inline-flex items-center gap-1 font-sans text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-2xs transition-all cursor-pointer border ${
-                  isDark
-                    ? 'bg-white/10 text-stone-200 hover:bg-white/15 border-white/10'
-                    : 'bg-white text-stone-700 border-stone-200/90 hover:bg-stone-50'
-                }`}
+                className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full shadow-2xs transition-colors cursor-pointer border bg-white text-[#3F3B52] border-[#110E1B]/[0.08] hover:bg-[#F7F5FC] hover:text-[#110E1B]"
                 title="Copy shareable scenario link"
               >
-                {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5 opacity-70" />}
+                {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5 text-[#86829A]" />}
                 <span>{copiedLink ? 'Copied' : 'Share'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => window.print()}
-                className={`inline-flex items-center gap-1 font-sans text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-2xs transition-all cursor-pointer border ${
-                  isDark
-                    ? 'bg-white/10 text-stone-200 hover:bg-white/15 border-white/10'
-                    : 'bg-white text-stone-700 border-stone-200/90 hover:bg-stone-50'
-                }`}
+                className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full shadow-2xs transition-colors cursor-pointer border bg-white text-[#3F3B52] border-[#110E1B]/[0.08] hover:bg-[#F7F5FC] hover:text-[#110E1B]"
                 title="Print or Save PDF Report"
               >
-                <Printer className="w-3.5 h-3.5 opacity-70" />
+                <Printer className="w-3.5 h-3.5 text-[#86829A]" />
                 <span>Print</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsEmbedOpen(true)}
-                className={`inline-flex items-center gap-1 font-sans text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-2xs transition-all cursor-pointer border ${
-                  isDark
-                    ? 'bg-white/10 text-stone-200 hover:bg-white/15 border-white/10'
-                    : 'bg-white text-stone-700 border-stone-200/90 hover:bg-stone-50'
-                }`}
+                className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full shadow-2xs transition-colors cursor-pointer border bg-white text-[#3F3B52] border-[#110E1B]/[0.08] hover:bg-[#F7F5FC] hover:text-[#110E1B]"
                 title="Embed calculator widget on your blog or website"
               >
-                <Code2 className="w-3.5 h-3.5 opacity-70" />
+                <Code2 className="w-3.5 h-3.5 text-[#86829A]" />
                 <span>Embed</span>
               </button>
             </div>
@@ -295,14 +279,14 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
 
         {/* Mobile Full-Width Segmented Mode Switcher */}
         {showModeToggle && Boolean(onModeChange) && (
-          <div className="sm:hidden w-full p-1 rounded-[14px] bg-white border border-[var(--line)] flex font-mono text-xs font-bold gap-1">
+          <div className="sm:hidden w-full p-1 rounded-full bg-white border border-[#110E1B]/[0.08] flex text-xs font-medium gap-1 shadow-xs">
             <button
               type="button"
               onClick={() => onModeChange?.('unit-order')}
-              className={`flex-1 py-2 rounded-[10px] transition-all cursor-pointer text-center ${
+              className={`flex-1 py-1.5 rounded-full transition-colors cursor-pointer text-center ${
                 mode === 'unit-order'
-                  ? 'bg-[#111113] text-[#FFC21A]'
-                  : 'text-[var(--ink-2)]'
+                  ? 'bg-[#6929EC] text-white font-semibold shadow-2xs'
+                  : 'text-[#5E5B70]'
               }`}
             >
               {modeLabels.unit}
@@ -310,10 +294,10 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
             <button
               type="button"
               onClick={() => onModeChange?.('total-campaign')}
-              className={`flex-1 py-2 rounded-[10px] transition-all cursor-pointer text-center ${
+              className={`flex-1 py-1.5 rounded-full transition-colors cursor-pointer text-center ${
                 mode === 'total-campaign'
-                  ? 'bg-[#111113] text-[#FFC21A]'
-                  : 'text-[var(--ink-2)]'
+                  ? 'bg-[#6929EC] text-white font-semibold shadow-2xs'
+                  : 'text-[#5E5B70]'
               }`}
             >
               {modeLabels.campaign}

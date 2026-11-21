@@ -37,7 +37,7 @@ export const ScorecardGrid: React.FC<ScorecardGridProps> = ({ outputs, currencyS
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
       {/* 1. Net Profit Per Order */}
-      <div className="bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 border border-slate-800 text-white flex flex-col justify-between">
+      <div className="bg-slate-900/60 rounded-xl p-4 border border-slate-800 text-white flex flex-col justify-between">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
             Net Profit
@@ -61,7 +61,7 @@ export const ScorecardGrid: React.FC<ScorecardGridProps> = ({ outputs, currencyS
       </div>
 
       {/* 2. Break-Even ROAS */}
-      <div className="bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 border border-slate-800 text-white flex flex-col justify-between">
+      <div className="bg-slate-900/60 rounded-xl p-4 border border-slate-800 text-white flex flex-col justify-between">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
             Break-Even ROAS
@@ -88,7 +88,7 @@ export const ScorecardGrid: React.FC<ScorecardGridProps> = ({ outputs, currencyS
       </div>
 
       {/* 3. Max Allowable CPA */}
-      <div className="bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 border border-slate-800 text-white flex flex-col justify-between">
+      <div className="bg-slate-900/60 rounded-xl p-4 border border-slate-800 text-white flex flex-col justify-between">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
             Max Ad CPA Floor
@@ -113,7 +113,7 @@ export const ScorecardGrid: React.FC<ScorecardGridProps> = ({ outputs, currencyS
       </div>
 
       {/* 4. Total Platform Fees */}
-      <div className="bg-slate-900/60 backdrop-blur-sm rounded-xl p-4 border border-slate-800 text-white flex flex-col justify-between">
+      <div className="bg-slate-900/60 rounded-xl p-4 border border-slate-800 text-white flex flex-col justify-between">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
             Effective Platform Cut

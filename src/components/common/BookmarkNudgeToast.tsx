@@ -42,7 +42,7 @@ export const BookmarkNudgeToast: React.FC = () => {
   return (
     <aside
       aria-label="Bookmark reminder"
-      className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 max-w-sm w-[calc(100vw-32px)] sm:w-auto p-3 sm:p-3.5 rounded-xl bg-stone-900/95 backdrop-blur-md text-stone-100 shadow-xl border border-stone-700/80 animate-in fade-in slide-in-from-bottom-4 duration-300 text-left"
+      className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 max-w-sm w-[calc(100vw-32px)] sm:w-auto p-3 sm:p-3.5 rounded-xl bg-stone-900/95 text-stone-100 shadow-xl border border-stone-700/80 animate-in fade-in slide-in-from-bottom-4 duration-300 text-left"
     >
       <div className="flex items-start gap-2.5">
         <div className="w-7 h-7 rounded-lg bg-stone-800 text-stone-200 border border-stone-700 flex items-center justify-center shrink-0 font-medium shadow-2xs">

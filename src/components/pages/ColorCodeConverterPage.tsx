@@ -820,7 +820,7 @@ const Color brandColor = Color(0x${Math.round(a * 255).toString(16).padStart(2, 
     <div
       className={`fixed top-0 left-0 right-0 z-40 transition-transform duration-300 ${
         isHeaderHidden ? '-translate-y-full' : 'translate-y-0'
-      } bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-[var(--line)] shadow-sm`}
+      } bg-white/95 dark:bg-slate-900/95 border-b border-[var(--line)] shadow-sm`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -950,7 +950,7 @@ const Color brandColor = Color(0x${Math.round(a * 255).toString(16).padStart(2, 
           />
 
           {/* Overlay Bar inside preview */}
-          <div className="relative z-10 flex items-center justify-between bg-black/40 backdrop-blur-md px-3 py-2 rounded-xl text-white">
+          <div className="relative z-10 flex items-center justify-between bg-black/40 px-3 py-2 rounded-xl text-white">
             <div className="flex items-center gap-2">
               <span className="font-mono font-bold text-sm tracking-wider">{hex6}</span>
               {rgba.a < 1 && (

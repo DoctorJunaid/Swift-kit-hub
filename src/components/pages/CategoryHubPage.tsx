@@ -1420,7 +1420,7 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
                   href={tool.path}
                   className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[28px] sm:rounded-[32px] ${theme.bg} border ${theme.border} ${theme.hoverBorder} min-h-[440px] sm:min-h-[460px] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_36px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 transition-all duration-300 group overflow-hidden text-left cursor-pointer no-underline block`}
                 >
-                  <div className={`absolute -top-14 -right-14 w-44 h-44 rounded-full ${theme.glow} blur-2xl pointer-events-none`} />
+                  <div className={`absolute -top-14 -right-14 w-44 h-44 rounded-full ${theme.glow} pointer-events-none opacity-30`} />
                   <div className="relative z-10">
                     <div className="flex items-center justify-between mb-3.5">
                       <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${theme.badgeBg}`}>
@@ -1482,7 +1482,7 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({ category }) =>
                   key={tool.id}
                   className={`relative flex flex-col justify-between p-7 sm:p-8 rounded-[28px] sm:rounded-[32px] ${theme.bg} border ${theme.border} min-h-[440px] sm:min-h-[460px] shadow-sm opacity-90 overflow-hidden text-left cursor-default select-none block`}
                 >
-                  <div className={`absolute -top-14 -right-14 w-44 h-44 rounded-full ${theme.glow} blur-2xl pointer-events-none`} />
+                  <div className={`absolute -top-14 -right-14 w-44 h-44 rounded-full ${theme.glow} pointer-events-none opacity-30`} />
                   <div className="relative z-10">
                     <div className="flex items-center justify-between mb-3.5">
                       <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${theme.badgeBg}`}>

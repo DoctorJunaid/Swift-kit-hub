@@ -501,7 +501,7 @@ export const SafeZoneCheckerPage: React.FC<SafeZoneCheckerPageProps> = ({
 
                         {/* Bottom Sponsored CTA */}
                         <div className="w-full pb-3 space-y-2">
-                          <div className="bg-white/10 backdrop-blur-md p-2.5 rounded-xl border border-white/20 text-xs">
+                          <div className="bg-white/10 p-2.5 rounded-xl border border-white/20 text-xs">
                             <div className="font-bold">Limited Time: 25% Off Summer Collection</div>
                             <div className="text-[10px] opacity-80">directbrand.com</div>
                           </div>

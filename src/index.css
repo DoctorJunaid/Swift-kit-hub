@@ -241,7 +241,7 @@
   overflow: hidden;
   background-color: var(--yellow);
   color: var(--yellow-ink);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px rgba(255, 194, 26, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px rgba(105, 41, 236, 0.25);
   transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo), color 0.35s var(--ease-in-out-quart);
 }
 
@@ -272,13 +272,13 @@
   z-index: 1;
 }
 
-/* Magnetic / Expanding Light Fill Button (for Yellow CTA Section) */
+/* Magnetic / Expanding Light Fill Button (for Dark/Violet CTA Section) */
 .btn-swift-dark {
   position: relative;
   overflow: hidden;
-  background-color: #14120A;
+  background-color: #110C1D;
   color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(20, 18, 10, 0.18);
+  box-shadow: 0 4px 14px rgba(17, 12, 29, 0.18);
   transition: box-shadow 0.25s var(--ease-out-expo), color 0.35s var(--ease-in-out-quart);
 }
 
@@ -300,8 +300,8 @@
 }
 
 .btn-swift-dark:hover {
-  color: #14120A;
-  box-shadow: 0 10px 26px rgba(20, 18, 10, 0.22);
+  color: #110C1D;
+  box-shadow: 0 10px 26px rgba(17, 12, 29, 0.22);
 }
 
 .btn-swift-dark > * {

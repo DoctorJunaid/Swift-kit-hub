@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { ALL_REGISTRY_TOOLS, getSiloedRelatedTools, RegistryTool } from '../../lib/tools-registry';
 import { OFFICIAL_SOURCES } from '../../config/officialSources';
+import { INDEXABLE_KEEP_SLUGS } from '../../config/indexableSlugs';
 
 export interface BentoCardItem {
   id?: string;
@@ -43,55 +44,45 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
 
   // If custom cards are passed directly (e.g. specialized media or audio studio tools)
   if (cards && cards.length > 0) {
-    const PASTEL_ACCENTS = [
-      { bg: 'bg-[#FEFCE8]', border: 'border-[#FEF08A]', tag: 'bg-[#FEF9C3] text-[#854D0E] border-[#FEF08A]' },
-      { bg: 'bg-[#FFF7ED]', border: 'border-[#FED7AA]', tag: 'bg-[#FFEDD5] text-[#9A3412] border-[#FED7AA]' },
-      { bg: 'bg-[#FFF1F2]', border: 'border-[#FECDD3]', tag: 'bg-[#FFE4E6] text-[#9F1239] border-[#FECDD3]' },
-      { bg: 'bg-[#F0F9FF]', border: 'border-[#BAE6FD]', tag: 'bg-[#E0F2FE] text-[#075985] border-[#BAE6FD]' },
-    ];
-
     return (
-      <div className="w-full mt-10 pt-8 border-t border-slate-200/80 space-y-6 text-left">
+      <div className="w-full mt-10 pt-8 border-t border-[#110E1B]/[0.08] space-y-6 text-left">
         {badge && (
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-mono text-[11px] font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F1FF] text-[#6929EC] font-mono text-[11px] font-bold uppercase tracking-wider">
             {badge}
           </div>
         )}
         {title && (
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#110E1B] tracking-tight font-display">
             {title}
           </h2>
         )}
         {subtitle && (
-          <p className="text-sm text-slate-600 leading-relaxed max-w-3xl">
+          <p className="text-sm text-[#5E5B70] leading-relaxed max-w-3xl">
             {subtitle}
           </p>
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-          {cards.map((card, idx) => {
-            const p = PASTEL_ACCENTS[idx % PASTEL_ACCENTS.length];
-            return (
-              <div
-                key={idx}
-                className={`p-5 rounded-[22px] ${p.bg} border ${p.border} shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between`}
-              >
-                <div>
-                  {(card.tag || card.badge) && (
-                    <span className={`inline-flex px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider mb-2.5 border ${p.tag}`}>
-                      {card.tag || card.badge}
-                    </span>
-                  )}
-                  <h3 className="font-display font-bold text-base text-slate-900 mb-1.5">
-                    {card.title}
-                  </h3>
-                  <p className="font-sans text-xs text-slate-600 leading-relaxed">
-                    {card.content || card.description}
-                  </p>
-                </div>
+          {cards.map((card, idx) => (
+            <div
+              key={idx}
+              className="p-5 rounded-[20px] bg-white border border-[#110E1B]/[0.08] shadow-[0_2px_8px_rgba(17,14,27,0.03)] hover:shadow-[0_8px_24px_rgba(17,14,27,0.06)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
+            >
+              <div>
+                {(card.tag || card.badge) && (
+                  <span className="inline-flex px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold uppercase tracking-wider mb-2.5 bg-[#F4F1FF] text-[#6929EC]">
+                    {card.tag || card.badge}
+                  </span>
+                )}
+                <h3 className="font-display font-medium text-base text-[#110E1B] mb-1.5">
+                  {card.title}
+                </h3>
+                <p className="font-sans text-xs text-[#5E5B70] leading-relaxed">
+                  {card.content || card.description}
+                </p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     );
@@ -116,13 +107,13 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
   const siblingTools: RegistryTool[] = currentTool
     ? getSiloedRelatedTools(currentTool, 6)
     : ALL_REGISTRY_TOOLS.filter(
-        (t) => t.categorySlug === categorySlug && t.slug !== route.slug && t.status === 'live'
+        (t) => t.categorySlug === categorySlug && t.slug !== route.slug && t.status === 'live' && INDEXABLE_KEEP_SLUGS.has(t.slug)
       ).slice(0, 6);
 
   const sourceRecord = OFFICIAL_SOURCES[route.slug];
 
   return (
-    <div className="w-full mt-10 pt-8 border-t border-stone-200/80 space-y-8 text-left text-stone-800">
+    <div className="w-full mt-10 pt-8 border-t border-[#110E1B]/[0.08] space-y-8 text-left text-[#110E1B]">
       {sourceRecord && (
         <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -313,10 +304,10 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
                 <a
                   key={tool.slug}
                   href={tool.path}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white hover:bg-stone-100 text-stone-700 hover:text-stone-950 border border-stone-200/80 text-xs transition-colors shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[#F4F1FF] text-[#110E1B] hover:text-[#6929EC] border border-[#110E1B]/[0.08] text-xs transition-colors shadow-2xs font-medium"
                 >
                   <span>{tool.name}</span>
-                  <ArrowRight className="w-3 h-3 text-stone-400" />
+                  <ArrowRight className="w-3 h-3 text-[#86829A]" />
                 </a>
               ))}
             </div>

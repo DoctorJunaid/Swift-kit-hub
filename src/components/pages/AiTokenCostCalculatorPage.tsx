@@ -387,7 +387,7 @@ export const AiTokenCostCalculatorPage: React.FC<AiTokenCostCalculatorPageProps>
 
           {/* Friendly Stat Tiles — Light Mode */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-4 pt-4 border-t border-purple-100">
-            <div className="rounded-2xl bg-white/90 backdrop-blur-md p-3 border border-purple-100/90 shadow-2xs text-center">
+            <div className="rounded-2xl bg-white/90 p-3 border border-purple-100/90 shadow-2xs text-center">
               <div className="text-xl sm:text-2xl font-bold font-mono text-stone-900">
                 {(monthlyTotalPrompts / 1000).toFixed(0)}k
               </div>
@@ -396,7 +396,7 @@ export const AiTokenCostCalculatorPage: React.FC<AiTokenCostCalculatorPageProps>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white/90 backdrop-blur-md p-3 border border-purple-100/90 shadow-2xs text-center">
+            <div className="rounded-2xl bg-white/90 p-3 border border-purple-100/90 shadow-2xs text-center">
               <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-700">
                 {currencySymbol}{cheapestModel.totalMonthlyCost.toFixed(2)}
               </div>
@@ -405,7 +405,7 @@ export const AiTokenCostCalculatorPage: React.FC<AiTokenCostCalculatorPageProps>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white/90 backdrop-blur-md p-3 border border-purple-100/90 shadow-2xs text-center">
+            <div className="rounded-2xl bg-white/90 p-3 border border-purple-100/90 shadow-2xs text-center">
               <div className="text-xl sm:text-2xl font-bold font-mono text-purple-700">
                 {percentSavingsVsGpt4o}%
               </div>
@@ -414,7 +414,7 @@ export const AiTokenCostCalculatorPage: React.FC<AiTokenCostCalculatorPageProps>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white/90 backdrop-blur-md p-3 border border-purple-100/90 shadow-2xs flex flex-col items-center justify-center gap-1.5">
+            <div className="rounded-2xl bg-white/90 p-3 border border-purple-100/90 shadow-2xs flex flex-col items-center justify-center gap-1.5">
               <button
                 type="button"
                 onClick={handleCopySummary}

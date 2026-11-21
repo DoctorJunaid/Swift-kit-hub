@@ -60,11 +60,11 @@
   --line-strong:   #DDD6F3;
 
   /* Brand Accent (Electric Violet + Supporting Status) */
-  --yellow:        #FFC21A;
-  --yellow-hover:  #FFB300;
-  --yellow-ink:    #14120A;
-  --yellow-soft:   #FFF4CF;
-  --yellow-line:   #F5D77A;
+  --yellow:        #6929EC;
+  --yellow-hover:  #5B1FD6;
+  --yellow-ink:    #FFFFFF;
+  --yellow-soft:   #F4F1FF;
+  --yellow-line:   #DDD6F3;
 
   /* Status */
   --live:          #12B76A;
@@ -81,9 +81,9 @@
   --brand-ink:     #FFFFFF;
 
   /* Dark Chrome (Header, Footer, Sandbox) */
-  --chrome:        #111113;
-  --chrome-2:      #1B1B1F;
-  --chrome-ink:    #F3F2EE;
+  --chrome:        #110C1D;
+  --chrome-2:      #1B1528;
+  --chrome-ink:    #F7F5FC;
   --chrome-line:   rgba(255, 255, 255, 0.10);
 
   /* Shadows (Crisp & Subtle Elevation for Pure White UI) */

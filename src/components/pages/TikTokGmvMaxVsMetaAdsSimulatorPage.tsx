@@ -213,7 +213,7 @@ export const TikTokGmvMaxVsMetaAdsSimulatorPage: React.FC<{
     >
       <div className="space-y-8">
         {/* Presets */}
-        <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm p-4 rounded-[24px] border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div className="bg-white/80 dark:bg-slate-900/80 p-4 rounded-[24px] border border-slate-200/80 dark:border-slate-800 shadow-sm">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 block">
             1-Click Industry Benchmark Scenarios
           </span>

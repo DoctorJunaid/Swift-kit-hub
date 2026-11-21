@@ -99,25 +99,25 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
 
   return (
     <main
-      className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 w-full"
+      className="max-w-[1120px] mx-auto px-6 sm:px-10 py-12 sm:py-16 w-full text-left text-[#110E1B]"
       role="main"
       aria-labelledby="not-found-heading"
     >
       <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-700 border border-amber-500/20 mb-4">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4F1FF] text-[#6929EC] border border-[#DDD6F3] mb-4">
           <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Error 404 • Resource Not Found</span>
         </div>
 
         <h1
           id="not-found-heading"
-          className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 mb-4"
+          className="text-4xl sm:text-5xl font-display font-medium tracking-tight text-[#110E1B] mb-4"
         >
           404: Page Not Found
         </h1>
 
-        <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-8">
-          The tool or resource you are looking for does not exist, was renamed, or has moved. SwiftKitHub offers 72 client-side calculators and utilities running 100% in your browser.
+        <p className="text-[#5E5B70] text-base sm:text-lg leading-relaxed mb-8">
+          The tool or resource you are looking for does not exist, was renamed, or has moved. SwiftKitHub offers verified client-side seller calculators running 100% in your browser.
         </p>
 
         {/* Integrated Search / Command Palette Box */}
@@ -127,44 +127,44 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
           role="search"
           aria-label="Search tools from 404 page"
         >
-          <Search className="w-5 h-5 text-slate-400 absolute left-4 pointer-events-none" aria-hidden="true" />
+          <Search className="w-5 h-5 text-[#86829A] absolute left-4 pointer-events-none" aria-hidden="true" />
           <input
             type="search"
             value={searchFilter}
             onChange={(e) => setSearchFilter(e.target.value)}
-            placeholder="Search 74 tools (e.g., ROAS, Margin, PDF, QR)..."
-            aria-label="Search all 74 tools"
-            className="w-full pl-11 pr-28 py-3.5 bg-white border border-slate-300 rounded-2xl text-sm text-slate-900 placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FFC21A] focus:border-transparent transition-all"
+            placeholder="Search tools (e.g., ROAS, Margin, De Minimis)..."
+            aria-label="Search all tools"
+            className="w-full pl-11 pr-28 py-3.5 bg-white border border-[#110E1B]/[0.10] rounded-2xl text-sm text-[#110E1B] placeholder:text-[#86829A] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#6929EC]/15 focus:border-[#6929EC] transition-colors"
           />
           <button
             type="submit"
-            className="absolute right-2 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+            className="absolute right-2 px-3.5 py-2 bg-[#6929EC] hover:bg-[#5B1FD6] text-white rounded-xl text-xs font-medium shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
           >
             <span>Search</span>
-            <span className="hidden sm:inline text-slate-400 text-[10px]">⌘K</span>
+            <span className="hidden sm:inline text-white/70 text-[10px]">⌘K</span>
           </button>
         </form>
 
         <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
           <a
             href="/"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#110E1B]/[0.08] hover:bg-[#F7F5FC] text-[#110E1B] font-medium transition-colors shadow-2xs"
           >
             <Home className="w-4 h-4" aria-hidden="true" />
             <span>Go to Homepage</span>
           </a>
           <a
-            href="/tools"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFC21A] hover:bg-[#E5AE17] text-slate-950 font-bold transition-colors shadow-sm"
+            href="/#calculators"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#6929EC] hover:bg-[#5B1FD6] text-white font-medium transition-colors shadow-sm"
           >
             <Compass className="w-4 h-4" aria-hidden="true" />
-            <span>Explore All 74 Tools</span>
+            <span>Explore All Calculators</span>
           </a>
           {onOpenCategorySheet && (
             <button
               type="button"
               onClick={() => onOpenCategorySheet(null)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#110E1B]/[0.08] hover:bg-[#F7F5FC] text-[#5E5B70] font-medium transition-colors cursor-pointer"
             >
               <Layers className="w-4 h-4" aria-hidden="true" />
               <span>Browse Categories</span>
@@ -174,19 +174,19 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
       </div>
 
       {/* Popular Tools Section */}
-      <section aria-labelledby="popular-tools-heading" className="mt-8 pt-8 border-t border-slate-200">
+      <section aria-labelledby="popular-tools-heading" className="mt-8 pt-8 border-t border-[#110E1B]/[0.08]">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2">
-            <Wrench className="w-5 h-5 text-slate-700" aria-hidden="true" />
-            <h2 id="popular-tools-heading" className="text-lg sm:text-xl font-bold text-slate-900">
-              Popular Calculators & Tools
+            <Wrench className="w-5 h-5 text-[#6929EC]" aria-hidden="true" />
+            <h2 id="popular-tools-heading" className="text-lg sm:text-xl font-display font-medium text-[#110E1B]">
+              Popular Calculators &amp; Tools
             </h2>
           </div>
           <a
-            href="/tools"
-            className="text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1 group"
+            href="/#calculators"
+            className="text-xs sm:text-sm font-medium text-[#6929EC] hover:text-[#5B1FD6] flex items-center gap-1 group transition-colors"
           >
-            <span>View all 72</span>
+            <span>View all</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
         </div>
@@ -196,26 +196,26 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
             <a
               key={tool.path}
               href={tool.path}
-              className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all flex flex-col justify-between group"
+              className="p-4 rounded-[20px] bg-white border border-[#110E1B]/[0.08] hover:border-[#6929EC] hover:shadow-[0_8px_24px_rgba(17,14,27,0.06)] hover:-translate-y-0.5 transition-all flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
+                  <span className="text-[11px] font-semibold text-[#86829A] uppercase tracking-wider">
                     {tool.category}
                   </span>
-                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#F4F1FF] text-[#6929EC]">
                     {tool.badge}
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-slate-900 group-hover:text-slate-800 mb-1.5 transition-colors">
+                <h3 className="text-sm font-display font-medium text-[#110E1B] group-hover:text-[#6929EC] mb-1.5 transition-colors">
                   {tool.name}
                 </h3>
-                <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-[#5E5B70] line-clamp-2 leading-relaxed">
                   {tool.description}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-700 group-hover:text-slate-900">
+              <div className="mt-4 pt-3 border-t border-[#110E1B]/[0.06] flex items-center justify-between text-xs font-medium text-[#110E1B] group-hover:text-[#6929EC] transition-colors">
                 <span>Launch Tool</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </div>

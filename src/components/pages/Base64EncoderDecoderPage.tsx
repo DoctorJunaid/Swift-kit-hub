@@ -650,7 +650,7 @@ export const Base64EncoderDecoderPage: React.FC<Base64EncoderDecoderPageProps> =
           {inputText && (
             <button
               onClick={() => setInputText('')}
-              className="absolute top-3 right-3 p-1.5 bg-white/80 backdrop-blur-xs hover:bg-rose-50 text-[var(--ink-3)] hover:text-rose-600 rounded-md border border-[var(--line)] shadow-xs transition-colors cursor-pointer"
+              className="absolute top-3 right-3 p-1.5 bg-white/80 hover:bg-rose-50 text-[var(--ink-3)] hover:text-rose-600 rounded-md border border-[var(--line)] shadow-xs transition-colors cursor-pointer"
               title="Clear input"
             >
               <Trash2 className="w-3.5 h-3.5" />

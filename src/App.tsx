@@ -1022,7 +1022,7 @@ export const App: React.FC = () => {
           <UniversalCalculator route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : (
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12">
+        <main className="flex-1 max-w-[1120px] w-full mx-auto px-6 sm:px-10 pt-6 pb-12">
           {matchedCategory ? (
             <CategoryHubPage category={matchedCategory} />
           ) : comingSoonMatch ? (

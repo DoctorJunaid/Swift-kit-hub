@@ -11,14 +11,14 @@ import {
   formatMultiplier,
 } from '../../utils/calculatorMath';
 import {
-  TikTokIcon,
-  ShopifyIcon,
-  EtsyIcon,
-  StripeIcon,
-  GumroadIcon,
-  LemonSqueezyIcon,
-  PayPalIcon,
-} from '../brand/PlatformLogos';
+  AmazonLogo,
+  EtsyLogo,
+  LemonSqueezyLogo,
+  PayPalLogo,
+  ShopifyLogo,
+  StripeLogo,
+  TikTokLogo,
+} from '../common/BrandIcons';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { NumberField } from '../tool-template/NumberField';
 import { KpiTile } from '../tool-template/KpiTile';
@@ -423,7 +423,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
       {
         id: 'shopify_us',
         name: 'Shopify',
-        logo: <ShopifyIcon className="w-5 h-5 text-emerald-600" />,
+        logo: <ShopifyLogo className="w-5 h-5 shrink-0" />,
         rateDisplay: '2.9% + $0.30',
         fee: inputs.price * 0.029 + 0.3,
         net: inputs.price - (inputs.price * 0.029 + 0.3) - landedTotal - inputs.adSpendCpa,
@@ -432,7 +432,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
       {
         id: 'tiktok_us',
         name: 'TikTok Shop US',
-        logo: <TikTokIcon className="w-5 h-5" />,
+        logo: <TikTokLogo className="w-5 h-5 shrink-0" />,
         rateDisplay: '8.0% Flat',
         fee: inputs.price * 0.08,
         net: inputs.price - inputs.price * 0.08 - landedTotal - inputs.adSpendCpa,
@@ -441,7 +441,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
       {
         id: 'etsy_us',
         name: 'Etsy',
-        logo: <EtsyIcon className="w-5 h-5 text-orange-600" />,
+        logo: <EtsyLogo className="w-5 h-5 shrink-0" />,
         rateDisplay: '6.5% + 3% + $0.45',
         fee: inputs.price * 0.065 + inputs.price * 0.03 + 0.25 + 0.2,
         net: inputs.price - (inputs.price * 0.065 + inputs.price * 0.03 + 0.45) - landedTotal - inputs.adSpendCpa,
@@ -450,7 +450,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
       {
         id: 'stripe_us',
         name: 'Stripe',
-        logo: <StripeIcon className="w-5 h-5 text-indigo-600" />,
+        logo: <StripeLogo className="w-5 h-5 shrink-0" />,
         rateDisplay: '2.9% + $0.30',
         fee: inputs.price * 0.029 + 0.3,
         net: inputs.price - (inputs.price * 0.029 + 0.3) - landedTotal - inputs.adSpendCpa,
@@ -459,7 +459,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
       {
         id: 'paypal_us',
         name: 'PayPal',
-        logo: <PayPalIcon className="w-5 h-5 text-blue-600" />,
+        logo: <PayPalLogo className="w-5 h-5 shrink-0" />,
         rateDisplay: '3.49% + $0.49',
         fee: inputs.price * 0.0349 + 0.49,
         net: inputs.price - (inputs.price * 0.0349 + 0.49) - landedTotal - inputs.adSpendCpa,
@@ -468,20 +468,20 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
       {
         id: 'lemon_squeezy',
         name: 'Lemon Squeezy',
-        logo: <LemonSqueezyIcon className="w-5 h-5 text-amber-600" />,
+        logo: <LemonSqueezyLogo className="w-5 h-5 shrink-0" />,
         rateDisplay: '5.0% + $0.50',
         fee: inputs.price * 0.05 + 0.5,
         net: inputs.price - (inputs.price * 0.05 + 0.5) - landedTotal - inputs.adSpendCpa,
-        slug: 'lemon-squeezy-vs-gumroad-calculator',
+        slug: 'stripe-vs-lemon-squeezy-vs-polar-mor',
       },
       {
-        id: 'gumroad',
-        name: 'Gumroad',
-        logo: <GumroadIcon className="w-5 h-5 text-pink-600" />,
-        rateDisplay: '10.0% Flat',
-        fee: inputs.price * 0.1 + 0.5,
-        net: inputs.price - (inputs.price * 0.1 + 0.5) - landedTotal - inputs.adSpendCpa,
-        slug: 'lemon-squeezy-vs-gumroad-calculator',
+        id: 'amazon_fba',
+        name: 'Amazon FBA',
+        logo: <AmazonLogo className="w-5 h-5 shrink-0" />,
+        rateDisplay: '15% Referral + FBA',
+        fee: inputs.price * 0.15 + 3.5,
+        net: inputs.price - (inputs.price * 0.15 + 3.5) - landedTotal - inputs.adSpendCpa,
+        slug: 'amazon-fba-low-inventory-fee-calculator',
       },
     ];
 
@@ -502,13 +502,13 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
     profitColor = 'text-[#12B76A]';
     statusText = 'Profitable Order';
   } else if (isBreakEven) {
-    profitColor = 'text-[#FFC21A]';
+    profitColor = 'text-[#F59E0B]';
     statusText = 'Break-Even';
   }
 
   // 1. Preset Selector Row
   const presetRow = (
-    <div className="w-full flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--line)]">
+    <div className="w-full flex items-center justify-between gap-2 pb-2.5 border-b border-[#110E1B]/[0.08]">
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-0.5 flex-1 min-w-0">
         <span className="text-[11px] font-mono font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] shrink-0 hidden md:inline mr-1">
           FEE SCHEDULE PRESETS:
@@ -522,8 +522,8 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
               onClick={() => handleApplyPreset(p)}
               className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 isActive
-                  ? 'bg-[#111113] text-[#FFC21A] border-2 border-[#111113] shadow-xs font-bold'
-                  : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[var(--ink)] hover:bg-[var(--surface-2)] shadow-2xs font-bold'
+                  ? 'bg-[#6929EC] text-white shadow-xs font-bold'
+                  : 'bg-[var(--surface)] text-[var(--ink)] border border-[#C8C8D0] dark:border-white/25 hover:border-[#6929EC] hover:bg-[#F4F1FF] shadow-2xs font-bold'
               }`}
             >
               <span>{p.name}</span>
@@ -532,9 +532,9 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
         })}
       </div>
 
-      <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs font-mono font-semibold">
+      <div className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[var(--surface)] border border-[#110E1B]/[0.08] text-[var(--ink)] text-xs font-mono font-semibold">
         <span className="text-[var(--ink-3)] text-[10px] uppercase tracking-wider">PLATFORM:</span>
-        <span className="font-bold text-[#FFC21A] bg-[#111113] px-2 py-0.5 rounded-full text-[10px]">
+        <span className="font-semibold text-white bg-[#6929EC] px-2 py-0.5 rounded-full text-[10px]">
           {platformDisplayName}
         </span>
       </div>
@@ -570,7 +570,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
             onClick={() => setIsReverseMode(true)}
             className={`flex-1 py-1.5 px-3 rounded-lg text-center transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 ${
               isReverseMode
-                ? 'bg-slate-900 text-[#FFC21A] font-bold shadow-xs'
+                ? 'bg-[#6929EC] text-white font-bold shadow-xs'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -581,16 +581,16 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
 
         {/* Reverse Target Profit Interactive Slider Workbench */}
         {isReverseMode && (
-          <div className="mb-5 p-4 rounded-2xl bg-amber-50/80 border border-amber-200 text-left space-y-3.5 animate-in fade-in duration-150">
+          <div className="mb-5 p-4 rounded-2xl bg-[#F4F1FF] border border-[#DDD6F3] text-left space-y-3.5 animate-in fade-in duration-150">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <Target className="w-4 h-4 text-amber-700" />
-                <span className="font-bold text-xs uppercase tracking-wider text-amber-900">
+                <Target className="w-4 h-4 text-[#6929EC]" />
+                <span className="font-bold text-xs uppercase tracking-wider text-[#110E1B]">
                   Target Cash Profit Desired Per Unit
                 </span>
               </div>
-              <span className="font-mono text-base font-bold text-amber-950">
-                {formatCurrency(targetNetProfit, currencySymbol)} <span className="text-xs font-normal text-amber-800">/unit</span>
+              <span className="font-mono text-base font-bold text-[#110E1B]">
+                {formatCurrency(targetNetProfit, currencySymbol)} <span className="text-xs font-normal text-[#5E5B70]">/unit</span>
               </span>
             </div>
 
@@ -651,7 +651,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
                   <button
                     type="button"
                     onClick={handleApplyReversePrice}
-                    className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-[#FFC21A] font-mono text-xs font-bold transition-all shadow-xs inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
+                    className="px-3.5 py-2 rounded-xl bg-[#6929EC] hover:bg-[#5B1FD6] text-white font-mono text-xs font-bold transition-colors shadow-xs inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
                   >
                     {reverseApplied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Sparkles className="w-3.5 h-3.5" />}
                     <span>{reverseApplied ? 'Applied!' : 'Apply Price'}</span>
@@ -1022,11 +1022,11 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
               <a
                 key={c.name}
                 href={`/${c.slug}`}
-                className="p-2.5 rounded-xl border border-slate-200 hover:border-[#FFC21A] transition-all bg-slate-50/50 hover:bg-white text-left group cursor-pointer block"
+                className="p-2.5 rounded-xl border border-slate-200 hover:border-[#6929EC] transition-all bg-slate-50/50 hover:bg-white text-left group cursor-pointer block"
                 title={`Open ${c.name} Fee Calculator`}
               >
                 <div className="flex items-center gap-1.5 mb-1">
-                  <div className="p-1 rounded-md bg-white border border-slate-200 group-hover:border-[#FFC21A] shrink-0">
+                  <div className="p-1 rounded-md bg-white border border-slate-200 group-hover:border-[#6929EC] shrink-0">
                     {c.logo}
                   </div>
                   <span className="font-semibold text-xs text-slate-900 truncate">{c.name}</span>
@@ -1046,19 +1046,19 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
         <button
           type="button"
           onClick={handleCopyBrief}
-          className="flex-1 min-h-[44px] px-4 rounded-full bg-[#FFC21A] hover:bg-white text-[#14120A] border border-[#E5CE52] font-display font-bold text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="flex-1 min-h-[44px] px-4 rounded-full bg-[#6929EC] hover:bg-[#5B1FD6] text-white border border-[#6929EC] font-display font-medium text-xs sm:text-[14px] shadow-xs active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
         >
-          {copiedBrief ? <Check className="w-4 h-4 text-[#14120A]" /> : <Copy className="w-4 h-4 text-[#14120A]" />}
+          {copiedBrief ? <Check className="w-4 h-4 text-white" /> : <Copy className="w-4 h-4 text-white" />}
           <span>{copiedBrief ? 'Copied Brief!' : 'Copy Executive Brief'}</span>
         </button>
 
         <button
           type="button"
           onClick={() => setIsReceiptModalOpen(true)}
-          className="min-h-[44px] px-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-[#FFC21A] font-mono text-xs font-bold border border-slate-800 transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-95"
+          className="min-h-[44px] px-3.5 rounded-full bg-white hover:bg-[#F4F1FF] text-[#6929EC] font-mono text-xs font-bold border border-[#6929EC]/30 transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-95"
           title="Generate Kill-Or-Scale terminal PNG receipt"
         >
-          <Receipt className="w-3.5 h-3.5 text-[#FFC21A]" />
+          <Receipt className="w-3.5 h-3.5 text-[#6929EC]" />
           <span>Audit Receipt</span>
         </button>
 
@@ -1105,7 +1105,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
           onClick={() => setActiveAnalysisTab('matrix')}
           className={`px-4 py-2 rounded-full font-mono text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-2 ${
             activeAnalysisTab === 'matrix'
-              ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+              ? 'bg-[#6929EC] text-white shadow-xs'
               : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-400'
           }`}
         >
@@ -1118,7 +1118,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
           onClick={() => setActiveAnalysisTab('waterfall')}
           className={`px-4 py-2 rounded-full font-mono text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-2 ${
             activeAnalysisTab === 'waterfall'
-              ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+              ? 'bg-[#6929EC] text-white shadow-xs'
               : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-400'
           }`}
         >
@@ -1131,7 +1131,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
           onClick={() => setActiveAnalysisTab('media-rules')}
           className={`px-4 py-2 rounded-full font-mono text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-2 ${
             activeAnalysisTab === 'media-rules'
-              ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+              ? 'bg-[#6929EC] text-white shadow-xs'
               : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-400'
           }`}
         >
@@ -1178,10 +1178,10 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
       copiedLink={copiedLink}
       stickyHud={
         isStuck ? (
-          <div className="fixed top-14 left-0 right-0 z-40 bg-[#111113]/95 backdrop-blur-md border-b border-white/10 px-4 py-2.5 text-white flex items-center justify-between shadow-xl transition-all">
+          <div className="fixed top-14 left-0 right-0 z-40 bg-[#110C1D] border-b border-white/10 px-4 py-2.5 text-white flex items-center justify-between shadow-xl transition-all">
             <div className="flex items-center gap-3 min-w-0">
               <span className="text-xs font-mono text-slate-400">Net Profit:</span>
-              <span className={`font-mono text-sm font-bold ${outputs.profitStatus === 'profitable' ? 'text-[#12B76A]' : outputs.profitStatus === 'warning' ? 'text-[#FFC21A]' : 'text-[#F04438]'}`}>
+              <span className={`font-mono text-sm font-bold ${outputs.profitStatus === 'profitable' ? 'text-[#12B76A]' : outputs.profitStatus === 'warning' ? 'text-[#F59E0B]' : 'text-[#F04438]'}`}>
                 {outputs.netProfit >= 0 ? '+' : ''}{formatCurrency(outputs.netProfit, currencySymbol)}
               </span>
               <span className="text-slate-500">|</span>
@@ -1191,13 +1191,13 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
               </span>
               <span className="text-slate-500">|</span>
               <span className="text-xs font-mono text-slate-400">BE ROAS:</span>
-              <span className="font-mono text-xs font-semibold text-[#FFC21A]">
+              <span className="font-mono text-xs font-semibold text-[#C4B5FD]">
                 {formatMultiplier(outputs.breakEvenRoas)}
               </span>
             </div>
             <button
               onClick={handleCopyLink}
-              className="px-3 py-1 bg-[#FFC21A] text-[#111113] rounded-full text-xs font-bold font-mono hover:bg-white transition-all cursor-pointer"
+              className="px-3 py-1 bg-[#6929EC] text-white rounded-full text-xs font-bold font-mono hover:bg-[#5B1FD6] transition-all cursor-pointer"
             >
               {copiedLink ? 'Copied' : 'Share'}
             </button>

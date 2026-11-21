@@ -664,7 +664,7 @@ export const BackgroundRemoverPage: React.FC<BackgroundRemoverPageProps> = ({
 
                 {/* Status overlay */}
                 {activeImage?.status === 'processing' && (
-                  <div className="absolute inset-0 bg-white/70 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
+                  <div className="absolute inset-0 bg-white/70 flex flex-col items-center justify-center gap-3">
                     <RefreshCw className="w-8 h-8 text-[var(--brand)] animate-spin" />
                     <span className="text-sm font-semibold text-slate-800">
                       Segmenting pixels on WebGPU...

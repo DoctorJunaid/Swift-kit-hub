@@ -1163,7 +1163,7 @@ const HighEndMultiColorToolCard: React.FC<HighEndMultiColorToolCardProps> = ({
 
         {/* Top Eyebrow + Rank + Pin */}
         <div className="relative z-10 flex items-center justify-between gap-2 mb-3">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] px-2 py-0.5 rounded-full bg-white/15 text-white/95 backdrop-blur-xs">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] px-2 py-0.5 rounded-full bg-white/15 text-white/95">
             {tool.categoryShortName}
           </span>
 
@@ -1190,7 +1190,7 @@ const HighEndMultiColorToolCard: React.FC<HighEndMultiColorToolCardProps> = ({
 
         {/* Center: 3D Clay/Vector Art + Large Tabular Rank */}
         <div className="relative z-10 flex items-center justify-between pt-1">
-          <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center p-2 backdrop-blur-sm group-hover/card:scale-110 group-hover/card:rotate-2 transition-transform duration-300 shadow-lg">
+          <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center p-2 group-hover/card:scale-110 group-hover/card:rotate-2 transition-transform duration-300 shadow-lg">
             <ToolVisualIcon toolId={tool.id} className="w-10 h-10 drop-shadow-md" />
           </div>
 

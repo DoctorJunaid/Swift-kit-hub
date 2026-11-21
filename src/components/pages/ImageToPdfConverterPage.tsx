@@ -276,7 +276,7 @@ export const ImageToPdfConverterPage: React.FC<ImageToPdfConverterPageProps> = (
     <>
       {/* Mobile Sticky HUD Bar */}
       <div
-        className="md:hidden fixed left-0 right-0 z-40 bg-[var(--surface)]/95 backdrop-blur-md border-b border-[var(--line)] px-4 py-2.5 transition-all duration-200"
+        className="md:hidden fixed left-0 right-0 z-40 bg-[var(--surface)]/95 border-b border-[var(--line)] px-4 py-2.5 transition-all duration-200"
         style={{ top: isHeaderHidden ? '0px' : 'var(--header-offset, 56px)' }}
       >
         <div className="flex items-center justify-between gap-2 max-w-7xl mx-auto">

@@ -193,7 +193,7 @@ export const DiscountSalePriceCalculatorPage: React.FC<DiscountSalePriceCalculat
       copiedLink={copiedLink}
       stickyHud={
         isStuck ? (
-          <div className="fixed top-14 left-0 right-0 z-40 bg-[#111113]/95 backdrop-blur-md border-b border-white/10 px-4 py-2.5 text-white flex items-center justify-between shadow-xl transition-all">
+          <div className="fixed top-14 left-0 right-0 z-40 bg-[#111113]/95 border-b border-white/10 px-4 py-2.5 text-white flex items-center justify-between shadow-xl transition-all">
             <div className="flex items-center gap-3 min-w-0">
               <span className="text-xs font-mono text-slate-400">Sale Price:</span>
               <span className="font-mono text-sm font-bold text-[#FFC21A]">

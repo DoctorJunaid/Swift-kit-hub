@@ -477,7 +477,7 @@ export const UrlEncoderDecoderPage: React.FC<UrlEncoderDecoderPageProps> = ({
   const stickyHud = (
     <aside
       aria-label="URL Encoder / Decoder Sticky HUD"
-      className={`fixed left-0 right-0 z-40 bg-[#111113]/95 backdrop-blur-md border-b border-white/10 px-4 py-2.5 sm:py-3 transition-transform duration-300 shadow-2xl ${
+      className={`fixed left-0 right-0 z-40 bg-[#111113]/95 border-b border-white/10 px-4 py-2.5 sm:py-3 transition-transform duration-300 shadow-2xl ${
         isHeaderHidden ? 'top-0' : 'top-[56px]'
       }`}
     >

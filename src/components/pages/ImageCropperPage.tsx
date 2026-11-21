@@ -142,7 +142,7 @@ export const ImageCropperPage: React.FC<ImageCropperPageProps> = ({
     <div
       className={`fixed top-0 left-0 right-0 z-40 transition-transform duration-300 ${
         isHeaderHidden ? '-translate-y-full' : 'translate-y-0'
-      } bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-[var(--line)] shadow-sm`}
+      } bg-white/95 dark:bg-slate-900/95 border-b border-[var(--line)] shadow-sm`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">

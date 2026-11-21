@@ -97,7 +97,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/50"
             onClick={onClose}
           />
 
@@ -368,7 +368,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
     <nav
       role="navigation"
       aria-label="Mobile Primary Navigation"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#111113]/95 backdrop-blur-md border-t border-white/10 text-[#F3F2EE] px-2 pt-1.5 pb-safe-bar"
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#111113]/95 border-t border-white/10 text-[#F3F2EE] px-2 pt-1.5 pb-safe-bar"
     >
       <div className="grid grid-cols-5 items-center max-w-md mx-auto">
         {/* 1. Home */}

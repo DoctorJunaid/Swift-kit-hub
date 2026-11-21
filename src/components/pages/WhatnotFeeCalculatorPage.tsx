@@ -552,7 +552,7 @@ export const WhatnotFeeCalculatorPage: React.FC<WhatnotFeeCalculatorPageProps> =
 
   const stickyHud = (
     <div
-      className={`fixed top-14 left-0 right-0 z-40 bg-[var(--surface)]/95 backdrop-blur-md border-b border-[var(--line)] transition-all duration-200 ${
+      className={`fixed top-14 left-0 right-0 z-40 bg-[var(--surface)]/95 border-b border-[var(--line)] transition-all duration-200 ${
         showStickyHud ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
       }`}
     >

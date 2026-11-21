@@ -285,7 +285,7 @@ export const CssGradientPage: React.FC<CssGradientPageProps> = ({ route }) => {
             style={{ background: gradientCssValue }}
             className="h-60 rounded-xl border border-white/20 shadow-xl flex items-center justify-center p-6 text-center transition-all duration-200"
           >
-            <div className="p-3 px-4 rounded-xl bg-slate-950/80 backdrop-blur-md border border-white/10 text-white font-mono text-xs">
+            <div className="p-3 px-4 rounded-xl bg-slate-950/80 border border-white/10 text-white font-mono text-xs">
               <span className="font-bold text-amber-400 block mb-0.5">Live Gradient Output</span>
               <span className="text-slate-300 text-[11px]">{gradientCssValue}</span>
             </div>

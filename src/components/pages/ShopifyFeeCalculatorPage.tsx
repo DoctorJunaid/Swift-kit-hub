@@ -418,7 +418,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
   };
 
   const stickyHud = showStickyHud ? (
-    <div className="bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm">
+    <div className="bg-white/95 border-b border-slate-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
         <div className="flex items-center gap-2 font-semibold text-slate-900">
           <Store className="w-4 h-4 text-emerald-600" />

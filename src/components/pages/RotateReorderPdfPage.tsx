@@ -364,7 +364,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
     <>
       {/* Mobile Sticky HUD Bar */}
       <div
-        className="md:hidden fixed left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-[var(--line)] px-4 py-2.5 transition-all duration-200"
+        className="md:hidden fixed left-0 right-0 z-40 bg-white/95 border-b border-[var(--line)] px-4 py-2.5 transition-all duration-200"
         style={{ top: isHeaderHidden ? '0px' : 'var(--header-offset, 56px)' }}
       >
         <div className="flex items-center justify-between gap-2 max-w-7xl mx-auto">
@@ -751,7 +751,7 @@ export const RotateReorderPdfPage: React.FC<RotateReorderPdfPageProps> = ({
 
                 {/* Floating Zoom Controls */}
                 {currentPage && (
-                  <div className="absolute bottom-3 right-3 flex items-center gap-1 p-1 bg-white/90 backdrop-blur-md rounded-xl border border-[var(--line)] shadow-sm">
+                  <div className="absolute bottom-3 right-3 flex items-center gap-1 p-1 bg-white/90 rounded-xl border border-[var(--line)] shadow-sm">
                     <button
                       type="button"
                       onClick={() => setZoomLevel(prev => Math.max(0.75, prev - 0.2))}

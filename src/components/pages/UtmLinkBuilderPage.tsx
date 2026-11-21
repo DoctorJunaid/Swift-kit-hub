@@ -382,7 +382,7 @@ export const UtmLinkBuilderPage: React.FC<UtmLinkBuilderPageProps> = ({ route, i
 
   // Sticky HUD for Mobile
   const stickyHud = (
-    <div className="lg:hidden sticky top-[var(--header-offset,56px)] z-40 w-full bg-white/95 text-slate-900 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300">
+    <div className="lg:hidden sticky top-[var(--header-offset,56px)] z-40 w-full bg-white/95 text-slate-900 border-b border-slate-200 shadow-sm transition-all duration-300">
       <div className="max-w-[1280px] mx-auto px-4 h-[58px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <Link2 className="w-4 h-4 text-amber-600 shrink-0" />

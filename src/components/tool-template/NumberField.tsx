@@ -117,10 +117,10 @@ export const NumberField: React.FC<NumberFieldProps> = ({
       </label>
 
       <div
-        className={`relative flex items-center h-11 sm:h-12 rounded-[14px] bg-white border transition-all ${
+        className={`relative flex items-center h-11 sm:h-12 rounded-[14px] bg-white border transition-colors ${
           isFocused
-            ? 'bg-white border-[#FFC21A] ring-2 ring-[#FFC21A]/20'
-            : 'border-[var(--line)] hover:border-[var(--line-strong)]'
+            ? 'bg-white border-[#6929EC] ring-2 ring-[#6929EC]/15'
+            : 'border-[#110E1B]/[0.10] hover:border-[#110E1B]/[0.25]'
         }`}
       >
         {prefix && (

@@ -187,7 +187,7 @@ export const PxToRemConverterPage: React.FC<PxToRemConverterPageProps> = ({
 
           {/* Friendly Stat Tiles */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 mt-4 pt-4 border-t border-purple-100">
-            <div className="rounded-2xl bg-white/90 backdrop-blur-md p-3 border border-purple-100/90 shadow-2xs text-center">
+            <div className="rounded-2xl bg-white/90 p-3 border border-purple-100/90 shadow-2xs text-center">
               <div className="text-xl sm:text-2xl font-bold font-mono text-stone-900">
                 {baseFontSize}px
               </div>
@@ -196,7 +196,7 @@ export const PxToRemConverterPage: React.FC<PxToRemConverterPageProps> = ({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white/90 backdrop-blur-md p-3 border border-purple-100/90 shadow-2xs text-center">
+            <div className="rounded-2xl bg-white/90 p-3 border border-purple-100/90 shadow-2xs text-center">
               <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-700">
                 {currentRem.toFixed(4).replace(/\.?0+$/, '')}rem
               </div>
@@ -205,7 +205,7 @@ export const PxToRemConverterPage: React.FC<PxToRemConverterPageProps> = ({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white/90 backdrop-blur-md p-3 border border-purple-100/90 shadow-2xs text-center col-span-2 sm:col-span-1">
+            <div className="rounded-2xl bg-white/90 p-3 border border-purple-100/90 shadow-2xs text-center col-span-2 sm:col-span-1">
               <div className="text-xl sm:text-2xl font-bold font-mono text-purple-700">
                 p-{matchingTailwind.spacing}
               </div>

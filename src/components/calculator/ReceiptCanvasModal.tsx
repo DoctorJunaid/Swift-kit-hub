@@ -403,7 +403,7 @@ export const ReceiptCanvasModal: React.FC<ReceiptCanvasModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 animate-in fade-in duration-150">
       <div 
         className="relative w-full max-w-4xl bg-[#0B0F19] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden font-sans flex flex-col max-h-[92vh] text-white"
         onClick={(e) => e.stopPropagation()}
