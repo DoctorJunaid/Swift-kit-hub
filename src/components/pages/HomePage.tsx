@@ -55,7 +55,6 @@ interface DirectoryTool {
   category: Exclude<FilterCategory, 'All'>;
   rateHint: string;
   summary: string;
-  iconBgClass: string;
   icon: React.ReactNode;
 }
 
@@ -66,8 +65,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Tariffs',
     rateHint: 'HTS 301',
     summary: 'Cumulative HTS, Section 301 duties, and clearance fees.',
-    iconBgClass: 'bg-[#F4F5F9]',
-    icon: <UsFlagIcon className="w-5 h-[15px]" />,
+    icon: <UsFlagIcon className="w-7 h-7" />,
   },
   {
     name: 'EU Parcel Duty & IOSS Calculator',
@@ -75,8 +73,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Tariffs',
     rateHint: 'EUR 150 IOSS',
     summary: 'EU VAT, EUR 150 IOSS rules, and parcel duties.',
-    iconBgClass: 'bg-[#EEF3FF]',
-    icon: <EuFlagIcon className="w-5 h-[15px]" />,
+    icon: <EuFlagIcon className="w-7 h-7" />,
   },
   {
     name: 'Etsy Seller Fee Calculator',
@@ -84,8 +81,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: '6.5% + 20¢',
     summary: 'Listing, 6.5% transaction, processing, and Offsite Ads.',
-    iconBgClass: 'bg-[#FFF3EC]',
-    icon: <EtsyLogo className="w-[18px] h-[18px]" />,
+    icon: <EtsyLogo className="w-7 h-7" />,
   },
   {
     name: 'Shopify Plan & Gateway Calculator',
@@ -93,8 +89,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: '2.9% + 30¢',
     summary: 'Compare Basic, Grow, Advanced & Plus take rates.',
-    iconBgClass: 'bg-[#F2F8E8]',
-    icon: <ShopifyLogo className="w-[18px] h-[18px]" />,
+    icon: <ShopifyLogo className="w-7 h-7" />,
   },
   {
     name: 'TikTok Shop US Fee Calculator',
@@ -102,8 +97,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: '8.0% flat',
     summary: 'US 8% referral tier, FBT, and affiliate commissions.',
-    iconBgClass: 'bg-[#F3F3F7]',
-    icon: <TikTokLogo className="w-[18px] h-[18px]" />,
+    icon: <TikTokLogo className="w-7 h-7" />,
   },
   {
     name: 'TikTok Shop UK Fees & VAT',
@@ -111,8 +105,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: '5–9% + VAT',
     summary: 'UK 5–9% commission tiers with 20% VAT isolation.',
-    iconBgClass: 'bg-[#F3F3F7]',
-    icon: <TikTokLogo className="w-[18px] h-[18px]" />,
+    icon: <TikTokLogo className="w-7 h-7" />,
   },
   {
     name: 'Amazon FBA & Low-Inventory Fee',
@@ -120,8 +113,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: '15% + FBA',
     summary: 'Referral fee, FBA fulfillment, and low-inventory surcharges.',
-    iconBgClass: 'bg-[#FFF6E5]',
-    icon: <AmazonLogo className="w-[18px] h-[18px]" />,
+    icon: <AmazonLogo className="w-7 h-7" />,
   },
   {
     name: 'Stripe Fee & Reverse Invoice',
@@ -129,8 +121,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: '2.9% + 30¢',
     summary: 'Domestic 2.9% + $0.30 and gross-up invoice math.',
-    iconBgClass: 'bg-[#F2F1FF]',
-    icon: <StripeLogo className="w-[18px] h-[18px]" />,
+    icon: <StripeLogo className="w-7 h-7" />,
   },
   {
     name: 'PayPal Commercial Fee Calculator',
@@ -138,8 +129,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: '3.49% + 49¢',
     summary: 'US 3.49% + $0.49 checkout and cross-border spreads.',
-    iconBgClass: 'bg-[#EEF4FF]',
-    icon: <PayPalLogo className="w-[18px] h-[18px]" />,
+    icon: <PayPalLogo className="w-7 h-7" />,
   },
   {
     name: 'Stripe vs Lemon Squeezy vs Polar',
@@ -147,8 +137,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: 'MoR vs Card',
     summary: 'Direct card gateway vs Merchant of Record fees.',
-    iconBgClass: 'bg-[#F4F1FF]',
-    icon: <LemonSqueezyLogo className="w-[18px] h-[18px]" />,
+    icon: <LemonSqueezyLogo className="w-7 h-7" />,
   },
   {
     name: 'Payout Statement CSV Auditor',
@@ -156,8 +145,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Profit & Audits',
     rateHint: 'Local CSV',
     summary: 'Audit Shopify, Etsy, and TikTok CSV payouts offline.',
-    iconBgClass: 'bg-[#ECFDF5] text-[#059669]',
-    icon: <FileSpreadsheet className="w-[18px] h-[18px]" />,
+    icon: <FileSpreadsheet className="w-6 h-6 text-[#059669]" />,
   },
   {
     name: 'Product Margin & Markup',
@@ -165,8 +153,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Profit & Audits',
     rateHint: 'COGS → GM%',
     summary: 'Convert unit cost and retail into gross margin.',
-    iconBgClass: 'bg-[#F4F1FF] text-[#6929EC]',
-    icon: <Percent className="w-[18px] h-[18px]" />,
+    icon: <Percent className="w-6 h-6 text-[#6929EC]" />,
   },
   {
     name: 'Break-Even ROAS Calculator',
@@ -174,8 +161,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Profit & Audits',
     rateHint: 'ROAS / CPA',
     summary: 'Exact contribution floor and max allowable ad CPA.',
-    iconBgClass: 'bg-[#F4F1FF] text-[#6929EC]',
-    icon: <TrendingUp className="w-[18px] h-[18px]" />,
+    icon: <TrendingUp className="w-6 h-6 text-[#6929EC]" />,
   },
 ];
 
@@ -207,14 +193,12 @@ function handleCardMouseMove(e: React.MouseEvent<HTMLElement>) {
 
 export function SellerCalculatorCard({
   icon,
-  iconBgClass,
   rateHint,
   title,
   description,
   href,
 }: {
   icon: React.ReactNode;
-  iconBgClass: string;
   rateHint: string;
   title: string;
   description: string;
@@ -238,7 +222,7 @@ export function SellerCalculatorCard({
 
       <div className="relative z-10">
         <div className="flex items-center justify-between">
-          <div className={`flex h-9 w-9 items-center justify-center rounded-[10px] ${iconBgClass}`}>
+          <div className="flex h-8 w-8 items-center justify-center shrink-0">
             {icon}
           </div>
           <span className="font-mono text-[11px] font-medium text-[#78748A]">
@@ -449,7 +433,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                       className="flex items-center justify-between text-[13px] px-3.5 py-2.5 rounded-[12px] bg-white border border-[#E7E0D7]/80"
                     >
                       <span className="inline-flex items-center gap-2 font-normal text-[#575049]">
-                        {getChannelBrandIcon(ch.id, 'w-4 h-4 shrink-0')}
+                        {getChannelBrandIcon(ch.id, 'w-5 h-5 shrink-0')}
                         <span>{ch.shortName}</span>
                       </span>
                       <span className="font-semibold tabular-nums text-[#1C1917]">
@@ -781,7 +765,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                     <div className="sk-card-sheen" />
                   </div>
                   <div className="relative z-10 flex items-center gap-2 text-[12px] font-medium text-[#5E5B70]">
-                    {getChannelBrandIcon(ch.id, 'w-4 h-4 shrink-0')}
+                    {getChannelBrandIcon(ch.id, 'w-5 h-5 shrink-0')}
                     <span>{ch.shortName}</span>
                   </div>
                   <div className="relative z-10 text-[18px] font-semibold tracking-[-0.02em] text-[#110E1B] tabular-nums mt-2">
@@ -826,7 +810,6 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
             <SellerCalculatorCard
               key={tool.path}
               icon={tool.icon}
-              iconBgClass={tool.iconBgClass}
               rateHint={tool.rateHint}
               title={tool.name}
               description={tool.summary}
@@ -844,8 +827,8 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
             >
               <div className="relative z-10">
                 <div className="flex items-center justify-between">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-white border border-[#EAE7F5] text-[#6929EC]">
-                    <Plus className="w-[18px] h-[18px]" />
+                  <div className="flex h-8 w-8 items-center justify-center shrink-0 text-[#6929EC]">
+                    <Plus className="w-6 h-6" />
                   </div>
                   <span className="font-mono text-[11px] font-medium text-[#78748A]">
                     2026 Roadmap

@@ -43,8 +43,8 @@ const MARKETPLACE_DROPDOWN_LINKS = [
 ];
 
 const TARIFF_PROFIT_DROPDOWN_LINKS = [
-  { label: 'US De Minimis ($800)', path: '/us-cbp-de-minimis-800-suspension-calculator', icon: <UsFlagIcon className="w-4 h-3 shrink-0" /> },
-  { label: 'EU Parcel & IOSS', path: '/eu-3-euro-low-value-parcel-duty-ioss', icon: <EuFlagIcon className="w-4 h-3 shrink-0" /> },
+  { label: 'US De Minimis ($800)', path: '/us-cbp-de-minimis-800-suspension-calculator', icon: <UsFlagIcon className="w-4 h-4 shrink-0" /> },
+  { label: 'EU Parcel & IOSS', path: '/eu-3-euro-low-value-parcel-duty-ioss', icon: <EuFlagIcon className="w-4 h-4 shrink-0" /> },
   { label: 'CSV Payout Auditor', path: '/payout-statement-auditor', icon: <FileSpreadsheet className="w-4 h-4 text-[#059669] shrink-0" /> },
   { label: 'Product Margin', path: '/product-margin-calculator', icon: <Percent className="w-4 h-4 text-[#6929EC] shrink-0" /> },
   { label: 'Break-Even ROAS', path: '/break-even-roas-calculator', icon: <TrendingUp className="w-4 h-4 text-[#6929EC] shrink-0" /> },
