@@ -4,24 +4,27 @@ import {
   Check,
   ChevronDown,
   Copy,
-  CreditCard,
   FileSpreadsheet,
-  Globe,
-  Landmark,
-  Package,
   Percent,
   Plus,
-  PoundSterling,
-  Scale,
-  ShoppingBag,
-  Store,
   TrendingUp,
-  Video,
-  Wallet,
 } from 'lucide-react';
 import { round2 } from '../../utils/calculatorMath';
 import { OdometerNumber } from '../common/OdometerNumber';
 import { SlidingSegmentedControl, SegmentOption } from '../common/SlidingSegmentedControl';
+import {
+  AmazonLogo,
+  BrandChannelId,
+  EtsyLogo,
+  EuFlagIcon,
+  getChannelBrandIcon,
+  LemonSqueezyLogo,
+  PayPalLogo,
+  ShopifyLogo,
+  StripeLogo,
+  TikTokLogo,
+  UsFlagIcon,
+} from '../common/BrandIcons';
 
 interface HomePageProps {
   currencySymbol?: string;
@@ -30,7 +33,7 @@ interface HomePageProps {
   onOpenCategorySheet?: (categoryId?: string | null) => void;
 }
 
-type ChannelId = 'shopify' | 'etsy' | 'tiktok' | 'amazon' | 'stripe' | 'paypal';
+type ChannelId = BrandChannelId;
 type FilterCategory = 'All' | 'Tariffs' | 'Fees' | 'Profit & Audits';
 type ViewScale = 'single' | 'monthly';
 
@@ -52,6 +55,7 @@ interface DirectoryTool {
   category: Exclude<FilterCategory, 'All'>;
   rateHint: string;
   summary: string;
+  iconBgClass: string;
   icon: React.ReactNode;
 }
 
@@ -62,7 +66,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Tariffs',
     rateHint: 'HTS 301',
     summary: 'Cumulative HTS, Section 301 duties, and clearance fees.',
-    icon: <Globe className="w-[18px] h-[18px]" />,
+    iconBgClass: 'bg-[#F4F5F9]',
+    icon: <UsFlagIcon className="w-5 h-[15px]" />,
   },
   {
     name: 'EU Parcel Duty & IOSS Calculator',
@@ -70,7 +75,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Tariffs',
     rateHint: 'EUR 150 IOSS',
     summary: 'EU VAT, EUR 150 IOSS rules, and parcel duties.',
-    icon: <Landmark className="w-[18px] h-[18px]" />,
+    iconBgClass: 'bg-[#EEF3FF]',
+    icon: <EuFlagIcon className="w-5 h-[15px]" />,
   },
   {
     name: 'Etsy Seller Fee Calculator',
@@ -78,7 +84,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: '6.5% + 20¢',
     summary: 'Listing, 6.5% transaction, processing, and Offsite Ads.',
-    icon: <Store className="w-[18px] h-[18px]" />,
+    iconBgClass: 'bg-[#FFF3EC]',
+    icon: <EtsyLogo className="w-[18px] h-[18px]" />,
   },
   {
     name: 'Shopify Plan & Gateway Calculator',
@@ -86,7 +93,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: '2.9% + 30¢',
     summary: 'Compare Basic, Grow, Advanced & Plus take rates.',
-    icon: <ShoppingBag className="w-[18px] h-[18px]" />,
+    iconBgClass: 'bg-[#F2F8E8]',
+    icon: <ShopifyLogo className="w-[18px] h-[18px]" />,
   },
   {
     name: 'TikTok Shop US Fee Calculator',
@@ -94,7 +102,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: '8.0% flat',
     summary: 'US 8% referral tier, FBT, and affiliate commissions.',
-    icon: <Video className="w-[18px] h-[18px]" />,
+    iconBgClass: 'bg-[#F3F3F7]',
+    icon: <TikTokLogo className="w-[18px] h-[18px]" />,
   },
   {
     name: 'TikTok Shop UK Fees & VAT',
@@ -102,7 +111,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: '5–9% + VAT',
     summary: 'UK 5–9% commission tiers with 20% VAT isolation.',
-    icon: <PoundSterling className="w-[18px] h-[18px]" />,
+    iconBgClass: 'bg-[#F3F3F7]',
+    icon: <TikTokLogo className="w-[18px] h-[18px]" />,
   },
   {
     name: 'Amazon FBA & Low-Inventory Fee',
@@ -110,7 +120,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: '15% + FBA',
     summary: 'Referral fee, FBA fulfillment, and low-inventory surcharges.',
-    icon: <Package className="w-[18px] h-[18px]" />,
+    iconBgClass: 'bg-[#FFF6E5]',
+    icon: <AmazonLogo className="w-[18px] h-[18px]" />,
   },
   {
     name: 'Stripe Fee & Reverse Invoice',
@@ -118,7 +129,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: '2.9% + 30¢',
     summary: 'Domestic 2.9% + $0.30 and gross-up invoice math.',
-    icon: <CreditCard className="w-[18px] h-[18px]" />,
+    iconBgClass: 'bg-[#F2F1FF]',
+    icon: <StripeLogo className="w-[18px] h-[18px]" />,
   },
   {
     name: 'PayPal Commercial Fee Calculator',
@@ -126,7 +138,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: '3.49% + 49¢',
     summary: 'US 3.49% + $0.49 checkout and cross-border spreads.',
-    icon: <Wallet className="w-[18px] h-[18px]" />,
+    iconBgClass: 'bg-[#EEF4FF]',
+    icon: <PayPalLogo className="w-[18px] h-[18px]" />,
   },
   {
     name: 'Stripe vs Lemon Squeezy vs Polar',
@@ -134,7 +147,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Fees',
     rateHint: 'MoR vs Card',
     summary: 'Direct card gateway vs Merchant of Record fees.',
-    icon: <Scale className="w-[18px] h-[18px]" />,
+    iconBgClass: 'bg-[#F4F1FF]',
+    icon: <LemonSqueezyLogo className="w-[18px] h-[18px]" />,
   },
   {
     name: 'Payout Statement CSV Auditor',
@@ -142,6 +156,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Profit & Audits',
     rateHint: 'Local CSV',
     summary: 'Audit Shopify, Etsy, and TikTok CSV payouts offline.',
+    iconBgClass: 'bg-[#ECFDF5] text-[#059669]',
     icon: <FileSpreadsheet className="w-[18px] h-[18px]" />,
   },
   {
@@ -150,6 +165,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Profit & Audits',
     rateHint: 'COGS → GM%',
     summary: 'Convert unit cost and retail into gross margin.',
+    iconBgClass: 'bg-[#F4F1FF] text-[#6929EC]',
     icon: <Percent className="w-[18px] h-[18px]" />,
   },
   {
@@ -158,6 +174,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     category: 'Profit & Audits',
     rateHint: 'ROAS / CPA',
     summary: 'Exact contribution floor and max allowable ad CPA.',
+    iconBgClass: 'bg-[#F4F1FF] text-[#6929EC]',
     icon: <TrendingUp className="w-[18px] h-[18px]" />,
   },
 ];
@@ -190,12 +207,14 @@ function handleCardMouseMove(e: React.MouseEvent<HTMLElement>) {
 
 export function SellerCalculatorCard({
   icon,
+  iconBgClass,
   rateHint,
   title,
   description,
   href,
 }: {
   icon: React.ReactNode;
+  iconBgClass: string;
   rateHint: string;
   title: string;
   description: string;
@@ -219,7 +238,7 @@ export function SellerCalculatorCard({
 
       <div className="relative z-10">
         <div className="flex items-center justify-between">
-          <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#F4F1FF] text-[#6929EC]">
+          <div className={`flex h-9 w-9 items-center justify-center rounded-[10px] ${iconBgClass}`}>
             {icon}
           </div>
           <span className="font-mono text-[11px] font-medium text-[#78748A]">
@@ -372,17 +391,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
 
   return (
     <div className="relative bg-[#F7F5FC] text-[#110E1B] min-h-[calc(100vh-140px)] overflow-x-clip">
-      {/* Soft Layered Radial Lilac Glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-4%] w-[480px] h-[480px] rounded-full bg-[#E3DAFF]/65 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[520px] left-[8%] w-[520px] h-[400px] rounded-full bg-[#E3DAFF]/55 blur-[120px]"
-      />
-
-      {/* Decorative Faint Architectural Wave */}
+      {/* Decorative Crisp Architectural Wave */}
       <svg
         viewBox="0 0 800 320"
         fill="none"
@@ -428,7 +437,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#EAE2D7]/70"
+                  className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#EAE2D7]"
                 />
                 <div className="relative space-y-2.5 pt-1">
                   <div className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#7D756C] mb-3">
@@ -437,9 +446,12 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                   {rankedChannels.slice(0, 3).map((ch) => (
                     <div
                       key={ch.id}
-                      className="flex items-center justify-between text-[13px] px-3.5 py-2.5 rounded-[12px] bg-white/75 backdrop-blur-xs border border-[#E7E0D7]/60"
+                      className="flex items-center justify-between text-[13px] px-3.5 py-2.5 rounded-[12px] bg-white border border-[#E7E0D7]/80"
                     >
-                      <span className="font-normal text-[#575049]">{ch.shortName}</span>
+                      <span className="inline-flex items-center gap-2 font-normal text-[#575049]">
+                        {getChannelBrandIcon(ch.id, 'w-4 h-4 shrink-0')}
+                        <span>{ch.shortName}</span>
+                      </span>
                       <span className="font-semibold tabular-nums text-[#1C1917]">
                         <OdometerNumber value={formatMoney(ch.netKeepDollar, currencySymbol)} />
                       </span>
@@ -768,10 +780,11 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                   >
                     <div className="sk-card-sheen" />
                   </div>
-                  <div className="relative z-10 text-[12px] font-medium text-[#5E5B70]">
-                    {ch.shortName}
+                  <div className="relative z-10 flex items-center gap-2 text-[12px] font-medium text-[#5E5B70]">
+                    {getChannelBrandIcon(ch.id, 'w-4 h-4 shrink-0')}
+                    <span>{ch.shortName}</span>
                   </div>
-                  <div className="relative z-10 text-[18px] font-semibold tracking-[-0.02em] text-[#110E1B] tabular-nums mt-1">
+                  <div className="relative z-10 text-[18px] font-semibold tracking-[-0.02em] text-[#110E1B] tabular-nums mt-2">
                     <OdometerNumber value={formatMoney(ch.netKeepDollar, currencySymbol)} />
                   </div>
                   <div
@@ -813,6 +826,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
             <SellerCalculatorCard
               key={tool.path}
               icon={tool.icon}
+              iconBgClass={tool.iconBgClass}
               rateHint={tool.rateHint}
               title={tool.name}
               description={tool.summary}

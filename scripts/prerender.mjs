@@ -610,7 +610,7 @@ function getPrerenderHeader(activePath = '/') {
   ];
 
   return `
-    <header class="sticky top-0 z-50 bg-[#F7F5FC]/90 backdrop-blur-md text-[#110E1B]">
+    <header class="sticky top-0 z-50 bg-[#F7F5FC] border-b border-[#110E1B]/[0.05] text-[#110E1B]">
       <div class="max-w-[1120px] mx-auto px-6 sm:px-10 h-20 flex items-center justify-between gap-4">
         <a href="/" class="flex items-center gap-2.5 text-[#110E1B] shrink-0">
           <span class="w-9 h-9 rounded-[10px] bg-[#6929EC] flex items-center justify-center shrink-0">
@@ -677,9 +677,9 @@ function generateHomeStaticContent(route) {
                 <div class="h-[340px] rounded-[24px] bg-[#F3EFEA] border border-[#E7E0D7] p-6 flex flex-col justify-between">
                   <div class="space-y-2.5 pt-1 text-[13px]">
                     <div class="text-[11px] font-medium uppercase tracking-[0.06em] text-[#7D756C] mb-3">2026 channel payout ranking</div>
-                    <div class="flex justify-between px-3.5 py-2.5 rounded-[12px] bg-white/75"><span class="text-[#575049]">Shopify</span><span class="font-semibold tabular-nums text-[#1C1917]">$29.25</span></div>
-                    <div class="flex justify-between px-3.5 py-2.5 rounded-[12px] bg-white/75"><span class="text-[#575049]">Stripe</span><span class="font-semibold tabular-nums text-[#1C1917]">$29.25</span></div>
-                    <div class="flex justify-between px-3.5 py-2.5 rounded-[12px] bg-white/75"><span class="text-[#575049]">PayPal</span><span class="font-semibold tabular-nums text-[#1C1917]">$28.76</span></div>
+                    <div class="flex justify-between px-3.5 py-2.5 rounded-[12px] bg-white"><span class="text-[#575049]">Shopify</span><span class="font-semibold tabular-nums text-[#1C1917]">$29.25</span></div>
+                    <div class="flex justify-between px-3.5 py-2.5 rounded-[12px] bg-white"><span class="text-[#575049]">Stripe</span><span class="font-semibold tabular-nums text-[#1C1917]">$29.25</span></div>
+                    <div class="flex justify-between px-3.5 py-2.5 rounded-[12px] bg-white"><span class="text-[#575049]">PayPal</span><span class="font-semibold tabular-nums text-[#1C1917]">$28.76</span></div>
                   </div>
                 </div>
                 <div class="absolute left-0 bottom-6 z-10 w-[212px] rounded-[18px] bg-white p-5 border border-[#ECE9F6] shadow-[0_20px_40px_rgba(17,14,27,0.12)]">

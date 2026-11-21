@@ -553,6 +553,29 @@
   transform: translate3d(0, 0, 0);
 }
 
+.sk-dropdown-panel {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -6px, 0) scale(0.98);
+  transition:
+    opacity 180ms var(--ease-shopify-ui),
+    transform 220ms var(--ease-shopify-out),
+    visibility 0ms linear 220ms;
+  will-change: transform, opacity;
+}
+
+.sk-dropdown-panel[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 180ms var(--ease-shopify-ui),
+    transform 220ms var(--ease-shopify-out),
+    visibility 0ms linear 0ms;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .sk-tactile-card:hover {
     transform: translate3d(0, -4px, 0);
@@ -590,7 +613,8 @@
   .sk-btn-matte,
   .sk-btn-matte::after,
   .sk-accordion,
-  .sk-accordion-content {
+  .sk-accordion-content,
+  .sk-dropdown-panel {
     transition-duration: 0.01ms !important;
   }
   .sk-tactile-card:hover,

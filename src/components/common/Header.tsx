@@ -1,6 +1,24 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { CURRENCY_MAP } from '../../lib/tools-registry';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import {
+  ChevronDown,
+  FileSpreadsheet,
+  Menu,
+  Percent,
+  TrendingUp,
+  X,
+} from 'lucide-react';
+import {
+  AmazonLogo,
+  EtsyLogo,
+  EuFlagIcon,
+  LemonSqueezyLogo,
+  PayPalLogo,
+  ShopifyLogo,
+  StripeLogo,
+  TikTokLogo,
+  UsFlagIcon,
+} from './BrandIcons';
 
 interface HeaderProps {
   currentPath: string;
@@ -13,11 +31,23 @@ interface HeaderProps {
   onToggleTheme?: () => void;
 }
 
-const PRIMARY_NAV = [
-  { label: 'Calculators', path: '/#calculators', matchPath: '/' },
-  { label: 'US Tariffs', path: '/us-cbp-de-minimis-800-suspension-calculator', matchPath: '/us-cbp-de-minimis-800-suspension-calculator' },
-  { label: 'Etsy & Shopify', path: '/etsy-fee-calculator', matchPath: '/etsy-fee-calculator' },
-  { label: 'CSV Audit', path: '/payout-statement-auditor', matchPath: '/payout-statement-auditor' },
+const MARKETPLACE_DROPDOWN_LINKS = [
+  { label: 'Shopify Fees', path: '/shopify-fee-calculator', icon: <ShopifyLogo className="w-4 h-4 shrink-0" /> },
+  { label: 'Etsy Seller Fees', path: '/etsy-fee-calculator', icon: <EtsyLogo className="w-4 h-4 shrink-0" /> },
+  { label: 'Amazon FBA Fees', path: '/amazon-fba-low-inventory-fee-calculator', icon: <AmazonLogo className="w-4 h-4 shrink-0" /> },
+  { label: 'TikTok Shop US', path: '/tiktok-shop-fee-calculator-us', icon: <TikTokLogo className="w-4 h-4 shrink-0" /> },
+  { label: 'TikTok Shop UK VAT', path: '/tiktok-shop-fee-calculator-uk', icon: <TikTokLogo className="w-4 h-4 shrink-0" /> },
+  { label: 'Stripe Fees', path: '/stripe-fee-calculator', icon: <StripeLogo className="w-4 h-4 shrink-0" /> },
+  { label: 'PayPal Fees', path: '/paypal-fee-calculator', icon: <PayPalLogo className="w-4 h-4 shrink-0" /> },
+  { label: 'MoR vs Stripe', path: '/stripe-vs-lemon-squeezy-vs-polar-mor', icon: <LemonSqueezyLogo className="w-4 h-4 shrink-0" /> },
+];
+
+const TARIFF_PROFIT_DROPDOWN_LINKS = [
+  { label: 'US De Minimis ($800)', path: '/us-cbp-de-minimis-800-suspension-calculator', icon: <UsFlagIcon className="w-4 h-3 shrink-0" /> },
+  { label: 'EU Parcel & IOSS', path: '/eu-3-euro-low-value-parcel-duty-ioss', icon: <EuFlagIcon className="w-4 h-3 shrink-0" /> },
+  { label: 'CSV Payout Auditor', path: '/payout-statement-auditor', icon: <FileSpreadsheet className="w-4 h-4 text-[#059669] shrink-0" /> },
+  { label: 'Product Margin', path: '/product-margin-calculator', icon: <Percent className="w-4 h-4 text-[#6929EC] shrink-0" /> },
+  { label: 'Break-Even ROAS', path: '/break-even-roas-calculator', icon: <TrendingUp className="w-4 h-4 text-[#6929EC] shrink-0" /> },
 ];
 
 const MOBILE_TOOLS = [
@@ -43,12 +73,16 @@ export const Header: React.FC<HeaderProps> = ({
   currency,
   onCurrencyChange,
 }) => {
+  const [isCalcMenuOpen, setIsCalcMenuOpen] = useState(false);
   const [isCurrencyOpen, setIsCurrencyOpen] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
 
   const lastScrollY = useRef(0);
+  const calcRef = useRef<HTMLDivElement>(null);
   const currRef = useRef<HTMLDivElement>(null);
+  const calcCloseTimer = useRef<number | null>(null);
+  const currCloseTimer = useRef<number | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -84,19 +118,57 @@ export const Header: React.FC<HeaderProps> = ({
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
+      if (calcRef.current && !calcRef.current.contains(e.target as Node)) {
+        setIsCalcMenuOpen(false);
+      }
       if (currRef.current && !currRef.current.contains(e.target as Node)) {
         setIsCurrencyOpen(false);
       }
     };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsCalcMenuOpen(false);
+        setIsCurrencyOpen(false);
+        setIsMobileOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+      if (calcCloseTimer.current) window.clearTimeout(calcCloseTimer.current);
+      if (currCloseTimer.current) window.clearTimeout(currCloseTimer.current);
+    };
   }, []);
+
+  const openCalcMenu = () => {
+    if (calcCloseTimer.current) window.clearTimeout(calcCloseTimer.current);
+    setIsCurrencyOpen(false);
+    setIsCalcMenuOpen(true);
+  };
+
+  const scheduleCloseCalcMenu = () => {
+    if (calcCloseTimer.current) window.clearTimeout(calcCloseTimer.current);
+    calcCloseTimer.current = window.setTimeout(() => setIsCalcMenuOpen(false), 130);
+  };
+
+  const openCurrencyMenu = () => {
+    if (currCloseTimer.current) window.clearTimeout(currCloseTimer.current);
+    setIsCalcMenuOpen(false);
+    setIsCurrencyOpen(true);
+  };
+
+  const scheduleCloseCurrencyMenu = () => {
+    if (currCloseTimer.current) window.clearTimeout(currCloseTimer.current);
+    currCloseTimer.current = window.setTimeout(() => setIsCurrencyOpen(false), 130);
+  };
 
   const activeCurr = CURRENCY_MAP[currency] || CURRENCY_MAP.USD;
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-[#F7F5FC]/90 backdrop-blur-md text-[#110E1B] transition-transform duration-200 ${
+      className={`sticky top-0 z-50 bg-[#F7F5FC] border-b border-[#110E1B]/[0.05] text-[#110E1B] transition-transform duration-200 ${
         isHidden ? '-translate-y-full' : 'translate-y-0'
       }`}
     >
@@ -115,41 +187,155 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-9" aria-label="Main Navigation">
-          {PRIMARY_NAV.map((item) => {
-            const active = currentPath === item.matchPath;
-            return (
+        <nav className="hidden md:flex items-center gap-8" aria-label="Main Navigation">
+          <div
+            ref={calcRef}
+            className="relative py-2"
+            onMouseEnter={openCalcMenu}
+            onMouseLeave={scheduleCloseCalcMenu}
+          >
+            <div className="inline-flex items-center gap-1">
               <a
-                key={item.path}
-                href={item.path}
+                href="/#calculators"
                 className={`text-[14px] transition-colors whitespace-nowrap ${
-                  active
+                  currentPath === '/'
                     ? 'text-[#6929EC] font-medium'
                     : 'text-[#3F3B52] hover:text-[#110E1B] font-normal'
                 }`}
               >
-                {item.label}
+                Calculators
               </a>
-            );
-          })}
+              <button
+                type="button"
+                aria-label="Toggle calculators menu"
+                aria-expanded={isCalcMenuOpen}
+                onClick={() => setIsCalcMenuOpen((prev) => !prev)}
+                className="p-0.5 text-[#86829A] hover:text-[#6929EC] transition-colors cursor-pointer"
+              >
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    isCalcMenuOpen ? 'rotate-180 text-[#6929EC]' : 'rotate-0'
+                  }`}
+                />
+              </button>
+            </div>
+
+            <div
+              data-open={isCalcMenuOpen ? 'true' : 'false'}
+              className="sk-dropdown-panel origin-top absolute left-0 top-full pt-2 z-50"
+            >
+              <div className="w-[500px] rounded-[20px] bg-white border border-[#110E1B]/[0.08] shadow-[0_24px_48px_-12px_rgba(17,14,27,0.14)] p-4 grid grid-cols-2 gap-4">
+                <div>
+                  <div className="px-2.5 pb-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#86829A]">
+                    Marketplace &amp; Payments
+                  </div>
+                  <div className="space-y-0.5">
+                    {MARKETPLACE_DROPDOWN_LINKS.map((item) => (
+                      <a
+                        key={item.path}
+                        href={item.path}
+                        onClick={() => setIsCalcMenuOpen(false)}
+                        className={`flex items-center gap-2.5 px-2.5 py-2 rounded-[10px] text-[13px] transition-colors ${
+                          currentPath === item.path
+                            ? 'bg-[#F4F1FF] text-[#6929EC] font-medium'
+                            : 'text-[#110E1B] hover:bg-[#F7F5FC]'
+                        }`}
+                      >
+                        {item.icon}
+                        <span>{item.label}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="px-2.5 pb-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#86829A]">
+                    Tariffs &amp; Profit
+                  </div>
+                  <div className="space-y-0.5">
+                    {TARIFF_PROFIT_DROPDOWN_LINKS.map((item) => (
+                      <a
+                        key={item.path}
+                        href={item.path}
+                        onClick={() => setIsCalcMenuOpen(false)}
+                        className={`flex items-center gap-2.5 px-2.5 py-2 rounded-[10px] text-[13px] transition-colors ${
+                          currentPath === item.path
+                            ? 'bg-[#F4F1FF] text-[#6929EC] font-medium'
+                            : 'text-[#110E1B] hover:bg-[#F7F5FC]'
+                        }`}
+                      >
+                        {item.icon}
+                        <span>{item.label}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="/us-cbp-de-minimis-800-suspension-calculator"
+            className={`text-[14px] transition-colors whitespace-nowrap ${
+              currentPath === '/us-cbp-de-minimis-800-suspension-calculator'
+                ? 'text-[#6929EC] font-medium'
+                : 'text-[#3F3B52] hover:text-[#110E1B] font-normal'
+            }`}
+          >
+            US Tariffs
+          </a>
+
+          <a
+            href="/etsy-fee-calculator"
+            className={`text-[14px] transition-colors whitespace-nowrap ${
+              currentPath === '/etsy-fee-calculator'
+                ? 'text-[#6929EC] font-medium'
+                : 'text-[#3F3B52] hover:text-[#110E1B] font-normal'
+            }`}
+          >
+            Etsy &amp; Shopify
+          </a>
+
+          <a
+            href="/payout-statement-auditor"
+            className={`text-[14px] transition-colors whitespace-nowrap ${
+              currentPath === '/payout-statement-auditor'
+                ? 'text-[#6929EC] font-medium'
+                : 'text-[#3F3B52] hover:text-[#110E1B] font-normal'
+            }`}
+          >
+            CSV Audit
+          </a>
         </nav>
 
         <div className="flex items-center gap-2.5 shrink-0">
-          <div ref={currRef} className="relative">
+          <div
+            ref={currRef}
+            className="relative py-2"
+            onMouseEnter={openCurrencyMenu}
+            onMouseLeave={scheduleCloseCurrencyMenu}
+          >
             <button
               type="button"
-              onClick={() => setIsCurrencyOpen(!isCurrencyOpen)}
+              onClick={() => setIsCurrencyOpen((prev) => !prev)}
               aria-label="Select currency"
               aria-expanded={isCurrencyOpen}
-              className="inline-flex items-center gap-1.5 h-10 px-3 rounded-[10px] hover:bg-white/80 text-[13px] font-normal text-[#3F3B52] transition-colors cursor-pointer tabular-nums"
+              className="inline-flex items-center gap-1.5 h-10 px-3 rounded-[10px] hover:bg-white text-[13px] font-normal text-[#3F3B52] transition-colors cursor-pointer tabular-nums"
             >
               <span className="font-medium text-[#6929EC]">{activeCurr.symbol}</span>
               <span>{activeCurr.code}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-[#86829A]" />
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-[#86829A] transition-transform duration-200 ${
+                  isCurrencyOpen ? 'rotate-180 text-[#6929EC]' : 'rotate-0'
+                }`}
+              />
             </button>
 
-            {isCurrencyOpen && (
-              <div className="absolute right-0 mt-2 w-48 rounded-2xl bg-white border border-[#ECE9F6] shadow-[0_16px_40px_-12px_rgba(17,14,27,0.14)] py-1.5 z-50">
+            <div
+              data-open={isCurrencyOpen ? 'true' : 'false'}
+              className="sk-dropdown-panel origin-top-right absolute right-0 top-full pt-1.5 z-50"
+            >
+              <div className="w-48 rounded-2xl bg-white border border-[#ECE9F6] shadow-[0_16px_40px_-12px_rgba(17,14,27,0.14)] py-1.5">
                 {Object.values(CURRENCY_MAP).map((item) => {
                   const selected = item.code === activeCurr.code;
                   return (
@@ -172,7 +358,7 @@ export const Header: React.FC<HeaderProps> = ({
                   );
                 })}
               </div>
-            )}
+            </div>
           </div>
 
           <a
