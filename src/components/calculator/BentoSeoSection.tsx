@@ -158,29 +158,29 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
       {/* 1. Simple Technical / Fee Reference Table (No Bento) */}
       {feeScheduleTable && feeScheduleTable.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-stone-900 uppercase tracking-wider">
+          <h2 className="text-xs sm:text-sm font-semibold text-[#110E1B] uppercase tracking-wider">
             {toolTitle} Reference &amp; Specifications
           </h2>
 
-          <div className="overflow-x-auto rounded-xl border border-stone-200/80 bg-white">
+          <div className="overflow-x-auto rounded-[16px] border border-[#110E1B]/[0.08] bg-white shadow-[0_2px_8px_rgba(17,14,27,0.02)]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-stone-50/80 text-stone-500 border-b border-stone-200/80 font-mono text-[11px]">
+                <tr className="bg-[#F3F3F6]/70 text-[#86829A] border-b border-[#110E1B]/[0.08] font-mono text-[11px]">
                   <th className="py-2.5 px-4 font-medium">Specification / Fee</th>
                   <th className="py-2.5 px-4 font-medium">Standard Rate / Target</th>
                   <th className="py-2.5 px-4 font-medium">Details &amp; Conditions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <tbody className="divide-y divide-[#110E1B]/[0.04]">
                 {feeScheduleTable.map((fee, idx) => (
-                  <tr key={idx} className="hover:bg-stone-50/60 transition-colors">
-                    <td className="py-2.5 px-4 font-semibold text-stone-900">
+                  <tr key={idx} className="hover:bg-[#F7F5FC]/50 transition-colors">
+                    <td className="py-2.5 px-4 font-semibold text-[#110E1B]">
                       {fee.feeType}
                     </td>
-                    <td className="py-2.5 px-4 font-mono font-medium text-stone-900">
+                    <td className="py-2.5 px-4 font-mono font-medium text-[#110E1B]">
                       {fee.rate2026}
                     </td>
-                    <td className="py-2.5 px-4 text-stone-600">
+                    <td className="py-2.5 px-4 text-[#5E5B70]">
                       {fee.condition}
                     </td>
                   </tr>
@@ -191,30 +191,32 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
         </section>
       )}
 
-      {/* 2. Step-by-Step Execution (Clean Linear List, No Bento) */}
+      {/* 2. Step-by-Step Execution (Clean Linear List, Aligned Two-Column, No Bento) */}
       {workedExample && workedExample.narrativeSteps && workedExample.narrativeSteps.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-stone-900 uppercase tracking-wider">
+          <h2 className="text-xs sm:text-sm font-semibold text-[#110E1B] uppercase tracking-wider">
             How It Works (Step-by-Step)
           </h2>
 
-          <div className="rounded-xl border border-stone-200/80 bg-white divide-y divide-stone-100 p-1">
+          <div className="rounded-[16px] border border-[#110E1B]/[0.08] bg-white divide-y divide-[#110E1B]/[0.06] overflow-hidden shadow-[0_2px_8px_rgba(17,14,27,0.02)]">
             {workedExample.narrativeSteps.map((step, idx) => (
-              <div key={idx} className="p-3 sm:p-4 text-xs space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-[10px] font-semibold text-stone-500 bg-stone-100 px-1.5 py-0.5 rounded">
-                    0{idx + 1}
-                  </span>
-                  <span className="font-semibold text-stone-900 text-sm">
+              <div key={idx} className="p-4 sm:p-5 flex items-start gap-3.5 sm:gap-4">
+                <span className="font-mono text-[11px] font-semibold text-[#86829A] bg-[#F3F3F6] px-2 py-0.5 rounded-[6px] shrink-0 mt-0.5">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <div className="space-y-1.5 flex-1 min-w-0">
+                  <h3 className="font-semibold text-[#110E1B] text-[14px] leading-snug">
                     {step.step}
-                  </span>
+                  </h3>
+                  {step.math && (
+                    <div className="font-mono text-[11.5px] text-[#6929EC] bg-[#F7F5FC] px-2.5 py-1 rounded-[6px] inline-block">
+                      {step.math}
+                    </div>
+                  )}
+                  <p className="text-[13px] text-[#5E5B70] leading-relaxed">
+                    {step.explanation}
+                  </p>
                 </div>
-                <div className="font-mono text-[11px] text-stone-600 pl-6">
-                  {step.math}
-                </div>
-                <p className="text-stone-600 pl-6 leading-relaxed">
-                  {step.explanation}
-                </p>
               </div>
             ))}
           </div>
@@ -224,26 +226,31 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
       {/* 3. Practical Guidelines (Simple Compact Clean List, No Bento) */}
       {tacticsList && tacticsList.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-stone-900 uppercase tracking-wider">
+          <h2 className="text-xs sm:text-sm font-semibold text-[#110E1B] uppercase tracking-wider">
             Optimization &amp; Practical Guidelines
           </h2>
 
-          <div className="rounded-xl border border-stone-200/80 bg-white divide-y divide-stone-100 p-1">
+          <div className="rounded-[16px] border border-[#110E1B]/[0.08] bg-white divide-y divide-[#110E1B]/[0.06] overflow-hidden shadow-[0_2px_8px_rgba(17,14,27,0.02)]">
             {tacticsList.map((tactic: any, idx: number) => (
-              <div key={idx} className="p-3 sm:p-4 text-xs space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-stone-900 text-sm">
-                    {idx + 1}. {tactic.title}
-                  </span>
-                  {tactic.metricImpact && (
-                    <span className="font-mono text-[10px] text-stone-500 bg-stone-100 px-2 py-0.5 rounded">
-                      {tactic.metricImpact}
-                    </span>
-                  )}
+              <div key={idx} className="p-4 sm:p-5 flex items-start gap-3.5 sm:gap-4">
+                <span className="font-mono text-[11px] font-semibold text-[#86829A] bg-[#F3F3F6] px-2 py-0.5 rounded-[6px] shrink-0 mt-0.5">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <div className="space-y-1 flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-semibold text-[#110E1B] text-[14px]">
+                      {tactic.title}
+                    </h3>
+                    {tactic.metricImpact && (
+                      <span className="font-mono text-[10px] font-semibold text-[#6929EC] bg-[#F7F5FC] px-2 py-0.5 rounded-[6px]">
+                        {tactic.metricImpact}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[13px] text-[#5E5B70] leading-relaxed">
+                    {tactic.description}
+                  </p>
                 </div>
-                <p className="text-stone-600 leading-relaxed">
-                  {tactic.description}
-                </p>
               </div>
             ))}
           </div>
@@ -254,16 +261,16 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
       {toolFaqs && toolFaqs.length > 0 && (
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-stone-900 uppercase tracking-wider flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-stone-500" />
+            <h2 className="text-xs sm:text-sm font-semibold text-[#110E1B] uppercase tracking-wider flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#6929EC]" />
               Frequently Asked Questions
             </h2>
-            <span className="text-[11px] font-mono text-stone-400">
+            <span className="text-[11px] font-mono text-[#86829A]">
               100% In-Browser Execution
             </span>
           </div>
 
-          <div className="rounded-xl border border-stone-200/80 bg-white divide-y divide-stone-100 overflow-hidden">
+          <div className="rounded-[16px] border border-[#110E1B]/[0.08] bg-white divide-y divide-[#110E1B]/[0.06] overflow-hidden shadow-[0_2px_8px_rgba(17,14,27,0.02)]">
             {toolFaqs.map((faq, idx) => {
               const isOpen = openFaqIndex === idx;
               return (
@@ -271,19 +278,19 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full py-3 px-4 flex items-center justify-between text-left gap-3 hover:bg-stone-50 transition-colors cursor-pointer"
+                    className="w-full py-3.5 px-4 flex items-center justify-between text-left gap-3 hover:bg-[#F7F5FC]/60 transition-colors cursor-pointer"
                   >
-                    <span className="font-medium text-xs sm:text-sm text-stone-900">
+                    <span className="font-medium text-xs sm:text-sm text-[#110E1B]">
                       {faq.question}
                     </span>
                     {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-stone-400 shrink-0" />
+                      <ChevronUp className="w-4 h-4 text-[#86829A] shrink-0" />
                     ) : (
-                      <ChevronDown className="w-4 h-4 text-stone-400 shrink-0" />
+                      <ChevronDown className="w-4 h-4 text-[#86829A] shrink-0" />
                     )}
                   </button>
                   {isOpen && (
-                    <div className="px-4 pb-3 pt-0 text-xs text-stone-600 leading-relaxed border-t border-stone-50">
+                    <div className="px-4 pb-3.5 pt-0 text-xs sm:text-[13px] text-[#5E5B70] leading-relaxed border-t border-[#110E1B]/[0.04]">
                       {faq.answer}
                     </div>
                   )}
