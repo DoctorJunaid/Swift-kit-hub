@@ -42,24 +42,24 @@
   --header-h: 56px;
   --header-offset: 56px;
 
-  /* Neutrals (Apple Human Interface Guidelines Light Standards) */
-  --bg:            #F5F5F7;
+  /* Neutrals (Airy Soft Lavender Canvas + Lifted White Surface System) */
+  --bg:            #F7F5FC;
   --bg-dotted:     transparent;
   --surface:       #FFFFFF;
-  --surface-2:     #FFFFFF;
+  --surface-2:     #F3F3F6;
   --card-bg:       #FFFFFF;
-  --card-border:   #E5E5EA;
-  --card-border-hover: #D1D1D6;
+  --card-border:   #ECE9F6;
+  --card-border-hover: #DDD6F3;
   --chip-bg:       #FFFFFF;
 
-  /* Apple System Ink */
-  --ink:           #1D1D1F;
-  --ink-2:         #6E6E73;
-  --ink-3:         #86868B;
-  --line:          #E5E5EA;
-  --line-strong:   #D1D1D6;
+  /* Midnight Ink */
+  --ink:           #110E1B;
+  --ink-2:         #5E5B70;
+  --ink-3:         #86829A;
+  --line:          #EAE7F5;
+  --line-strong:   #DDD6F3;
 
-  /* Brand Accent (SwiftKit Yellow) */
+  /* Brand Accent (Electric Violet + Supporting Status) */
   --yellow:        #FFC21A;
   --yellow-hover:  #FFB300;
   --yellow-ink:    #14120A;
@@ -76,9 +76,9 @@
   --breakeven-bg:  rgba(247, 144, 9, 0.14);
   --loss:          #F04438;
   --loss-bg:       rgba(240, 68, 56, 0.12);
-  --focus:         #3B6BFF;
-  --brand:         #FFC21A;
-  --brand-ink:     #14120A;
+  --focus:         #6929EC;
+  --brand:         #6929EC;
+  --brand-ink:     #FFFFFF;
 
   /* Dark Chrome (Header, Footer, Sandbox) */
   --chrome:        #111113;

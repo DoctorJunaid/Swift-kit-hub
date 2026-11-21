@@ -28,19 +28,19 @@ const TRUST_LINKS = [
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-white border-t border-slate-200 text-slate-600 mt-auto">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pb-8 border-b border-slate-200">
+    <footer className="bg-white border-t border-[#EAE7F5] text-[#5E5B70] mt-auto">
+      <div className="max-w-[1120px] mx-auto px-6 sm:px-10 py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pb-10 border-b border-[#EAE7F5]">
           <div>
-            <h2 className="text-xs font-semibold text-slate-900 mb-3">
+            <h2 className="text-[13px] font-semibold text-[#110E1B] mb-3.5">
               Marketplace &amp; gateway fees
             </h2>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-[13px] font-body font-normal">
               {MARKETPLACE_LINKS.map((item) => (
                 <li key={item.path}>
                   <a
                     href={item.path}
-                    className="text-slate-600 hover:text-emerald-700 transition-colors"
+                    className="text-[#5E5B70] hover:text-[#6929EC] transition-colors"
                   >
                     {item.label}
                   </a>
@@ -50,15 +50,15 @@ export const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold text-slate-900 mb-3">
+            <h2 className="text-[13px] font-semibold text-[#110E1B] mb-3.5">
               Tariffs, margin &amp; audits
             </h2>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-[13px] font-body font-normal">
               {TARIFF_AND_PROFIT_LINKS.map((item) => (
                 <li key={item.path}>
                   <a
                     href={item.path}
-                    className="text-slate-600 hover:text-emerald-700 transition-colors"
+                    className="text-[#5E5B70] hover:text-[#6929EC] transition-colors"
                   >
                     {item.label}
                   </a>
@@ -68,15 +68,15 @@ export const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold text-slate-900 mb-3">
+            <h2 className="text-[13px] font-semibold text-[#110E1B] mb-3.5">
               Verification &amp; legal
             </h2>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-[13px] font-body font-normal">
               {TRUST_LINKS.map((item) => (
                 <li key={item.path}>
                   <a
                     href={item.path}
-                    className="text-slate-600 hover:text-emerald-700 transition-colors"
+                    className="text-[#5E5B70] hover:text-[#6929EC] transition-colors"
                   >
                     {item.label}
                   </a>
@@ -86,19 +86,19 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] font-body text-[#86829A]">
           <p>
             &copy; 2026 SwiftKitHub · Built by{' '}
             <a
               href="https://muhammadjunaid.dev"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-700 hover:text-emerald-700 underline underline-offset-2 transition-colors"
+              className="text-[#5E5B70] hover:text-[#6929EC] underline underline-offset-2 transition-colors"
             >
               Muhammad Junaid
             </a>
           </p>
-          <p>All calculations run locally inside your browser.</p>
+          <p>100% client-side calculations</p>
         </div>
       </div>
     </footer>
