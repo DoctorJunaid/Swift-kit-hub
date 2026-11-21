@@ -1,6 +1,27 @@
 import React, { useState, useMemo } from 'react';
-import { ArrowRight, Check, Copy } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Copy,
+  CreditCard,
+  FileSpreadsheet,
+  Globe,
+  Landmark,
+  Package,
+  Percent,
+  Plus,
+  PoundSterling,
+  Scale,
+  ShoppingBag,
+  Store,
+  TrendingUp,
+  Video,
+  Wallet,
+} from 'lucide-react';
 import { round2 } from '../../utils/calculatorMath';
+import { OdometerNumber } from '../common/OdometerNumber';
+import { SlidingSegmentedControl, SegmentOption } from '../common/SlidingSegmentedControl';
 
 interface HomePageProps {
   currencySymbol?: string;
@@ -11,6 +32,7 @@ interface HomePageProps {
 
 type ChannelId = 'shopify' | 'etsy' | 'tiktok' | 'amazon' | 'stripe' | 'paypal';
 type FilterCategory = 'All' | 'Tariffs' | 'Fees' | 'Profit & Audits';
+type ViewScale = 'single' | 'monthly';
 
 interface ChannelModel {
   id: ChannelId;
@@ -28,7 +50,9 @@ interface DirectoryTool {
   name: string;
   path: string;
   category: Exclude<FilterCategory, 'All'>;
+  rateHint: string;
   summary: string;
+  icon: React.ReactNode;
 }
 
 const ALL_CALCULATORS: DirectoryTool[] = [
@@ -36,83 +60,119 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     name: 'US CBP De Minimis ($800) Tariff',
     path: '/us-cbp-de-minimis-800-suspension-calculator',
     category: 'Tariffs',
+    rateHint: 'HTS 301',
     summary: 'Cumulative HTS, Section 301 duties, and clearance fees.',
+    icon: <Globe className="w-[18px] h-[18px]" />,
   },
   {
     name: 'EU Parcel Duty & IOSS Calculator',
     path: '/eu-3-euro-low-value-parcel-duty-ioss',
     category: 'Tariffs',
+    rateHint: 'EUR 150 IOSS',
     summary: 'EU VAT, EUR 150 IOSS rules, and parcel duties.',
+    icon: <Landmark className="w-[18px] h-[18px]" />,
   },
   {
     name: 'Etsy Seller Fee Calculator',
     path: '/etsy-fee-calculator',
     category: 'Fees',
+    rateHint: '6.5% + 20¢',
     summary: 'Listing, 6.5% transaction, processing, and Offsite Ads.',
+    icon: <Store className="w-[18px] h-[18px]" />,
   },
   {
     name: 'Shopify Plan & Gateway Calculator',
     path: '/shopify-fee-calculator',
     category: 'Fees',
+    rateHint: '2.9% + 30¢',
     summary: 'Compare Basic, Grow, Advanced & Plus take rates.',
+    icon: <ShoppingBag className="w-[18px] h-[18px]" />,
   },
   {
     name: 'TikTok Shop US Fee Calculator',
     path: '/tiktok-shop-fee-calculator-us',
     category: 'Fees',
+    rateHint: '8.0% flat',
     summary: 'US 8% referral tier, FBT, and affiliate commissions.',
+    icon: <Video className="w-[18px] h-[18px]" />,
   },
   {
     name: 'TikTok Shop UK Fees & VAT',
     path: '/tiktok-shop-fee-calculator-uk',
     category: 'Fees',
+    rateHint: '5–9% + VAT',
     summary: 'UK 5–9% commission tiers with 20% VAT isolation.',
+    icon: <PoundSterling className="w-[18px] h-[18px]" />,
   },
   {
     name: 'Amazon FBA & Low-Inventory Fee',
     path: '/amazon-fba-low-inventory-fee-calculator',
     category: 'Fees',
+    rateHint: '15% + FBA',
     summary: 'Referral fee, FBA fulfillment, and low-inventory surcharges.',
+    icon: <Package className="w-[18px] h-[18px]" />,
   },
   {
     name: 'Stripe Fee & Reverse Invoice',
     path: '/stripe-fee-calculator',
     category: 'Fees',
+    rateHint: '2.9% + 30¢',
     summary: 'Domestic 2.9% + $0.30 and gross-up invoice math.',
+    icon: <CreditCard className="w-[18px] h-[18px]" />,
   },
   {
     name: 'PayPal Commercial Fee Calculator',
     path: '/paypal-fee-calculator',
     category: 'Fees',
+    rateHint: '3.49% + 49¢',
     summary: 'US 3.49% + $0.49 checkout and cross-border spreads.',
+    icon: <Wallet className="w-[18px] h-[18px]" />,
   },
   {
     name: 'Stripe vs Lemon Squeezy vs Polar',
     path: '/stripe-vs-lemon-squeezy-vs-polar-mor',
     category: 'Fees',
+    rateHint: 'MoR vs Card',
     summary: 'Direct card gateway vs Merchant of Record fees.',
+    icon: <Scale className="w-[18px] h-[18px]" />,
   },
   {
     name: 'Payout Statement CSV Auditor',
     path: '/payout-statement-auditor',
     category: 'Profit & Audits',
+    rateHint: 'Local CSV',
     summary: 'Audit Shopify, Etsy, and TikTok CSV payouts offline.',
+    icon: <FileSpreadsheet className="w-[18px] h-[18px]" />,
   },
   {
     name: 'Product Margin & Markup',
     path: '/product-margin-calculator',
     category: 'Profit & Audits',
+    rateHint: 'COGS → GM%',
     summary: 'Convert unit cost and retail into gross margin.',
+    icon: <Percent className="w-[18px] h-[18px]" />,
   },
   {
     name: 'Break-Even ROAS Calculator',
     path: '/break-even-roas-calculator',
     category: 'Profit & Audits',
+    rateHint: 'ROAS / CPA',
     summary: 'Exact contribution floor and max allowable ad CPA.',
+    icon: <TrendingUp className="w-[18px] h-[18px]" />,
   },
 ];
 
-const FILTER_TABS: FilterCategory[] = ['All', 'Tariffs', 'Fees', 'Profit & Audits'];
+const VIEW_SCALE_OPTIONS: SegmentOption<ViewScale>[] = [
+  { value: 'single', label: 'Per order' },
+  { value: 'monthly', label: '100 / mo' },
+];
+
+const FILTER_OPTIONS: SegmentOption<FilterCategory>[] = [
+  { value: 'All', label: 'All' },
+  { value: 'Tariffs', label: 'Tariffs' },
+  { value: 'Fees', label: 'Fees' },
+  { value: 'Profit & Audits', label: 'Profit & Audits' },
+];
 
 function formatMoney(value: number, symbol: string): string {
   const abs = Math.abs(value).toLocaleString('en-US', {
@@ -122,15 +182,78 @@ function formatMoney(value: number, symbol: string): string {
   return value < 0 ? `-${symbol}${abs}` : `${symbol}${abs}`;
 }
 
+function handleCardMouseMove(e: React.MouseEvent<HTMLElement>) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+}
+
+export function SellerCalculatorCard({
+  icon,
+  rateHint,
+  title,
+  description,
+  href,
+}: {
+  icon: React.ReactNode;
+  rateHint: string;
+  title: string;
+  description: string;
+  href: string;
+}) {
+  return (
+    <a
+      href={href}
+      onMouseMove={handleCardMouseMove}
+      className="
+        sk-tactile-card group flex flex-col justify-between rounded-[20px] bg-white p-6
+        border border-[#110E1B]/[0.07] shadow-[0_2px_8px_rgba(17,14,27,0.03)]
+      "
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] overflow-hidden"
+      >
+        <div className="sk-card-sheen" />
+      </div>
+
+      <div className="relative z-10">
+        <div className="flex items-center justify-between">
+          <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#F4F1FF] text-[#6929EC]">
+            {icon}
+          </div>
+          <span className="font-mono text-[11px] font-medium text-[#78748A]">
+            {rateHint}
+          </span>
+        </div>
+
+        <h3 className="mt-4 font-display text-[16px] font-semibold tracking-[-0.015em] text-[#110E1B] transition-colors duration-200 group-hover:text-[#5B1FD6]">
+          {title}
+        </h3>
+
+        <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">
+          {description}
+        </p>
+      </div>
+
+      <div className="relative z-10 mt-5 flex items-center gap-1.5 text-[13px] font-medium text-[#110E1B]/75 transition-colors duration-200 group-hover:text-[#6929EC]">
+        <span>Open</span>
+        <span className="sk-card-arrow">&rarr;</span>
+      </div>
+    </a>
+  );
+}
+
 export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
   const [selectedChannelId, setSelectedChannelId] = useState<ChannelId>('shopify');
   const [salePrice, setSalePrice] = useState<number>(50);
   const [cogs, setCogs] = useState<number>(14);
   const [shippingCost, setShippingCost] = useState<number>(5);
   const [includeEtsyOffsiteAds, setIncludeEtsyOffsiteAds] = useState<boolean>(false);
-  const [viewMode, setViewMode] = useState<'single' | 'monthly'>('single');
+  const [viewMode, setViewMode] = useState<ViewScale>('single');
   const [directoryFilter, setDirectoryFilter] = useState<FilterCategory>('All');
   const [copied, setCopied] = useState<boolean>(false);
+  const [isFormulaOpen, setIsFormulaOpen] = useState<boolean>(false);
 
   const gross = Math.max(0, Number(salePrice) || 0);
   const cleanCogs = Math.max(0, Number(cogs) || 0);
@@ -171,6 +294,11 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
     ];
   }, [gross, productCosts, includeEtsyOffsiteAds]);
 
+  const channelOptions = useMemo<SegmentOption<ChannelId>[]>(
+    () => channels.map((ch) => ({ value: ch.id, label: ch.shortName })),
+    [channels]
+  );
+
   const rankedChannels = useMemo(
     () => [...channels].sort((a, b) => b.netKeepDollar - a.netKeepDollar),
     [channels]
@@ -185,6 +313,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
   const multiplier = viewMode === 'monthly' ? 100 : 1;
 
   const displayGross = round2(gross * multiplier);
+  const displayCosts = round2(productCosts * multiplier);
   const displayFee = round2(activeChannel.feeDollar * multiplier);
   const displayNet = round2(activeChannel.netKeepDollar * multiplier);
   const breakEvenRoas = activeChannel.netKeepDollar > 0 ? round2(gross / activeChannel.netKeepDollar) : null;
@@ -216,6 +345,8 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
         : ALL_CALCULATORS.filter((t) => t.category === directoryFilter),
     [directoryFilter]
   );
+
+  const gridRemainder = visibleTools.length % 3;
 
   const handleNumInput = (setter: React.Dispatch<React.SetStateAction<number>>, raw: string) => {
     const val = parseFloat(raw);
@@ -265,20 +396,21 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
         />
       </svg>
 
-      {/* 1. Editorial Hero */}
+      {/* 1. Editorial Hero with Staggered Entrance Choreography */}
       <section className="relative max-w-[1120px] mx-auto px-6 sm:px-10 pt-10 pb-14 sm:pt-16 sm:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full border border-[#110E1B]/25 bg-white/60 text-[12px] font-medium text-[#110E1B]">
-              Profit Calculator
-            </span>
-            <h1 className="mt-6 font-display text-[40px] sm:text-[46px] md:text-[52px] font-normal leading-[1.12] tracking-[-0.03em] text-[#110E1B] max-w-[15ch]">
+            <h1
+              className="sk-hero-enter font-display text-[40px] sm:text-[46px] md:text-[52px] font-normal leading-[1.12] tracking-[-0.03em] text-[#110E1B] max-w-[15ch]"
+              style={{ animationDelay: '0ms' }}
+            >
               Calculate the exact profit you keep on every online order.
             </h1>
             <a
               href="#calculator"
               aria-label="Jump to calculator"
-              className="inline-flex mt-10 sm:mt-14 text-[#6929EC] hover:translate-y-1 transition-transform"
+              className="sk-hero-enter inline-flex mt-10 sm:mt-14 text-[#6929EC] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-y-1"
+              style={{ animationDelay: '60ms' }}
             >
               <svg viewBox="0 0 28 44" className="w-7 h-11" fill="none" stroke="currentColor" strokeWidth="1.25">
                 <line x1="14" y1="2" x2="14" y2="40" />
@@ -290,7 +422,10 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
           {/* Right: Warm Stone Backdrop + Overlapping Crisp White KPI Card */}
           <div className="lg:col-span-5 flex lg:justify-end">
             <div className="relative w-full max-w-[320px] sm:max-w-[340px] pl-4 sm:pl-8">
-              <div className="h-[340px] rounded-[24px] bg-[#F3EFEA] border border-[#E7E0D7] p-6 flex flex-col justify-between overflow-hidden relative">
+              <div
+                className="sk-hero-enter h-[340px] rounded-[24px] bg-[#F3EFEA] border border-[#E7E0D7] p-6 flex flex-col justify-between overflow-hidden relative"
+                style={{ animationDelay: '120ms' }}
+              >
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#EAE2D7]/70"
@@ -306,7 +441,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                     >
                       <span className="font-normal text-[#575049]">{ch.shortName}</span>
                       <span className="font-semibold tabular-nums text-[#1C1917]">
-                        {formatMoney(ch.netKeepDollar, currencySymbol)}
+                        <OdometerNumber value={formatMoney(ch.netKeepDollar, currencySymbol)} />
                       </span>
                     </div>
                   ))}
@@ -314,7 +449,10 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                 <div className="h-10" aria-hidden="true" />
               </div>
 
-              <div className="absolute left-0 bottom-6 z-10 w-[212px] rounded-[18px] bg-white p-5 border border-[#ECE9F6] shadow-[0_20px_40px_rgba(17,14,27,0.12)]">
+              <div
+                className="sk-hero-enter absolute left-0 bottom-6 z-10 w-[212px] rounded-[18px] bg-white p-5 border border-[#ECE9F6] shadow-[0_20px_40px_rgba(17,14,27,0.12)]"
+                style={{ animationDelay: '180ms' }}
+              >
                 <svg
                   viewBox="0 0 20 20"
                   fill="#6929EC"
@@ -325,7 +463,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                 </svg>
                 <div className="text-[11.5px] font-medium text-[#646175]">Best net margin</div>
                 <div className="text-[34px] font-medium tracking-[-0.03em] text-[#110E1B] tabular-nums mt-1 leading-none">
-                  {topChannel.netKeepPct.toFixed(1)}%
+                  <OdometerNumber value={`${topChannel.netKeepPct.toFixed(1)}%`} />
                 </div>
                 <svg viewBox="0 0 160 36" className="w-full h-8 mt-2.5 overflow-visible" aria-hidden="true">
                   <defs>
@@ -337,10 +475,12 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                   <path d={sparkline.areaPath} fill="url(#skMintFill)" />
                   <path
                     d={sparkline.linePath}
+                    pathLength={1}
                     fill="none"
                     stroke="#56D39A"
                     strokeWidth="2"
                     strokeLinecap="round"
+                    className="sk-sparkline-path"
                   />
                 </svg>
               </div>
@@ -367,30 +507,21 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                 </h2>
               </div>
 
-              {/* Clean Segmented Channel Bar */}
-              <div
-                className="mt-6 bg-[#F4F3F8] p-1 rounded-xl grid grid-cols-3 sm:grid-cols-6 gap-1"
-                role="group"
-                aria-label="Selling channel"
-              >
-                {channels.map((ch) => {
-                  const selected = ch.id === activeChannel.id;
-                  return (
-                    <button
-                      key={ch.id}
-                      type="button"
-                      onClick={() => setSelectedChannelId(ch.id)}
-                      className={`py-2 px-2 rounded-[9px] text-[12px] transition-colors cursor-pointer ${
-                        selected
-                          ? 'bg-white text-[#110E1B] font-semibold shadow-xs'
-                          : 'text-[#646175] hover:text-[#110E1B] font-medium'
-                      }`}
-                    >
-                      {ch.shortName}
-                    </button>
-                  );
-                })}
-              </div>
+              {/* Sliding Segmented Channel Bar */}
+              <SlidingSegmentedControl
+                layout="grid"
+                mobileCols={3}
+                cols={6}
+                options={channelOptions}
+                value={selectedChannelId}
+                onChange={setSelectedChannelId}
+                ariaLabel="Selling channel"
+                className="mt-6 bg-[#F4F3F8] p-1 rounded-xl"
+                pillClassName="bg-white rounded-[9px] shadow-[0_2px_6px_rgba(17,14,27,0.06)]"
+                activeTextClassName="text-[#110E1B] font-semibold"
+                inactiveTextClassName="text-[#646175] hover:text-[#110E1B] font-medium"
+                buttonClassName="py-2 px-2 text-[12px]"
+              />
 
               {/* Three Roomy Borderless Filled Inputs */}
               <div className="mt-7 space-y-6">
@@ -470,80 +601,91 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                   </h2>
                 </div>
 
-                <div className="bg-white/15 p-1 rounded-lg inline-flex text-[12px]" role="group" aria-label="Payout volume scale">
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('single')}
-                    className={`px-3 py-1 rounded-[6px] transition-colors cursor-pointer ${
-                      viewMode === 'single'
-                        ? 'bg-white text-[#6929EC] font-medium'
-                        : 'text-white/80 hover:text-white font-normal'
-                    }`}
-                  >
-                    Per order
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('monthly')}
-                    className={`px-3 py-1 rounded-[6px] transition-colors cursor-pointer ${
-                      viewMode === 'monthly'
-                        ? 'bg-white text-[#6929EC] font-medium'
-                        : 'text-white/80 hover:text-white font-normal'
-                    }`}
-                  >
-                    100 / mo
-                  </button>
-                </div>
+                <SlidingSegmentedControl
+                  layout="grid"
+                  cols={2}
+                  options={VIEW_SCALE_OPTIONS}
+                  value={viewMode}
+                  onChange={setViewMode}
+                  ariaLabel="Payout volume scale"
+                  className="bg-white/15 p-1 rounded-lg min-w-[164px]"
+                  pillClassName="bg-white rounded-[6px] shadow-xs"
+                  activeTextClassName="text-[#6929EC] font-medium"
+                  inactiveTextClassName="text-white/85 hover:text-white font-normal"
+                  buttonClassName="px-3 py-1 text-[12px] whitespace-nowrap"
+                />
               </div>
 
               <div className="mt-7 divide-y divide-white/15">
                 <div className="py-5 flex items-center justify-between gap-4">
-                  <span className="text-[14px] text-white/85 font-normal">Net profit retained</span>
-                  <span className="text-[26px] font-semibold tracking-[-0.025em] text-white tabular-nums">
-                    {formatMoney(displayNet, currencySymbol)}
-                  </span>
-                </div>
-                <div className="py-5 flex items-center justify-between gap-4">
                   <span className="text-[14px] text-white/85 font-normal">Net profit margin</span>
-                  <span className="text-[20px] font-medium text-white tabular-nums">
-                    {activeChannel.netKeepPct.toFixed(1)}%
+                  <span className="text-[19px] font-medium text-white tabular-nums">
+                    <OdometerNumber value={`${activeChannel.netKeepPct.toFixed(1)}%`} />
                   </span>
                 </div>
                 <div className="py-5 flex items-center justify-between gap-4">
                   <span className="text-[14px] text-white/85 font-normal">
                     Platform &amp; payment fees ({activeChannel.feePct.toFixed(1)}%)
                   </span>
-                  <span className="text-[20px] font-medium text-white tabular-nums">
-                    -{formatMoney(displayFee, currencySymbol)}
+                  <span className="text-[19px] font-medium text-white tabular-nums">
+                    <OdometerNumber value={`-${formatMoney(displayFee, currencySymbol)}`} />
                   </span>
                 </div>
                 <div className="py-5 flex items-center justify-between gap-4">
                   <span className="text-[14px] text-white/85 font-normal">Break-even ROAS floor</span>
-                  <span className="text-[20px] font-medium text-white tabular-nums">
-                    {breakEvenRoas ? `${breakEvenRoas.toFixed(2)}x` : 'Unprofitable'}
+                  <span className="text-[19px] font-medium text-white tabular-nums">
+                    {breakEvenRoas ? (
+                      <OdometerNumber value={`${breakEvenRoas.toFixed(2)}x`} />
+                    ) : (
+                      <span>Unprofitable</span>
+                    )}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8">
-              <button
-                type="button"
-                onClick={handleCopyBreakdown}
-                className="w-full h-[50px] rounded-[12px] bg-[#110C1D] hover:bg-[#1E1633] text-white text-[14px] font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-              >
-                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                <span>{copied ? 'Copied to clipboard' : 'Copy profit breakdown'}</span>
-              </button>
+            <div>
+              <div className="mt-6 flex items-baseline justify-between border-t border-white/15 pt-5">
+                <span className="text-[16px] font-medium text-white">Net profit retained</span>
+                <span className="font-display text-[28px] font-semibold tracking-[-0.02em] text-white tabular-nums">
+                  <OdometerNumber value={formatMoney(displayNet, currencySymbol)} />
+                </span>
+              </div>
+
+              <div className="mt-6">
+                <button
+                  type="button"
+                  onClick={handleCopyBreakdown}
+                  className="sk-btn-matte w-full h-[50px] rounded-[12px] bg-[#110C1D] hover:bg-[#1E1633] text-white text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                  <span>{copied ? 'Copied to clipboard' : 'Copy profit breakdown'}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Fee Formula Note & Dedicated Link Below Split Card */}
+        {/* Fee Formula Note, Expandable Accordion Trigger & Dedicated Link Below Split Card */}
         <div className="mt-4 px-1 flex flex-wrap items-center justify-between gap-2 text-[13px] font-body text-[#5E5B70]">
-          <span>
-            {activeChannel.name} · 2026 schedule: {activeChannel.ruleSummary}
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>
+              {activeChannel.name} · 2026 schedule: {activeChannel.ruleSummary}
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsFormulaOpen((prev) => !prev)}
+              aria-expanded={isFormulaOpen}
+              className="inline-flex items-center gap-1 font-medium text-[#110E1B] hover:text-[#6929EC] transition-colors cursor-pointer"
+            >
+              <span>Formula &amp; details</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isFormulaOpen ? 'rotate-180' : 'rotate-0'
+                }`}
+              />
+            </button>
+          </div>
           <a
             href={activeChannel.path}
             className="font-medium text-[#6929EC] hover:text-[#5B1FD6] inline-flex items-center gap-1 transition-colors"
@@ -553,8 +695,51 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
           </a>
         </div>
 
-        {/* Compact 6-Channel Comparison Row */}
-        <div className="mt-7 rounded-[20px] bg-white border border-[#EAE7F5] shadow-[0_12px_32px_rgba(20,16,53,0.03)] p-6">
+        {/* Zero-Reflow Grid Accordion for Expandable Formula Math */}
+        <div className="sk-accordion" data-open={isFormulaOpen ? 'true' : 'false'}>
+          <div className="sk-accordion-inner">
+            <div className="sk-accordion-content pt-3">
+              <div className="rounded-[16px] bg-white border border-[#110E1B]/[0.07] p-5 grid grid-cols-1 sm:grid-cols-4 gap-4 text-[13px] font-body text-[#5E5B70]">
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#86829A]">
+                    Gross order volume
+                  </div>
+                  <div className="mt-1 font-semibold text-[#110E1B] tabular-nums">
+                    {formatMoney(displayGross, currencySymbol)}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#86829A]">
+                    Platform fee deduction
+                  </div>
+                  <div className="mt-1 font-semibold text-[#110E1B] tabular-nums">
+                    -{formatMoney(displayFee, currencySymbol)} ({activeChannel.feePct.toFixed(2)}%)
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#86829A]">
+                    Landed COGS &amp; shipping
+                  </div>
+                  <div className="mt-1 font-semibold text-[#110E1B] tabular-nums">
+                    -{formatMoney(displayCosts, currencySymbol)}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#86829A]">
+                    Break-even ROAS equation
+                  </div>
+                  <div className="mt-1 font-semibold text-[#110E1B] tabular-nums">
+                    {formatMoney(gross, currencySymbol)} &divide; {formatMoney(activeChannel.netKeepDollar, currencySymbol)} ={' '}
+                    {breakEvenRoas ? `${breakEvenRoas.toFixed(2)}x` : 'N/A'}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Borderless-Outer 6-Channel Comparison Tiles Directly on #F7F5FC */}
+        <div className="mt-10">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-[15px] font-medium text-[#110E1B]">
               Compare all 6 channels on a {currencySymbol}{gross.toFixed(0)} order
@@ -570,18 +755,31 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                   key={ch.id}
                   type="button"
                   onClick={() => setSelectedChannelId(ch.id)}
-                  className={`text-left rounded-[14px] p-4 border transition-colors cursor-pointer ${
+                  onMouseMove={handleCardMouseMove}
+                  className={`sk-tactile-card text-left rounded-[16px] bg-white p-4 cursor-pointer ${
                     isSelected
-                      ? 'border-[#6929EC] bg-[#F7F4FF]'
-                      : 'border-[#EAE7F5] bg-white hover:border-[#D5CCF2]'
+                      ? 'sk-channel-selected border-[1.5px] border-[#6929EC] shadow-[0_10px_24px_rgba(105,41,236,0.09)]'
+                      : 'border border-[#110E1B]/[0.07] shadow-[0_2px_6px_rgba(17,14,27,0.02)]'
                   }`}
                 >
-                  <div className="text-[12px] font-medium text-[#5E5B70]">{ch.shortName}</div>
-                  <div className="text-[18px] font-semibold tracking-[-0.02em] text-[#110E1B] tabular-nums mt-1">
-                    {formatMoney(ch.netKeepDollar, currencySymbol)}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-[inherit] overflow-hidden"
+                  >
+                    <div className="sk-card-sheen" />
                   </div>
-                  <div className={`text-[12px] font-body tabular-nums mt-0.5 ${isSelected ? 'text-[#6929EC] font-medium' : 'text-[#86829A]'}`}>
-                    {ch.feePct.toFixed(1)}% fee
+                  <div className="relative z-10 text-[12px] font-medium text-[#5E5B70]">
+                    {ch.shortName}
+                  </div>
+                  <div className="relative z-10 text-[18px] font-semibold tracking-[-0.02em] text-[#110E1B] tabular-nums mt-1">
+                    <OdometerNumber value={formatMoney(ch.netKeepDollar, currencySymbol)} />
+                  </div>
+                  <div
+                    className={`relative z-10 text-[12px] font-body tabular-nums mt-0.5 ${
+                      isSelected ? 'text-[#6929EC] font-medium' : 'text-[#86829A]'
+                    }`}
+                  >
+                    <OdometerNumber value={`${ch.feePct.toFixed(1)}%`} /> fee
                   </div>
                 </button>
               );
@@ -590,63 +788,77 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
         </div>
       </section>
 
-      {/* 3. All 13 Seller Calculators */}
+      {/* 3. All 13 Seller Calculators on Continuous #F7F5FC */}
       <section id="calculators" className="relative max-w-[1120px] mx-auto px-6 sm:px-10 pt-10 pb-16">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-[28px] sm:text-[32px] font-medium tracking-[-0.025em] text-[#110E1B]">
             All 13 seller calculators
           </h2>
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter calculators">
-            {FILTER_TABS.map((tab) => {
-              const active = directoryFilter === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setDirectoryFilter(tab)}
-                  className={`px-3.5 py-1.5 rounded-[10px] text-[13px] transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#110C1D] text-white font-medium'
-                      : 'bg-white border border-[#EAE7F5] text-[#5E5B70] hover:text-[#110E1B] font-normal'
-                  }`}
-                >
-                  {tab}
-                </button>
-              );
-            })}
-          </div>
+          <SlidingSegmentedControl
+            layout="pills"
+            options={FILTER_OPTIONS}
+            value={directoryFilter}
+            onChange={setDirectoryFilter}
+            ariaLabel="Filter calculators"
+            className="bg-white border border-[#110E1B]/[0.07] p-1 rounded-[12px] inline-flex flex-wrap gap-1"
+            pillClassName="bg-[#110C1D] rounded-[9px]"
+            activeTextClassName="text-white font-medium"
+            inactiveTextClassName="text-[#5E5B70] hover:text-[#110E1B] font-normal"
+            buttonClassName="px-3.5 py-1.5 text-[13px] whitespace-nowrap"
+          />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
           {visibleTools.map((tool) => (
-            <a
+            <SellerCalculatorCard
               key={tool.path}
+              icon={tool.icon}
+              rateHint={tool.rateHint}
+              title={tool.name}
+              description={tool.summary}
               href={tool.path}
-              className="bg-white rounded-[16px] p-6 border border-[#EAE7F5] hover:border-[#6929EC]/40 hover:shadow-[0_12px_30px_rgba(105,41,236,0.06)] transition-all group flex flex-col justify-between"
+            />
+          ))}
+
+          {gridRemainder !== 0 && (
+            <a
+              href="/contact"
+              onMouseMove={handleCardMouseMove}
+              className={`sk-tactile-card group flex flex-col justify-between rounded-[20px] border border-dashed border-[#D5D0E8] bg-white/50 p-6 hover:border-[#6929EC]/40 hover:bg-white/80 ${
+                gridRemainder === 1 ? 'lg:col-span-2' : ''
+              }`}
             >
-              <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6929EC] mb-2">
-                  {tool.category}
+              <div className="relative z-10">
+                <div className="flex items-center justify-between">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-white border border-[#EAE7F5] text-[#6929EC]">
+                    <Plus className="w-[18px] h-[18px]" />
+                  </div>
+                  <span className="font-mono text-[11px] font-medium text-[#78748A]">
+                    2026 Roadmap
+                  </span>
                 </div>
-                <h3 className="text-[16px] font-semibold text-[#110E1B] mb-2 group-hover:text-[#6929EC] transition-colors">
-                  {tool.name}
+
+                <h3 className="mt-4 font-display text-[16px] font-semibold tracking-[-0.015em] text-[#110E1B] transition-colors group-hover:text-[#5B1FD6]">
+                  Request a seller calculator
                 </h3>
-                <p className="text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">
-                  {tool.summary}
+
+                <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#5E5B70] font-body max-w-md">
+                  Need another marketplace schedule, VAT country preset, or customs tariff formula added next? Let us know.
                 </p>
               </div>
-              <span className="text-[13px] font-medium text-[#6929EC] mt-5 inline-flex items-center gap-1">
-                <span>Open</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-              </span>
+
+              <div className="relative z-10 mt-5 flex items-center gap-1.5 text-[13px] font-medium text-[#110E1B]/75 transition-colors group-hover:text-[#6929EC]">
+                <span>Send request</span>
+                <span className="sk-card-arrow">&rarr;</span>
+              </div>
             </a>
-          ))}
+          )}
         </div>
       </section>
 
       {/* 4. Compact Provenance Bar */}
       <section className="relative max-w-[1120px] mx-auto px-6 sm:px-10 pb-16">
-        <div className="rounded-[16px] bg-white border border-[#EAE7F5] px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-[13px] font-body text-[#5E5B70]">
+        <div className="rounded-[16px] bg-white border border-[#110E1B]/[0.07] px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-[13px] font-body text-[#5E5B70]">
           <span>
             Audited 2026 CBP, EU IOSS, Etsy, Shopify, TikTok &amp; Amazon schedules · 100% local in-browser calculations.
           </span>

@@ -644,6 +644,22 @@ function getPrerenderHeader(activePath = '/') {
 }
 
 function generateHomeStaticContent(route) {
+  const staticCards = [
+    { href: '/us-cbp-de-minimis-800-suspension-calculator', rate: 'HTS 301', title: 'US CBP De Minimis ($800) Tariff', desc: 'Cumulative HTS, Section 301 duties, and clearance fees.' },
+    { href: '/eu-3-euro-low-value-parcel-duty-ioss', rate: 'EUR 150 IOSS', title: 'EU Parcel Duty &amp; IOSS Calculator', desc: 'EU VAT, EUR 150 IOSS rules, and parcel duties.' },
+    { href: '/etsy-fee-calculator', rate: '6.5% + 20¢', title: 'Etsy Seller Fee Calculator', desc: 'Listing, 6.5% transaction, processing, and Offsite Ads.' },
+    { href: '/shopify-fee-calculator', rate: '2.9% + 30¢', title: 'Shopify Plan &amp; Gateway Calculator', desc: 'Compare Basic, Grow, Advanced &amp; Plus take rates.' },
+    { href: '/tiktok-shop-fee-calculator-us', rate: '8.0% flat', title: 'TikTok Shop US Fee Calculator', desc: 'US 8% referral tier, FBT, and affiliate commissions.' },
+    { href: '/tiktok-shop-fee-calculator-uk', rate: '5–9% + VAT', title: 'TikTok Shop UK Fees &amp; VAT', desc: 'UK 5–9% commission tiers with 20% VAT isolation.' },
+    { href: '/amazon-fba-low-inventory-fee-calculator', rate: '15% + FBA', title: 'Amazon FBA &amp; Low-Inventory Fee', desc: 'Referral fee, FBA fulfillment, and low-inventory surcharges.' },
+    { href: '/stripe-fee-calculator', rate: '2.9% + 30¢', title: 'Stripe Fee &amp; Reverse Invoice', desc: 'Domestic 2.9% + $0.30 and gross-up invoice math.' },
+    { href: '/paypal-fee-calculator', rate: '3.49% + 49¢', title: 'PayPal Commercial Fee Calculator', desc: 'US 3.49% + $0.49 checkout and cross-border spreads.' },
+    { href: '/stripe-vs-lemon-squeezy-vs-polar-mor', rate: 'MoR vs Card', title: 'Stripe vs Lemon Squeezy vs Polar', desc: 'Direct card gateway vs Merchant of Record fees.' },
+    { href: '/payout-statement-auditor', rate: 'Local CSV', title: 'Payout Statement CSV Auditor', desc: 'Audit Shopify, Etsy, and TikTok CSV payouts offline.' },
+    { href: '/product-margin-calculator', rate: 'COGS → GM%', title: 'Product Margin &amp; Markup', desc: 'Convert unit cost and retail into gross margin.' },
+    { href: '/break-even-roas-calculator', rate: 'ROAS / CPA', title: 'Break-Even ROAS Calculator', desc: 'Exact contribution floor and max allowable ad CPA.' },
+  ];
+
   return `
     <div class="min-h-screen flex flex-col bg-[#F7F5FC] text-[#110E1B] font-sans antialiased">
       ${getPrerenderHeader('/')}
@@ -652,10 +668,7 @@ function generateHomeStaticContent(route) {
         <section class="relative max-w-[1120px] mx-auto px-6 sm:px-10 pt-10 pb-14 sm:pt-16 sm:pb-20">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div class="lg:col-span-7">
-              <span class="inline-flex items-center px-3.5 py-1 rounded-full border border-[#110E1B]/25 bg-white/60 text-[12px] font-medium text-[#110E1B]">
-                Profit Calculator
-              </span>
-              <h1 class="mt-6 font-display text-[40px] sm:text-[46px] md:text-[52px] font-normal leading-[1.12] tracking-[-0.03em] text-[#110E1B] max-w-[15ch]">
+              <h1 class="font-display text-[40px] sm:text-[46px] md:text-[52px] font-normal leading-[1.12] tracking-[-0.03em] text-[#110E1B] max-w-[15ch]">
                 ${route.h1 || 'Calculate the exact profit you keep on every online order.'}
               </h1>
             </div>
@@ -691,13 +704,18 @@ function generateHomeStaticContent(route) {
               <div>
                 <h2 class="text-[20px] font-medium tracking-[-0.02em] text-white">Profit Calculation Results</h2>
                 <div class="mt-7 divide-y divide-white/15 text-[14px]">
-                  <div class="py-5 flex items-center justify-between"><span class="text-white/85">Net profit retained</span><span class="text-[26px] font-semibold tabular-nums">$29.25</span></div>
-                  <div class="py-5 flex items-center justify-between"><span class="text-white/85">Net profit margin</span><span class="text-[20px] font-medium tabular-nums">58.5%</span></div>
-                  <div class="py-5 flex items-center justify-between"><span class="text-white/85">Platform &amp; payment fees (3.5%)</span><span class="text-[20px] font-medium tabular-nums">-$1.75</span></div>
-                  <div class="py-5 flex items-center justify-between"><span class="text-white/85">Break-even ROAS floor</span><span class="text-[20px] font-medium tabular-nums">1.71x</span></div>
+                  <div class="py-5 flex items-center justify-between"><span class="text-white/85">Net profit margin</span><span class="text-[19px] font-medium tabular-nums">58.5%</span></div>
+                  <div class="py-5 flex items-center justify-between"><span class="text-white/85">Platform &amp; payment fees (3.5%)</span><span class="text-[19px] font-medium tabular-nums">-$1.75</span></div>
+                  <div class="py-5 flex items-center justify-between"><span class="text-white/85">Break-even ROAS floor</span><span class="text-[19px] font-medium tabular-nums">1.71x</span></div>
                 </div>
               </div>
-              <div class="mt-8 h-[50px] rounded-[12px] bg-[#110C1D] text-white text-[14px] font-medium flex items-center justify-center">Copy profit breakdown</div>
+              <div>
+                <div class="mt-6 flex items-baseline justify-between border-t border-white/15 pt-5">
+                  <span class="text-[16px] font-medium text-white">Net profit retained</span>
+                  <span class="font-display text-[28px] font-semibold tracking-[-0.02em] text-white tabular-nums">$29.25</span>
+                </div>
+                <div class="mt-6 h-[50px] rounded-[12px] bg-[#110C1D] text-white text-[14px] font-medium flex items-center justify-center">Copy profit breakdown</div>
+              </div>
             </div>
           </div>
 
@@ -706,15 +724,15 @@ function generateHomeStaticContent(route) {
             <a href="/shopify-fee-calculator" class="font-medium text-[#6929EC]">Open full Shopify calculator &rarr;</a>
           </div>
 
-          <div class="mt-7 rounded-[20px] bg-white border border-[#EAE7F5] p-6">
+          <div class="mt-10">
             <h3 class="text-[15px] font-medium text-[#110E1B]">Compare all 6 channels on a $50 order</h3>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-4 text-[13px]">
-              <div class="rounded-[14px] p-4 border border-[#6929EC] bg-[#F7F4FF]"><div class="text-[#5E5B70]">Shopify</div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$29.25</div><div class="text-[#6929EC] text-[12px]">3.5% fee</div></div>
-              <div class="rounded-[14px] p-4 border border-[#EAE7F5]"><div class="text-[#5E5B70]">Stripe</div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$29.25</div><div class="text-[#86829A] text-[12px]">3.5% fee</div></div>
-              <div class="rounded-[14px] p-4 border border-[#EAE7F5]"><div class="text-[#5E5B70]">PayPal</div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$28.76</div><div class="text-[#86829A] text-[12px]">4.5% fee</div></div>
-              <div class="rounded-[14px] p-4 border border-[#EAE7F5]"><div class="text-[#5E5B70]">TikTok</div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$27.00</div><div class="text-[#86829A] text-[12px]">8.0% fee</div></div>
-              <div class="rounded-[14px] p-4 border border-[#EAE7F5]"><div class="text-[#5E5B70]">Etsy</div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$25.80</div><div class="text-[#86829A] text-[12px]">10.4% fee</div></div>
-              <div class="rounded-[14px] p-4 border border-[#EAE7F5]"><div class="text-[#5E5B70]">Amazon</div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$20.28</div><div class="text-[#86829A] text-[12px]">21.4% fee</div></div>
+              <div class="rounded-[16px] bg-white p-4 border-[1.5px] border-[#6929EC] shadow-[0_10px_24px_rgba(105,41,236,0.09)]"><div class="text-[#5E5B70]">Shopify</div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$29.25</div><div class="text-[#6929EC] text-[12px]">3.5% fee</div></div>
+              <div class="rounded-[16px] bg-white p-4 border border-[#110E1B]/[0.07]"><div class="text-[#5E5B70]">Stripe</div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$29.25</div><div class="text-[#86829A] text-[12px]">3.5% fee</div></div>
+              <div class="rounded-[16px] bg-white p-4 border border-[#110E1B]/[0.07]"><div class="text-[#5E5B70]">PayPal</div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$28.76</div><div class="text-[#86829A] text-[12px]">4.5% fee</div></div>
+              <div class="rounded-[16px] bg-white p-4 border border-[#110E1B]/[0.07]"><div class="text-[#5E5B70]">TikTok</div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$27.00</div><div class="text-[#86829A] text-[12px]">8.0% fee</div></div>
+              <div class="rounded-[16px] bg-white p-4 border border-[#110E1B]/[0.07]"><div class="text-[#5E5B70]">Etsy</div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$25.80</div><div class="text-[#86829A] text-[12px]">10.4% fee</div></div>
+              <div class="rounded-[16px] bg-white p-4 border border-[#110E1B]/[0.07]"><div class="text-[#5E5B70]">Amazon</div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$20.28</div><div class="text-[#86829A] text-[12px]">21.4% fee</div></div>
             </div>
           </div>
         </section>
@@ -722,24 +740,33 @@ function generateHomeStaticContent(route) {
         <section id="calculators" class="max-w-[1120px] mx-auto px-6 sm:px-10 pt-10 pb-16">
           <h2 class="text-[28px] sm:text-[32px] font-medium tracking-[-0.025em] text-[#110E1B]">All 13 seller calculators</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
-            <a href="/us-cbp-de-minimis-800-suspension-calculator" class="bg-white rounded-[16px] p-6 border border-[#EAE7F5] block"><div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6929EC] mb-2">Tariffs</div><h3 class="text-[16px] font-semibold text-[#110E1B] mb-2">US CBP De Minimis ($800) Tariff</h3><p class="text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">Cumulative HTS, Section 301 duties, and clearance fees.</p></a>
-            <a href="/eu-3-euro-low-value-parcel-duty-ioss" class="bg-white rounded-[16px] p-6 border border-[#EAE7F5] block"><div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6929EC] mb-2">Tariffs</div><h3 class="text-[16px] font-semibold text-[#110E1B] mb-2">EU Parcel Duty &amp; IOSS Calculator</h3><p class="text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">EU VAT, EUR 150 IOSS rules, and parcel duties.</p></a>
-            <a href="/etsy-fee-calculator" class="bg-white rounded-[16px] p-6 border border-[#EAE7F5] block"><div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6929EC] mb-2">Fees</div><h3 class="text-[16px] font-semibold text-[#110E1B] mb-2">Etsy Seller Fee Calculator</h3><p class="text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">Listing, 6.5% transaction, processing, and Offsite Ads.</p></a>
-            <a href="/shopify-fee-calculator" class="bg-white rounded-[16px] p-6 border border-[#EAE7F5] block"><div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6929EC] mb-2">Fees</div><h3 class="text-[16px] font-semibold text-[#110E1B] mb-2">Shopify Plan &amp; Gateway Calculator</h3><p class="text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">Compare Basic, Grow, Advanced &amp; Plus take rates.</p></a>
-            <a href="/tiktok-shop-fee-calculator-us" class="bg-white rounded-[16px] p-6 border border-[#EAE7F5] block"><div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6929EC] mb-2">Fees</div><h3 class="text-[16px] font-semibold text-[#110E1B] mb-2">TikTok Shop US Fee Calculator</h3><p class="text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">US 8% referral tier, FBT, and affiliate commissions.</p></a>
-            <a href="/tiktok-shop-fee-calculator-uk" class="bg-white rounded-[16px] p-6 border border-[#EAE7F5] block"><div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6929EC] mb-2">Fees</div><h3 class="text-[16px] font-semibold text-[#110E1B] mb-2">TikTok Shop UK Fees &amp; VAT</h3><p class="text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">UK 5–9% commission tiers with 20% VAT isolation.</p></a>
-            <a href="/amazon-fba-low-inventory-fee-calculator" class="bg-white rounded-[16px] p-6 border border-[#EAE7F5] block"><div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6929EC] mb-2">Fees</div><h3 class="text-[16px] font-semibold text-[#110E1B] mb-2">Amazon FBA &amp; Low-Inventory Fee</h3><p class="text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">Referral fee, FBA fulfillment, and low-inventory surcharges.</p></a>
-            <a href="/stripe-fee-calculator" class="bg-white rounded-[16px] p-6 border border-[#EAE7F5] block"><div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6929EC] mb-2">Fees</div><h3 class="text-[16px] font-semibold text-[#110E1B] mb-2">Stripe Fee &amp; Reverse Invoice</h3><p class="text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">Domestic 2.9% + $0.30 and gross-up invoice math.</p></a>
-            <a href="/paypal-fee-calculator" class="bg-white rounded-[16px] p-6 border border-[#EAE7F5] block"><div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6929EC] mb-2">Fees</div><h3 class="text-[16px] font-semibold text-[#110E1B] mb-2">PayPal Commercial Fee Calculator</h3><p class="text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">US 3.49% + $0.49 checkout and cross-border spreads.</p></a>
-            <a href="/stripe-vs-lemon-squeezy-vs-polar-mor" class="bg-white rounded-[16px] p-6 border border-[#EAE7F5] block"><div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6929EC] mb-2">Fees</div><h3 class="text-[16px] font-semibold text-[#110E1B] mb-2">Stripe vs Lemon Squeezy vs Polar</h3><p class="text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">Direct card gateway vs Merchant of Record fees.</p></a>
-            <a href="/payout-statement-auditor" class="bg-white rounded-[16px] p-6 border border-[#EAE7F5] block"><div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6929EC] mb-2">Profit &amp; Audits</div><h3 class="text-[16px] font-semibold text-[#110E1B] mb-2">Payout Statement CSV Auditor</h3><p class="text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">Audit Shopify, Etsy, and TikTok CSV payouts offline.</p></a>
-            <a href="/product-margin-calculator" class="bg-white rounded-[16px] p-6 border border-[#EAE7F5] block"><div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6929EC] mb-2">Profit &amp; Audits</div><h3 class="text-[16px] font-semibold text-[#110E1B] mb-2">Product Margin &amp; Markup</h3><p class="text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">Convert unit cost and retail into gross margin.</p></a>
-            <a href="/break-even-roas-calculator" class="bg-white rounded-[16px] p-6 border border-[#EAE7F5] block"><div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6929EC] mb-2">Profit &amp; Audits</div><h3 class="text-[16px] font-semibold text-[#110E1B] mb-2">Break-Even ROAS Calculator</h3><p class="text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">Exact contribution floor and max allowable ad CPA.</p></a>
+            ${staticCards
+              .map(
+                (c) => `<a href="${c.href}" class="group relative flex flex-col justify-between rounded-[20px] bg-white p-6 border border-[#110E1B]/[0.07]">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <div class="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#F4F1FF] text-[#6929EC]"></div>
+                      <span class="font-mono text-[11px] font-medium text-[#78748A]">${c.rate}</span>
+                    </div>
+                    <h3 class="mt-4 font-display text-[16px] font-semibold tracking-[-0.015em] text-[#110E1B]">${c.title}</h3>
+                    <p class="mt-1.5 text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">${c.desc}</p>
+                  </div>
+                  <div class="mt-5 flex items-center gap-1.5 text-[13px] font-medium text-[#110E1B]/75"><span>Open</span><span>&rarr;</span></div>
+                </a>`
+              )
+              .join('')}
+            <a href="/contact" class="lg:col-span-2 flex flex-col justify-between rounded-[20px] border border-dashed border-[#D5D0E8] bg-white/50 p-6">
+              <div>
+                <h3 class="font-display text-[16px] font-semibold tracking-[-0.015em] text-[#110E1B]">Request a seller calculator</h3>
+                <p class="mt-1.5 text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">Need another marketplace schedule, VAT country preset, or customs tariff formula added next? Let us know.</p>
+              </div>
+              <div class="mt-5 flex items-center gap-1.5 text-[13px] font-medium text-[#110E1B]/75"><span>Send request</span><span>&rarr;</span></div>
+            </a>
           </div>
         </section>
 
         <section class="max-w-[1120px] mx-auto px-6 sm:px-10 pb-16">
-          <div class="rounded-[16px] bg-white border border-[#EAE7F5] px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-[13px] font-body text-[#5E5B70]">
+          <div class="rounded-[16px] bg-white border border-[#110E1B]/[0.07] px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-[13px] font-body text-[#5E5B70]">
             <span>Audited 2026 CBP, EU IOSS, Etsy, Shopify, TikTok &amp; Amazon schedules · 100% local in-browser calculations.</span>
             <a href="/about" class="font-medium text-[#6929EC]">Methodology &amp; sources &rarr;</a>
           </div>
