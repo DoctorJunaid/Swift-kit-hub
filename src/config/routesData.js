@@ -1232,24 +1232,24 @@ export const ALL_ROUTES = [
     },
     "feeScheduleTable": [
       {
-        "feeType": "Shopify Basic ($39/mo)",
+        "feeType": "Basic ($22/mo yr • $25–$39/mo)",
         "rate2026": "2.9% + $0.30",
-        "condition": "Online credit card rate (2.0% third-party penalty)"
+        "condition": "Online card processing (2.0% third-party gateway penalty)"
       },
       {
-        "feeType": "Shopify Grow ($105/mo)",
+        "feeType": "Grow ($58/mo yr • $65–$105/mo)",
         "rate2026": "2.6% + $0.30",
-        "condition": "Online credit card rate (1.0% third-party penalty)"
+        "condition": "Online card processing (1.0% third-party gateway penalty)"
       },
       {
-        "feeType": "Shopify Advanced ($399/mo)",
+        "feeType": "Advanced ($359/mo yr • $299–$399/mo)",
         "rate2026": "2.4% + $0.30",
-        "condition": "Online credit card rate (0.6% third-party penalty)"
+        "condition": "Online card processing (0.6% third-party gateway penalty)"
       },
       {
-        "feeType": "Shopify Plus ($2,300/mo)",
+        "feeType": "Plus (from $2,300/mo)",
         "rate2026": "Negotiable (~2.15% + $0.30)",
-        "condition": "Enterprise tier with dedicated checkout customization"
+        "condition": "Enterprise tier with dedicated checkout and 0.2% third-party fee"
       }
     ],
     "tacticsList": [
@@ -1288,7 +1288,7 @@ export const ALL_ROUTES = [
       },
       {
         "question": "Does this calculator include monthly SaaS plan costs?",
-        "answer": "This tool focuses on per-unit order economics. You can add your amortized monthly software overhead into the 'Additional Fixed Cost' field."
+        "answer": "Yes. The calculator dynamically incorporates your selected Shopify subscription tier (Basic, Grow, Advanced, or Plus) both as an amortized unit cost per order and as a total monthly store overhead deduction in your net profit P&L."
       }
     ]
   },

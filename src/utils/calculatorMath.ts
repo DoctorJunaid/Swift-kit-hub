@@ -4164,6 +4164,26 @@ export interface ShopifyPlanSpec {
   summary: string;
 }
 
+export type ShopifyPricingRegion = 'us_standard' | 'international';
+
+export const SHOPIFY_REGIONAL_PRICING: Record<
+  ShopifyPricingRegion,
+  Record<ShopifyPlanId, { monthlyPrice: number; annualMonthlyPrice: number }>
+> = {
+  us_standard: {
+    basic: { monthlyPrice: 39, annualMonthlyPrice: 29 },
+    grow: { monthlyPrice: 105, annualMonthlyPrice: 79 },
+    advanced: { monthlyPrice: 399, annualMonthlyPrice: 299 },
+    plus: { monthlyPrice: 2300, annualMonthlyPrice: 2300 },
+  },
+  international: {
+    basic: { monthlyPrice: 25, annualMonthlyPrice: 22 },
+    grow: { monthlyPrice: 65, annualMonthlyPrice: 58 },
+    advanced: { monthlyPrice: 399, annualMonthlyPrice: 359 },
+    plus: { monthlyPrice: 2300, annualMonthlyPrice: 2300 },
+  },
+};
+
 export const SHOPIFY_PLANS: Record<ShopifyPlanId, ShopifyPlanSpec> = {
   basic: {
     id: 'basic',
@@ -4174,18 +4194,18 @@ export const SHOPIFY_PLANS: Record<ShopifyPlanId, ShopifyPlanSpec> = {
     cardFixedFee: 0.3,
     thirdPartyFeePct: 2.0,
     posRatePct: 2.5,
-    summary: 'Solo founders & new DTC stores',
+    summary: 'For solo entrepreneurs',
   },
   grow: {
     id: 'grow',
-    name: 'Grow (Shopify)',
+    name: 'Grow',
     monthlyPrice: 105,
     annualMonthlyPrice: 79,
     cardRatePct: 2.6,
     cardFixedFee: 0.3,
     thirdPartyFeePct: 1.0,
     posRatePct: 2.5,
-    summary: 'Growing brands scaling past $22k/mo',
+    summary: 'For small teams',
   },
   advanced: {
     id: 'advanced',
@@ -4196,18 +4216,18 @@ export const SHOPIFY_PLANS: Record<ShopifyPlanId, ShopifyPlanSpec> = {
     cardFixedFee: 0.3,
     thirdPartyFeePct: 0.6,
     posRatePct: 2.4,
-    summary: 'High-volume teams needing lower rates',
+    summary: 'For global reach',
   },
   plus: {
     id: 'plus',
-    name: 'Shopify Plus',
+    name: 'Plus',
     monthlyPrice: 2300,
     annualMonthlyPrice: 2300,
     cardRatePct: 2.15,
     cardFixedFee: 0.3,
     thirdPartyFeePct: 0.2,
     posRatePct: 2.15,
-    summary: 'Enterprise & multi-storefront checkout',
+    summary: 'For complex businesses',
   },
 };
 
@@ -4215,6 +4235,8 @@ export interface ShopifyFeeInputs {
   planId: ShopifyPlanId;
   billingCycle: ShopifyBillingCycle;
   gatewayMode: ShopifyGatewayMode;
+  pricingRegion?: ShopifyPricingRegion;
+  customSubscriptionCost?: number;
   itemPrice: number;
   shippingCharged: number;
   discountPercent: number;
@@ -4291,6 +4313,7 @@ export interface ShopifyFeeOutputs extends ShopifyCoreMetrics {
   breakEvenItemPrice: number;
   recommendedPlanId: ShopifyPlanId;
   recommendedPlanName: string;
+  recommendationType: 'upgrade' | 'downgrade' | 'optimal';
   potentialMonthlySavings: number;
   planComparison: ShopifyPlanComparisonRow[];
   gatewayComparison: ShopifyGatewayComparisonRow[];
@@ -4332,8 +4355,14 @@ function computeShopifyCore(inputs: ShopifyFeeInputs, itemPriceOverride?: number
   const shippingCharged = round2(Math.max(0, Number(inputs.shippingCharged) || 0));
   const grossOrderTotal = round2(discountedItemPrice + shippingCharged);
 
+  const region = inputs.pricingRegion === 'international' ? 'international' : 'us_standard';
+  const regionalSpec = SHOPIFY_REGIONAL_PRICING[region][inputs.planId] || SHOPIFY_REGIONAL_PRICING[region].basic;
   const monthlySubscriptionCost =
-    inputs.billingCycle === 'annual' ? plan.annualMonthlyPrice : plan.monthlyPrice;
+    inputs.customSubscriptionCost !== undefined && inputs.customSubscriptionCost !== null
+      ? Math.max(0, Number(inputs.customSubscriptionCost) || 0)
+      : inputs.billingCycle === 'annual'
+      ? regionalSpec.annualMonthlyPrice
+      : regionalSpec.monthlyPrice;
   const monthlyOrders = Math.max(1, Math.round(Number(inputs.monthlyOrders) || 1));
   const monthlyAppsCost = Math.max(0, Number(inputs.monthlyAppsCost) || 0);
 
@@ -4485,6 +4514,7 @@ export function calculateShopifyFeeMetrics(inputs: ShopifyFeeInputs): ShopifyFee
     const sim = computeShopifyCore({
       ...inputs,
       planId: pid,
+      customSubscriptionCost: undefined,
       customCardRatePct: undefined,
       customCardFixedFee: undefined,
       customThirdPartyPct: undefined,
@@ -4507,14 +4537,11 @@ export function calculateShopifyFeeMetrics(inputs: ShopifyFeeInputs): ShopifyFee
     const spec = SHOPIFY_PLANS[row.planId];
     let upgradeBreakEvenGmv: number | null = null;
     if (idx > 0) {
-      const prevSpec = SHOPIFY_PLANS[planOrder[idx - 1]];
-      const prevSub =
-        inputs.billingCycle === 'annual' ? prevSpec.annualMonthlyPrice : prevSpec.monthlyPrice;
-      const curSub =
-        inputs.billingCycle === 'annual' ? spec.annualMonthlyPrice : spec.monthlyPrice;
-      const subDiff = curSub - prevSub;
+      const prevRow = rawPlanRows[idx - 1];
+      const prevSpec = SHOPIFY_PLANS[prevRow.planId];
+      const subDiff = row.monthlySubscriptionCost - prevRow.monthlySubscriptionCost;
       const rateDiffPct =
-        inputs.gatewayMode === 'shopify_payments'
+        inputs.gatewayMode === 'shopify_payments' || !inputs.gatewayMode
           ? prevSpec.cardRatePct - spec.cardRatePct
           : prevSpec.thirdPartyFeePct - spec.thirdPartyFeePct;
       if (subDiff > 0 && rateDiffPct > 0) {
@@ -4589,12 +4616,21 @@ export function calculateShopifyFeeMetrics(inputs: ShopifyFeeInputs): ShopifyFee
   });
 
   const recommendedRow = planComparison.find((p) => p.isCheapestPlan) || planComparison[0];
+  const currentPlanIdx = planOrder.indexOf(core.planId);
+  const recommendedPlanIdx = planOrder.indexOf(recommendedRow.planId);
+  const recommendationType: 'upgrade' | 'downgrade' | 'optimal' =
+    recommendedPlanIdx > currentPlanIdx
+      ? 'upgrade'
+      : recommendedPlanIdx < currentPlanIdx
+      ? 'downgrade'
+      : 'optimal';
 
   return {
     ...core,
     breakEvenItemPrice: breakEvenSolved.isAchievable ? breakEvenSolved.price : 0,
     recommendedPlanId: recommendedRow.planId,
     recommendedPlanName: recommendedRow.planName,
+    recommendationType,
     potentialMonthlySavings: Math.max(0, recommendedRow.monthlyDeltaVsCurrent),
     planComparison,
     gatewayComparison,

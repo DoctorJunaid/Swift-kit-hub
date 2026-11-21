@@ -47,7 +47,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSourceRecord> = {
     sourceName: 'Shopify Official Plans & Processing Rates',
     sourceUrl: 'https://www.shopify.com/pricing',
     verifiedDate: 'Nov 19, 2026',
-    changeNote: 'Includes Basic ($39/mo), Grow ($105/mo), Advanced ($399/mo), Plus, 25% annual billing discount, and 3rd-party gateway surcharges.',
+    changeNote: 'Includes Basic ($22–$39/mo), Grow ($58–$105/mo), Advanced ($299–$399/mo), Plus, 25% annual billing discount, and 3rd-party gateway surcharges.',
   },
   'stripe-fee-calculator': {
     slug: 'stripe-fee-calculator',

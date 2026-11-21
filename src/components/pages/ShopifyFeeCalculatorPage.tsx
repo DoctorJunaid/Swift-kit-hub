@@ -6,9 +6,11 @@ import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { OdometerNumber } from '../common/OdometerNumber';
 import {
   SHOPIFY_PLANS,
+  SHOPIFY_REGIONAL_PRICING,
   ShopifyPlanId,
   ShopifyBillingCycle,
   ShopifyGatewayMode,
+  ShopifyPricingRegion,
   ShopifyFeeInputs,
   calculateShopifyFeeMetrics,
   solveShopifyPriceForTargetProfit,
@@ -160,7 +162,11 @@ const NumericInput: React.FC<NumericInputProps> = ({
   }, [value, placeholder]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const raw = e.target.value;
+    let raw = e.target.value;
+    // Strip redundant leading zeroes when entering a number (e.g. '01' -> '1', '05' -> '5')
+    if (raw.length > 1 && raw.startsWith('0') && !raw.startsWith('0.')) {
+      raw = raw.replace(/^0+(?=\d)/, '');
+    }
     setLocalVal(raw);
 
     if (raw === '' || raw === '.') {
@@ -176,7 +182,11 @@ const NumericInput: React.FC<NumericInputProps> = ({
 
   const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
     isFocusedRef.current = true;
-    e.target.select();
+    if (localVal === '0') {
+      setLocalVal('');
+    } else {
+      e.target.select();
+    }
   };
 
   const handleBlur = () => {
@@ -243,6 +253,17 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
   const [billingCycle, setBillingCycle] = useState<ShopifyBillingCycle>(() =>
     initialParams?.get('bill') === 'annual' ? 'annual' : 'monthly'
   );
+  const [pricingRegion, setPricingRegion] = useState<ShopifyPricingRegion>(() => {
+    if (initialParams?.get('region') === 'us') return 'us_standard';
+    if (initialParams?.get('region') === 'intl') return 'international';
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (tz.startsWith('America/') && !tz.includes('Sao_Paulo') && !tz.includes('Buenos_Aires')) {
+        return 'us_standard';
+      }
+    } catch {}
+    return 'international';
+  });
   const [gatewayMode, setGatewayMode] = useState<ShopifyGatewayMode>(readParamGateway);
 
   const [itemPrice, setItemPrice] = useState<number>(() => readParamNumber('price', 65));
@@ -339,6 +360,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
       planId,
       billingCycle,
       gatewayMode,
+      pricingRegion,
       itemPrice,
       shippingCharged,
       discountPercent,
@@ -358,6 +380,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
       planId,
       billingCycle,
       gatewayMode,
+      pricingRegion,
       itemPrice,
       shippingCharged,
       discountPercent,
@@ -630,60 +653,100 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                   </div>
                 </div>
 
-                {/* Plan & Billing Selector */}
+                {/* Plan, Region & Billing Selector */}
                 <div className="mt-5 space-y-2">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <label className="block text-[13px] sm:text-[14px] font-medium text-[#4C485F]">
                       Shopify Plan Tier
                     </label>
-                    <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#110E1B]/[0.06]">
-                      <button
-                        type="button"
-                        onClick={() => setBillingCycle('monthly')}
-                        className={`px-3 py-1 rounded-[6px] text-[11.5px] font-medium transition-colors cursor-pointer ${
-                          billingCycle === 'monthly'
-                            ? 'bg-white text-[#110E1B] shadow-2xs font-semibold'
-                            : 'text-[#5E5B70] hover:text-[#110E1B]'
-                        }`}
-                      >
-                        Monthly
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setBillingCycle('annual')}
-                        className={`px-3 py-1 rounded-[6px] text-[11.5px] font-medium transition-colors cursor-pointer ${
-                          billingCycle === 'annual'
-                            ? 'bg-white text-[#6929EC] shadow-2xs font-semibold'
-                            : 'text-[#5E5B70] hover:text-[#110E1B]'
-                        }`}
-                      >
-                        Annual (-25%)
-                      </button>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      {/* Regional Pricing vs US Domestic Schedule Toggle */}
+                      <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#110E1B]/[0.06]">
+                        <button
+                          type="button"
+                          onClick={() => setPricingRegion('international')}
+                          className={`px-2.5 py-1 rounded-[6px] text-[11px] font-medium transition-colors cursor-pointer ${
+                            pricingRegion === 'international'
+                              ? 'bg-white text-[#110E1B] shadow-2xs font-semibold'
+                              : 'text-[#5E5B70] hover:text-[#110E1B]'
+                          }`}
+                          title="Regional pricing for international stores ($22 / $58 / $359)"
+                        >
+                          Regional
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPricingRegion('us_standard')}
+                          className={`px-2.5 py-1 rounded-[6px] text-[11px] font-medium transition-colors cursor-pointer ${
+                            pricingRegion === 'us_standard'
+                              ? 'bg-white text-[#110E1B] shadow-2xs font-semibold'
+                              : 'text-[#5E5B70] hover:text-[#110E1B]'
+                          }`}
+                          title="US Domestic schedule ($29 / $79 / $299)"
+                        >
+                          US Domestic
+                        </button>
+                      </div>
+
+                      {/* Billing Cycle Toggle */}
+                      <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#110E1B]/[0.06]">
+                        <button
+                          type="button"
+                          onClick={() => setBillingCycle('monthly')}
+                          className={`px-3 py-1 rounded-[6px] text-[11.5px] font-medium transition-colors cursor-pointer ${
+                            billingCycle === 'monthly'
+                              ? 'bg-white text-[#110E1B] shadow-2xs font-semibold'
+                              : 'text-[#5E5B70] hover:text-[#110E1B]'
+                          }`}
+                        >
+                          Monthly
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setBillingCycle('annual')}
+                          className={`px-3 py-1 rounded-[6px] text-[11.5px] font-medium transition-colors cursor-pointer ${
+                            billingCycle === 'annual'
+                              ? 'bg-white text-[#6929EC] shadow-2xs font-semibold'
+                              : 'text-[#5E5B70] hover:text-[#110E1B]'
+                          }`}
+                        >
+                          Annual (-25%)
+                        </button>
+                      </div>
                     </div>
                   </div>
 
-                  {/* Desktop 4-Card Selector (Increased Size, Spacious, Clear) */}
+                  {/* Desktop 4-Card Selector (Official Fall '26 Design, Spacious, Clear) */}
                   <div className="hidden sm:grid sm:grid-cols-4 gap-2.5 mt-2">
                     {PLAN_IDS.map((pid) => {
                       const spec = SHOPIFY_PLANS[pid];
+                      const regSpec = SHOPIFY_REGIONAL_PRICING[pricingRegion][pid];
                       const selected = planId === pid;
-                      const price = billingCycle === 'annual' ? spec.annualMonthlyPrice : spec.monthlyPrice;
+                      const price = billingCycle === 'annual' ? regSpec.annualMonthlyPrice : regSpec.monthlyPrice;
                       return (
                         <button
                           key={pid}
                           type="button"
                           onClick={() => handlePlanChange(pid)}
-                          className={`p-3.5 rounded-[12px] border text-left transition-all cursor-pointer ${
+                          className={`p-3.5 rounded-[12px] border text-left transition-all cursor-pointer flex flex-col justify-between ${
                             selected
                               ? 'border-[#6929EC] bg-[#F7F5FC] ring-1 ring-[#6929EC]/20 shadow-xs'
                               : 'border-[#110E1B]/[0.08] bg-white hover:border-[#110E1B]/[0.18] hover:bg-[#F9F8FD]'
                           }`}
                         >
-                          <div className="text-[14px] font-semibold text-[#110E1B] leading-tight">{spec.name}</div>
-                          <div className="text-[12.5px] text-[#5E5B70] tabular-nums mt-1 font-medium">
-                            {formatCurrency(price, currencySymbol)}/mo
+                          <div>
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="text-[14px] font-semibold text-[#110E1B] leading-tight">{spec.name}</span>
+                              {pid === 'plus' && <span className="text-[10px] text-[#86829A] font-normal">from</span>}
+                            </div>
+                            <div className="text-[14px] font-bold text-[#110E1B] tabular-nums mt-1">
+                              {formatCurrency(price, currencySymbol)}<span className="text-[11px] font-normal text-[#5E5B70]">/mo</span>
+                            </div>
+                            <div className="text-[11px] text-[#5E5B70] mt-0.5 line-clamp-1">
+                              {spec.summary}
+                            </div>
                           </div>
-                          <div className="text-[11.5px] font-medium text-[#6929EC] tabular-nums mt-0.5">
+                          <div className="text-[11.5px] font-medium text-[#6929EC] tabular-nums mt-2 pt-1.5 border-t border-[#110E1B]/[0.05]">
                             {spec.cardRatePct}% + $0.30
                           </div>
                         </button>
@@ -697,14 +760,15 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                       id="shop-plan-mobile"
                       value={planId}
                       onChange={(e) => handlePlanChange(e.target.value as ShopifyPlanId)}
-                      className="w-full h-[46px] rounded-[10px] bg-[#F3F3F6] px-4 pr-10 text-[15px] font-medium text-[#110E1B] border-0 outline-none appearance-none focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 transition-colors"
+                      className="w-full h-[46px] rounded-[10px] bg-[#F3F3F6] px-4 pr-10 text-[14px] font-medium text-[#110E1B] border-0 outline-none appearance-none focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 transition-colors"
                     >
                       {PLAN_IDS.map((pid) => {
                         const spec = SHOPIFY_PLANS[pid];
-                        const price = billingCycle === 'annual' ? spec.annualMonthlyPrice : spec.monthlyPrice;
+                        const regSpec = SHOPIFY_REGIONAL_PRICING[pricingRegion][pid];
+                        const price = billingCycle === 'annual' ? regSpec.annualMonthlyPrice : regSpec.monthlyPrice;
                         return (
                           <option key={pid} value={pid}>
-                            {spec.name} ({formatCurrency(price, currencySymbol)}/mo • {spec.cardRatePct}% + $0.30)
+                            {spec.name} ({formatCurrency(price, currencySymbol)}/mo • {spec.summary} • {spec.cardRatePct}% + $0.30)
                           </option>
                         );
                       })}
@@ -1189,7 +1253,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                     <span className="text-white/85 font-normal">Recommended tier</span>
                     <span className="text-[14px] font-medium text-white/95 text-right">
                       {metrics.potentialMonthlySavings > 0
-                        ? `${metrics.recommendedPlanName} (saves ${formatMoney(metrics.potentialMonthlySavings, currencySymbol)}/mo)`
+                        ? `${metrics.recommendationType === 'downgrade' ? 'Switch to' : 'Upgrade to'} ${metrics.recommendedPlanName} (saves ${formatMoney(metrics.potentialMonthlySavings, currencySymbol)}/mo)`
                         : `${metrics.planName} is optimal`}
                     </span>
                   </div>
@@ -1250,7 +1314,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
               </div>
               {metrics.potentialMonthlySavings > 0 && (
                 <div className="text-sm font-semibold text-[#6929EC]">
-                  Upgrading to {metrics.recommendedPlanName} saves {formatCurrency(metrics.potentialMonthlySavings, currencySymbol)}/mo
+                  {metrics.recommendationType === 'downgrade' ? 'Switching' : 'Upgrading'} to {metrics.recommendedPlanName} saves {formatCurrency(metrics.potentialMonthlySavings, currencySymbol)}/mo
                 </div>
               )}
             </div>
