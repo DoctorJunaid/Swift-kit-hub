@@ -15,21 +15,14 @@ import {
   Globe2,
   Ship,
   Plane,
-  AlertTriangle,
-  ShieldCheck,
-  TrendingDown,
-  TrendingUp,
-  Copy,
-  Check,
-  Share2,
   RotateCcw,
   Package,
   Layers,
-  Flag,
   ChevronDown,
   Download,
-  Info,
-  ArrowRight,
+  Copy,
+  Check,
+  Share2,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -133,11 +126,11 @@ const HTS_DATABASE: HtsCommodity[] = [
 
 type OriginCountry = 'CN' | 'VN' | 'MX' | 'IN';
 
-const ORIGIN_COUNTRIES: { code: OriginCountry; label: string; sub: string }[] = [
-  { code: 'CN', label: 'China (CN)', sub: 'S301 + 2026 Tariffs' },
-  { code: 'VN', label: 'Vietnam (VN)', sub: '0% S301 Surcharge' },
-  { code: 'MX', label: 'Mexico (MX)', sub: 'USMCA Duty-Free' },
-  { code: 'IN', label: 'India (IN)', sub: 'Standard MFN' },
+const ORIGIN_COUNTRIES: { code: OriginCountry; label: string }[] = [
+  { code: 'CN', label: 'China (CN)' },
+  { code: 'VN', label: 'Vietnam (VN)' },
+  { code: 'MX', label: 'Mexico (MX)' },
+  { code: 'IN', label: 'India (IN)' },
 ];
 
 const formatMoney = (val: number, sym: string = '$'): string => {
@@ -221,7 +214,6 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
   currencySymbol = '$',
   initialPreset,
 }) => {
-  // Read state from URL search params on mount
   const initialParams = useMemo(() => {
     if (typeof window === 'undefined') return null;
     return new URLSearchParams(window.location.search);
@@ -308,7 +300,6 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
   const [copiedSummary, setCopiedSummary] = useState<boolean>(false);
   const showStickyHud = useStickyHudScroll();
 
-  // Close HTS dropdown on click outside or Escape
   useEffect(() => {
     if (!isHtsDropdownOpen) return;
     const handleClickOutside = (e: MouseEvent | TouchEvent) => {
@@ -331,7 +322,6 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
     };
   }, [isHtsDropdownOpen]);
 
-  // Handle HTS preset selection
   const handleSelectHts = (item: HtsCommodity) => {
     setSelectedHtsCode(item.code);
     setBaseHtsDutyPercent(item.baseHtsDuty);
@@ -346,7 +336,6 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
     setIsHtsDropdownOpen(false);
   };
 
-  // Switch Country of Origin
   const handleOriginChange = (country: OriginCountry) => {
     setOriginCountry(country);
     if (country === 'CN') {
@@ -354,12 +343,10 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
       setSection301DutyPercent(match ? match.section301Duty : 7.5);
       setAdditional2026TariffPercent(match ? match.additional2026Duty : 12.5);
     } else if (country === 'MX') {
-      // USMCA duty-free
       setBaseHtsDutyPercent(0);
       setSection301DutyPercent(0);
       setAdditional2026TariffPercent(0);
     } else {
-      // Vietnam or India: MFN only, 0% Section 301
       setSection301DutyPercent(0);
       setAdditional2026TariffPercent(0);
       const match = HTS_DATABASE.find((h) => h.code === selectedHtsCode);
@@ -367,7 +354,6 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
     }
   };
 
-  // Sync state to URL search parameters for stateless permalinks
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams();
@@ -395,7 +381,6 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
     domestic3plFulfillment,
   ]);
 
-  // Compute 2026 landed economics
   const totalTariffRatePercent = useMemo(() => {
     return round2(baseHtsDutyPercent + section301DutyPercent + additional2026TariffPercent);
   }, [baseHtsDutyPercent, section301DutyPercent, additional2026TariffPercent]);
@@ -437,7 +422,6 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
       : 0;
   }, [landedCostIncreaseDollar, pre2026DutyFreeLandedCost]);
 
-  // Margin Erosion Analysis
   const oldNetProfit = useMemo(() => round2(retailPrice - pre2026DutyFreeLandedCost), [retailPrice, pre2026DutyFreeLandedCost]);
   const oldNetMarginPercent = useMemo(() => (retailPrice > 0 ? round2((oldNetProfit / retailPrice) * 100) : 0), [oldNetProfit, retailPrice]);
 
@@ -445,7 +429,6 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
   const newNetMarginPercent = useMemo(() => (retailPrice > 0 ? round2((newNetProfit / retailPrice) * 100) : 0), [newNetProfit, retailPrice]);
   const marginErosionPercent = useMemo(() => round2(oldNetMarginPercent - newNetMarginPercent), [oldNetMarginPercent, newNetMarginPercent]);
 
-  // Required Retail Price to Maintain Original Gross Margin %
   const requiredRetailPrice = useMemo(() => {
     const targetMarginRatio = oldNetMarginPercent / 100;
     if (targetMarginRatio >= 1) return post2026AirLandedCost * 2;
@@ -456,7 +439,6 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
     return round2(Math.max(0, requiredRetailPrice - retailPrice));
   }, [requiredRetailPrice, retailPrice]);
 
-  // Domestic 3PL Bulk Ocean Alternative
   const bulkCustomsDuty = totalTariffDollar;
   const bulkTotalLandedCost = useMemo(() => {
     return round2(factoryCogs + oceanFreightPerUnit + bulkCustomsDuty + domestic3plFulfillment);
@@ -495,7 +477,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
       `Factory COGS (FOB): ${formatMoney(factoryCogs, currencySymbol)}`,
       `Air Express Shipping: ${formatMoney(airShippingCost, currencySymbol)}`,
       `Total Tariff Rate: ${formatPercent(totalTariffRatePercent)} (${formatMoney(totalTariffDollar, currencySymbol)}/unit)`,
-      `CBP Entry Fee: ${formatMoney(effectiveEntryFee, currencySymbol)} (${entryFeeMode === 'informal' ? 'Postal per parcel' : 'Commercial MPF'})`,
+      `CBP Entry Fee: ${formatMoney(effectiveEntryFee, currencySymbol)} (${entryFeeMode})`,
       `2026 Total Landed Cost (Air): ${formatMoney(post2026AirLandedCost, currencySymbol)}/unit`,
       `Pre-2026 Baseline Cost: ${formatMoney(pre2026DutyFreeLandedCost, currencySymbol)}/unit (+${formatMoney(landedCostIncreaseDollar, currencySymbol)} hike)`,
       `2026 Net Profit: ${formatMoney(newNetProfit, currencySymbol)} (${formatPercent(newNetMarginPercent)} margin)`,
@@ -552,7 +534,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
       </div>
       <div className="text-right">
         <span className="block text-[11px] text-[#A29DB8] font-medium">Margin Erosion</span>
-        <span className="text-[14px] sm:text-[15px] font-bold text-rose-400 tabular-nums">
+        <span className="text-[14px] sm:text-[15px] font-bold text-white tabular-nums">
           -{formatPercent(marginErosionPercent)} pts
         </span>
       </div>
@@ -561,7 +543,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
         onClick={handleCopyShareUrl}
         className="ml-2 px-3 py-1.5 rounded-[8px] bg-[#6929EC] hover:bg-[#5B1FD6] text-white text-[12px] font-semibold transition-colors cursor-pointer"
       >
-        {copiedLink ? 'Copied!' : 'Share'}
+        {copiedLink ? 'Copied' : 'Share'}
       </button>
     </div>
   ) : null;
@@ -583,9 +565,9 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
           title="2026 De Minimis Suspension & US Tariff Compliance Guide"
           takeaways={DE_MINIMIS_TAKEAWAYS}
         >
-          <div className="space-y-6 text-xs sm:text-sm text-slate-600 leading-relaxed text-left">
+          <div className="space-y-6 text-[13px] sm:text-[14px] text-[#3B374D] leading-relaxed text-left">
             <section>
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 mb-2">
+              <h2 className="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-2">
                 US Tariff Exclusion Changes &amp; HTS Chapters 84 and 85
               </h2>
               <p>
@@ -594,7 +576,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
             </section>
 
             <section>
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 mb-2">
+              <h2 className="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-2">
                 Country of Origin Diversification: China vs. Vietnam vs. Mexico vs. India
               </h2>
               <p className="mb-3">
@@ -614,7 +596,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
             </section>
 
             <section>
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 mb-2">
+              <h2 className="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-2">
                 EU July 2026 Customs Reform on Low-Value Parcels (&lt;€150)
               </h2>
               <p>
@@ -650,38 +632,17 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                       <span className="text-[16px] font-medium text-white/80">/unit</span>
                     </div>
                     <div className="text-[12px] font-medium text-white/80 tabular-nums">
-                      {newNetProfit > 0 ? `${formatMoney(newNetProfit, currencySymbol)} profit` : 'Margin loss'}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-white/20 text-center">
-                    <div>
-                      <span className="block text-[10.5px] text-white/70">Tariff Stack</span>
-                      <span className="text-[12.5px] font-bold text-white tabular-nums">
-                        {formatMoney(totalTariffDollar, currencySymbol)}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="block text-[10.5px] text-white/70">Entry Fee</span>
-                      <span className="text-[12.5px] font-bold text-white tabular-nums">
-                        {formatMoney(effectiveEntryFee, currencySymbol)}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="block text-[10.5px] text-white/70">Net Margin</span>
-                      <span className="text-[12.5px] font-bold text-white tabular-nums">
-                        {formatPercent(newNetMarginPercent)}
-                      </span>
+                      {formatPercent(newNetMarginPercent)} margin
                     </div>
                   </div>
                 </div>
 
                 {/* Header & Reset */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#DCD8EC]">
+                <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#DCD8EC]">
                   <div className="flex items-center gap-2">
                     <Globe2 className="w-4 h-4 text-[#110E1B] shrink-0" />
                     <h2 className="text-[18px] sm:text-[20px] font-bold tracking-[-0.02em] text-[#110E1B]">
-                      Customs Valuation &amp; Tariff Stack
+                      Order &amp; Tariff Parameters
                     </h2>
                   </div>
 
@@ -702,11 +663,11 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                       Country of Origin
                     </label>
                     <span className="text-[11.5px] text-[#5E5B70] font-medium">
-                      Section 301 &amp; Trade Remedy Rules
+                      Section 301 Schedule
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 p-1 bg-[#F4F1FA] rounded-[12px] border border-[#DCD8EC] gap-1">
+                  <div className="grid grid-cols-4 p-1 bg-[#F4F1FA] rounded-[12px] border border-[#DCD8EC]">
                     {ORIGIN_COUNTRIES.map((c) => {
                       const selected = originCountry === c.code;
                       return (
@@ -714,7 +675,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                           key={c.code}
                           type="button"
                           onClick={() => handleOriginChange(c.code)}
-                          className={`h-[38px] rounded-[9px] text-[12px] sm:text-[13px] font-bold transition-all cursor-pointer flex items-center justify-center truncate px-2 ${
+                          className={`h-[38px] rounded-[9px] text-[12px] sm:text-[13px] font-bold transition-all cursor-pointer flex items-center justify-center truncate px-1.5 ${
                             selected
                               ? 'bg-[#6929EC] text-white shadow-xs'
                               : 'text-[#4E4A60] hover:text-[#110E1B] hover:bg-white/60'
@@ -726,22 +687,20 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                     })}
                   </div>
 
-                  {/* Clean Contextual Status Caption */}
+                  {/* Clean Monochromatic Status Caption */}
                   <div className="flex items-center justify-between text-[12px] px-1 pt-2 text-[#5E5B70]">
                     <span>
-                      Trade remedy:{' '}
-                      <strong className={originCountry === 'MX' ? 'text-emerald-700 font-extrabold' : originCountry === 'CN' ? 'text-rose-700 font-bold' : 'text-[#110E1B] font-bold'}>
+                      Status:{' '}
+                      <strong className="text-[#110E1B] font-bold">
                         {originCountry === 'CN'
-                          ? 'Section 301 List 3/4A + 2026 Tariffs'
+                          ? 'Section 301 + 2026 Tariffs Applied'
                           : originCountry === 'MX'
-                          ? '✓ USMCA Duty-Free Waiver ($0)'
-                          : originCountry === 'VN'
-                          ? 'Standard MFN (0% S301 Surcharge)'
+                          ? 'USMCA 100% Duty-Free Origin'
                           : 'Standard MFN Classification'}
                       </strong>
                     </span>
-                    <span className={originCountry === 'MX' ? 'text-emerald-700 font-semibold' : 'text-[#6929EC] font-semibold'}>
-                      {totalTariffRatePercent > 0 ? `${formatPercent(totalTariffRatePercent)} total duty` : '0% Duty-Free'}
+                    <span className="font-semibold text-[#6929EC]">
+                      {totalTariffRatePercent > 0 ? `${formatPercent(totalTariffRatePercent)} total tariff` : '0% Duty-Free'}
                     </span>
                   </div>
                 </div>
@@ -749,7 +708,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                 {/* HTS Commodity Classification: Custom Dropdown */}
                 <div className="mt-4">
                   <label htmlFor="hts-commodity-select" className="block text-[13.5px] sm:text-[14px] font-bold text-[#110E1B] mb-1.5">
-                    HTS Commodity Classification
+                    HTS Classification
                   </label>
 
                   <div ref={htsDropdownRef} className="relative">
@@ -816,7 +775,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                                       {item.name}
                                     </div>
                                     <div className="text-[11px] text-[#86829A] font-medium">
-                                      HTS {item.code} • {item.chapter}
+                                      HTS {item.code}
                                     </div>
                                   </div>
                                 </div>
@@ -835,11 +794,11 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                   </div>
                 </div>
 
-                {/* Primary Roomy 2-Column Inputs */}
-                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Primary Inputs */}
+                <div className="mt-4 grid grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="factory-cogs" className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
-                      Factory Wholesale COGS ({currencySymbol})
+                      Factory Cost (FOB)
                     </label>
                     <NumericInput
                       id="factory-cogs"
@@ -848,14 +807,11 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                       step={0.50}
                       className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
-                    <span className="text-[11px] text-[#86829A] mt-1 block">
-                      FOB unit cost paid to factory (customs valuation)
-                    </span>
                   </div>
 
                   <div>
                     <label htmlFor="air-shipping-cost" className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
-                      Direct Air Express Shipping ({currencySymbol})
+                      Air Express Freight
                     </label>
                     <NumericInput
                       id="air-shipping-cost"
@@ -864,17 +820,14 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                       step={0.25}
                       className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
-                    <span className="text-[11px] text-[#86829A] mt-1 block">
-                      Single-parcel express air courier (YunExpress/DHL)
-                    </span>
                   </div>
                 </div>
 
                 {/* Retail Price & Entry Protocol */}
-                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="mt-4 grid grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="retail-selling-price" className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
-                      Customer Retail Selling Price ({currencySymbol})
+                      Retail Selling Price
                     </label>
                     <NumericInput
                       id="retail-selling-price"
@@ -887,7 +840,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
 
                   <div>
                     <label className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
-                      CBP Entry Clearance Protocol
+                      CBP Entry Protocol
                     </label>
                     <div className="grid grid-cols-2 p-1 bg-[#F4F1FA] rounded-[12px] border border-[#DCD8EC] h-[48px] sm:h-[50px] items-center">
                       <button
@@ -899,7 +852,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                             : 'text-[#4E4A60] hover:text-[#110E1B]'
                         }`}
                       >
-                        Informal ($2.77)
+                        Postal ($2.77)
                       </button>
                       <button
                         type="button"
@@ -910,136 +863,122 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                             : 'text-[#4E4A60] hover:text-[#110E1B]'
                         }`}
                       >
-                        Formal (MPF)
+                        Commercial MPF
                       </button>
                     </div>
                   </div>
                 </div>
 
-                {/* Tariff Stack Fine-Tuning */}
-                <div className="mt-4 pt-3 border-t border-[#DCD8EC]">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[12px] font-bold text-[#110E1B] uppercase tracking-wider">
-                      Tariff Stack Breakdown (%)
-                    </span>
-                    <span className="text-[11.5px] text-[#6929EC] font-bold">
-                      Combined: {formatPercent(totalTariffRatePercent)}
-                    </span>
-                  </div>
+                {/* Clean Progressive Disclosure: Advanced Logistics & Tariffs */}
+                <details className="group mt-4 pt-3 border-t border-[#DCD8EC]">
+                  <summary className="text-[12.5px] font-bold text-[#5E5B70] hover:text-[#110E1B] flex items-center justify-between cursor-pointer select-none py-1">
+                    <span>Adjust Tariff Layers &amp; 3PL Ocean Benchmark</span>
+                    <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180 text-[#86829A]" />
+                  </summary>
 
-                  <div className="grid grid-cols-3 gap-2.5">
-                    <div>
-                      <label htmlFor="base-hts-rate" className="block text-[11px] font-medium text-[#5E5B70] mb-1 truncate">
-                        Base HTS MFN
-                      </label>
-                      <NumericInput
-                        id="base-hts-rate"
-                        value={baseHtsDutyPercent}
-                        onChange={setBaseHtsDutyPercent}
-                        step={0.5}
-                        className="w-full h-[38px] rounded-[9px] bg-[#F8F7FA] border border-[#DCD8EC] px-2.5 text-[13.5px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-1 focus:ring-[#6929EC] outline-none"
-                      />
+                  <div className="mt-3 space-y-3 pt-1">
+                    <div className="grid grid-cols-3 gap-2.5">
+                      <div>
+                        <label htmlFor="base-hts-rate" className="block text-[11px] font-medium text-[#5E5B70] mb-1 truncate">
+                          Base HTS (%)
+                        </label>
+                        <NumericInput
+                          id="base-hts-rate"
+                          value={baseHtsDutyPercent}
+                          onChange={setBaseHtsDutyPercent}
+                          step={0.5}
+                          className="w-full h-[36px] rounded-[8px] bg-[#F8F7FA] border border-[#DCD8EC] px-2.5 text-[13px] font-semibold text-[#110E1B] tabular-nums focus:border-[#6929EC] outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="sec-301-rate" className="block text-[11px] font-medium text-[#5E5B70] mb-1 truncate">
+                          Section 301 (%)
+                        </label>
+                        <NumericInput
+                          id="sec-301-rate"
+                          value={section301DutyPercent}
+                          onChange={setSection301DutyPercent}
+                          step={0.5}
+                          className="w-full h-[36px] rounded-[8px] bg-[#F8F7FA] border border-[#DCD8EC] px-2.5 text-[13px] font-semibold text-[#110E1B] tabular-nums focus:border-[#6929EC] outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="new-2026-rate" className="block text-[11px] font-medium text-[#5E5B70] mb-1 truncate">
+                          2026 Layer (%)
+                        </label>
+                        <NumericInput
+                          id="new-2026-rate"
+                          value={additional2026TariffPercent}
+                          onChange={setAdditional2026TariffPercent}
+                          step={0.5}
+                          className="w-full h-[36px] rounded-[8px] bg-[#F8F7FA] border border-[#DCD8EC] px-2.5 text-[13px] font-semibold text-[#110E1B] tabular-nums focus:border-[#6929EC] outline-none"
+                        />
+                      </div>
                     </div>
-                    <div>
-                      <label htmlFor="sec-301-rate" className="block text-[11px] font-medium text-[#5E5B70] mb-1 truncate">
-                        Section 301
-                      </label>
-                      <NumericInput
-                        id="sec-301-rate"
-                        value={section301DutyPercent}
-                        onChange={setSection301DutyPercent}
-                        step={0.5}
-                        className="w-full h-[38px] rounded-[9px] bg-[#F8F7FA] border border-[#DCD8EC] px-2.5 text-[13.5px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-1 focus:ring-[#6929EC] outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="new-2026-rate" className="block text-[11px] font-medium text-[#5E5B70] mb-1 truncate">
-                        2026 Adjustment
-                      </label>
-                      <NumericInput
-                        id="new-2026-rate"
-                        value={additional2026TariffPercent}
-                        onChange={setAdditional2026TariffPercent}
-                        step={0.5}
-                        className="w-full h-[38px] rounded-[9px] bg-[#F8F7FA] border border-[#DCD8EC] px-2.5 text-[13.5px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-1 focus:ring-[#6929EC] outline-none"
-                      />
-                    </div>
-                  </div>
-                </div>
 
-                {/* Ocean 3PL Freight Benchmark */}
-                <div className="mt-4 p-3.5 rounded-[14px] bg-[#FAF9FD] border border-[#DCD8EC]">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Ship className="w-4 h-4 text-[#6929EC]" />
-                    <span className="text-[12.5px] font-bold text-[#110E1B]">
-                      US 3PL Ocean Freight Benchmark (Local Warehouse Arbitrage)
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label htmlFor="ocean-freight-unit" className="block text-[11px] font-medium text-[#5E5B70] mb-1">
-                        Sea Freight / Unit ({currencySymbol})
-                      </label>
-                      <NumericInput
-                        id="ocean-freight-unit"
-                        value={oceanFreightPerUnit}
-                        onChange={setOceanFreightPerUnit}
-                        step={0.10}
-                        className="w-full h-[38px] rounded-[9px] bg-white border border-[#DCD8EC] px-2.5 text-[13.5px] font-semibold text-[#110E1B] tabular-nums focus:border-[#6929EC] focus:ring-1 focus:ring-[#6929EC] outline-none"
-                      />
+                    <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#DCD8EC]">
+                      <div>
+                        <label htmlFor="ocean-freight-unit" className="block text-[11px] font-medium text-[#5E5B70] mb-1">
+                          Sea Freight / Unit ({currencySymbol})
+                        </label>
+                        <NumericInput
+                          id="ocean-freight-unit"
+                          value={oceanFreightPerUnit}
+                          onChange={setOceanFreightPerUnit}
+                          step={0.10}
+                          className="w-full h-[36px] rounded-[8px] bg-[#F8F7FA] border border-[#DCD8EC] px-2.5 text-[13px] font-semibold text-[#110E1B] tabular-nums focus:border-[#6929EC] outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="domestic-3pl-unit" className="block text-[11px] font-medium text-[#5E5B70] mb-1">
+                          Domestic 3PL Pick/Pack ({currencySymbol})
+                        </label>
+                        <NumericInput
+                          id="domestic-3pl-unit"
+                          value={domestic3plFulfillment}
+                          onChange={setDomestic3plFulfillment}
+                          step={0.25}
+                          className="w-full h-[36px] rounded-[8px] bg-[#F8F7FA] border border-[#DCD8EC] px-2.5 text-[13px] font-semibold text-[#110E1B] tabular-nums focus:border-[#6929EC] outline-none"
+                        />
+                      </div>
                     </div>
-                    <div>
-                      <label htmlFor="domestic-3pl-unit" className="block text-[11px] font-medium text-[#5E5B70] mb-1">
-                        Domestic 3PL Pick &amp; Pack ({currencySymbol})
-                      </label>
-                      <NumericInput
-                        id="domestic-3pl-unit"
-                        value={domestic3plFulfillment}
-                        onChange={setDomestic3plFulfillment}
-                        step={0.25}
-                        className="w-full h-[38px] rounded-[9px] bg-white border border-[#DCD8EC] px-2.5 text-[13.5px] font-semibold text-[#110E1B] tabular-nums focus:border-[#6929EC] focus:ring-1 focus:ring-[#6929EC] outline-none"
-                      />
-                    </div>
-                  </div>
-                </div>
 
-                {/* EU July 2026 Reform Option */}
-                <div className="mt-3.5 pt-3 border-t border-[#DCD8EC]">
-                  <label className="flex items-center gap-2 cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={enableEuCustomsReform}
-                      onChange={(e) => setEnableEuCustomsReform(e.target.checked)}
-                      className="rounded border-[#DCD8EC] text-[#6929EC] focus:ring-[#6929EC] cursor-pointer"
-                    />
-                    <span className="text-[12px] font-bold text-[#110E1B]">
-                      Include EU July 2026 Reform (€3.00 Flat Duty + Destination IOSS VAT)
-                    </span>
-                  </label>
-                  {enableEuCustomsReform && (
-                    <div className="mt-2 flex items-center gap-3 pl-6">
-                      <span className="text-[11.5px] text-[#5E5B70]">EU Destination VAT:</span>
-                      <NumericInput
-                        id="eu-vat-rate"
-                        value={euVatRatePercent}
-                        onChange={setEuVatRatePercent}
-                        step={1}
-                        className="w-20 h-[32px] rounded-[6px] bg-[#F8F7FA] border border-[#DCD8EC] px-2 text-[12px] font-semibold text-[#110E1B] tabular-nums text-center"
-                      />
-                      <span className="text-[11px] text-[#86829A]">%(DE 19%, FR 20%, SE 25%)</span>
+                    <div className="pt-2 border-t border-[#DCD8EC] flex items-center justify-between text-[11.5px]">
+                      <label className="flex items-center gap-2 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={enableEuCustomsReform}
+                          onChange={(e) => setEnableEuCustomsReform(e.target.checked)}
+                          className="rounded border-[#DCD8EC] text-[#6929EC] focus:ring-[#6929EC]"
+                        />
+                        <span className="font-semibold text-[#110E1B]">EU July 2026 Reform (€3 + IOSS VAT)</span>
+                      </label>
+                      {enableEuCustomsReform && (
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[#5E5B70]">VAT:</span>
+                          <NumericInput
+                            id="eu-vat-rate"
+                            value={euVatRatePercent}
+                            onChange={setEuVatRatePercent}
+                            step={1}
+                            className="w-14 h-[30px] rounded-[6px] bg-[#F8F7FA] border border-[#DCD8EC] text-center font-bold text-[11px]"
+                          />
+                          <span className="text-[#5E5B70]">%</span>
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
+                  </div>
+                </details>
               </div>
 
               {/* Bottom Quick Reference */}
               <div className="mt-5 pt-3 border-t border-[#DCD8EC] flex items-center justify-between text-[11.5px] text-[#5E5B70]">
-                <span>19 U.S.C. § 1321 Trade Compliance</span>
-                <span className="font-semibold text-[#6929EC]">Vietnam/Mexico bypass Section 301</span>
+                <span>19 U.S.C. § 1321 Compliance</span>
+                <span className="font-semibold text-[#6929EC]">2026 Customs Valuation Model</span>
               </div>
             </div>
 
-            {/* Right Card: Electric Purple Studio Results Cockpit */}
+            {/* Right Card: Electric Purple Studio Results Cockpit (Pure White & Glass) */}
             <div className="bg-[#6929EC] text-white rounded-[20px] p-5 sm:p-7 shadow-[0_16px_48px_rgba(105,41,236,0.22)] border border-[#5B1FD6] flex flex-col justify-between relative overflow-hidden">
               <div className="relative z-10 space-y-4">
                 {/* Header */}
@@ -1047,7 +986,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                   <div className="flex items-center gap-2">
                     <Plane className="w-4 h-4 text-white shrink-0" />
                     <span className="text-[13px] font-semibold text-white/90">
-                      2026 Post-De Minimis Landed Cost Audit
+                      2026 Landed Cost Audit ({originCountry})
                     </span>
                   </div>
                   <button
@@ -1056,14 +995,14 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                     className="p-1.5 rounded-[8px] bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
                     title="Share scenario"
                   >
-                    {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Share2 className="w-3.5 h-3.5" />}
+                    {copiedLink ? <Check className="w-3.5 h-3.5 text-white" /> : <Share2 className="w-3.5 h-3.5" />}
                   </button>
                 </div>
 
                 {/* Hero Total Landed Cost */}
                 <div>
                   <span className="block text-[12px] font-medium text-white/80">
-                    2026 Total Direct Landed Cost ({originCountry})
+                    Total Landed Cost / Unit
                   </span>
                   <div className="flex items-baseline gap-2 mt-1 flex-wrap">
                     <div className="font-display text-[38px] sm:text-[46px] font-bold text-white tabular-nums tracking-tight leading-none">
@@ -1075,11 +1014,11 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                     </span>
                   </div>
                   <p className="text-[11.5px] text-white/70 mt-1.5">
-                    Pre-2026 duty-free baseline was {formatCurrency(pre2026DutyFreeLandedCost, currencySymbol)} under Section 321 de minimis.
+                    Pre-2026 baseline was {formatCurrency(pre2026DutyFreeLandedCost, currencySymbol)} under duty-free de minimis.
                   </p>
                 </div>
 
-                {/* 4 High-Impact Metric Tiles */}
+                {/* 4 Clean Glass Metric Tiles */}
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="bg-white/10 rounded-[14px] p-3 border border-white/10 backdrop-blur-xs">
                     <span className="block text-[11px] text-white/75 font-medium">Tariffs &amp; Duties</span>
@@ -1087,7 +1026,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                       {formatCurrency(totalTariffDollar, currencySymbol)}
                     </div>
                     <span className="block text-[10.5px] text-white/70 mt-0.5">
-                      {formatPercent(totalTariffRatePercent)} on FOB cost
+                      {formatPercent(totalTariffRatePercent)} on COGS
                     </span>
                   </div>
 
@@ -1097,15 +1036,13 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                       {formatCurrency(effectiveEntryFee, currencySymbol)}
                     </div>
                     <span className="block text-[10.5px] text-white/70 mt-0.5">
-                      {entryFeeMode === 'informal' ? 'Postal per parcel' : 'Commercial MPF'}
+                      {entryFeeMode === 'informal' ? 'Postal clearance' : 'Commercial MPF'}
                     </span>
                   </div>
 
                   <div className="bg-white/10 rounded-[14px] p-3 border border-white/10 backdrop-blur-xs">
                     <span className="block text-[11px] text-white/75 font-medium">2026 Net Profit</span>
-                    <div className={`text-[18px] sm:text-[20px] font-bold tabular-nums mt-0.5 ${
-                      newNetProfit > 0 ? 'text-white' : 'text-rose-200'
-                    }`}>
+                    <div className="text-[18px] sm:text-[20px] font-bold text-white tabular-nums mt-0.5">
                       {formatCurrency(newNetProfit, currencySymbol)}
                     </div>
                     <span className="block text-[10.5px] text-white/70 mt-0.5">
@@ -1114,89 +1051,76 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                   </div>
 
                   <div className="bg-white/10 rounded-[14px] p-3 border border-white/10 backdrop-blur-xs">
-                    <span className="block text-[11px] text-white/75 font-medium">Required Price Hike</span>
+                    <span className="block text-[11px] text-white/75 font-medium">Target MSRP</span>
                     <div className="text-[18px] sm:text-[20px] font-bold text-white tabular-nums mt-0.5">
-                      +{formatCurrency(requiredPriceHikeDollar, currencySymbol)}
+                      {formatCurrency(requiredRetailPrice, currencySymbol)}
                     </div>
                     <span className="block text-[10.5px] text-white/70 mt-0.5 truncate">
-                      Target MSRP: {formatCurrency(requiredRetailPrice, currencySymbol)}
+                      +{formatCurrency(requiredPriceHikeDollar, currencySymbol)} price hike
                     </span>
                   </div>
                 </div>
 
-                {/* Side-by-Side Margin Erosion Audit Card */}
+                {/* Minimalist Side-by-Side Margin Impact */}
                 <div className="bg-white/10 rounded-[14px] p-3.5 border border-white/15">
-                  <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-white/90 uppercase tracking-wider mb-2">
-                    <TrendingDown className="w-3.5 h-3.5 text-rose-300" />
-                    <span>Side-by-Side Margin Erosion Audit</span>
+                  <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-white/80 font-bold mb-2">
+                    <span>Margin Preservation</span>
+                    <span>Erosion: -{formatPercent(marginErosionPercent)} pts</span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-center">
-                    <div className="p-2.5 rounded-[10px] bg-white/10 border border-white/15">
-                      <span className="block text-[10px] text-white/70 font-semibold uppercase">Pre-2026 Margin</span>
+                    <div className="p-2.5 rounded-[10px] bg-white/10 border border-white/10">
+                      <span className="block text-[10px] text-white/70 font-semibold uppercase">Pre-2026</span>
                       <span className="text-[16px] font-extrabold text-white tabular-nums">
                         {formatPercent(oldNetMarginPercent)}
                       </span>
-                      <span className="block text-[10px] text-white/75 mt-0.5">
-                        {formatCurrency(oldNetProfit, currencySymbol)} net cash
+                      <span className="block text-[10px] text-white/70 mt-0.5">
+                        {formatCurrency(oldNetProfit, currencySymbol)} profit
                       </span>
                     </div>
 
-                    <div className="p-2.5 rounded-[10px] bg-rose-500/20 border border-rose-300/30">
-                      <span className="block text-[10px] text-rose-200 font-semibold uppercase">2026 Post-Tariff</span>
+                    <div className="p-2.5 rounded-[10px] bg-white/15 border border-white/20">
+                      <span className="block text-[10px] text-white/80 font-semibold uppercase">2026 Post-Tariff</span>
                       <span className="text-[16px] font-extrabold text-white tabular-nums">
                         {formatPercent(newNetMarginPercent)}
                       </span>
-                      <span className="block text-[10px] text-rose-200 mt-0.5">
-                        Erosion: -{formatPercent(marginErosionPercent)} pts
+                      <span className="block text-[10px] text-white/80 mt-0.5">
+                        {formatCurrency(newNetProfit, currencySymbol)} profit
                       </span>
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-white/80 mt-2">
-                    To preserve your original {formatPercent(oldNetMarginPercent)} net margin, raise retail selling price from{' '}
-                    <strong>{formatCurrency(retailPrice, currencySymbol)}</strong> to{' '}
-                    <strong className="text-white underline">{formatCurrency(requiredRetailPrice, currencySymbol)}</strong>.
-                  </p>
+                  <div className="mt-2 text-center text-[11.5px] text-white/90 font-medium">
+                    Raise price to <strong>{formatCurrency(requiredRetailPrice, currencySymbol)}</strong> to maintain {formatPercent(oldNetMarginPercent)} margin.
+                  </div>
                 </div>
 
-                {/* Fulfillment Arbitrage Showdown: Air Dropship vs Ocean 3PL */}
+                {/* Minimalist Fulfillment Arbitrage: Air vs Ocean 3PL */}
                 <div className="bg-white/10 rounded-[14px] p-3.5 border border-white/15">
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-white/90 uppercase tracking-wider">
-                      <Layers className="w-3.5 h-3.5 text-amber-300" />
-                      <span>Air Dropship vs. US 3PL Ocean</span>
+                  <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-white/80 font-bold mb-2">
+                    <div className="flex items-center gap-1.5">
+                      <Layers className="w-3.5 h-3.5" />
+                      <span>Fulfillment Arbitrage</span>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white border border-white/20">
-                      {oceanSavingsPerUnit > 0 ? 'Recommend: US 3PL Ocean' : 'Recommend: Direct Air'}
-                    </span>
+                    <span>{oceanSavingsPerUnit > 0 ? 'US 3PL Ocean Optimal' : 'Direct Air Optimal'}</span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-[11.5px]">
-                    <div className="p-2 rounded-[8px] bg-white/10">
-                      <div className="flex items-center justify-between font-bold">
-                        <span>Direct Air</span>
-                        <span>{formatCurrency(post2026AirLandedCost, currencySymbol)}</span>
-                      </div>
+                  <div className="grid grid-cols-2 gap-2 text-[12px]">
+                    <div className="p-2 rounded-[8px] bg-white/10 flex items-center justify-between font-bold">
+                      <span className="text-white/80">Direct Air</span>
+                      <span>{formatCurrency(post2026AirLandedCost, currencySymbol)}</span>
                     </div>
-                    <div className="p-2 rounded-[8px] bg-emerald-500/20 border border-emerald-300/30">
-                      <div className="flex items-center justify-between font-bold text-emerald-200">
-                        <span>US 3PL Ocean</span>
-                        <span>{formatCurrency(bulkTotalLandedCost, currencySymbol)}</span>
-                      </div>
+                    <div className="p-2 rounded-[8px] bg-white/20 flex items-center justify-between font-bold">
+                      <span className="text-white/90">US 3PL Ocean</span>
+                      <span>{formatCurrency(bulkTotalLandedCost, currencySymbol)}</span>
                     </div>
                   </div>
 
-                  {oceanSavingsPerUnit > 0 ? (
-                    <div className="mt-2 text-[11.5px] text-emerald-200 flex items-center gap-1 font-semibold">
-                      <TrendingUp className="w-3.5 h-3.5 shrink-0" />
-                      <span>Consolidating into US 3PL ocean saves {formatCurrency(oceanSavingsPerUnit, currencySymbol)}/unit.</span>
-                    </div>
-                  ) : (
-                    <div className="mt-2 text-[11px] text-white/75">
-                      Direct air dropship remains cost-effective for single low-weight parcels.
-                    </div>
-                  )}
+                  <div className="mt-2 text-[11.5px] text-white/90 font-medium text-center">
+                    {oceanSavingsPerUnit > 0
+                      ? `Consolidating ocean freight saves ${formatMoney(oceanSavingsPerUnit, currencySymbol)}/unit.`
+                      : 'Direct air parcel freight remains optimal for single shipments.'}
+                  </div>
                 </div>
               </div>
 
@@ -1207,8 +1131,8 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                   onClick={handleCopySummary}
                   className="h-[38px] px-3.5 rounded-[10px] bg-white text-[#110E1B] hover:bg-white/90 text-[12px] font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
-                  {copiedSummary ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedSummary ? 'Copied to Clipboard!' : 'Copy Audit Summary'}</span>
+                  {copiedSummary ? <Check className="w-3.5 h-3.5 text-[#110E1B]" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedSummary ? 'Copied to Clipboard' : 'Copy Audit Summary'}</span>
                 </button>
 
                 <div className="flex items-center gap-2">
@@ -1226,7 +1150,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                     onClick={handleCopyShareUrl}
                     className="h-[38px] px-3 rounded-[10px] bg-white/10 hover:bg-white/20 text-white text-[12px] font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Share2 className="w-3.5 h-3.5" />}
+                    {copiedLink ? <Check className="w-3.5 h-3.5 text-white" /> : <Share2 className="w-3.5 h-3.5" />}
                     <span>{copiedLink ? 'Copied' : 'Share'}</span>
                   </button>
                 </div>
