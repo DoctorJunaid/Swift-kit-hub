@@ -19,6 +19,7 @@ import {
   RotateCcw,
   Share2,
   Check,
+  ChevronDown,
   Copy,
   Download,
   Truck,
@@ -26,6 +27,7 @@ import {
   ArrowRight,
   Info,
 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const AMAZON_FBA_TAKEAWAYS = [
   'The 28-Day Historical Supply Cliff: Amazon levies a per-unit fee of $0.32–$1.11 whenever both your 30-day and 90-day historical supply ratios fall below 28 days.',
@@ -98,10 +100,10 @@ const PRESETS: AmazonPreset[] = [
 ];
 
 const SIZE_TIERS = [
-  { id: 'small_standard', label: 'Small Standard (< 16 oz)' },
-  { id: 'large_standard_under_3lb', label: 'Large Standard (< 3 lbs)' },
-  { id: 'large_standard_over_3lb', label: 'Large Standard (3 to 20 lbs)' },
-  { id: 'large_bulky', label: 'Large Bulky / Oversize' },
+  { id: 'small_standard', label: 'Small Standard (< 16 oz)', baseFee: 3.22 },
+  { id: 'large_standard_under_3lb', label: 'Large Standard (< 3 lbs)', baseFee: 3.75 },
+  { id: 'large_standard_over_3lb', label: 'Large Standard (3 to 20 lbs)', baseFee: 4.85 },
+  { id: 'large_bulky', label: 'Large Bulky / Oversize', baseFee: 9.50 },
 ] as const;
 
 const SUPPLY_BRACKETS = [
@@ -278,7 +280,31 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
 
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const [copiedSummary, setCopiedSummary] = useState<boolean>(false);
+  const [isTierDropdownOpen, setIsTierDropdownOpen] = useState<boolean>(false);
+  const tierDropdownRef = useRef<HTMLDivElement>(null);
   const showStickyHud = useStickyHudScroll();
+
+  useEffect(() => {
+    if (!isTierDropdownOpen) return;
+    const handleClickOutside = (e: MouseEvent | TouchEvent) => {
+      if (tierDropdownRef.current && !tierDropdownRef.current.contains(e.target as Node)) {
+        setIsTierDropdownOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsTierDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isTierDropdownOpen]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -671,23 +697,81 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                     <label htmlFor="fba-size-tier" className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
                       Amazon Size Tier
                     </label>
-                    <div className="relative">
-                      <select
+                    <div ref={tierDropdownRef} className="relative">
+                      <button
+                        type="button"
                         id="fba-size-tier"
-                        value={sizeTier}
-                        onChange={(e) => {
-                          setSizeTier(e.target.value as any);
-                          setActivePresetId('');
-                        }}
-                        className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 pr-10 text-[14px] font-semibold text-[#110E1B] outline-none appearance-none focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 transition-colors cursor-pointer"
+                        role="combobox"
+                        aria-expanded={isTierDropdownOpen}
+                        aria-haspopup="listbox"
+                        onClick={() => setIsTierDropdownOpen((prev) => !prev)}
+                        className={`w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border px-4 flex items-center justify-between text-left transition-all cursor-pointer ${
+                          isTierDropdownOpen
+                            ? 'bg-white border-[#6929EC] ring-2 ring-[#6929EC]/20 shadow-xs'
+                            : 'border-[#DCD8EC] hover:bg-white hover:border-[#6929EC]/40'
+                        }`}
                       >
-                        {SIZE_TIERS.map((tier) => (
-                          <option key={tier.id} value={tier.id}>
-                            {tier.label}
-                          </option>
-                        ))}
-                      </select>
-                      <Package className="w-4 h-4 text-[#86829A] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <Package className={`w-4 h-4 shrink-0 ${isTierDropdownOpen ? 'text-[#6929EC]' : 'text-[#86829A]'}`} />
+                          <span className="text-[14px] font-semibold text-[#110E1B] truncate">
+                            {SIZE_TIERS.find((t) => t.id === sizeTier)?.label || sizeTier}
+                          </span>
+                        </div>
+                        <ChevronDown
+                          className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                            isTierDropdownOpen ? 'rotate-180 text-[#6929EC]' : 'text-[#86829A]'
+                          }`}
+                        />
+                      </button>
+
+                      <AnimatePresence>
+                        {isTierDropdownOpen && (
+                          <motion.div
+                            initial={{ opacity: 0, y: -4, scale: 0.98 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: -4, scale: 0.98 }}
+                            transition={{ duration: 0.15, ease: 'easeOut' }}
+                            className="absolute top-full left-0 right-0 mt-1.5 z-50 bg-white rounded-[14px] border border-[#DCD8EC] shadow-xl shadow-[#110E1B]/8 p-1.5 space-y-0.5"
+                            role="listbox"
+                          >
+                            {SIZE_TIERS.map((tier) => {
+                              const selected = sizeTier === tier.id;
+                              return (
+                                <button
+                                  key={tier.id}
+                                  type="button"
+                                  role="option"
+                                  aria-selected={selected}
+                                  onClick={() => {
+                                    setSizeTier(tier.id as any);
+                                    setStandardFbaFee(tier.baseFee);
+                                    setActivePresetId('');
+                                    setIsTierDropdownOpen(false);
+                                  }}
+                                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-[10px] text-left transition-all cursor-pointer ${
+                                    selected
+                                      ? 'bg-[#F5F2FD] text-[#6929EC] font-bold shadow-2xs'
+                                      : 'text-[#2B273C] hover:bg-[#F8F7FA] hover:text-[#110E1B]'
+                                  }`}
+                                >
+                                  <div className="flex items-center gap-2.5 min-w-0">
+                                    <Package className={`w-4 h-4 shrink-0 ${selected ? 'text-[#6929EC]' : 'text-[#86829A]'}`} />
+                                    <span className={`text-[13.5px] truncate ${selected ? 'font-bold text-[#6929EC]' : 'font-semibold text-[#110E1B]'}`}>
+                                      {tier.label}
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center gap-2 shrink-0 ml-2">
+                                    <span className={`text-[12px] tabular-nums font-semibold ${selected ? 'text-[#5B1FD6]' : 'text-[#86829A]'}`}>
+                                      ${tier.baseFee.toFixed(2)} base
+                                    </span>
+                                    {selected && <Check className="w-4 h-4 text-[#6929EC] shrink-0" />}
+                                  </div>
+                                </button>
+                              );
+                            })}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
                   </div>
 
