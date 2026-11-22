@@ -99,7 +99,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
 
   return (
     <main
-      className="max-w-[1120px] mx-auto px-6 sm:px-10 py-12 sm:py-16 w-full text-left text-[#110E1B]"
+      className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 w-full text-left text-[#110E1B]"
       role="main"
       aria-labelledby="not-found-heading"
     >

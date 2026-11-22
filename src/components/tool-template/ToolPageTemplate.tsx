@@ -115,7 +115,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
       {/* Sticky Mobile HUD */}
       {stickyHud}
 
-      <div className="relative z-10 w-full max-w-[1120px] mx-auto px-6 sm:px-10 py-4 md:py-6 pb-16 md:pb-12 flex-1 flex flex-col gap-3 md:gap-5">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-6 pb-16 md:pb-12 flex-1 flex flex-col gap-3 md:gap-5">
         {/* Title Row (Compact & Aligned: Breadcrumb + H1 on left, Actions on right) */}
         <section className={`flex items-center justify-between gap-3 pb-2 border-b ${
           isDark ? 'border-white/10' : 'border-[#110E1B]/[0.08]'

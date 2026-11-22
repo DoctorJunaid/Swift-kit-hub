@@ -390,7 +390,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
       </svg>
 
       {/* 1. Editorial Hero with Staggered Entrance Choreography */}
-      <section className="relative max-w-[1120px] mx-auto px-6 sm:px-10 pt-10 pb-14 sm:pt-16 sm:pb-20">
+      <section className="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-16 sm:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7">
             <h1
@@ -486,7 +486,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
       </section>
 
       {/* 2. Decluttered Dual-Card Calculator */}
-      <section id="calculator" aria-label="2026 Channel Profit Simulator" className="relative max-w-[1120px] mx-auto px-6 sm:px-10 pb-12">
+      <section id="calculator" aria-label="2026 Channel Profit Simulator" className="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* Left White Input Card */}
           <div className="bg-white rounded-[24px] p-8 sm:p-9 shadow-[0_20px_50px_rgba(20,16,53,0.04)] border border-[#ECE9F6] flex flex-col justify-between">
@@ -786,7 +786,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
       </section>
 
       {/* 3. All 13 Seller Calculators on Continuous #F7F5FC */}
-      <section id="calculators" className="relative max-w-[1120px] mx-auto px-6 sm:px-10 pt-10 pb-16">
+      <section id="calculators" className="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-[28px] sm:text-[32px] font-medium tracking-[-0.025em] text-[#110E1B]">
             All 13 seller calculators
@@ -854,7 +854,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
       </section>
 
       {/* 4. Compact Provenance Bar */}
-      <section className="relative max-w-[1120px] mx-auto px-6 sm:px-10 pb-16">
+      <section className="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="rounded-[16px] bg-white border border-[#110E1B]/[0.07] px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-[13px] font-body text-[#5E5B70]">
           <span>
             Audited 2026 CBP, EU IOSS, Etsy, Shopify, TikTok &amp; Amazon schedules · 100% local in-browser calculations.

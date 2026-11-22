@@ -30,7 +30,7 @@ const TRUST_LINKS = [
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-white border-t border-[#EAE7F5] text-[#5E5B70] mt-auto">
-      <div className="max-w-[1120px] mx-auto px-6 sm:px-10 py-14">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pb-10 border-b border-[#EAE7F5]">
           <div>
             <h2 className="text-[13px] font-semibold text-[#110E1B] mb-3.5">

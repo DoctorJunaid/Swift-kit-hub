@@ -653,14 +653,15 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                   </div>
                 </div>
 
-                {/* Plan, Region & Billing Selector */}
-                <div className="mt-5 space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                {/* Clean Form-Native Plan Tier Selector (No Truncation, No Cringe Boxes) */}
+                <div className="mt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <label className="block text-[13.5px] sm:text-[14px] font-bold text-[#110E1B]">
                       Shopify Plan Tier
                     </label>
-                    <div className="flex items-center gap-2 flex-wrap">
-                      {/* Regional Pricing vs US Domestic Schedule Toggle */}
+
+                    <div className="flex items-center gap-2">
+                      {/* Regional vs US Domestic schedule toggle */}
                       <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#DCD8EC]">
                         <button
                           type="button"
@@ -684,7 +685,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                           }`}
                           title="US Domestic schedule ($29 / $79 / $299)"
                         >
-                          US Domestic
+                          US
                         </button>
                       </div>
 
@@ -693,31 +694,31 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                         <button
                           type="button"
                           onClick={() => setBillingCycle('monthly')}
-                          className={`px-3 py-1 rounded-[6px] text-[11.5px] font-semibold transition-colors cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-[6px] text-[11px] font-semibold transition-colors cursor-pointer ${
                             billingCycle === 'monthly'
                               ? 'bg-white text-[#110E1B] shadow-2xs'
                               : 'text-[#2B273C] hover:text-[#110E1B]'
                           }`}
                         >
-                          Pay monthly
+                          Monthly
                         </button>
                         <button
                           type="button"
                           onClick={() => setBillingCycle('annual')}
-                          className={`px-3 py-1 rounded-[6px] text-[11.5px] font-semibold transition-colors cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-[6px] text-[11px] font-semibold transition-colors cursor-pointer ${
                             billingCycle === 'annual'
                               ? 'bg-white text-[#6929EC] shadow-2xs'
                               : 'text-[#2B273C] hover:text-[#110E1B]'
                           }`}
                         >
-                          Pay yearly (-25%)
+                          Annual (-25%)
                         </button>
                       </div>
                     </div>
                   </div>
 
-                  {/* Desktop 4-Card Selector (High-Contrast Official Fall '26 Design) */}
-                  <div className="hidden sm:grid sm:grid-cols-4 gap-2.5 mt-2">
+                  {/* Compact 4-Segment Plan Selector (Sleek, Form-Native, No Truncation) */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">
                     {PLAN_IDS.map((pid) => {
                       const spec = SHOPIFY_PLANS[pid];
                       const regSpec = SHOPIFY_REGIONAL_PRICING[pricingRegion][pid];
@@ -728,25 +729,19 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                           key={pid}
                           type="button"
                           onClick={() => handlePlanChange(pid)}
-                          className={`p-3.5 rounded-[12px] text-left transition-all cursor-pointer flex flex-col justify-between ${
+                          className={`px-3 py-2 rounded-[10px] text-left transition-all cursor-pointer border ${
                             selected
                               ? 'border-2 border-[#6929EC] bg-[#F5F2FD] shadow-xs'
-                              : 'border border-[#DCD8EC] bg-white hover:border-[#110E1B]/30 hover:bg-[#F9F8FD]'
+                              : 'border-[#DCD8EC] bg-white hover:border-[#110E1B]/30 hover:bg-[#FAF9FD]'
                           }`}
                         >
-                          <div>
-                            <div className="flex items-center justify-between gap-1">
-                              <span className="text-[15px] font-bold text-[#110E1B] leading-tight">{spec.name}</span>
-                              {pid === 'plus' && <span className="text-[11px] text-[#4E4A60] font-medium">from</span>}
-                            </div>
-                            <div className="text-[16px] font-extrabold text-[#110E1B] tabular-nums mt-1">
-                              {formatCurrency(price, currencySymbol)}<span className="text-[11.5px] font-medium text-[#2B273C]">/mo</span>
-                            </div>
-                            <div className="text-[12px] font-medium text-[#3B374D] mt-0.5 line-clamp-1">
-                              {spec.summary}
-                            </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-[13.5px] font-bold text-[#110E1B]">{spec.name}</span>
+                            <span className="text-[12.5px] font-extrabold text-[#110E1B] tabular-nums">
+                              {currencySymbol}{price}<span className="text-[10px] font-medium text-[#4E4A60]">/mo</span>
+                            </span>
                           </div>
-                          <div className={`text-[12px] font-bold tabular-nums mt-2 pt-1.5 border-t border-[#DCD8EC] ${
+                          <div className={`text-[11px] font-semibold tabular-nums mt-0.5 ${
                             selected ? 'text-[#5B1FD6]' : 'text-[#6929EC]'
                           }`}>
                             {spec.cardRatePct}% + $0.30
@@ -754,33 +749,6 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                         </button>
                       );
                     })}
-                  </div>
-
-                  {/* Mobile Dropdown Plan Selector */}
-                  <div className="sm:hidden relative mt-2">
-                    <select
-                      id="shop-plan-mobile"
-                      value={planId}
-                      onChange={(e) => handlePlanChange(e.target.value as ShopifyPlanId)}
-                      className="w-full h-[46px] rounded-[10px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 pr-10 text-[14px] font-semibold text-[#110E1B] outline-none appearance-none focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 transition-colors"
-                    >
-                      {PLAN_IDS.map((pid) => {
-                        const spec = SHOPIFY_PLANS[pid];
-                        const regSpec = SHOPIFY_REGIONAL_PRICING[pricingRegion][pid];
-                        const price = billingCycle === 'annual' ? regSpec.annualMonthlyPrice : regSpec.monthlyPrice;
-                        return (
-                          <option key={pid} value={pid}>
-                            {spec.name} ({formatCurrency(price, currencySymbol)}/mo • {spec.summary} • {spec.cardRatePct}% + $0.30)
-                          </option>
-                        );
-                      })}
-                    </select>
-                    <ChevronDown className="w-4 h-4 text-[#110E1B] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  </div>
-
-                  <div className="flex items-center justify-between text-[11.5px] text-[#4E4A60] pt-1 px-0.5">
-                    <span>Fall &apos;26 Edition • Promo: $1/mo for 3 months</span>
-                    <span className="font-semibold text-[#6929EC]">Pay yearly saves ~25%</span>
                   </div>
                 </div>
 

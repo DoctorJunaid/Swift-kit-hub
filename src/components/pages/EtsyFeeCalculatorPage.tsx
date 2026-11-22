@@ -613,7 +613,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
         <button
           type="button"
           onClick={handleCopySummary}
-          className="px-2.5 py-1.5 rounded-[8px] bg-[#F1641E] hover:bg-[#D9480F] text-white text-[11px] font-medium transition-colors cursor-pointer"
+          className="px-2.5 py-1.5 rounded-[8px] bg-[#6929EC] hover:bg-[#5B1FD6] text-white text-[11px] font-medium transition-colors cursor-pointer"
         >
           {copiedSummary ? 'Copied' : 'Audit'}
         </button>
@@ -640,7 +640,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
             <div className="bg-white rounded-[20px] p-5 sm:p-7 shadow-[0_12px_40px_rgba(20,16,53,0.04)] border border-[#DCD8EC] flex flex-col justify-between">
               <div>
                 {/* Mobile-Only Hero POV Result Banner (High Contrast Typography) */}
-                <div className="lg:hidden rounded-[16px] bg-gradient-to-br from-[#EA580C] to-[#C2410C] p-4 text-white shadow-[0_10px_24px_-6px_rgba(234,88,12,0.35)] mb-5">
+                <div className="lg:hidden rounded-[16px] bg-gradient-to-b from-[#6929EC] to-[#4F14C7] p-4 text-white shadow-[0_10px_24px_-6px_rgba(105,41,236,0.35)] mb-5">
                   <div className="pb-2 border-b border-white/20">
                     <div className="text-[12.5px] text-white font-medium">
                       Net Seller Profit ({quantity} unit{quantity > 1 ? 's' : ''})
@@ -678,7 +678,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                   </div>
                 </div>
 
-                {/* Header & Shop Region Selector */}
+                {/* Header & Quick Presets (matching the sleek pill design user likes) */}
                 <div className="space-y-3 pb-3 border-b border-[#DCD8EC]">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
@@ -688,8 +688,31 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                       </h2>
                     </div>
 
-                    {/* Regional Schedule Pills */}
-                    <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#DCD8EC] overflow-x-auto no-scrollbar">
+                    {/* Preset Selector */}
+                    <div className="inline-flex items-center gap-1.5 flex-wrap">
+                      {ETSY_PRESETS.map((preset) => {
+                        const active = activePresetId === preset.id;
+                        return (
+                          <button
+                            key={preset.id}
+                            type="button"
+                            onClick={() => handleApplyPreset(preset)}
+                            className={`px-3 py-1 rounded-[8px] text-[12px] font-semibold transition-colors cursor-pointer border ${
+                              active
+                                ? 'bg-[#110E1B] text-white border-[#110E1B] shadow-2xs'
+                                : 'bg-white text-[#2B273C] border-[#DCD8EC] hover:border-[#110E1B]/30 hover:bg-[#FAF9FD]'
+                            }`}
+                          >
+                            {preset.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Regional Schedule Pills & Active Rates */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#DCD8EC]">
                       {REGION_LIST.map((reg) => {
                         const isSelected = region === reg.code;
                         return (
@@ -699,7 +722,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                             onClick={() => handleSelectRegion(reg.code)}
                             className={`px-2.5 py-1 rounded-[6px] text-[11.5px] font-semibold transition-colors cursor-pointer shrink-0 ${
                               isSelected
-                                ? 'bg-[#110E1B] text-white shadow-2xs'
+                                ? 'bg-white text-[#6929EC] shadow-2xs'
                                 : 'text-[#2B273C] hover:text-[#110E1B]'
                             }`}
                           >
@@ -708,56 +731,14 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                         );
                       })}
                     </div>
-                  </div>
 
-                  {/* Active Region Rate Notice */}
-                  <div className="flex items-center justify-between text-[11.5px] text-[#3B374D] font-medium pt-0.5">
-                    <span>
-                      Rates: {activeSchedule.transactionFeePct}% Tx + {activeSchedule.processingFeePct}% + {formatCurrency(activeSchedule.processingFeeFixed, sym)} Processing
-                      {activeSchedule.regulatoryFeePct > 0 ? ` + ${activeSchedule.regulatoryFeePct}% Reg` : ''}
-                    </span>
-                    <span className="text-[#110E1B] font-bold">$0.20 listing renewal</span>
-                  </div>
-                </div>
-
-                {/* Visual Category Presets (High-Impact Visual Cards with Icons & High Contrast) */}
-                <div className="mt-4">
-                  <div className="text-[12.5px] font-semibold text-[#110E1B] mb-2 flex items-center justify-between">
-                    <span>Select an Etsy Product Archetype</span>
-                    <span className="text-[11px] text-[#4E4A60] font-medium">Click to auto-populate</span>
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {ETSY_PRESETS.map((preset) => {
-                      const Icon = preset.icon;
-                      const active = activePresetId === preset.id;
-                      return (
-                        <button
-                          key={preset.id}
-                          type="button"
-                          onClick={() => handleApplyPreset(preset)}
-                          className={`p-2.5 rounded-[12px] text-left transition-all cursor-pointer flex flex-col justify-between ${
-                            active
-                              ? 'border-2 border-[#EA580C] bg-[#FFF8F5] shadow-xs'
-                              : 'border border-[#DCD8EC] bg-white hover:border-[#110E1B]/30 hover:bg-[#FAF9FD]'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="text-[12.5px] font-bold text-[#110E1B] leading-tight truncate">
-                              {preset.label}
-                            </span>
-                            <div className={`w-5 h-5 rounded-[6px] flex items-center justify-center shrink-0 ${
-                              active ? 'bg-[#EA580C] text-white' : 'bg-[#F3F3F6] text-[#2B273C]'
-                            }`}>
-                              <Icon className="w-3 h-3" />
-                            </div>
-                          </div>
-                          <div className={`text-[11.5px] font-semibold tabular-nums mt-1 ${active ? 'text-[#C2410C]' : 'text-[#4E4A60]'}`}>
-                            {preset.sub}
-                          </div>
-                        </button>
-                      );
-                    })}
+                    <div className="text-[11.5px] text-[#3B374D] font-medium">
+                      <span>
+                        {activeSchedule.transactionFeePct}% Tx + {activeSchedule.processingFeePct}% + {formatCurrency(activeSchedule.processingFeeFixed, sym)} Processing
+                        {activeSchedule.regulatoryFeePct > 0 ? ` + ${activeSchedule.regulatoryFeePct}% Reg` : ''}
+                      </span>
+                      <span className="text-[#110E1B] font-bold ml-1.5">• $0.20 listing</span>
+                    </div>
                   </div>
                 </div>
 
@@ -774,7 +755,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                       value={pricingMode === 'reverse' ? targetNetProfit : itemPrice}
                       onChange={pricingMode === 'reverse' ? setTargetNetProfit : setItemPrice}
                       step={1}
-                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/20 outline-none transition-colors"
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
 
@@ -790,7 +771,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                       }}
                       step={0.5}
                       placeholder={isDigitalItem ? '0.00 (Digital)' : '0.00 (Free)'}
-                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/20 outline-none transition-colors"
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
 
@@ -803,7 +784,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                       value={unitMaterialCost}
                       onChange={setUnitMaterialCost}
                       step={1}
-                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/20 outline-none transition-colors"
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
 
@@ -819,7 +800,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                       }}
                       step={0.5}
                       placeholder={isDigitalItem ? '0.00 (Digital)' : '0.00'}
-                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/20 outline-none transition-colors"
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
 
@@ -833,7 +814,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                       step={1}
                       value={quantity}
                       onChange={(v) => setQuantity(Math.max(1, Math.round(v)))}
-                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/20 outline-none transition-colors"
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
 
@@ -848,16 +829,16 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                       value={discountPercent}
                       onChange={setDiscountPercent}
                       placeholder="0% (None)"
-                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[16px] sm:text-[17px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#F1641E]/20 outline-none transition-colors"
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[16px] sm:text-[17px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
                 </div>
 
                 {/* Reverse Target Price Solver Notice */}
                 {pricingMode === 'reverse' && (
-                  <div className="mt-4 p-3.5 rounded-[12px] bg-[#FFF8F5] border border-[#F1641E]/20 flex items-center justify-between gap-3 text-xs">
+                  <div className="mt-4 p-3.5 rounded-[12px] bg-[#F5F2FD] border border-[#6929EC]/20 flex items-center justify-between gap-3 text-xs">
                     <div>
-                      <span className="text-[#F1641E] font-semibold">Reverse Target Price: </span>
+                      <span className="text-[#6929EC] font-semibold">Reverse Target Price: </span>
                       {reverseSolution.isAchievable ? (
                         <span className="text-[#110E1B]">
                           List item at{' '}
@@ -879,7 +860,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                           setItemPrice(reverseSolution.requiredItemPrice);
                           setPricingMode('forward');
                         }}
-                        className="px-2.5 py-1 rounded-[6px] bg-[#F1641E] text-white text-[11px] font-medium cursor-pointer hover:bg-[#D9480F] transition-colors"
+                        className="px-2.5 py-1 rounded-[6px] bg-[#6929EC] text-white text-[11px] font-medium cursor-pointer hover:bg-[#5B1FD6] transition-colors"
                       >
                         Apply Price
                       </button>
@@ -930,7 +911,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                             onClick={() => setOffsiteAdsTier(opt.id)}
                             className={`p-2.5 rounded-[10px] border text-left transition-colors cursor-pointer ${
                               offsiteAdsTier === opt.id
-                                ? 'border-[#F1641E] bg-[#FFF8F5] text-[#110E1B]'
+                                ? 'border-[#6929EC] bg-[#F5F2FD] text-[#110E1B]'
                                 : 'border-[#110E1B]/[0.08] bg-[#F3F3F6]/40 text-[#5E5B70] hover:border-[#110E1B]/[0.15]'
                             }`}
                           >
@@ -959,7 +940,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                             type="button"
                             onClick={() => setCostMode('maker')}
                             className={`px-2 py-0.5 rounded-[4px] text-[11px] font-medium transition-colors cursor-pointer ${
-                              costMode === 'maker' ? 'bg-[#F1641E] text-white' : 'text-[#5E5B70]'
+                              costMode === 'maker' ? 'bg-[#6929EC] text-white' : 'text-[#5E5B70]'
                             }`}
                           >
                             Add Labor Hours
@@ -1004,7 +985,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                           type="checkbox"
                           checked={isDigitalItem}
                           onChange={(e) => setIsDigitalItem(e.target.checked)}
-                          className="w-4 h-4 rounded border-[#110E1B]/[0.20] accent-[#F1641E]"
+                          className="w-4 h-4 rounded border-[#110E1B]/[0.20] accent-[#6929EC]"
                         />
                         <span>Digital Download (0 shipping fees)</span>
                       </label>
@@ -1013,7 +994,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                           type="checkbox"
                           checked={currencyConversionEnabled}
                           onChange={(e) => setCurrencyConversionEnabled(e.target.checked)}
-                          className="w-4 h-4 rounded border-[#110E1B]/[0.20] accent-[#F1641E]"
+                          className="w-4 h-4 rounded border-[#110E1B]/[0.20] accent-[#6929EC]"
                         />
                         <span>Cross-Border Currency Conversion (+2.5%)</span>
                       </label>
@@ -1022,7 +1003,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                           type="checkbox"
                           checked={etsyPlusEnabled}
                           onChange={(e) => setEtsyPlusEnabled(e.target.checked)}
-                          className="w-4 h-4 rounded border-[#110E1B]/[0.20] accent-[#F1641E]"
+                          className="w-4 h-4 rounded border-[#110E1B]/[0.20] accent-[#6929EC]"
                         />
                         <span>Etsy Plus Subscription Credits</span>
                       </label>
@@ -1040,7 +1021,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                           value={etsyAdsSpendPerOrder}
                           onChange={setEtsyAdsSpendPerOrder}
                           placeholder="0.00"
-                          className="w-full h-[40px] rounded-[8px] bg-[#F3F3F6] px-3 border-0 text-[14px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-1 focus:ring-[#F1641E]/30 outline-none"
+                          className="w-full h-[40px] rounded-[8px] bg-[#F3F3F6] px-3 border-0 text-[14px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-1 focus:ring-[#6929EC]/30 outline-none"
                         />
                       </div>
                       <div>
@@ -1055,7 +1036,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                             if (!isDigitalItem) setGiftWrapCharged(v);
                           }}
                           placeholder="0.00"
-                          className="w-full h-[40px] rounded-[8px] bg-[#F3F3F6] px-3 border-0 text-[14px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-1 focus:ring-[#F1641E]/30 outline-none"
+                          className="w-full h-[40px] rounded-[8px] bg-[#F3F3F6] px-3 border-0 text-[14px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-1 focus:ring-[#6929EC]/30 outline-none"
                         />
                       </div>
                     </div>
@@ -1080,7 +1061,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                           onClick={() => setPricingMode('reverse')}
                           className={`px-2.5 py-1 rounded-[6px] text-[11px] font-medium transition-colors cursor-pointer ${
                             pricingMode === 'reverse'
-                              ? 'bg-white text-[#F1641E] shadow-2xs font-semibold'
+                              ? 'bg-white text-[#6929EC] shadow-2xs font-semibold'
                               : 'text-[#5E5B70] hover:text-[#110E1B]'
                           }`}
                         >
@@ -1094,7 +1075,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                       <button
                         type="button"
                         onClick={() => setShowCustomRates(!showCustomRates)}
-                        className="text-[11px] font-medium text-[#F1641E] hover:text-[#D9480F] cursor-pointer"
+                        className="text-[11px] font-medium text-[#6929EC] hover:text-[#5B1FD6] cursor-pointer"
                       >
                         {showCustomRates ? '− Hide Custom Fee Overrides' : '+ Custom Fee Overrides (Regulatory & Processing)'}
                       </button>
@@ -1106,7 +1087,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                               type="checkbox"
                               checked={useCustomRates}
                               onChange={(e) => setUseCustomRates(e.target.checked)}
-                              className="w-3.5 h-3.5 rounded border-[#110E1B]/[0.20] accent-[#F1641E]"
+                              className="w-3.5 h-3.5 rounded border-[#110E1B]/[0.20] accent-[#6929EC]"
                             />
                             <span>Enable custom rates override</span>
                           </label>
@@ -1172,8 +1153,8 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
               </div>
             </div>
 
-            {/* Right Card: Artisan Terracotta Result Studio with Hero POV */}
-            <div className="bg-gradient-to-b from-[#EA580C] to-[#C2410C] rounded-[20px] p-5 sm:p-7 text-white shadow-[0_20px_48px_-12px_rgba(234,88,12,0.36)] flex flex-col justify-between">
+            {/* Right Card: Electric Violet Result Studio with Hero POV */}
+            <div className="bg-gradient-to-b from-[#6929EC] to-[#4F14C7] rounded-[20px] p-5 sm:p-7 text-white shadow-[0_20px_48px_-12px_rgba(105,41,236,0.36)] flex flex-col justify-between">
               <div>
                 {/* Header */}
                 <div className="pb-3 border-b border-white/20">
@@ -1443,12 +1424,12 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                   </thead>
                   <tbody className="divide-y divide-[#DCD8EC]/60">
                     {outputs.offsiteStressTest.map((row) => (
-                      <tr key={row.tier} className={offsiteAdsTier === row.tier ? 'bg-[#FFF8F5]' : ''}>
+                      <tr key={row.tier} className={offsiteAdsTier === row.tier ? 'bg-[#F5F2FD]' : ''}>
                         <td className="py-3.5 pr-4 font-bold text-[#110E1B]">
                           <div className="flex items-center gap-2">
                             <span>{row.label}</span>
                             {offsiteAdsTier === row.tier && (
-                              <span className="text-xs font-bold text-[#EA580C]">
+                              <span className="text-xs font-bold text-[#6929EC]">
                                 • Active
                               </span>
                             )}
@@ -1551,7 +1532,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                   </thead>
                   <tbody className="divide-y divide-[#DCD8EC]/60">
                     {multiQuantityRows.map((row) => (
-                      <tr key={row.qty} className={quantity === row.qty ? 'bg-[#FFF8F5]' : ''}>
+                      <tr key={row.qty} className={quantity === row.qty ? 'bg-[#F5F2FD]' : ''}>
                         <td className="py-3.5 pr-4 font-bold text-[#110E1B]">
                           {row.qty} Unit{row.qty > 1 ? 's' : ''}
                         </td>
@@ -1584,7 +1565,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
             {/* Practical Strategy Insights */}
             <div className="mt-6 pt-5 border-t border-[#DCD8EC] grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="flex items-start gap-3 p-4 rounded-[14px] bg-[#FAF9FD] border border-[#DCD8EC]">
-                <Truck className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
+                <Truck className="w-4 h-4 text-[#6929EC] shrink-0 mt-0.5" />
                 <div className="text-[13.5px] leading-relaxed">
                   <span className="font-bold text-[#110E1B] block mb-0.5">Shipping Fee Rule</span>
                   <span className="text-[#2B273C] font-normal">
@@ -1593,7 +1574,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                 </div>
               </div>
               <div className="flex items-start gap-3 p-4 rounded-[14px] bg-[#FAF9FD] border border-[#DCD8EC]">
-                <ShieldAlert className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
+                <ShieldAlert className="w-4 h-4 text-[#6929EC] shrink-0 mt-0.5" />
                 <div className="text-[13.5px] leading-relaxed">
                   <span className="font-bold text-[#110E1B] block mb-0.5">Offsite Ads $100 Cap</span>
                   <span className="text-[#2B273C] font-normal">

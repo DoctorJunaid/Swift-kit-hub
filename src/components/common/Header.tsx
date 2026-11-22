@@ -148,7 +148,7 @@ export const Header: React.FC<HeaderProps> = ({
         isHidden ? '-translate-y-full' : 'translate-y-0'
       }`}
     >
-      <div className="max-w-[1120px] mx-auto px-6 sm:px-10 h-20 flex items-center justify-between gap-4">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         <a
           href="/"
           aria-label="SwiftKitHub Home"
