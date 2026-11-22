@@ -561,20 +561,20 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
         <section aria-label="Shopify Profit & Fee Workbench" className="w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             {/* Left Card: Clean Input Studio */}
-            <div className="bg-white rounded-[20px] p-5 sm:p-7 shadow-[0_12px_40px_rgba(20,16,53,0.04)] border border-[#ECE9F6] flex flex-col justify-between">
+            <div className="bg-white rounded-[20px] p-5 sm:p-7 shadow-[0_12px_40px_rgba(20,16,53,0.04)] border border-[#DCD8EC] flex flex-col justify-between">
               <div>
-                {/* Mobile-Only Hero POV Result Banner (Clean Typography, No Boxed Badges) */}
-                <div className="lg:hidden rounded-[16px] bg-gradient-to-br from-[#6929EC] to-[#5518D4] p-4 text-white shadow-[0_10px_24px_-6px_rgba(105,41,236,0.35)] mb-5">
-                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/15">
-                    <div className="text-[12px] text-white/80 font-normal">
+                {/* Mobile-Only Hero POV Result Banner (Clean High-Contrast Typography) */}
+                <div className="lg:hidden rounded-[16px] bg-gradient-to-br from-[#6929EC] to-[#4F14C7] p-4 text-white shadow-[0_10px_24px_-6px_rgba(105,41,236,0.35)] mb-5">
+                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/20">
+                    <div className="text-[12.5px] text-white font-medium">
                       Net Profit ({viewMode === 'monthly' ? `${monthlyOrders} orders/mo` : 'per order'})
                     </div>
-                    <div className="inline-flex rounded-[6px] bg-white/15 p-0.5 text-[11px]">
+                    <div className="inline-flex rounded-[6px] bg-white/20 p-0.5 text-[11px] border border-white/25">
                       <button
                         type="button"
                         onClick={() => setViewMode('single')}
                         className={`px-2.5 py-0.5 rounded-[5px] transition-colors cursor-pointer ${
-                          viewMode === 'single' ? 'bg-white text-[#6929EC] font-semibold' : 'text-white/80'
+                          viewMode === 'single' ? 'bg-white text-[#6929EC] font-bold shadow-2xs' : 'text-white font-semibold'
                         }`}
                       >
                         Per order
@@ -583,7 +583,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                         type="button"
                         onClick={() => setViewMode('monthly')}
                         className={`px-2.5 py-0.5 rounded-[5px] transition-colors cursor-pointer ${
-                          viewMode === 'monthly' ? 'bg-white text-[#6929EC] font-semibold' : 'text-white/80'
+                          viewMode === 'monthly' ? 'bg-white text-[#6929EC] font-bold shadow-2xs' : 'text-white font-semibold'
                         }`}
                       >
                         Monthly
@@ -595,27 +595,27 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                     <div className="font-display text-[28px] sm:text-[32px] font-bold text-white tabular-nums tracking-tight">
                       <OdometerNumber value={formatMoney(displayNet, currencySymbol)} />
                     </div>
-                    <div className="text-[13.5px] font-medium text-white/95 tabular-nums">
+                    <div className="text-[13.5px] font-semibold text-white tabular-nums">
                       {formatPercent(metrics.netMarginPct)} margin
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-white/15 text-center">
+                  <div className="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-white/20 text-center">
                     <div>
-                      <span className="text-white/70 block text-[10.5px]">Shopify Fee</span>
-                      <span className="font-medium text-white block text-[13px] tabular-nums mt-0.5 truncate">
+                      <span className="text-white/90 block text-[11px] font-medium">Shopify Fee</span>
+                      <span className="font-bold text-white block text-[13.5px] tabular-nums mt-0.5 truncate">
                         -{formatMoney(displayShopifyFee, currencySymbol)}
                       </span>
                     </div>
                     <div>
-                      <span className="text-white/70 block text-[10.5px]">COGS &amp; Ship</span>
-                      <span className="font-medium text-white block text-[13px] tabular-nums mt-0.5 truncate">
+                      <span className="text-white/90 block text-[11px] font-medium">COGS &amp; Ship</span>
+                      <span className="font-bold text-white block text-[13.5px] tabular-nums mt-0.5 truncate">
                         -{formatMoney(displayProductCosts, currencySymbol)}
                       </span>
                     </div>
                     <div>
-                      <span className="text-white/70 block text-[10.5px]">Break-Even</span>
-                      <span className="font-medium text-white block text-[13px] tabular-nums mt-0.5 truncate">
+                      <span className="text-white/90 block text-[11px] font-medium">Break-Even</span>
+                      <span className="font-bold text-white block text-[13.5px] tabular-nums mt-0.5 truncate">
                         {metrics.breakEvenRoas ? `${metrics.breakEvenRoas.toFixed(2)}x` : 'N/A'}
                       </span>
                     </div>
@@ -626,7 +626,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <Store className="w-4 h-4 text-[#110E1B] shrink-0" />
-                    <h2 className="text-[18px] sm:text-[20px] font-medium tracking-[-0.02em] text-[#110E1B]">
+                    <h2 className="text-[18px] sm:text-[20px] font-bold tracking-[-0.02em] text-[#110E1B]">
                       Order &amp; Plan Parameters
                     </h2>
                   </div>
@@ -640,10 +640,10 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                           key={preset.id}
                           type="button"
                           onClick={() => applyPreset(preset)}
-                          className={`px-3 py-1 rounded-[8px] text-[12px] font-medium transition-colors cursor-pointer border ${
+                          className={`px-3 py-1 rounded-[8px] text-[12px] font-semibold transition-colors cursor-pointer border ${
                             active
-                              ? 'bg-[#110E1B] text-white border-[#110E1B]'
-                              : 'bg-white text-[#5E5B70] border-[#110E1B]/[0.08] hover:border-[#110E1B]/[0.18] hover:bg-[#F7F5FC]'
+                              ? 'bg-[#110E1B] text-white border-[#110E1B] shadow-2xs'
+                              : 'bg-white text-[#2B273C] border-[#DCD8EC] hover:border-[#110E1B]/30 hover:bg-[#F9F8FD]'
                           }`}
                         >
                           {preset.label}
@@ -656,19 +656,19 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                 {/* Plan, Region & Billing Selector */}
                 <div className="mt-5 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <label className="block text-[13px] sm:text-[14px] font-medium text-[#4C485F]">
+                    <label className="block text-[13.5px] sm:text-[14px] font-bold text-[#110E1B]">
                       Shopify Plan Tier
                     </label>
                     <div className="flex items-center gap-2 flex-wrap">
                       {/* Regional Pricing vs US Domestic Schedule Toggle */}
-                      <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#110E1B]/[0.06]">
+                      <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#DCD8EC]">
                         <button
                           type="button"
                           onClick={() => setPricingRegion('international')}
-                          className={`px-2.5 py-1 rounded-[6px] text-[11px] font-medium transition-colors cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-[6px] text-[11px] font-semibold transition-colors cursor-pointer ${
                             pricingRegion === 'international'
-                              ? 'bg-white text-[#110E1B] shadow-2xs font-semibold'
-                              : 'text-[#5E5B70] hover:text-[#110E1B]'
+                              ? 'bg-white text-[#110E1B] shadow-2xs'
+                              : 'text-[#2B273C] hover:text-[#110E1B]'
                           }`}
                           title="Regional pricing for international stores ($22 / $58 / $359)"
                         >
@@ -677,10 +677,10 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                         <button
                           type="button"
                           onClick={() => setPricingRegion('us_standard')}
-                          className={`px-2.5 py-1 rounded-[6px] text-[11px] font-medium transition-colors cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-[6px] text-[11px] font-semibold transition-colors cursor-pointer ${
                             pricingRegion === 'us_standard'
-                              ? 'bg-white text-[#110E1B] shadow-2xs font-semibold'
-                              : 'text-[#5E5B70] hover:text-[#110E1B]'
+                              ? 'bg-white text-[#110E1B] shadow-2xs'
+                              : 'text-[#2B273C] hover:text-[#110E1B]'
                           }`}
                           title="US Domestic schedule ($29 / $79 / $299)"
                         >
@@ -689,14 +689,14 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                       </div>
 
                       {/* Billing Cycle Toggle */}
-                      <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#110E1B]/[0.06]">
+                      <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#DCD8EC]">
                         <button
                           type="button"
                           onClick={() => setBillingCycle('monthly')}
-                          className={`px-3 py-1 rounded-[6px] text-[11.5px] font-medium transition-colors cursor-pointer ${
+                          className={`px-3 py-1 rounded-[6px] text-[11.5px] font-semibold transition-colors cursor-pointer ${
                             billingCycle === 'monthly'
-                              ? 'bg-white text-[#110E1B] shadow-2xs font-semibold'
-                              : 'text-[#5E5B70] hover:text-[#110E1B]'
+                              ? 'bg-white text-[#110E1B] shadow-2xs'
+                              : 'text-[#2B273C] hover:text-[#110E1B]'
                           }`}
                         >
                           Monthly
@@ -704,10 +704,10 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                         <button
                           type="button"
                           onClick={() => setBillingCycle('annual')}
-                          className={`px-3 py-1 rounded-[6px] text-[11.5px] font-medium transition-colors cursor-pointer ${
+                          className={`px-3 py-1 rounded-[6px] text-[11.5px] font-semibold transition-colors cursor-pointer ${
                             billingCycle === 'annual'
-                              ? 'bg-white text-[#6929EC] shadow-2xs font-semibold'
-                              : 'text-[#5E5B70] hover:text-[#110E1B]'
+                              ? 'bg-white text-[#6929EC] shadow-2xs'
+                              : 'text-[#2B273C] hover:text-[#110E1B]'
                           }`}
                         >
                           Annual (-25%)
@@ -716,7 +716,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                     </div>
                   </div>
 
-                  {/* Desktop 4-Card Selector (Official Fall '26 Design, Spacious, Clear) */}
+                  {/* Desktop 4-Card Selector (High-Contrast Official Fall '26 Design) */}
                   <div className="hidden sm:grid sm:grid-cols-4 gap-2.5 mt-2">
                     {PLAN_IDS.map((pid) => {
                       const spec = SHOPIFY_PLANS[pid];
@@ -728,25 +728,27 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                           key={pid}
                           type="button"
                           onClick={() => handlePlanChange(pid)}
-                          className={`p-3.5 rounded-[12px] border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                          className={`p-3.5 rounded-[12px] text-left transition-all cursor-pointer flex flex-col justify-between ${
                             selected
-                              ? 'border-[#6929EC] bg-[#F7F5FC] ring-1 ring-[#6929EC]/20 shadow-xs'
-                              : 'border-[#110E1B]/[0.08] bg-white hover:border-[#110E1B]/[0.18] hover:bg-[#F9F8FD]'
+                              ? 'border-2 border-[#6929EC] bg-[#F5F2FD] shadow-xs'
+                              : 'border border-[#DCD8EC] bg-white hover:border-[#110E1B]/30 hover:bg-[#F9F8FD]'
                           }`}
                         >
                           <div>
                             <div className="flex items-center justify-between gap-1">
-                              <span className="text-[14px] font-semibold text-[#110E1B] leading-tight">{spec.name}</span>
-                              {pid === 'plus' && <span className="text-[10px] text-[#86829A] font-normal">from</span>}
+                              <span className="text-[15px] font-bold text-[#110E1B] leading-tight">{spec.name}</span>
+                              {pid === 'plus' && <span className="text-[11px] text-[#4E4A60] font-medium">from</span>}
                             </div>
-                            <div className="text-[14px] font-bold text-[#110E1B] tabular-nums mt-1">
-                              {formatCurrency(price, currencySymbol)}<span className="text-[11px] font-normal text-[#5E5B70]">/mo</span>
+                            <div className="text-[16px] font-extrabold text-[#110E1B] tabular-nums mt-1">
+                              {formatCurrency(price, currencySymbol)}<span className="text-[11.5px] font-medium text-[#2B273C]">/mo</span>
                             </div>
-                            <div className="text-[11px] text-[#5E5B70] mt-0.5 line-clamp-1">
+                            <div className="text-[12px] font-medium text-[#3B374D] mt-0.5 line-clamp-1">
                               {spec.summary}
                             </div>
                           </div>
-                          <div className="text-[11.5px] font-medium text-[#6929EC] tabular-nums mt-2 pt-1.5 border-t border-[#110E1B]/[0.05]">
+                          <div className={`text-[12px] font-bold tabular-nums mt-2 pt-1.5 border-t border-[#DCD8EC] ${
+                            selected ? 'text-[#5B1FD6]' : 'text-[#6929EC]'
+                          }`}>
                             {spec.cardRatePct}% + $0.30
                           </div>
                         </button>
@@ -754,13 +756,13 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                     })}
                   </div>
 
-                  {/* Mobile Dropdown Plan Selector (Space-saving & clean) */}
+                  {/* Mobile Dropdown Plan Selector */}
                   <div className="sm:hidden relative mt-2">
                     <select
                       id="shop-plan-mobile"
                       value={planId}
                       onChange={(e) => handlePlanChange(e.target.value as ShopifyPlanId)}
-                      className="w-full h-[46px] rounded-[10px] bg-[#F3F3F6] px-4 pr-10 text-[14px] font-medium text-[#110E1B] border-0 outline-none appearance-none focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 transition-colors"
+                      className="w-full h-[46px] rounded-[10px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 pr-10 text-[14px] font-semibold text-[#110E1B] outline-none appearance-none focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 transition-colors"
                     >
                       {PLAN_IDS.map((pid) => {
                         const spec = SHOPIFY_PLANS[pid];
@@ -773,14 +775,14 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                         );
                       })}
                     </select>
-                    <ChevronDown className="w-4 h-4 text-[#86829A] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <ChevronDown className="w-4 h-4 text-[#110E1B] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
 
-                {/* Primary Roomy Borderless Inputs in 2-Column Grid (Desktop & Mobile) */}
+                {/* Primary Roomy 2-Column Inputs */}
                 <div className="mt-5 grid grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="shop-item-price" className="block text-[13px] sm:text-[14px] font-medium text-[#4C485F] mb-1.5 truncate">
+                    <label htmlFor="shop-item-price" className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
                       {pricingMode === 'reverse'
                         ? `Target Profit (${currencySymbol})`
                         : `Selling Price (${currencySymbol})`}
@@ -790,12 +792,12 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                       value={pricingMode === 'reverse' ? targetNetProfit : itemPrice}
                       onChange={pricingMode === 'reverse' ? setTargetNetProfit : setItemPrice}
                       step={1}
-                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[16px] sm:text-[17px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="shop-cogs" className="block text-[13px] sm:text-[14px] font-medium text-[#4C485F] mb-1.5 truncate">
+                    <label htmlFor="shop-cogs" className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
                       Product COGS ({currencySymbol})
                     </label>
                     <NumericInput
@@ -803,12 +805,12 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                       value={cogs}
                       onChange={setCogs}
                       step={1}
-                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[16px] sm:text-[17px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="shop-shipping" className="block text-[13px] sm:text-[14px] font-medium text-[#4C485F] mb-1.5 truncate">
+                    <label htmlFor="shop-shipping" className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
                       Shipping Cost ({currencySymbol})
                     </label>
                     <NumericInput
@@ -816,12 +818,12 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                       value={sellerShippingCost}
                       onChange={setSellerShippingCost}
                       step={0.5}
-                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[16px] sm:text-[17px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="shop-cpa" className="block text-[13px] sm:text-[14px] font-medium text-[#4C485F] mb-1.5 truncate">
+                    <label htmlFor="shop-cpa" className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
                       Ad CPA Spend ({currencySymbol})
                     </label>
                     <NumericInput
@@ -829,12 +831,12 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                       value={adSpendCpa}
                       onChange={setAdSpendCpa}
                       step={1}
-                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[16px] sm:text-[17px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="shop-orders" className="block text-[13px] sm:text-[14px] font-medium text-[#4C485F] mb-1.5 truncate">
+                    <label htmlFor="shop-orders" className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
                       Monthly Orders
                     </label>
                     <NumericInput
@@ -843,12 +845,12 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                       step={10}
                       value={monthlyOrders}
                       onChange={(v) => setMonthlyOrders(Math.max(1, Math.round(v)))}
-                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[16px] sm:text-[17px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="shop-ship-charge" className="block text-[13px] sm:text-[14px] font-medium text-[#4C485F] mb-1.5 truncate">
+                    <label htmlFor="shop-ship-charge" className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
                       Buyer Shipping ({currencySymbol})
                     </label>
                     <NumericInput
@@ -857,7 +859,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                       value={shippingCharged}
                       onChange={setShippingCharged}
                       placeholder="0.00 (Free)"
-                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F3F3F6] px-4 border-0 text-[16px] sm:text-[17px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -1117,25 +1119,25 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
             </div>
 
             {/* Right Card: Electric Violet Result Studio with Hero POV */}
-            <div className="bg-gradient-to-b from-[#6929EC] to-[#5518D4] rounded-[20px] p-5 sm:p-7 text-white shadow-[0_20px_48px_-12px_rgba(105,41,236,0.32)] flex flex-col justify-between">
+            <div className="bg-gradient-to-b from-[#6929EC] to-[#4F14C7] rounded-[20px] p-5 sm:p-7 text-white shadow-[0_20px_48px_-12px_rgba(105,41,236,0.36)] flex flex-col justify-between">
               <div>
                 {/* Header */}
-                <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-white/15">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-white/20">
                   <div className="flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-white/90 shrink-0" />
-                    <h2 className="text-[18px] sm:text-[20px] font-medium tracking-[-0.02em] text-white">
+                    <TrendingUp className="w-4 h-4 text-white shrink-0" />
+                    <h2 className="text-[19px] sm:text-[21px] font-bold tracking-[-0.02em] text-white">
                       Profit Calculation Results
                     </h2>
                   </div>
 
-                  <div className="inline-flex rounded-[8px] bg-white/15 p-0.5">
+                  <div className="inline-flex rounded-[8px] bg-white/20 p-0.5 border border-white/25">
                     <button
                       type="button"
                       onClick={() => setViewMode('single')}
-                      className={`px-3 py-1 rounded-[6px] text-[11.5px] font-medium transition-colors cursor-pointer ${
+                      className={`px-3 py-1 rounded-[6px] text-[11.5px] font-bold transition-colors cursor-pointer ${
                         viewMode === 'single'
-                          ? 'bg-white text-[#6929EC] shadow-2xs font-semibold'
-                          : 'text-white/80 hover:text-white'
+                          ? 'bg-white text-[#6929EC] shadow-2xs'
+                          : 'text-white hover:text-white'
                       }`}
                     >
                       Per order
@@ -1143,10 +1145,10 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                     <button
                       type="button"
                       onClick={() => setViewMode('monthly')}
-                      className={`px-3 py-1 rounded-[6px] text-[11.5px] font-medium transition-colors cursor-pointer ${
+                      className={`px-3 py-1 rounded-[6px] text-[11.5px] font-bold transition-colors cursor-pointer ${
                         viewMode === 'monthly'
-                          ? 'bg-white text-[#6929EC] shadow-2xs font-semibold'
-                          : 'text-white/80 hover:text-white'
+                          ? 'bg-white text-[#6929EC] shadow-2xs'
+                          : 'text-white hover:text-white'
                       }`}
                     >
                       Monthly store
@@ -1154,78 +1156,78 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                   </div>
                 </div>
 
-                {/* Hero Outcome Section (Spacious, Pure Typography, No Boxed Badges) */}
-                <div className="mt-6 pb-6 border-b border-white/15">
-                  <div className="text-[13px] text-white/80 font-normal">
+                {/* Hero Outcome Section (High Contrast, Bold Numbers) */}
+                <div className="mt-6 pb-6 border-b border-white/20">
+                  <div className="text-[13.5px] text-white font-medium">
                     Net Profit Retained ({viewMode === 'monthly' ? `${monthlyOrders} orders/mo` : 'per order'})
                   </div>
                   <div className="flex items-baseline justify-between gap-3 mt-1.5">
-                    <div className="font-display text-[38px] sm:text-[44px] font-semibold text-white tabular-nums tracking-tight leading-none">
+                    <div className="font-display text-[40px] sm:text-[46px] font-extrabold text-white tabular-nums tracking-tight leading-none">
                       <OdometerNumber value={formatMoney(displayNet, currencySymbol)} />
                     </div>
                     <div className="text-right">
-                      <div className="text-[15px] sm:text-[16px] font-medium text-white/95 tabular-nums">
+                      <div className="text-[16px] sm:text-[17px] font-bold text-white tabular-nums">
                         {formatPercent(metrics.netMarginPct)} margin
                       </div>
                     </div>
                   </div>
 
-                  {/* 3 Metric Columns (Pure Typographic Alignment, No Boxes) */}
-                  <div className="grid grid-cols-3 gap-4 mt-5 pt-4 border-t border-white/15">
+                  {/* 3 Metric Columns (High Contrast Typographic Alignment) */}
+                  <div className="grid grid-cols-3 gap-4 mt-5 pt-4 border-t border-white/20">
                     <div>
-                      <span className="text-white/70 text-[12px] block">Shopify Fee</span>
-                      <span className="text-[15px] sm:text-[16px] font-medium text-white tabular-nums mt-0.5 block truncate">
+                      <span className="text-white text-[12.5px] font-medium block">Shopify Fee</span>
+                      <span className="text-[16px] sm:text-[17px] font-bold text-white tabular-nums mt-0.5 block truncate">
                         -{formatMoney(displayShopifyFee, currencySymbol)}
                       </span>
-                      <span className="text-white/60 text-[11px] block mt-0.5">
+                      <span className="text-white/90 text-[11.5px] font-medium block mt-0.5">
                         {metrics.effectiveTransactionFeePct.toFixed(1)}% rate
                       </span>
                     </div>
                     <div>
-                      <span className="text-white/70 text-[12px] block">COGS &amp; Ship</span>
-                      <span className="text-[15px] sm:text-[16px] font-medium text-white tabular-nums mt-0.5 block truncate">
+                      <span className="text-white text-[12.5px] font-medium block">COGS &amp; Ship</span>
+                      <span className="text-[16px] sm:text-[17px] font-bold text-white tabular-nums mt-0.5 block truncate">
                         -{formatMoney(displayProductCosts, currencySymbol)}
                       </span>
-                      <span className="text-white/60 text-[11px] block mt-0.5">
+                      <span className="text-white/90 text-[11.5px] font-medium block mt-0.5">
                         Product costs
                       </span>
                     </div>
                     <div>
-                      <span className="text-white/70 text-[12px] block">Break-Even</span>
-                      <span className="text-[15px] sm:text-[16px] font-medium text-white tabular-nums mt-0.5 block truncate">
+                      <span className="text-white text-[12.5px] font-medium block">Break-Even</span>
+                      <span className="text-[16px] sm:text-[17px] font-bold text-white tabular-nums mt-0.5 block truncate">
                         {metrics.breakEvenRoas ? `${metrics.breakEvenRoas.toFixed(2)}x` : 'N/A'}
                       </span>
-                      <span className="text-white/60 text-[11px] block mt-0.5">
+                      <span className="text-white/90 text-[11.5px] font-medium block mt-0.5">
                         ROAS floor
                       </span>
                     </div>
                   </div>
                 </div>
 
-                {/* Ruled Breakdown Rows (Spacious, Clear Typography) */}
-                <div className="divide-y divide-white/15 text-[14px] sm:text-[15px]">
+                {/* Ruled Breakdown Rows (Pure High-Contrast White) */}
+                <div className="divide-y divide-white/20 text-[14.5px]">
                   <div className="py-3.5 flex items-center justify-between gap-4">
-                    <span className="text-white/85 font-normal">
+                    <span className="text-white font-medium">
                       Card processing &amp; fees
                     </span>
-                    <span className="text-[16px] font-medium text-white tabular-nums">
+                    <span className="text-[16px] font-bold text-white tabular-nums">
                       <OdometerNumber value={`-${formatMoney(displayShopifyFee, currencySymbol)}`} />
                     </span>
                   </div>
 
                   <div className="py-3.5 flex items-center justify-between gap-4">
-                    <span className="text-white/85 font-normal">
+                    <span className="text-white font-medium">
                       Product COGS &amp; fulfillment
                     </span>
-                    <span className="text-[16px] font-medium text-white tabular-nums">
+                    <span className="text-[16px] font-bold text-white tabular-nums">
                       <OdometerNumber value={`-${formatMoney(displayProductCosts, currencySymbol)}`} />
                     </span>
                   </div>
 
                   {displayAdSpend > 0 && (
                     <div className="py-3.5 flex items-center justify-between gap-4">
-                      <span className="text-white/85 font-normal">Blended ad spend (CPA)</span>
-                      <span className="text-[16px] font-medium text-white tabular-nums">
+                      <span className="text-white font-medium">Blended ad spend (CPA)</span>
+                      <span className="text-[16px] font-bold text-white tabular-nums">
                         <OdometerNumber value={`-${formatMoney(displayAdSpend, currencySymbol)}`} />
                       </span>
                     </div>
@@ -1233,25 +1235,25 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
 
                   {displayOverhead > 0 && (
                     <div className="py-3.5 flex items-center justify-between gap-4">
-                      <span className="text-white/85 font-normal">
+                      <span className="text-white font-medium">
                         Subscription &amp; apps
                       </span>
-                      <span className="text-[16px] font-medium text-white tabular-nums">
+                      <span className="text-[16px] font-bold text-white tabular-nums">
                         <OdometerNumber value={`-${formatMoney(displayOverhead, currencySymbol)}`} />
                       </span>
                     </div>
                   )}
 
                   <div className="py-3.5 flex items-center justify-between gap-4">
-                    <span className="text-white/85 font-normal">Break-even ROAS</span>
-                    <span className="text-[16px] font-medium text-white tabular-nums">
+                    <span className="text-white font-medium">Break-even ROAS</span>
+                    <span className="text-[16px] font-bold text-white tabular-nums">
                       {metrics.breakEvenRoas ? `${metrics.breakEvenRoas.toFixed(2)}x` : 'N/A'}
                     </span>
                   </div>
 
                   <div className="py-3.5 flex items-center justify-between gap-4">
-                    <span className="text-white/85 font-normal">Recommended tier</span>
-                    <span className="text-[14px] font-medium text-white/95 text-right">
+                    <span className="text-white font-medium">Recommended tier</span>
+                    <span className="text-[14.5px] font-bold text-white text-right">
                       {metrics.potentialMonthlySavings > 0
                         ? `${metrics.recommendationType === 'downgrade' ? 'Switch to' : 'Upgrade to'} ${metrics.recommendedPlanName} (saves ${formatMoney(metrics.potentialMonthlySavings, currencySymbol)}/mo)`
                         : `${metrics.planName} is optimal`}
@@ -1260,20 +1262,20 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                 </div>
               </div>
 
-              {/* Translucent Action Buttons */}
-              <div className="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center gap-2">
+              {/* Action Buttons (High Contrast Solid White & Translucent) */}
+              <div className="mt-5 pt-4 border-t border-white/20 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={handleCopySummary}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-white/15 hover:bg-white/25 text-white text-xs font-medium transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-white hover:bg-slate-100 text-[#110E1B] text-xs font-bold transition-colors cursor-pointer shadow-sm"
                 >
-                  {copiedSummary ? <Check className="w-3.5 h-3.5 text-[#56D39A]" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedSummary ? <Check className="w-3.5 h-3.5 text-[#059669]" /> : <Copy className="w-3.5 h-3.5 text-[#110E1B]" />}
                   <span>{copiedSummary ? 'Copied' : 'Copy Audit'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleExportCsv}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-white/15 hover:bg-white/25 text-white text-xs font-medium transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-white/20 hover:bg-white/30 text-white text-xs font-semibold transition-colors cursor-pointer border border-white/25"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Export CSV</span>
@@ -1281,15 +1283,15 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-white/15 hover:bg-white/25 text-white text-xs font-medium transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-white/20 hover:bg-white/30 text-white text-xs font-semibold transition-colors cursor-pointer border border-white/25"
                 >
-                  {copiedLink ? <Check className="w-3.5 h-3.5 text-[#56D39A]" /> : <Share2 className="w-3.5 h-3.5" />}
+                  {copiedLink ? <Check className="w-3.5 h-3.5 text-[#34D399]" /> : <Share2 className="w-3.5 h-3.5" />}
                   <span>{copiedLink ? 'Link Copied' : 'Share'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[8px] bg-white/10 hover:bg-white/20 text-white/80 hover:text-white text-xs font-medium transition-colors cursor-pointer ml-auto"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[8px] bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors cursor-pointer ml-auto border border-white/20"
                   title="Reset to defaults"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -1302,18 +1304,18 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
 
         {/* Clean Plan Break-Even & Take-Rate Schedule */}
         <section aria-label="Shopify Plan Upgrade Analysis" className="w-full">
-          <div className="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#110E1B]/[0.06]">
+          <div className="bg-white border border-[#DCD8EC] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#DCD8EC]">
               <div>
-                <h3 className="text-lg sm:text-[20px] font-display font-medium text-[#110E1B]">
+                <h3 className="text-lg sm:text-[20px] font-display font-bold text-[#110E1B]">
                   Shopify Plan Upgrade Break-Even Schedule
                 </h3>
-                <p className="text-xs sm:text-sm text-[#5E5B70] mt-0.5">
+                <p className="text-xs sm:text-sm text-[#3B374D] font-medium mt-0.5">
                   Simulated across all 4 tiers at your monthly volume of {monthlyOrders} orders ({formatCurrency(metrics.monthlyGmv, currencySymbol)} GMV).
                 </p>
               </div>
               {metrics.potentialMonthlySavings > 0 && (
-                <div className="text-sm font-semibold text-[#6929EC]">
+                <div className="text-sm font-bold text-[#5B1FD6]">
                   {metrics.recommendationType === 'downgrade' ? 'Switching' : 'Upgrading'} to {metrics.recommendedPlanName} saves {formatCurrency(metrics.potentialMonthlySavings, currencySymbol)}/mo
                 </div>
               )}
@@ -1322,54 +1324,54 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
             <div className="mt-4 overflow-x-auto">
               <table className="w-full text-left border-collapse text-sm sm:text-[14.5px] tabular-nums">
                 <thead>
-                  <tr className="border-b border-[#110E1B]/[0.08] text-xs uppercase tracking-wider text-[#86829A]">
-                    <th className="py-3 pr-4 font-semibold">Plan</th>
-                    <th className="py-3 pr-4 font-semibold">Subscription</th>
-                    <th className="py-3 pr-4 font-semibold">Card Rate</th>
-                    <th className="py-3 pr-4 font-semibold">Monthly Shopify Fees</th>
-                    <th className="py-3 pr-4 font-semibold">Upgrade Break-Even GMV</th>
-                    <th className="py-3 font-semibold text-right">Monthly Net Profit</th>
+                  <tr className="border-b-2 border-[#DCD8EC] text-xs uppercase tracking-wider text-[#110E1B] font-bold">
+                    <th className="py-3 pr-4 font-bold">Plan</th>
+                    <th className="py-3 pr-4 font-bold">Subscription</th>
+                    <th className="py-3 pr-4 font-bold">Card Rate</th>
+                    <th className="py-3 pr-4 font-bold">Monthly Shopify Fees</th>
+                    <th className="py-3 pr-4 font-bold">Upgrade Break-Even GMV</th>
+                    <th className="py-3 font-bold text-right">Monthly Net Profit</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#110E1B]/[0.04]">
+                <tbody className="divide-y divide-[#DCD8EC]/60">
                   {metrics.planComparison.map((row) => {
                     const isOptimal = row.isCheapestPlan;
                     return (
                       <tr
                         key={row.planId}
-                        className={isOptimal ? 'bg-[#F7F5FC]/60' : ''}
+                        className={isOptimal ? 'bg-[#EDE8FB]/60' : ''}
                       >
-                        <td className="py-3.5 pr-4 font-semibold text-[#110E1B]">
+                        <td className="py-3.5 pr-4 font-bold text-[#110E1B]">
                           <div className="flex items-center gap-2">
                             <span>{row.planName}</span>
                             {isOptimal && (
-                              <span className="text-xs font-semibold text-[#6929EC]">
+                              <span className="text-xs font-bold text-[#5B1FD6]">
                                 • Optimal Tier
                               </span>
                             )}
                             {row.isCurrentPlan && !isOptimal && (
-                              <span className="text-xs text-[#86829A]">
+                              <span className="text-xs text-[#4E4A60] font-semibold">
                                 • Selected
                               </span>
                             )}
                           </div>
                         </td>
-                        <td className="py-3 pr-4 text-[#5E5B70]">
+                        <td className="py-3 pr-4 font-medium text-[#2B273C]">
                           {formatCurrency(row.subscriptionCost, currencySymbol)}/mo
                         </td>
-                        <td className="py-3 pr-4 text-[#5E5B70]">
+                        <td className="py-3 pr-4 font-medium text-[#2B273C]">
                           {row.cardRatePct}%{row.thirdPartyPenaltyPct > 0 ? ` + ${row.thirdPartyPenaltyPct}% 3P` : ''}
                         </td>
-                        <td className="py-3 pr-4 font-medium text-[#110E1B]">
+                        <td className="py-3 pr-4 font-bold text-[#110E1B]">
                           {formatCurrency(row.totalMonthlyShopifyCost, currencySymbol)}
                         </td>
-                        <td className="py-3 pr-4 text-[#5E5B70]">
+                        <td className="py-3 pr-4 font-medium text-[#2B273C]">
                           {row.upgradeBreakEvenGmv
                             ? `${formatCurrency(row.upgradeBreakEvenGmv, currencySymbol)}/mo`
                             : 'Baseline'}
                         </td>
                         <td
-                          className={`py-3 font-semibold text-right ${
+                          className={`py-3 font-bold text-right ${
                             row.monthlyNetProfit >= 0 ? 'text-[#059669]' : 'text-rose-600'
                           }`}
                         >
@@ -1382,19 +1384,19 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
               </table>
             </div>
 
-            {/* Gateway & Cross-Border Insight Bar */}
-            <div className="mt-5 pt-4 border-t border-[#110E1B]/[0.06] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#5E5B70]">
-              <div className="flex items-start gap-2.5">
+            {/* Gateway & Cross-Border Insight Bar (High Contrast) */}
+            <div className="mt-5 pt-4 border-t border-[#DCD8EC] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#2B273C]">
+              <div className="flex items-start gap-2.5 p-3 rounded-[12px] bg-[#FAF9FD] border border-[#DCD8EC]">
                 <ShieldAlert className="w-4 h-4 text-[#6929EC] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#110E1B] font-semibold">Third-Party Gateway Surcharge:</strong>{' '}
+                  <strong className="text-[#110E1B] font-bold">Third-Party Gateway Surcharge:</strong>{' '}
                   Shopify adds a {SHOPIFY_PLANS[planId].thirdPartyFeePct}% penalty fee on {SHOPIFY_PLANS[planId].name} when you bypass Shopify Payments with an external processor.
                 </div>
               </div>
-              <div className="flex items-start gap-2.5">
+              <div className="flex items-start gap-2.5 p-3 rounded-[12px] bg-[#FAF9FD] border border-[#DCD8EC]">
                 <Store className="w-4 h-4 text-[#6929EC] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#110E1B] font-semibold">Cross-Border Card Drag:</strong>{' '}
+                  <strong className="text-[#110E1B] font-bold">Cross-Border Card Drag:</strong>{' '}
                   International cards incur +1.5% and currency conversion spreads via Shopify Markets incur +2.0% above standard domestic processing.
                 </div>
               </div>
