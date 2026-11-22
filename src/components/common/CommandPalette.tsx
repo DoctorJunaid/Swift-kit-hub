@@ -8,7 +8,6 @@ import {
   togglePinnedToolId,
   getRecentToolEntries,
   recordRecentTool,
-  CURRENCY_MAP,
   RegistryTool,
 } from '../../lib/tools-registry';
 import {
@@ -131,26 +130,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         };
       });
 
-      const actionItems: PaletteItem[] = [
-        ...Object.keys(CURRENCY_MAP).map((code) => ({
-          id: `action-curr-${code}`,
-          type: 'action' as const,
-          title: `Set Currency to ${code} (${CURRENCY_MAP[code].symbol})`,
-          subtitle: CURRENCY_MAP[code].name,
-          badge: currency === code ? 'ACTIVE' : code,
-          onSelect: () => {
-            onCurrencyChange?.(code);
-            onClose();
-          },
-        })),
-      ];
-
       return [
         { label: 'Pinned Instruments', items: pinned.map((t) => mapTool(t, 'pin')) },
         { label: 'Recent Sessions', items: recents.map((t) => mapTool(t, 'rec')) },
         { label: 'Live Calculators (15)', items: liveTools.map((t) => mapTool(t, 'live')) },
         { label: '10 Tool Suites', items: categoryItems },
-        { label: 'Workbench Actions', items: actionItems },
       ].filter((s) => s.items.length > 0);
     }
 

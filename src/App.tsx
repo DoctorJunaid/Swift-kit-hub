@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { ALL_ROUTES, RouteDefinition } from './config/routesData';
 import { CATEGORIES, ToolItem } from './config/categories';
 import {
-  CURRENCY_MAP,
   recordRecentTool,
   getPinnedToolIds,
   togglePinnedToolId,
@@ -141,7 +140,12 @@ import { ArrowRight, Bookmark } from 'lucide-react';
 import { syncDocumentHeadForPath } from './utils/seoSchema';
 
 const THEME_STORAGE_KEY = 'swiftkithub_theme_v1';
-const CURRENCY_STORAGE_KEY = 'swiftkithub_currency_v1';
+
+export function getRouteNativeCurrency(path: string): { symbol: string; code: string } {
+  if (path === '/tiktok-shop-fee-calculator-uk') return { symbol: '£', code: 'GBP' };
+  if (path === '/eu-3-euro-low-value-parcel-duty-ioss') return { symbol: '€', code: 'EUR' };
+  return { symbol: '$', code: 'USD' };
+}
 
 const WorkbenchSkeleton: React.FC = () => (
   <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full animate-pulse" aria-hidden="true">
@@ -161,17 +165,6 @@ export const App: React.FC = () => {
     return '/';
   });
 
-  const [currency, setCurrency] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        return localStorage.getItem(CURRENCY_STORAGE_KEY) || 'USD';
-      } catch {
-        return 'USD';
-      }
-    }
-    return 'USD';
-  });
-
   // Force 100% pure light theme across the application
   const theme = 'light';
 
@@ -185,7 +178,7 @@ export const App: React.FC = () => {
   const [isPinnedSheetOpen, setIsPinnedSheetOpen] = useState<boolean>(false);
   const [pinnedIds, setPinnedIds] = useState<string[]>([]);
 
-  const activeSymbol = CURRENCY_MAP[currency]?.symbol || '$';
+  const { symbol: activeSymbol, code: activeCode } = getRouteNativeCurrency(currentPath);
 
   const matchedCategory = CATEGORIES.find((c) => c.path === currentPath);
 
@@ -273,17 +266,7 @@ export const App: React.FC = () => {
     }
   }, []);
 
-  // Persist currency selection
-  const handleCurrencyChange = (newCurrency: string) => {
-    setCurrency(newCurrency);
-    if (typeof window !== 'undefined') {
-      try {
-        localStorage.setItem(CURRENCY_STORAGE_KEY, newCurrency);
-      } catch {
-        // ignore
-      }
-    }
-  };
+
 
   const handleOpenCommandPalette = (initialQuery = '') => {
     setCommandPaletteQuery(initialQuery);
@@ -494,12 +477,10 @@ export const App: React.FC = () => {
 
   return (
     <div className={`min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased selection:bg-[#FFC21A]/30 ${isEmbed ? 'p-2 sm:p-4' : ''}`}>
-      {/* 1. Workbench Sticky Dark Header (Hidden in Embed Mode) */}
+      {/* 1. Workbench Sticky Header (Hidden in Embed Mode) */}
       {!isEmbed && (
         <Header
           currentPath={currentPath}
-          currency={currency}
-          onCurrencyChange={handleCurrencyChange}
           onOpenProModal={() => setIsProModalOpen(true)}
           onOpenCommandPalette={handleOpenCommandPalette}
           onOpenCategorySheet={handleOpenCategorySheet}
@@ -592,7 +573,7 @@ export const App: React.FC = () => {
           <main className="flex-1 w-full">
             <ToolsDirectoryPage
               currencySymbol={activeSymbol}
-              currencyCode={currency}
+              currencyCode={activeCode}
               onOpenCommandPalette={handleOpenCommandPalette}
               onOpenCategorySheet={handleOpenCategorySheet}
             />
@@ -601,7 +582,7 @@ export const App: React.FC = () => {
           <main className="flex-1 w-full">
             <HomePage
               currencySymbol={activeSymbol}
-              currencyCode={currency}
+              currencyCode={activeCode}
               onOpenCommandPalette={handleOpenCommandPalette}
               onOpenCategorySheet={handleOpenCategorySheet}
             />

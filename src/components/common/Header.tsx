@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { CURRENCY_MAP } from '../../lib/tools-registry';
 import {
   ChevronDown,
   FileSpreadsheet,
@@ -23,8 +22,8 @@ import {
 
 interface HeaderProps {
   currentPath: string;
-  currency: string;
-  onCurrencyChange: (currency: string) => void;
+  currency?: string;
+  onCurrencyChange?: (currency: string) => void;
   onOpenProModal: () => void;
   onOpenCommandPalette?: (initialQuery?: string) => void;
   onOpenCategorySheet?: (categoryId?: string | null) => void;
@@ -71,19 +70,14 @@ const MOBILE_TOOLS = [
 
 export const Header: React.FC<HeaderProps> = ({
   currentPath,
-  currency,
-  onCurrencyChange,
 }) => {
   const [isCalcMenuOpen, setIsCalcMenuOpen] = useState(false);
-  const [isCurrencyOpen, setIsCurrencyOpen] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
 
   const lastScrollY = useRef(0);
   const calcRef = useRef<HTMLDivElement>(null);
-  const currRef = useRef<HTMLDivElement>(null);
   const calcCloseTimer = useRef<number | null>(null);
-  const currCloseTimer = useRef<number | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -122,14 +116,10 @@ export const Header: React.FC<HeaderProps> = ({
       if (calcRef.current && !calcRef.current.contains(e.target as Node)) {
         setIsCalcMenuOpen(false);
       }
-      if (currRef.current && !currRef.current.contains(e.target as Node)) {
-        setIsCurrencyOpen(false);
-      }
     };
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setIsCalcMenuOpen(false);
-        setIsCurrencyOpen(false);
         setIsMobileOpen(false);
       }
     };
@@ -139,13 +129,11 @@ export const Header: React.FC<HeaderProps> = ({
       document.removeEventListener('mousedown', handleOutside);
       document.removeEventListener('keydown', handleEsc);
       if (calcCloseTimer.current) window.clearTimeout(calcCloseTimer.current);
-      if (currCloseTimer.current) window.clearTimeout(currCloseTimer.current);
     };
   }, []);
 
   const openCalcMenu = () => {
     if (calcCloseTimer.current) window.clearTimeout(calcCloseTimer.current);
-    setIsCurrencyOpen(false);
     setIsCalcMenuOpen(true);
   };
 
@@ -153,19 +141,6 @@ export const Header: React.FC<HeaderProps> = ({
     if (calcCloseTimer.current) window.clearTimeout(calcCloseTimer.current);
     calcCloseTimer.current = window.setTimeout(() => setIsCalcMenuOpen(false), 130);
   };
-
-  const openCurrencyMenu = () => {
-    if (currCloseTimer.current) window.clearTimeout(currCloseTimer.current);
-    setIsCalcMenuOpen(false);
-    setIsCurrencyOpen(true);
-  };
-
-  const scheduleCloseCurrencyMenu = () => {
-    if (currCloseTimer.current) window.clearTimeout(currCloseTimer.current);
-    currCloseTimer.current = window.setTimeout(() => setIsCurrencyOpen(false), 130);
-  };
-
-  const activeCurr = CURRENCY_MAP[currency] || CURRENCY_MAP.USD;
 
   return (
     <header
@@ -304,58 +279,6 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         <div className="flex items-center gap-2.5 shrink-0">
-          <div
-            ref={currRef}
-            className="relative py-2"
-            onMouseEnter={openCurrencyMenu}
-            onMouseLeave={scheduleCloseCurrencyMenu}
-          >
-            <button
-              type="button"
-              onClick={() => setIsCurrencyOpen((prev) => !prev)}
-              aria-label="Select currency"
-              aria-expanded={isCurrencyOpen}
-              className="inline-flex items-center gap-1.5 h-10 px-3 rounded-[10px] hover:bg-white text-[13px] font-normal text-[#3F3B52] transition-colors cursor-pointer tabular-nums"
-            >
-              <span className="font-medium text-[#6929EC]">{activeCurr.symbol}</span>
-              <span>{activeCurr.code}</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 text-[#86829A] transition-transform duration-200 ${
-                  isCurrencyOpen ? 'rotate-180 text-[#6929EC]' : 'rotate-0'
-                }`}
-              />
-            </button>
-
-            <div
-              data-open={isCurrencyOpen ? 'true' : 'false'}
-              className="sk-dropdown-panel origin-top-right absolute right-0 top-full pt-1.5 z-50"
-            >
-              <div className="w-48 rounded-2xl bg-white border border-[#ECE9F6] shadow-[0_16px_40px_-12px_rgba(17,14,27,0.14)] py-1.5">
-                {Object.values(CURRENCY_MAP).map((item) => {
-                  const selected = item.code === activeCurr.code;
-                  return (
-                    <button
-                      key={item.code}
-                      type="button"
-                      onClick={() => {
-                        onCurrencyChange(item.code);
-                        setIsCurrencyOpen(false);
-                      }}
-                      className={`w-full px-3.5 py-2 text-left text-[13px] flex items-center justify-between transition-colors cursor-pointer ${
-                        selected
-                          ? 'bg-[#F7F4FF] text-[#6929EC] font-medium'
-                          : 'text-[#3F3B52] hover:bg-[#F7F5FC]'
-                      }`}
-                    >
-                      <span>{item.name}</span>
-                      <span className="tabular-nums text-[12px]">{item.code}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
           <a
             href="/#calculators"
             className="sk-btn-matte hidden sm:inline-flex items-center h-10 px-5 rounded-[10px] bg-[#110C1D] hover:bg-[#6929EC] text-white text-[13px] font-medium whitespace-nowrap"

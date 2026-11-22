@@ -699,7 +699,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                               : 'text-[#2B273C] hover:text-[#110E1B]'
                           }`}
                         >
-                          Monthly
+                          Pay monthly
                         </button>
                         <button
                           type="button"
@@ -710,7 +710,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                               : 'text-[#2B273C] hover:text-[#110E1B]'
                           }`}
                         >
-                          Annual (-25%)
+                          Pay yearly (-25%)
                         </button>
                       </div>
                     </div>
@@ -776,6 +776,11 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                       })}
                     </select>
                     <ChevronDown className="w-4 h-4 text-[#110E1B] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  </div>
+
+                  <div className="flex items-center justify-between text-[11.5px] text-[#4E4A60] pt-1 px-0.5">
+                    <span>Fall &apos;26 Edition • Promo: $1/mo for 3 months</span>
+                    <span className="font-semibold text-[#6929EC]">Pay yearly saves ~25%</span>
                   </div>
                 </div>
 
