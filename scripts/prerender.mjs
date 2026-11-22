@@ -1154,6 +1154,7 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
   const isImage = (catSlug === 'image-media-tools' || route.slug.includes('image') || route.slug.includes('webp') || route.slug.includes('jpg') || route.slug.includes('png') || route.slug.includes('steganography') || route.slug.includes('heic')) && !route.slug.includes('background-remover');
   const isCsvAuditor = route.slug === 'payout-statement-auditor';
   const isBreakEvenRoas = route.slug === 'break-even-roas-calculator';
+  const isProductMargin = route.slug === 'product-margin-calculator';
   const isBackgroundRemover = route.slug === 'background-remover';
   const isWhisper = route.slug === 'whisper-transcriber';
   const isThermalLabel = route.slug === 'thermal-label-barcode-studio';
@@ -1266,6 +1267,122 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
 
             <div class="pt-4 mt-4 border-t border-white/20 flex items-center justify-between">
               <span class="text-[12px] font-medium text-white/80">Media Buying Brief</span>
+              <span class="text-[12px] font-bold text-white underline">Export Plan &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  if (isProductMargin) {
+    return `
+      <!-- Product Margin & Markup Studio Workbench -->
+      <section aria-label="Product Margin Studio Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="bg-white rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] p-5 sm:p-7 flex flex-col justify-between text-left font-sans">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-[#DCD8EC]">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-[#110E1B] text-[18px]">Pricing &amp; Margin Studio</span>
+                </div>
+                <span class="text-[12px] font-semibold text-[#6929EC]">Preset: DTC Apparel</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+                <div class="space-y-1">
+                  <label class="block text-[13px] font-bold text-[#110E1B]">Product Cost (COGS)</label>
+                  <div class="h-[46px] rounded-[10px] bg-[#FAF9FD] border border-[#DCD8EC] px-3.5 flex items-center font-mono font-bold text-[#110E1B] text-[15px]">
+                    $ 35.00
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[13px] font-bold text-[#110E1B]">Selling Price (Retail)</label>
+                  <div class="h-[46px] rounded-[10px] bg-[#FAF9FD] border border-[#DCD8EC] px-3.5 flex items-center font-mono font-bold text-[#110E1B] text-[15px]">
+                    $ 85.00
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[13px] font-bold text-[#110E1B]">Customer Shipping</label>
+                  <div class="h-[46px] rounded-[10px] bg-[#FAF9FD] border border-[#DCD8EC] px-3.5 flex items-center font-mono font-bold text-[#110E1B] text-[15px]">
+                    $ 5.50
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[13px] font-bold text-[#110E1B]">Packaging &amp; Inserts</label>
+                  <div class="h-[46px] rounded-[10px] bg-[#FAF9FD] border border-[#DCD8EC] px-3.5 flex items-center font-mono font-bold text-[#110E1B] text-[15px]">
+                    $ 1.50
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-[#DCD8EC] flex items-center justify-between text-[12px] text-[#5E5B70]">
+              <span>Gross Profit Spread: <strong class="text-[#110E1B] font-bold">$50.00</strong> (58.8%)</span>
+              <span class="font-semibold text-[#6929EC]">Total Deductions: $27.77</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="bg-[#6929EC] text-white rounded-[20px] border border-[#5B1FD6] shadow-[0_16px_48px_-12px_rgba(105,41,236,0.4)] p-6 sm:p-7 flex flex-col justify-between text-left font-sans">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-white/20">
+                <span class="text-[13px] font-semibold text-white tracking-wide">Take-Home Profit &amp; Margin</span>
+                <span class="text-[11px] font-medium text-white/80">Healthy Margin</span>
+              </div>
+
+              <div class="mt-5 pb-5 border-b border-white/20">
+                <span class="text-[13px] font-medium text-white/80 block">Net Cash Profit / Unit</span>
+                <div class="text-[44px] sm:text-[48px] font-bold text-white tracking-tight mt-1 font-display leading-none">+$22.23</div>
+                <div class="text-[12px] text-white/75 font-medium mt-1">26.2% net margin &bull; 2.43x cost multiplier</div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/15">
+                <div>
+                  <span class="block text-[11px] text-white/70 font-medium truncate">Retail Price</span>
+                  <div class="text-[17px] sm:text-[18px] font-bold text-white tabular-nums mt-0.5">$85.00</div>
+                  <span class="block text-[11px] text-white/60 mt-0.5 truncate">2.43x basis</span>
+                </div>
+                <div>
+                  <span class="block text-[11px] text-white/70 font-medium truncate">Gross Margin</span>
+                  <div class="text-[17px] sm:text-[18px] font-bold text-white tabular-nums mt-0.5">58.8%</div>
+                  <span class="block text-[11px] text-white/60 mt-0.5 truncate">$50.00 gross</span>
+                </div>
+                <div>
+                  <span class="block text-[11px] text-white/70 font-medium truncate">Applied Markup</span>
+                  <div class="text-[17px] sm:text-[18px] font-bold text-white tabular-nums mt-0.5">142.9%</div>
+                  <span class="block text-[11px] text-white/60 mt-0.5 truncate">On cost basis</span>
+                </div>
+                <div>
+                  <span class="block text-[11px] text-white/70 font-medium truncate">Break-Even</span>
+                  <div class="text-[17px] sm:text-[18px] font-bold text-white tabular-nums mt-0.5">158u</div>
+                  <span class="block text-[11px] text-white/60 mt-0.5 truncate">Amortize fixed</span>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-2 border-t border-white/15 divide-y divide-white/15 text-[13px]">
+                <div class="py-2.5 flex items-center justify-between">
+                  <span class="text-white/80 font-medium">Gross Profit Spread</span>
+                  <span class="font-bold text-white text-right tabular-nums">$50.00 (58.8%)</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between">
+                  <span class="text-white/80 font-medium">Variable Logistics &amp; Gateway</span>
+                  <span class="font-bold text-white text-right tabular-nums">-$9.77</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between">
+                  <span class="text-white/80 font-medium">Target Ad CPA Marketing</span>
+                  <span class="font-bold text-white text-right tabular-nums">-$18.00 / order</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between">
+                  <span class="text-white/80 font-medium">Monthly Operating Cashflow</span>
+                  <span class="font-bold text-white text-right tabular-nums">+$6,669.00 (@ 300 units)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-white/20 flex items-center justify-between">
+              <span class="text-[12px] font-medium text-white/80">Pricing &amp; Margin Audit</span>
               <span class="text-[12px] font-bold text-white underline">Export Plan &rarr;</span>
             </div>
           </div>

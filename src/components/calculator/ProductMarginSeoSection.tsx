@@ -1,16 +1,15 @@
 import React, { useState } from 'react';
-import { formatCurrency, formatMultiplier, formatPercent, round2 } from '../../utils/calculatorMath';
+import { formatCurrency, formatPercent } from '../../utils/calculatorMath';
 import {
   HelpCircle,
   TrendingUp,
-  ArrowRight,
   DollarSign,
   ChevronDown,
   Scale,
-  Target,
   BarChart3,
   Layers,
-  Calculator
+  CheckCircle2,
+  AlertTriangle,
 } from 'lucide-react';
 
 interface ProductMarginSeoSectionProps {
@@ -253,262 +252,239 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
   ];
 
   return (
-    <section className="w-full max-w-6xl mx-auto my-12 px-4 sm:px-6 lg:px-8 font-sans">
-      
-      {/* 
-        ========================================================================
-        1. MATTE HERO EDITORIAL BANNER: EXECUTIVE MONOCHROME, ZERO TOY PILLS
-        ========================================================================
-      */}
-      <div className="bg-[#1B1B1B] border border-[#3D3D3D] rounded-2xl p-6 sm:p-10 shadow-sm text-white">
-        <div>
-          {/* Plain, clean badge without colorful pill styling */}
-          <div className="inline-block px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-medium text-slate-300 mb-4">
-            2026 Retail & DTC Pricing Standard
+    <div className="w-full space-y-8 text-left font-sans">
+      {/* 1. EDITORIAL HEADER BANNER */}
+      <div className="bg-white rounded-[20px] border border-[#DCD8EC] p-6 sm:p-8 shadow-[0_12px_40px_rgba(20,16,53,0.04)]">
+        <div className="inline-block px-2.5 py-1 rounded-[6px] bg-[#F4F1FA] border border-[#DCD8EC] text-[11px] font-bold text-[#6929EC] uppercase tracking-wider mb-3">
+          2026 Retail &amp; DTC Pricing Standard
+        </div>
+
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#110E1B] leading-tight">
+          The Margin vs. Markup Blueprint: Why Confusing Profit Margin with Markup Silently Bankrupts Growing Brands
+        </h2>
+
+        <div className="mt-4 space-y-3.5 text-[#4E4A60] text-sm sm:text-base leading-relaxed">
+          <p>
+            In retail and e-commerce, confusing <strong className="text-[#110E1B] font-semibold">profit margin</strong> with <strong className="text-[#110E1B] font-semibold">markup</strong> is the single most common mathematical mistake that causes merchant insolvency. While both metrics measure profitability, they use completely different baselines: profit margin calculates your gain relative to the selling price, while markup calculates your gain relative to the product cost.
+          </p>
+          <p>
+            Consider a typical procurement scenario: you source an apparel SKU for <strong className="text-[#110E1B] font-semibold">$35.00</strong> landed manufacturing cost. If you aim for a 50% profit margin but mistakenly apply a <strong className="text-[#110E1B] font-semibold">50% markup</strong>, you set your retail price at $52.50 ($35 × 1.50). You anticipate keeping half of the sale. In reality, your gross profit is $17.50, which yields a profit margin of only <strong className="text-[#110E1B] font-semibold">33.3%</strong> ($17.50 ÷ $52.50).
+          </p>
+          <p>
+            The damage compounds when variable logistics enter the equation. After deducting $5.50 customer shipping postage, $1.50 packaging, $1.82 payment processing (2.9% + $0.30), and an estimated $15.00 digital ad acquisition cost (CPA)—total deductions reach $23.82. On a $17.50 gross profit spread, your store loses <strong className="text-rose-700 font-semibold">minus $6.32 on every single shipment</strong>. You took on inventory risk, generated turnover, and paid shipping couriers while draining cash.
+          </p>
+          <p>
+            To achieve a true <strong className="text-[#110E1B] font-semibold">60% profit margin</strong> on that same $35 product, you must apply a <strong className="text-[#110E1B] font-semibold">150% markup</strong> ($35 ÷ 0.40), establishing a retail price of <strong className="text-[#110E1B] font-semibold">$87.50</strong>. That pricing yields $52.50 in gross profit per unit, effortlessly absorbing variable fulfillment and ad costs while leaving <strong className="text-emerald-700 font-semibold">+$24.66 in net profit per order</strong>.
+          </p>
+        </div>
+
+        {/* Quick Metrics Glance Bar */}
+        <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-5 border-t border-[#DCD8EC]">
+          <div className="bg-[#FAF9FD] border border-[#DCD8EC] rounded-[12px] p-3.5">
+            <div className="text-[11px] font-bold text-[#86829A] uppercase tracking-wider font-mono">Gross Margin %</div>
+            <div className="text-lg sm:text-xl font-bold text-[#110E1B] mt-0.5 font-mono tabular-nums">
+              {formatPercent(grossMarginPercent)}
+            </div>
+            <div className="text-[11px] text-[#5E5B70] mt-0.5">
+              Profit as % of Selling Price
+            </div>
           </div>
 
-          {/* Solid White Headline */}
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
-            The Margin vs. Markup Blueprint: Why Confusing Profit Margin with Markup Silently Bankrupts Growing Brands
-          </h2>
-
-          {/* Editorial Content with High Legibility & Zero Rainbow Text */}
-          <div className="mt-5 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed max-w-4xl font-normal">
-            <p>
-              In retail and e-commerce, confusing <strong>profit margin</strong> with <strong>markup</strong> is the single most common mathematical mistake that causes merchant insolvency. While both metrics measure profitability, they use completely different baselines: profit margin calculates your gain relative to the selling price, while markup calculates your gain relative to the product cost.
-            </p>
-            <p>
-              Consider a typical procurement scenario: you source an apparel SKU for <strong className="text-white font-semibold">$35.00</strong> landed manufacturing cost. If you aim for a 50% profit margin but mistakenly apply a <strong className="text-white font-semibold">50% markup</strong>, you set your retail price at $52.50 ($35 × 1.50). You anticipate keeping half of the sale. In reality, your gross profit is $17.50, which yields a profit margin of only <strong className="text-white font-semibold">33.3%</strong> ($17.50 ÷ $52.50).
-            </p>
-            <p>
-              The damage compounds when variable logistics enter the equation. After deducting $5.50 customer shipping postage, $1.50 packaging, $1.82 payment processing (2.9% + $0.30), and an estimated $15.00 digital ad acquisition cost (CPA)—total deductions reach $23.82. On a $17.50 gross profit spread, your store loses <strong className="text-white font-semibold">minus $6.32 on every single shipment</strong>. You took on inventory risk, generated turnover, and paid shipping couriers while draining cash.
-            </p>
-            <p>
-              To achieve a true <strong className="text-white font-semibold">60% profit margin</strong> on that same $35 product, you must apply a <strong className="text-white font-semibold">150% markup</strong> ($35 ÷ 0.40), establishing a retail price of <strong className="text-white font-semibold">$87.50</strong>. That pricing yields $52.50 in gross profit per unit, effortlessly absorbing variable fulfillment and ad costs while leaving <strong className="text-white font-semibold">+$24.66 in net profit per order</strong>. This calculator was engineered to eliminate pricing guesswork and ensure every product sticker price guarantees enterprise profitability.
-            </p>
+          <div className="bg-[#FAF9FD] border border-[#DCD8EC] rounded-[12px] p-3.5">
+            <div className="text-[11px] font-bold text-[#86829A] uppercase tracking-wider font-mono">Applied Markup %</div>
+            <div className="text-lg sm:text-xl font-bold text-[#110E1B] mt-0.5 font-mono tabular-nums">
+              {formatPercent(markupPercent)}
+            </div>
+            <div className="text-[11px] text-[#5E5B70] mt-0.5">
+              Added on top of cost basis
+            </div>
           </div>
 
-          {/* Quick Metrics Glance Bar */}
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-white/10">
-            <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">
-              <div className="text-[11px] font-medium text-[var(--ink-3)] uppercase tracking-wider">Gross Margin %</div>
-              <div className="text-lg sm:text-xl font-bold text-white mt-0.5 tabular-nums">
-                {formatPercent(grossMarginPercent)}
-              </div>
-              <div className="text-[10px] text-[var(--ink-3)] mt-1">
-                Profit as % of Selling Price
-              </div>
+          <div className="bg-[#FAF9FD] border border-[#DCD8EC] rounded-[12px] p-3.5">
+            <div className="text-[11px] font-bold text-[#86829A] uppercase tracking-wider font-mono">Net Unit Profit</div>
+            <div className="text-lg sm:text-xl font-bold text-[#110E1B] mt-0.5 font-mono tabular-nums">
+              {formatCurrency(netProfit, currencySymbol)}
             </div>
-
-            <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">
-              <div className="text-[11px] font-medium text-[var(--ink-3)] uppercase tracking-wider">Applied Markup %</div>
-              <div className="text-lg sm:text-xl font-bold text-white mt-0.5 tabular-nums">
-                {formatPercent(markupPercent)}
-              </div>
-              <div className="text-[10px] text-[var(--ink-3)] mt-1">
-                Added on top of cost basis
-              </div>
+            <div className="text-[11px] text-[#5E5B70] mt-0.5">
+              {netMarginPercent ? `${formatPercent(netMarginPercent)} net margin` : 'Take-home per unit'}
             </div>
+          </div>
 
-            <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">
-              <div className="text-[11px] font-medium text-[var(--ink-3)] uppercase tracking-wider">Net Unit Profit</div>
-              <div className="text-lg sm:text-xl font-bold text-white mt-0.5 tabular-nums">
-                {formatCurrency(netProfit, currencySymbol)}
-              </div>
-              <div className="text-[10px] text-[var(--ink-3)] mt-1">
-                {netMarginPercent ? `${formatPercent(netMarginPercent)} net margin` : 'Take-home per unit'}
-              </div>
+          <div className="bg-[#FAF9FD] border border-[#DCD8EC] rounded-[12px] p-3.5">
+            <div className="text-[11px] font-bold text-[#86829A] uppercase tracking-wider font-mono">Break-Even Volume</div>
+            <div className="text-lg sm:text-xl font-bold text-[#110E1B] mt-0.5 font-mono tabular-nums">
+              {breakEvenUnits !== null ? `${breakEvenUnits} units/mo` : 'Unattainable'}
             </div>
-
-            <div className="bg-white/5 border border-white/10 rounded-xl p-3.5">
-              <div className="text-[11px] font-medium text-[var(--ink-3)] uppercase tracking-wider">Break-Even Volume</div>
-              <div className="text-lg sm:text-xl font-bold text-white mt-0.5 tabular-nums">
-                {breakEvenUnits !== null ? `${breakEvenUnits} units/mo` : 'Unattainable'}
-              </div>
-              <div className="text-[10px] text-[var(--ink-3)] mt-1">
-                To amortize {formatCurrency(monthlyOverhead, currencySymbol)} overhead
-              </div>
+            <div className="text-[11px] text-[#5E5B70] mt-0.5">
+              To amortize {formatCurrency(monthlyOverhead, currencySymbol)} overhead
             </div>
           </div>
         </div>
       </div>
 
-      {/* 
-        ========================================================================
-        2. INTERACTIVE VISUAL METRIC DIFFS: TABBED COMPARISON MODULE
-        ========================================================================
-      */}
-      <div className="mt-12">
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-2)] border border-[var(--line)] text-xs font-medium text-[var(--ink)] uppercase tracking-wider mb-2">
-            <Scale className="w-3.5 h-3.5 text-[var(--ink-2)]" />
+      {/* 2. TABBED COMPARISON MODULE */}
+      <div className="bg-white rounded-[20px] border border-[#DCD8EC] p-6 sm:p-8 shadow-[0_12px_40px_rgba(20,16,53,0.04)]">
+        <div className="mb-6">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#F4F1FA] border border-[#DCD8EC] text-[11px] font-bold text-[#6929EC] uppercase tracking-wider mb-2">
+            <Scale className="w-3.5 h-3.5 text-[#6929EC]" />
             <span>Pricing Comparisons</span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight">
-            Key Retail & E-Commerce Metric Diffs
+          <h3 className="text-xl sm:text-2xl font-bold text-[#110E1B] tracking-tight">
+            Key Retail &amp; E-Commerce Metric Diffs
           </h3>
-          <p className="text-sm text-[var(--ink-2)] mt-2 font-normal">
+          <p className="text-xs sm:text-sm text-[#5E5B70] mt-1">
             Click through the core financial distinctions that separate amateur shop owners from profitable multi-channel brands.
           </p>
         </div>
 
         {/* Tab Selection Navigation */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 bg-[#1B1B1B] p-2 rounded-xl border border-[#3D3D3D] shadow-sm">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-1.5 bg-[#F4F1FA] p-1 rounded-[12px] border border-[#DCD8EC]">
           <button
             type="button"
             onClick={() => setActiveDiffTab('margin-markup')}
-            className={`py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-center flex flex-col items-center justify-center space-y-0.5 ${
+            className={`py-2 px-3 rounded-[9px] text-xs font-bold transition-all text-center flex flex-col items-center justify-center cursor-pointer ${
               activeDiffTab === 'margin-markup'
-                ? 'bg-white text-slate-950 shadow-xs'
-                : 'text-slate-300 hover:text-white hover:bg-white/5'
+                ? 'bg-[#6929EC] text-white shadow-xs'
+                : 'text-[#4E4A60] hover:text-[#110E1B] hover:bg-white/60'
             }`}
           >
             <span>Margin % vs Markup %</span>
-            <span className={`text-[10px] font-normal ${activeDiffTab === 'margin-markup' ? 'text-[var(--ink-2)]' : 'text-[var(--ink-3)]'}`}>Price vs Cost Base</span>
+            <span className={`text-[10px] font-normal ${activeDiffTab === 'margin-markup' ? 'text-white/80' : 'text-[#86829A]'}`}>Price vs Cost Base</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveDiffTab('gross-net')}
-            className={`py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-center flex flex-col items-center justify-center space-y-0.5 ${
+            className={`py-2 px-3 rounded-[9px] text-xs font-bold transition-all text-center flex flex-col items-center justify-center cursor-pointer ${
               activeDiffTab === 'gross-net'
-                ? 'bg-white text-slate-950 shadow-xs'
-                : 'text-slate-300 hover:text-white hover:bg-white/5'
+                ? 'bg-[#6929EC] text-white shadow-xs'
+                : 'text-[#4E4A60] hover:text-[#110E1B] hover:bg-white/60'
             }`}
           >
             <span>Gross vs Net Margin</span>
-            <span className={`text-[10px] font-normal ${activeDiffTab === 'gross-net' ? 'text-[var(--ink-2)]' : 'text-[var(--ink-3)]'}`}>Factory vs Doorstep</span>
+            <span className={`text-[10px] font-normal ${activeDiffTab === 'gross-net' ? 'text-white/80' : 'text-[#86829A]'}`}>Factory vs Doorstep</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveDiffTab('keystone-value')}
-            className={`py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-center flex flex-col items-center justify-center space-y-0.5 ${
+            className={`py-2 px-3 rounded-[9px] text-xs font-bold transition-all text-center flex flex-col items-center justify-center cursor-pointer ${
               activeDiffTab === 'keystone-value'
-                ? 'bg-white text-slate-950 shadow-xs'
-                : 'text-slate-300 hover:text-white hover:bg-white/5'
+                ? 'bg-[#6929EC] text-white shadow-xs'
+                : 'text-[#4E4A60] hover:text-[#110E1B] hover:bg-white/60'
             }`}
           >
             <span>Keystone vs Value</span>
-            <span className={`text-[10px] font-normal ${activeDiffTab === 'keystone-value' ? 'text-[var(--ink-2)]' : 'text-[var(--ink-3)]'}`}>2x Cost vs Worth</span>
+            <span className={`text-[10px] font-normal ${activeDiffTab === 'keystone-value' ? 'text-white/80' : 'text-[#86829A]'}`}>2x Cost vs Worth</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveDiffTab('contribution-operating')}
-            className={`py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-center flex flex-col items-center justify-center space-y-0.5 ${
+            className={`py-2 px-3 rounded-[9px] text-xs font-bold transition-all text-center flex flex-col items-center justify-center cursor-pointer ${
               activeDiffTab === 'contribution-operating'
-                ? 'bg-white text-slate-950 shadow-xs'
-                : 'text-slate-300 hover:text-white hover:bg-white/5'
+                ? 'bg-[#6929EC] text-white shadow-xs'
+                : 'text-[#4E4A60] hover:text-[#110E1B] hover:bg-white/60'
             }`}
           >
             <span>Contribution vs Operating</span>
-            <span className={`text-[10px] font-normal ${activeDiffTab === 'contribution-operating' ? 'text-[var(--ink-2)]' : 'text-[var(--ink-3)]'}`}>Per Unit vs Overhead</span>
+            <span className={`text-[10px] font-normal ${activeDiffTab === 'contribution-operating' ? 'text-white/80' : 'text-[#86829A]'}`}>Per Unit vs Overhead</span>
           </button>
         </div>
 
         {/* Tab Detail Card */}
-        <div className="mt-4 bg-[var(--surface)] rounded-2xl border border-[var(--line)] p-6 sm:p-8 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[var(--line)] gap-2">
+        <div className="mt-4 bg-[#FAF9FD] rounded-[16px] border border-[#DCD8EC] p-5 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#DCD8EC] gap-2">
             <div>
-              <span className="text-xs font-semibold text-[var(--ink-2)] uppercase tracking-wider">
+              <span className="text-[11px] font-mono font-bold text-[#6929EC] uppercase tracking-wider">
                 {activeDiff.badge}
               </span>
-              <h4 className="text-xl font-bold text-[var(--ink)] mt-0.5">
+              <h4 className="text-lg font-bold text-[#110E1B] mt-0.5">
                 {activeDiff.title}
               </h4>
             </div>
-            <p className="text-xs text-[var(--ink-2)] max-w-md sm:text-right">
+            <p className="text-xs text-[#5E5B70] max-w-md sm:text-right">
               {activeDiff.summary}
             </p>
           </div>
 
           {/* Two-Column Side by Side Battle */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-            
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
             {/* Left Pillar */}
-            <div className="bg-slate-50 rounded-xl p-5 border border-[var(--line)]/80 flex flex-col justify-between">
+            <div className="bg-white rounded-[12px] p-4 border border-[#DCD8EC] flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
-                    {activeDiff.left.label}
-                  </span>
-                </div>
-                <div className="bg-white px-3 py-2 rounded-lg border border-[var(--line)] font-mono text-xs text-[var(--ink)] font-semibold mb-3">
+                <span className="text-xs font-bold text-[#110E1B] uppercase tracking-wider block mb-2">
+                  {activeDiff.left.label}
+                </span>
+                <div className="bg-[#FAF9FD] px-3 py-2 rounded-[8px] border border-[#DCD8EC] font-mono text-xs text-[#110E1B] font-bold mb-3">
                   {activeDiff.left.formula}
                 </div>
-                <div className="space-y-2.5 text-xs text-[var(--ink-2)] leading-relaxed">
-                  <p><strong>Primary Function:</strong> {activeDiff.left.pros}</p>
-                  <p className="text-rose-700"><strong>The Trap:</strong> {activeDiff.left.danger}</p>
+                <div className="space-y-2 text-xs text-[#4E4A60] leading-relaxed">
+                  <p><strong className="text-[#110E1B]">Primary Function:</strong> {activeDiff.left.pros}</p>
+                  <p className="text-rose-700 font-medium"><strong>The Trap:</strong> {activeDiff.left.danger}</p>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-[var(--line)]/80 text-xs font-medium text-[var(--ink)] bg-white/70 p-2.5 rounded-md">
-                <strong>Example:</strong> {activeDiff.left.example}
+              <div className="mt-3 pt-2.5 border-t border-[#DCD8EC] text-xs font-mono text-[#5E5B70]">
+                <strong className="text-[#110E1B]">Example:</strong> {activeDiff.left.example}
               </div>
             </div>
 
             {/* Right Pillar */}
-            <div className="bg-slate-50 rounded-xl p-5 border border-[var(--line)]/80 flex flex-col justify-between">
+            <div className="bg-white rounded-[12px] p-4 border border-[#DCD8EC] flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
-                    {activeDiff.right.label}
-                  </span>
-                </div>
-                <div className="bg-white px-3 py-2 rounded-lg border border-[var(--line)] font-mono text-xs text-[var(--ink)] font-semibold mb-3">
+                <span className="text-xs font-bold text-[#110E1B] uppercase tracking-wider block mb-2">
+                  {activeDiff.right.label}
+                </span>
+                <div className="bg-[#FAF9FD] px-3 py-2 rounded-[8px] border border-[#DCD8EC] font-mono text-xs text-[#110E1B] font-bold mb-3">
                   {activeDiff.right.formula}
                 </div>
-                <div className="space-y-2.5 text-xs text-[var(--ink-2)] leading-relaxed">
-                  <p><strong>Primary Function:</strong> {activeDiff.right.pros}</p>
-                  <p className="text-amber-700"><strong>The Risk:</strong> {activeDiff.right.danger}</p>
+                <div className="space-y-2 text-xs text-[#4E4A60] leading-relaxed">
+                  <p><strong className="text-[#110E1B]">Primary Function:</strong> {activeDiff.right.pros}</p>
+                  <p className="text-amber-700 font-medium"><strong>The Risk:</strong> {activeDiff.right.danger}</p>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-[var(--line)]/80 text-xs font-medium text-[var(--ink)] bg-white/70 p-2.5 rounded-md">
-                <strong>Example:</strong> {activeDiff.right.example}
+              <div className="mt-3 pt-2.5 border-t border-[#DCD8EC] text-xs font-mono text-[#5E5B70]">
+                <strong className="text-[#110E1B]">Example:</strong> {activeDiff.right.example}
               </div>
             </div>
-
           </div>
 
           {/* Verdict Footer Banner */}
-          <div className="mt-6 p-4 bg-[#111113] text-white rounded-xl text-xs sm:text-sm font-medium leading-relaxed">
+          <div className="mt-4 p-3.5 bg-white border border-[#DCD8EC] text-[#110E1B] rounded-[10px] text-xs sm:text-sm font-medium leading-relaxed">
             {activeDiff.verdict}
           </div>
         </div>
       </div>
 
-      {/* 
-        ========================================================================
-        3. INDUSTRY VERTICAL MARGIN BENCHMARKS MATRIX
-        ========================================================================
-      */}
-      <div className="mt-14">
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-2)] border border-[var(--line)] text-xs font-medium text-[var(--ink)] uppercase tracking-wider mb-2">
-            <BarChart3 className="w-3.5 h-3.5 text-[var(--ink-2)]" />
+      {/* 3. INDUSTRY VERTICAL MARGIN BENCHMARKS MATRIX */}
+      <div className="bg-white rounded-[20px] border border-[#DCD8EC] p-6 sm:p-8 shadow-[0_12px_40px_rgba(20,16,53,0.04)]">
+        <div className="mb-6">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#F4F1FA] border border-[#DCD8EC] text-[11px] font-bold text-[#6929EC] uppercase tracking-wider mb-2">
+            <BarChart3 className="w-3.5 h-3.5 text-[#6929EC]" />
             <span>Vertical Benchmarks</span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight">
-            Real-World Margin & Markup Benchmarks by Category
+          <h3 className="text-xl sm:text-2xl font-bold text-[#110E1B] tracking-tight">
+            Real-World Margin &amp; Markup Benchmarks by Category
           </h3>
-          <p className="text-sm text-[var(--ink-2)] mt-2 font-normal">
+          <p className="text-xs sm:text-sm text-[#5E5B70] mt-1">
             Target margins vary dramatically across retail verticals due to return rates, inventory turn velocity, and shipping weight profiles.
           </p>
         </div>
 
         {/* Industry Selector Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
-          {(['apparel', 'beauty', 'electronics', 'supplements', 'food'] as const).map(catKey => {
+        <div className="flex flex-wrap items-center gap-1.5 mb-5 p-1 bg-[#F4F1FA] rounded-[12px] border border-[#DCD8EC]">
+          {(['apparel', 'beauty', 'electronics', 'supplements', 'food'] as const).map((catKey) => {
             const cat = benchmarksData[catKey];
+            const isActive = activeBenchmark === catKey;
             return (
               <button
                 key={catKey}
                 type="button"
                 onClick={() => setActiveBenchmark(catKey)}
-                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
-                  activeBenchmark === catKey
-                    ? 'bg-[#111113] text-white shadow-xs'
-                    : 'bg-white text-[var(--ink-2)] hover:text-[var(--ink)] border border-[var(--line)] hover:bg-slate-50'
+                className={`px-3.5 py-1.5 rounded-[9px] text-xs font-bold transition-all cursor-pointer ${
+                  isActive
+                    ? 'bg-[#6929EC] text-white shadow-xs'
+                    : 'text-[#4E4A60] hover:text-[#110E1B] hover:bg-white/60'
                 }`}
               >
                 {cat.name}
@@ -518,54 +494,54 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
         </div>
 
         {/* Active Category Intelligence Dossier */}
-        <div className="bg-[var(--surface)] rounded-2xl border border-[var(--line)] p-6 sm:p-8 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[var(--line)] gap-2 mb-6">
+        <div className="bg-[#FAF9FD] rounded-[16px] border border-[#DCD8EC] p-5 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#DCD8EC] gap-2 mb-4">
             <div>
-              <span className="text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
+              <span className="text-[11px] font-mono font-bold text-[#6929EC] uppercase tracking-wider">
                 {activeBench.kicker}
               </span>
-              <h4 className="text-xl font-bold text-[var(--ink)] mt-0.5">
+              <h4 className="text-lg font-bold text-[#110E1B] mt-0.5">
                 {activeBench.name} Unit Economics
               </h4>
             </div>
-            <div className="text-xs font-medium text-[var(--ink-2)] bg-slate-50 px-3 py-1.5 rounded-lg border border-[var(--line)]">
+            <div className="text-xs font-semibold text-[#110E1B] bg-white px-3 py-1.5 rounded-[8px] border border-[#DCD8EC]">
               Return Rate Drag: <strong>{activeBench.returnsAllowance}</strong>
             </div>
           </div>
 
           {/* 3 Metric Scorecard for Vertical */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-            <div className="p-4 bg-[var(--surface-2)] rounded-xl border border-[var(--line)]">
-              <div className="text-[11px] font-semibold text-[var(--ink-2)] uppercase">Gross Margin Standard</div>
-              <div className="text-xl font-bold text-[var(--ink)] mt-1">{activeBench.grossMargin}</div>
-              <div className="text-[10px] text-[var(--ink-3)] mt-0.5">Healthy factory-to-retail spread</div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div className="p-3.5 bg-white rounded-[10px] border border-[#DCD8EC]">
+              <div className="text-[11px] font-bold text-[#86829A] uppercase tracking-wider font-mono">Gross Margin Standard</div>
+              <div className="text-lg font-bold text-[#110E1B] mt-0.5 font-mono">{activeBench.grossMargin}</div>
+              <div className="text-[11px] text-[#5E5B70] mt-0.5">Healthy factory-to-retail spread</div>
             </div>
 
-            <div className="p-4 bg-[var(--surface-2)] rounded-xl border border-[var(--line)]">
-              <div className="text-[11px] font-semibold text-[var(--ink-2)] uppercase">Target Markup Multiplier</div>
-              <div className="text-xl font-bold text-[var(--ink)] mt-1">{activeBench.targetMarkup}</div>
-              <div className="text-[10px] text-[var(--ink-3)] mt-0.5">Required multiple on landed COGS</div>
+            <div className="p-3.5 bg-white rounded-[10px] border border-[#DCD8EC]">
+              <div className="text-[11px] font-bold text-[#86829A] uppercase tracking-wider font-mono">Target Markup Multiplier</div>
+              <div className="text-lg font-bold text-[#110E1B] mt-0.5 font-mono">{activeBench.targetMarkup}</div>
+              <div className="text-[11px] text-[#5E5B70] mt-0.5">Required multiple on landed COGS</div>
             </div>
 
-            <div className="p-4 bg-[var(--surface-2)] rounded-xl border border-[var(--line)]">
-              <div className="text-[11px] font-semibold text-[var(--ink-2)] uppercase">Target Net Margin</div>
-              <div className="text-xl font-bold text-[var(--ink)] mt-1">{activeBench.netMarginTarget}</div>
-              <div className="text-[10px] text-[var(--ink-3)] mt-0.5">Take-home after ads & overhead</div>
+            <div className="p-3.5 bg-white rounded-[10px] border border-[#DCD8EC]">
+              <div className="text-[11px] font-bold text-[#86829A] uppercase tracking-wider font-mono">Target Net Margin</div>
+              <div className="text-lg font-bold text-[#110E1B] mt-0.5 font-mono">{activeBench.netMarginTarget}</div>
+              <div className="text-[11px] text-[#5E5B70] mt-0.5">Take-home after ads &amp; overhead</div>
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed mb-6">
+          <p className="text-xs sm:text-sm text-[#4E4A60] leading-relaxed mb-4">
             {activeBench.description}
           </p>
 
           {/* Operational Tactics */}
-          <div className="space-y-2.5 pt-4 border-t border-[var(--line)]">
-            <div className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider mb-2">
+          <div className="space-y-2 pt-3 border-t border-[#DCD8EC]">
+            <div className="text-xs font-bold text-[#110E1B] uppercase tracking-wider mb-1.5">
               Margin Optimization Tactics for {activeBench.name}:
             </div>
             {activeBench.tactics.map((tactic, idx) => (
-              <div key={idx} className="flex items-start text-xs text-[var(--ink)] bg-[var(--surface-2)] p-3 rounded-lg border border-[var(--line)]">
-                <span className="w-5 h-5 rounded-full bg-[#111113] text-white flex items-center justify-center font-bold text-[10px] shrink-0 mr-2.5">
+              <div key={idx} className="flex items-start text-xs text-[#110E1B] bg-white p-3 rounded-[8px] border border-[#DCD8EC]">
+                <span className="w-5 h-5 rounded-[5px] bg-[#6929EC] text-white flex items-center justify-center font-bold text-[10px] shrink-0 mr-2.5 mt-0.5">
                   {idx + 1}
                 </span>
                 <span className="leading-snug">{tactic}</span>
@@ -575,62 +551,57 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
         </div>
       </div>
 
-      {/* 
-        ========================================================================
-        4. CONCRETE WORKED CASE STUDY: $35 WHOLESALE COGS SHOWDOWN
-        ========================================================================
-      */}
-      <div className="mt-14 bg-[var(--surface)] rounded-2xl border border-[var(--line)] p-6 sm:p-8 shadow-xs">
-        <div className="max-w-3xl mb-6">
-          <span className="text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
+      {/* 4. CONCRETE WORKED CASE STUDY */}
+      <div className="bg-white rounded-[20px] border border-[#DCD8EC] p-6 sm:p-8 shadow-[0_12px_40px_rgba(20,16,53,0.04)]">
+        <div className="mb-5">
+          <span className="text-[11px] font-mono font-bold text-[#6929EC] uppercase tracking-wider">
             Case Study Showdown
           </span>
-          <h3 className="text-2xl font-bold text-[var(--ink)] mt-1">
+          <h3 className="text-xl sm:text-2xl font-bold text-[#110E1B] mt-0.5">
             Real Numbers: $35 Wholesale Cost Sold at 50% Markup vs. 60% Margin
           </h3>
-          <p className="text-xs sm:text-sm text-[var(--ink-2)] mt-1.5 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#5E5B70] mt-1 leading-relaxed">
             Here is the exact mathematical proof demonstrating how applying markup instead of margin drains $30,980 in cash across 1,000 orders.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Option A: Flawed 50% Markup */}
-          <div className="border border-rose-200 rounded-xl p-5 bg-rose-50/20 flex flex-col justify-between">
+          <div className="border border-rose-200 rounded-[14px] p-5 bg-rose-50/30 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between pb-3 border-b border-rose-100 mb-3">
+              <div className="flex items-center justify-between pb-2.5 border-b border-rose-200 mb-3">
                 <span className="text-xs font-bold text-rose-900 uppercase tracking-wider">
                   Approach A: 50% Markup (The Flawed Rule)
                 </span>
-                <span className="text-xs font-bold text-rose-600 bg-rose-100 px-2 py-0.5 rounded">
+                <span className="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-[4px]">
                   Cash Loss
                 </span>
               </div>
 
-              <div className="space-y-2 text-xs text-[var(--ink)]">
-                <div className="flex justify-between py-1 border-b border-rose-50">
-                  <span className="text-[var(--ink-2)]">Landed Product Cost (COGS):</span>
-                  <span className="font-mono font-semibold">$35.00</span>
+              <div className="space-y-2 text-xs font-mono">
+                <div className="flex justify-between py-1 border-b border-rose-100">
+                  <span className="text-[#5E5B70]">Landed Product Cost (COGS):</span>
+                  <span className="font-semibold text-[#110E1B]">$35.00</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-rose-50">
-                  <span className="text-[var(--ink-2)]">Retail Price (50% markup on cost):</span>
-                  <span className="font-mono font-bold text-[var(--ink)]">$52.50</span>
+                <div className="flex justify-between py-1 border-b border-rose-100">
+                  <span className="text-[#5E5B70]">Retail Price (50% markup on cost):</span>
+                  <span className="font-bold text-[#110E1B]">$52.50</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-rose-50">
-                  <span className="text-[var(--ink-2)]">Gross Profit (Price - COGS):</span>
-                  <span className="font-mono font-semibold text-[var(--ink)]">$17.50 (33.3% Margin)</span>
+                <div className="flex justify-between py-1 border-b border-rose-100">
+                  <span className="text-[#5E5B70]">Gross Profit (Price - COGS):</span>
+                  <span className="font-semibold text-[#110E1B]">$17.50 (33.3% Margin)</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-rose-50">
-                  <span className="text-[var(--ink-2)]">Customer Shipping & Packaging:</span>
-                  <span className="font-mono text-[var(--ink-2)]">-$7.00 ($5.50 + $1.50)</span>
+                <div className="flex justify-between py-1 border-b border-rose-100">
+                  <span className="text-[#5E5B70]">Customer Shipping &amp; Packaging:</span>
+                  <span className="text-rose-700">-$7.00 ($5.50 + $1.50)</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-rose-50">
-                  <span className="text-[var(--ink-2)]">Merchant Gateway (2.9% + $0.30):</span>
-                  <span className="font-mono text-[var(--ink-2)]">-$1.82</span>
+                <div className="flex justify-between py-1 border-b border-rose-100">
+                  <span className="text-[#5E5B70]">Merchant Gateway (2.9% + $0.30):</span>
+                  <span className="text-rose-700">-$1.82</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-rose-50">
-                  <span className="text-[var(--ink-2)]">Digital Ad Acquisition (Target CPA):</span>
-                  <span className="font-mono text-[var(--ink-2)]">-$15.00</span>
+                <div className="flex justify-between py-1 border-b border-rose-100">
+                  <span className="text-[#5E5B70]">Digital Ad Acquisition (Target CPA):</span>
+                  <span className="text-rose-700">-$15.00</span>
                 </div>
               </div>
             </div>
@@ -638,50 +609,50 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
             <div className="mt-4 pt-3 border-t border-rose-200">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-rose-900">Net Profit per Unit:</span>
-                <span className="text-base font-extrabold text-rose-600 font-mono">-$6.32 (-12.0%)</span>
+                <span className="text-base font-bold text-rose-600 font-mono">-$6.32 (-12.0%)</span>
               </div>
-              <div className="text-[11px] text-rose-700 mt-1 font-medium">
+              <div className="text-[11px] text-rose-700 mt-1 font-medium font-sans">
                 Selling 1,000 units generates $52,500 GMV but produces a <strong>-$6,320 net cash loss</strong>.
               </div>
             </div>
           </div>
 
           {/* Option B: Disciplined 60% Target Margin */}
-          <div className="border border-emerald-200 rounded-xl p-5 bg-emerald-50/20 flex flex-col justify-between">
+          <div className="border border-emerald-200 rounded-[14px] p-5 bg-emerald-50/30 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between pb-3 border-b border-emerald-100 mb-3">
+              <div className="flex items-center justify-between pb-2.5 border-b border-emerald-200 mb-3">
                 <span className="text-xs font-bold text-emerald-900 uppercase tracking-wider">
                   Approach B: 60% Margin (The Professional Standard)
                 </span>
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-[4px]">
                   Profitable
                 </span>
               </div>
 
-              <div className="space-y-2 text-xs text-[var(--ink)]">
-                <div className="flex justify-between py-1 border-b border-emerald-50">
-                  <span className="text-[var(--ink-2)]">Landed Product Cost (COGS):</span>
-                  <span className="font-mono font-semibold">$35.00</span>
+              <div className="space-y-2 text-xs font-mono">
+                <div className="flex justify-between py-1 border-b border-emerald-100">
+                  <span className="text-[#5E5B70]">Landed Product Cost (COGS):</span>
+                  <span className="font-semibold text-[#110E1B]">$35.00</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-emerald-50">
-                  <span className="text-[var(--ink-2)]">Retail Price ($35 ÷ (1 - 0.60)):</span>
-                  <span className="font-mono font-bold text-[var(--ink)]">$87.50</span>
+                <div className="flex justify-between py-1 border-b border-emerald-100">
+                  <span className="text-[#5E5B70]">Retail Price ($35 ÷ (1 - 0.60)):</span>
+                  <span className="font-bold text-[#110E1B]">$87.50</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-emerald-50">
-                  <span className="text-[var(--ink-2)]">Gross Profit (Price - COGS):</span>
-                  <span className="font-mono font-semibold text-[var(--ink)]">$52.50 (60.0% Margin)</span>
+                <div className="flex justify-between py-1 border-b border-emerald-100">
+                  <span className="text-[#5E5B70]">Gross Profit (Price - COGS):</span>
+                  <span className="font-semibold text-emerald-700">$52.50 (60.0% Margin)</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-emerald-50">
-                  <span className="text-[var(--ink-2)]">Customer Shipping & Packaging:</span>
-                  <span className="font-mono text-[var(--ink-2)]">-$7.00 ($5.50 + $1.50)</span>
+                <div className="flex justify-between py-1 border-b border-emerald-100">
+                  <span className="text-[#5E5B70]">Customer Shipping &amp; Packaging:</span>
+                  <span className="text-[#5E5B70]">-$7.00 ($5.50 + $1.50)</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-emerald-50">
-                  <span className="text-[var(--ink-2)]">Merchant Gateway (2.9% + $0.30):</span>
-                  <span className="font-mono text-[var(--ink-2)]">-$2.84</span>
+                <div className="flex justify-between py-1 border-b border-emerald-100">
+                  <span className="text-[#5E5B70]">Merchant Gateway (2.9% + $0.30):</span>
+                  <span className="text-[#5E5B70]">-$2.84</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-emerald-50">
-                  <span className="text-[var(--ink-2)]">Digital Ad Acquisition (Target CPA):</span>
-                  <span className="font-mono text-[var(--ink-2)]">-$18.00 (Higher bid headroom)</span>
+                <div className="flex justify-between py-1 border-b border-emerald-100">
+                  <span className="text-[#5E5B70]">Digital Ad Acquisition (Target CPA):</span>
+                  <span className="text-[#5E5B70]">-$18.00 (Higher bid headroom)</span>
                 </div>
               </div>
             </div>
@@ -689,59 +660,54 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
             <div className="mt-4 pt-3 border-t border-emerald-200">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-emerald-900">Net Profit per Unit:</span>
-                <span className="text-base font-extrabold text-emerald-700 font-mono">+$24.66 (+28.2%)</span>
+                <span className="text-base font-bold text-emerald-700 font-mono">+$24.66 (+28.2%)</span>
               </div>
-              <div className="text-[11px] text-emerald-800 mt-1 font-medium">
+              <div className="text-[11px] text-emerald-800 mt-1 font-medium font-sans">
                 Selling 1,000 units generates $87,500 GMV and deposits <strong>+$24,660 in real net profit</strong>.
               </div>
             </div>
           </div>
-
         </div>
       </div>
 
-      {/* 
-        ========================================================================
-        5. AUTHENTIC SEARCH-INTENT FAQS (ACCORDION WITH MONOCHROME CHEVRON)
-        ========================================================================
-      */}
+      {/* 5. FAQS ACCORDION */}
       {showFaqs && (
-        <div className="mt-14 bg-[var(--surface)] rounded-2xl border border-[var(--line)] p-6 sm:p-8 shadow-xs">
-          <div className="text-center max-w-3xl mx-auto mb-8">
-            <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-2)] border border-[var(--line)] text-xs font-medium text-[var(--ink)] uppercase tracking-wider mb-2">
-              <HelpCircle className="w-3.5 h-3.5 text-[var(--ink-2)]" />
+        <div className="bg-white rounded-[20px] border border-[#DCD8EC] p-6 sm:p-8 shadow-[0_12px_40px_rgba(20,16,53,0.04)]">
+          <div className="mb-6">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#F4F1FA] border border-[#DCD8EC] text-[11px] font-bold text-[#6929EC] uppercase tracking-wider mb-2">
+              <HelpCircle className="w-3.5 h-3.5 text-[#6929EC]" />
               <span>Pricing FAQs</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-bold text-[#110E1B] tracking-tight">
               Frequently Asked Questions: Product Margins &amp; Pricing
             </h3>
-            <p className="text-sm text-[var(--ink-2)] mt-2 font-normal">
+            <p className="text-xs sm:text-sm text-[#5E5B70] mt-1">
               Authoritative answers to common questions about calculating markups, protecting margins, and pricing products profitably.
             </p>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div
                   key={idx}
-                  className="border border-[var(--line)] rounded-xl overflow-hidden bg-[var(--surface-2)] transition-colors"
+                  className="border border-[#DCD8EC] rounded-[12px] overflow-hidden bg-[#FAF9FD] transition-colors"
                 >
                   <button
                     type="button"
                     onClick={() => toggleFaq(idx)}
-                    className="w-full p-4 sm:p-5 text-left flex items-center justify-between text-xs sm:text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-2)]/60 transition-colors"
+                    className="w-full p-4 sm:p-5 text-left flex items-center justify-between text-xs sm:text-sm font-bold text-[#110E1B] hover:bg-[#F4F1FA] transition-colors cursor-pointer"
                   >
                     <span className="pr-4">{faq.q}</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-[var(--ink-2)] shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[var(--ink)]' : ''
+                      className={`w-4 h-4 text-[#86829A] shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#6929EC]' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed border-t border-[var(--line)] bg-white">
+                    <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0 text-xs sm:text-sm text-[#4E4A60] leading-relaxed border-t border-[#DCD8EC] bg-white">
                       {faq.a}
                     </div>
                   )}
@@ -751,7 +717,6 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
           </div>
         </div>
       )}
-
-    </section>
+    </div>
   );
 };
