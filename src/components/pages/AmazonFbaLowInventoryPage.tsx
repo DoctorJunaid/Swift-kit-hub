@@ -1,33 +1,35 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
-import { KpiTile } from '../tool-template/KpiTile';
-import { NumberField } from '../tool-template/NumberField';
-import { GuideAccordion } from '../tool-template/GuideAccordion';
 import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
+import { OdometerNumber } from '../common/OdometerNumber';
 import { useStickyHudScroll } from '../tool-template/useStickyHudScroll';
 import {
   calculateAmazonFbaLowInventoryMetrics,
   formatCurrency,
   formatPercent,
 } from '../../utils/calculatorMath';
+import { trackEvent } from '../../utils/analytics';
 import {
-  Package,
   Boxes,
-  AlertTriangle,
+  Package,
   ShieldCheck,
-  TrendingDown,
-  DollarSign,
-  Truck,
-  Check,
-  Share2,
+  AlertTriangle,
   RotateCcw,
+  Share2,
+  Check,
+  Copy,
+  Download,
+  Truck,
+  TrendingDown,
+  ArrowRight,
+  Info,
 } from 'lucide-react';
 
 const AMAZON_FBA_TAKEAWAYS = [
-  'The 28-Day Historical Supply Cliff: Amazon levies a per-unit fee of $0.32–$1.11 whenever your 30-day and 90-day supply ratio falls below 28 days.',
-  'Inbound Placement Strategy: Shipping to a single fulfillment center (Minimal Split) incurs up to $0.68/unit ($2.16 on bulky). Selecting 4+ split locations waives this fee to $0.',
+  'The 28-Day Historical Supply Cliff: Amazon levies a per-unit fee of $0.32–$1.11 whenever both your 30-day and 90-day historical supply ratios fall below 28 days.',
+  'Inbound Placement Strategy: Shipping to a single fulfillment center (Minimal Split) incurs up to $0.42/unit ($2.16 on bulky items). Selecting 4+ split destinations waives this placement fee to $0.00.',
   'AWD Waiver Exemption: Enrolling inventory into Amazon Warehousing & Distribution (AWD) automatically waives low-inventory and inbound placement surcharges.',
 ];
 
@@ -39,6 +41,7 @@ interface AmazonFbaLowInventoryPageProps {
 interface AmazonPreset {
   id: string;
   name: string;
+  description: string;
   monthlyUnitsSold: number;
   sizeTier: 'small_standard' | 'large_standard_under_3lb' | 'large_standard_over_3lb' | 'large_bulky';
   daysOfSupplyBracket: 'under_14' | '14_to_20' | '21_to_27' | '28_plus';
@@ -50,7 +53,8 @@ interface AmazonPreset {
 const PRESETS: AmazonPreset[] = [
   {
     id: 'severe-stockout',
-    name: 'Severe Low Stock (< 14 Days, Single Inbound)',
+    name: 'Severe (<14d)',
+    description: 'Under 14 days supply, single inbound destination',
     monthlyUnitsSold: 500,
     sizeTier: 'large_standard_under_3lb',
     daysOfSupplyBracket: 'under_14',
@@ -60,7 +64,8 @@ const PRESETS: AmazonPreset[] = [
   },
   {
     id: 'moderate-penalty',
-    name: 'Moderate Penalty (14–20 Days, Partial Split)',
+    name: 'Moderate (14–20d)',
+    description: '14–20 days supply, partial split (2–3 locations)',
     monthlyUnitsSold: 1000,
     sizeTier: 'large_standard_under_3lb',
     daysOfSupplyBracket: '14_to_20',
@@ -70,7 +75,8 @@ const PRESETS: AmazonPreset[] = [
   },
   {
     id: 'healthy-exempt',
-    name: 'Healthy Stock (28+ Days, Optimized Split - $0)',
+    name: 'Healthy ($0 Fee)',
+    description: '28+ days supply, Amazon-optimized split (4+ locations)',
     monthlyUnitsSold: 800,
     sizeTier: 'large_standard_under_3lb',
     daysOfSupplyBracket: '28_plus',
@@ -80,7 +86,8 @@ const PRESETS: AmazonPreset[] = [
   },
   {
     id: 'bulky-stockout',
-    name: 'Bulky Oversize SKU with Stockout Risk',
+    name: 'Bulky Oversize',
+    description: 'Large bulky product under 14 days supply',
     monthlyUnitsSold: 300,
     sizeTier: 'large_bulky',
     daysOfSupplyBracket: 'under_14',
@@ -89,6 +96,171 @@ const PRESETS: AmazonPreset[] = [
     standardFbaFee: 9.50,
   },
 ];
+
+const SIZE_TIERS = [
+  { id: 'small_standard', label: 'Small Standard (< 16 oz)' },
+  { id: 'large_standard_under_3lb', label: 'Large Standard (< 3 lbs)' },
+  { id: 'large_standard_over_3lb', label: 'Large Standard (3 to 20 lbs)' },
+  { id: 'large_bulky', label: 'Large Bulky / Oversize' },
+] as const;
+
+const SUPPLY_BRACKETS = [
+  {
+    id: 'under_14',
+    label: '< 14 Days',
+    penaltyText: 'Severe Penalty',
+    feeText: '+$0.97/u',
+  },
+  {
+    id: '14_to_20',
+    label: '14–20 Days',
+    penaltyText: 'Moderate Penalty',
+    feeText: '+$0.70/u',
+  },
+  {
+    id: '21_to_27',
+    label: '21–27 Days',
+    penaltyText: 'Minor Penalty',
+    feeText: '+$0.36/u',
+  },
+  {
+    id: '28_plus',
+    label: '28+ Days',
+    penaltyText: '100% Exempt',
+    feeText: '$0.00',
+  },
+] as const;
+
+const INBOUND_STRATEGIES = [
+  {
+    id: 'amazon_optimized',
+    title: 'Amazon-Optimized Split',
+    sub: '4+ fulfillment destinations',
+    feeBadge: '$0.00 (Waived)',
+    isFree: true,
+  },
+  {
+    id: 'partial_split',
+    title: 'Partial Split',
+    sub: '2–3 locations',
+    feeBadge: '~$0.20 / unit',
+    isFree: false,
+  },
+  {
+    id: 'minimal_single',
+    title: 'Minimal Split',
+    sub: 'Single destination',
+    feeBadge: '~$0.42 / unit',
+    isFree: false,
+  },
+] as const;
+
+function formatMoney(value: number, symbol: string): string {
+  const abs = Math.abs(value).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  return value < 0 ? `-${symbol}${abs}` : `${symbol}${abs}`;
+}
+
+interface NumericInputProps {
+  id: string;
+  value: number;
+  onChange: (val: number) => void;
+  min?: number;
+  max?: number;
+  step?: number | string;
+  placeholder?: string;
+  className?: string;
+}
+
+/**
+ * Resilient NumericInput component:
+ * 1. Auto-selects on focus (eliminates the "01" typing bug).
+ * 2. Allows empty state while typing without immediately defaulting to 0.
+ * 3. Strips redundant leading zeroes gracefully.
+ */
+const NumericInput: React.FC<NumericInputProps> = ({
+  id,
+  value,
+  onChange,
+  min = 0,
+  max,
+  step = 1,
+  placeholder,
+  className = '',
+}) => {
+  const [localVal, setLocalVal] = useState<string>(() =>
+    value === 0 && placeholder ? '' : String(value)
+  );
+  const isFocusedRef = useRef(false);
+
+  useEffect(() => {
+    if (!isFocusedRef.current) {
+      setLocalVal(value === 0 && placeholder ? '' : String(value));
+    }
+  }, [value, placeholder]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let raw = e.target.value;
+    if (raw.length > 1 && raw.startsWith('0') && !raw.startsWith('0.')) {
+      raw = raw.replace(/^0+(?=\d)/, '');
+    }
+    setLocalVal(raw);
+
+    if (raw === '' || raw === '.') {
+      onChange(0);
+      return;
+    }
+
+    const parsed = parseFloat(raw);
+    if (!isNaN(parsed) && isFinite(parsed)) {
+      onChange(parsed);
+    }
+  };
+
+  const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
+    isFocusedRef.current = true;
+    if (localVal === '0') {
+      setLocalVal('');
+    } else {
+      e.target.select();
+    }
+  };
+
+  const handleBlur = () => {
+    isFocusedRef.current = false;
+    if (localVal === '' || localVal === '.') {
+      if (!placeholder) {
+        setLocalVal(String(value));
+      }
+    } else {
+      const parsed = parseFloat(localVal);
+      if (!isNaN(parsed) && isFinite(parsed)) {
+        setLocalVal(String(parsed));
+        onChange(parsed);
+      } else {
+        setLocalVal(String(value));
+      }
+    }
+  };
+
+  return (
+    <input
+      id={id}
+      type="number"
+      min={min}
+      max={max}
+      step={step}
+      value={localVal}
+      onChange={handleChange}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+      placeholder={placeholder}
+      className={className}
+    />
+  );
+};
 
 export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps> = ({
   route,
@@ -100,6 +272,8 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
   }, []);
 
   const [activePresetId, setActivePresetId] = useState<string>('severe-stockout');
+  const [viewMode, setViewMode] = useState<'monthly' | 'unit'>('monthly');
+
   const [monthlyUnitsSold, setMonthlyUnitsSold] = useState<number>(() => {
     const p = initialParams?.get('units');
     return typeof p === 'string' ? Math.max(0, parseInt(p, 10) || 500) : 500;
@@ -126,6 +300,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
   });
 
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
+  const [copiedSummary, setCopiedSummary] = useState<boolean>(false);
   const showStickyHud = useStickyHudScroll();
 
   useEffect(() => {
@@ -161,6 +336,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
     setInboundStrategy(preset.inboundStrategy);
     setProductPrice(preset.productPrice);
     setStandardFbaFee(preset.standardFbaFee);
+    trackEvent('amazon_preset_applied', { preset: preset.id });
   };
 
   const handleReset = () => {
@@ -171,300 +347,98 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
     if (typeof window === 'undefined') return;
     navigator.clipboard.writeText(window.location.href);
     setCopiedLink(true);
-    setTimeout(() => setCopiedLink(false), 2500);
+    setTimeout(() => setCopiedLink(false), 2000);
+    trackEvent('amazon_scenario_shared', { slug: route.slug });
   };
 
-  const presetRow = (
-    <div className="flex items-center gap-2 overflow-x-auto pb-1.5 scrollbar-none">
-      <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--ink-3)] font-semibold whitespace-nowrap mr-1">
-        Presets:
-      </span>
-      {PRESETS.map((p) => {
-        const isActive = activePresetId === p.id;
-        return (
-          <button
-            key={p.id}
-            onClick={() => handleApplyPreset(p)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap flex items-center gap-1.5 ${
-              isActive
-                ? 'bg-[var(--ink)] text-[var(--surface)] shadow-xs'
-                : 'bg-[var(--surface-2)] text-[var(--ink-2)] hover:bg-[var(--surface-3)] hover:text-[var(--ink)] border border-[var(--line)]'
-            }`}
-          >
-            <span>{p.name}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
+  const handleCopySummary = () => {
+    const lines = [
+      `Amazon FBA 2026 Fee & Inventory Audit (${PRESETS.find((p) => p.id === activePresetId)?.name || 'Custom'})`,
+      `Monthly Order Volume: ${monthlyUnitsSold.toLocaleString()} units`,
+      `Size Tier: ${SIZE_TIERS.find((t) => t.id === sizeTier)?.label || sizeTier}`,
+      `Days of Supply Ratio: ${SUPPLY_BRACKETS.find((b) => b.id === daysOfSupplyBracket)?.label || daysOfSupplyBracket}`,
+      `Inbound Strategy: ${INBOUND_STRATEGIES.find((s) => s.id === inboundStrategy)?.title || inboundStrategy}`,
+      `Low-Inventory Fee Surcharge: ${formatMoney(outputs.lowInventoryFeePerUnit, currencySymbol)}/unit (${formatMoney(outputs.monthlyLowInventoryPenalty, currencySymbol)}/mo)`,
+      `Inbound Placement Surcharge: ${formatMoney(outputs.inboundPlacementFeePerUnit, currencySymbol)}/unit (${formatMoney(outputs.monthlyInboundPlacementCost, currencySymbol)}/mo)`,
+      `Base FBA Pick & Pack Fee: ${formatMoney(standardFbaFee, currencySymbol)}/unit`,
+      `Total Landed FBA Cost: ${formatMoney(outputs.totalFbaFeesPerUnit, currencySymbol)}/unit`,
+      `Combined 2026 Fee Surcharge: ${formatMoney(outputs.totalMonthly2026FeeDrag, currencySymbol)}/mo (${formatMoney(outputs.annualFeeDrag, currencySymbol)}/yr)`,
+      `Gross Margin Erosion: ${formatPercent(outputs.marginErosionPercent)}`,
+      `Safety Reorder Target: ${outputs.reorderTargetUnitsToExempt} units (35-day safety buffer)`,
+      `Exemption Status: ${outputs.isPenaltyExempt ? '100% Exempt ($0.00)' : 'Active Surcharge Drag'}`,
+    ];
 
-  const inputsPanel = (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
-        <div>
-          <h2 className="text-sm font-bold font-display text-[var(--ink)]">
-            FBA Inventory Velocity &amp; Placement
-          </h2>
-          <p className="text-xs text-[var(--ink-2)]">
-            Historical supply days, size tier, and inbound shipment splits
-          </p>
-        </div>
-        <button
-          onClick={handleReset}
-          className="text-xs font-mono text-[var(--ink-3)] hover:text-[var(--ink)] flex items-center gap-1 transition-colors"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          <span>Reset</span>
-        </button>
-      </div>
+    navigator.clipboard.writeText(lines.join('\n'));
+    setCopiedSummary(true);
+    setTimeout(() => setCopiedSummary(false), 2000);
+    trackEvent('amazon_summary_copied', { preset: activePresetId });
+  };
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <NumberField
-          id="monthlyUnitsSold"
-          label="Monthly Units Sold"
-          helperText="Monthly unit order volume"
-          value={monthlyUnitsSold}
-          onChange={setMonthlyUnitsSold}
-          step={50}
-          min={0}
-        />
+  const handleDownloadCsv = () => {
+    const rows = [
+      ['Amazon FBA Audit Metric', 'Amount / Value', 'Policy Specification'],
+      ['Monthly Sales Volume', monthlyUnitsSold.toString(), 'Units / month'],
+      ['Product Retail Price', productPrice.toFixed(2), currencySymbol],
+      ['FBA Size Tier', SIZE_TIERS.find((t) => t.id === sizeTier)?.label || sizeTier, 'Amazon classification'],
+      ['Historical Supply Ratio', SUPPLY_BRACKETS.find((b) => b.id === daysOfSupplyBracket)?.label || daysOfSupplyBracket, 'Min(30-day, 90-day)'],
+      ['Inbound Placement Strategy', INBOUND_STRATEGIES.find((s) => s.id === inboundStrategy)?.title || inboundStrategy, 'Fulfillment network split'],
+      ['Low-Inventory Surcharge', outputs.lowInventoryFeePerUnit.toFixed(2), `${currencySymbol}/unit penalty`],
+      ['Inbound Placement Surcharge', outputs.inboundPlacementFeePerUnit.toFixed(2), `${currencySymbol}/unit fee`],
+      ['Total 2026 Surcharges (Per Unit)', outputs.totalNew2026FeesPerUnit.toFixed(2), `${currencySymbol}/unit combined`],
+      ['Standard FBA Pick & Pack Fee', standardFbaFee.toFixed(2), `${currencySymbol}/unit base fee`],
+      ['Total Landed FBA Fee Per Unit', outputs.totalFbaFeesPerUnit.toFixed(2), `${currencySymbol}/unit total`],
+      ['Monthly Avoidable Fee Drag', outputs.totalMonthly2026FeeDrag.toFixed(2), `${currencySymbol}/month`],
+      ['Annual Profit Drag', outputs.annualFeeDrag.toFixed(2), `${currencySymbol}/year`],
+      ['Product Margin Erosion', `${outputs.marginErosionPercent.toFixed(2)}%`, 'Percent of retail price'],
+      ['Safety Reorder Buffer Target', `${outputs.reorderTargetUnitsToExempt} units`, '35-day run rate target'],
+    ];
 
-        <NumberField
-          id="productPrice"
-          label="Product Selling Price"
-          helperText="Customer retail price on Amazon"
-          value={productPrice}
-          onChange={setProductPrice}
-          prefix={currencySymbol}
-          step={1.00}
-          min={0}
-        />
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-[var(--line)]">
-        <div>
-          <label className="block text-xs font-medium text-[var(--ink)] mb-1">
-            Historical Days of Supply Ratio
-          </label>
-          <div className="grid grid-cols-2 gap-2">
-            {[
-              { id: 'under_14', label: '< 14 Days', sub: 'Severe Penalty' },
-              { id: '14_to_20', label: '14–20 Days', sub: 'Moderate Penalty' },
-              { id: '21_to_27', label: '21–27 Days', sub: 'Minor Penalty' },
-              { id: '28_plus', label: '28+ Days', sub: '100% Exempt ($0)' },
-            ].map((d) => (
-              <button
-                key={d.id}
-                type="button"
-                onClick={() => setDaysOfSupplyBracket(d.id as any)}
-                className={`p-2 rounded-lg border text-left transition-all ${
-                  daysOfSupplyBracket === d.id
-                    ? 'bg-[#FFC21A]/10 border-[#FFC21A] text-[var(--ink)] shadow-xs'
-                    : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--ink-2)] hover:text-[var(--ink)]'
-                }`}
-              >
-                <div className="font-bold text-xs">{d.label}</div>
-                <div className="text-[10px] text-[var(--ink-3)]">{d.sub}</div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-xs font-medium text-[var(--ink)] mb-1">
-            Inbound Placement Strategy
-          </label>
-          <div className="space-y-1.5">
-            {[
-              { id: 'amazon_optimized', label: 'Amazon-Optimized Split (4+ locations)', fee: '$0.00 / unit' },
-              { id: 'partial_split', label: 'Partial Split (2–3 locations)', fee: '~$0.20 / unit' },
-              { id: 'minimal_single', label: 'Minimal Split (Single Destination)', fee: '~$0.42 / unit' },
-            ].map((strat) => (
-              <button
-                key={strat.id}
-                type="button"
-                onClick={() => setInboundStrategy(strat.id as any)}
-                className={`w-full p-2 rounded-lg border text-left flex items-center justify-between transition-all ${
-                  inboundStrategy === strat.id
-                    ? 'bg-[#FFC21A]/10 border-[#FFC21A] text-[var(--ink)] shadow-xs'
-                    : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--ink-2)] hover:text-[var(--ink)]'
-                }`}
-              >
-                <span className="font-medium text-xs">{strat.label}</span>
-                <span className="font-mono text-[11px] font-bold text-[var(--ink)]">{strat.fee}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-[var(--line)]">
-        <div>
-          <label className="block text-xs font-medium text-[var(--ink)] mb-1">
-            Size Tier
-          </label>
-          <select
-            value={sizeTier}
-            onChange={(e) => setSizeTier(e.target.value as any)}
-            className="w-full px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[#FFC21A]"
-          >
-            <option value="small_standard">Small Standard (&lt; 16 oz)</option>
-            <option value="large_standard_under_3lb">Large Standard (&lt; 3 lbs)</option>
-            <option value="large_standard_over_3lb">Large Standard (3 to 20 lbs)</option>
-            <option value="large_bulky">Large Bulky / Oversize</option>
-          </select>
-        </div>
-
-        <NumberField
-          id="standardFbaFee"
-          label="Base FBA Fulfillment Fee"
-          helperText="Standard weight/handling fee per unit"
-          value={standardFbaFee}
-          onChange={setStandardFbaFee}
-          prefix={currencySymbol}
-          step={0.25}
-          min={0}
-        />
-      </div>
-    </div>
-  );
-
-  const resultPanel = (
-    <div className="space-y-4">
-      {/* Hero Penalty Card */}
-      <div className="p-5 rounded-2xl bg-gradient-to-br from-[var(--surface)] to-[var(--surface-2)] border border-[var(--line)] shadow-xs space-y-4">
-        <div className="flex items-start justify-between">
-          <div>
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--ink-3)] font-semibold flex items-center gap-1.5">
-              <AlertTriangle className="w-3.5 h-3.5 text-amber-500" />
-              Total New 2026 Amazon Fee Drag
-            </span>
-            <div className="flex items-baseline gap-2 mt-1">
-              <span
-                className={`text-3xl sm:text-4xl font-display font-extrabold tracking-tight ${
-                  outputs.totalNew2026FeesPerUnit > 0 ? 'text-rose-600' : 'text-emerald-600'
-                }`}
-              >
-                {formatCurrency(outputs.totalMonthly2026FeeDrag, currencySymbol)}/mo
-              </span>
-              <span
-                className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
-                  outputs.totalNew2026FeesPerUnit > 0
-                    ? 'text-rose-700 bg-rose-500/10 border-rose-500/20'
-                    : 'text-emerald-700 bg-emerald-500/10 border-emerald-500/20'
-                }`}
-              >
-                +{formatCurrency(outputs.totalNew2026FeesPerUnit, currencySymbol)}/unit
-              </span>
-            </div>
-            <p className="text-xs text-[var(--ink-2)] mt-1">
-              Erodes <strong>{formatPercent(outputs.marginErosionPercent)}</strong> of product gross margin ({formatCurrency(outputs.annualFeeDrag, currencySymbol)}/year impact).
-            </p>
-          </div>
-
-          <button
-            onClick={handleCopyShareUrl}
-            className="p-2 rounded-lg bg-[var(--surface)] border border-[var(--line)] hover:bg-[var(--surface-3)] text-[var(--ink-2)] hover:text-[var(--ink)] transition-colors flex items-center gap-1.5 text-xs font-mono"
-            title="Copy scenario permalink"
-          >
-            {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Share2 className="w-3.5 h-3.5" />}
-            <span className="hidden sm:inline">{copiedLink ? 'Copied' : 'Share'}</span>
-          </button>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-[var(--line)]">
-          <KpiTile
-            label="Low-Inventory Fee"
-            value={formatCurrency(outputs.lowInventoryFeePerUnit, currencySymbol)}
-            subtext={outputs.isPenaltyExempt ? '100% Exempt' : 'Per unit penalty'}
-            theme={outputs.lowInventoryFeePerUnit > 0 ? 'rose' : 'emerald'}
-          />
-          <KpiTile
-            label="Inbound Placement"
-            value={formatCurrency(outputs.inboundPlacementFeePerUnit, currencySymbol)}
-            subtext={inboundStrategy === 'amazon_optimized' ? '$0 Optimized' : 'Single destination'}
-            theme={outputs.inboundPlacementFeePerUnit > 0 ? 'amber' : 'emerald'}
-          />
-          <KpiTile
-            label="Total FBA Cost"
-            value={formatCurrency(outputs.totalFbaFeesPerUnit, currencySymbol)}
-            subtext="Per shipped unit"
-            theme="neutral"
-          />
-          <KpiTile
-            label="Reorder Target"
-            value={`${outputs.reorderTargetUnitsToExempt} Units`}
-            subtext="35-day safety buffer"
-            theme="emerald"
-          />
-        </div>
-      </div>
-
-      {/* Inventory Action Roadmap */}
-      <div className="p-4 rounded-xl bg-[var(--surface)] border border-[var(--line)] space-y-3">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--ink-2)] font-mono flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-          Penalty Elimination Strategy
-        </h3>
-
-        {outputs.isPenaltyExempt && inboundStrategy === 'amazon_optimized' ? (
-          <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 text-xs flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>
-              <strong>Zero Penalty Status Achieved:</strong> Maintaining 28+ days of historical inventory and utilizing Amazon-Optimized split shipments completely waives all 2026 fee surcharges ($0.00/unit drag).
-            </span>
-          </div>
-        ) : (
-          <div className="space-y-2 text-xs">
-            <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-900 space-y-1">
-              <div className="font-bold">How to eliminate this {formatCurrency(outputs.totalMonthly2026FeeDrag, currencySymbol)}/month drag:</div>
-              <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-amber-800">
-                <li>
-                  Inbound at least <strong>{outputs.reorderTargetUnitsToExempt} units</strong> immediately to lift days of supply above 28 days (saves {formatCurrency(outputs.monthlyLowInventoryPenalty, currencySymbol)}/mo).
-                </li>
-                <li>
-                  Switch inbound workflow from Single Destination to <strong>Amazon-Optimized Splits (4+ locations)</strong> to waive placement fees (saves {formatCurrency(outputs.monthlyInboundPlacementCost, currencySymbol)}/mo).
-                </li>
-                <li>
-                  Consider enrolling into <strong>Amazon AWD</strong> to automatically exempt all connected ASINs from low-inventory fees.
-                </li>
-              </ul>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
-  );
+    const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `amazon-fba-fee-audit-${sizeTier}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    trackEvent('amazon_csv_downloaded', { sizeTier });
+  };
 
   const stickyHud = (
     <div
-      className={`fixed top-14 left-0 right-0 z-40 bg-[var(--surface)]/95 border-b border-[var(--line)] transition-all duration-200 ${
-        showStickyHud ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
+      className={`fixed bottom-0 left-0 right-0 z-40 bg-[#110E1B]/95 backdrop-blur-md border-t border-white/10 px-4 py-3 text-white transition-all duration-300 md:hidden ${
+        showStickyHud ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0 pointer-events-none'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-4 py-2 flex items-center justify-between text-xs">
-        <div className="flex items-center gap-3">
-          <span className="font-bold text-[var(--ink)]">2026 Fee Drag:</span>
-          <span
-            className={`font-mono font-extrabold text-sm ${
-              outputs.totalNew2026FeesPerUnit > 0 ? 'text-rose-600' : 'text-emerald-600'
-            }`}
-          >
-            {formatCurrency(outputs.totalMonthly2026FeeDrag, currencySymbol)}/mo
-          </span>
-          <span className="text-[11px] text-[var(--ink-2)]">
-            (+{formatCurrency(outputs.totalNew2026FeesPerUnit, currencySymbol)}/unit)
-          </span>
+      <div className="flex items-center justify-between gap-3 max-w-[1400px] mx-auto">
+        <div>
+          <div className="text-[11px] text-white/70 font-medium">2026 Fee Surcharge Drag</div>
+          <div className="flex items-baseline gap-2">
+            <span className="text-[16px] font-bold font-display text-white tabular-nums">
+              {formatMoney(outputs.totalMonthly2026FeeDrag, currencySymbol)}/mo
+            </span>
+            <span className="text-[11px] font-medium text-[#56D39A] tabular-nums">
+              +{formatMoney(outputs.totalNew2026FeesPerUnit, currencySymbol)}/u
+            </span>
+          </div>
         </div>
-        <div className="flex items-center gap-3">
-          <span className="text-[var(--ink-2)]">
-            Reorder Target: <strong>{outputs.reorderTargetUnitsToExempt} units</strong>
-          </span>
+        <div className="flex items-center gap-2">
           <button
-            onClick={handleCopyShareUrl}
-            className="px-2.5 py-1 rounded bg-[var(--ink)] text-[var(--surface)] font-mono text-[11px] font-bold"
+            type="button"
+            onClick={handleCopySummary}
+            className="px-3 py-1.5 rounded-[8px] bg-[#6929EC] hover:bg-[#5B1FD6] text-white text-[11px] font-medium transition-colors cursor-pointer"
           >
-            {copiedLink ? 'Copied!' : 'Share Scenario'}
+            {copiedSummary ? 'Copied' : 'Audit'}
+          </button>
+          <button
+            type="button"
+            onClick={handleCopyShareUrl}
+            className="p-1.5 rounded-[8px] bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+            title="Share scenario"
+          >
+            {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
           </button>
         </div>
       </div>
@@ -474,23 +448,631 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
   return (
     <ToolPageTemplate
       route={route}
+      title={route.h1}
       currencySymbol={currencySymbol}
-      badgeText="Official 2026 FBA Schedule"
+      showModeToggle={false}
       onReset={handleReset}
       onShare={handleCopyShareUrl}
       copiedLink={copiedLink}
-      presetRow={presetRow}
-      inputsPanel={inputsPanel}
-      resultPanel={resultPanel}
       stickyHud={stickyHud}
-      guideSection={
-        <GuideAccordion
-          title="Amazon FBA 2026 Low-Inventory & Inbound Placement Fee Rules"
-          takeaways={AMAZON_FBA_TAKEAWAYS}
-        />
-      }
-      recommendedRail={<RecommendedToolsRail currentSlug={route.slug} />}
-      seoContent={<BentoSeoSection route={route} currencySymbol={currencySymbol} />}
-    />
+    >
+      <div className="space-y-10">
+        {/* Dual-Card High-Impact Workbench */}
+        <section aria-label="Amazon FBA Inventory & Placement Workbench" className="w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            {/* Left Card: Input Studio */}
+            <div className="bg-white rounded-[20px] p-5 sm:p-7 shadow-[0_12px_40px_rgba(20,16,53,0.04)] border border-[#DCD8EC] flex flex-col justify-between">
+              <div>
+                {/* Mobile-Only Hero POV Result Banner */}
+                <div className="lg:hidden rounded-[16px] bg-gradient-to-b from-[#6929EC] to-[#4F14C7] p-4 text-white shadow-[0_10px_24px_-6px_rgba(105,41,236,0.35)] mb-5">
+                  <div className="pb-2 border-b border-white/20 flex items-center justify-between">
+                    <span className="text-[12.5px] text-white font-medium">
+                      2026 Amazon Fee Drag ({monthlyUnitsSold} units/mo)
+                    </span>
+                    <span className={`text-[10.5px] font-bold px-2 py-0.5 rounded-full ${
+                      outputs.totalNew2026FeesPerUnit > 0
+                        ? 'bg-rose-500/20 text-rose-200'
+                        : 'bg-emerald-500/20 text-emerald-200'
+                    }`}>
+                      {outputs.totalNew2026FeesPerUnit > 0 ? `+${formatCurrency(outputs.totalNew2026FeesPerUnit, currencySymbol)}/unit` : '$0 Surcharge'}
+                    </span>
+                  </div>
+
+                  <div className="flex items-baseline justify-between gap-2 mt-2">
+                    <div className="font-display text-[28px] sm:text-[32px] font-bold text-white tabular-nums tracking-tight">
+                      <OdometerNumber value={formatMoney(outputs.totalMonthly2026FeeDrag, currencySymbol)} />
+                      <span className="text-[16px] font-medium text-white/80">/mo</span>
+                    </div>
+                    <div className="text-[12px] font-semibold text-white/90 tabular-nums">
+                      {outputs.totalNew2026FeesPerUnit > 0 ? `-${outputs.marginErosionPercent.toFixed(1)}% margin` : '0% margin drag'}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-white/20 text-center">
+                    <div>
+                      <span className="block text-[10.5px] text-white/70">Low-Stock Fee</span>
+                      <span className="text-[12.5px] font-bold text-white tabular-nums">
+                        {formatMoney(outputs.lowInventoryFeePerUnit, currencySymbol)}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block text-[10.5px] text-white/70">Inbound Split</span>
+                      <span className="text-[12.5px] font-bold text-white tabular-nums">
+                        {formatMoney(outputs.inboundPlacementFeePerUnit, currencySymbol)}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block text-[10.5px] text-white/70">Total FBA Fee</span>
+                      <span className="text-[12.5px] font-bold text-white tabular-nums">
+                        {formatMoney(outputs.totalFbaFeesPerUnit, currencySymbol)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Header & Quick Presets */}
+                <div className="space-y-3 pb-4 border-b border-[#DCD8EC]">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <Boxes className="w-4 h-4 text-[#110E1B] shrink-0" />
+                      <h2 className="text-[18px] sm:text-[20px] font-bold tracking-[-0.02em] text-[#110E1B]">
+                        FBA Inventory &amp; Inbound Parameters
+                      </h2>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="text-[12px] font-semibold text-[#86829A] hover:text-[#110E1B] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Reset</span>
+                    </button>
+                  </div>
+
+                  {/* Preset Pills */}
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    {PRESETS.map((preset) => {
+                      const active = activePresetId === preset.id;
+                      return (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => handleApplyPreset(preset)}
+                          title={preset.description}
+                          className={`px-3 py-1 rounded-[8px] text-[12px] font-semibold transition-colors cursor-pointer border ${
+                            active
+                              ? 'bg-[#110E1B] text-white border-[#110E1B] shadow-2xs'
+                              : 'bg-white text-[#2B273C] border-[#DCD8EC] hover:border-[#110E1B]/30 hover:bg-[#FAF9FD]'
+                          }`}
+                        >
+                          {preset.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Primary Roomy 2-Column Inputs */}
+                <div className="mt-5 grid grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="fba-monthly-units" className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
+                      Monthly Units Sold
+                    </label>
+                    <NumericInput
+                      id="fba-monthly-units"
+                      value={monthlyUnitsSold}
+                      onChange={setMonthlyUnitsSold}
+                      step={50}
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="fba-product-price" className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
+                      Selling Price ({currencySymbol})
+                    </label>
+                    <NumericInput
+                      id="fba-product-price"
+                      value={productPrice}
+                      onChange={setProductPrice}
+                      step={1.00}
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                    />
+                  </div>
+                </div>
+
+                {/* Historical Days of Supply Ratio Bracket */}
+                <div className="mt-5">
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="block text-[13.5px] sm:text-[14px] font-bold text-[#110E1B]">
+                      Historical Days of Supply Ratio
+                    </label>
+                    <span className="text-[11px] text-[#86829A] font-medium">
+                      Min(30-day, 90-day supply)
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {SUPPLY_BRACKETS.map((b) => {
+                      const selected = daysOfSupplyBracket === b.id;
+                      return (
+                        <button
+                          key={b.id}
+                          type="button"
+                          onClick={() => {
+                            setDaysOfSupplyBracket(b.id as any);
+                            setActivePresetId('');
+                          }}
+                          className={`px-3 py-2.5 rounded-[12px] text-left transition-all cursor-pointer border ${
+                            selected
+                              ? 'border-2 border-[#6929EC] bg-[#F5F2FD] shadow-xs'
+                              : 'border-[#DCD8EC] bg-white hover:border-[#110E1B]/30 hover:bg-[#FAF9FD]'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="text-[13px] font-bold text-[#110E1B]">{b.label}</span>
+                            <span className={`text-[11.5px] font-extrabold tabular-nums ${
+                              selected ? 'text-[#5B1FD6]' : b.id === '28_plus' ? 'text-emerald-700' : 'text-rose-700'
+                            }`}>
+                              {b.feeText}
+                            </span>
+                          </div>
+                          <div className="text-[11px] text-[#5E5B70] font-medium mt-0.5">
+                            {b.penaltyText}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Inbound Placement Strategy */}
+                <div className="mt-5">
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="block text-[13.5px] sm:text-[14px] font-bold text-[#110E1B]">
+                      Inbound Placement Strategy
+                    </label>
+                    <span className="text-[11px] text-[#86829A] font-medium">
+                      Amazon fulfillment split
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {INBOUND_STRATEGIES.map((strat) => {
+                      const selected = inboundStrategy === strat.id;
+                      return (
+                        <button
+                          key={strat.id}
+                          type="button"
+                          onClick={() => {
+                            setInboundStrategy(strat.id as any);
+                            setActivePresetId('');
+                          }}
+                          className={`p-3 rounded-[12px] text-left transition-all cursor-pointer border flex flex-col justify-between ${
+                            selected
+                              ? 'border-2 border-[#6929EC] bg-[#F5F2FD] shadow-xs'
+                              : 'border-[#DCD8EC] bg-white hover:border-[#110E1B]/30 hover:bg-[#FAF9FD]'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="text-[13px] font-bold text-[#110E1B] leading-snug">
+                                {strat.title}
+                              </span>
+                            </div>
+                            <div className="text-[11px] text-[#5E5B70] font-medium mt-0.5">
+                              {strat.sub}
+                            </div>
+                          </div>
+                          <div className={`text-[11.5px] font-bold tabular-nums mt-2 pt-1.5 border-t border-[#DCD8EC] ${
+                            selected
+                              ? 'text-[#5B1FD6]'
+                              : strat.isFree
+                              ? 'text-emerald-700'
+                              : 'text-[#6929EC]'
+                          }`}>
+                            {strat.feeBadge}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Size Tier & Base FBA Fee */}
+                <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="fba-size-tier" className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
+                      Amazon Size Tier
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="fba-size-tier"
+                        value={sizeTier}
+                        onChange={(e) => {
+                          setSizeTier(e.target.value as any);
+                          setActivePresetId('');
+                        }}
+                        className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 pr-10 text-[14px] font-semibold text-[#110E1B] outline-none appearance-none focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 transition-colors cursor-pointer"
+                      >
+                        {SIZE_TIERS.map((tier) => (
+                          <option key={tier.id} value={tier.id}>
+                            {tier.label}
+                          </option>
+                        ))}
+                      </select>
+                      <Package className="w-4 h-4 text-[#86829A] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="fba-standard-fee" className="block text-[13.5px] sm:text-[14px] font-semibold text-[#110E1B] mb-1.5 truncate">
+                      Base Pick &amp; Pack Fee ({currencySymbol})
+                    </label>
+                    <NumericInput
+                      id="fba-standard-fee"
+                      value={standardFbaFee}
+                      onChange={setStandardFbaFee}
+                      step={0.25}
+                      className="w-full h-[48px] sm:h-[50px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-4 text-[16px] sm:text-[17px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Quick Reference Pill */}
+              <div className="mt-6 pt-4 border-t border-[#DCD8EC] flex items-center justify-between text-[11.5px] text-[#5E5B70]">
+                <span>Amazon FBA 2026 Policy v4.2</span>
+                <span className="font-semibold text-[#6929EC]">28+ days avoids all low-stock drag</span>
+              </div>
+            </div>
+
+            {/* Right Card: Result Studio (Electric Violet Gradient) */}
+            <div className="rounded-[20px] bg-gradient-to-b from-[#6929EC] to-[#4F14C7] p-6 sm:p-7 text-white shadow-[0_16px_48px_-12px_rgba(105,41,236,0.4)] flex flex-col justify-between relative overflow-hidden">
+              <div>
+                {/* Result Studio Top Bar */}
+                <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/20">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[13px] font-semibold text-white">
+                      2026 Amazon Fee Drag &amp; Surcharge Audit
+                    </span>
+                  </div>
+
+                  {/* Monthly vs Unit Toggle */}
+                  <div className="inline-flex rounded-[8px] bg-white/10 p-0.5 border border-white/15">
+                    <button
+                      type="button"
+                      onClick={() => setViewMode('monthly')}
+                      className={`px-2.5 py-1 rounded-[6px] text-[11px] font-semibold transition-colors cursor-pointer ${
+                        viewMode === 'monthly'
+                          ? 'bg-white text-[#110E1B] shadow-2xs'
+                          : 'text-white/80 hover:text-white'
+                      }`}
+                    >
+                      Monthly store
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setViewMode('unit')}
+                      className={`px-2.5 py-1 rounded-[6px] text-[11px] font-semibold transition-colors cursor-pointer ${
+                        viewMode === 'unit'
+                          ? 'bg-white text-[#110E1B] shadow-2xs'
+                          : 'text-white/80 hover:text-white'
+                      }`}
+                    >
+                      Per unit
+                    </button>
+                  </div>
+                </div>
+
+                {/* Big Hero Result */}
+                <div className="mt-5 pb-5 border-b border-white/20">
+                  <div className="text-[13px] font-medium text-white/80">
+                    {viewMode === 'monthly'
+                      ? `Total Avoidable Surcharges (${monthlyUnitsSold.toLocaleString()} units/mo)`
+                      : 'Combined 2026 Fee Surcharge (per shipped unit)'}
+                  </div>
+
+                  <div className="flex items-baseline justify-between gap-3 mt-1.5 flex-wrap">
+                    <div className="font-display text-[44px] sm:text-[50px] font-bold text-white tracking-tight tabular-nums leading-none">
+                      <OdometerNumber
+                        value={
+                          viewMode === 'monthly'
+                            ? formatMoney(outputs.totalMonthly2026FeeDrag, currencySymbol)
+                            : formatMoney(outputs.totalNew2026FeesPerUnit, currencySymbol)
+                        }
+                      />
+                      <span className="text-[20px] sm:text-[22px] font-medium text-white/70 ml-1">
+                        {viewMode === 'monthly' ? '/mo' : '/u'}
+                      </span>
+                    </div>
+
+                    <div className="text-right">
+                      <div className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[12px] font-bold ${
+                        outputs.totalNew2026FeesPerUnit > 0
+                          ? 'bg-rose-500/25 text-rose-100 border border-rose-400/30'
+                          : 'bg-emerald-500/25 text-emerald-100 border border-emerald-400/30'
+                      }`}>
+                        {outputs.totalNew2026FeesPerUnit > 0 ? (
+                          <>
+                            <TrendingDown className="w-3.5 h-3.5" />
+                            <span>-{outputs.marginErosionPercent.toFixed(1)}% Gross Margin Erosion</span>
+                          </>
+                        ) : (
+                          <>
+                            <ShieldCheck className="w-3.5 h-3.5" />
+                            <span>100% Surcharge Free ($0 Fee Drag)</span>
+                          </>
+                        )}
+                      </div>
+                      <div className="text-[11px] text-white/70 mt-1 font-medium">
+                        {outputs.totalMonthly2026FeeDrag > 0
+                          ? `${formatMoney(outputs.annualFeeDrag, currencySymbol)}/year cash drag`
+                          : 'Zero penalty applied'}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 4-Item KPI Metrics Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+                  <div className="bg-white/10 backdrop-blur-xs rounded-[12px] p-3 border border-white/10">
+                    <div className="text-[11px] text-white/70 font-medium truncate">Low-Inventory</div>
+                    <div className="text-[16px] font-extrabold text-white tabular-nums mt-0.5">
+                      {formatMoney(outputs.lowInventoryFeePerUnit, currencySymbol)}
+                    </div>
+                    <div className="text-[10px] text-white/60 mt-0.5 truncate">
+                      {outputs.isPenaltyExempt ? '100% Exempt' : 'Per unit penalty'}
+                    </div>
+                  </div>
+
+                  <div className="bg-white/10 backdrop-blur-xs rounded-[12px] p-3 border border-white/10">
+                    <div className="text-[11px] text-white/70 font-medium truncate">Inbound Split</div>
+                    <div className="text-[16px] font-extrabold text-white tabular-nums mt-0.5">
+                      {formatMoney(outputs.inboundPlacementFeePerUnit, currencySymbol)}
+                    </div>
+                    <div className="text-[10px] text-white/60 mt-0.5 truncate">
+                      {inboundStrategy === 'amazon_optimized' ? '$0 Optimized' : 'Inbound fee'}
+                    </div>
+                  </div>
+
+                  <div className="bg-white/10 backdrop-blur-xs rounded-[12px] p-3 border border-white/10">
+                    <div className="text-[11px] text-white/70 font-medium truncate">Total FBA Fee</div>
+                    <div className="text-[16px] font-extrabold text-white tabular-nums mt-0.5">
+                      {formatMoney(outputs.totalFbaFeesPerUnit, currencySymbol)}
+                    </div>
+                    <div className="text-[10px] text-white/60 mt-0.5 truncate">
+                      Per shipped unit
+                    </div>
+                  </div>
+
+                  <div className="bg-white/10 backdrop-blur-xs rounded-[12px] p-3 border border-white/10">
+                    <div className="text-[11px] text-white/70 font-medium truncate">Reorder Target</div>
+                    <div className="text-[16px] font-extrabold text-white tabular-nums mt-0.5">
+                      {outputs.reorderTargetUnitsToExempt}
+                    </div>
+                    <div className="text-[10px] text-white/60 mt-0.5 truncate">
+                      35d safety buffer
+                    </div>
+                  </div>
+                </div>
+
+                {/* Actionable Penalty Elimination Roadmap Card */}
+                <div className="mt-4 bg-white/10 backdrop-blur-xs rounded-[16px] p-4 border border-white/15">
+                  <div className="flex items-center gap-2 mb-2">
+                    <ShieldCheck className="w-4 h-4 text-[#56D39A]" />
+                    <span className="text-[13px] font-bold text-white">
+                      {outputs.totalMonthly2026FeeDrag > 0
+                        ? 'Penalty Elimination Roadmap'
+                        : 'Zero Penalty Status Confirmed'}
+                    </span>
+                  </div>
+
+                  {outputs.totalMonthly2026FeeDrag > 0 ? (
+                    <div className="space-y-2 text-[12px] text-white/90">
+                      <div className="flex items-start gap-2">
+                        <div className="w-4 h-4 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
+                          1
+                        </div>
+                        <p className="leading-snug">
+                          Inbound at least <strong className="text-white underline underline-offset-2">{outputs.reorderTargetUnitsToExempt} units</strong> immediately to lift supply ratio above 28 days (saves {formatMoney(outputs.monthlyLowInventoryPenalty, currencySymbol)}/mo).
+                        </p>
+                      </div>
+
+                      {inboundStrategy !== 'amazon_optimized' && (
+                        <div className="flex items-start gap-2">
+                          <div className="w-4 h-4 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
+                            2
+                          </div>
+                          <p className="leading-snug">
+                            Switch shipment split to <strong className="text-white">Amazon-Optimized (4+ locations)</strong> to waive placement fees (saves {formatMoney(outputs.monthlyInboundPlacementCost, currencySymbol)}/mo).
+                          </p>
+                        </div>
+                      )}
+
+                      <div className="flex items-start gap-2">
+                        <div className="w-4 h-4 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
+                          3
+                        </div>
+                        <p className="leading-snug">
+                          Enroll in <strong className="text-white">Amazon AWD</strong> to automatically exempt all connected ASINs from low-inventory fees.
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-[12px] text-white/90 leading-relaxed">
+                      Maintaining 28+ days of historical inventory with Amazon-Optimized split shipments completely waives all 2026 fee surcharges, saving you <strong>{formatMoney(monthlyUnitsSold * (sizeTier === 'large_bulky' ? 3.27 : 1.39), currencySymbol)}/month</strong> in avoidable logistics costs.
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {/* Bottom Action Bar: Copy Audit, CSV Export, Share */}
+              <div className="mt-6 pt-4 border-t border-white/20 flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopySummary}
+                    className="px-3.5 py-2 rounded-[10px] bg-white text-[#110E1B] text-[12px] font-bold hover:bg-[#F4F1FF] transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                  >
+                    {copiedSummary ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedSummary ? 'Copied Audit' : 'Copy Audit Summary'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleDownloadCsv}
+                    className="px-3.5 py-2 rounded-[10px] bg-white/10 hover:bg-white/20 text-white text-[12px] font-semibold transition-colors cursor-pointer flex items-center gap-1.5 border border-white/15"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download CSV</span>
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopyShareUrl}
+                  className="px-3 py-2 rounded-[10px] bg-white/10 hover:bg-white/20 text-white text-[12px] font-medium transition-colors cursor-pointer flex items-center gap-1.5 border border-white/15"
+                >
+                  {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Share2 className="w-3.5 h-3.5" />}
+                  <span>{copiedLink ? 'Link Copied' : 'Share'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Reference & Specifications Section (Clean, Non-Jumbled, High Contrast) */}
+        <section aria-label="Amazon FBA Reference & Specifications" className="w-full">
+          <div className="bg-white rounded-[20px] p-6 sm:p-8 shadow-[0_12px_40px_rgba(20,16,53,0.04)] border border-[#DCD8EC] space-y-6">
+            <div>
+              <h2 className="text-[18px] sm:text-[20px] font-bold text-[#110E1B] tracking-tight">
+                Amazon FBA 2026 Low-Inventory Fee Schedules &amp; Policies
+              </h2>
+              <p className="text-[13px] text-[#5E5B70] mt-1">
+                Official per-unit fee schedules based on historical days of supply and inbound fulfillment strategy.
+              </p>
+            </div>
+
+            {/* Official Fee Schedule Table */}
+            <div className="overflow-x-auto rounded-[14px] border border-[#DCD8EC]">
+              <table className="w-full text-left text-[12.5px]">
+                <thead className="bg-[#FAF9FD] border-b border-[#DCD8EC] text-[#110E1B] font-bold">
+                  <tr>
+                    <th className="py-3 px-4">Historical Supply Bracket</th>
+                    <th className="py-3 px-4">Small Standard (&lt;16 oz)</th>
+                    <th className="py-3 px-4">Large Standard (&lt;3 lbs)</th>
+                    <th className="py-3 px-4">Large Standard (3–20 lbs)</th>
+                    <th className="py-3 px-4">Large Bulky / Oversize</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#DCD8EC] font-medium text-[#2B273C]">
+                  <tr className="hover:bg-[#FAF9FD]/50">
+                    <td className="py-3 px-4 font-bold text-[#110E1B]">&lt; 14 Days</td>
+                    <td className="py-3 px-4 text-rose-700 font-bold">$0.89 / unit</td>
+                    <td className="py-3 px-4 text-rose-700 font-bold">$0.97 / unit</td>
+                    <td className="py-3 px-4 text-rose-700 font-bold">$0.97 / unit</td>
+                    <td className="py-3 px-4 text-rose-700 font-bold">$1.11 / unit</td>
+                  </tr>
+                  <tr className="hover:bg-[#FAF9FD]/50">
+                    <td className="py-3 px-4 font-bold text-[#110E1B]">14–20 Days</td>
+                    <td className="py-3 px-4 text-amber-700 font-semibold">$0.63 / unit</td>
+                    <td className="py-3 px-4 text-amber-700 font-semibold">$0.70 / unit</td>
+                    <td className="py-3 px-4 text-amber-700 font-semibold">$0.70 / unit</td>
+                    <td className="py-3 px-4 text-amber-700 font-semibold">$0.78 / unit</td>
+                  </tr>
+                  <tr className="hover:bg-[#FAF9FD]/50">
+                    <td className="py-3 px-4 font-bold text-[#110E1B]">21–27 Days</td>
+                    <td className="py-3 px-4 text-blue-700 font-medium">$0.32 / unit</td>
+                    <td className="py-3 px-4 text-blue-700 font-medium">$0.36 / unit</td>
+                    <td className="py-3 px-4 text-blue-700 font-medium">$0.36 / unit</td>
+                    <td className="py-3 px-4 text-blue-700 font-medium">$0.41 / unit</td>
+                  </tr>
+                  <tr className="bg-emerald-50/50 hover:bg-emerald-50">
+                    <td className="py-3 px-4 font-bold text-emerald-950">28+ Days</td>
+                    <td className="py-3 px-4 text-emerald-700 font-bold">$0.00 (Exempt)</td>
+                    <td className="py-3 px-4 text-emerald-700 font-bold">$0.00 (Exempt)</td>
+                    <td className="py-3 px-4 text-emerald-700 font-bold">$0.00 (Exempt)</td>
+                    <td className="py-3 px-4 text-emerald-700 font-bold">$0.00 (Exempt)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Inbound Placement Fee Table */}
+            <div>
+              <h3 className="text-[15px] font-bold text-[#110E1B] mb-2">
+                Inbound Placement Service Fee Schedule
+              </h3>
+              <div className="overflow-x-auto rounded-[14px] border border-[#DCD8EC]">
+                <table className="w-full text-left text-[12.5px]">
+                  <thead className="bg-[#FAF9FD] border-b border-[#DCD8EC] text-[#110E1B] font-bold">
+                    <tr>
+                      <th className="py-2.5 px-4">Placement Option</th>
+                      <th className="py-2.5 px-4">Destinations</th>
+                      <th className="py-2.5 px-4">Standard Tier Surcharge</th>
+                      <th className="py-2.5 px-4">Bulky Tier Surcharge</th>
+                      <th className="py-2.5 px-4">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#DCD8EC] font-medium text-[#2B273C]">
+                    <tr className="bg-emerald-50/40">
+                      <td className="py-2.5 px-4 font-bold text-emerald-950">Amazon-Optimized</td>
+                      <td className="py-2.5 px-4">4+ fulfillment centers</td>
+                      <td className="py-2.5 px-4 font-bold text-emerald-700">$0.00 / unit</td>
+                      <td className="py-2.5 px-4 font-bold text-emerald-700">$0.00 / unit</td>
+                      <td className="py-2.5 px-4 text-emerald-700 font-semibold">100% Free</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-4 font-bold text-[#110E1B]">Partial Split</td>
+                      <td className="py-2.5 px-4">2–3 fulfillment centers</td>
+                      <td className="py-2.5 px-4">$0.12–$0.20 / unit</td>
+                      <td className="py-2.5 px-4">$0.68 / unit</td>
+                      <td className="py-2.5 px-4 text-amber-700">Moderate Surcharge</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-4 font-bold text-[#110E1B]">Minimal Split</td>
+                      <td className="py-2.5 px-4">Single destination</td>
+                      <td className="py-2.5 px-4 text-rose-700 font-bold">$0.21–$0.42 / unit</td>
+                      <td className="py-2.5 px-4 text-rose-700 font-bold">$2.16 / unit</td>
+                      <td className="py-2.5 px-4 text-rose-700 font-semibold">Highest Fee</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* 3 Core Logistics Rules */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+              <div className="p-4 rounded-[14px] bg-[#FAF9FD] border border-[#DCD8EC] space-y-1.5">
+                <div className="text-[13px] font-bold text-[#110E1B]">The 28-Day Supply Cliff</div>
+                <p className="text-[12px] text-[#5E5B70] leading-relaxed">
+                  Amazon measures both short-term (last 30 days) and long-term (last 90 days) historical days of supply. The surcharge only triggers when <strong>both</strong> metrics fall below 28 days.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-[14px] bg-[#FAF9FD] border border-[#DCD8EC] space-y-1.5">
+                <div className="text-[13px] font-bold text-[#110E1B]">Inbound Split Routing</div>
+                <p className="text-[12px] text-[#5E5B70] leading-relaxed">
+                  Choosing single-destination shipment incurs up to $0.42/unit ($2.16 on bulky). Selecting 4+ split destinations completely waives placement fees to $0.00.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-[14px] bg-[#FAF9FD] border border-[#DCD8EC] space-y-1.5">
+                <div className="text-[13px] font-bold text-[#110E1B]">AWD Automatic Waiver</div>
+                <p className="text-[12px] text-[#5E5B70] leading-relaxed">
+                  ASINs enrolled in Amazon Warehousing &amp; Distribution (AWD) with auto-replenishment are automatically exempt from both low-inventory and placement fees.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SEO Bento Section & Recommended Rail */}
+        <BentoSeoSection route={route} currencySymbol={currencySymbol} />
+        <RecommendedToolsRail currentSlug={route.slug} />
+      </div>
+    </ToolPageTemplate>
   );
 };
