@@ -211,9 +211,9 @@ function parseCSV(text: string): { headers: string[]; rows: string[][] } {
 }
 
 const AUDIT_TAKEAWAYS = [
-  'Order-Level Forensic Audit: Marketplace monthly payouts report positive net deposits while hiding individual orders where ad CPA and take-rate exceed the customer payment.',
-  'Non-Refundable Processing Cuts: Card interchange fees and platform baseline commissions are permanently forfeited on customer returns and dispute clawbacks.',
-  'Stacked Fee Surcharges: Creator commissions, affiliate cuts, shipping label markups, and cross-border penalties regularly push effective platform take-rates past 28% of GMV.',
+  'Order-Level Forensics: Aggregate payouts conceal individual orders losing money on ad CPA.',
+  'Non-Refundable Cuts: Interchange fees and platform cuts are forfeited on customer returns.',
+  'Stacked Surcharges: Affiliate overrides and carrier label fees routinely push take-rates over 25%.',
 ];
 
 export const PayoutStatementAuditorPage: React.FC<PayoutStatementAuditorPageProps> = ({
@@ -662,12 +662,12 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
                 </button>
               </div>
 
-              {/* Drag & Drop Upload Zone (Bare Icon, No Box Background) */}
+              {/* Drag & Drop Upload Zone */}
               <div
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className="mt-5 p-6 sm:p-7 rounded-[16px] border-2 border-dashed border-[#DCD8EC] hover:border-[#6929EC] bg-[#FAF9FD] hover:bg-[#F4F1FA] transition-all cursor-pointer flex flex-col items-center justify-center text-center gap-2 group"
+                className="mt-5 p-5 rounded-[16px] border-2 border-dashed border-[#DCD8EC] hover:border-[#6929EC] bg-[#FAF9FD] hover:bg-[#F4F1FA] transition-all cursor-pointer flex flex-col items-center justify-center text-center gap-1.5 group"
               >
                 <input
                   ref={fileInputRef}
@@ -676,30 +676,20 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
                   onChange={handleFileUpload}
                   className="hidden"
                 />
-                <Upload className="w-7 h-7 text-[#6929EC] group-hover:scale-105 transition-transform" />
-                <div>
-                  <div className="font-bold text-[15px] text-[#110E1B]">
-                    Drop monthly payout CSV export here
-                  </div>
-                  <div className="text-[12px] text-[#5E5B70] mt-0.5">
-                    Supports TikTok Shop, Shopify Payments, Stripe Balance &amp; Etsy Statements
-                  </div>
+                <Upload className="w-6 h-6 text-[#6929EC] group-hover:scale-105 transition-transform" />
+                <div className="font-bold text-[14px] text-[#110E1B]">
+                  Drop payout CSV or browse
                 </div>
-                <div className="mt-1 text-[11.5px] font-mono font-semibold text-[#6929EC]">
-                  Active: {fileName} • {reconciledOrders.length} orders parsed
+                <div className="text-[11.5px] font-mono text-[#6929EC]">
+                  {fileName} • {reconciledOrders.length} orders parsed
                 </div>
               </div>
 
-              {/* Sleek Segmented Format Presets Track */}
+              {/* Format Presets Track */}
               <div className="mt-5">
-                <div className="flex items-center justify-between mb-2">
-                  <label className="block text-[13.5px] sm:text-[14px] font-bold text-[#110E1B]">
-                    Statement Format Presets
-                  </label>
-                  <span className="text-[11.5px] text-[#5E5B70] font-medium">
-                    1-click demo reconciliation
-                  </span>
-                </div>
+                <label className="block text-[13px] font-bold text-[#110E1B] mb-2">
+                  Statement Presets
+                </label>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 p-1 bg-[#F4F1FA] rounded-[12px] border border-[#DCD8EC] gap-1">
                   {[
@@ -718,7 +708,7 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
                           setPlatformPreset(preset.id as any);
                           setFileName(preset.file);
                         }}
-                        className={`h-[38px] rounded-[9px] text-[12px] font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 px-2 ${
+                        className={`h-[36px] rounded-[9px] text-[12px] font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 px-2 ${
                           active
                             ? 'bg-[#6929EC] text-white shadow-xs'
                             : 'text-[#4E4A60] hover:text-[#110E1B] hover:bg-white/60'
@@ -730,23 +720,13 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
                     );
                   })}
                 </div>
-
-                {/* Clean Contextual Status Caption */}
-                <div className="flex items-center justify-between text-[12px] px-1 pt-2 text-[#5E5B70]">
-                  <span>
-                    Referral fees, card processing &amp; creator cuts mapped automatically
-                  </span>
-                  <span className="font-semibold text-[#6929EC]">
-                    100% In-Browser V8 Execution
-                  </span>
-                </div>
               </div>
 
               {/* Optional CPA Calibration Row */}
-              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#DCD8EC]">
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-[#DCD8EC]">
                 <div>
-                  <label htmlFor="payout-cpa-override" className="block text-[13px] font-semibold text-[#110E1B] mb-1.5">
-                    Default Ad CPA Calibration ({currencySymbol})
+                  <label htmlFor="payout-cpa-override" className="block text-[12.5px] font-semibold text-[#110E1B] mb-1 truncate">
+                    Blended CPA ({currencySymbol})
                   </label>
                   <NumericInput
                     id="payout-cpa-override"
@@ -754,39 +734,27 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
                     onChange={setDefaultCpaOverride}
                     step={1.00}
                     placeholder="0.00"
-                    className="w-full h-[46px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] px-3.5 text-[15px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] outline-none transition-colors"
+                    className="w-full h-[40px] rounded-[10px] bg-[#F8F7FA] border border-[#DCD8EC] px-3 text-[14px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] outline-none transition-colors"
                   />
-                  <span className="block text-[11px] text-[#86829A] mt-1">
-                    Used when CSV lacks marketing spend column
-                  </span>
                 </div>
 
                 <div>
-                  <label htmlFor="payout-search-query" className="block text-[13px] font-semibold text-[#110E1B] mb-1.5">
-                    Filter Order by ID or Date
+                  <label htmlFor="payout-search-query" className="block text-[12.5px] font-semibold text-[#110E1B] mb-1 truncate">
+                    Search Order ID
                   </label>
                   <div className="relative">
-                    <Search className="w-4 h-4 text-[#86829A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Search className="w-3.5 h-3.5 text-[#86829A] absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       id="payout-search-query"
                       type="text"
-                      placeholder="e.g. TTS-928101 or 2026-10"
+                      placeholder="e.g. TTS-928101..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full h-[46px] rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] pl-10 pr-3.5 text-[14px] text-[#110E1B] focus:bg-white focus:border-[#6929EC] outline-none transition-colors"
+                      className="w-full h-[40px] rounded-[10px] bg-[#F8F7FA] border border-[#DCD8EC] pl-9 pr-3 text-[13px] text-[#110E1B] focus:bg-white focus:border-[#6929EC] outline-none transition-colors"
                     />
                   </div>
-                  <span className="block text-[11px] text-[#86829A] mt-1">
-                    Showing {filteredOrders.length} of {reconciledOrders.length} transactions
-                  </span>
                 </div>
               </div>
-            </div>
-
-            {/* Bottom Quick Reference */}
-            <div className="mt-5 pt-3 border-t border-[#DCD8EC] flex items-center justify-between text-[11.5px] text-[#5E5B70]">
-              <span>Zero server data transfer</span>
-              <span className="font-semibold text-[#6929EC]">Encrypted In-Memory V8 Parser</span>
             </div>
           </div>
 
@@ -815,7 +783,7 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
               {/* Hero Net Reconciled Bank Cash */}
               <div className="mt-5 pb-5 border-b border-white/20">
                 <div className="text-[13px] font-medium text-white/80">
-                  Total Reconciled Net Cash in Bank
+                  Net Cash in Bank
                 </div>
 
                 <div className="flex items-baseline justify-between gap-3 mt-1.5 flex-wrap">
@@ -825,10 +793,10 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
 
                   <div className="text-right">
                     <div className="text-[16px] font-bold text-white tabular-nums">
-                      {formatPercent(summary.netMarginPercent)} net margin
+                      {formatPercent(summary.netMarginPercent)} margin
                     </div>
                     <div className="text-[12px] text-white/75 font-medium mt-0.5">
-                      {summary.orderCount} customer transactions
+                      {summary.orderCount} transactions
                     </div>
                   </div>
                 </div>
@@ -837,17 +805,14 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
               {/* 4 Clean Metric Columns (No Nested Card Boxes) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-white/15">
                 <div>
-                  <span className="block text-[11px] text-white/70 font-medium truncate">Customer GMV</span>
+                  <span className="block text-[11px] text-white/70 font-medium truncate">Gross Sales</span>
                   <div className="text-[18px] sm:text-[19px] font-bold text-white tabular-nums mt-0.5">
                     {formatMoney(summary.totalGross, currencySymbol)}
                   </div>
-                  <span className="block text-[11px] text-white/60 mt-0.5 truncate">
-                    Gross sales
-                  </span>
                 </div>
 
                 <div>
-                  <span className="block text-[11px] text-white/70 font-medium truncate">Platform Cut</span>
+                  <span className="block text-[11px] text-white/70 font-medium truncate">Platform Fees</span>
                   <div className="text-[18px] sm:text-[19px] font-bold text-white tabular-nums mt-0.5">
                     -{formatMoney(summary.totalFees, currencySymbol)}
                   </div>
@@ -861,57 +826,41 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
                   <div className="text-[18px] sm:text-[19px] font-bold text-white tabular-nums mt-0.5">
                     -{formatMoney(summary.totalCogs + summary.totalShipping, currencySymbol)}
                   </div>
-                  <span className="block text-[11px] text-white/60 mt-0.5 truncate">
-                    Fulfillment
-                  </span>
                 </div>
 
                 <div>
-                  <span className="block text-[11px] text-white/70 font-medium truncate">Underwater Loss</span>
+                  <span className="block text-[11px] text-white/70 font-medium truncate">Underwater</span>
                   <div className="text-[18px] sm:text-[19px] font-bold text-white tabular-nums mt-0.5">
                     {summary.underwaterCount} orders
                   </div>
                   <span className="block text-[11px] text-white/60 mt-0.5 truncate">
-                    {summary.underwaterLoss > 0 ? `-${formatMoney(summary.underwaterLoss, currencySymbol)}` : '$0 loss free'}
+                    {summary.underwaterLoss > 0 ? `-${formatMoney(summary.underwaterLoss, currencySymbol)}` : '$0 loss'}
                   </span>
                 </div>
               </div>
 
               {/* Professional Ruled Rows (No Nested Card Boxes) */}
               <div className="pt-2 border-t border-white/15 divide-y divide-white/15 text-[13px]">
-                {/* Row 1: Effective Platform Take Rate */}
-                <div className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <span className="text-white/80 font-medium">Platform Fee Drag</span>
-                  <div className="flex items-center gap-2 sm:text-right">
-                    <span className="font-bold text-white tabular-nums">
-                      {formatPercent(summary.feeTakeRatePercent)} of gross sales
-                    </span>
-                    <span className="text-white/60 font-medium">
-                      (-{formatMoney(summary.totalFees, currencySymbol)})
-                    </span>
-                  </div>
-                </div>
-
-                {/* Row 2: Marketing & Ad Spend */}
-                <div className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                {/* Row 1: Marketing & Ad Spend */}
+                <div className="py-2.5 flex items-center justify-between">
                   <span className="text-white/80 font-medium">Marketing &amp; Ad Spend</span>
-                  <div className="flex items-center gap-2 sm:text-right">
+                  <div className="flex items-center gap-2 text-right">
                     <span className="font-bold text-white tabular-nums">
                       -{formatMoney(summary.totalAdSpend, currencySymbol)}
                     </span>
-                    <span className="text-white/60 font-medium">
+                    <span className="text-white/60 font-medium text-[11.5px]">
                       ({summary.totalGross > 0 ? formatPercent((summary.totalAdSpend / summary.totalGross) * 100) : '0%'} GMV)
                     </span>
                   </div>
                 </div>
 
-                {/* Row 3: Refund & Dispute Clawbacks */}
-                <div className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <span className="text-white/80 font-medium">Disputes &amp; Refund Clawbacks</span>
-                  <span className="font-bold text-white sm:text-right tabular-nums">
+                {/* Row 2: Refund & Dispute Clawbacks */}
+                <div className="py-2.5 flex items-center justify-between">
+                  <span className="text-white/80 font-medium">Disputes &amp; Refunds</span>
+                  <span className="font-bold text-white text-right tabular-nums">
                     {summary.totalRefunds > 0
                       ? `-${formatMoney(summary.totalRefunds, currencySymbol)}`
-                      : '$0.00 (Zero dispute drag)'}
+                      : '$0.00'}
                   </span>
                 </div>
               </div>
@@ -953,15 +902,10 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
 
         {/* Section B: Capital Allocation Waterfall */}
         <section className="rounded-[20px] bg-white border border-[#DCD8EC] p-5 sm:p-7 shadow-[0_12px_40px_rgba(20,16,53,0.04)] space-y-4 text-left">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#DCD8EC]">
-            <div>
-              <h3 className="text-[16px] sm:text-[18px] font-bold text-[#110E1B]">
-                Reconciled Capital Allocation Waterfall
-              </h3>
-              <p className="text-[12.5px] text-[#5E5B70] mt-0.5">
-                Where each dollar of gross customer revenue was distributed
-              </p>
-            </div>
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#DCD8EC]">
+            <h3 className="text-[16px] sm:text-[18px] font-bold text-[#110E1B]">
+              Capital Allocation Waterfall
+            </h3>
             <span className="text-[12px] font-mono text-[#86829A]">
               Gross: {formatMoney(summary.totalGross, currencySymbol)}
             </span>
@@ -1078,9 +1022,9 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
             {/* Filter Segmented Buttons */}
             <div className="inline-flex rounded-[10px] bg-[#F4F1FA] p-1 border border-[#DCD8EC] overflow-x-auto max-w-full">
               {[
-                { id: 'all', label: `All Orders (${reconciledOrders.length})` },
-                { id: 'underwater', label: `Underwater Loss (${summary.underwaterCount})` },
-                { id: 'fee_leak', label: `Fee Leak >20% (${summary.feeLeakCount})` },
+                { id: 'all', label: `All (${reconciledOrders.length})` },
+                { id: 'underwater', label: `Underwater (${summary.underwaterCount})` },
+                { id: 'fee_leak', label: `Fee Leak (${summary.feeLeakCount})` },
                 { id: 'refund', label: `Refunds (${reconciledOrders.filter((o) => o.refund > 0).length})` },
               ].map((f) => {
                 const active = filterMode === f.id;
@@ -1126,13 +1070,12 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
                   <th className="py-3 px-4 text-right">Refund</th>
                   <th className="py-3 px-4 text-right">Net Payout</th>
                   <th className="py-3 px-4 text-right">Margin</th>
-                  <th className="py-3 px-4 text-center">Audit Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#DCD8EC]">
                 {filteredOrders.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="py-10 text-center text-[#86829A] text-[13px]">
+                    <td colSpan={8} className="py-10 text-center text-[#86829A] text-[13px]">
                       No orders match the selected filter criteria.
                     </td>
                   </tr>
@@ -1176,25 +1119,6 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
                           : 'text-[#110E1B]'
                       }`}>
                         {formatPercent(order.marginPercent)}
-                      </td>
-                      <td className="py-3 px-4 text-center">
-                        {order.status === 'underwater' ? (
-                          <span className="inline-block px-2 py-0.5 rounded-[6px] text-[11px] font-mono font-bold bg-rose-50 text-rose-800 border border-rose-200">
-                            Loss ({formatCurrency(order.net, currencySymbol)})
-                          </span>
-                        ) : order.status === 'fee_leak' ? (
-                          <span className="inline-block px-2 py-0.5 rounded-[6px] text-[11px] font-mono font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                            Take-Rate &gt;20%
-                          </span>
-                        ) : order.status === 'refund' ? (
-                          <span className="inline-block px-2 py-0.5 rounded-[6px] text-[11px] font-mono font-bold bg-purple-50 text-purple-800 border border-purple-200">
-                            Clawback
-                          </span>
-                        ) : (
-                          <span className="inline-block px-2 py-0.5 rounded-[6px] text-[11px] font-mono font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                            Profitable ✓
-                          </span>
-                        )}
                       </td>
                     </tr>
                   ))
