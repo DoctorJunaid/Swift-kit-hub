@@ -143,13 +143,13 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
 
             {/* Mode Toggle (Segmented Control matching Home) */}
             {showModeToggle && Boolean(onModeChange) && (
-              <div className={`hidden sm:inline-flex p-1 rounded-full border text-xs font-medium gap-1 ${
+              <div className={`hidden sm:inline-flex p-1 rounded-[10px] border text-xs font-medium gap-1 ${
                 isDark ? 'bg-white/10 border-white/10 text-white' : 'bg-white border-[#110E1B]/[0.08] shadow-xs'
               }`}>
                 <button
                   type="button"
                   onClick={() => onModeChange?.('unit-order')}
-                  className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
+                  className={`px-3 py-1 rounded-[7px] transition-colors cursor-pointer ${
                     mode === 'unit-order'
                       ? 'bg-[#6929EC] text-white shadow-2xs font-semibold'
                       : 'text-[#5E5B70] hover:text-[#110E1B]'
@@ -160,7 +160,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
                 <button
                   type="button"
                   onClick={() => onModeChange?.('total-campaign')}
-                  className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
+                  className={`px-3 py-1 rounded-[7px] transition-colors cursor-pointer ${
                     mode === 'total-campaign'
                       ? 'bg-[#6929EC] text-white shadow-2xs font-semibold'
                       : 'text-[#5E5B70] hover:text-[#110E1B]'
@@ -176,7 +176,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <button
                 type="button"
                 onClick={onReset}
-                className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full shadow-2xs transition-colors cursor-pointer border bg-white text-[#3F3B52] border-[#110E1B]/[0.08] hover:bg-[#F7F5FC] hover:text-[#110E1B]"
+                className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-[8px] shadow-2xs transition-colors cursor-pointer border bg-white text-[#3F3B52] border-[#110E1B]/[0.08] hover:bg-[#F7F5FC] hover:text-[#110E1B]"
                 title="Reset to defaults"
               >
                 <RotateCcw className="w-3.5 h-3.5 text-[#86829A]" />
@@ -186,7 +186,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <button
                 type="button"
                 onClick={onShare}
-                className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full shadow-2xs transition-colors cursor-pointer border bg-white text-[#3F3B52] border-[#110E1B]/[0.08] hover:bg-[#F7F5FC] hover:text-[#110E1B]"
+                className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-[8px] shadow-2xs transition-colors cursor-pointer border bg-white text-[#3F3B52] border-[#110E1B]/[0.08] hover:bg-[#F7F5FC] hover:text-[#110E1B]"
                 title="Copy shareable scenario link"
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5 text-[#86829A]" />}
@@ -196,7 +196,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full shadow-2xs transition-colors cursor-pointer border bg-white text-[#3F3B52] border-[#110E1B]/[0.08] hover:bg-[#F7F5FC] hover:text-[#110E1B]"
+                className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-[8px] shadow-2xs transition-colors cursor-pointer border bg-white text-[#3F3B52] border-[#110E1B]/[0.08] hover:bg-[#F7F5FC] hover:text-[#110E1B]"
                 title="Print or Save PDF Report"
               >
                 <Printer className="w-3.5 h-3.5 text-[#86829A]" />
@@ -206,7 +206,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               <button
                 type="button"
                 onClick={() => setIsEmbedOpen(true)}
-                className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full shadow-2xs transition-colors cursor-pointer border bg-white text-[#3F3B52] border-[#110E1B]/[0.08] hover:bg-[#F7F5FC] hover:text-[#110E1B]"
+                className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-[8px] shadow-2xs transition-colors cursor-pointer border bg-white text-[#3F3B52] border-[#110E1B]/[0.08] hover:bg-[#F7F5FC] hover:text-[#110E1B]"
                 title="Embed calculator widget on your blog or website"
               >
                 <Code2 className="w-3.5 h-3.5 text-[#86829A]" />
@@ -279,11 +279,11 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
 
         {/* Mobile Full-Width Segmented Mode Switcher */}
         {showModeToggle && Boolean(onModeChange) && (
-          <div className="sm:hidden w-full p-1 rounded-full bg-white border border-[#110E1B]/[0.08] flex text-xs font-medium gap-1 shadow-xs">
+          <div className="sm:hidden w-full p-1 rounded-[10px] bg-white border border-[#110E1B]/[0.08] flex text-xs font-medium gap-1 shadow-xs">
             <button
               type="button"
               onClick={() => onModeChange?.('unit-order')}
-              className={`flex-1 py-1.5 rounded-full transition-colors cursor-pointer text-center ${
+              className={`flex-1 py-1.5 rounded-[7px] transition-colors cursor-pointer text-center ${
                 mode === 'unit-order'
                   ? 'bg-[#6929EC] text-white font-semibold shadow-2xs'
                   : 'text-[#5E5B70]'
@@ -294,7 +294,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
             <button
               type="button"
               onClick={() => onModeChange?.('total-campaign')}
-              className={`flex-1 py-1.5 rounded-full transition-colors cursor-pointer text-center ${
+              className={`flex-1 py-1.5 rounded-[7px] transition-colors cursor-pointer text-center ${
                 mode === 'total-campaign'
                   ? 'bg-[#6929EC] text-white font-semibold shadow-2xs'
                   : 'text-[#5E5B70]'

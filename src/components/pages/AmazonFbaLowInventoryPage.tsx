@@ -872,93 +872,89 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                   </div>
                 </div>
 
-                {/* 4-Item KPI Metrics Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
-                  <div className="bg-white/10 backdrop-blur-xs rounded-[12px] p-3 border border-white/10">
-                    <div className="text-[11px] text-white/70 font-medium truncate">Low-Inventory</div>
-                    <div className="text-[16px] font-extrabold text-white tabular-nums mt-0.5">
+                {/* 4 Clean Metric Columns (No Nested Card Boxes) */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-white/15">
+                  <div>
+                    <span className="block text-[11px] text-white/70 font-medium truncate">Low-Inventory</span>
+                    <div className="text-[18px] sm:text-[19px] font-bold text-white tabular-nums mt-0.5">
                       {formatMoney(outputs.lowInventoryFeePerUnit, currencySymbol)}
                     </div>
-                    <div className="text-[10px] text-white/60 mt-0.5 truncate">
+                    <span className="block text-[11px] text-white/60 mt-0.5 truncate">
                       {outputs.isPenaltyExempt ? '$0 Exempt' : 'Per unit penalty'}
-                    </div>
+                    </span>
                   </div>
 
-                  <div className="bg-white/10 backdrop-blur-xs rounded-[12px] p-3 border border-white/10">
-                    <div className="text-[11px] text-white/70 font-medium truncate">Inbound Split</div>
-                    <div className="text-[16px] font-extrabold text-white tabular-nums mt-0.5">
+                  <div>
+                    <span className="block text-[11px] text-white/70 font-medium truncate">Inbound Split</span>
+                    <div className="text-[18px] sm:text-[19px] font-bold text-white tabular-nums mt-0.5">
                       {formatMoney(outputs.inboundPlacementFeePerUnit, currencySymbol)}
                     </div>
-                    <div className="text-[10px] text-white/60 mt-0.5 truncate">
+                    <span className="block text-[11px] text-white/60 mt-0.5 truncate">
                       {inboundStrategy === 'amazon_optimized' ? '$0 Waived' : 'Placement fee'}
-                    </div>
+                    </span>
                   </div>
 
-                  <div className="bg-white/10 backdrop-blur-xs rounded-[12px] p-3 border border-white/10">
-                    <div className="text-[11px] text-white/70 font-medium truncate">Base Pick &amp; Pack</div>
-                    <div className="text-[16px] font-extrabold text-white tabular-nums mt-0.5">
+                  <div>
+                    <span className="block text-[11px] text-white/70 font-medium truncate">Base Pick &amp; Pack</span>
+                    <div className="text-[18px] sm:text-[19px] font-bold text-white tabular-nums mt-0.5">
                       {formatMoney(standardFbaFee, currencySymbol)}
                     </div>
-                    <div className="text-[10px] text-white/60 mt-0.5 truncate">
+                    <span className="block text-[11px] text-white/60 mt-0.5 truncate">
                       Standard FBA
-                    </div>
+                    </span>
                   </div>
 
-                  <div className="bg-white/10 backdrop-blur-xs rounded-[12px] p-3 border border-white/10">
-                    <div className="text-[11px] text-white/70 font-medium truncate">Total FBA Fee</div>
-                    <div className="text-[16px] font-extrabold text-white tabular-nums mt-0.5">
+                  <div>
+                    <span className="block text-[11px] text-white/70 font-medium truncate">Total FBA Fee</span>
+                    <div className="text-[18px] sm:text-[19px] font-bold text-white tabular-nums mt-0.5">
                       {formatMoney(outputs.totalFbaFeesPerUnit, currencySymbol)}
                     </div>
-                    <div className="text-[10px] text-white/60 mt-0.5 truncate">
+                    <span className="block text-[11px] text-white/60 mt-0.5 truncate">
                       Per shipped unit
-                    </div>
+                    </span>
                   </div>
                 </div>
 
-                {/* Spacious Action Cards (High Impact, Less Text) */}
-                <div className="mt-5 space-y-2.5">
+                {/* Clean Advisory Actions (No Nested Card Boxes) */}
+                <div className="mt-5 pt-3 border-t border-white/15 space-y-2">
                   <div className="flex items-center justify-between text-[12px] font-bold text-white/90">
                     <span className="flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-[#56D39A]" />
+                      <ShieldCheck className="w-4 h-4 text-white" />
                       {outputs.totalMonthly2026FeeDrag > 0
                         ? 'Ways to Eliminate Surcharges'
                         : 'Surcharge-Exempt Status Confirmed'}
                     </span>
                     {outputs.totalMonthly2026FeeDrag > 0 && (
-                      <span className="text-[11px] text-emerald-300 font-semibold">
+                      <span className="text-[11.5px] text-white/80 font-medium">
                         Saves up to {formatMoney(outputs.totalMonthly2026FeeDrag, currencySymbol)}/mo
                       </span>
                     )}
                   </div>
 
                   {outputs.totalMonthly2026FeeDrag > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="divide-y divide-white/15 text-[13px] pt-1">
                       {/* Action 1: Reorder Buffer */}
-                      <div className="bg-white/10 backdrop-blur-xs rounded-[14px] p-3.5 border border-white/12 flex flex-col justify-between">
+                      <div className="py-2.5 flex items-center justify-between">
                         <div>
-                          <div className="text-[11.5px] text-white/70 font-medium">
-                            Reorder Target (Buffer)
-                          </div>
-                          <div className="text-[17px] font-bold text-white tabular-nums mt-0.5">
-                            +{outputs.reorderTargetUnitsToExempt} units
-                          </div>
+                          <div className="text-[11px] text-white/70 font-medium">Reorder Target (Buffer)</div>
+                          <div className="font-bold text-white tabular-nums">+{outputs.reorderTargetUnitsToExempt} units</div>
                         </div>
-                        <div className="text-[11px] text-emerald-300 font-medium mt-2 pt-1.5 border-t border-white/10">
+                        <div className="text-[11.5px] text-white/80 font-medium text-right">
                           Lifts supply &gt;28d • Saves {formatMoney(outputs.monthlyLowInventoryPenalty, currencySymbol)}/mo
                         </div>
                       </div>
 
                       {/* Action 2: Placement Split or AWD */}
-                      <div className="bg-white/10 backdrop-blur-xs rounded-[14px] p-3.5 border border-white/12 flex flex-col justify-between">
+                      <div className="py-2.5 flex items-center justify-between">
                         <div>
-                          <div className="text-[11.5px] text-white/70 font-medium">
+                          <div className="text-[11px] text-white/70 font-medium">
                             {inboundStrategy !== 'amazon_optimized' ? 'Optimized Inbound' : 'Amazon AWD Waiver'}
                           </div>
-                          <div className="text-[17px] font-bold text-white tabular-nums mt-0.5">
+                          <div className="font-bold text-white tabular-nums">
                             {inboundStrategy !== 'amazon_optimized' ? '4+ Split Locations' : 'Auto-Replenish'}
                           </div>
                         </div>
-                        <div className="text-[11px] text-emerald-300 font-medium mt-2 pt-1.5 border-t border-white/10">
+                        <div className="text-[11.5px] text-white/80 font-medium text-right">
                           {inboundStrategy !== 'amazon_optimized'
                             ? `Waives placement • Saves ${formatMoney(outputs.monthlyInboundPlacementCost, currencySymbol)}/mo`
                             : 'Exempts all connected SKUs from penalties'}
@@ -966,15 +962,13 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                       </div>
                     </div>
                   ) : (
-                    <div className="bg-white/10 backdrop-blur-xs rounded-[14px] p-4 border border-white/12 flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
-                        <ShieldCheck className="w-5 h-5" />
-                      </div>
+                    <div className="pt-2 flex items-start gap-2.5">
+                      <ShieldCheck className="w-5 h-5 text-white shrink-0 mt-0.5" />
                       <div>
-                        <div className="text-[14px] font-bold text-white">
+                        <div className="text-[13.5px] font-bold text-white">
                           Zero Surcharge Status Maintained
                         </div>
-                        <div className="text-[11.5px] text-white/80 mt-0.5 leading-relaxed">
+                        <div className="text-[12px] text-white/80 mt-0.5 leading-relaxed">
                           28+ days of inventory and optimized splits save you <strong>{formatMoney(monthlyUnitsSold * (sizeTier === 'large_bulky' ? 3.27 : 1.39), currencySymbol)}/mo</strong> in avoidable Amazon fees.
                         </div>
                       </div>
@@ -991,7 +985,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                     onClick={handleCopySummary}
                     className="px-3.5 py-2 rounded-[10px] bg-white text-[#110E1B] text-[12px] font-bold hover:bg-[#F4F1FF] transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
                   >
-                    {copiedSummary ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedSummary ? <Check className="w-3.5 h-3.5 text-[#110E1B]" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedSummary ? 'Copied Audit' : 'Copy Audit Summary'}</span>
                   </button>
 
@@ -1010,7 +1004,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                   onClick={handleCopyShareUrl}
                   className="px-3 py-2 rounded-[10px] bg-white/10 hover:bg-white/20 text-white text-[12px] font-medium transition-colors cursor-pointer flex items-center gap-1.5 border border-white/15"
                 >
-                  {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Share2 className="w-3.5 h-3.5" />}
+                  {copiedLink ? <Check className="w-3.5 h-3.5 text-white" /> : <Share2 className="w-3.5 h-3.5" />}
                   <span>{copiedLink ? 'Link Copied' : 'Share'}</span>
                 </button>
               </div>
@@ -1118,25 +1112,25 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
               </div>
             </div>
 
-            {/* 3 Core Logistics Rules */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-              <div className="p-4 rounded-[14px] bg-[#FAF9FD] border border-[#DCD8EC] space-y-1.5">
-                <div className="text-[13px] font-bold text-[#110E1B]">The 28-Day Supply Cliff</div>
-                <p className="text-[12px] text-[#5E5B70] leading-relaxed">
+            {/* 3 Core Logistics Rules (Clean Editorial Columns, No Nested Card Boxes) */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-[#DCD8EC]">
+              <div className="space-y-1.5">
+                <div className="text-[14px] font-bold text-[#110E1B]">The 28-Day Supply Cliff</div>
+                <p className="text-[12.5px] text-[#5E5B70] leading-relaxed">
                   Amazon measures both short-term (last 30 days) and long-term (last 90 days) historical days of supply. The surcharge only triggers when <strong>both</strong> metrics fall below 28 days.
                 </p>
               </div>
 
-              <div className="p-4 rounded-[14px] bg-[#FAF9FD] border border-[#DCD8EC] space-y-1.5">
-                <div className="text-[13px] font-bold text-[#110E1B]">Inbound Split Routing</div>
-                <p className="text-[12px] text-[#5E5B70] leading-relaxed">
+              <div className="space-y-1.5 md:border-l md:border-[#DCD8EC] md:pl-6">
+                <div className="text-[14px] font-bold text-[#110E1B]">Inbound Split Routing</div>
+                <p className="text-[12.5px] text-[#5E5B70] leading-relaxed">
                   Choosing single-destination shipment incurs up to $0.42/unit ($2.16 on bulky). Selecting 4+ split destinations completely waives placement fees to $0.00.
                 </p>
               </div>
 
-              <div className="p-4 rounded-[14px] bg-[#FAF9FD] border border-[#DCD8EC] space-y-1.5">
-                <div className="text-[13px] font-bold text-[#110E1B]">AWD Automatic Waiver</div>
-                <p className="text-[12px] text-[#5E5B70] leading-relaxed">
+              <div className="space-y-1.5 md:border-l md:border-[#DCD8EC] md:pl-6">
+                <div className="text-[14px] font-bold text-[#110E1B]">AWD Automatic Waiver</div>
+                <p className="text-[12.5px] text-[#5E5B70] leading-relaxed">
                   ASINs enrolled in Amazon Warehousing &amp; Distribution (AWD) with auto-replenishment are automatically exempt from both low-inventory and placement fees.
                 </p>
               </div>

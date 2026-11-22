@@ -1011,125 +1011,103 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
 
                 {/* Hero Total Landed Cost */}
                 <div>
-                  <span className="block text-[12px] font-medium text-white/80">
+                  <span className="block text-[12px] font-medium text-white/80 uppercase tracking-wider">
                     Total Landed Cost / Unit
                   </span>
                   <div className="flex items-baseline gap-2 mt-1 flex-wrap">
-                    <div className="font-display text-[38px] sm:text-[46px] font-bold text-white tabular-nums tracking-tight leading-none">
+                    <div className="font-display text-[40px] sm:text-[48px] font-bold text-white tabular-nums tracking-tight leading-none">
                       <OdometerNumber value={formatMoney(post2026AirLandedCost, currencySymbol)} />
                     </div>
-                    <span className="text-[16px] font-medium text-white/80">/unit</span>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11.5px] font-bold bg-white/20 text-white border border-white/30 backdrop-blur-xs">
+                    <span className="text-[17px] font-medium text-white/80">/unit</span>
+                  </div>
+                  <div className="text-[12.5px] font-medium text-white/80 mt-1.5 flex items-center gap-2 flex-wrap">
+                    <span className="font-bold text-white tabular-nums">
                       +{formatCurrency(landedCostIncreaseDollar, currencySymbol)} (+{formatPercent(landedCostIncreasePercent)})
                     </span>
+                    <span className="text-white/60">•</span>
+                    <span>Pre-2026 baseline was {formatCurrency(pre2026DutyFreeLandedCost, currencySymbol)}</span>
                   </div>
-                  <p className="text-[11.5px] text-white/70 mt-1.5">
-                    Pre-2026 baseline was {formatCurrency(pre2026DutyFreeLandedCost, currencySymbol)} under duty-free de minimis.
-                  </p>
                 </div>
 
-                {/* 4 Clean Glass Metric Tiles */}
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div className="bg-white/10 rounded-[14px] p-3 border border-white/10 backdrop-blur-xs">
-                    <span className="block text-[11px] text-white/75 font-medium">Tariffs &amp; Duties</span>
-                    <div className="text-[18px] sm:text-[20px] font-bold text-white tabular-nums mt-0.5">
+                {/* 4 Clean Metric Columns (No Nested Card Boxes) */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-white/15">
+                  <div>
+                    <span className="block text-[11px] text-white/70 font-medium">Tariffs &amp; Duties</span>
+                    <div className="text-[18px] sm:text-[19px] font-bold text-white tabular-nums mt-0.5">
                       {formatCurrency(totalTariffDollar, currencySymbol)}
                     </div>
-                    <span className="block text-[10.5px] text-white/70 mt-0.5">
+                    <span className="block text-[11px] text-white/60 mt-0.5">
                       {formatPercent(totalTariffRatePercent)} on COGS
                     </span>
                   </div>
 
-                  <div className="bg-white/10 rounded-[14px] p-3 border border-white/10 backdrop-blur-xs">
-                    <span className="block text-[11px] text-white/75 font-medium">CBP Entry Fee</span>
-                    <div className="text-[18px] sm:text-[20px] font-bold text-white tabular-nums mt-0.5">
+                  <div>
+                    <span className="block text-[11px] text-white/70 font-medium">CBP Entry Fee</span>
+                    <div className="text-[18px] sm:text-[19px] font-bold text-white tabular-nums mt-0.5">
                       {formatCurrency(effectiveEntryFee, currencySymbol)}
                     </div>
-                    <span className="block text-[10.5px] text-white/70 mt-0.5">
-                      {entryFeeMode === 'informal' ? 'Postal clearance' : 'Commercial MPF'}
+                    <span className="block text-[11px] text-white/60 mt-0.5">
+                      {entryFeeMode === 'informal' ? 'Postal ($2.77)' : 'Commercial MPF'}
                     </span>
                   </div>
 
-                  <div className="bg-white/10 rounded-[14px] p-3 border border-white/10 backdrop-blur-xs">
-                    <span className="block text-[11px] text-white/75 font-medium">2026 Net Profit</span>
-                    <div className="text-[18px] sm:text-[20px] font-bold text-white tabular-nums mt-0.5">
+                  <div>
+                    <span className="block text-[11px] text-white/70 font-medium">2026 Net Profit</span>
+                    <div className="text-[18px] sm:text-[19px] font-bold text-white tabular-nums mt-0.5">
                       {formatCurrency(newNetProfit, currencySymbol)}
                     </div>
-                    <span className="block text-[10.5px] text-white/70 mt-0.5">
+                    <span className="block text-[11px] text-white/60 mt-0.5">
                       {formatPercent(newNetMarginPercent)} net margin
                     </span>
                   </div>
 
-                  <div className="bg-white/10 rounded-[14px] p-3 border border-white/10 backdrop-blur-xs">
-                    <span className="block text-[11px] text-white/75 font-medium">Target MSRP</span>
-                    <div className="text-[18px] sm:text-[20px] font-bold text-white tabular-nums mt-0.5">
+                  <div>
+                    <span className="block text-[11px] text-white/70 font-medium">Target MSRP</span>
+                    <div className="text-[18px] sm:text-[19px] font-bold text-white tabular-nums mt-0.5">
                       {formatCurrency(requiredRetailPrice, currencySymbol)}
                     </div>
-                    <span className="block text-[10.5px] text-white/70 mt-0.5 truncate">
-                      +{formatCurrency(requiredPriceHikeDollar, currencySymbol)} price hike
+                    <span className="block text-[11px] text-white/60 mt-0.5 truncate">
+                      +{formatCurrency(requiredPriceHikeDollar, currencySymbol)} hike
                     </span>
                   </div>
                 </div>
 
-                {/* Minimalist Side-by-Side Margin Impact */}
-                <div className="bg-white/10 rounded-[14px] p-3.5 border border-white/15">
-                  <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-white/80 font-bold mb-2">
-                    <span>Margin Preservation</span>
-                    <span>Erosion: -{formatPercent(marginErosionPercent)} pts</span>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2 text-center">
-                    <div className="p-2.5 rounded-[10px] bg-white/10 border border-white/10">
-                      <span className="block text-[10px] text-white/70 font-semibold uppercase">Pre-2026</span>
-                      <span className="text-[16px] font-extrabold text-white tabular-nums">
-                        {formatPercent(oldNetMarginPercent)}
+                {/* Professional Ruled Rows (No Nested Card Boxes) */}
+                <div className="pt-2 border-t border-white/15 divide-y divide-white/15 text-[13px]">
+                  {/* Row 1: Margin Preservation */}
+                  <div className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <span className="text-white/80 font-medium">Margin Retention</span>
+                    <div className="flex items-center gap-2 sm:text-right">
+                      <span className="font-bold text-white tabular-nums">
+                        {formatPercent(oldNetMarginPercent)}% → {formatPercent(newNetMarginPercent)}%
                       </span>
-                      <span className="block text-[10px] text-white/70 mt-0.5">
-                        {formatCurrency(oldNetProfit, currencySymbol)} profit
-                      </span>
-                    </div>
-
-                    <div className="p-2.5 rounded-[10px] bg-white/15 border border-white/20">
-                      <span className="block text-[10px] text-white/80 font-semibold uppercase">2026 Post-Tariff</span>
-                      <span className="text-[16px] font-extrabold text-white tabular-nums">
-                        {formatPercent(newNetMarginPercent)}
-                      </span>
-                      <span className="block text-[10px] text-white/80 mt-0.5">
-                        {formatCurrency(newNetProfit, currencySymbol)} profit
+                      <span className="text-white/60 font-medium">
+                        (-{formatPercent(marginErosionPercent)} pts)
                       </span>
                     </div>
                   </div>
 
-                  <div className="mt-2 text-center text-[11.5px] text-white/90 font-medium">
-                    Raise price to <strong>{formatCurrency(requiredRetailPrice, currencySymbol)}</strong> to maintain {formatPercent(oldNetMarginPercent)} margin.
-                  </div>
-                </div>
-
-                {/* Minimalist Fulfillment Arbitrage: Air vs Ocean 3PL */}
-                <div className="bg-white/10 rounded-[14px] p-3.5 border border-white/15">
-                  <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-white/80 font-bold mb-2">
-                    <div className="flex items-center gap-1.5">
-                      <Layers className="w-3.5 h-3.5" />
-                      <span>Fulfillment Arbitrage</span>
-                    </div>
-                    <span>{oceanSavingsPerUnit > 0 ? 'US 3PL Ocean Optimal' : 'Direct Air Optimal'}</span>
+                  {/* Row 2: Price Hike Advisory */}
+                  <div className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <span className="text-white/80 font-medium">Price Preservation Target</span>
+                    <span className="font-bold text-white sm:text-right">
+                      Raise MSRP to {formatCurrency(requiredRetailPrice, currencySymbol)} (+{formatCurrency(requiredPriceHikeDollar, currencySymbol)})
+                    </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-[12px]">
-                    <div className="p-2 rounded-[8px] bg-white/10 flex items-center justify-between font-bold">
-                      <span className="text-white/80">Direct Air</span>
-                      <span>{formatCurrency(post2026AirLandedCost, currencySymbol)}</span>
+                  {/* Row 3: Fulfillment Arbitrage */}
+                  <div className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <span className="text-white/80 font-medium">Direct Air vs US 3PL Ocean</span>
+                    <div className="flex items-center gap-2 sm:text-right">
+                      <span className="font-bold text-white tabular-nums">
+                        {formatCurrency(post2026AirLandedCost, currencySymbol)} vs {formatCurrency(bulkTotalLandedCost, currencySymbol)}
+                      </span>
+                      <span className="text-white/80 font-medium">
+                        {oceanSavingsPerUnit > 0
+                          ? `(Saves ${formatMoney(oceanSavingsPerUnit, currencySymbol)}/u)`
+                          : '(Air optimal)'}
+                      </span>
                     </div>
-                    <div className="p-2 rounded-[8px] bg-white/20 flex items-center justify-between font-bold">
-                      <span className="text-white/90">US 3PL Ocean</span>
-                      <span>{formatCurrency(bulkTotalLandedCost, currencySymbol)}</span>
-                    </div>
-                  </div>
-
-                  <div className="mt-2 text-[11.5px] text-white/90 font-medium text-center">
-                    {oceanSavingsPerUnit > 0
-                      ? `Consolidating ocean freight saves ${formatMoney(oceanSavingsPerUnit, currencySymbol)}/unit.`
-                      : 'Direct air parcel freight remains optimal for single shipments.'}
                   </div>
                 </div>
               </div>

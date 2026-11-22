@@ -29,13 +29,11 @@ export const GuideAccordion: React.FC<GuideAccordionProps> = ({
 
   return (
     <section className="w-full rounded-[20px] bg-white border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] overflow-hidden text-left">
-      {/* Header & TL;DR Box (Always Visible) */}
+      {/* Header & Takeaways */}
       <div className="p-5 sm:p-7 pb-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#DCD8EC]">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-[10px] bg-[#F4F1FA] text-[#6929EC] border border-[#DCD8EC] flex items-center justify-center shrink-0">
-              <BookOpen className="w-4 h-4" />
-            </div>
+          <div className="flex items-center gap-3">
+            <BookOpen className="w-5 h-5 text-[#6929EC] shrink-0" />
             <div>
               <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#86829A] block">
                 COMPREHENSIVE OPERATOR GUIDE &amp; METHODOLOGY
@@ -49,7 +47,7 @@ export const GuideAccordion: React.FC<GuideAccordionProps> = ({
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#6929EC] hover:bg-[#5B1FD6] text-white font-mono text-xs font-bold transition-all cursor-pointer self-start sm:self-auto shrink-0 shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-[#6929EC] hover:bg-[#5B1FD6] text-white font-mono text-xs font-bold transition-all cursor-pointer self-start sm:self-auto shrink-0 shadow-xs"
             aria-expanded={isOpen}
           >
             <span>{isOpen ? 'Collapse Guide' : 'Read Full Editorial Guide'}</span>
@@ -57,17 +55,16 @@ export const GuideAccordion: React.FC<GuideAccordionProps> = ({
           </button>
         </div>
 
-        {/* TL;DR 3-Bullet Takeaway Box (Rendered only when relevant takeaways are provided) */}
+        {/* Clean Linear Takeaways (No Nested Card Box) */}
         {tldrPoints && tldrPoints.length > 0 && (
-          <div className="mt-4 p-4 rounded-[14px] bg-[#F8F7FA] border border-[#DCD8EC] space-y-2">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#110E1B] flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#6929EC]" />
-              <span>TL;DR EXECUTIVE TAKEAWAYS</span>
-            </div>
-            <ul className="space-y-1.5 text-xs text-[#5E5B70] leading-relaxed">
+          <div className="mt-4 pt-4 border-t border-[#DCD8EC]">
+            <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#110E1B] block mb-2.5">
+              Key Editorial Takeaways
+            </span>
+            <ul className="space-y-2 text-[13px] text-[#5E5B70] leading-relaxed">
               {tldrPoints.map((pt, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#6929EC] shrink-0 mt-0.5" />
+                <li key={i} className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#6929EC] shrink-0 mt-0.5" />
                   <span>{pt}</span>
                 </li>
               ))}

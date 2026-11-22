@@ -8,64 +8,6 @@ export interface RecommendedToolsRailProps {
   toolSlugs?: string[];
 }
 
-// 6 Friendly Pastel Themes matching the reference card design system
-const SIBLING_PASTELS = [
-  {
-    cardBg: 'bg-[#FEFCE8]',
-    border: 'border-[#FEF08A]',
-    hoverBorder: 'hover:border-[#FDE047]',
-    tagBg: 'bg-white/80 text-[#854D0E] border border-[#FEF08A]',
-    titleColor: 'text-[#713F12]',
-    descColor: 'text-[#854D0E]/80',
-    btnBg: 'bg-white/90 text-[#713F12] border border-[#FEF08A] hover:bg-white',
-  },
-  {
-    cardBg: 'bg-[#FFF7ED]',
-    border: 'border-[#FED7AA]',
-    hoverBorder: 'hover:border-[#FDBA74]',
-    tagBg: 'bg-white/80 text-[#9A3412] border border-[#FED7AA]',
-    titleColor: 'text-[#7C2D12]',
-    descColor: 'text-[#9A3412]/80',
-    btnBg: 'bg-white/90 text-[#7C2D12] border border-[#FED7AA] hover:bg-white',
-  },
-  {
-    cardBg: 'bg-[#FFF1F2]',
-    border: 'border-[#FECDD3]',
-    hoverBorder: 'hover:border-[#FDA4AF]',
-    tagBg: 'bg-white/80 text-[#9F1239] border border-[#FECDD3]',
-    titleColor: 'text-[#881337]',
-    descColor: 'text-[#9F1239]/80',
-    btnBg: 'bg-white/90 text-[#881337] border border-[#FECDD3] hover:bg-white',
-  },
-  {
-    cardBg: 'bg-[#F0F9FF]',
-    border: 'border-[#BAE6FD]',
-    hoverBorder: 'hover:border-[#7DD3FC]',
-    tagBg: 'bg-white/80 text-[#075985] border border-[#BAE6FD]',
-    titleColor: 'text-[#0C4A6E]',
-    descColor: 'text-[#075985]/80',
-    btnBg: 'bg-white/90 text-[#0C4A6E] border border-[#BAE6FD] hover:bg-white',
-  },
-  {
-    cardBg: 'bg-[#F5F3FF]',
-    border: 'border-[#DDD6FE]',
-    hoverBorder: 'hover:border-[#C4B5FD]',
-    tagBg: 'bg-white/80 text-[#5B21B6] border border-[#DDD6FE]',
-    titleColor: 'text-[#4C1D95]',
-    descColor: 'text-[#5B21B6]/80',
-    btnBg: 'bg-white/90 text-[#4C1D95] border border-[#DDD6FE] hover:bg-white',
-  },
-  {
-    cardBg: 'bg-[#F0FDF4]',
-    border: 'border-[#BBF7D0]',
-    hoverBorder: 'hover:border-[#86EFAC]',
-    tagBg: 'bg-white/80 text-[#166534] border border-[#BBF7D0]',
-    titleColor: 'text-[#14532D]',
-    descColor: 'text-[#166534]/80',
-    btnBg: 'bg-white/90 text-[#14532D] border border-[#BBF7D0] hover:bg-white',
-  },
-];
-
 export const RecommendedToolsRail: React.FC<RecommendedToolsRailProps> = ({
   currentSlug: propSlug,
   currentToolSlug,

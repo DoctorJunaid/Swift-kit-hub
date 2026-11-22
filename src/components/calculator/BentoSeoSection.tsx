@@ -47,7 +47,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
     return (
       <div className="w-full mt-10 pt-8 border-t border-[#110E1B]/[0.08] space-y-6 text-left">
         {badge && (
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F1FF] text-[#6929EC] font-mono text-[11px] font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-[#F4F1FF] text-[#6929EC] font-mono text-[11px] font-bold uppercase tracking-wider">
             {badge}
           </div>
         )}
@@ -70,7 +70,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
             >
               <div>
                 {(card.tag || card.badge) && (
-                  <span className="inline-flex px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold uppercase tracking-wider mb-2.5 bg-[#F4F1FF] text-[#6929EC]">
+                  <span className="inline-flex px-2 py-0.5 rounded-[6px] font-mono text-[10px] font-semibold uppercase tracking-wider mb-2.5 bg-[#F4F1FF] text-[#6929EC]">
                     {card.tag || card.badge}
                   </span>
                 )}
@@ -311,7 +311,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
                 <a
                   key={tool.slug}
                   href={tool.path}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[#F4F1FF] text-[#110E1B] hover:text-[#6929EC] border border-[#110E1B]/[0.08] text-xs transition-colors shadow-2xs font-medium"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-white hover:bg-[#F4F1FF] text-[#110E1B] hover:text-[#6929EC] border border-[#110E1B]/[0.08] text-xs transition-colors shadow-2xs font-medium"
                 >
                   <span>{tool.name}</span>
                   <ArrowRight className="w-3 h-3 text-[#86829A]" />
