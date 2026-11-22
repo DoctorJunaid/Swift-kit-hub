@@ -3471,7 +3471,7 @@ function generateDeMinimisTariffStaticContent(route, allRoutes) {
         </nav>
 
         <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-subtle">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-bold text-xs mb-3">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F1FA] border border-[#DCD8EC] text-[#6929EC] font-bold text-xs mb-3">
             Updated for 2026 Rules • 100% Local Browser Execution
           </div>
           <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
@@ -3509,29 +3509,29 @@ function generateDeMinimisTariffStaticContent(route, allRoutes) {
                     <tr>
                       <td class="p-3 font-sans font-bold">China (CN)</td>
                       <td class="p-3">Category Standard</td>
-                      <td class="p-3 text-rose-600">7.5% – 25.0%</td>
-                      <td class="p-3 text-rose-600">12.5% (HTS 9903.05.31)</td>
+                      <td class="p-3 font-bold text-[#110E1B]">7.5% – 25.0%</td>
+                      <td class="p-3 font-bold text-[#110E1B]">12.5% (HTS 9903.05.31)</td>
                       <td class="p-3 font-sans">Full Section 301 Scope</td>
                     </tr>
                     <tr>
                       <td class="p-3 font-sans font-bold">Vietnam (VN)</td>
                       <td class="p-3">Category Standard</td>
-                      <td class="p-3 text-emerald-600">0.0%</td>
-                      <td class="p-3 text-emerald-600">0.0%</td>
+                      <td class="p-3 text-[#110E1B]">0.0%</td>
+                      <td class="p-3 text-[#110E1B]">0.0%</td>
                       <td class="p-3 font-sans">MFN Partner (0% S301)</td>
                     </tr>
                     <tr>
                       <td class="p-3 font-sans font-bold">Mexico (MX)</td>
-                      <td class="p-3 text-emerald-600">0.0% (USMCA)</td>
-                      <td class="p-3 text-emerald-600">0.0%</td>
-                      <td class="p-3 text-emerald-600">0.0%</td>
+                      <td class="p-3 text-[#110E1B]">0.0% (USMCA)</td>
+                      <td class="p-3 text-[#110E1B]">0.0%</td>
+                      <td class="p-3 text-[#110E1B]">0.0%</td>
                       <td class="p-3 font-sans">Duty-Free USMCA Qualifying</td>
                     </tr>
                     <tr>
                       <td class="p-3 font-sans font-bold">India (IN)</td>
                       <td class="p-3">Category Standard</td>
-                      <td class="p-3 text-emerald-600">0.0%</td>
-                      <td class="p-3 text-emerald-600">0.0%</td>
+                      <td class="p-3 text-[#110E1B]">0.0%</td>
+                      <td class="p-3 text-[#110E1B]">0.0%</td>
                       <td class="p-3 font-sans">MFN Partner (0% S301)</td>
                     </tr>
                   </tbody>
@@ -3962,7 +3962,7 @@ async function runPrerender() {
       ? generateEcommerceFormulasGuideStaticContent(route, ALL_ROUTES)
       : slug === 'utm-link-builder'
       ? generateUtmLinkBuilderStaticContent(route, ALL_ROUTES)
-      : slug === 'de-minimis-tariff-dropshipping-calculator'
+      : (slug === 'us-cbp-de-minimis-800-suspension-calculator' || slug === 'de-minimis-tariff-dropshipping-calculator')
       ? generateDeMinimisTariffStaticContent(route, ALL_ROUTES)
       : slug === 'etsy-fee-calculator'
       ? generateEtsyFeeStaticContent(route, ALL_ROUTES)

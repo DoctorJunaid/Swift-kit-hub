@@ -476,7 +476,7 @@ export const App: React.FC = () => {
   );
 
   return (
-    <div className={`min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased selection:bg-[#FFC21A]/30 ${isEmbed ? 'p-2 sm:p-4' : ''}`}>
+    <div className={`min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans antialiased selection:bg-[#6929EC]/15 ${isEmbed ? 'p-2 sm:p-4' : ''}`}>
       {/* 1. Workbench Sticky Header (Hidden in Embed Mode) */}
       {!isEmbed && (
         <Header
@@ -535,7 +535,7 @@ export const App: React.FC = () => {
               {pinnedToolsList.map((tool) => (
                 <div
                   key={tool.id}
-                  className="relative min-h-[56px] px-3.5 py-2.5 rounded-[14px] bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors group"
+                  className="relative min-h-[56px] px-3.5 py-2.5 rounded-[14px] bg-[var(--bg)] hover:bg-[#F4F1FA] border border-[var(--card-border)] hover:border-[#6929EC]/40 flex items-center justify-between gap-3 transition-colors group"
                 >
                   <a
                     href={tool.path}
@@ -898,7 +898,7 @@ export const App: React.FC = () => {
         <main className="flex-1 w-full">
           <SafeZoneCheckerPage route={activeRoute} platform="meta-ads" currencySymbol={activeSymbol} />
         </main>
-      ) : activeRoute.slug === 'de-minimis-tariff-dropshipping-calculator' ? (
+      ) : (activeRoute.slug === 'us-cbp-de-minimis-800-suspension-calculator' || activeRoute.slug === 'de-minimis-tariff-dropshipping-calculator') ? (
         <main className="flex-1 w-full">
           <DeMinimisTariffCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>

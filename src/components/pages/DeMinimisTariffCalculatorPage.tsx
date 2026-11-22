@@ -559,7 +559,17 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
       onShare={handleCopyShareUrl}
       copiedLink={copiedLink}
       stickyHud={stickyHud}
-      recommendedRail={<RecommendedToolsRail />}
+      recommendedRail={
+        <RecommendedToolsRail
+          currentSlug="us-cbp-de-minimis-800-suspension-calculator"
+          categorySlug="ecommerce-shopify-calculators"
+          toolSlugs={[
+            'eu-3-euro-low-value-parcel-duty-ioss',
+            'shopify-fee-calculator',
+            'amazon-fba-low-inventory-fee-calculator',
+          ]}
+        />
+      }
       guideSection={
         <GuideAccordion
           title="2026 De Minimis Suspension & US Tariff Compliance Guide"
