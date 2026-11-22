@@ -1167,74 +1167,76 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
 
   if (isCsvAuditor) {
     return `
-      <!-- CSV Payout Statement Auditor Workbench -->
+      <!-- CSV Payout Statement Auditor Studio Workbench -->
       <section aria-label="CSV Statement Auditor Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <div class="lg:col-span-5 flex flex-col">
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
-            <div class="rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/40 p-6 sm:p-8 text-center">
-              <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mx-auto mb-3 shadow-2xs">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="bg-white rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] p-5 sm:p-7 flex flex-col gap-4 text-left font-sans">
+            <div class="flex items-center justify-between pb-3 border-b border-[#DCD8EC]">
+              <div class="flex items-center gap-2.5">
+                <span class="font-bold text-[#110E1B] text-[18px]">Payout Statement &amp; CSV Ingestion</span>
               </div>
-              <h3 class="font-bold text-[#1D1D1F] text-base mb-1">Drag &amp; Drop Payout Statement CSV</h3>
-              <p class="text-[#6E6E73] text-xs max-w-xs mx-auto mb-4">
-                TikTok Shop Settlement, Shopify Payments, Stripe, or Etsy CSV export.
+              <span class="text-[12px] font-semibold text-[#6929EC]">In-Browser V8 Engine</span>
+            </div>
+
+            <div class="rounded-[16px] border-2 border-dashed border-[#DCD8EC] bg-[#FAF9FD] p-6 sm:p-7 text-center">
+              <div class="text-[#6929EC] mx-auto mb-2 font-bold text-lg">↑</div>
+              <h3 class="font-bold text-[#110E1B] text-[15px] mb-1">Drop Monthly Payout Statement CSV</h3>
+              <p class="text-[#5E5B70] text-[12px] max-w-sm mx-auto mb-3">
+                Supports TikTok Shop Settlement, Shopify Payments, Stripe Balance &amp; Etsy Statement files.
               </p>
-              <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo-600 text-white font-semibold text-xs shadow-xs">
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-[#6929EC] text-white font-bold text-xs shadow-xs">
                 <span>Select Statement CSV</span>
               </div>
-              <div class="flex flex-wrap items-center justify-center gap-1.5 mt-4 pt-3 border-t border-indigo-100 text-[10px] text-indigo-700">
-                <span class="px-2 py-0.5 rounded bg-indigo-100 font-medium">TikTok Shop</span>
-                <span class="px-2 py-0.5 rounded bg-indigo-100 font-medium">Shopify</span>
-                <span class="px-2 py-0.5 rounded bg-indigo-100 font-medium">Stripe</span>
-                <span class="px-2 py-0.5 rounded bg-indigo-100 font-medium">Etsy</span>
-              </div>
             </div>
-            <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#86868B]">
-              <span class="text-emerald-700 font-medium">100% In-Browser Memory Parsing</span>
+
+            <div class="pt-2 border-t border-[#DCD8EC] flex items-center justify-between text-[11.5px] text-[#5E5B70]">
+              <span class="text-[#6929EC] font-semibold">100% In-Browser Memory Parsing</span>
               <span>Zero Server Uploads</span>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-7 flex flex-col">
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-              <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Live Reconciliation Summary</span>
-              <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Reconciled</span>
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="bg-[#6929EC] text-white rounded-[20px] border border-[#5B1FD6] shadow-[0_16px_48px_-12px_rgba(105,41,236,0.4)] p-6 sm:p-7 flex flex-col justify-between text-left font-sans">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-white/20">
+                <span class="text-[13px] font-semibold text-white">Reconciled Cash &amp; Fee Leak Audit</span>
+                <span class="text-[11px] font-medium text-white/80">Audit Ready</span>
+              </div>
+
+              <div class="mt-5 pb-5 border-b border-white/20">
+                <span class="text-[13px] font-medium text-white/80 block">Total Reconciled Net Cash in Bank</span>
+                <div class="text-[44px] font-bold text-white tracking-tight mt-1 font-display leading-none">$1,894.20</div>
+                <div class="text-[12px] text-white/75 font-medium mt-1">28.4% net margin • 142 orders analyzed</div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-white/15">
+                <div>
+                  <span class="block text-[11px] text-white/70 font-medium">Customer GMV</span>
+                  <div class="text-[18px] font-bold text-white tabular-nums mt-0.5">$6,670.00</div>
+                  <span class="block text-[11px] text-white/60 mt-0.5">Gross sales</span>
+                </div>
+                <div>
+                  <span class="block text-[11px] text-white/70 font-medium">Platform Cut</span>
+                  <div class="text-[18px] font-bold text-white tabular-nums mt-0.5">-$984.50</div>
+                  <span class="block text-[11px] text-white/60 mt-0.5">14.8% take rate</span>
+                </div>
+                <div>
+                  <span class="block text-[11px] text-white/70 font-medium">COGS &amp; Ship</span>
+                  <div class="text-[18px] font-bold text-white tabular-nums mt-0.5">-$2,410.00</div>
+                  <span class="block text-[11px] text-white/60 mt-0.5">Fulfillment</span>
+                </div>
+                <div>
+                  <span class="block text-[11px] text-white/70 font-medium">Underwater</span>
+                  <div class="text-[18px] font-bold text-white tabular-nums mt-0.5">19 orders</div>
+                  <span class="block text-[11px] text-white/60 mt-0.5">-$248.10 loss</span>
+                </div>
+              </div>
             </div>
-            <div class="grid grid-cols-3 gap-2.5">
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                <span class="text-[10px] font-medium text-slate-500 block mb-0.5">Orders Audited</span>
-                <span class="text-lg font-bold font-mono text-slate-900">142</span>
-              </div>
-              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200/80">
-                <span class="text-[10px] font-medium text-rose-700 block mb-0.5">Net-Negative Orders</span>
-                <span class="text-lg font-bold font-mono text-rose-700">19 (13.4%)</span>
-              </div>
-              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/80">
-                <span class="text-[10px] font-medium text-amber-800 block mb-0.5">Total Fee Drag</span>
-                <span class="text-lg font-bold font-mono text-amber-900">$1,428.60</span>
-              </div>
-            </div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3 text-xs font-mono text-slate-600 space-y-1.5">
-              <div class="flex items-center justify-between text-slate-400 font-semibold border-b border-slate-200 pb-1 text-[10px]">
-                <span>ORDER ID</span>
-                <span>GROSS</span>
-                <span>PLATFORM DEDUCTION</span>
-                <span>NET STATUS</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span>#TTS-89214</span>
-                <span>$38.00</span>
-                <span class="text-slate-700">-$6.84 (18.0%)</span>
-                <span class="text-rose-600 font-bold">-$1.34 Underwater</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span>#TTS-89215</span>
-                <span>$64.50</span>
-                <span class="text-slate-700">-$9.12 (14.1%)</span>
-                <span class="text-emerald-600 font-bold">+$18.40 Net</span>
-              </div>
+
+            <div class="pt-4 mt-4 border-t border-white/20 flex items-center justify-between">
+              <span class="text-[12px] font-medium text-white/80">Forensic Order Ledger</span>
+              <span class="text-[12px] font-bold text-white underline">View Breakdown &rarr;</span>
             </div>
           </div>
         </div>
