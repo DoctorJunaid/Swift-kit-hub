@@ -158,29 +158,29 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
       {/* 1. Simple Technical / Fee Reference Table (No Bento) */}
       {feeScheduleTable && feeScheduleTable.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xs sm:text-sm font-semibold text-[#110E1B] uppercase tracking-wider">
+          <h2 className="text-[16px] sm:text-[18px] font-display font-bold text-[#110E1B] tracking-tight">
             {toolTitle} Reference &amp; Specifications
           </h2>
 
-          <div className="overflow-x-auto rounded-[16px] border border-[#110E1B]/[0.08] bg-white shadow-[0_2px_8px_rgba(17,14,27,0.02)]">
-            <table className="w-full text-left text-xs border-collapse">
+          <div className="overflow-x-auto rounded-[16px] border border-[#DCD8EC] bg-white shadow-[0_2px_8px_rgba(17,14,27,0.02)]">
+            <table className="w-full text-left text-[13.5px] border-collapse">
               <thead>
-                <tr className="bg-[#F3F3F6]/70 text-[#86829A] border-b border-[#110E1B]/[0.08] font-mono text-[11px]">
-                  <th className="py-2.5 px-4 font-medium">Specification / Fee</th>
-                  <th className="py-2.5 px-4 font-medium">Standard Rate / Target</th>
-                  <th className="py-2.5 px-4 font-medium">Details &amp; Conditions</th>
+                <tr className="bg-[#F8F7FA] text-[#110E1B] border-b border-[#DCD8EC] text-[12px] uppercase font-bold tracking-wider">
+                  <th className="py-3 px-4 sm:px-5 font-bold">Specification / Fee</th>
+                  <th className="py-3 px-4 sm:px-5 font-bold">Standard Rate / Target</th>
+                  <th className="py-3 px-4 sm:px-5 font-bold">Details &amp; Conditions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#110E1B]/[0.04]">
+              <tbody className="divide-y divide-[#DCD8EC]/60">
                 {feeScheduleTable.map((fee, idx) => (
-                  <tr key={idx} className="hover:bg-[#F7F5FC]/50 transition-colors">
-                    <td className="py-2.5 px-4 font-semibold text-[#110E1B]">
+                  <tr key={idx} className="hover:bg-[#FAF9FD] transition-colors">
+                    <td className="py-3.5 px-4 sm:px-5 font-bold text-[#110E1B]">
                       {fee.feeType}
                     </td>
-                    <td className="py-2.5 px-4 font-mono font-medium text-[#110E1B]">
+                    <td className="py-3.5 px-4 sm:px-5 font-bold text-[#6929EC] tabular-nums whitespace-nowrap">
                       {fee.rate2026}
                     </td>
-                    <td className="py-2.5 px-4 text-[#5E5B70]">
+                    <td className="py-3.5 px-4 sm:px-5 text-[#2B273C] font-normal leading-relaxed">
                       {fee.condition}
                     </td>
                   </tr>

@@ -641,13 +641,10 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
               <div>
                 {/* Mobile-Only Hero POV Result Banner (High Contrast Typography) */}
                 <div className="lg:hidden rounded-[16px] bg-gradient-to-br from-[#EA580C] to-[#C2410C] p-4 text-white shadow-[0_10px_24px_-6px_rgba(234,88,12,0.35)] mb-5">
-                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/20">
+                  <div className="pb-2 border-b border-white/20">
                     <div className="text-[12.5px] text-white font-medium">
                       Net Seller Profit ({quantity} unit{quantity > 1 ? 's' : ''})
                     </div>
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[6px] bg-white/20 text-white border border-white/25">
-                      {activeSchedule.label}
-                    </span>
                   </div>
 
                   <div className="flex items-baseline justify-between gap-2 mt-2">
@@ -1179,17 +1176,13 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
             <div className="bg-gradient-to-b from-[#EA580C] to-[#C2410C] rounded-[20px] p-5 sm:p-7 text-white shadow-[0_20px_48px_-12px_rgba(234,88,12,0.36)] flex flex-col justify-between">
               <div>
                 {/* Header */}
-                <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-white/20">
+                <div className="pb-3 border-b border-white/20">
                   <div className="flex items-center gap-2">
                     <TrendingUp className="w-4 h-4 text-white shrink-0" />
                     <h2 className="text-[19px] sm:text-[21px] font-bold tracking-[-0.02em] text-white">
                       Etsy Payout Statement
                     </h2>
                   </div>
-
-                  <span className="text-[11.5px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-white/20 text-white border border-white/25">
-                    {activeSchedule.label} • {quantity} unit{quantity > 1 ? 's' : ''}
-                  </span>
                 </div>
 
                 {/* Hero Outcome Section (Clean Typography, High Contrast) */}
@@ -1588,20 +1581,24 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
               </div>
             )}
 
-            {/* Practical Takeaway Notes (High Contrast) */}
-            <div className="mt-5 pt-4 border-t border-[#DCD8EC] grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#2B273C]">
-              <div className="flex items-start gap-2.5 p-3 rounded-[12px] bg-[#FAF9FD] border border-[#DCD8EC]">
+            {/* Practical Strategy Insights */}
+            <div className="mt-6 pt-5 border-t border-[#DCD8EC] grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="flex items-start gap-3 p-4 rounded-[14px] bg-[#FAF9FD] border border-[#DCD8EC]">
                 <Truck className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-[#110E1B] font-bold">Etsy Taxes Shipping:</strong>{' '}
-                  Etsy levies the 6.5% transaction fee on both the item price and buyer-paid postage. Rolling postage into the listing price does not increase your fee, but it unlocks priority search placement for US shoppers.
+                <div className="text-[13.5px] leading-relaxed">
+                  <span className="font-bold text-[#110E1B] block mb-0.5">Shipping Fee Rule</span>
+                  <span className="text-[#2B273C] font-normal">
+                    The 6.5% fee applies to item price + shipping. Bundling postage into your price unlocks US $35+ Free Shipping priority at zero fee penalty.
+                  </span>
                 </div>
               </div>
-              <div className="flex items-start gap-2.5 p-3 rounded-[12px] bg-[#FAF9FD] border border-[#DCD8EC]">
+              <div className="flex items-start gap-3 p-4 rounded-[14px] bg-[#FAF9FD] border border-[#DCD8EC]">
                 <ShieldAlert className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-[#110E1B] font-bold">Offsite Ads Fee Protection:</strong>{' '}
-                  Offsite Ads fee is capped at $100 per transaction regardless of item value. High-ticket vintage sellers netting over $1,000 enjoy lower effective ad percentages.
+                <div className="text-[13.5px] leading-relaxed">
+                  <span className="font-bold text-[#110E1B] block mb-0.5">Offsite Ads $100 Cap</span>
+                  <span className="text-[#2B273C] font-normal">
+                    Offsite Ads fees are strictly capped at $100 per order, protecting seller profit margins on high-ticket sales over $667–$833.
+                  </span>
                 </div>
               </div>
             </div>
