@@ -127,12 +127,12 @@ const AspectRatioWorkbench: React.FC<{
 
   return (
     <div className="space-y-6">
-      {/* Ratio Selector Pills */}
-      <div className="bg-white/80 dark:bg-slate-900/80 p-4 rounded-[24px] border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 block">
+      {/* Ratio Selector Presets */}
+      <div className="bg-white p-4 rounded-[16px] border border-[#DCD8EC] shadow-xs">
+        <span className="text-[12px] font-bold text-[#110E1B] mb-2.5 block">
           Target Aspect Ratio Presets
         </span>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {PRESET_RATIOS.map((r) => {
             const isActive = targetRatioW === r.w && targetRatioH === r.h;
             return (
@@ -143,14 +143,14 @@ const AspectRatioWorkbench: React.FC<{
                   setTargetRatioW(r.w);
                   setTargetRatioH(r.h);
                 }}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-[8px] text-[12px] font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                   isActive
-                    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
-                    : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'
+                    ? 'bg-[#6929EC] text-white shadow-xs'
+                    : 'bg-[#F4F1FA] hover:bg-[#EBE7F7] text-[#4E4A60]'
                 }`}
               >
                 <span>{r.label}</span>
-                <span className="opacity-60 text-[10px]">({r.w}:{r.h})</span>
+                <span className="opacity-70 text-[10.5px]">({r.w}:{r.h})</span>
               </button>
             );
           })}
@@ -160,10 +160,10 @@ const AspectRatioWorkbench: React.FC<{
       {/* Main Grid: Controls & Live Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Input Dimensions */}
-        <div className="lg:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-[28px] border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Maximize2 className="w-4 h-4 text-indigo-600" />
+        <div className="lg:col-span-5 bg-white p-5 sm:p-6 rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DCD8EC]">
+            <h3 className="text-[15px] font-bold text-[#110E1B] flex items-center gap-2">
+              <Maximize2 className="w-4 h-4 text-[#6929EC]" />
               Source Dimensions
             </h3>
             <button
@@ -172,7 +172,7 @@ const AspectRatioWorkbench: React.FC<{
                 setSourceWidth(1920);
                 setSourceHeight(1080);
               }}
-              className="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center gap-1"
+              className="text-[12px] font-semibold text-[#86829A] hover:text-[#110E1B] flex items-center gap-1 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset 1080p
@@ -198,8 +198,8 @@ const AspectRatioWorkbench: React.FC<{
             />
           </div>
 
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 block">
+          <div className="pt-2 border-t border-[#DCD8EC]">
+            <label className="text-[12px] font-bold text-[#110E1B] mb-2 block">
               Custom Target Ratio
             </label>
             <div className="grid grid-cols-2 gap-4">
@@ -226,7 +226,7 @@ const AspectRatioWorkbench: React.FC<{
             <button
               type="button"
               onClick={handleCopy}
-              className="flex-1 py-2.5 px-4 rounded-[16px] bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 text-xs font-bold transition-all flex items-center justify-center gap-2"
+              className="flex-1 py-2.5 px-4 rounded-[10px] bg-[#110E1B] hover:bg-black text-white text-[12px] font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
             >
               {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
               {copied ? 'Copied Dimensions!' : 'Copy Dimensions'}
@@ -381,11 +381,11 @@ const PaymentFeesWorkbench: React.FC<{
   return (
     <div className="space-y-6">
       {/* Gateway Presets */}
-      <div className="bg-white/80 dark:bg-slate-900/80 p-4 rounded-[24px] border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 block">
+      <div className="bg-white p-4 rounded-[16px] border border-[#DCD8EC] shadow-xs">
+        <span className="text-[12px] font-bold text-[#110E1B] mb-2.5 block">
           Preset Fee Schedules
         </span>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {GATEWAY_PRESETS.map((g) => {
             const isActive = feePercentage === g.rate && fixedFee === g.fixed;
             return (
@@ -396,14 +396,14 @@ const PaymentFeesWorkbench: React.FC<{
                   setFeePercentage(g.rate);
                   setFixedFee(g.fixed);
                 }}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-[8px] text-[12px] font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                   isActive
-                    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
-                    : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'
+                    ? 'bg-[#6929EC] text-white shadow-xs'
+                    : 'bg-[#F4F1FA] hover:bg-[#EBE7F7] text-[#4E4A60]'
                 }`}
               >
                 <span>{g.label}</span>
-                <span className="opacity-60 text-[10px]">({g.desc})</span>
+                <span className="opacity-70 text-[10.5px]">({g.desc})</span>
               </button>
             );
           })}
@@ -413,10 +413,10 @@ const PaymentFeesWorkbench: React.FC<{
       {/* Main Grid: Controls & Results */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Input Parameters */}
-        <div className="lg:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-[28px] border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <DollarSign className="w-4 h-4 text-emerald-600" />
+        <div className="lg:col-span-5 bg-white p-5 sm:p-6 rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DCD8EC]">
+            <h3 className="text-[15px] font-bold text-[#110E1B] flex items-center gap-2">
+              <DollarSign className="w-4 h-4 text-[#6929EC]" />
               Invoice Parameters
             </h3>
             <button
@@ -426,7 +426,7 @@ const PaymentFeesWorkbench: React.FC<{
                 setFeePercentage(2.9);
                 setFixedFee(0.30);
               }}
-              className="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center gap-1"
+              className="text-[12px] font-semibold text-[#86829A] hover:text-[#110E1B] flex items-center gap-1 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset
@@ -469,7 +469,7 @@ const PaymentFeesWorkbench: React.FC<{
           <button
             type="button"
             onClick={handleCopy}
-            className="w-full py-2.5 px-4 rounded-[16px] bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 text-xs font-bold transition-all flex items-center justify-center gap-2"
+            className="w-full py-2.5 px-4 rounded-[10px] bg-[#110E1B] hover:bg-black text-white text-[12px] font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
           >
             {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             {copied ? 'Copied Calculation!' : 'Copy Gross Invoice Amount'}
@@ -506,64 +506,64 @@ const PaymentFeesWorkbench: React.FC<{
           </div>
 
           {/* Provider Comparison Card */}
-          <div className="bg-white dark:bg-slate-900 p-6 rounded-[28px] border border-slate-200 dark:border-slate-800 shadow-sm">
-            <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-              <Scale className="w-4 h-4 text-indigo-600" />
-              Direct Gateway vs. Merchant of Record (MoR) Showdown
+          <div className="bg-white p-5 sm:p-6 rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)]">
+            <h4 className="text-[14px] font-bold text-[#110E1B] mb-3 flex items-center gap-2">
+              <Scale className="w-4 h-4 text-[#6929EC]" />
+              Direct Gateway vs. Merchant of Record (MoR)
             </h4>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between p-3 rounded-[16px] bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 text-xs">
+            <div className="divide-y divide-[#DCD8EC] text-[12px]">
+              <div className="py-2.5 flex items-center justify-between">
                 <div>
-                  <span className="font-bold text-slate-900 dark:text-white block">Stripe Direct (Selected Rate)</span>
-                  <span className="text-slate-500">{feePercentage}% + ${fixedFee.toFixed(2)} • You handle global sales tax & VAT</span>
+                  <span className="font-bold text-[#110E1B] block">Stripe Direct (Selected Rate)</span>
+                  <span className="text-[#5E5B70] text-[11px]">{feePercentage}% + ${fixedFee.toFixed(2)} • You remit sales tax &amp; VAT</span>
                 </div>
                 <div className="text-right">
-                  <span className="font-mono font-bold text-slate-900 dark:text-white block">{currencySymbol}{requiredGrossInvoice.toFixed(2)}</span>
-                  <span className="text-emerald-600 font-semibold text-[11px]">Fee: {currencySymbol}{totalFeesAbsorbed.toFixed(2)}</span>
+                  <span className="font-mono font-bold text-[#110E1B] block">{currencySymbol}{requiredGrossInvoice.toFixed(2)}</span>
+                  <span className="text-[#6929EC] font-semibold text-[11px]">Fee: {currencySymbol}{totalFeesAbsorbed.toFixed(2)}</span>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-[16px] bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 text-xs">
+              <div className="py-2.5 flex items-center justify-between">
                 <div>
-                  <span className="font-bold text-slate-900 dark:text-white block">Polar.sh (Developer MoR)</span>
-                  <span className="text-slate-500">4.0% + $0.40 • MoR remits global sales tax & EU VAT automatically</span>
+                  <span className="font-bold text-[#110E1B] block">Polar.sh (Developer MoR)</span>
+                  <span className="text-[#5E5B70] text-[11px]">4.0% + $0.40 • MoR remits global sales tax &amp; EU VAT</span>
                 </div>
                 <div className="text-right">
-                  <span className="font-mono font-bold text-slate-900 dark:text-white block">{currencySymbol}{polarGross.toFixed(2)}</span>
-                  <span className="text-slate-600 dark:text-slate-400 font-semibold text-[11px]">Fee: {currencySymbol}{polarFees.toFixed(2)}</span>
+                  <span className="font-mono font-bold text-[#110E1B] block">{currencySymbol}{polarGross.toFixed(2)}</span>
+                  <span className="text-[#5E5B70] font-semibold text-[11px]">Fee: {currencySymbol}{polarFees.toFixed(2)}</span>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-[16px] bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 text-xs">
+              <div className="py-2.5 flex items-center justify-between">
                 <div>
-                  <span className="font-bold text-slate-900 dark:text-white block">Lemon Squeezy (MoR)</span>
-                  <span className="text-slate-500">5.0% + $0.50 • Full Merchant of Record + fraud liability shield</span>
+                  <span className="font-bold text-[#110E1B] block">Lemon Squeezy (MoR)</span>
+                  <span className="text-[#5E5B70] text-[11px]">5.0% + $0.50 • Full Merchant of Record + fraud liability</span>
                 </div>
                 <div className="text-right">
-                  <span className="font-mono font-bold text-slate-900 dark:text-white block">{currencySymbol}{lemonSqueezyGross.toFixed(2)}</span>
-                  <span className="text-slate-600 dark:text-slate-400 font-semibold text-[11px]">Fee: {currencySymbol}{lemonSqueezyFees.toFixed(2)}</span>
+                  <span className="font-mono font-bold text-[#110E1B] block">{currencySymbol}{lemonSqueezyGross.toFixed(2)}</span>
+                  <span className="text-[#5E5B70] font-semibold text-[11px]">Fee: {currencySymbol}{lemonSqueezyFees.toFixed(2)}</span>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-[16px] bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 text-xs">
+              <div className="py-2.5 flex items-center justify-between">
                 <div>
-                  <span className="font-bold text-slate-900 dark:text-white block">PayPal International</span>
-                  <span className="text-slate-500">4.49% + $0.49 • High dispute buffer and cross-border currency conversion</span>
+                  <span className="font-bold text-[#110E1B] block">PayPal International</span>
+                  <span className="text-[#5E5B70] text-[11px]">4.49% + $0.49 • Cross-border currency conversion</span>
                 </div>
                 <div className="text-right">
-                  <span className="font-mono font-bold text-slate-900 dark:text-white block">{currencySymbol}{paypalGross.toFixed(2)}</span>
-                  <span className="text-slate-600 dark:text-slate-400 font-semibold text-[11px]">Fee: {currencySymbol}{paypalFees.toFixed(2)}</span>
+                  <span className="font-mono font-bold text-[#110E1B] block">{currencySymbol}{paypalGross.toFixed(2)}</span>
+                  <span className="text-[#5E5B70] font-semibold text-[11px]">Fee: {currencySymbol}{paypalFees.toFixed(2)}</span>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-[16px] bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 text-xs">
+              <div className="py-2.5 flex items-center justify-between">
                 <div>
-                  <span className="font-bold text-slate-900 dark:text-white block">Gumroad Direct</span>
-                  <span className="text-slate-500">10.0% + $0.50 platform + 2.9% + $0.30 card • High take-rate digital storefront</span>
+                  <span className="font-bold text-[#110E1B] block">Gumroad Direct</span>
+                  <span className="text-[#5E5B70] text-[11px]">10.0% + $0.50 platform + 2.9% + $0.30 card</span>
                 </div>
                 <div className="text-right">
-                  <span className="font-mono font-bold text-slate-900 dark:text-white block">{currencySymbol}{gumroadGross.toFixed(2)}</span>
-                  <span className="text-slate-600 dark:text-slate-400 font-semibold text-[11px]">Fee: {currencySymbol}{gumroadFees.toFixed(2)}</span>
+                  <span className="font-mono font-bold text-[#110E1B] block">{currencySymbol}{gumroadGross.toFixed(2)}</span>
+                  <span className="text-[#5E5B70] font-semibold text-[11px]">Fee: {currencySymbol}{gumroadFees.toFixed(2)}</span>
                 </div>
               </div>
             </div>
@@ -722,36 +722,26 @@ export const ProgrammaticWorkbenchPage: React.FC<ProgrammaticWorkbenchPageProps>
 
         {/* Part 4: Formulas & Variable Breakdown */}
         {routeConfig.formulaBreakdown && routeConfig.formulaBreakdown.length > 0 && (
-          <section className="bg-white dark:bg-slate-900 rounded-[28px] p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 rounded-full">
-                Mathematical Framework
-              </span>
-            </div>
-            <h2 className="text-xl font-black text-slate-900 dark:text-white mb-2">
-              Calculation Formulas & Mathematical Logic
+          <section className="bg-white rounded-[20px] p-5 sm:p-7 border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] text-left">
+            <h2 className="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-1">
+              Calculation Formulas &amp; Logic
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mb-6">
-              Underlying mathematical models and variable breakdowns used to execute this calculation.
+            <p className="text-[12.5px] text-[#5E5B70] mb-5">
+              Mathematical models and variable breakdowns used to execute this calculation.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <div className="divide-y divide-[#DCD8EC]">
               {routeConfig.formulaBreakdown.map((f, i) => (
-                <div
-                  key={i}
-                  className="p-4 rounded-[20px] bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/80 space-y-2"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs text-slate-900 dark:text-white">{f.title}</span>
-                    <span className="text-[10px] font-mono bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300 px-2 py-0.5 rounded-full">
-                      {f.symbol}
-                    </span>
+                <div key={i} className="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                  <div className="space-y-1 sm:max-w-xs">
+                    <span className="font-bold text-[13.5px] text-[#110E1B]">{f.title}</span>
+                    <p className="text-[12px] text-[#5E5B70] leading-relaxed">
+                      {f.explanation}
+                    </p>
                   </div>
-                  <div className="p-2.5 rounded-[12px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 font-mono text-xs text-indigo-600 dark:text-indigo-400 break-all">
+                  <div className="sm:text-right font-mono text-[12.5px] text-[#6929EC] font-semibold break-all">
                     {f.formula}
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {f.explanation}
-                  </p>
                 </div>
               ))}
             </div>
@@ -760,31 +750,30 @@ export const ProgrammaticWorkbenchPage: React.FC<ProgrammaticWorkbenchPageProps>
 
         {/* Part 5: Step-by-Step Worked Real-World Example */}
         {routeConfig.workedExample && (
-          <section className="bg-white dark:bg-slate-900 rounded-[28px] p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 px-3 py-1 rounded-full">
-                Step-by-Step Walkthrough
-              </span>
-            </div>
-            <h2 className="text-xl font-black text-slate-900 dark:text-white mb-2">
-              Real-World Worked Scenario: {routeConfig.workedExample.scenarioTitle}
+          <section className="bg-white rounded-[20px] p-5 sm:p-7 border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] text-left">
+            <h2 className="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-1">
+              Worked Scenario: {routeConfig.workedExample.scenarioTitle}
             </h2>
-            <div className="space-y-3 mt-6">
+            <p className="text-[12.5px] text-[#5E5B70] mb-5">
+              Step-by-step mathematical demonstration based on verified operational variables.
+            </p>
+
+            <div className="divide-y divide-[#DCD8EC]">
               {routeConfig.workedExample.narrativeSteps.map((s) => (
                 <div
                   key={s.stepNumber}
-                  className="p-4 rounded-[20px] bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs"
+                  className="py-3.5 first:pt-0 last:pb-0 flex items-start justify-between gap-4 text-[13px]"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="w-6 h-6 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-bold flex items-center justify-center shrink-0 text-[11px]">
-                      {s.stepNumber}
+                  <div className="flex items-start gap-3">
+                    <span className="font-mono text-[12.5px] font-bold text-[#86829A] tabular-nums mt-0.5">
+                      {String(s.stepNumber).padStart(2, '0')}
                     </span>
                     <div>
-                      <span className="font-bold text-slate-900 dark:text-white block">{s.label}</span>
-                      <span className="font-mono text-indigo-600 dark:text-indigo-400">{s.calculation}</span>
+                      <span className="font-bold text-[#110E1B] block">{s.label}</span>
+                      <span className="font-mono text-[12px] text-[#5E5B70]">{s.calculation}</span>
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-mono font-bold text-xs shrink-0 self-end sm:self-center">
+                  <span className="font-mono font-bold text-[#6929EC] text-[13px] shrink-0 text-right">
                     {s.result}
                   </span>
                 </div>
@@ -795,31 +784,30 @@ export const ProgrammaticWorkbenchPage: React.FC<ProgrammaticWorkbenchPageProps>
 
         {/* Part 6: 2026 Industry Benchmarks & Reference Table */}
         {routeConfig.benchmarkTable && (
-          <section className="bg-white dark:bg-slate-900 rounded-[28px] p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 rounded-full">
-                2026 Industry Reference
-              </span>
-            </div>
-            <h2 className="text-xl font-black text-slate-900 dark:text-white mb-4">
-              Industry Standards & Comparative Benchmarks
+          <section className="bg-white rounded-[20px] p-5 sm:p-7 border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] text-left">
+            <h2 className="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-1">
+              Industry Standards &amp; Benchmarks
             </h2>
-            <div className="overflow-x-auto rounded-[20px] border border-slate-200 dark:border-slate-800">
-              <table className="w-full text-xs text-left">
-                <thead className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">
+            <p className="text-[12.5px] text-[#5E5B70] mb-5">
+              Verified operating rates, thresholds, and performance tiers.
+            </p>
+
+            <div className="overflow-x-auto rounded-[12px] border border-[#DCD8EC]">
+              <table className="w-full text-[13px] text-left border-collapse">
+                <thead className="bg-[#FAF9FD] text-[#110E1B] font-mono text-[11px] uppercase font-bold tracking-wider border-b border-[#DCD8EC]">
                   <tr>
                     {routeConfig.benchmarkTable.headers.map((h, i) => (
-                      <th key={i} className="p-3.5 border-b border-slate-200 dark:border-slate-700">
+                      <th key={i} className="py-2.5 px-3.5">
                         {h}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-[#DCD8EC]">
                   {routeConfig.benchmarkTable.rows.map((row, ri) => (
-                    <tr key={ri} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                    <tr key={ri} className="hover:bg-[#FAF9FD] transition-colors">
                       {row.map((cell, ci) => (
-                        <td key={ci} className="p-3.5 text-slate-800 dark:text-slate-200 font-medium">
+                        <td key={ci} className={`py-2.5 px-3.5 ${ci === 0 ? 'font-semibold text-[#110E1B]' : 'text-[#3B374D]'}`}>
                           {cell}
                         </td>
                       ))}
@@ -833,8 +821,8 @@ export const ProgrammaticWorkbenchPage: React.FC<ProgrammaticWorkbenchPageProps>
 
         {/* Part 7: 5 Niche FAQs */}
         {routeConfig.faqs && routeConfig.faqs.length > 0 && (
-          <section className="bg-white dark:bg-slate-900 rounded-[28px] p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <h2 className="text-xl font-black text-slate-900 dark:text-white mb-4">
+          <section className="bg-white rounded-[20px] p-5 sm:p-7 border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] text-left">
+            <h2 className="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-4">
               Frequently Asked Questions
             </h2>
             <GuideAccordion items={routeConfig.faqs} />

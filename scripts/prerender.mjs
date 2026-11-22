@@ -1153,6 +1153,7 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
   const isPdf = catSlug === 'pdf-document-tools' || route.slug.includes('pdf');
   const isImage = (catSlug === 'image-media-tools' || route.slug.includes('image') || route.slug.includes('webp') || route.slug.includes('jpg') || route.slug.includes('png') || route.slug.includes('steganography') || route.slug.includes('heic')) && !route.slug.includes('background-remover');
   const isCsvAuditor = route.slug === 'payout-statement-auditor';
+  const isBreakEvenRoas = route.slug === 'break-even-roas-calculator';
   const isBackgroundRemover = route.slug === 'background-remover';
   const isWhisper = route.slug === 'whisper-transcriber';
   const isThermalLabel = route.slug === 'thermal-label-barcode-studio';
@@ -1164,6 +1165,114 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
   const isDevOrCode = catSlug === 'developer-utilities' || route.slug.includes('regex') || route.slug.includes('rem') || route.slug.includes('token') || route.slug.includes('tailwind') || route.slug.includes('timestamp') || route.slug.includes('json') || route.slug.includes('base64') || route.slug.includes('jwt') || route.slug.includes('uuid') || route.slug.includes('shadow') || route.slug.includes('gradient');
   const isTextTool = catSlug === 'text-writing-utilities' || route.slug.includes('case-converter') || route.slug.includes('word-counter') || route.slug.includes('diff') || route.slug.includes('duplicate') || route.slug.includes('whitespace') || route.slug.includes('lorem') || route.slug.includes('slug') || route.slug.includes('caption');
   const isSeoTool = catSlug === 'seo-website-tools' || route.slug.includes('serp') || route.slug.includes('open-graph') || route.slug.includes('meta-tag') || route.slug.includes('sitemap') || route.slug.includes('robots') || route.slug.includes('website-status');
+
+  if (isBreakEvenRoas) {
+    return `
+      <!-- Break-Even ROAS Studio Workbench -->
+      <section aria-label="Break-Even ROAS Studio Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="bg-white rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] p-5 sm:p-7 flex flex-col justify-between text-left font-sans">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-[#DCD8EC]">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-[#110E1B] text-[18px]">Order Economics &amp; Ad Budget</span>
+                </div>
+                <span class="text-[12px] font-semibold text-[#6929EC]">Preset: Shopify DTC</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+                <div class="space-y-1">
+                  <label class="block text-[13px] font-bold text-[#110E1B]">Retail Selling Price (AOV)</label>
+                  <div class="h-[46px] rounded-[10px] bg-[#FAF9FD] border border-[#DCD8EC] px-3.5 flex items-center font-mono font-bold text-[#110E1B] text-[15px]">
+                    $ 55.00
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[13px] font-bold text-[#110E1B]">Current Target CPA</label>
+                  <div class="h-[46px] rounded-[10px] bg-[#FAF9FD] border border-[#DCD8EC] px-3.5 flex items-center font-mono font-bold text-[#110E1B] text-[15px]">
+                    $ 15.00
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[13px] font-bold text-[#110E1B]">Product Cost (COGS)</label>
+                  <div class="h-[46px] rounded-[10px] bg-[#FAF9FD] border border-[#DCD8EC] px-3.5 flex items-center font-mono font-bold text-[#110E1B] text-[15px]">
+                    $ 14.00
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[13px] font-bold text-[#110E1B]">Shipping &amp; Packaging</label>
+                  <div class="h-[46px] rounded-[10px] bg-[#FAF9FD] border border-[#DCD8EC] px-3.5 flex items-center font-mono font-bold text-[#110E1B] text-[15px]">
+                    $ 5.50
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-[#DCD8EC] flex items-center justify-between text-[12px] text-[#5E5B70]">
+              <span>Pre-Ad Contribution: <strong class="text-[#110E1B] font-bold">$33.60</strong> (61.1%)</span>
+              <span class="font-semibold text-[#6929EC]">Processing Fee: $1.90</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="bg-[#6929EC] text-white rounded-[20px] border border-[#5B1FD6] shadow-[0_16px_48px_-12px_rgba(105,41,236,0.4)] p-6 sm:p-7 flex flex-col justify-between text-left font-sans">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-white/20">
+                <span class="text-[13px] font-semibold text-white tracking-wide">ROAS Floor &amp; Ad Stop-Loss</span>
+                <span class="text-[11px] font-medium text-white/80">Scale Zone</span>
+              </div>
+
+              <div class="mt-5 pb-5 border-b border-white/20">
+                <span class="text-[13px] font-medium text-white/80 block">Break-Even ROAS Floor</span>
+                <div class="text-[44px] sm:text-[48px] font-bold text-white tracking-tight mt-1 font-display leading-none">1.64x</div>
+                <div class="text-[12px] text-white/75 font-medium mt-1">Minimum ad return needed to avoid losing money after COGS &amp; fees</div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/15">
+                <div>
+                  <span class="block text-[11px] text-white/70 font-medium truncate">Max Ad CPA</span>
+                  <div class="text-[17px] sm:text-[18px] font-bold text-white tabular-nums mt-0.5">$33.60</div>
+                  <span class="block text-[11px] text-white/60 mt-0.5 truncate">Kill floor</span>
+                </div>
+                <div>
+                  <span class="block text-[11px] text-white/70 font-medium truncate">Net Profit</span>
+                  <div class="text-[17px] sm:text-[18px] font-bold text-white tabular-nums mt-0.5">+$18.61</div>
+                  <span class="block text-[11px] text-white/60 mt-0.5 truncate">33.8% margin</span>
+                </div>
+                <div>
+                  <span class="block text-[11px] text-white/70 font-medium truncate">Target ROAS</span>
+                  <div class="text-[17px] sm:text-[18px] font-bold text-white tabular-nums mt-0.5">2.43x</div>
+                  <span class="block text-[11px] text-white/60 mt-0.5 truncate">@20% goal</span>
+                </div>
+                <div>
+                  <span class="block text-[11px] text-white/70 font-medium truncate">True POAS</span>
+                  <div class="text-[17px] sm:text-[18px] font-bold text-white tabular-nums mt-0.5">2.24x</div>
+                  <span class="block text-[11px] text-white/60 mt-0.5 truncate">Accretive</span>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-2 border-t border-white/15 divide-y divide-white/15 text-[13px]">
+                <div class="py-2.5 flex items-center justify-between">
+                  <span class="text-white/80 font-medium">Kill-Point Stop-Loss</span>
+                  <span class="font-bold text-white text-right tabular-nums">Pause ad if CPA &gt; $33.60</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between">
+                  <span class="text-white/80 font-medium">Current Media ROAS</span>
+                  <span class="font-bold text-white text-right tabular-nums">3.67x ($55.00 / $15.00)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-white/20 flex items-center justify-between">
+              <span class="text-[12px] font-medium text-white/80">Media Buying Brief</span>
+              <span class="text-[12px] font-bold text-white underline">Export Plan &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
 
   if (isCsvAuditor) {
     return `
@@ -3666,71 +3775,74 @@ function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
         </section>
 
         <!-- Mathematical Formulas & Variables -->
-        <section class="bg-white rounded-[20px] border border-stone-200/80 shadow-xs p-5 sm:p-7">
-          <h2 class="text-lg font-bold text-stone-900 mb-2">Mathematical Formulas &amp; Variable Breakdown</h2>
-          <p class="text-xs sm:text-sm text-stone-600 mb-4">
-            Standardized mathematical definitions and variable relationships utilized in this calculator:
+        <section class="bg-white rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] p-5 sm:p-7 text-left">
+          <h2 class="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-1">Calculation Formulas &amp; Logic</h2>
+          <p class="text-[12.5px] text-[#5E5B70] mb-5">
+            Mathematical models and variable breakdowns used to execute this calculation.
           </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="divide-y divide-[#DCD8EC]">
             ${progConfig.formulaBreakdown.map(f => `
-              <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-xs font-bold text-stone-800">${f.title}</span>
-                  <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-stone-200/80 text-stone-700">${f.symbol}</span>
+              <div class="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                <div class="space-y-1 sm:max-w-xs">
+                  <span class="font-bold text-[13.5px] text-[#110E1B]">${f.title}</span>
+                  <p class="text-[12px] text-[#5E5B70] leading-relaxed">${f.explanation}</p>
                 </div>
-                <div class="font-mono text-xs text-sky-800 bg-sky-50/80 border border-sky-200/60 p-2 rounded-md mb-2 break-all">
+                <div class="sm:text-right font-mono text-[12.5px] text-[#6929EC] font-semibold break-all">
                   ${f.formula}
                 </div>
-                <p class="text-xs text-stone-600 leading-relaxed">${f.explanation}</p>
               </div>
             `).join("")}
           </div>
         </section>
 
         <!-- Step-by-Step Worked Example -->
-        <section class="bg-white rounded-[20px] border border-stone-200/80 shadow-xs p-5 sm:p-7">
-          <h2 class="text-lg font-bold text-stone-900 mb-1">Step-by-Step Worked Real-World Example</h2>
-          <p class="text-xs font-medium text-stone-500 mb-4">Scenario: ${progConfig.workedExample.scenarioTitle}</p>
-          <ol class="space-y-3">
+        <section class="bg-white rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] p-5 sm:p-7 text-left">
+          <h2 class="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-1">Worked Scenario: ${progConfig.workedExample.scenarioTitle}</h2>
+          <p class="text-[12.5px] text-[#5E5B70] mb-5">Step-by-step mathematical demonstration based on verified operational variables.</p>
+          <div class="divide-y divide-[#DCD8EC]">
             ${progConfig.workedExample.narrativeSteps.map(step => `
-              <li class="flex items-start gap-3 p-3.5 rounded-xl bg-stone-50/70 border border-stone-200/70">
-                <span class="w-6 h-6 rounded-full bg-stone-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                  ${step.stepNumber}
-                </span>
-                <div class="min-w-0 flex-1">
-                  <span class="font-bold text-xs sm:text-sm text-stone-900 block mb-1">${step.label}</span>
-                  <div class="font-mono text-xs text-stone-700 bg-white px-2.5 py-1.5 rounded border border-stone-200 mb-1">
-                    ${step.calculation}
+              <div class="py-3.5 first:pt-0 last:pb-0 flex items-start justify-between gap-4 text-[13px]">
+                <div class="flex items-start gap-3">
+                  <span class="font-mono text-[12.5px] font-bold text-[#86829A] tabular-nums mt-0.5">
+                    ${String(step.stepNumber).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <span class="font-bold text-[#110E1B] block">${step.label}</span>
+                    <span class="font-mono text-[12px] text-[#5E5B70]">${step.calculation}</span>
                   </div>
-                  <span class="text-xs text-emerald-700 font-medium block">→ Result: ${step.result}</span>
                 </div>
-              </li>
+                <span class="font-mono font-bold text-[#6929EC] text-[13px] shrink-0 text-right">
+                  ${step.result}
+                </span>
+              </div>
             `).join("")}
-          </ol>
+          </div>
         </section>
 
         <!-- 2026 Industry Benchmarks Table -->
-        <section class="bg-white rounded-[20px] border border-stone-200/80 shadow-xs p-5 sm:p-7 overflow-x-auto">
-          <h2 class="text-lg font-bold text-stone-900 mb-2">2026 Industry Benchmarks &amp; Reference Schedule</h2>
-          <p class="text-xs sm:text-sm text-stone-600 mb-4">Verified operating rates, thresholds, and performance tiers:</p>
-          <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[500px]">
-            <thead>
-              <tr class="border-b border-stone-200 bg-stone-50/80">
-                ${progConfig.benchmarkTable.headers.map(h => `
-                  <th class="py-2.5 px-3 font-bold text-stone-900">${h}</th>
-                `).join("")}
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-stone-100">
-              ${progConfig.benchmarkTable.rows.map(row => `
-                <tr class="hover:bg-stone-50/50 transition-colors">
-                  ${row.map((cell, idx) => `
-                    <td class="py-2.5 px-3 text-stone-700 ${idx === 0 ? "font-semibold text-stone-900" : ""}">${cell}</td>
+        <section class="bg-white rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] p-5 sm:p-7 overflow-x-auto text-left">
+          <h2 class="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-1">Industry Standards &amp; Benchmarks</h2>
+          <p class="text-[12.5px] text-[#5E5B70] mb-5">Verified operating rates, thresholds, and performance tiers.</p>
+          <div class="overflow-x-auto rounded-[12px] border border-[#DCD8EC]">
+            <table class="w-full text-left text-[13px] border-collapse min-w-[500px]">
+              <thead class="bg-[#FAF9FD] text-[#110E1B] font-mono text-[11px] uppercase font-bold tracking-wider border-b border-[#DCD8EC]">
+                <tr>
+                  ${progConfig.benchmarkTable.headers.map(h => `
+                    <th class="py-2.5 px-3.5">${h}</th>
                   `).join("")}
                 </tr>
-              `).join("")}
-            </tbody>
-          </table>
+              </thead>
+              <tbody class="divide-y divide-[#DCD8EC]">
+                ${progConfig.benchmarkTable.rows.map(row => `
+                  <tr class="hover:bg-[#FAF9FD] transition-colors">
+                    ${row.map((cell, idx) => `
+                      <td class="py-2.5 px-3.5 ${idx === 0 ? "font-semibold text-[#110E1B]" : "text-[#3B374D]"}">${cell}</td>
+                    `).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <!-- Technical Implementation & Execution Standards -->
