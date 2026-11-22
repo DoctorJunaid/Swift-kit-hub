@@ -699,8 +699,8 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                             onClick={() => handleApplyPreset(preset)}
                             className={`px-3 py-1 rounded-[8px] text-[12px] font-semibold transition-colors cursor-pointer border ${
                               active
-                                ? 'bg-[#110E1B] text-white border-[#110E1B] shadow-2xs'
-                                : 'bg-white text-[#2B273C] border-[#DCD8EC] hover:border-[#110E1B]/30 hover:bg-[#FAF9FD]'
+                                ? 'bg-[#6929EC] text-white border-[#6929EC] shadow-2xs'
+                                : 'bg-white text-[#2B273C] border-[#DCD8EC] hover:border-[#6929EC]/40 hover:bg-[#FAF9FD]'
                             }`}
                           >
                             {preset.label}
@@ -712,7 +712,7 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
 
                   {/* Regional Schedule Pills & Active Rates */}
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#DCD8EC]">
+                    <div className="inline-flex rounded-[8px] bg-[#F4F1FA] p-0.5 border border-[#DCD8EC]">
                       {REGION_LIST.map((reg) => {
                         const isSelected = region === reg.code;
                         return (
@@ -722,8 +722,8 @@ export const EtsyFeeCalculatorPage: React.FC<EtsyFeeCalculatorPageProps> = ({
                             onClick={() => handleSelectRegion(reg.code)}
                             className={`px-2.5 py-1 rounded-[6px] text-[11.5px] font-semibold transition-colors cursor-pointer shrink-0 ${
                               isSelected
-                                ? 'bg-white text-[#6929EC] shadow-2xs'
-                                : 'text-[#2B273C] hover:text-[#110E1B]'
+                                ? 'bg-[#6929EC] text-white shadow-2xs'
+                                : 'text-[#4E4A60] hover:text-[#110E1B]'
                             }`}
                           >
                             {reg.code} ({reg.currencyLabel.split(' ')[0]})

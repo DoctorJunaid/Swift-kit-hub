@@ -519,8 +519,8 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                           title={preset.description}
                           className={`px-3 py-1 rounded-[8px] text-[12px] font-semibold transition-colors cursor-pointer border ${
                             active
-                              ? 'bg-[#110E1B] text-white border-[#110E1B] shadow-2xs'
-                              : 'bg-white text-[#2B273C] border-[#DCD8EC] hover:border-[#110E1B]/30 hover:bg-[#FAF9FD]'
+                              ? 'bg-[#6929EC] text-white border-[#6929EC] shadow-2xs'
+                              : 'bg-white text-[#2B273C] border-[#DCD8EC] hover:border-[#6929EC]/40 hover:bg-[#FAF9FD]'
                           }`}
                         >
                           {preset.name}
@@ -559,41 +559,21 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                   </div>
                 </div>
 
-                {/* Historical Days of Supply Ratio Bracket */}
+                {/* Historical Days of Supply */}
                 <div className="mt-5">
                   <div className="flex items-center justify-between mb-2">
                     <label className="block text-[13.5px] sm:text-[14px] font-bold text-[#110E1B]">
                       Historical Days of Supply
                     </label>
                     <span className="text-[11.5px] text-[#5E5B70] font-medium">
-                      Amazon min(30-day, 90-day supply)
+                      Min(30-day, 90-day history)
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {/* Sleek Segmented Pill Track */}
+                  <div className="grid grid-cols-4 p-1 bg-[#F4F1FA] rounded-[12px] border border-[#DCD8EC]">
                     {SUPPLY_BRACKETS.map((b) => {
                       const selected = daysOfSupplyBracket === b.id;
-                      const feeForTier =
-                        b.id === '28_plus'
-                          ? '$0.00'
-                          : b.id === 'under_14'
-                          ? sizeTier === 'small_standard'
-                            ? '+$0.89/u'
-                            : sizeTier === 'large_bulky'
-                            ? '+$1.11/u'
-                            : '+$0.97/u'
-                          : b.id === '14_to_20'
-                          ? sizeTier === 'small_standard'
-                            ? '+$0.63/u'
-                            : sizeTier === 'large_bulky'
-                            ? '+$0.78/u'
-                            : '+$0.70/u'
-                          : sizeTier === 'small_standard'
-                          ? '+$0.32/u'
-                          : sizeTier === 'large_bulky'
-                          ? '+$0.41/u'
-                          : '+$0.36/u';
-
                       return (
                         <button
                           key={b.id}
@@ -602,30 +582,31 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                             setDaysOfSupplyBracket(b.id as any);
                             setActivePresetId('');
                           }}
-                          className={`h-[56px] px-3 rounded-[12px] text-left transition-all cursor-pointer flex flex-col justify-center border ${
+                          className={`h-[38px] rounded-[9px] text-[12px] sm:text-[13px] font-bold transition-all cursor-pointer flex items-center justify-center ${
                             selected
-                              ? 'border-2 border-[#6929EC] bg-[#F5F2FD] shadow-xs'
-                              : 'border-[#DCD8EC] bg-white hover:border-[#110E1B]/30 hover:bg-[#FAF9FD]'
+                              ? 'bg-[#6929EC] text-white shadow-xs'
+                              : 'text-[#4E4A60] hover:text-[#110E1B] hover:bg-white/60'
                           }`}
                         >
-                          <div className="flex items-center justify-between">
-                            <span className="text-[13.5px] font-bold text-[#110E1B]">{b.label}</span>
-                            <span className={`text-[12px] font-extrabold tabular-nums ${
-                              selected
-                                ? 'text-[#5B1FD6]'
-                                : b.id === '28_plus'
-                                ? 'text-emerald-700'
-                                : 'text-[#6929EC]'
-                            }`}>
-                              {feeForTier}
-                            </span>
-                          </div>
-                          <div className="text-[11px] text-[#5E5B70] font-medium mt-0.5">
-                            {b.id === '28_plus' ? 'Exempt ($0 fee)' : b.penaltyText}
-                          </div>
+                          {b.label}
                         </button>
                       );
                     })}
+                  </div>
+
+                  {/* Clean Contextual Status Caption */}
+                  <div className="flex items-center justify-between text-[12px] px-1 pt-2 text-[#5E5B70]">
+                    <span>
+                      Low-stock surcharge:{' '}
+                      <strong className={daysOfSupplyBracket === '28_plus' ? 'text-emerald-700 font-extrabold' : 'text-[#110E1B] font-bold'}>
+                        {daysOfSupplyBracket === '28_plus'
+                          ? '$0.00 / unit (Exempt)'
+                          : `+${formatCurrency(outputs.lowInventoryFeePerUnit, currencySymbol)} / unit`}
+                      </strong>
+                    </span>
+                    <span className={daysOfSupplyBracket === '28_plus' ? 'text-emerald-700 font-semibold' : 'text-[#6929EC] font-semibold'}>
+                      {daysOfSupplyBracket === '28_plus' ? '✓ Surcharge waived' : 'Need 28+ days to waive'}
+                    </span>
                   </div>
                 </div>
 
@@ -640,24 +621,14 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    {INBOUND_STRATEGIES.map((strat) => {
+                  {/* Sleek Segmented Pill Track */}
+                  <div className="grid grid-cols-3 p-1 bg-[#F4F1FA] rounded-[12px] border border-[#DCD8EC]">
+                    {[
+                      { id: 'amazon_optimized', label: 'Optimized (4+ Splits)' },
+                      { id: 'partial_split', label: 'Partial Split (2–3)' },
+                      { id: 'minimal_single', label: 'Single Destination' },
+                    ].map((strat) => {
                       const selected = inboundStrategy === strat.id;
-                      const feeText =
-                        strat.id === 'amazon_optimized'
-                          ? '$0.00 (Waived)'
-                          : strat.id === 'partial_split'
-                          ? sizeTier === 'large_bulky'
-                            ? '+$0.68/u'
-                            : sizeTier === 'small_standard'
-                            ? '+$0.12/u'
-                            : '+$0.20/u'
-                          : sizeTier === 'large_bulky'
-                          ? '+$2.16/u'
-                          : sizeTier === 'small_standard'
-                          ? '+$0.21/u'
-                          : '+$0.42/u';
-
                       return (
                         <button
                           key={strat.id}
@@ -666,32 +637,31 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                             setInboundStrategy(strat.id as any);
                             setActivePresetId('');
                           }}
-                          className={`h-[56px] px-3.5 rounded-[12px] text-left transition-all cursor-pointer flex flex-col justify-center border ${
+                          className={`h-[38px] rounded-[9px] text-[11.5px] sm:text-[13px] font-bold transition-all cursor-pointer flex items-center justify-center truncate px-1.5 ${
                             selected
-                              ? 'border-2 border-[#6929EC] bg-[#F5F2FD] shadow-xs'
-                              : 'border-[#DCD8EC] bg-white hover:border-[#110E1B]/30 hover:bg-[#FAF9FD]'
+                              ? 'bg-[#6929EC] text-white shadow-xs'
+                              : 'text-[#4E4A60] hover:text-[#110E1B] hover:bg-white/60'
                           }`}
                         >
-                          <div className="flex items-center justify-between">
-                            <span className="text-[13.5px] font-bold text-[#110E1B]">
-                              {strat.title}
-                            </span>
-                            <span className={`text-[12px] font-extrabold tabular-nums ${
-                              selected
-                                ? 'text-[#5B1FD6]'
-                                : strat.isFree
-                                ? 'text-emerald-700'
-                                : 'text-[#6929EC]'
-                            }`}>
-                              {feeText}
-                            </span>
-                          </div>
-                          <div className="text-[11px] text-[#5E5B70] font-medium mt-0.5">
-                            {strat.sub}
-                          </div>
+                          {strat.label}
                         </button>
                       );
                     })}
+                  </div>
+
+                  {/* Clean Contextual Status Caption */}
+                  <div className="flex items-center justify-between text-[12px] px-1 pt-2 text-[#5E5B70]">
+                    <span>
+                      Placement fee:{' '}
+                      <strong className={inboundStrategy === 'amazon_optimized' ? 'text-emerald-700 font-extrabold' : 'text-[#110E1B] font-bold'}>
+                        {inboundStrategy === 'amazon_optimized'
+                          ? '$0.00 / unit (Waived)'
+                          : `+${formatCurrency(outputs.inboundPlacementFeePerUnit, currencySymbol)} / unit`}
+                      </strong>
+                    </span>
+                    <span className={inboundStrategy === 'amazon_optimized' ? 'text-emerald-700 font-semibold' : 'text-[#6929EC] font-semibold'}>
+                      {inboundStrategy === 'amazon_optimized' ? '✓ Free across 4+ splits' : 'Split 4+ to waive fee'}
+                    </span>
                   </div>
                 </div>
 

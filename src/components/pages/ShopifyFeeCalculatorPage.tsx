@@ -642,8 +642,8 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                           onClick={() => applyPreset(preset)}
                           className={`px-3 py-1 rounded-[8px] text-[12px] font-semibold transition-colors cursor-pointer border ${
                             active
-                              ? 'bg-[#110E1B] text-white border-[#110E1B] shadow-2xs'
-                              : 'bg-white text-[#2B273C] border-[#DCD8EC] hover:border-[#110E1B]/30 hover:bg-[#F9F8FD]'
+                              ? 'bg-[#6929EC] text-white border-[#6929EC] shadow-2xs'
+                              : 'bg-white text-[#2B273C] border-[#DCD8EC] hover:border-[#6929EC]/40 hover:bg-[#FAF9FD]'
                           }`}
                         >
                           {preset.label}
@@ -653,102 +653,74 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                   </div>
                 </div>
 
-                {/* Clean Form-Native Plan Tier Selector (No Truncation, No Cringe Boxes) */}
+                {/* Clean Form-Native Plan Tier Selector (Sleek Segmented Track, No Clutter) */}
                 <div className="mt-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div className="flex items-center justify-between mb-2">
                     <label className="block text-[13.5px] sm:text-[14px] font-bold text-[#110E1B]">
                       Shopify Plan Tier
                     </label>
 
-                    <div className="flex items-center gap-2">
-                      {/* Regional vs US Domestic schedule toggle */}
-                      <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#DCD8EC]">
-                        <button
-                          type="button"
-                          onClick={() => setPricingRegion('international')}
-                          className={`px-2.5 py-1 rounded-[6px] text-[11px] font-semibold transition-colors cursor-pointer ${
-                            pricingRegion === 'international'
-                              ? 'bg-white text-[#110E1B] shadow-2xs'
-                              : 'text-[#2B273C] hover:text-[#110E1B]'
-                          }`}
-                          title="Regional pricing for international stores ($22 / $58 / $359)"
-                        >
-                          Regional
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setPricingRegion('us_standard')}
-                          className={`px-2.5 py-1 rounded-[6px] text-[11px] font-semibold transition-colors cursor-pointer ${
-                            pricingRegion === 'us_standard'
-                              ? 'bg-white text-[#110E1B] shadow-2xs'
-                              : 'text-[#2B273C] hover:text-[#110E1B]'
-                          }`}
-                          title="US Domestic schedule ($29 / $79 / $299)"
-                        >
-                          US
-                        </button>
-                      </div>
-
-                      {/* Billing Cycle Toggle */}
-                      <div className="inline-flex rounded-[8px] bg-[#F3F3F6] p-0.5 border border-[#DCD8EC]">
-                        <button
-                          type="button"
-                          onClick={() => setBillingCycle('monthly')}
-                          className={`px-2.5 py-1 rounded-[6px] text-[11px] font-semibold transition-colors cursor-pointer ${
-                            billingCycle === 'monthly'
-                              ? 'bg-white text-[#110E1B] shadow-2xs'
-                              : 'text-[#2B273C] hover:text-[#110E1B]'
-                          }`}
-                        >
-                          Monthly
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setBillingCycle('annual')}
-                          className={`px-2.5 py-1 rounded-[6px] text-[11px] font-semibold transition-colors cursor-pointer ${
-                            billingCycle === 'annual'
-                              ? 'bg-white text-[#6929EC] shadow-2xs'
-                              : 'text-[#2B273C] hover:text-[#110E1B]'
-                          }`}
-                        >
-                          Annual (-25%)
-                        </button>
-                      </div>
+                    {/* Billing Cycle Toggle */}
+                    <div className="inline-flex rounded-[8px] bg-[#F4F1FA] p-0.5 border border-[#DCD8EC]">
+                      <button
+                        type="button"
+                        onClick={() => setBillingCycle('monthly')}
+                        className={`px-2.5 py-1 rounded-[6px] text-[11px] font-bold transition-all cursor-pointer ${
+                          billingCycle === 'monthly'
+                            ? 'bg-[#6929EC] text-white shadow-xs'
+                            : 'text-[#4E4A60] hover:text-[#110E1B]'
+                        }`}
+                      >
+                        Monthly
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setBillingCycle('annual')}
+                        className={`px-2.5 py-1 rounded-[6px] text-[11px] font-bold transition-all cursor-pointer ${
+                          billingCycle === 'annual'
+                            ? 'bg-[#6929EC] text-white shadow-xs'
+                            : 'text-[#4E4A60] hover:text-[#110E1B]'
+                        }`}
+                      >
+                        Annual (-25%)
+                      </button>
                     </div>
                   </div>
 
-                  {/* Compact 4-Segment Plan Selector (Sleek, Form-Native, No Truncation) */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">
+                  {/* Sleek 4-Segment Plan Track */}
+                  <div className="grid grid-cols-4 p-1 bg-[#F4F1FA] rounded-[12px] border border-[#DCD8EC]">
                     {PLAN_IDS.map((pid) => {
                       const spec = SHOPIFY_PLANS[pid];
-                      const regSpec = SHOPIFY_REGIONAL_PRICING[pricingRegion][pid];
                       const selected = planId === pid;
-                      const price = billingCycle === 'annual' ? regSpec.annualMonthlyPrice : regSpec.monthlyPrice;
                       return (
                         <button
                           key={pid}
                           type="button"
                           onClick={() => handlePlanChange(pid)}
-                          className={`px-3 py-2 rounded-[10px] text-left transition-all cursor-pointer border ${
+                          className={`h-[38px] rounded-[9px] text-[12px] sm:text-[13px] font-bold transition-all cursor-pointer flex items-center justify-center ${
                             selected
-                              ? 'border-2 border-[#6929EC] bg-[#F5F2FD] shadow-xs'
-                              : 'border-[#DCD8EC] bg-white hover:border-[#110E1B]/30 hover:bg-[#FAF9FD]'
+                              ? 'bg-[#6929EC] text-white shadow-xs'
+                              : 'text-[#4E4A60] hover:text-[#110E1B] hover:bg-white/60'
                           }`}
                         >
-                          <div className="flex items-center justify-between">
-                            <span className="text-[13.5px] font-bold text-[#110E1B]">{spec.name}</span>
-                            <span className="text-[12.5px] font-extrabold text-[#110E1B] tabular-nums">
-                              {currencySymbol}{price}<span className="text-[10px] font-medium text-[#4E4A60]">/mo</span>
-                            </span>
-                          </div>
-                          <div className={`text-[11px] font-semibold tabular-nums mt-0.5 ${
-                            selected ? 'text-[#5B1FD6]' : 'text-[#6929EC]'
-                          }`}>
-                            {spec.cardRatePct}% + $0.30
-                          </div>
+                          {spec.name}
                         </button>
                       );
                     })}
+                  </div>
+
+                  {/* Clean Contextual Status Caption */}
+                  <div className="flex items-center justify-between text-[12px] px-1 pt-2 text-[#5E5B70]">
+                    <span>
+                      Card processing:{' '}
+                      <strong className="text-[#110E1B] font-bold">
+                        {SHOPIFY_PLANS[planId].cardRatePct}% + $0.30
+                      </strong>{' '}
+                      per order
+                    </span>
+                    <span className="font-semibold text-[#6929EC]">
+                      {currencySymbol}{billingCycle === 'annual' ? SHOPIFY_REGIONAL_PRICING[pricingRegion][planId].annualMonthlyPrice : SHOPIFY_REGIONAL_PRICING[pricingRegion][planId].monthlyPrice}/mo ({billingCycle === 'annual' ? 'billed annually' : 'billed monthly'})
+                    </span>
                   </div>
                 </div>
 
