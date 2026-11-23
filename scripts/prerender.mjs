@@ -683,7 +683,7 @@ function generateHomeStaticContent(route) {
               <div class="relative w-full max-w-[320px] sm:max-w-[340px] pl-4 sm:pl-8">
                 <div class="h-[340px] rounded-[24px] bg-[#F3EFEA] border border-[#E7E0D7] p-6 flex flex-col justify-between">
                   <div class="space-y-2.5 pt-1 text-[13px]">
-                    <div class="text-[11px] font-medium uppercase tracking-[0.06em] text-[#7D756C] mb-3">2026 channel payout ranking</div>
+                    <div class="text-[11px] font-medium uppercase tracking-[0.06em] text-[#575049] mb-3">2026 channel payout ranking</div>
                     <div class="flex justify-between px-3.5 py-2.5 rounded-[12px] bg-white"><span class="text-[#575049]">Shopify</span><span class="font-semibold tabular-nums text-[#1C1917]">$29.25</span></div>
                     <div class="flex justify-between px-3.5 py-2.5 rounded-[12px] bg-white"><span class="text-[#575049]">Stripe</span><span class="font-semibold tabular-nums text-[#1C1917]">$29.25</span></div>
                     <div class="flex justify-between px-3.5 py-2.5 rounded-[12px] bg-white"><span class="text-[#575049]">PayPal</span><span class="font-semibold tabular-nums text-[#1C1917]">$28.76</span></div>
@@ -753,7 +753,7 @@ function generateHomeStaticContent(route) {
                   <div>
                     <div class="flex items-center justify-between">
                       <div class="flex h-8 w-8 items-center justify-center shrink-0">${c.icon}</div>
-                      <span class="font-mono text-[11px] font-medium text-[#78748A]">${c.rate}</span>
+                      <span class="font-mono text-[11px] font-medium text-[#5E5B70]">${c.rate}</span>
                     </div>
                     <h3 class="mt-4 font-display text-[16px] font-semibold tracking-[-0.015em] text-[#110E1B]">${c.title}</h3>
                     <p class="mt-1.5 text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">${c.desc}</p>
@@ -766,7 +766,7 @@ function generateHomeStaticContent(route) {
               <div>
                 <div class="flex items-center justify-between">
                   <div class="flex h-8 w-8 items-center justify-center shrink-0 text-[#6929EC]"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></div>
-                  <span class="font-mono text-[11px] font-medium text-[#78748A]">2026 Roadmap</span>
+                  <span class="font-mono text-[11px] font-medium text-[#5E5B70]">2026 Roadmap</span>
                 </div>
                 <h3 class="mt-4 font-display text-[16px] font-semibold tracking-[-0.015em] text-[#110E1B]">Request a seller calculator</h3>
                 <p class="mt-1.5 text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">Need another marketplace schedule, VAT country preset, or customs tariff formula added next? Let us know.</p>
@@ -1155,6 +1155,7 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
   const isCsvAuditor = route.slug === 'payout-statement-auditor';
   const isBreakEvenRoas = route.slug === 'break-even-roas-calculator';
   const isProductMargin = route.slug === 'product-margin-calculator';
+  const isAmazonFba = route.slug === 'amazon-fba-low-inventory-fee-calculator';
   const isBackgroundRemover = route.slug === 'background-remover';
   const isWhisper = route.slug === 'whisper-transcriber';
   const isThermalLabel = route.slug === 'thermal-label-barcode-studio';
@@ -1384,6 +1385,118 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
             <div class="pt-4 mt-4 border-t border-white/20 flex items-center justify-between">
               <span class="text-[12px] font-medium text-white/80">Pricing &amp; Margin Audit</span>
               <span class="text-[12px] font-bold text-white underline">Export Plan &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  if (isAmazonFba) {
+    return `
+      <!-- Amazon FBA Studio Workbench -->
+      <section aria-label="Amazon FBA Studio Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="bg-white rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] p-5 sm:p-7 flex flex-col justify-between text-left font-sans">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-[#DCD8EC]">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-[#110E1B] text-[18px]">FBA Inventory &amp; Inbound Parameters</span>
+                </div>
+                <span class="text-[12px] font-semibold text-[#6929EC]">Preset: Severe (&lt;14d)</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+                <div class="space-y-1">
+                  <label class="block text-[13px] font-bold text-[#110E1B]">Monthly Units Sold</label>
+                  <div class="h-[46px] rounded-[10px] bg-[#FAF9FD] border border-[#DCD8EC] px-3.5 flex items-center font-mono font-bold text-[#110E1B] text-[15px]">
+                    500 units
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[13px] font-bold text-[#110E1B]">Selling Price ($)</label>
+                  <div class="h-[46px] rounded-[10px] bg-[#FAF9FD] border border-[#DCD8EC] px-3.5 flex items-center font-mono font-bold text-[#110E1B] text-[15px]">
+                    $ 29.99
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[13px] font-bold text-[#110E1B]">Historical Days of Supply</label>
+                  <div class="h-[46px] rounded-[10px] bg-[#FAF9FD] border border-[#DCD8EC] px-3.5 flex items-center font-mono font-bold text-[#110E1B] text-[15px]">
+                    &lt; 14 Days ($0.97 / u drag)
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[13px] font-bold text-[#110E1B]">Inbound Placement Strategy</label>
+                  <div class="h-[46px] rounded-[10px] bg-[#FAF9FD] border border-[#DCD8EC] px-3.5 flex items-center font-mono font-bold text-[#110E1B] text-[15px]">
+                    Single Destination (+$0.42 / u)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-[#DCD8EC] flex items-center justify-between text-[12px] text-[#5E5B70]">
+              <span>Amazon FBA Size Tier: <strong class="text-[#110E1B] font-bold">Large Standard (&lt;3 lbs)</strong></span>
+              <span class="font-semibold text-[#6929EC]">Base Pick &amp; Pack: $3.75</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="bg-[#6929EC] text-white rounded-[20px] border border-[#5B1FD6] shadow-[0_16px_48px_-12px_rgba(105,41,236,0.4)] p-6 sm:p-7 flex flex-col justify-between text-left font-sans">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-white/20">
+                <span class="text-[13px] font-semibold text-white/90">2026 Amazon Fee Drag &amp; Surcharge Audit</span>
+                <span class="text-[11px] font-mono bg-white/10 px-2 py-0.5 rounded text-white font-medium">Monthly store</span>
+              </div>
+
+              <div class="mt-4">
+                <span class="block text-[12px] font-medium text-white/80 uppercase tracking-wider">Total Avoidable Surcharges</span>
+                <div class="font-display text-[44px] font-bold text-white tabular-nums tracking-tight mt-1 leading-none">
+                  +$695.00<span class="text-[20px] font-medium text-white/70 ml-1">/mo</span>
+                </div>
+                <div class="text-[12px] text-white/80 mt-1.5">
+                  +$8,340.00/yr impact • 4.6% margin drag
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 mt-4 border-t border-white/15 text-[12px]">
+                <div>
+                  <span class="text-white/70 block text-[11px]">Low-Inventory</span>
+                  <span class="font-bold text-white text-[16px] block tabular-nums">$0.97</span>
+                  <span class="text-white/60 text-[10.5px]">/unit</span>
+                </div>
+                <div>
+                  <span class="text-white/70 block text-[11px]">Inbound Split</span>
+                  <span class="font-bold text-white text-[16px] block tabular-nums">$0.42</span>
+                  <span class="text-white/60 text-[10.5px]">/unit</span>
+                </div>
+                <div>
+                  <span class="text-white/70 block text-[11px]">Base Pick &amp; Pack</span>
+                  <span class="font-bold text-white text-[16px] block tabular-nums">$3.75</span>
+                  <span class="text-white/60 text-[10.5px]">Standard</span>
+                </div>
+                <div>
+                  <span class="text-white/70 block text-[11px]">Total FBA Fee</span>
+                  <span class="font-bold text-white text-[16px] block tabular-nums">$5.14</span>
+                  <span class="text-white/60 text-[10.5px]">Per unit</span>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-white/15 divide-y divide-white/15 text-[12.5px]">
+                <div class="py-2.5 flex items-center justify-between">
+                  <span class="text-white/80 font-medium">Reorder Target Buffer</span>
+                  <span class="font-bold text-white text-right tabular-nums">+584 units (Saves $485/mo)</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between">
+                  <span class="text-white/80 font-medium">Optimized Inbound (4+ Splits)</span>
+                  <span class="font-bold text-white text-right tabular-nums">Waives $210/mo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-white/20 flex items-center justify-between">
+              <span class="text-[12px] font-medium text-white/80">Amazon FBA Audit</span>
+              <span class="text-[12px] font-bold text-white underline">Copy Audit Summary &rarr;</span>
             </div>
           </div>
         </div>

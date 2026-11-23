@@ -424,7 +424,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                   className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#EAE2D7]"
                 />
                 <div className="relative space-y-2.5 pt-1">
-                  <div className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#7D756C] mb-3">
+                  <div className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#575049] mb-3">
                     2026 channel payout ranking
                   </div>
                   {rankedChannels.slice(0, 3).map((ch) => (
@@ -740,7 +740,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
             <h3 className="text-[15px] font-medium text-[#110E1B]">
               Compare all 6 channels on a {currencySymbol}{gross.toFixed(0)} order
             </h3>
-            <span className="text-[12px] font-body text-[#86829A]">Click a channel to inspect</span>
+            <span className="text-[12px] font-body text-[#5E5A70]">Click a channel to inspect</span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-4">
@@ -773,7 +773,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                   </div>
                   <div
                     className={`relative z-10 text-[12px] font-body tabular-nums mt-0.5 ${
-                      isSelected ? 'text-[#6929EC] font-medium' : 'text-[#86829A]'
+                      isSelected ? 'text-[#6929EC] font-medium' : 'text-[#5E5B70]'
                     }`}
                   >
                     <OdometerNumber value={`${ch.feePct.toFixed(1)}%`} /> fee
@@ -830,7 +830,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                   <div className="flex h-8 w-8 items-center justify-center shrink-0 text-[#6929EC]">
                     <Plus className="w-6 h-6" />
                   </div>
-                  <span className="font-mono text-[11px] font-medium text-[#78748A]">
+                  <span className="font-mono text-[11px] font-medium text-[#5E5B70]">
                     2026 Roadmap
                   </span>
                 </div>

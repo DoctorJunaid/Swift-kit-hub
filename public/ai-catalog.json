@@ -1,0 +1,76 @@
+{
+  "$schema": "https://agentic.org/schema/v1/ai-catalog.json",
+  "name": "SwiftKitHub",
+  "version": "1.0.0",
+  "description": "Deterministic, 100% client-side financial and unit economics calculation suite for e-commerce, advertising, and marketplace sellers.",
+  "url": "https://swiftkithub.com",
+  "author": {
+    "name": "Muhammad Junaid",
+    "url": "https://muhammadjunaid.dev"
+  },
+  "capabilities": [
+    "financial-calculations",
+    "unit-economics",
+    "marketplace-fee-auditing",
+    "roas-optimization",
+    "customs-tariff-modeling"
+  ],
+  "tools": [
+    {
+      "id": "break-even-roas-calculator",
+      "name": "Break-Even ROAS Calculator",
+      "description": "Calculate exact minimum break-even ROAS, net profit margin, and kill-point CPA targets for advertising campaigns.",
+      "path": "/break-even-roas-calculator",
+      "category": "Marketing & Advertising Calculators"
+    },
+    {
+      "id": "product-margin-calculator",
+      "name": "Product Margin & Markup Calculator",
+      "description": "Calculate gross margin, markup percentage, keystone pricing, and unit volume break-even.",
+      "path": "/product-margin-calculator",
+      "category": "E-Commerce & Shopify Calculators"
+    },
+    {
+      "id": "amazon-fba-low-inventory-fee-calculator",
+      "name": "Amazon FBA Low-Inventory Fee Calculator",
+      "description": "Model avoidable FBA fee drag, low-inventory surcharges, and inbound placement strategies for 2026.",
+      "path": "/amazon-fba-low-inventory-fee-calculator",
+      "category": "E-Commerce & Shopify Calculators"
+    },
+    {
+      "id": "us-cbp-de-minimis-800-suspension-calculator",
+      "name": "US CBP De Minimis ($800) Suspension Calculator",
+      "description": "Calculate landed unit economics under Section 321 de minimis suspension, Section 301 China tariffs, and postal entry fees.",
+      "path": "/us-cbp-de-minimis-800-suspension-calculator",
+      "category": "E-Commerce & Shopify Calculators"
+    },
+    {
+      "id": "payout-statement-auditor",
+      "name": "Payout Statement Fee Auditor",
+      "description": "Audit multi-channel marketplace disbursement statements against expected take-rates and hidden fee deductions.",
+      "path": "/payout-statement-auditor",
+      "category": "E-Commerce & Shopify Calculators"
+    },
+    {
+      "id": "shopify-fee-calculator",
+      "name": "Shopify Payments Fee Calculator",
+      "description": "Calculate credit card transaction cuts, payment gateway rates, and payout amounts across all Shopify plans.",
+      "path": "/shopify-fee-calculator",
+      "category": "E-Commerce & Shopify Calculators"
+    },
+    {
+      "id": "etsy-fee-calculator",
+      "name": "Etsy Seller Fee Calculator",
+      "description": "Reconcile listing fees, transaction cuts, payment processing, regulatory fees, and offsite ad commissions on Etsy.",
+      "path": "/etsy-fee-calculator",
+      "category": "E-Commerce & Shopify Calculators"
+    },
+    {
+      "id": "tiktok-shop-fee-calculator-us",
+      "name": "TikTok Shop US Fee & Profit Calculator",
+      "description": "Calculate TikTok Shop US referral fees, affiliate cuts, shipping subsidies, and seller net margin.",
+      "path": "/tiktok-shop-fee-calculator-us",
+      "category": "E-Commerce & Shopify Calculators"
+    }
+  ]
+}

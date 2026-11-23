@@ -87,7 +87,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[12px] font-body text-[#86829A]">
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[12px] font-body text-[#5E5B70]">
           <div className="flex flex-wrap items-center gap-4">
             <a
               href="/"

@@ -99,7 +99,7 @@ export const SwiftKitHubMark: React.FC<IconProps> = ({ className = 'h-9 w-auto' 
     loading="eager"
     decoding="async"
     aria-hidden="true"
-    className={`object-contain shrink-0 select-none ${className}`}
+    className={`object-contain shrink-0 select-none aspect-[41/36] ${className}`}
   />
 );
 
@@ -111,7 +111,7 @@ export const SwiftKitHubWordmark: React.FC<IconProps> = ({ className = 'h-[21px]
     height={22}
     loading="eager"
     decoding="async"
-    className={`object-contain shrink-0 select-none ${className}`}
+    className={`object-contain shrink-0 select-none aspect-[149/22] ${className}`}
   />
 );
 
