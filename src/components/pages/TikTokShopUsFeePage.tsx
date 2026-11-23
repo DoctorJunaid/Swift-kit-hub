@@ -213,15 +213,12 @@ const ResilientInput: React.FC<ResilientInputProps> = ({
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-1.5">
-        <label htmlFor={id} className="block text-[13px] font-semibold text-[#110E1B] truncate">
-          {label}
-        </label>
-        {helpText && <span className="text-[11px] text-[#86829A] hidden sm:inline">{helpText}</span>}
-      </div>
+      <label htmlFor={id} className="block text-[13.5px] font-semibold text-[#110E1B] mb-1.5 leading-snug">
+        {label}
+      </label>
       <div className="relative flex items-center">
         {prefix && (
-          <span className="absolute left-3.5 text-[14px] font-semibold text-[#86829A] select-none pointer-events-none">
+          <span className="absolute left-3.5 text-[15px] font-semibold text-[#86829A] select-none pointer-events-none">
             {prefix}
           </span>
         )}
@@ -244,16 +241,21 @@ const ResilientInput: React.FC<ResilientInputProps> = ({
               onChange(0);
             }
           }}
-          className={`w-full h-[46px] rounded-[12px] bg-[#F3F3F6] border-0 text-[16px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors ${
+          className={`w-full h-[48px] rounded-[12px] bg-[#F3F3F6] border border-transparent text-[16px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/15 outline-none transition-all ${
             prefix ? 'pl-8' : 'pl-3.5'
           } ${suffix ? 'pr-9' : 'pr-3.5'}`}
         />
         {suffix && (
-          <span className="absolute right-3.5 text-[13px] font-semibold text-[#86829A] select-none pointer-events-none">
+          <span className="absolute right-3.5 text-[14px] font-semibold text-[#86829A] select-none pointer-events-none">
             {suffix}
           </span>
         )}
       </div>
+      {helpText && (
+        <span className="block text-[11px] text-[#86829A] mt-1 pl-0.5 leading-tight">
+          {helpText}
+        </span>
+      )}
     </div>
   );
 };
@@ -503,13 +505,13 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
       <div className="space-y-10">
         {/* Presets Segment Bar */}
         <section aria-label="TikTok Shop Product Presets">
-          <div className="flex items-center justify-between mb-2.5">
+          <div className="flex items-center justify-between mb-2">
             <span className="text-[12px] font-bold text-[#5E5B70] uppercase tracking-wider">
-              Popular TikTok Shop Benchmarks
+              TikTok Shop US Presets
             </span>
-            <span className="text-[11px] text-[#86829A]">Click to test 2026 scenarios</span>
+            <span className="text-[11px] text-[#86829A]">Click to auto-populate</span>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             {TIKTOK_US_PRESETS.map((p) => {
               const isSelected = activePreset === p.id;
               return (
@@ -517,16 +519,13 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                   key={p.id}
                   type="button"
                   onClick={() => handleApplyPreset(p)}
-                  className={`p-2.5 rounded-[12px] text-left transition-all border cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-[10px] text-[13px] font-bold transition-all cursor-pointer border ${
                     isSelected
-                      ? 'bg-white border-[#6929EC] ring-2 ring-[#6929EC]/15 shadow-xs'
-                      : 'bg-white border-[#EAE7F5] hover:border-[#6929EC]/40 hover:bg-[#FDFCFE]'
+                      ? 'bg-[#6929EC] text-white border-[#6929EC] shadow-xs'
+                      : 'bg-white text-[#2B273C] border-[#EAE7F5] hover:border-[#6929EC]/40 hover:bg-[#FAF9FD]'
                   }`}
                 >
-                  <div className={`text-[12.5px] font-bold truncate ${isSelected ? 'text-[#6929EC]' : 'text-[#110E1B]'}`}>
-                    {p.name}
-                  </div>
-                  <div className="text-[10.5px] text-[#5E5B70] truncate mt-0.5">{p.sub}</div>
+                  {p.name}
                 </button>
               );
             })}
@@ -560,10 +559,13 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
 
                 {/* Category Tier Selector */}
                 <div className="mt-5">
-                  <label className="block text-[12.5px] font-semibold text-[#110E1B] mb-2">
-                    TikTok Shop Referral Category Tier (2026)
-                  </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="block text-[13.5px] font-semibold text-[#110E1B]">
+                      TikTok Shop Referral Category Tier (2026)
+                    </label>
+                    <span className="text-[12px] font-semibold text-[#6929EC]">{referralFeePercent}% active</span>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 p-1 bg-[#F3F3F6] rounded-[12px] gap-1">
                     {CATEGORY_TIERS.map((tier) => {
                       const isSelected = selectedCategory === tier.label;
                       return (
@@ -576,17 +578,26 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                               setReferralFeePercent(tier.rate);
                             }
                           }}
-                          className={`p-2 rounded-[10px] text-center border transition-all cursor-pointer ${
+                          className={`h-[40px] rounded-[10px] text-[13px] font-bold transition-all flex items-center justify-center cursor-pointer ${
                             isSelected
-                              ? 'bg-[#F4F1FF] border-[#6929EC] text-[#6929EC] font-bold'
-                              : 'bg-[#F9F9FB] border-[#EAE7F5] text-[#5E5B70] hover:border-[#6929EC]/30 font-medium'
+                              ? 'bg-[#6929EC] text-white shadow-xs'
+                              : 'text-[#5E5B70] hover:text-[#110E1B]'
                           }`}
                         >
-                          <div className="text-[12px]">{tier.label}</div>
+                          {tier.label}
                         </button>
                       );
                     })}
                   </div>
+                  <p className="text-[12px] text-[#5E5B70] mt-1.5 px-0.5">
+                    {selectedCategory === 'Electronics (6.0%)'
+                      ? 'Reduced 6.0% tier for audio, gadgets, peripherals, and consumer electronics.'
+                      : selectedCategory === 'Fine Jewelry (5.0%)'
+                      ? 'Certified 5.0% tier for fine jewelry, precious metals, and luxury items.'
+                      : selectedCategory === 'Custom'
+                      ? 'Custom negotiated or enterprise contract rate.'
+                      : 'Standard 8.0% commission across apparel, beauty, home, toys, and lifestyle.'}
+                  </p>
                 </div>
 
                 {/* Primary Financial Inputs */}
@@ -600,7 +611,6 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                       setPrice(v);
                       setActivePreset('custom');
                     }}
-                    helpText="Retail price before buyer sales tax"
                   />
                   <ResilientInput
                     id="tt-cogs"
@@ -611,7 +621,6 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                       setCogs(v);
                       setActivePreset('custom');
                     }}
-                    helpText="Product manufacturing or wholesale"
                   />
                   <ResilientInput
                     id="tt-shipping"
@@ -622,7 +631,6 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                       setShippingCost(v);
                       setActivePreset('custom');
                     }}
-                    helpText="FBT rate ($3.50-$6.50) or self-ship"
                   />
                   <ResilientInput
                     id="tt-affiliate"
@@ -633,13 +641,12 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                       setAffiliatePercent(v);
                       setActivePreset('custom');
                     }}
-                    helpText="Cut paid to affiliate creators"
                   />
                 </div>
 
                 {/* Affiliate Quick Pills */}
-                <div className="mt-2.5 flex items-center gap-1.5 flex-wrap">
-                  <span className="text-[11px] font-medium text-[#5E5B70] mr-1">Affiliate Quick Tiers:</span>
+                <div className="mt-3 flex items-center gap-2 flex-wrap">
+                  <span className="text-[12px] font-semibold text-[#5E5B70] mr-0.5">Quick Tiers:</span>
                   {[0, 5, 10, 15, 20].map((rate) => (
                     <button
                       key={rate}
@@ -648,9 +655,9 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                         setAffiliatePercent(rate);
                         setActivePreset('custom');
                       }}
-                      className={`px-2 py-0.5 rounded-[6px] text-[11px] font-medium border transition-colors cursor-pointer ${
+                      className={`px-3 py-1 rounded-[8px] text-[12px] font-bold border transition-colors cursor-pointer ${
                         affiliatePercent === rate
-                          ? 'bg-[#110E1B] text-white border-[#110E1B]'
+                          ? 'bg-[#6929EC] text-white border-[#6929EC] shadow-2xs'
                           : 'bg-white text-[#5E5B70] border-[#EAE7F5] hover:border-[#6929EC]'
                       }`}
                     >

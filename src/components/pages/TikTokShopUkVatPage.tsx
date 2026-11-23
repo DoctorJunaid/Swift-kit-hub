@@ -156,15 +156,12 @@ const ResilientInput: React.FC<ResilientInputProps> = ({
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-1.5">
-        <label htmlFor={id} className="block text-[13px] font-semibold text-[#110E1B] truncate">
-          {label}
-        </label>
-        {helpText && <span className="text-[11px] text-[#86829A] hidden sm:inline">{helpText}</span>}
-      </div>
+      <label htmlFor={id} className="block text-[13.5px] font-semibold text-[#110E1B] mb-1.5 leading-snug">
+        {label}
+      </label>
       <div className="relative flex items-center">
         {prefix && (
-          <span className="absolute left-3.5 text-[14px] font-semibold text-[#86829A] select-none pointer-events-none">
+          <span className="absolute left-3.5 text-[15px] font-semibold text-[#86829A] select-none pointer-events-none">
             {prefix}
           </span>
         )}
@@ -187,16 +184,21 @@ const ResilientInput: React.FC<ResilientInputProps> = ({
               onChange(0);
             }
           }}
-          className={`w-full h-[46px] rounded-[12px] bg-[#F3F3F6] border-0 text-[16px] font-medium text-[#110E1B] tabular-nums focus:bg-white focus:ring-2 focus:ring-[#6929EC]/20 outline-none transition-colors ${
+          className={`w-full h-[48px] rounded-[12px] bg-[#F3F3F6] border border-transparent text-[16px] font-semibold text-[#110E1B] tabular-nums focus:bg-white focus:border-[#6929EC] focus:ring-2 focus:ring-[#6929EC]/15 outline-none transition-all ${
             prefix ? 'pl-8' : 'pl-3.5'
           } ${suffix ? 'pr-9' : 'pr-3.5'}`}
         />
         {suffix && (
-          <span className="absolute right-3.5 text-[13px] font-semibold text-[#86829A] select-none pointer-events-none">
+          <span className="absolute right-3.5 text-[14px] font-semibold text-[#86829A] select-none pointer-events-none">
             {suffix}
           </span>
         )}
       </div>
+      {helpText && (
+        <span className="block text-[11px] text-[#86829A] mt-1 pl-0.5 leading-tight">
+          {helpText}
+        </span>
+      )}
     </div>
   );
 };
@@ -519,13 +521,13 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
       <div className="space-y-10">
         {/* Presets Bar */}
         <section aria-label="TikTok Shop UK Presets">
-          <div className="flex items-center justify-between mb-2.5">
+          <div className="flex items-center justify-between mb-2">
             <span className="text-[12px] font-bold text-[#5E5B70] uppercase tracking-wider">
-              TikTok Shop UK Scenarios
+              TikTok Shop UK Presets
             </span>
-            <span className="text-[11px] text-[#86829A]">Click to test 2026 UK rates</span>
+            <span className="text-[11px] text-[#86829A]">Click to auto-populate</span>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             {TIKTOK_UK_PRESETS.map((p) => {
               const isSelected = activePreset === p.id;
               return (
@@ -533,16 +535,13 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                   key={p.id}
                   type="button"
                   onClick={() => handleApplyPreset(p)}
-                  className={`p-2.5 rounded-[12px] text-left transition-all border cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-[10px] text-[13px] font-bold transition-all cursor-pointer border ${
                     isSelected
-                      ? 'bg-white border-[#6929EC] ring-2 ring-[#6929EC]/15 shadow-xs'
-                      : 'bg-white border-[#EAE7F5] hover:border-[#6929EC]/40 hover:bg-[#FDFCFE]'
+                      ? 'bg-[#6929EC] text-white border-[#6929EC] shadow-xs'
+                      : 'bg-white text-[#2B273C] border-[#EAE7F5] hover:border-[#6929EC]/40 hover:bg-[#FAF9FD]'
                   }`}
                 >
-                  <div className={`text-[12.5px] font-bold truncate ${isSelected ? 'text-[#6929EC]' : 'text-[#110E1B]'}`}>
-                    {p.name}
-                  </div>
-                  <div className="text-[10.5px] text-[#5E5B70] truncate mt-0.5">{p.sub}</div>
+                  {p.name}
                 </button>
               );
             })}
@@ -574,32 +573,29 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                   </button>
                 </div>
 
-                {/* UK VAT Status Toggle */}
-                <div className="mt-5 p-3.5 rounded-[14px] bg-[#F9F9FB] border border-[#EAE7F5]">
+                {/* HMRC VAT Status Selector */}
+                <div className="mt-5">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[12.5px] font-semibold text-[#110E1B]">
+                    <label className="text-[13.5px] font-semibold text-[#110E1B]">
                       HMRC VAT Registration Status
-                    </span>
-                    <span className="text-[11px] text-[#86829A]">Threshold: £90,000/yr</span>
+                    </label>
+                    <span className="text-[12px] text-[#5E5B70]">UK Threshold: £90,000/yr</span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 p-1 bg-[#F3F3F6] rounded-[12px] gap-1">
                     <button
                       type="button"
                       onClick={() => {
                         setIsVatRegistered(true);
                         setActivePreset('custom');
                       }}
-                      className={`py-2 px-3 rounded-[10px] text-left border transition-all cursor-pointer flex items-center gap-2 ${
+                      className={`h-[42px] rounded-[10px] text-[13px] font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                         isVatRegistered
-                          ? 'bg-white border-[#6929EC] ring-2 ring-[#6929EC]/15 text-[#110E1B]'
-                          : 'bg-white/60 border-[#EAE7F5] text-[#5E5B70] hover:border-[#6929EC]/30'
+                          ? 'bg-white text-[#110E1B] shadow-xs'
+                          : 'text-[#5E5B70] hover:text-[#110E1B]'
                       }`}
                     >
-                      <Building2 className={`w-4 h-4 shrink-0 ${isVatRegistered ? 'text-[#6929EC]' : 'text-[#86829A]'}`} />
-                      <div className="min-w-0">
-                        <div className="text-[12px] font-bold truncate">VAT-Registered (20%)</div>
-                        <div className="text-[10px] text-[#5E5B70] truncate">Remits output VAT to HMRC</div>
-                      </div>
+                      <Building2 className={`w-4 h-4 ${isVatRegistered ? 'text-[#6929EC]' : 'text-[#86829A]'}`} />
+                      <span>VAT-Registered (20% Remitted)</span>
                     </button>
                     <button
                       type="button"
@@ -607,19 +603,21 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                         setIsVatRegistered(false);
                         setActivePreset('custom');
                       }}
-                      className={`py-2 px-3 rounded-[10px] text-left border transition-all cursor-pointer flex items-center gap-2 ${
+                      className={`h-[42px] rounded-[10px] text-[13px] font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                         !isVatRegistered
-                          ? 'bg-white border-[#6929EC] ring-2 ring-[#6929EC]/15 text-[#110E1B]'
-                          : 'bg-white/60 border-[#EAE7F5] text-[#5E5B70] hover:border-[#6929EC]/30'
+                          ? 'bg-white text-[#110E1B] shadow-xs'
+                          : 'text-[#5E5B70] hover:text-[#110E1B]'
                       }`}
                     >
-                      <User className={`w-4 h-4 shrink-0 ${!isVatRegistered ? 'text-[#6929EC]' : 'text-[#86829A]'}`} />
-                      <div className="min-w-0">
-                        <div className="text-[12px] font-bold truncate">Sole Trader (Non-VAT)</div>
-                        <div className="text-[10px] text-[#5E5B70] truncate">Keeps gross price ex-tax</div>
-                      </div>
+                      <User className={`w-4 h-4 ${!isVatRegistered ? 'text-[#6929EC]' : 'text-[#86829A]'}`} />
+                      <span>Sole Trader (Non-VAT)</span>
                     </button>
                   </div>
+                  <p className="text-[12px] text-[#5E5B70] mt-1.5 px-0.5">
+                    {isVatRegistered
+                      ? 'VAT-Registered Business: 20% standard UK output VAT is extracted from the retail price and remitted to HMRC.'
+                      : 'Sole Trader under £90k: exempt from VAT remittance. You retain the full retail price.'}
+                  </p>
                 </div>
 
                 {/* Primary Financial Inputs */}
@@ -633,7 +631,6 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                       setRetailPriceIncVat(v);
                       setActivePreset('custom');
                     }}
-                    helpText="Customer listing price on UK shop"
                   />
                   <ResilientInput
                     id="tt-uk-cogs"
@@ -644,7 +641,6 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                       setLandedCostExVat(v);
                       setActivePreset('custom');
                     }}
-                    helpText="Manufacturing or wholesale cost"
                   />
                   <ResilientInput
                     id="tt-uk-shipping"
@@ -655,7 +651,6 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                       setFbtShippingExVat(v);
                       setActivePreset('custom');
                     }}
-                    helpText="Standard FBT UK delivery (£2.20–£3.50)"
                   />
                   <ResilientInput
                     id="tt-uk-affiliate"
@@ -666,16 +661,18 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                       setAffiliateCommissionPct(v);
                       setActivePreset('custom');
                     }}
-                    helpText="Paid to TikTok creators"
                   />
                 </div>
 
                 {/* Category Tier Selector */}
-                <div className="mt-4 pt-4 border-t border-[#EAE7F5]">
-                  <label className="block text-[12.5px] font-semibold text-[#110E1B] mb-2">
-                    TikTok UK Referral Fee Category
-                  </label>
-                  <div className="grid grid-cols-3 gap-2">
+                <div className="mt-5 pt-4 border-t border-[#EAE7F5]">
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="block text-[13.5px] font-semibold text-[#110E1B]">
+                      TikTok UK Referral Commission Rate
+                    </label>
+                    <span className="text-[12px] font-semibold text-[#6929EC]">{referralFeePct}% active</span>
+                  </div>
+                  <div className="grid grid-cols-3 p-1 bg-[#F3F3F6] rounded-[12px] gap-1">
                     {UK_REFERRAL_TIERS.map((tier) => {
                       const isSelected = selectedCategory === tier.label;
                       return (
@@ -688,17 +685,24 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                               setReferralFeePct(tier.rate);
                             }
                           }}
-                          className={`p-2 rounded-[10px] text-center border transition-all cursor-pointer ${
+                          className={`h-[40px] rounded-[10px] text-[13px] font-bold transition-all flex items-center justify-center cursor-pointer ${
                             isSelected
-                              ? 'bg-[#F4F1FF] border-[#6929EC] text-[#6929EC] font-bold'
-                              : 'bg-[#F9F9FB] border-[#EAE7F5] text-[#5E5B70] hover:border-[#6929EC]/30 font-medium'
+                              ? 'bg-[#6929EC] text-white shadow-xs'
+                              : 'text-[#5E5B70] hover:text-[#110E1B]'
                           }`}
                         >
-                          <div className="text-[12px]">{tier.label}</div>
+                          {tier.label}
                         </button>
                       );
                     })}
                   </div>
+                  <p className="text-[12px] text-[#5E5B70] mt-1.5 px-0.5">
+                    {selectedCategory === 'Electronics (5.0%)'
+                      ? 'Reduced 5.0% tier for audio, computing, phone accessories, and gadgets.'
+                      : selectedCategory === 'Custom Rate'
+                      ? 'Custom contract or negotiated enterprise rate.'
+                      : 'Standard 9.0% commission across apparel, beauty, health, home, and lifestyle.'}
+                  </p>
                 </div>
 
                 {/* Advanced Options Accordion */}
