@@ -10,6 +10,7 @@ import {
   recordRecentTool,
   RegistryTool,
 } from '../../lib/tools-registry';
+import { INDEXABLE_KEEP_SLUGS } from '../../config/indexableSlugs';
 import {
   Search,
   Bookmark,
@@ -89,104 +90,65 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   const sections = useMemo(() => {
     const q = query.toLowerCase().trim();
+    const activeRegistryTools = ALL_REGISTRY_TOOLS.filter((t) => INDEXABLE_KEEP_SLUGS.has(t.slug));
 
     if (!q) {
-      // Default grouped view: Pinned, Recent, Live Tools, Categories, Quick Actions
+      // Default grouped view: Pinned, Recent, Live Tools
       const recents = getRecentToolEntries()
-        .map((r) => ALL_REGISTRY_TOOLS.find((t) => t.id === r.id))
+        .map((r) => activeRegistryTools.find((t) => t.id === r.id || t.slug === r.id))
         .filter((t): t is RegistryTool => Boolean(t))
         .slice(0, 4);
 
       const pinned = pinnedIds
-        .map((id) => ALL_REGISTRY_TOOLS.find((t) => t.id === id))
+        .map((id) => activeRegistryTools.find((t) => t.id === id || t.slug === id))
         .filter((t): t is RegistryTool => Boolean(t))
         .slice(0, 5);
 
-      const liveTools = ALL_REGISTRY_TOOLS.filter((t) => t.status === 'live').slice(0, 8);
+      const liveTools = activeRegistryTools.filter((t) => t.status === 'live');
 
       const mapTool = (t: RegistryTool, prefix: string): PaletteItem => ({
         id: `${prefix}-${t.id}`,
         type: 'tool',
         title: t.name,
-        subtitle: t.categoryShortName,
-        badge: t.status === 'live' ? 'LIVE' : 'SOON',
-        isLive: t.status === 'live',
+        subtitle: t.shortDescription || t.categoryShortName,
+        badge: 'LIVE',
+        isLive: true,
         dotColor: t.dotColor,
         path: t.path,
         toolId: t.id,
         onSelect: () => navigateTo(t.path, t.id),
       });
 
-      const categoryItems: PaletteItem[] = CATEGORIES.map((c) => {
-        const pal = getCategoryPalette(c.id);
-        return {
-          id: `cat-${c.id}`,
-          type: 'category',
-          title: c.name,
-          subtitle: `${c.tools.length} tools in suite`,
-          dotColor: pal.dotColor,
-          path: c.path,
-          onSelect: () => navigateTo(c.path),
-        };
-      });
-
       return [
         { label: 'Pinned Instruments', items: pinned.map((t) => mapTool(t, 'pin')) },
         { label: 'Recent Sessions', items: recents.map((t) => mapTool(t, 'rec')) },
-        { label: 'Live Calculators (15)', items: liveTools.map((t) => mapTool(t, 'live')) },
-        { label: '10 Tool Suites', items: categoryItems },
+        { label: `Verified Seller Calculators (${liveTools.length})`, items: liveTools.map((t) => mapTool(t, 'live')) },
       ].filter((s) => s.items.length > 0);
     }
 
-    // Fuzzy search across tools, categories, and actions
-    const matchingTools = ALL_REGISTRY_TOOLS.filter((t) => {
-      const hay = `${t.name} ${t.description} ${t.categoryName} ${(t.keywords || []).join(' ')}`.toLowerCase();
+    // Fuzzy search across active canonical seller tools
+    const matchingTools = activeRegistryTools.filter((t) => {
+      const hay = `${t.name} ${t.description} ${t.shortDescription} ${t.categoryName} ${(t.keywords || []).join(' ')}`.toLowerCase();
       return q.split(/\s+/).every((word) => hay.includes(word));
-    }).sort((a, b) => {
-      if (a.status === 'live' && b.status !== 'live') return -1;
-      if (a.status !== 'live' && b.status === 'live') return 1;
-      return 0;
     });
-
-    const matchingCats = CATEGORIES.filter((c) =>
-      `${c.name} ${c.description}`.toLowerCase().includes(q)
-    );
 
     const results: { label: string; items: PaletteItem[] }[] = [];
 
     if (matchingTools.length > 0) {
       results.push({
-        label: `Matching Tools (${matchingTools.length})`,
-        items: matchingTools.slice(0, 14).map((t) => ({
+        label: `Matching Calculators (${matchingTools.length})`,
+        items: matchingTools.map((t) => ({
           id: `search-${t.id}`,
           type: 'tool',
           title: t.name,
-          subtitle: `${t.categoryShortName} — ${t.description}`,
-          badge: t.status === 'live' ? 'LIVE' : 'SOON',
-          isLive: t.status === 'live',
+          subtitle: `${t.categoryShortName} — ${t.shortDescription || t.description}`,
+          badge: 'LIVE',
+          isLive: true,
           dotColor: t.dotColor,
           path: t.path,
           toolId: t.id,
           onSelect: () => navigateTo(t.path, t.id),
         })),
-      });
-    }
-
-    if (matchingCats.length > 0) {
-      results.push({
-        label: 'Matching Suites',
-        items: matchingCats.map((c) => {
-          const pal = getCategoryPalette(c.id);
-          return {
-            id: `search-cat-${c.id}`,
-            type: 'category',
-            title: c.name,
-            subtitle: `${c.tools.length} tools`,
-            dotColor: pal.dotColor,
-            path: c.path,
-            onSelect: () => navigateTo(c.path),
-          };
-        }),
       });
     }
 
@@ -310,17 +272,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               {flatItems.length === 0 ? (
                 <div className="py-12 px-6 text-center">
                   <p className="font-display text-lg font-semibold text-[#0E0E10] mb-1">
-                    No tool by "{query}". Want us to build it?
+                    No calculator matching "{query}".
                   </p>
                   <p className="text-xs text-[#55534D] mb-5">
-                    All 74 tools run 100% client-side. Request a custom calculator or utility below.
+                    All 13 seller instruments run 100% client-side in your browser.
                   </p>
                   <a
                     href="/contact"
                     onClick={onClose}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFC21A] text-[#14120A] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#FFB300] transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#110C1D] hover:bg-[#6929EC] text-white font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
                   >
-                    <span>Request This Tool</span>
+                    <span>Request A Calculator</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </a>
                 </div>
@@ -350,16 +312,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                             onClick={item.onSelect}
                             className={`group min-h-[56px] w-full text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-[14px] cursor-pointer transition-colors duration-150 border-0 ${
                               isActive
-                                ? 'bg-[#FFC21A] text-[#14120A]'
-                                : 'bg-transparent text-[#0E0E10] hover:bg-[#F1F5F9]'
+                                ? 'bg-[#F3EEFF] text-[#6929EC]'
+                                : 'bg-transparent text-[#0E0E10] hover:bg-[#F8F6FD]'
                             }`}
                           >
                             <div className="flex items-center gap-3 min-w-0">
                               {item.type === 'category' && (
-                                <FolderKanban className="w-4 h-4 shrink-0 text-[#0E0E10]" />
+                                <FolderKanban className="w-4 h-4 shrink-0 text-[#6929EC]" />
                               )}
                               {item.type === 'action' && (
-                                <Zap className="w-4 h-4 text-[#0E0E10] shrink-0" />
+                                <Zap className="w-4 h-4 text-[#6929EC] shrink-0" />
                               )}
                               <div className="min-w-0">
                                 <div className="text-sm font-semibold truncate flex items-center gap-2">
@@ -367,7 +329,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                                 </div>
                                 <div
                                   className={`text-xs truncate ${
-                                    isActive ? 'text-[#14120A]/75' : 'text-[#55534D]'
+                                    isActive ? 'text-[#6929EC]/80' : 'text-[#747085]'
                                   }`}
                                 >
                                   {item.subtitle}
@@ -395,11 +357,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                                   aria-label={isPinned ? 'Unpin from Workbench' : 'Pin to Workbench'}
                                   className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                                     isPinned
-                                      ? isActive
-                                        ? 'text-[#14120A] bg-[#14120A]/15'
-                                        : 'text-[#14120A] bg-[#FFC21A]/35'
+                                      ? 'text-[#6929EC] bg-[#F0EBFC]'
                                       : isActive
-                                      ? 'text-[#14120A]/70 hover:text-[#14120A]'
+                                      ? 'text-[#6929EC]/70 hover:text-[#6929EC]'
                                       : 'text-[#8C8A83] opacity-0 group-hover:opacity-100 hover:text-[#0E0E10]'
                                   }`}
                                 >
@@ -408,7 +368,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                               )}
                               <CornerDownLeft
                                 className={`w-3.5 h-3.5 transition-transform ${
-                                  isActive ? 'text-[#14120A] translate-x-0' : 'text-[#8C8A83]/50'
+                                  isActive ? 'text-[#6929EC] translate-x-0' : 'text-[#8C8A83]/50'
                                 }`}
                               />
                             </div>

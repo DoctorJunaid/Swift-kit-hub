@@ -126,7 +126,7 @@ export const ReceiptCanvasModal: React.FC<ReceiptCanvasModalProps> = ({
 
     // 4. Header Section
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#FFC21A';
+    ctx.fillStyle = '#A78BFA';
     ctx.font = 'bold 13px "JetBrains Mono", monospace';
     ctx.fillText('> UNIT_ECONOMICS_AUDIT_REPORT', 56, 110);
 
@@ -200,7 +200,7 @@ export const ReceiptCanvasModal: React.FC<ReceiptCanvasModalProps> = ({
     ctx.fillStyle = '#94A3B8';
     ctx.font = '11px "JetBrains Mono", monospace';
     ctx.fillText('BREAK-EVEN ROAS', 72 + (colWidth + 18) * 2, kpiY + 28);
-    ctx.fillStyle = '#FFC21A';
+    ctx.fillStyle = '#A78BFA';
     ctx.font = 'bold 24px "JetBrains Mono", monospace';
     ctx.fillText(formatMultiplier(breakEvenRoas), 72 + (colWidth + 18) * 2, kpiY + 65);
 
@@ -411,7 +411,7 @@ export const ReceiptCanvasModal: React.FC<ReceiptCanvasModalProps> = ({
         {/* Header */}
         <div className="px-6 py-4 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#FFC21A] text-slate-950 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-lg bg-[#6929EC] text-white flex items-center justify-center font-bold">
               <Terminal className="w-4 h-4" />
             </div>
             <div>
@@ -470,7 +470,7 @@ export const ReceiptCanvasModal: React.FC<ReceiptCanvasModalProps> = ({
 
               <div className="flex items-center justify-between">
                 <span className="text-slate-400">Break-Even ROAS</span>
-                <span className="font-mono font-bold text-[#FFC21A]">
+                <span className="font-mono font-bold text-[#A78BFA]">
                   {formatMultiplier(breakEvenRoas)}
                 </span>
               </div>
@@ -479,7 +479,7 @@ export const ReceiptCanvasModal: React.FC<ReceiptCanvasModalProps> = ({
             {/* Virality / Social Sharing Tips */}
             <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-400 text-[11px] leading-relaxed space-y-2">
               <div className="flex items-center gap-1.5 font-bold text-slate-200">
-                <Sparkles className="w-3.5 h-3.5 text-[#FFC21A]" /> Media Buyer Approved
+                <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" /> Media Buyer Approved
               </div>
               <p>
                 Founders and growth marketers share these receipts on X &amp; LinkedIn to benchmark real e-commerce take-home cash after ad spend and platform take rates.
@@ -491,7 +491,7 @@ export const ReceiptCanvasModal: React.FC<ReceiptCanvasModalProps> = ({
               <button
                 type="button"
                 onClick={handleDownload}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#FFC21A] hover:bg-white text-slate-950 font-bold font-mono transition-all shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#6929EC] hover:bg-[#5B21D6] text-white font-bold font-mono transition-all shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
                 <Download className="w-4 h-4" />
                 <span>Download High-Res PNG</span>

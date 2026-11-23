@@ -64,7 +64,7 @@ export const EmbedModal: React.FC<EmbedModalProps> = ({
         {/* Header */}
         <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#FFC21A] text-slate-950 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-lg bg-[#6929EC] text-white flex items-center justify-center font-bold">
               <Code2 className="w-4 h-4" />
             </div>
             <div>
@@ -111,7 +111,7 @@ export const EmbedModal: React.FC<EmbedModalProps> = ({
                       onClick={() => setWidgetHeight(h)}
                       className={`py-1 rounded text-center transition-all cursor-pointer ${
                         widgetHeight === h
-                          ? 'bg-slate-900 text-[#FFC21A] font-bold shadow-xs'
+                          ? 'bg-[#110C1D] text-white font-bold shadow-xs'
                           : 'text-slate-600 hover:bg-slate-50'
                       }`}
                     >
@@ -240,7 +240,7 @@ export const EmbedModal: React.FC<EmbedModalProps> = ({
             <button
               type="button"
               onClick={handleCopy}
-              className="px-5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-[#FFC21A] text-xs font-bold font-mono transition-all shadow-xs inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
+              className="px-5 py-2 rounded-lg bg-[#110C1D] hover:bg-[#6929EC] text-white text-xs font-bold font-mono transition-all shadow-xs inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
             >
               {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
               <span>{copied ? 'Copied to Clipboard!' : 'Copy Embed Code'}</span>

@@ -236,7 +236,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <span className="text-xs font-semibold text-[var(--ink-2)]">
                 {currentPlatform.name}
               </span>
-              <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FFC21A]/25 text-[var(--ink)]">
+              <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F0EBFC] text-[#6929EC]">
                 {currentPlatform.tag}
               </span>
             </div>
@@ -282,7 +282,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   initial={{ width: 0 }}
                   animate={{ width: '74%' }}
                   transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                  className="h-full bg-[#111113] dark:bg-[#FFC21A] rounded-full"
+                  className="h-full bg-[#6929EC] rounded-full"
                 />
               </div>
             </div>
@@ -402,7 +402,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   animate={{ pathLength: 1 }}
                   transition={{ duration: 0.65, ease: 'easeOut' }}
                   d="M4 11.5C58 4.5 148 3.5 216 10.5"
-                  stroke="#FFC21A"
+                  stroke="#6929EC"
                   strokeWidth="6"
                   strokeLinecap="round"
                 />
@@ -551,18 +551,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8C8A83]">
                   BREAK-EVEN ROAS
                 </span>
-                <span className="font-mono text-[10px] font-semibold text-[#FFC21A]">
+                <span className="font-mono text-[10px] font-semibold text-[#A78BFA]">
                   {quickMetrics.statusLabel}
                 </span>
               </div>
 
               <div className="flex items-baseline justify-between mt-0.5">
-                <span className="font-mono text-2xl font-extrabold text-[#FFC21A] tabular-nums tracking-tight">
+                <span className="font-mono text-2xl font-extrabold text-[#A78BFA] tabular-nums tracking-tight">
                   {quickMetrics.breakEvenRoas ? `${quickMetrics.breakEvenRoas.toFixed(2)}x` : 'N/A'}
                 </span>
                 <a
                   href={`/break-even-roas-calculator?price=${quickMetrics.price}&cogs=${quickMetrics.cogs}`}
-                  className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-white hover:text-[#FFC21A] transition-colors"
+                  className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-white hover:text-[#A78BFA] transition-colors"
                 >
                   <span>Full Audit</span>
                   <ArrowRight className="w-3 h-3" />

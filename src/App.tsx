@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ALL_ROUTES, RouteDefinition } from './config/routesData';
 import { CATEGORIES, ToolItem } from './config/categories';
+import { INDEXABLE_KEEP_SLUGS } from './config/indexableSlugs';
 import {
   recordRecentTool,
   getPinnedToolIds,
@@ -195,11 +196,12 @@ export const App: React.FC = () => {
 
   const matchedRoute = ALL_ROUTES.find((r) => {
     if (r.path === '/' && (currentPath === '/' || currentPath === '')) return true;
+    if (!INDEXABLE_KEEP_SLUGS.has(r.slug)) return false;
     return r.path === currentPath;
   });
 
   const matchedProgrammatic = PROGRAMMATIC_ROUTES.find(
-    (p) => p.path === currentPath || p.legacyAliasPath === currentPath || p.slug === currentPath.replace(/^\//, '')
+    (p) => (p.path === currentPath || p.legacyAliasPath === currentPath || p.slug === currentPath.replace(/^\//, '')) && INDEXABLE_KEEP_SLUGS.has(p.slug)
   );
 
   // Normalize legacy nested alias paths to flat canonical URLs without reloading
@@ -209,14 +211,24 @@ export const App: React.FC = () => {
     }
   }, [matchedProgrammatic, currentPath]);
 
+  // Redirect legacy /tools, /popular, /new to homepage #calculators
+  useEffect(() => {
+    if (currentPath === '/tools' || currentPath === '/popular' || currentPath === '/new') {
+      window.history.replaceState(null, '', '/#calculators');
+      setCurrentPath('/');
+      setTimeout(() => {
+        const el = document.getElementById('calculators');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 50);
+    }
+  }, [currentPath]);
+
   const isSpecialPath =
     currentPath === '/' ||
+    currentPath === '' ||
     currentPath === '/tools' ||
     currentPath === '/popular' ||
-    currentPath === '/new' ||
-    Boolean(matchedCategory) ||
-    Boolean(comingSoonMatch) ||
-    Boolean(matchedProgrammatic);
+    currentPath === '/new';
 
   const isNotFound = !matchedRoute && !isSpecialPath;
   const activeRoute: RouteDefinition = matchedRoute || (matchedProgrammatic ? {
@@ -414,60 +426,24 @@ export const App: React.FC = () => {
     !isNotFound &&
     currentPath !== '/' &&
     currentPath !== '/tools' &&
-    !matchedCategory &&
-    !comingSoonMatch &&
-    !matchedProgrammatic &&
     ![
-      'cpm-cpc-ctr-calculator',
-      'meta-ads-profit-calculator',
-      'break-even-roas-calculator',
-      'roas-calculator',
-      'product-margin-calculator',
-      'cpa-cost-per-lead-calculator',
-      'ltv-cac-ratio-calculator',
-      'average-order-value-calculator',
-      'ad-budget-conversion-forecast',
-      'tiktok-ads-performance-calculator',
-      'percentage-calculator',
-      'discount-calculator',
-      'age-calculator',
-      'date-difference-calculator',
-      'unit-converter',
-      'tip-calculator',
-      'compound-interest-calculator',
-      'compare-platform-fees',
-      'ecommerce-formulas-guide',
       'about',
       'privacy-policy',
       'terms-of-service',
       'contact',
-      'shipping-cost-fee-calculator',
-      'discount-sale-price-calculator',
       'payout-statement-auditor',
-      'background-remover',
-      'whisper-transcriber',
-      'pdf-redaction-metadata-sanitizer',
-      'thermal-label-barcode-studio',
-      'tiktok-safe-zone-checker',
-      'instagram-reels-safe-zone-checker',
-      'youtube-shorts-safe-zone-checker',
-      'meta-ads-9x16-safe-zone-preview',
-      'de-minimis-tariff-dropshipping-calculator',
-      'tiktok-shop-sample-roi-calculator',
-      'polar-vs-lemon-squeezy-fee-calculator',
-      'stan-store-vs-beacons-calculator',
-      'skool-vs-kajabi-fee-calculator',
       'amazon-fba-low-inventory-fee-calculator',
-      'temu-local-seller-profit-calculator',
-      'whatnot-fee-calculator',
-      'shopify-cod-rto-profit-calculator',
-      'ecommerce-unit-economics-waterfall',
-      'tiktok-gmv-max-vs-meta-ads-simulator',
-      'wcag-apca-contrast-luminance-calculator',
-      'youtube-shorts-tiktok-rpm-calculator',
-      'pdf-bank-statement-invoice-redactor',
       'etsy-fee-calculator',
       'shopify-fee-calculator',
+      'break-even-roas-calculator',
+      'product-margin-calculator',
+      'us-cbp-de-minimis-800-suspension-calculator',
+      'eu-3-euro-low-value-parcel-duty-ioss',
+      'stripe-fee-calculator',
+      'paypal-fee-calculator',
+      'stripe-vs-lemon-squeezy-vs-polar-mor',
+      'tiktok-shop-fee-calculator-us',
+      'tiktok-shop-fee-calculator-uk',
     ].includes(activeRoute.slug);
 
   const isEmbed = typeof window !== 'undefined' && (
@@ -545,10 +521,10 @@ export const App: React.FC = () => {
                     }}
                     className="min-w-0 flex-1 after:absolute after:inset-0 after:z-10"
                   >
-                    <div className="font-display font-bold text-[15px] text-[var(--ink)] group-hover:text-[#14120A] truncate">
+                    <div className="font-display font-bold text-[15px] text-[var(--ink)] group-hover:text-[#6929EC] truncate">
                       {tool.name}
                     </div>
-                    <div className="font-mono text-[11px] text-[var(--ink-2)] group-hover:text-[#14120A]/80 truncate mt-0.5">
+                    <div className="font-mono text-[11px] text-[var(--ink-2)] group-hover:text-[#6929EC]/80 truncate mt-0.5">
                       {tool.formula}
                     </div>
                   </a>
@@ -556,7 +532,7 @@ export const App: React.FC = () => {
                     type="button"
                     aria-label={`Unpin ${tool.name}`}
                     onClick={(e) => handleTogglePin(e, tool.id)}
-                    className="relative z-20 w-11 h-11 rounded-full flex items-center justify-center text-[#D97706] group-hover:text-[#14120A] cursor-pointer"
+                    className="relative z-20 w-11 h-11 rounded-full flex items-center justify-center text-[#6929EC] group-hover:text-[#5B21D6] cursor-pointer"
                   >
                     <Bookmark className="w-4 h-4 fill-current" />
                   </button>
@@ -569,16 +545,7 @@ export const App: React.FC = () => {
 
       <ErrorBoundary>
         <React.Suspense fallback={<WorkbenchSkeleton />}>
-        {currentPath === '/tools' ? (
-          <main className="flex-1 w-full">
-            <ToolsDirectoryPage
-              currencySymbol={activeSymbol}
-              currencyCode={activeCode}
-              onOpenCommandPalette={handleOpenCommandPalette}
-              onOpenCategorySheet={handleOpenCategorySheet}
-            />
-          </main>
-        ) : currentPath === '/' || currentPath === '/popular' || currentPath === '/new' ? (
+        {currentPath === '/' || currentPath === '/popular' || currentPath === '/new' || currentPath === '/tools' ? (
           <main className="flex-1 w-full">
             <HomePage
               currencySymbol={activeSymbol}

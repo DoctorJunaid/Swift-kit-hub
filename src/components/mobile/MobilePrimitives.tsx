@@ -2,10 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, PanInfo } from 'framer-motion';
 import {
   Home,
-  LayoutGrid,
+  Calculator,
   Search,
   Bookmark,
   Receipt,
+  FileSpreadsheet,
   ChevronRight,
   ChevronDown,
   ArrowUpRight,
@@ -134,7 +135,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close sheet"
-                className="w-11 h-11 rounded-full bg-[var(--chip-bg)] hover:bg-[#FFC21A] text-[var(--ink)] hover:text-[#14120A] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-full bg-[var(--chip-bg)] hover:bg-[#F3EEFF] text-[var(--ink)] hover:text-[#6929EC] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -159,13 +160,137 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
 };
 
 /* ============================================================================
-   2. <CategoryBottomSheet /> — 10 SUITES GRID OR SINGLE SUITE TOOL LIST
+   2. <CategoryBottomSheet /> — VERIFIED 2026 E-COMMERCE SELLER CALCULATORS
 ============================================================================ */
+export interface FocusToolItem {
+  id: string;
+  name: string;
+  path: string;
+  desc: string;
+  badge?: string;
+}
+
+export interface FocusToolGroup {
+  groupName: string;
+  tools: FocusToolItem[];
+}
+
+export const FOCUS_TOOL_CLUSTERS: FocusToolGroup[] = [
+  {
+    groupName: 'Tariffs & Customs (2026)',
+    tools: [
+      {
+        id: 'us-cbp-de-minimis-800-suspension-calculator',
+        name: 'US CBP De Minimis ($800) Tariff',
+        path: '/us-cbp-de-minimis-800-suspension-calculator',
+        desc: 'Section 321 suspension, ad valorem & landed duty simulator',
+        badge: '2026 Tariff',
+      },
+      {
+        id: 'eu-3-euro-low-value-parcel-duty-ioss',
+        name: 'EU €3 Parcel & IOSS Duty',
+        path: '/eu-3-euro-low-value-parcel-duty-ioss',
+        desc: 'July 2026 fixed customs duties & IOSS VAT calculator',
+        badge: '2026 EU Law',
+      },
+    ],
+  },
+  {
+    groupName: 'Marketplace & Platform Fees',
+    tools: [
+      {
+        id: 'shopify-fee-calculator',
+        name: 'Shopify Plan & Transaction Fees',
+        path: '/shopify-fee-calculator',
+        desc: 'Basic, Grow, Advanced & 3rd-party gateway surcharge',
+        badge: 'Popular',
+      },
+      {
+        id: 'etsy-fee-calculator',
+        name: 'Etsy Seller Fee Calculator',
+        path: '/etsy-fee-calculator',
+        desc: '$0.20 listing, 6.5% transaction, processing & Offsite Ads',
+        badge: 'Popular',
+      },
+      {
+        id: 'amazon-fba-low-inventory-fee-calculator',
+        name: 'Amazon FBA & Low-Inventory Fee',
+        path: '/amazon-fba-low-inventory-fee-calculator',
+        desc: 'Historical days-of-supply surcharges & 2026 fulfillment',
+        badge: 'FBA',
+      },
+      {
+        id: 'tiktok-shop-fee-calculator-us',
+        name: 'TikTok Shop US Fee Calculator',
+        path: '/tiktok-shop-fee-calculator-us',
+        desc: '6% referral commission, FBT fees & affiliate creator cut',
+        badge: 'Trending',
+      },
+      {
+        id: 'tiktok-shop-fee-calculator-uk',
+        name: 'TikTok Shop UK Fees & VAT',
+        path: '/tiktok-shop-fee-calculator-uk',
+        desc: '9% referral commission & 20% standard output VAT breakdown',
+      },
+    ],
+  },
+  {
+    groupName: 'Payment Gateways & MoR',
+    tools: [
+      {
+        id: 'stripe-fee-calculator',
+        name: 'Stripe Fee & Reverse Invoicing',
+        path: '/stripe-fee-calculator',
+        desc: '2.9% + $0.30 domestic, international cards & net-to-gross solve',
+      },
+      {
+        id: 'paypal-fee-calculator',
+        name: 'PayPal Merchant Fees',
+        path: '/paypal-fee-calculator',
+        desc: 'Commercial payment processing & cross-border percentage cuts',
+      },
+      {
+        id: 'stripe-vs-lemon-squeezy-vs-polar-mor',
+        name: 'Stripe vs Lemon Squeezy vs Polar',
+        path: '/stripe-vs-lemon-squeezy-vs-polar-mor',
+        desc: 'Merchant of Record vs direct gateway sales tax break-even',
+        badge: 'MoR',
+      },
+    ],
+  },
+  {
+    groupName: 'Unit Economics, ROAS & Reconciliation',
+    tools: [
+      {
+        id: 'product-margin-calculator',
+        name: 'Product Margin & Markup',
+        path: '/product-margin-calculator',
+        desc: 'Gross margin, keystone markup & target pricing calculator',
+        badge: 'Core',
+      },
+      {
+        id: 'break-even-roas-calculator',
+        name: 'Break-Even ROAS Calculator',
+        path: '/break-even-roas-calculator',
+        desc: 'True POAS floor & maximum allowable CPA before ad loss',
+        badge: 'Core',
+      },
+      {
+        id: 'payout-statement-auditor',
+        name: 'CSV Payout Statement Auditor',
+        path: '/payout-statement-auditor',
+        desc: '100% client-side merchant settlement & fee discrepancy reconciler',
+        badge: 'Offline',
+      },
+    ],
+  },
+];
+
 export interface CategoryBottomSheetProps {
   isOpen: boolean;
   onClose: () => void;
-  selectedCategoryId: string | null;
-  onSelectCategoryId: (categoryId: string | null) => void;
+  selectedCategoryId?: string | null;
+  onSelectCategoryId?: (categoryId: string | null) => void;
   pinnedIds: string[];
   onTogglePin: (e: React.MouseEvent, toolId: string) => void;
 }
@@ -173,154 +298,90 @@ export interface CategoryBottomSheetProps {
 export const CategoryBottomSheet: React.FC<CategoryBottomSheetProps> = ({
   isOpen,
   onClose,
-  selectedCategoryId,
-  onSelectCategoryId,
   pinnedIds,
   onTogglePin,
 }) => {
-  const activeCategory: CategoryDefinition | undefined = selectedCategoryId
-    ? CATEGORIES.find((c) => c.id === selectedCategoryId || c.slug === selectedCategoryId)
-    : undefined;
-
-  const activeTools: RegistryTool[] = activeCategory
-    ? ALL_REGISTRY_TOOLS.filter((t) => t.categoryId === activeCategory.id)
-    : [];
-
   return (
     <BottomSheet
       isOpen={isOpen}
       onClose={onClose}
-      title={activeCategory ? getCategoryPalette(activeCategory.id).shortName : 'All 10 Tool Suites'}
-      subtitle={
-        activeCategory
-          ? `${activeTools.length} tools in suite`
-          : 'Tap a suite to browse tools or jump directly'
-      }
+      title="Seller Calculators"
+      subtitle="13 verified client-side calculators for merchants"
       footer={
-        activeCategory ? (
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => onSelectCategoryId(null)}
-              className="h-12 px-4 rounded-full bg-[var(--chip-bg)] text-[var(--ink)] font-mono text-xs font-semibold uppercase tracking-[0.06em] shrink-0 cursor-pointer"
-            >
-              ← All Suites
-            </button>
-            <a
-              href={activeCategory.path}
-              onClick={onClose}
-              className="flex-1 h-12 px-5 rounded-full bg-[#FFC21A] text-[#14120A] font-display font-bold text-[15px] inline-flex items-center justify-center gap-2 shadow-xs"
-            >
-              <span>Open Suite Page</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-        ) : (
-          <a
-            href="/tools"
-            onClick={onClose}
-            className="w-full h-12 px-5 rounded-full bg-[#111113] text-[#FFC21A] font-display font-bold text-[15px] inline-flex items-center justify-center gap-2"
-          >
-            <span>Open Full 72-Tool Directory</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        )
+        <a
+          href="/#calculators"
+          onClick={onClose}
+          className="w-full h-11 px-5 rounded-xl bg-[#110C1D] hover:bg-[#6929EC] text-white text-[13px] font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+        >
+          <span>Browse All 13 Calculators on Home</span>
+          <ArrowRight className="w-4 h-4" />
+        </a>
       }
     >
-      {activeCategory ? (
-        <div className="space-y-2">
-          {activeTools.map((tool) => {
-            const isPinned = pinnedIds.includes(tool.id);
-            const isLive = tool.status === 'live';
-            return (
-              <div
-                key={tool.id}
-                className="relative min-h-[56px] px-3.5 py-2.5 rounded-[14px] bg-[var(--bg)] hover:bg-[#FFC21A] border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors group"
-              >
-                {isLive ? (
-                  <a
-                    href={tool.path}
-                    onClick={() => {
-                      recordRecentTool(tool.id);
-                      onClose();
-                    }}
-                    className="min-w-0 flex-1 after:absolute after:inset-0 after:z-10"
+      <div className="space-y-5">
+        {FOCUS_TOOL_CLUSTERS.map((group) => (
+          <div key={group.groupName} className="space-y-1.5">
+            <div className="px-1 text-[11px] font-mono font-semibold uppercase tracking-[0.08em] text-[#747085]">
+              {group.groupName}
+            </div>
+            <div className="space-y-1.5">
+              {group.tools.map((tool) => {
+                const isPinned = pinnedIds.includes(tool.id);
+                return (
+                  <div
+                    key={tool.id}
+                    className="relative px-3.5 py-3 rounded-xl bg-white hover:bg-[#FBF9FE] border border-[#EAE7F5] hover:border-[#6929EC]/40 flex items-center justify-between gap-3 transition-colors group shadow-xs"
                   >
-                    <div className="font-display font-bold text-[15px] text-[var(--ink)] group-hover:text-[#14120A] truncate">
-                      {tool.name}
-                    </div>
-                    <div className="font-mono text-[11px] text-[var(--ink-2)] group-hover:text-[#14120A]/80 truncate mt-0.5">
-                      {tool.formula}
-                    </div>
-                  </a>
-                ) : (
-                  <div className="min-w-0 flex-1 select-none cursor-default">
-                    <div className="font-display font-bold text-[15px] text-[var(--ink-2)] truncate flex items-center gap-2">
-                      <span>{tool.name}</span>
-                      <span className="font-mono text-[9px] px-1.5 py-0.2 rounded-full bg-black/10 dark:bg-white/10 text-[var(--ink-3)] uppercase">Soon</span>
-                    </div>
-                    <div className="font-mono text-[11px] text-[var(--ink-3)] truncate mt-0.5">
-                      Specification In Development
+                    <a
+                      href={tool.path}
+                      onClick={() => {
+                        recordRecentTool(tool.id);
+                        onClose();
+                      }}
+                      className="min-w-0 flex-1 after:absolute after:inset-0 after:z-10 focus:outline-none"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="font-medium text-[14px] text-[#110E1B] group-hover:text-[#6929EC] transition-colors truncate">
+                          {tool.name}
+                        </span>
+                        {tool.badge && (
+                          <span className="font-mono text-[9px] font-semibold px-1.5 py-0.5 rounded-md bg-[#F0EBFC] text-[#6929EC] shrink-0">
+                            {tool.badge}
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-[12px] text-[#747085] truncate mt-0.5">
+                        {tool.desc}
+                      </div>
+                    </a>
+
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        aria-label={isPinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          triggerHaptic(6);
+                          onTogglePin(e, tool.id);
+                        }}
+                        className={`relative z-20 w-9 h-9 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                          isPinned
+                            ? 'text-[#6929EC] bg-[#F0EBFC]'
+                            : 'text-[#9E9BAE] hover:text-[#110E1B] hover:bg-[#F4F1FA]'
+                        }`}
+                      >
+                        <Bookmark className={`w-4 h-4 ${isPinned ? 'fill-current' : ''}`} />
+                      </button>
+                      <ChevronRight className="w-4 h-4 text-[#9E9BAE] group-hover:text-[#6929EC] transition-colors" />
                     </div>
                   </div>
-                )}
-
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    aria-label={isPinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      triggerHaptic(6);
-                      onTogglePin(e, tool.id);
-                    }}
-                    className={`relative z-20 w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                      isPinned
-                        ? 'text-[#D97706] group-hover:text-[#14120A]'
-                        : 'text-[var(--ink-3)] group-hover:text-[#14120A]'
-                    }`}
-                  >
-                    <Bookmark className={`w-4 h-4 ${isPinned ? 'fill-current' : ''}`} />
-                  </button>
-                  <ChevronRight className="w-4 h-4 text-[var(--ink-3)] group-hover:text-[#14120A]" />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 gap-2.5">
-          {CATEGORIES.map((cat) => {
-            const pal = getCategoryPalette(cat.id);
-            const total = countTools(cat.id);
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => {
-                  triggerHaptic(6);
-                  onSelectCategoryId(cat.id);
-                }}
-                style={{
-                  background: `linear-gradient(145deg, ${pal.from} 0%, ${pal.to} 100%)`,
-                }}
-                className="touch-press text-left p-3.5 rounded-[16px] text-white min-h-[96px] flex flex-col justify-between shadow-xs cursor-pointer"
-              >
-                <div className="flex items-center justify-between gap-1">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-white/75 truncate">
-                    {total} TOOLS
-                  </span>
-                  <ArrowUpRight className="w-4 h-4 text-white/80 shrink-0" />
-                </div>
-                <div className="font-display font-bold text-[15px] leading-tight text-white line-clamp-2 mt-2">
-                  {pal.shortName}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      )}
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
     </BottomSheet>
   );
 };
@@ -361,14 +422,14 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
   if (hidden || keyboardOpen) return null;
 
   const isHome = currentPath === '/' || currentPath === '';
-  const isFees = currentPath === '/compare-platform-fees';
-  const isTools = currentPath === '/tools' || currentPath.startsWith('/category/');
+  const isAuditor = currentPath === '/payout-statement-auditor';
+  const isCalcPage = !isHome && !isAuditor && currentPath !== '/about' && currentPath !== '/privacy-policy' && currentPath !== '/terms-of-service' && currentPath !== '/contact';
 
   return (
     <nav
       role="navigation"
       aria-label="Mobile Primary Navigation"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#111113]/95 border-t border-white/10 text-[#F3F2EE] px-2 pt-1.5 pb-safe-bar"
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EAE7F5] text-[#747085] px-2 pt-1.5 pb-safe-bar shadow-[0_-4px_24px_rgba(17,14,27,0.06)]"
     >
       <div className="grid grid-cols-5 items-center max-w-md mx-auto">
         {/* 1. Home */}
@@ -376,14 +437,14 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
           href="/"
           aria-current={isHome ? 'page' : undefined}
           className={`touch-press relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-colors ${
-            isHome ? 'text-[#FFC21A]' : 'text-[#F3F2EE]/70 hover:text-white'
+            isHome ? 'text-[#6929EC] font-semibold' : 'text-[#747085] hover:text-[#110E1B]'
           }`}
         >
           <Home className="w-5 h-5" />
-          <span className="font-mono text-[11px] font-medium leading-none">Home</span>
+          <span className="font-mono text-[11px] leading-none">Home</span>
         </a>
 
-        {/* 2. Tools (Opens Category Sheet) */}
+        {/* 2. Calculators (Opens Category Sheet) */}
         <button
           type="button"
           onClick={() => {
@@ -391,11 +452,11 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
             onOpenCategories();
           }}
           className={`touch-press relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-colors cursor-pointer ${
-            isTools ? 'text-[#FFC21A]' : 'text-[#F3F2EE]/70 hover:text-white'
+            isCalcPage ? 'text-[#6929EC] font-semibold' : 'text-[#747085] hover:text-[#110E1B]'
           }`}
         >
-          <LayoutGrid className="w-5 h-5" />
-          <span className="font-mono text-[11px] font-medium leading-none">Suites</span>
+          <Calculator className="w-5 h-5" />
+          <span className="font-mono text-[11px] leading-none">Calculators</span>
         </button>
 
         {/* 3. Raised Center Search Button */}
@@ -406,10 +467,10 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
               triggerHaptic(8);
               onOpenSearch();
             }}
-            aria-label="Search all 74 tools"
-            className="touch-press -mt-3 w-12 h-12 rounded-full bg-[#FFC21A] text-[#14120A] shadow-[0_6px_20px_rgba(255,194,26,0.38)] flex flex-col items-center justify-center cursor-pointer border-2 border-[#111113]"
+            aria-label="Search all 13 calculators"
+            className="touch-press -mt-3.5 w-12 h-12 rounded-full bg-[#6929EC] hover:bg-[#5B21D6] text-white shadow-[0_4px_16px_rgba(105,41,236,0.38)] flex items-center justify-center cursor-pointer border-2 border-white transition-all active:scale-95"
           >
-            <Search className="w-5 h-5 stroke-[2.5]" />
+            <Search className="w-5 h-5 stroke-[2.2]" />
           </button>
         </div>
 
@@ -420,29 +481,29 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
             triggerHaptic(6);
             onOpenPinned();
           }}
-          className="touch-press relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[#F3F2EE]/70 hover:text-white transition-colors cursor-pointer"
+          className="touch-press relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[#747085] hover:text-[#110E1B] transition-colors cursor-pointer"
         >
           <div className="relative">
             <Bookmark className="w-5 h-5" />
             {pinnedCount > 0 && (
-              <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#FFC21A] text-[#14120A] font-mono text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#6929EC] text-white font-mono text-[10px] font-bold flex items-center justify-center shadow-xs">
                 {pinnedCount}
               </span>
             )}
           </div>
-          <span className="font-mono text-[11px] font-medium leading-none">Pinned</span>
+          <span className="font-mono text-[11px] leading-none">Pinned</span>
         </button>
 
-        {/* 5. Fees */}
+        {/* 5. Auditor */}
         <a
-          href="/compare-platform-fees"
-          aria-current={isFees ? 'page' : undefined}
+          href="/payout-statement-auditor"
+          aria-current={isAuditor ? 'page' : undefined}
           className={`touch-press relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-colors ${
-            isFees ? 'text-[#FFC21A]' : 'text-[#F3F2EE]/70 hover:text-white'
+            isAuditor ? 'text-[#6929EC] font-semibold' : 'text-[#747085] hover:text-[#110E1B]'
           }`}
         >
-          <Receipt className="w-5 h-5" />
-          <span className="font-mono text-[11px] font-medium leading-none">Fees</span>
+          <FileSpreadsheet className="w-5 h-5" />
+          <span className="font-mono text-[11px] leading-none">Auditor</span>
         </a>
       </div>
     </nav>
@@ -498,7 +559,7 @@ export function SegmentedControl<T extends string>({
             }}
             className={`min-h-[40px] px-2.5 sm:px-3.5 py-1.5 rounded-[9px] font-mono text-[11px] sm:text-xs font-semibold leading-none flex items-center justify-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
               active
-                ? 'bg-[#111113] text-[#FFC21A] shadow-xs'
+                ? 'bg-[#110C1D] text-white shadow-xs'
                 : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
             }`}
           >
@@ -506,7 +567,7 @@ export function SegmentedControl<T extends string>({
             {typeof opt.count === 'number' && (
               <span
                 className={`tabular-nums text-[11px] ${
-                  active ? 'text-[#FFC21A]' : 'text-[var(--ink-3)]'
+                  active ? 'text-white/80' : 'text-[var(--ink-3)]'
                 }`}
               >
                 ({opt.count})
@@ -579,7 +640,7 @@ export const SnapRail: React.FC<SnapRailProps> = ({
               tabIndex={-1}
               onClick={() => scrollToIndex(i)}
               className={`h-1.5 rounded-full transition-all duration-200 ${
-                i === activeIdx ? 'w-5 bg-[#111113] dark:bg-[#FFC21A]' : 'w-1.5 bg-[var(--ink-3)]/35'
+                i === activeIdx ? 'w-5 bg-[#6929EC]' : 'w-1.5 bg-[var(--ink-3)]/35'
               }`}
             />
           ))}
@@ -655,14 +716,14 @@ export const CompactListRow: React.FC<CompactListRowProps> = ({
   const isLive = tool.status === 'live';
 
   return (
-    <div className="touch-press group relative min-h-[74px] px-4 py-3 rounded-[16px] bg-[var(--card-bg)] hover:bg-[#FFC21A] active:bg-[#FFC21A] border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors">
+    <div className="touch-press group relative min-h-[74px] px-4 py-3 rounded-[16px] bg-[var(--card-bg)] hover:bg-[#F9F7FD] hover:border-[#6929EC]/40 active:bg-[#F3EEFF] border border-[var(--card-border)] flex items-center justify-between gap-3 transition-colors">
       <div className="flex items-center gap-3.5 min-w-0 flex-1">
-        <span className="font-display font-bold text-[28px] leading-none tracking-[-0.04em] tabular-nums text-[var(--ink)] group-hover:text-[#14120A] shrink-0 w-9">
+        <span className="font-display font-bold text-[28px] leading-none tracking-[-0.04em] tabular-nums text-[var(--ink)] group-hover:text-[#6929EC] shrink-0 w-9">
           {rankFormatted}
         </span>
 
         <div className="min-w-0 flex-1">
-          <h3 className="font-display font-bold text-[17px] leading-[1.2] tracking-[-0.02em] text-[var(--ink)] group-hover:text-[#14120A] truncate">
+          <h3 className="font-display font-bold text-[17px] leading-[1.2] tracking-[-0.02em] text-[var(--ink)] group-hover:text-[#6929EC] truncate">
             {isLive ? (
               <a
                 href={tool.path}
@@ -675,7 +736,7 @@ export const CompactListRow: React.FC<CompactListRowProps> = ({
               <span className="select-none cursor-default">{tool.name}</span>
             )}
           </h3>
-          <div className="font-mono text-[12px] text-[var(--ink-2)] group-hover:text-[#14120A]/80 truncate mt-0.5 tabular-nums">
+          <div className="font-mono text-[12px] text-[var(--ink-2)] group-hover:text-[#6929EC]/80 truncate mt-0.5 tabular-nums">
             {isLive ? tool.formula : 'Specification In Dev'}
           </div>
         </div>
@@ -694,13 +755,13 @@ export const CompactListRow: React.FC<CompactListRowProps> = ({
           }}
           className={`relative z-20 w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
             pinned
-              ? 'text-[#D97706] group-hover:text-[#14120A]'
-              : 'text-[var(--ink-3)] group-hover:text-[#14120A]'
+              ? 'text-[#6929EC] bg-[#F0EBFC]'
+              : 'text-[var(--ink-3)] group-hover:text-[#6929EC]'
           }`}
         >
           <Bookmark className={`w-4 h-4 ${pinned ? 'fill-current' : ''}`} />
         </button>
-        <ChevronRight className="w-4 h-4 text-[var(--ink-3)] group-hover:text-[#14120A]" />
+        <ChevronRight className="w-4 h-4 text-[var(--ink-3)] group-hover:text-[#6929EC]" />
       </div>
     </div>
   );
@@ -735,8 +796,8 @@ export const AccordionRow: React.FC<AccordionRowProps> = ({
         }}
         className={`w-full min-h-[56px] px-4 sm:px-5 py-3.5 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
           isOpen
-            ? 'bg-[#FFC21A] text-[#14120A]'
-            : 'hover:bg-[#FFC21A]/25 text-[var(--ink)]'
+            ? 'bg-[#F3EEFF] text-[#6929EC]'
+            : 'hover:bg-[#F8F6FD] text-[var(--ink)]'
         }`}
       >
         <div className="font-display font-bold text-[15px] sm:text-base leading-snug min-w-0 flex-1">
@@ -746,7 +807,7 @@ export const AccordionRow: React.FC<AccordionRowProps> = ({
           {rightBadge}
           <ChevronDown
             className={`w-4 h-4 transition-transform duration-200 ${
-              isOpen ? 'rotate-180 text-[#14120A]' : 'text-[var(--ink-3)]'
+              isOpen ? 'rotate-180 text-[#6929EC]' : 'text-[var(--ink-3)]'
             }`}
           />
         </div>
@@ -798,25 +859,25 @@ export const StickyResultBar: React.FC<StickyResultBarProps> = ({
         role="region"
         aria-live="polite"
         aria-label="Live Calculator Result Bar"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#111113] text-white border-t border-white/15 px-4 pt-2.5 pb-safe-bar shadow-[0_-10px_30px_rgba(0,0,0,0.35)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md text-[#110E1B] border-t border-[#EAE7F5] px-4 pt-2.5 pb-safe-bar shadow-[0_-10px_30px_rgba(17,14,27,0.08)]"
       >
         <div className="flex items-center justify-between gap-3 max-w-lg mx-auto">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#8C8A83]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#747085]">
                 {primaryLabel}
               </span>
-              <span className="font-mono text-[11px] font-semibold text-[#FFC21A] truncate">
+              <span className="font-mono text-[11px] font-semibold text-[#6929EC] truncate">
                 {statusLabel}
               </span>
             </div>
             <div className="flex items-baseline gap-3 mt-0.5">
-              <span className="font-mono text-2xl font-extrabold text-[#FFC21A] tabular-nums leading-none">
+              <span className="font-mono text-2xl font-extrabold text-[#110E1B] tabular-nums leading-none">
                 {primaryValue}
               </span>
               {secondaryLabel && secondaryValue && (
-                <span className="font-mono text-xs text-white/75 tabular-nums truncate">
-                  {secondaryLabel}: <strong className="text-white">{secondaryValue}</strong>
+                <span className="font-mono text-xs text-[#747085] tabular-nums truncate">
+                  {secondaryLabel}: <strong className="text-[#110E1B]">{secondaryValue}</strong>
                 </span>
               )}
             </div>
@@ -828,10 +889,10 @@ export const StickyResultBar: React.FC<StickyResultBarProps> = ({
               triggerHaptic(8);
               setSheetOpen(true);
             }}
-            className="touch-press min-h-[44px] px-4 rounded-full bg-[#FFC21A] text-[#14120A] font-display font-bold text-sm inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="touch-press min-h-[42px] px-4 rounded-xl bg-[#6929EC] hover:bg-[#5B21D6] text-white font-medium text-sm inline-flex items-center gap-1.5 shrink-0 cursor-pointer shadow-xs transition-colors"
           >
             <span>Details</span>
-            <ChevronUp className="w-4 h-4 stroke-[2.5]" />
+            <ChevronUp className="w-4 h-4 stroke-[2.2]" />
           </button>
         </div>
       </div>
@@ -850,7 +911,7 @@ export const StickyResultBar: React.FC<StickyResultBarProps> = ({
                   triggerHaptic(8);
                   onCopySummary();
                 }}
-                className="min-h-[44px] px-3 rounded-full bg-[var(--chip-bg)] text-[var(--ink)] font-mono text-xs font-semibold cursor-pointer"
+                className="min-h-[44px] px-3 rounded-xl bg-[#F5F3FB] hover:bg-[#EAE4F8] text-[#6929EC] font-mono text-xs font-semibold cursor-pointer transition-colors"
               >
                 Copy Audit
               </button>
@@ -862,7 +923,7 @@ export const StickyResultBar: React.FC<StickyResultBarProps> = ({
                   triggerHaptic(8);
                   onShareLink();
                 }}
-                className="min-h-[44px] px-3 rounded-full bg-[#111113] text-[#FFC21A] font-mono text-xs font-semibold cursor-pointer"
+                className="min-h-[44px] px-3 rounded-xl bg-[#110C1D] hover:bg-[#6929EC] text-white font-mono text-xs font-semibold cursor-pointer transition-colors"
               >
                 Share URL
               </button>
@@ -875,7 +936,7 @@ export const StickyResultBar: React.FC<StickyResultBarProps> = ({
                   onReset();
                   setSheetOpen(false);
                 }}
-                className="min-h-[44px] px-3 rounded-full bg-[var(--chip-bg)] text-[var(--ink-2)] font-mono text-xs font-semibold cursor-pointer"
+                className="min-h-[44px] px-3 rounded-xl bg-[var(--chip-bg)] text-[var(--ink-2)] font-mono text-xs font-semibold cursor-pointer transition-colors"
               >
                 Reset
               </button>
@@ -887,10 +948,10 @@ export const StickyResultBar: React.FC<StickyResultBarProps> = ({
           {breakdownRows.map((row) => (
             <div
               key={row.label}
-              className={`min-h-[44px] px-4 py-2.5 rounded-[12px] flex items-center justify-between gap-3 font-mono text-sm tabular-nums ${
+              className={`min-h-[44px] px-4 py-2.5 rounded-xl flex items-center justify-between gap-3 font-mono text-sm tabular-nums ${
                 row.highlight
-                  ? 'bg-[#111113] text-[#FFC21A] font-bold'
-                  : 'bg-[var(--bg)] text-[var(--ink)] border border-[var(--card-border)]'
+                  ? 'bg-[#F8F6FD] text-[#6929EC] font-bold border border-[#6929EC]/20'
+                  : 'bg-white text-[var(--ink)] border border-[var(--card-border)]'
               }`}
             >
               <span>{row.label}</span>

@@ -58,11 +58,11 @@ export const PinButton: React.FC<PinButtonProps> = ({
         }}
         className={`relative z-20 ${dimClass} rounded-full flex items-center justify-center transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B6BFF] shrink-0 cursor-pointer ${
           active
-            ? 'bg-[#FFC21A]/20 border border-[#FFC21A]/60 text-[#FFC21A]'
+            ? 'bg-[#F0EBFC] border border-[#6929EC]/40 text-[#6929EC]'
             : 'bg-white/10 hover:bg-white/20 border border-white/15 text-white/75 hover:text-white'
         }`}
       >
-        <Bookmark className={`${iconClass} ${active ? 'fill-[#FFC21A] text-[#FFC21A]' : ''}`} />
+        <Bookmark className={`${iconClass} ${active ? 'fill-[#6929EC] text-[#6929EC]' : ''}`} />
       </button>
     );
   }
@@ -84,7 +84,7 @@ export const PinButton: React.FC<PinButtonProps> = ({
           : 'bg-transparent hover:bg-[var(--chip-bg)] group-hover/most:border-[#14120A]/20 group-hover/most:text-[#14120A] border border-[var(--card-border)] text-[var(--ink-3)] hover:text-[var(--ink)]'
       }`}
     >
-      <Bookmark className={`${iconClass} ${active ? 'fill-[#FFC21A] text-[#FFC21A]' : ''}`} />
+      <Bookmark className={`${iconClass} ${active ? 'fill-[#6929EC] text-[#6929EC]' : ''}`} />
     </button>
   );
 };
@@ -102,7 +102,7 @@ export const ArrowButton: React.FC<ArrowButtonProps> = ({
     return (
       <span
         aria-hidden="true"
-        className="w-10 h-10 rounded-full bg-white/16 group-hover/suite:bg-[#FFC21A] text-white group-hover/suite:text-[#14120A] border border-white/15 flex items-center justify-center transition-all duration-300 ease-[var(--ease-out)] group-hover/suite:rotate-45 shrink-0"
+        className="w-10 h-10 rounded-full bg-white/16 group-hover/suite:bg-white text-white group-hover/suite:text-[#110E1B] border border-white/15 flex items-center justify-center transition-all duration-300 ease-[var(--ease-out)] group-hover/suite:rotate-45 shrink-0"
       >
         <ArrowUpRight className="w-4 h-4" />
       </span>
@@ -255,7 +255,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             type="button"
             onClick={() => scrollByAmount(-260)}
             aria-label="Scroll categories left"
-            className="hidden lg:inline-flex w-9 h-9 rounded-full bg-[var(--card-bg)] border border-[var(--card-border)] hover:bg-[#FFC21A] hover:border-[#E5CE52] hover:text-[#14120A] items-center justify-center text-[var(--ink-2)] shrink-0 transition-colors cursor-pointer"
+            className="hidden lg:inline-flex w-9 h-9 rounded-full bg-[var(--card-bg)] border border-[var(--card-border)] hover:bg-[#F3EEFF] hover:border-[#6929EC]/40 hover:text-[#6929EC] items-center justify-center text-[var(--ink-2)] shrink-0 transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -293,7 +293,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             type="button"
             onClick={() => scrollByAmount(260)}
             aria-label="Scroll categories right"
-            className="hidden lg:inline-flex w-9 h-9 rounded-full bg-[var(--card-bg)] border border-[var(--card-border)] hover:bg-[#FFC21A] hover:border-[#E5CE52] hover:text-[#14120A] items-center justify-center text-[var(--ink-2)] shrink-0 transition-colors cursor-pointer"
+            className="hidden lg:inline-flex w-9 h-9 rounded-full bg-[var(--card-bg)] border border-[var(--card-border)] hover:bg-[#F3EEFF] hover:border-[#6929EC]/40 hover:text-[#6929EC] items-center justify-center text-[var(--ink-2)] shrink-0 transition-colors cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -306,11 +306,11 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 triggerHaptic(6);
                 onOpenCategorySheet();
               }}
-              aria-label="Browse all 10 suites in sheet"
-              className="lg:hidden min-w-[44px] min-h-[44px] px-3 rounded-full bg-[#111113] text-[#FFC21A] inline-flex items-center justify-center gap-1.5 font-mono text-[11px] font-semibold shrink-0 cursor-pointer"
+              aria-label="Browse all calculators in sheet"
+              className="lg:hidden min-w-[44px] min-h-[44px] px-3 rounded-full bg-[#110C1D] text-white inline-flex items-center justify-center gap-1.5 font-mono text-[11px] font-semibold shrink-0 cursor-pointer hover:bg-[#6929EC] transition-colors"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Suites</span>
+              <span className="hidden sm:inline">Calculators</span>
             </button>
           )}
         </div>
@@ -782,7 +782,7 @@ export const SuiteCard: React.FC<SuiteCardProps> = ({
       <div className="relative z-20 flex items-center justify-between gap-3 pt-1 mt-auto shrink-0">
         <a
           href={category.path}
-          className="min-h-[44px] px-5 rounded-[var(--r-pill)] bg-white hover:bg-[#FFC21A] text-[#0E0E10] inline-flex items-center gap-2 font-sans text-[14px] font-semibold leading-none transition-colors duration-200 shadow-xs"
+          className="min-h-[44px] px-5 rounded-[var(--r-pill)] bg-white hover:bg-[#F3EEFF] text-[#0E0E10] hover:text-[#6929EC] inline-flex items-center gap-2 font-sans text-[14px] font-semibold leading-none transition-colors duration-200 shadow-xs"
         >
           <span>Explore All {totalInSuite} Tools</span>
           <ArrowRight className="w-3.5 h-3.5" />
