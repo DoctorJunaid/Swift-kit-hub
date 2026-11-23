@@ -129,6 +129,8 @@ const PdfBankStatementInvoiceRedactorPage = React.lazy(() => import('./component
 const EcommerceUnitEconomicsWaterfallPage = React.lazy(() => import('./components/pages/EcommerceUnitEconomicsWaterfallPage').then(m => ({ default: m.EcommerceUnitEconomicsWaterfallPage })));
 const EtsyFeeCalculatorPage = React.lazy(() => import('./components/pages/EtsyFeeCalculatorPage').then(m => ({ default: m.EtsyFeeCalculatorPage })));
 const ShopifyFeeCalculatorPage = React.lazy(() => import('./components/pages/ShopifyFeeCalculatorPage').then(m => ({ default: m.ShopifyFeeCalculatorPage })));
+const TikTokShopUsFeePage = React.lazy(() => import('./components/pages/TikTokShopUsFeePage').then(m => ({ default: m.TikTokShopUsFeePage })));
+const TikTokShopUkVatPage = React.lazy(() => import('./components/pages/TikTokShopUkVatPage').then(m => ({ default: m.TikTokShopUkVatPage })));
 const ProgrammaticWorkbenchPage = React.lazy(() => import('./components/pages/ProgrammaticWorkbenchPage').then(m => ({ default: m.ProgrammaticWorkbenchPage })));
 import { PROGRAMMATIC_ROUTES } from './data/programmatic-seo-matrix';
 import {
@@ -960,6 +962,14 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'shopify-fee-calculator' ? (
         <main className="flex-1 w-full">
           <ShopifyFeeCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'tiktok-shop-fee-calculator-us' ? (
+        <main className="flex-1 w-full">
+          <TikTokShopUsFeePage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'tiktok-shop-fee-calculator-uk' ? (
+        <main className="flex-1 w-full">
+          <TikTokShopUkVatPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : matchedProgrammatic ? (
         <main className="flex-1 w-full">
