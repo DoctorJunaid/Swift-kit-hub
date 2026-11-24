@@ -286,21 +286,28 @@ export const WhatnotFeeCalculatorPage: React.FC<WhatnotFeeCalculatorPageProps> =
               { id: 'standard', label: 'Standard (8%)', sub: 'Cards / Vintage' },
               { id: 'electronics', label: 'Tech (5%)', sub: 'Electronics' },
               { id: 'coins_bullion', label: 'Coins (4%)', sub: 'Gold / Bullion' },
-            ].map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setCategory(cat.id as any)}
-                className={`p-2 rounded-lg border text-left transition-all ${
-                  category === cat.id
-                    ? 'bg-[#FFC21A]/10 border-[#FFC21A] text-[var(--ink)] shadow-xs'
-                    : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--ink-2)] hover:text-[var(--ink)]'
-                }`}
-              >
-                <div className="font-bold text-xs">{cat.label}</div>
-                <div className="text-[10px] text-[var(--ink-3)]">{cat.sub}</div>
-              </button>
-            ))}
+            ].map((cat) => {
+              const isSelected = category === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setCategory(cat.id as any)}
+                  className={`p-2 rounded-lg border text-left transition-all ${
+                    isSelected
+                      ? 'bg-[#F4F0FF] border-[#6929EC] shadow-xs'
+                      : 'bg-[var(--surface-2)] border-[var(--line)] hover:border-[#6929EC]/40'
+                  }`}
+                >
+                  <div className={`font-bold text-xs ${isSelected ? 'text-[#6929EC]' : 'text-[var(--ink)]'}`}>
+                    {cat.label}
+                  </div>
+                  <div className={`text-[10px] ${isSelected ? 'text-[#6929EC]/80' : 'text-[var(--ink-3)]'}`}>
+                    {cat.sub}
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -341,12 +348,12 @@ export const WhatnotFeeCalculatorPage: React.FC<WhatnotFeeCalculatorPageProps> =
               }}
               className={`p-2 rounded-lg border text-left transition-all ${
                 shippingMode === 'buyer_paid'
-                  ? 'bg-[#FFC21A]/10 border-[#FFC21A] text-[var(--ink)] shadow-xs'
-                  : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--ink-2)] hover:text-[var(--ink)]'
+                  ? 'bg-[#F4F0FF] border-[#6929EC] shadow-xs'
+                  : 'bg-[var(--surface-2)] border-[var(--line)] hover:border-[#6929EC]/40'
               }`}
             >
-              <div className="font-bold text-xs">Buyer Pays</div>
-              <div className="text-[10px] text-[var(--ink-3)]">$0 seller cost</div>
+              <div className={`font-bold text-xs ${shippingMode === 'buyer_paid' ? 'text-[#6929EC]' : 'text-[var(--ink)]'}`}>Buyer Pays</div>
+              <div className={`text-[10px] ${shippingMode === 'buyer_paid' ? 'text-[#6929EC]/80' : 'text-[var(--ink-3)]'}`}>$0 seller cost</div>
             </button>
             <button
               type="button"
@@ -356,12 +363,12 @@ export const WhatnotFeeCalculatorPage: React.FC<WhatnotFeeCalculatorPageProps> =
               }}
               className={`p-2 rounded-lg border text-left transition-all ${
                 shippingMode === 'seller_subsidized'
-                  ? 'bg-[#FFC21A]/10 border-[#FFC21A] text-[var(--ink)] shadow-xs'
-                  : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--ink-2)] hover:text-[var(--ink)]'
+                  ? 'bg-[#F4F0FF] border-[#6929EC] shadow-xs'
+                  : 'bg-[var(--surface-2)] border-[var(--line)] hover:border-[#6929EC]/40'
               }`}
             >
-              <div className="font-bold text-xs">Seller Free Ship</div>
-              <div className="text-[10px] text-[var(--ink-3)]">Subsidized label</div>
+              <div className={`font-bold text-xs ${shippingMode === 'seller_subsidized' ? 'text-[#6929EC]' : 'text-[var(--ink)]'}`}>Seller Free Ship</div>
+              <div className={`text-[10px] ${shippingMode === 'seller_subsidized' ? 'text-[#6929EC]/80' : 'text-[var(--ink-3)]'}`}>Subsidized label</div>
             </button>
           </div>
         </div>

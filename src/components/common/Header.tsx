@@ -281,9 +281,9 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-2.5 shrink-0">
           <a
             href="/#calculators"
-            className="sk-btn-matte hidden sm:inline-flex items-center h-10 px-5 rounded-[10px] bg-[#110C1D] hover:bg-[#6929EC] text-white text-[13px] font-medium whitespace-nowrap"
+            className="sk-btn-matte hidden sm:inline-flex items-center h-10 px-5 rounded-[10px] bg-[#110C1D] hover:bg-[#6929EC] text-white text-[13px] font-medium whitespace-nowrap transition-colors"
           >
-            All 13 Tools
+            All Tools
           </a>
 
           <button

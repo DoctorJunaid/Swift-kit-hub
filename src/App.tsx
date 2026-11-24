@@ -441,9 +441,6 @@ export const App: React.FC = () => {
       'product-margin-calculator',
       'us-cbp-de-minimis-800-suspension-calculator',
       'eu-3-euro-low-value-parcel-duty-ioss',
-      'stripe-fee-calculator',
-      'paypal-fee-calculator',
-      'stripe-vs-lemon-squeezy-vs-polar-mor',
       'tiktok-shop-fee-calculator-us',
       'tiktok-shop-fee-calculator-uk',
     ].includes(activeRoute.slug);

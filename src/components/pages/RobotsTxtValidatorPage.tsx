@@ -250,7 +250,7 @@ export const RobotsTxtValidatorPage: React.FC<RobotsTxtValidatorPageProps> = ({
       <div className="max-w-[1280px] mx-auto px-4 h-[60px] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex flex-col text-left shrink-0">
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#FFC21A] font-bold leading-none mb-1">
+            <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#A88BFA] font-bold leading-none mb-1">
               ROBOTS.TXT STATUS
             </span>
             <span className="font-mono text-xs font-bold text-white tracking-tight">
@@ -260,7 +260,7 @@ export const RobotsTxtValidatorPage: React.FC<RobotsTxtValidatorPageProps> = ({
         </div>
         <button
           onClick={handleCopy}
-          className="px-2.5 py-1 bg-[#FFC21A] text-slate-950 font-mono text-xs font-bold rounded cursor-pointer shrink-0"
+          className="px-3 py-1.5 bg-[#6929EC] hover:bg-[#5B21D6] text-white font-mono text-xs font-bold rounded-lg transition-colors cursor-pointer shrink-0 shadow-xs"
         >
           {isCopied ? 'COPIED' : 'COPY FILE'}
         </button>
@@ -301,7 +301,7 @@ export const RobotsTxtValidatorPage: React.FC<RobotsTxtValidatorPageProps> = ({
         <button
           type="button"
           onClick={handleCopy}
-          className="px-3 py-1.5 text-xs font-mono font-bold text-slate-950 bg-[#FFC21A] hover:bg-[#E5AC15] rounded-xl transition-all flex items-center gap-1.5 cursor-pointer"
+          className="px-3 py-1.5 text-xs font-mono font-bold text-white bg-[#6929EC] hover:bg-[#5B21D6] rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
         >
           {isCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
           {isCopied ? 'Copied' : 'Copy'}

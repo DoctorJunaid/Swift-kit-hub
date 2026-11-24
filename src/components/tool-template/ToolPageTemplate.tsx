@@ -116,20 +116,20 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
       {stickyHud}
 
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-6 pb-16 md:pb-12 flex-1 flex flex-col gap-3 md:gap-5">
-        {/* Title Row (Compact & Aligned: Breadcrumb + H1 on left, Actions on right) */}
-        <section className={`flex items-center justify-between gap-3 pb-2 border-b ${
+        {/* Title Row (Responsive: Breadcrumb + H1 on left, Actions on right/wrap) */}
+        <section className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b ${
           isDark ? 'border-white/10' : 'border-[#110E1B]/[0.08]'
         }`}>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <Breadcrumbs
               items={[
                 { label: 'Seller Calculators', path: '/' },
                 { label: toolDisplayName },
               ]}
-              className={`text-[11px] mb-0.5 truncate ${isDark ? 'text-stone-400' : 'text-[#86829A]'}`}
+              className={`text-[11px] mb-0.5 ${isDark ? 'text-stone-400' : 'text-[#86829A]'}`}
             />
 
-            <h1 className={`font-display font-medium text-2xl sm:text-[28px] tracking-[-0.03em] leading-tight truncate ${
+            <h1 className={`font-display font-medium text-2xl sm:text-[28px] tracking-[-0.03em] leading-tight break-words ${
               isDark ? 'text-white' : 'text-[#110E1B]'
             }`}>
               {toolDisplayName}
@@ -138,7 +138,7 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
           </div>
 
           {/* Title Row Actions */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0 flex-wrap sm:flex-nowrap">
             {actions}
 
             {/* Mode Toggle (Segmented Control matching Home) */}
