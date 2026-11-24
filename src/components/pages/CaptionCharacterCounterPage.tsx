@@ -38,7 +38,7 @@ const PRESETS = [
   },
   {
     label: 'LinkedIn Thought Leadership',
-    text: 'The best marketing strategy in 2026 isn\'t more ad spend.\n\nIt is extreme product-market clarity.\n\nWhen we surveyed 120 e-commerce founders, 78% admitted they didn\'t know their exact net contribution margin per order after blended acquisition costs.\n\nHere are 3 frameworks to fix that today:',
+    text: 'The best marketing strategy in 2027 isn\'t more ad spend.\n\nIt is extreme product-market clarity.\n\nWhen we surveyed 120 e-commerce founders, 78% admitted they didn\'t know their exact net contribution margin per order after blended acquisition costs.\n\nHere are 3 frameworks to fix that today:',
   },
 ];
 

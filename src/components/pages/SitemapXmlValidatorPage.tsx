@@ -81,19 +81,19 @@ export const SitemapXmlValidatorPage: React.FC<SitemapXmlValidatorPageProps> = (
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://swiftkithub.com/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2027-10-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://swiftkithub.com/tools</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2027-10-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://swiftkithub.com/roas-calculator</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2027-10-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

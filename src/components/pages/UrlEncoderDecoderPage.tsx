@@ -65,7 +65,7 @@ const PRESET_SAMPLES = [
   {
     name: 'E-Commerce UTM Campaign',
     value:
-      'https://shop.example.com/collections/summer-sale?utm_source=meta_ads&utm_medium=cpc&utm_campaign=summer_promo_2026&discount=SUMMER20&ref=partner_hub#products',
+      'https://shop.example.com/collections/summer-sale?utm_source=meta_ads&utm_medium=cpc&utm_campaign=summer_promo_2027&discount=SUMMER20&ref=partner_hub#products',
   },
   {
     name: 'REST API with JSON Filter',
@@ -135,7 +135,7 @@ export const UrlEncoderDecoderPage: React.FC<UrlEncoderDecoderPageProps> = ({
 
   // Raw inputs and outputs
   const [inputText, setInputText] = useState<string>(
-    'https://shop.example.com/collections/summer-sale?utm_source=meta_ads&utm_medium=cpc&utm_campaign=summer_promo_2026&discount=SUMMER20&ref=partner_hub#products'
+    'https://shop.example.com/collections/summer-sale?utm_source=meta_ads&utm_medium=cpc&utm_campaign=summer_promo_2027&discount=SUMMER20&ref=partner_hub#products'
   );
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const [copiedOutput, setCopiedOutput] = useState<boolean>(false);

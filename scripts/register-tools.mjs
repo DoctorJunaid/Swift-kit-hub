@@ -64,18 +64,18 @@ const FLAGSHIP_TOOLS = [
         'shipping-cost-fee-calculator',
         'product-margin-calculator',
       ],
-      badge: '2026 Core',
+      badge: '2027 Core',
       description: 'Model Cash on Delivery (COD) net margins, Return-to-Origin (RTO) shipping drag, and realized ROAS vs phantom ad spend.',
     },
     routeData: {
       slug: 'shopify-cod-rto-profit-calculator',
       path: '/shopify-cod-rto-profit-calculator',
-      title: 'Shopify COD & RTO Profit Calculator (2026) | SwiftKitHub',
+      title: 'Shopify COD & RTO Profit Calculator (2027) | SwiftKitHub',
       metaDescription: 'Calculate Cash on Delivery (COD) net margins, Return-to-Origin (RTO) shipping drain, and realized ROAS vs phantom ad spend. 100% free with zero signup.',
       h1: 'Shopify Cash on Delivery (COD) & RTO Profit Simulator',
       subtitle: 'Accurately model two-way freight drag, non-delivery rates, and net cash margins across Cash on Delivery orders in India, GCC, and Southeast Asia.',
       targetKeyword: 'Shopify COD RTO Profit Calculator',
-      badge: '2026 Core • Realized Cash vs Phantom ROAS • Zero Server Storage',
+      badge: '2027 Core • Realized Cash vs Phantom ROAS • Zero Server Storage',
       category: 'ecommerce-shopify-calculators',
       categorySlug: 'ecommerce-shopify-calculators',
       workedExample: {
@@ -97,10 +97,10 @@ const FLAGSHIP_TOOLS = [
         ],
       },
       feeScheduleTable: [
-        { feeType: 'Forward Courier Shipping', rate2026: '$3.50 – $6.50 / order', condition: 'Billed on 100% of dispatched orders regardless of customer delivery outcome.' },
-        { feeType: 'Reverse Return Freight (RTO)', rate2026: '$2.50 – $4.50 / return', condition: 'Penalty freight charge levied on uncollected, rejected, or undeliverable parcels.' },
-        { feeType: 'Courier COD Collection Fee', rate2026: '1.5% – 2.5% or $0.50 flat', condition: 'Cash handling and bank remittance fee charged by logistics carrier.' },
-        { feeType: 'Inventory Handling Damage', rate2026: '5% – 12% of unit COGS', condition: 'Damaged packaging and lost inventory value resulting from transit bouncing.' },
+        { feeType: 'Forward Courier Shipping', __RATE2027_KEY__: '$3.50 – $6.50 / order', condition: 'Billed on 100% of dispatched orders regardless of customer delivery outcome.' },
+        { feeType: 'Reverse Return Freight (RTO)', __RATE2027_KEY__: '$2.50 – $4.50 / return', condition: 'Penalty freight charge levied on uncollected, rejected, or undeliverable parcels.' },
+        { feeType: 'Courier COD Collection Fee', __RATE2027_KEY__: '1.5% – 2.5% or $0.50 flat', condition: 'Cash handling and bank remittance fee charged by logistics carrier.' },
+        { feeType: 'Inventory Handling Damage', __RATE2027_KEY__: '5% – 12% of unit COGS', condition: 'Damaged packaging and lost inventory value resulting from transit bouncing.' },
       ],
       faqs: [
         {
@@ -180,7 +180,7 @@ const FLAGSHIP_TOOLS = [
       h1: 'E-Commerce Unit Economics P&L Waterfall Simulator',
       subtitle: 'Reconcile Contribution Margin 1 (CM1), return drag, and gateway processing cuts to evaluate exact per-order net cash contribution and operating leverage.',
       targetKeyword: 'E-Commerce Unit Economics Waterfall',
-      badge: '2026 E-Commerce Unit Economics • Gross-to-Net EBITDA Waterfall • Zero Server Storage',
+      badge: '2027 E-Commerce Unit Economics • Gross-to-Net EBITDA Waterfall • Zero Server Storage',
       category: 'ecommerce-shopify-calculators',
       categorySlug: 'ecommerce-shopify-calculators',
       workedExample: {
@@ -202,10 +202,10 @@ const FLAGSHIP_TOOLS = [
         ],
       },
       feeScheduleTable: [
-        { feeType: 'Customer Promo Codes', rate2026: '5% – 15% of retail price', condition: 'Average discount rate surrendered to convert impulse first-time buyers.' },
-        { feeType: '3PL Pick & Pack Fulfillment', rate2026: '$4.50 – $7.50 / order', condition: 'Receiving, warehousing pick/pack, and standard corrugated box packaging.' },
-        { feeType: 'Credit Card Gateway Processing', rate2026: '2.9% + $0.30', condition: 'Domestic standard credit card transaction rate charged by Stripe or Shopify Payments.' },
-        { feeType: 'Return & RTO Drag', rate2026: '4% – 12% of net sales', condition: 'Unrecoverable transit expenses and restocking labor for customer returns.' },
+        { feeType: 'Customer Promo Codes', __RATE2027_KEY__: '5% – 15% of retail price', condition: 'Average discount rate surrendered to convert impulse first-time buyers.' },
+        { feeType: '3PL Pick & Pack Fulfillment', __RATE2027_KEY__: '$4.50 – $7.50 / order', condition: 'Receiving, warehousing pick/pack, and standard corrugated box packaging.' },
+        { feeType: 'Credit Card Gateway Processing', __RATE2027_KEY__: '2.9% + $0.30', condition: 'Domestic standard credit card transaction rate charged by Stripe or Shopify Payments.' },
+        { feeType: 'Return & RTO Drag', __RATE2027_KEY__: '4% – 12% of net sales', condition: 'Unrecoverable transit expenses and restocking labor for customer returns.' },
       ],
       faqs: [
         {
@@ -274,18 +274,18 @@ const FLAGSHIP_TOOLS = [
         'roas-calculator',
         'cpm-cpc-ctr-calculator',
       ],
-      badge: '2026 Paid Social',
+      badge: '2027 Paid Social',
       description: 'Compare TikTok Shop GMV Max native 1-click checkout economics against Meta Advantage+ Shopping (ASC) website traffic.',
     },
     routeData: {
       slug: 'tiktok-gmv-max-vs-meta-ads-simulator',
       path: '/tiktok-gmv-max-vs-meta-ads-simulator',
-      title: 'TikTok GMV Max vs. Meta Ads Profit Simulator (2026) | SwiftKitHub',
+      title: 'TikTok GMV Max vs. Meta Ads Profit Simulator (2027) | SwiftKitHub',
       metaDescription: 'Compare TikTok Shop GMV Max native checkout economics against Meta Advantage+ Shopping (ASC) landing pages, including platform commissions and sample burn.',
       h1: 'TikTok Shop GMV Max vs. Meta Ads Profit Simulator',
       subtitle: 'Model net profit differences between TikTok in-app 1-click checkout and Meta external website traffic, factoring in creator affiliate cuts and sample seeding.',
       targetKeyword: 'TikTok GMV Max vs Meta Ads Simulator',
-      badge: '2026 Paid Social Benchmarks • Advantage+ vs GMV Max • Instant Simulation',
+      badge: '2027 Paid Social Benchmarks • Advantage+ vs GMV Max • Instant Simulation',
       category: 'marketing-advertising-calculators',
       categorySlug: 'marketing-advertising-calculators',
       workedExample: {
@@ -307,10 +307,10 @@ const FLAGSHIP_TOOLS = [
         ],
       },
       feeScheduleTable: [
-        { feeType: 'TikTok Shop Platform Referral', rate2026: '8.0% standard (US) / 9.0% (UK)', condition: 'Platform commission deducted from gross buyer payment amount.' },
-        { feeType: 'Creator Affiliate Commission', rate2026: '10.0% – 20.0%', condition: 'Incentive cut paid to creator partners for generating trackable video sales.' },
-        { feeType: 'Free Sample Seeding Cost', rate2026: 'COGS + $5.00 parcel postage', condition: 'Product units gifted to prospective creators to generate spark ad creative.' },
-        { feeType: 'Meta Merchant Processing', rate2026: '2.9% + $0.30 (Domestic)', condition: 'Direct gateway deduction on external Shopify/WooCommerce checkouts.' },
+        { feeType: 'TikTok Shop Platform Referral', __RATE2027_KEY__: '8.0% standard (US) / 9.0% (UK)', condition: 'Platform commission deducted from gross buyer payment amount.' },
+        { feeType: 'Creator Affiliate Commission', __RATE2027_KEY__: '10.0% – 20.0%', condition: 'Incentive cut paid to creator partners for generating trackable video sales.' },
+        { feeType: 'Free Sample Seeding Cost', __RATE2027_KEY__: 'COGS + $5.00 parcel postage', condition: 'Product units gifted to prospective creators to generate spark ad creative.' },
+        { feeType: 'Meta Merchant Processing', __RATE2027_KEY__: '2.9% + $0.30 (Domestic)', condition: 'Direct gateway deduction on external Shopify/WooCommerce checkouts.' },
       ],
       faqs: [
         {
@@ -353,7 +353,7 @@ const FLAGSHIP_TOOLS = [
       formulaOrSpecs: 'WCAG CR = (L1 + 0.05) ÷ (L2 + 0.05); L = 0.2126*R_lin + 0.7152*G_lin + 0.0722*B_lin',
       faqs: [
         {
-          question: 'What is the European Accessibility Act (EAA) enforcement in 2025/2026?',
+          question: 'What is the European Accessibility Act (EAA) enforcement in 2025/2027?',
           answer: 'The European Accessibility Act requires commercial digital products, e-commerce stores, and software operating in the EU to comply with standard EN 301 549, which mandates WCAG 2.1/2.2 Level AA conformance under statutory penalty.',
         },
         {
@@ -412,14 +412,14 @@ const FLAGSHIP_TOOLS = [
         ],
       },
       feeScheduleTable: [
-        { feeType: 'WCAG AA Body Text (<18pt)', rate2026: '4.50:1 Minimum', condition: 'Mandatory statutory threshold for standard paragraphs, labels, and captions.' },
-        { feeType: 'WCAG AA Large Text (>=18pt)', rate2026: '3.00:1 Minimum', condition: 'Applies to large section headings, banners, and 14pt+ bold titles.' },
-        { feeType: 'WCAG AAA Enhanced Text', rate2026: '7.00:1 Minimum', condition: 'Gold-standard contrast recommended for low-vision and senior usability.' },
-        { feeType: 'Active UI Component Borders', rate2026: '3.00:1 Minimum', condition: 'Button outlines, input boxes, and active focus rings against background.' },
+        { feeType: 'WCAG AA Body Text (<18pt)', __RATE2027_KEY__: '4.50:1 Minimum', condition: 'Mandatory statutory threshold for standard paragraphs, labels, and captions.' },
+        { feeType: 'WCAG AA Large Text (>=18pt)', __RATE2027_KEY__: '3.00:1 Minimum', condition: 'Applies to large section headings, banners, and 14pt+ bold titles.' },
+        { feeType: 'WCAG AAA Enhanced Text', __RATE2027_KEY__: '7.00:1 Minimum', condition: 'Gold-standard contrast recommended for low-vision and senior usability.' },
+        { feeType: 'Active UI Component Borders', __RATE2027_KEY__: '3.00:1 Minimum', condition: 'Button outlines, input boxes, and active focus rings against background.' },
       ],
       faqs: [
         {
-          question: 'What is the European Accessibility Act (EAA) enforcement in 2025/2026?',
+          question: 'What is the European Accessibility Act (EAA) enforcement in 2025/2027?',
           answer: 'The European Accessibility Act requires commercial digital products, e-commerce stores, and software operating in the EU to comply with standard EN 301 549, which mandates WCAG 2.1/2.2 Level AA conformance under statutory penalty.',
         },
         {
@@ -462,7 +462,7 @@ const FLAGSHIP_TOOLS = [
           answer: 'TikTok updated its Creator Rewards Program to reward long-form engagement. Only original videos of 1 minute (60 seconds) or longer qualify for rewards fund payouts. Clips under 60 seconds earn $0.00 from the pool.',
         },
         {
-          question: 'What is the average RPM for YouTube Shorts in 2026?',
+          question: 'What is the average RPM for YouTube Shorts in 2027?',
           answer: 'YouTube Shorts revenue sharing pools ad revenue across the shorts feed, resulting in an effective RPM between $0.04 and $0.12 per 1,000 views in Tier 1 countries (US, UK, CA, AU).',
         },
         {
@@ -490,12 +490,12 @@ const FLAGSHIP_TOOLS = [
     routeData: {
       slug: 'youtube-shorts-tiktok-rpm-calculator',
       path: '/youtube-shorts-tiktok-rpm-calculator',
-      title: 'YouTube Shorts vs. TikTok Creator Rewards RPM Calculator (2026) | SwiftKitHub',
+      title: 'YouTube Shorts vs. TikTok Creator Rewards RPM Calculator (2027) | SwiftKitHub',
       metaDescription: 'Calculate short-form video earnings across YouTube Shorts revenue sharing and TikTok Creator Rewards (60s+). Model RPMs, watch time, and Tier 1 views.',
       h1: 'YouTube Shorts vs. TikTok Creator Rewards RPM Calculator',
       subtitle: 'Simulate monthly short-form creator earnings, RPM disparities, and qualified view monetization thresholds across entertainment, tech, and finance channels.',
       targetKeyword: 'YouTube Shorts vs TikTok RPM Calculator',
-      badge: '2026 Creator Economy Benchmarks • Shorts vs TikTok Rewards • Instant Estimation',
+      badge: '2027 Creator Economy Benchmarks • Shorts vs TikTok Rewards • Instant Estimation',
       category: 'social-media-utilities',
       categorySlug: 'social-media-utilities',
       workedExample: {
@@ -517,10 +517,10 @@ const FLAGSHIP_TOOLS = [
         ],
       },
       feeScheduleTable: [
-        { feeType: 'TikTok 60s+ Creator Rewards', rate2026: '$0.45 – $1.10 / 1k views', condition: 'Requires 60s+ duration, 70%+ Tier 1 audience, and original creative.' },
-        { feeType: 'YouTube Shorts Revenue Share', rate2026: '$0.04 – $0.12 / 1k views', condition: 'Standard 45% pool allocation after music licensing royalty deductions.' },
-        { feeType: 'TikTok Under 60s Videos', rate2026: '$0.00 / 1k views', condition: 'Clips shorter than 1 minute are disqualified from the Creator Rewards fund.' },
-        { feeType: 'Brand Integration Deal Value', rate2026: '$1,500 – $5,000 / video', condition: 'Dedicated sponsor placement negotiated directly with advertiser brands.' },
+        { feeType: 'TikTok 60s+ Creator Rewards', __RATE2027_KEY__: '$0.45 – $1.10 / 1k views', condition: 'Requires 60s+ duration, 70%+ Tier 1 audience, and original creative.' },
+        { feeType: 'YouTube Shorts Revenue Share', __RATE2027_KEY__: '$0.04 – $0.12 / 1k views', condition: 'Standard 45% pool allocation after music licensing royalty deductions.' },
+        { feeType: 'TikTok Under 60s Videos', __RATE2027_KEY__: '$0.00 / 1k views', condition: 'Clips shorter than 1 minute are disqualified from the Creator Rewards fund.' },
+        { feeType: 'Brand Integration Deal Value', __RATE2027_KEY__: '$1,500 – $5,000 / video', condition: 'Dedicated sponsor placement negotiated directly with advertiser brands.' },
       ],
       faqs: [
         {
@@ -528,7 +528,7 @@ const FLAGSHIP_TOOLS = [
           answer: 'TikTok updated its Creator Rewards Program to reward long-form engagement. Only original videos of 1 minute (60 seconds) or longer qualify for rewards fund payouts. Clips under 60 seconds earn $0.00 from the pool.',
         },
         {
-          question: 'What is the average RPM for YouTube Shorts in 2026?',
+          question: 'What is the average RPM for YouTube Shorts in 2027?',
           answer: 'YouTube Shorts revenue sharing pools ad revenue across the shorts feed, resulting in an effective RPM between $0.04 and $0.12 per 1,000 views in Tier 1 countries (US, UK, CA, AU).',
         },
         {
@@ -622,10 +622,10 @@ const FLAGSHIP_TOOLS = [
         ],
       },
       feeScheduleTable: [
-        { feeType: 'Client-Side WebAssembly Processing', rate2026: '100% Free & Unlimited', condition: 'Zero file size upload caps; executes directly on device hardware.' },
-        { feeType: 'Remote Server Cloud Upload', rate2026: '0 Bytes Transferred', condition: 'Complete air-gapped privacy guarantee; zero third-party telemetry.' },
-        { feeType: 'Vector Text Layer Flattening', rate2026: 'Permanent & Irreversible', condition: 'Text underlying blackout masks is completely neutralized and non-selectable.' },
-        { feeType: 'Regulatory Compliance Standard', rate2026: 'GDPR Art 25 & HIPAA', condition: 'Complies with international PII sanitization and banking audit rules.' },
+        { feeType: 'Client-Side WebAssembly Processing', __RATE2027_KEY__: '100% Free & Unlimited', condition: 'Zero file size upload caps; executes directly on device hardware.' },
+        { feeType: 'Remote Server Cloud Upload', __RATE2027_KEY__: '0 Bytes Transferred', condition: 'Complete air-gapped privacy guarantee; zero third-party telemetry.' },
+        { feeType: 'Vector Text Layer Flattening', __RATE2027_KEY__: 'Permanent & Irreversible', condition: 'Text underlying blackout masks is completely neutralized and non-selectable.' },
+        { feeType: 'Regulatory Compliance Standard', __RATE2027_KEY__: 'GDPR Art 25 & HIPAA', condition: 'Complies with international PII sanitization and banking audit rules.' },
       ],
       faqs: [
         {
@@ -714,7 +714,7 @@ for (const prog of PROGRAMMATIC_ROUTES) {
     h1: prog.h1,
     subtitle: prog.subtitle,
     targetKeyword: prog.title.split('|')[0].trim(),
-    badge: '100% Client-Side Workbench • 2026 Industry Formulas • Instant Results',
+    badge: '100% Client-Side Workbench • 2027 Industry Formulas • Instant Results',
     category: prog.categorySlug,
     categorySlug: prog.categorySlug,
     categoryName: prog.categoryName,
@@ -740,7 +740,7 @@ for (const prog of PROGRAMMATIC_ROUTES) {
     },
     feeScheduleTable: prog.benchmarkTable.rows.map(row => ({
       feeType: row[0],
-      rate2026: row[1],
+      __RATE2027_KEY__: row[1],
       condition: row[2] || '',
     })),
     faqs: prog.faqs,

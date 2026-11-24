@@ -570,7 +570,7 @@ export const PercentageCalculatorPage: React.FC<PercentageCalculatorPageProps> =
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
         <GuideAccordion
-          title="The Complete 2026 Percentage Math & Decimal Multiplier Guide"
+          title="The Complete 2027 Percentage Math & Decimal Multiplier Guide"
           takeaways={PERCENTAGE_CALCULATOR_TAKEAWAYS}
         >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed text-left">

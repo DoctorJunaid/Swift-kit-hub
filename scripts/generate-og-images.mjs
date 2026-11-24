@@ -45,7 +45,7 @@ function escHtml(str = '') {
 function createOgHtml(route) {
   const title = escHtml(route.h1 || route.title);
   const subtitle = escHtml(route.subtitle || route.metaDescription);
-  const badge = escHtml(route.badge || '2026 Verified Seller Schedule');
+  const badge = escHtml(route.badge || '2027 Verified Seller Schedule');
 
   const metric1Label = route.workedExample ? 'Break-Even ROAS' : 'Privacy Architecture';
   const metric1Val = route.workedExample
@@ -55,7 +55,7 @@ function createOgHtml(route) {
   const metric2Label = route.workedExample ? 'Sample Net Margin' : 'Fee Schedules';
   const metric2Val = route.workedExample
     ? `${route.workedExample.netMargin.toFixed(1)}%`
-    : '2026 Audited';
+    : '2027 Audited';
 
   const metric3Label = route.workedExample ? 'Benchmark Floor' : 'Server Uploads';
   const metric3Val = route.workedExample ? 'Profit Verified' : 'Zero Telemetry';

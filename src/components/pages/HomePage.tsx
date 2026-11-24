@@ -425,7 +425,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                 />
                 <div className="relative space-y-2.5 pt-1">
                   <div className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#575049] mb-3">
-                    2026 channel payout ranking
+                    2027 channel payout ranking
                   </div>
                   {rankedChannels.slice(0, 3).map((ch) => (
                     <div
@@ -486,7 +486,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
       </section>
 
       {/* 2. Decluttered Dual-Card Calculator */}
-      <section id="calculator" aria-label="2026 Channel Profit Simulator" className="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <section id="calculator" aria-label="2027 Channel Profit Simulator" className="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* Left White Input Card */}
           <div className="bg-white rounded-[24px] p-8 sm:p-9 shadow-[0_20px_50px_rgba(20,16,53,0.04)] border border-[#ECE9F6] flex flex-col justify-between">
@@ -666,7 +666,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
         <div className="mt-4 px-1 flex flex-wrap items-center justify-between gap-2 text-[13px] font-body text-[#5E5B70]">
           <div className="flex flex-wrap items-center gap-3">
             <span>
-              {activeChannel.name} · 2026 schedule: {activeChannel.ruleSummary}
+              {activeChannel.name} · 2027 schedule: {activeChannel.ruleSummary}
             </span>
             <button
               type="button"
@@ -831,7 +831,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
                     <Plus className="w-6 h-6" />
                   </div>
                   <span className="font-mono text-[11px] font-medium text-[#5E5B70]">
-                    2026 Roadmap
+                    2027 Roadmap
                   </span>
                 </div>
 
@@ -857,7 +857,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
       <section className="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="rounded-[16px] bg-white border border-[#110E1B]/[0.07] px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-[13px] font-body text-[#5E5B70]">
           <span>
-            Audited 2026 CBP, EU IOSS, Etsy, Shopify, TikTok &amp; Amazon schedules · 100% local in-browser calculations.
+            Audited 2027 CBP, EU IOSS, Etsy, Shopify, TikTok &amp; Amazon schedules · 100% local in-browser calculations.
           </span>
           <a
             href="/about"

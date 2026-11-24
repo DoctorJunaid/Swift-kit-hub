@@ -1,8 +1,8 @@
 // Canonical indexation allowlist for Option A Pure-Focus Rebuild:
-// "2026 E-Commerce Seller Fee, Import Tariff & Payout Ledger" (18 canonical URLs).
+// "2027 E-Commerce Seller Fee, Import Tariff & Payout Ledger" (18 canonical URLs).
 
 export const INDEXABLE_KEEP_SLUGS = new Set<string>([
-  '', // '/' — Live 2026 Seller Fee & Payout Ledger
+  '', // '/' — Live 2027 Seller Fee & Payout Ledger
   'us-cbp-de-minimis-800-suspension-calculator',
   'eu-3-euro-low-value-parcel-duty-ioss',
   'etsy-fee-calculator',

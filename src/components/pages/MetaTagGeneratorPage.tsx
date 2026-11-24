@@ -159,7 +159,7 @@ export const MetaTagGeneratorPage: React.FC<MetaTagGeneratorPageProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               className="w-full px-4 py-2.5 bg-white border border-[var(--line)] rounded-xl text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
-              placeholder="e.g. Best Running Shoes 2026 | Free Shipping"
+              placeholder="e.g. Best Running Shoes 2027 | Free Shipping"
             />
           </div>
 
@@ -175,7 +175,7 @@ export const MetaTagGeneratorPage: React.FC<MetaTagGeneratorPageProps> = ({
               onChange={(e) => setDescription(e.target.value)}
               rows={3}
               className="w-full px-4 py-2.5 bg-white border border-[var(--line)] rounded-xl text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all resize-none"
-              placeholder="e.g. Shop the highest rated running shoes of 2026. Read expert reviews, compare prices, and get free shipping on all orders over $50."
+              placeholder="e.g. Shop the highest rated running shoes of 2027. Read expert reviews, compare prices, and get free shipping on all orders over $50."
             />
           </div>
 
@@ -241,7 +241,7 @@ export const MetaTagGeneratorPage: React.FC<MetaTagGeneratorPageProps> = ({
               value={ogTitle}
               onChange={(e) => setOgTitle(e.target.value)}
               className="w-full px-4 py-2.5 bg-white border border-[var(--line)] rounded-xl text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
-              placeholder="e.g. Best Running Shoes 2026"
+              placeholder="e.g. Best Running Shoes 2027"
             />
           </div>
           <div>
@@ -414,7 +414,7 @@ export const MetaTagGeneratorPage: React.FC<MetaTagGeneratorPageProps> = ({
       showModeToggle={false}
       guideSection={
         <GuideAccordion
-          title="SEO Meta Tags Best Practices (2026 Edition)"
+          title="SEO Meta Tags Best Practices (2027 Edition)"
           takeaways={META_TAG_TAKEAWAYS}
         >
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed text-left">

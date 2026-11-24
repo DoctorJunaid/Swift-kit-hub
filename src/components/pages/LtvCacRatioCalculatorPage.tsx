@@ -879,7 +879,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
 
             {/* Technical Guide Accordion */}
             <GuideAccordion
-              title="The 2026 LTV to CAC Ratio Guide: Benchmark Unit Economics & Payback Rules"
+              title="The 2027 LTV to CAC Ratio Guide: Benchmark Unit Economics & Payback Rules"
               takeaways={LTV_CAC_TAKEAWAYS}
             >
               <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed">

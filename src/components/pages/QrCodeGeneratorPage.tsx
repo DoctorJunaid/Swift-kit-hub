@@ -51,7 +51,7 @@ export const QrCodeGeneratorPage: React.FC<QrCodeGeneratorPageProps> = ({
 
   // 2. Wi-Fi
   const [wifiSsid, setWifiSsid] = useState<string>('Office_Guest_5G');
-  const [wifiPassword, setWifiPassword] = useState<string>('HighSpeed2026!');
+  const [wifiPassword, setWifiPassword] = useState<string>('HighSpeed2027!');
   const [wifiAuth, setWifiAuth] = useState<'WPA' | 'WEP' | 'nopass'>('WPA');
   const [wifiHidden, setWifiHidden] = useState<boolean>(false);
 

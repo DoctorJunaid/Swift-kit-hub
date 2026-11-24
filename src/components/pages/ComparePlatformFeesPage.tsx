@@ -207,7 +207,7 @@ export const ComparePlatformFeesPage: React.FC<ComparePlatformFeesPageProps> = (
       <div className="bg-surface rounded-card p-6 border border-border shadow-subtle space-y-5 text-left">
         <div>
           <div className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider text-[#12B76A] bg-[#12B76A]/10 uppercase mb-1">
-            2026 Head-to-Head Showdowns
+            2027 Head-to-Head Showdowns
           </div>
           <h2 className="text-xl font-bold font-display text-slate-900 tracking-tight">
             Platform vs. Platform Fee Showdown Matrix
@@ -264,7 +264,7 @@ export const ComparePlatformFeesPage: React.FC<ComparePlatformFeesPageProps> = (
             {
               title: 'Temu Local vs. Amazon FBA',
               category: 'Domestic Warehousing',
-              summary: 'Temu local warehouse 5% take-rate undercut Amazon\'s 15% referral and 2026 low-inventory surcharges on local inventory.',
+              summary: 'Temu local warehouse 5% take-rate undercut Amazon\'s 15% referral and 2027 low-inventory surcharges on local inventory.',
               slug: '/temu-local-seller-profit-calculator',
               badge: 'Local Warehouse',
             },
@@ -278,9 +278,9 @@ export const ComparePlatformFeesPage: React.FC<ComparePlatformFeesPageProps> = (
             {
               title: 'US De Minimis vs. Domestic 3PL',
               category: 'Cross-Border Supply Chain',
-              summary: 'Post-2026 de minimis tariff shifts: Section 301 duties and postal clearance fees vs. bulk ocean freight to a US 3PL.',
+              summary: 'Post-2027 de minimis tariff shifts: Section 301 duties and postal clearance fees vs. bulk ocean freight to a US 3PL.',
               slug: '/de-minimis-tariff-dropshipping-calculator',
-              badge: '2026 Tariff Shift',
+              badge: '2027 Tariff Shift',
             },
           ].map((vs, i) => (
             <div

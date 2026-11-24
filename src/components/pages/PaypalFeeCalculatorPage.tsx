@@ -396,7 +396,7 @@ export const PaypalFeeCalculatorPage: React.FC<PaypalFeeCalculatorPageProps> = (
     if (typeof window === 'undefined') return;
     const text =
       calcMode === 'standard'
-        ? `PayPal Commercial Fee Breakdown (2026):
+        ? `PayPal Commercial Fee Breakdown (2027):
 Gross Transaction: ${formatCurrency(standardResults.gross, currencySymbol)}
 Channel (${activeChannel.label}): ${activeChannel.rateDisplay}
 Total PayPal Deductions: -${formatCurrency(standardResults.totalFees, currencySymbol)}
@@ -404,7 +404,7 @@ Net Seller Payout: ${formatCurrency(standardResults.netCashDeposit, currencySymb
 Effective Fee Cut: ${standardResults.effectiveFeePercent.toFixed(2)}%
 Stripe Equivalent Comparison: ${standardResults.paypalVsStripeDiff >= 0 ? `+$${standardResults.paypalVsStripeDiff.toFixed(2)} higher than Stripe` : `-$${Math.abs(standardResults.paypalVsStripeDiff).toFixed(2)} lower than Stripe`}
 Calculated via SwiftKitHub: ${window.location.href}`
-        : `PayPal Reverse Billing Breakdown (2026):
+        : `PayPal Reverse Billing Breakdown (2027):
 Target Net Bank Deposit: ${formatCurrency(reverseResults.targetNet, currencySymbol)}
 Required Amount to Bill: ${formatCurrency(reverseResults.requiredGross, currencySymbol)}
 Total PayPal Fees Recovered: -${formatCurrency(reverseResults.feeDeducted, currencySymbol)}
@@ -474,7 +474,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
     <ToolPageTemplate
       route={route}
       currencySymbol={currencySymbol}
-      badgeText="PayPal 2026 Merchant Engine"
+      badgeText="PayPal 2027 Merchant Engine"
       onReset={handleReset}
       onShare={handleCopyLink}
       copiedLink={copiedLink}
@@ -548,7 +548,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                   onClick={() => applyPreset(p)}
                   className={`px-3.5 py-2 rounded-[10px] text-[13px] font-bold transition-all whitespace-nowrap cursor-pointer shrink-0 border ${
                     isSelected
-                      ? 'bg-[#110E1B] text-white border-[#110E1B] shadow-xs'
+                      ? 'bg-[#6929EC] text-white border-[#6929EC] shadow-xs'
                       : 'bg-white text-[#3F3B52] border-[#EAE7F5] hover:border-[#6929EC]/40 hover:bg-[#FBFBFE]'
                   }`}
                 >
@@ -746,19 +746,19 @@ Calculated via SwiftKitHub: ${window.location.href}`;
       }
       resultPanel={
         <div className="space-y-6">
-          {/* Main Statement Card */}
-          <div className="p-6 rounded-[20px] bg-gradient-to-br from-[#0F1426] via-[#161D3A] to-[#252554] text-white shadow-lg relative overflow-hidden">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
-              <span className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#93C5FD] font-bold">
+          {/* Main Statement Card: Signature Electric Violet */}
+          <div className="bg-gradient-to-b from-[#6929EC] to-[#4F14C7] rounded-[20px] p-5 sm:p-7 text-white shadow-[0_20px_48px_-12px_rgba(105,41,236,0.36)] relative overflow-hidden">
+            <div className="flex items-center justify-between pb-4 border-b border-white/20 mb-4">
+              <span className="text-[11px] font-mono uppercase tracking-[0.08em] text-white/90 font-bold">
                 {calcMode === 'standard' ? 'PayPal Payout Summary' : 'Reverse Invoice Target'}
               </span>
-              <span className="text-[11px] font-mono text-white/70">
+              <span className="text-[11px] font-mono text-white/80">
                 Rate: {totalPercentageRate.toFixed(2)}% + ${totalFixedFee.toFixed(2)}
               </span>
             </div>
 
             <div className="mb-6">
-              <div className="text-[12px] text-white/80 font-medium mb-1">
+              <div className="text-[12px] text-white/90 font-medium mb-1">
                 {calcMode === 'standard' ? 'Net Seller Balance Deposited' : 'Required Amount to Bill'}
               </div>
               <div className="flex items-baseline gap-3">
@@ -768,7 +768,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                     value={(calcMode === 'standard' ? standardResults.netCashDeposit : reverseResults.requiredGross).toFixed(2)}
                   />
                 </span>
-                <span className="text-sm font-bold text-emerald-400">
+                <span className="text-sm font-bold text-emerald-300">
                   {calcMode === 'standard'
                     ? `${(100 - standardResults.effectiveFeePercent).toFixed(2)}% retained`
                     : `+${formatCurrency(reverseResults.feeDeducted, currencySymbol)} recovered`}
@@ -777,21 +777,21 @@ Calculated via SwiftKitHub: ${window.location.href}`;
             </div>
 
             {/* Quick KPI Grid */}
-            <div className="grid grid-cols-3 gap-2 p-3.5 rounded-[14px] bg-white/5 border border-white/10 mb-5 text-center">
+            <div className="grid grid-cols-3 gap-2 p-3.5 rounded-[14px] bg-white/10 border border-white/15 mb-5 text-center">
               <div>
-                <div className="text-[10px] text-white/60 font-semibold uppercase tracking-wider mb-0.5">
+                <div className="text-[10px] text-white/70 font-semibold uppercase tracking-wider mb-0.5">
                   {calcMode === 'standard' ? 'Total PayPal Cut' : 'Fee Passed'}
                 </div>
-                <div className="text-[14px] font-extrabold text-rose-300 tabular-nums">
+                <div className="text-[14px] font-extrabold text-rose-200 tabular-nums">
                   -{formatCurrency(calcMode === 'standard' ? standardResults.totalFees : reverseResults.feeDeducted, currencySymbol)}
                 </div>
               </div>
 
               <div>
-                <div className="text-[10px] text-white/60 font-semibold uppercase tracking-wider mb-0.5">
+                <div className="text-[10px] text-white/70 font-semibold uppercase tracking-wider mb-0.5">
                   Effective Rate
                 </div>
-                <div className="text-[14px] font-extrabold text-[#93C5FD] tabular-nums">
+                <div className="text-[14px] font-extrabold text-white tabular-nums">
                   {calcMode === 'standard'
                     ? `${standardResults.effectiveFeePercent.toFixed(2)}%`
                     : `${reverseResults.effectiveFeePercent.toFixed(2)}%`}
@@ -799,10 +799,10 @@ Calculated via SwiftKitHub: ${window.location.href}`;
               </div>
 
               <div>
-                <div className="text-[10px] text-white/60 font-semibold uppercase tracking-wider mb-0.5">
+                <div className="text-[10px] text-white/70 font-semibold uppercase tracking-wider mb-0.5">
                   Net Profit
                 </div>
-                <div className="text-[14px] font-extrabold text-emerald-300 tabular-nums">
+                <div className="text-[14px] font-extrabold text-emerald-200 tabular-nums">
                   {formatCurrency(calcMode === 'standard' ? standardResults.netProfitAfterCogs : reverseResults.netProfitAfterCogs, currencySymbol)}
                 </div>
               </div>
@@ -810,20 +810,20 @@ Calculated via SwiftKitHub: ${window.location.href}`;
 
             {/* Direct Comparison vs Stripe */}
             {calcMode === 'standard' && (
-              <div className="p-3 rounded-[12px] bg-white/10 border border-white/15 mb-4 text-xs flex items-center justify-between">
+              <div className="p-3.5 rounded-[14px] bg-white/10 border border-white/20 mb-4 text-xs flex items-center justify-between">
                 <div>
                   <div className="font-bold text-white">Stripe Benchmark (2.9% + $0.30)</div>
-                  <div className="text-[11px] text-white/70">
+                  <div className="text-[11px] text-white/80">
                     Stripe fee would be {formatCurrency(standardResults.stripeEquivalent, currencySymbol)}
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className={`font-mono font-bold ${standardResults.paypalVsStripeDiff > 0 ? 'text-amber-300' : 'text-emerald-300'}`}>
+                  <div className={`font-mono font-bold ${standardResults.paypalVsStripeDiff > 0 ? 'text-amber-200' : 'text-emerald-300'}`}>
                     {standardResults.paypalVsStripeDiff > 0
                       ? `+${formatCurrency(standardResults.paypalVsStripeDiff, currencySymbol)} on PayPal`
                       : `-${formatCurrency(Math.abs(standardResults.paypalVsStripeDiff), currencySymbol)} on PayPal`}
                   </div>
-                  <div className="text-[10px] text-white/60">
+                  <div className="text-[10px] text-white/70">
                     {standardResults.paypalVsStripeDiff > 0 ? 'Stripe is cheaper' : 'PayPal is cheaper'}
                   </div>
                 </div>
@@ -832,45 +832,45 @@ Calculated via SwiftKitHub: ${window.location.href}`;
 
             {/* Deductions List */}
             <div className="space-y-2 text-xs pt-2">
-              <div className="flex justify-between py-1 border-b border-white/10">
-                <span className="text-white/70">Channel Percentage ({activeChannel.percent}%):</span>
-                <span className="font-mono font-bold text-rose-300">
+              <div className="flex justify-between py-1 border-b border-white/15">
+                <span className="text-white/80">Channel Percentage ({activeChannel.percent}%):</span>
+                <span className="font-mono font-bold text-rose-200">
                   -{formatCurrency((calcMode === 'standard' ? standardResults.gross : reverseResults.requiredGross) * (activeChannel.percent / 100), currencySymbol)}
                 </span>
               </div>
-              <div className="flex justify-between py-1 border-b border-white/10">
-                <span className="text-white/70">Per-Transaction Fixed Fee:</span>
-                <span className="font-mono font-bold text-rose-300">
+              <div className="flex justify-between py-1 border-b border-white/15">
+                <span className="text-white/80">Per-Transaction Fixed Fee:</span>
+                <span className="font-mono font-bold text-rose-200">
                   -{formatCurrency(activeChannel.fixed, currencySymbol)}
                 </span>
               </div>
               {isCrossBorder && (
-                <div className="flex justify-between py-1 border-b border-white/10">
-                  <span className="text-white/70">Cross-Border Surcharge (+1.50%):</span>
-                  <span className="font-mono font-bold text-rose-300">
+                <div className="flex justify-between py-1 border-b border-white/15">
+                  <span className="text-white/80">Cross-Border Surcharge (+1.50%):</span>
+                  <span className="font-mono font-bold text-rose-200">
                     -{formatCurrency((calcMode === 'standard' ? standardResults.gross : reverseResults.requiredGross) * 0.015, currencySymbol)}
                   </span>
                 </div>
               )}
               {isCurrencyConversion && (
-                <div className="flex justify-between py-1 border-b border-white/10">
-                  <span className="text-white/70">Currency Spread (+3.00%):</span>
-                  <span className="font-mono font-bold text-rose-300">
+                <div className="flex justify-between py-1 border-b border-white/15">
+                  <span className="text-white/80">Currency Spread (+3.00%):</span>
+                  <span className="font-mono font-bold text-rose-200">
                     -{formatCurrency((calcMode === 'standard' ? standardResults.gross : reverseResults.requiredGross) * 0.03, currencySymbol)}
                   </span>
                 </div>
               )}
               {isInstantTransfer && (
-                <div className="flex justify-between py-1 border-b border-white/10">
-                  <span className="text-white/70">Instant Bank Transfer (1.5%):</span>
-                  <span className="font-mono font-bold text-rose-300">
+                <div className="flex justify-between py-1 border-b border-white/15">
+                  <span className="text-white/80">Instant Bank Transfer (1.5%):</span>
+                  <span className="font-mono font-bold text-rose-200">
                     -{formatCurrency(standardResults.instantTransferCut, currencySymbol)}
                   </span>
                 </div>
               )}
               <div className="flex justify-between pt-1.5 font-bold text-sm text-white">
                 <span>{calcMode === 'standard' ? 'Actual Deposited:' : 'Delivered to Balance:'}</span>
-                <span className="font-mono text-emerald-400">
+                <span className="font-mono text-emerald-300">
                   {formatCurrency(calcMode === 'standard' ? standardResults.netCashDeposit : reverseResults.targetNet, currencySymbol)}
                 </span>
               </div>

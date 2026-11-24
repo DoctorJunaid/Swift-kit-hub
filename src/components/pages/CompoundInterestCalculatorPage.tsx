@@ -557,7 +557,7 @@ export const CompoundInterestCalculatorPage: React.FC<CompoundInterestCalculator
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
         <GuideAccordion
-          title="The 2026 Compound Interest & Dollar-Cost Averaging Guide"
+          title="The 2027 Compound Interest & Dollar-Cost Averaging Guide"
           takeaways={COMPOUND_INTEREST_TAKEAWAYS}
         >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed text-left">

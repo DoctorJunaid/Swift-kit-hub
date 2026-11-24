@@ -651,7 +651,7 @@ export const ShippingCostFeeCalculatorPage: React.FC<ShippingCostFeeCalculatorPa
             items={[
               {
                 id: 'how-dim-weight-works',
-                title: 'How does dimensional weight pricing work in 2026?',
+                title: 'How does dimensional weight pricing work in 2027?',
                 content:
                   'Carriers like USPS, UPS, and FedEx charge based on dimensional weight whenever a parcel’s volume (Length × Width × Height in inches divided by 139) exceeds its actual physical scale weight. This ensures shippers pay fairly for the cargo space occupied in delivery vans and aircraft.',
               },

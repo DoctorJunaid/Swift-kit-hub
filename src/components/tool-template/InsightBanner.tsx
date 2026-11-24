@@ -50,7 +50,7 @@ export const InsightBanner: React.FC<InsightBannerProps> = ({
         </div>
         <div className="min-w-0">
           <div className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#FFC21A]/90">
-            MEDIA BUYER AD RULE • 2026 AUDIT
+            MEDIA BUYER AD RULE • 2027 AUDIT
           </div>
           <p className="font-sans text-xs sm:text-sm font-medium text-white/95 leading-snug mt-0.5">
             {getRuleText()}

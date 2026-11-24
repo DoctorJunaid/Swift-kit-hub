@@ -335,7 +335,7 @@ export const AiTokenCostCalculatorPage: React.FC<AiTokenCostCalculatorPageProps>
     <ToolPageTemplate
       route={route}
       currencySymbol={currencySymbol}
-      badgeText="2026 AI Pricing • 10 Live Models"
+      badgeText="2027 AI Pricing • 10 Live Models"
       onShare={handleShareLink}
       copiedLink={copiedLink}
       showModeToggle={false}
@@ -352,7 +352,7 @@ export const AiTokenCostCalculatorPage: React.FC<AiTokenCostCalculatorPageProps>
                 AI Token &amp; API Cost Calculator
               </h2>
               <p className="text-xs sm:text-sm text-stone-600">
-                Compare real-time 2026 API pricing across 10 top models with prompt caching discounts.
+                Compare real-time 2027 API pricing across 10 top models with prompt caching discounts.
               </p>
             </div>
 

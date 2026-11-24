@@ -170,7 +170,7 @@ export const OpenGraphPreviewPage: React.FC<OpenGraphPreviewPageProps> = ({
               value={inputs.title}
               onChange={(e) => setInput('title', e.target.value)}
               className="w-full bg-[var(--surface-2)] border border-[var(--line)] rounded-xl px-3 py-2 text-sm text-[var(--ink)] focus:outline-none focus:border-[#0A7CC9] transition-colors"
-              placeholder="e.g. 10 Best SEO Tools for 2026"
+              placeholder="e.g. 10 Best SEO Tools for 2027"
             />
             <div className="flex justify-end mt-1">
               <span className={`text-[10px] font-mono ${inputs.title.length > 60 ? 'text-rose-500 font-semibold' : 'text-[var(--ink-3)]'}`}>

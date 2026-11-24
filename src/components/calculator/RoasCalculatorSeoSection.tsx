@@ -236,8 +236,8 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
   // 7 Authentic Search-Intent FAQs
   const faqs = [
     {
-      q: 'What is considered a genuinely "good" ROAS for Meta and Google Ads in 2026?',
-      a: 'There is no universal "good" ROAS because ROAS is meaningless without your product margins. A 4.0x ROAS is unprofitable if your gross margin is only 20% (you will actively lose cash on every sale). Conversely, a 1.8x ROAS can be profitable if you sell an 85% margin digital product or a high-retention supplement with consistent subscription renewals. In 2026, a "good" ROAS is simply any Return on Ad Spend that generates your target net profit margin (typically 15%–25%) after deducting COGS, fulfillment, payment fees, and returns.'
+      q: 'What is considered a genuinely "good" ROAS for Meta and Google Ads in 2027?',
+      a: 'There is no universal "good" ROAS because ROAS is meaningless without your product margins. A 4.0x ROAS is unprofitable if your gross margin is only 20% (you will actively lose cash on every sale). Conversely, a 1.8x ROAS can be profitable if you sell an 85% margin digital product or a high-retention supplement with consistent subscription renewals. In 2027, a "good" ROAS is simply any Return on Ad Spend that generates your target net profit margin (typically 15%–25%) after deducting COGS, fulfillment, payment fees, and returns.'
     },
     {
       q: 'Why does my ad manager dashboard report a profitable 3.0x ROAS while my business bank account is flat or dropping?',
@@ -276,11 +276,11 @@ export const RoasCalculatorSeoSection: React.FC<RoasCalculatorSeoSectionProps> =
       <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-sm text-white">
         <div>
           <div className="inline-block px-2.5 py-1 rounded-md bg-white/10 border border-white/10 text-xs font-normal text-slate-300 mb-4">
-            2026 Media Buying Standard
+            2027 Media Buying Standard
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-white leading-tight">
-            The Brutal Truth About ROAS in 2026: Why Chasing a 4x ROAS Can Quietly Drain Your Bank Account
+            The Brutal Truth About ROAS in 2027: Why Chasing a 4x ROAS Can Quietly Drain Your Bank Account
           </h2>
 
           <div className="mt-5 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed font-normal">

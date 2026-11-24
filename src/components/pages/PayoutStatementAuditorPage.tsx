@@ -111,44 +111,44 @@ const NumericInput: React.FC<{
 
 // Curated realistic sample exports for 1-click test drive
 const TIKTOK_SHOP_SAMPLE_CSV = `Order ID,Order Date,Gross Sales,Referral Fee,Creator Affiliate Fee,Customer Shipping,Return Clawback,Estimated COGS,Estimated CPA
-TTS-928101,2026-10-12,54.99,4.40,8.25,4.99,0.00,12.50,14.00
-TTS-928102,2026-10-13,29.99,2.40,6.00,0.00,0.00,9.00,15.50
-TTS-928103,2026-10-14,89.50,7.16,13.43,5.50,0.00,22.00,18.00
-TTS-928104,2026-10-15,34.00,2.72,5.10,0.00,34.00,8.50,12.00
-TTS-928105,2026-10-16,65.00,5.20,9.75,4.50,0.00,15.00,16.50
-TTS-928106,2026-10-17,24.50,1.96,4.90,0.00,0.00,8.00,16.00
-TTS-928107,2026-10-18,120.00,9.60,18.00,6.00,0.00,28.00,20.00
-TTS-928108,2026-10-19,42.00,3.36,6.30,0.00,0.00,11.00,14.50`;
+TTS-928101,2027-10-12,54.99,4.40,8.25,4.99,0.00,12.50,14.00
+TTS-928102,2027-10-13,29.99,2.40,6.00,0.00,0.00,9.00,15.50
+TTS-928103,2027-10-14,89.50,7.16,13.43,5.50,0.00,22.00,18.00
+TTS-928104,2027-10-15,34.00,2.72,5.10,0.00,34.00,8.50,12.00
+TTS-928105,2027-10-16,65.00,5.20,9.75,4.50,0.00,15.00,16.50
+TTS-928106,2027-10-17,24.50,1.96,4.90,0.00,0.00,8.00,16.00
+TTS-928107,2027-10-18,120.00,9.60,18.00,6.00,0.00,28.00,20.00
+TTS-928108,2027-10-19,42.00,3.36,6.30,0.00,0.00,11.00,14.50`;
 
 const SHOPIFY_PAYOUT_SAMPLE_CSV = `Transaction ID,Payout Date,Customer Amount,Gateway Fee,Shipping Label,App Surcharge,Dispute Hold,Product COGS,Ad CPA
-SHPF-4401,2026-10-05,68.00,2.27,5.50,1.20,0.00,15.00,18.00
-SHPF-4402,2026-10-06,24.00,1.00,4.80,0.50,0.00,8.00,16.50
-SHPF-4403,2026-10-08,115.00,3.64,7.20,2.10,0.00,26.00,22.00
-SHPF-4404,2026-10-10,45.00,1.61,5.20,0.80,45.00,12.00,15.00
-SHPF-4405,2026-10-12,85.00,2.77,6.10,1.50,0.00,19.00,19.00
-SHPF-4406,2026-10-15,32.00,1.23,5.00,0.60,0.00,10.00,17.00
-SHPF-4407,2026-10-18,140.00,4.36,8.50,2.50,0.00,32.00,25.00
-SHPF-4408,2026-10-22,58.00,1.98,5.40,1.00,0.00,14.00,16.00`;
+SHPF-4401,2027-10-05,68.00,2.27,5.50,1.20,0.00,15.00,18.00
+SHPF-4402,2027-10-06,24.00,1.00,4.80,0.50,0.00,8.00,16.50
+SHPF-4403,2027-10-08,115.00,3.64,7.20,2.10,0.00,26.00,22.00
+SHPF-4404,2027-10-10,45.00,1.61,5.20,0.80,45.00,12.00,15.00
+SHPF-4405,2027-10-12,85.00,2.77,6.10,1.50,0.00,19.00,19.00
+SHPF-4406,2027-10-15,32.00,1.23,5.00,0.60,0.00,10.00,17.00
+SHPF-4407,2027-10-18,140.00,4.36,8.50,2.50,0.00,32.00,25.00
+SHPF-4408,2027-10-22,58.00,1.98,5.40,1.00,0.00,14.00,16.00`;
 
 const STRIPE_SAMPLE_CSV = `id,Created (UTC),Amount,Fee,Refund,Shipping,Estimated COGS,Ad Spend CPA
-ch_3N81x,2026-10-02,99.00,3.17,0.00,6.00,22.00,24.00
-ch_3N82y,2026-10-04,39.00,1.43,0.00,5.00,11.00,22.00
-ch_3N83z,2026-10-07,180.00,5.52,0.00,8.00,40.00,30.00
-ch_3N84w,2026-10-11,49.00,1.72,49.00,5.50,14.00,18.00
-ch_3N85v,2026-10-14,75.00,2.48,0.00,6.50,18.00,20.00
-ch_3N86u,2026-10-18,29.00,1.14,0.00,4.50,9.00,18.50
-ch_3N87t,2026-10-21,125.00,3.93,0.00,7.50,28.00,24.00
-ch_3N88s,2026-10-25,55.00,1.90,0.00,5.00,13.00,17.00`;
+ch_3N81x,2027-10-02,99.00,3.17,0.00,6.00,22.00,24.00
+ch_3N82y,2027-10-04,39.00,1.43,0.00,5.00,11.00,22.00
+ch_3N83z,2027-10-07,180.00,5.52,0.00,8.00,40.00,30.00
+ch_3N84w,2027-10-11,49.00,1.72,49.00,5.50,14.00,18.00
+ch_3N85v,2027-10-14,75.00,2.48,0.00,6.50,18.00,20.00
+ch_3N86u,2027-10-18,29.00,1.14,0.00,4.50,9.00,18.50
+ch_3N87t,2027-10-21,125.00,3.93,0.00,7.50,28.00,24.00
+ch_3N88s,2027-10-25,55.00,1.90,0.00,5.00,13.00,17.00`;
 
 const ETSY_SAMPLE_CSV = `Sale ID,Date,Sale Gross,Transaction Fee,Processing Fee,Listing Fee,Offsite Ads Cut,Item COGS,Ad Cost
-ETSY-7701,2026-10-03,48.00,3.12,1.74,0.20,7.20,11.00,12.00
-ETSY-7702,2026-10-05,22.00,1.43,0.96,0.20,3.30,6.00,14.00
-ETSY-7703,2026-10-08,95.00,6.18,3.15,0.20,14.25,21.00,16.00
-ETSY-7704,2026-10-12,32.00,2.08,1.26,0.20,0.00,8.00,11.00
-ETSY-7705,2026-10-15,64.00,4.16,2.22,0.20,9.60,15.00,14.00
-ETSY-7706,2026-10-19,18.00,1.17,0.84,0.20,2.70,5.00,12.00
-ETSY-7707,2026-10-22,110.00,7.15,3.60,0.20,16.50,25.00,18.00
-ETSY-7708,2026-10-26,40.00,2.60,1.50,0.20,6.00,10.00,12.50`;
+ETSY-7701,2027-10-03,48.00,3.12,1.74,0.20,7.20,11.00,12.00
+ETSY-7702,2027-10-05,22.00,1.43,0.96,0.20,3.30,6.00,14.00
+ETSY-7703,2027-10-08,95.00,6.18,3.15,0.20,14.25,21.00,16.00
+ETSY-7704,2027-10-12,32.00,2.08,1.26,0.20,0.00,8.00,11.00
+ETSY-7705,2027-10-15,64.00,4.16,2.22,0.20,9.60,15.00,14.00
+ETSY-7706,2027-10-19,18.00,1.17,0.84,0.20,2.70,5.00,12.00
+ETSY-7707,2027-10-22,110.00,7.15,3.60,0.20,16.50,25.00,18.00
+ETSY-7708,2027-10-26,40.00,2.60,1.50,0.20,6.00,10.00,12.50`;
 
 // Robust client-side CSV parser supporting quotes and commas
 function parseCSV(text: string): { headers: string[]; rows: string[][] } {
@@ -225,7 +225,7 @@ export const PayoutStatementAuditorPage: React.FC<PayoutStatementAuditorPageProp
   const [defaultCpaOverride, setDefaultCpaOverride] = useState<number>(0);
   const [filterMode, setFilterMode] = useState<'all' | 'underwater' | 'fee_leak' | 'refund'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [fileName, setFileName] = useState<string>('tiktok-shop-settlement-oct2026.csv');
+  const [fileName, setFileName] = useState<string>('tiktok-shop-settlement-oct2027.csv');
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const [copiedSummary, setCopiedSummary] = useState<boolean>(false);
   const [isReceiptModalOpen, setIsReceiptModalOpen] = useState<boolean>(false);
@@ -267,7 +267,7 @@ export const PayoutStatementAuditorPage: React.FC<PayoutStatementAuditorPageProp
 
     return rows.map((row, index) => {
       const orderId = idIdx !== -1 && row[idIdx] ? row[idIdx] : `ORD-${1000 + index}`;
-      const orderDate = dateIdx !== -1 && row[dateIdx] ? row[dateIdx] : '2026-10-15';
+      const orderDate = dateIdx !== -1 && row[dateIdx] ? row[dateIdx] : '2027-10-15';
       const gross = cleanNum(row[grossIdx]);
 
       const fee1 = cleanNum(row[refFeeIdx]);
@@ -461,7 +461,7 @@ export const PayoutStatementAuditorPage: React.FC<PayoutStatementAuditorPageProp
   const handleReset = () => {
     setCsvRawText(TIKTOK_SHOP_SAMPLE_CSV);
     setPlatformPreset('tiktok');
-    setFileName('tiktok-shop-settlement-oct2026.csv');
+    setFileName('tiktok-shop-settlement-oct2027.csv');
     setDefaultCpaOverride(0);
     setFilterMode('all');
     setSearchQuery('');
@@ -574,7 +574,7 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
       route={route}
       title={route.h1 || 'Payout Statement CSV Auditor & Fee Reconciler'}
       currencySymbol={currencySymbol}
-      badgeText="2026 Payout Reconciliation"
+      badgeText="2027 Payout Reconciliation"
       showModeToggle={false}
       onReset={handleReset}
       onShare={handleCopyShareUrl}
@@ -693,10 +693,10 @@ Audited with SwiftKitHub Forensic Engine: https://swiftkithub.com/payout-stateme
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 p-1 bg-[#F4F1FA] rounded-[12px] border border-[#DCD8EC] gap-1">
                   {[
-                    { id: 'tiktok', name: 'TikTok Shop', data: TIKTOK_SHOP_SAMPLE_CSV, file: 'tiktok-shop-settlement-oct2026.csv', icon: <TikTokLogo className="w-3.5 h-3.5 shrink-0" /> },
-                    { id: 'shopify', name: 'Shopify Payout', data: SHOPIFY_PAYOUT_SAMPLE_CSV, file: 'shopify-payments-payout-oct2026.csv', icon: <ShopifyLogo className="w-3.5 h-3.5 shrink-0" /> },
-                    { id: 'stripe', name: 'Stripe Balance', data: STRIPE_SAMPLE_CSV, file: 'stripe-balance-transactions-oct2026.csv', icon: <StripeLogo className="w-3.5 h-3.5 shrink-0" /> },
-                    { id: 'etsy', name: 'Etsy Statement', data: ETSY_SAMPLE_CSV, file: 'etsy-payments-statement-oct2026.csv', icon: <EtsyLogo className="w-3.5 h-3.5 shrink-0" /> },
+                    { id: 'tiktok', name: 'TikTok Shop', data: TIKTOK_SHOP_SAMPLE_CSV, file: 'tiktok-shop-settlement-oct2027.csv', icon: <TikTokLogo className="w-3.5 h-3.5 shrink-0" /> },
+                    { id: 'shopify', name: 'Shopify Payout', data: SHOPIFY_PAYOUT_SAMPLE_CSV, file: 'shopify-payments-payout-oct2027.csv', icon: <ShopifyLogo className="w-3.5 h-3.5 shrink-0" /> },
+                    { id: 'stripe', name: 'Stripe Balance', data: STRIPE_SAMPLE_CSV, file: 'stripe-balance-transactions-oct2027.csv', icon: <StripeLogo className="w-3.5 h-3.5 shrink-0" /> },
+                    { id: 'etsy', name: 'Etsy Statement', data: ETSY_SAMPLE_CSV, file: 'etsy-payments-statement-oct2027.csv', icon: <EtsyLogo className="w-3.5 h-3.5 shrink-0" /> },
                   ].map((preset) => {
                     const active = platformPreset === preset.id;
                     return (

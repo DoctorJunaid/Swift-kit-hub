@@ -73,7 +73,7 @@ export const PlatformShowdownBar: React.FC<PlatformShowdownBarProps> = ({
             How Your Net Profit Changes Across Platforms
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Same product ({formatCurrency(price, currencySymbol)} price, {formatCurrency(landedCost, currencySymbol)} landed cost) compared across official 2026 fee schedules.
+            Same product ({formatCurrency(price, currencySymbol)} price, {formatCurrency(landedCost, currencySymbol)} landed cost) compared across official 2027 fee schedules.
           </p>
         </div>
         <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold self-start sm:self-auto border border-emerald-200/60">

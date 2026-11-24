@@ -24,7 +24,7 @@ const COMMON_STOP_WORDS = new Set([
 ]);
 
 const PRESETS = [
-  { label: 'Blog Article Headline', text: '10 Essential E-Commerce Tips & Strategies for 2026: The Ultimate Guide!' },
+  { label: 'Blog Article Headline', text: '10 Essential E-Commerce Tips & Strategies for 2027: The Ultimate Guide!' },
   { label: 'Product Title', text: 'Ultra-Lightweight Ergonomic Wireless Mouse (Black Edition) - 20% Off' },
   { label: 'Documentation Section', text: 'How to Authenticate with JWT Tokens and Handle Expired Sessions' },
   { label: 'International / Accents', text: 'Café & Crème Brûlée: A Guide to Montréal’s Best Pâtisseries' },

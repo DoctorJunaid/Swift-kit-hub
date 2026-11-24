@@ -85,7 +85,7 @@ export const PdfBankStatementInvoiceRedactorPage: React.FC<{
 
       page.drawText('Account Number: 4892-0019-8472-9912', { x: 330, y: height - 120, size: 11 });
       page.drawText('Routing Number (ABA): 121000358', { x: 330, y: height - 140, size: 11 });
-      page.drawText('Statement Period: Jan 01 - Jan 31, 2026', { x: 330, y: height - 155, size: 11 });
+      page.drawText('Statement Period: Jan 01 - Jan 31, 2027', { x: 330, y: height - 155, size: 11 });
 
       page.drawText('TRANSACTION ACTIVITY & BALANCE SUMMARY', {
         x: 50,
@@ -164,7 +164,7 @@ export const PdfBankStatementInvoiceRedactorPage: React.FC<{
 
     ctx.fillText('Account #: 4892-0019-8472-9912', 340, 115);
     ctx.fillText('Routing (ABA): 121000358', 340, 140);
-    ctx.fillText('Period: Jan 01 - Jan 31, 2026', 340, 160);
+    ctx.fillText('Period: Jan 01 - Jan 31, 2027', 340, 160);
 
     ctx.fillStyle = '#0F172A';
     ctx.font = 'bold 12px Inter, sans-serif';
@@ -589,7 +589,7 @@ export const PdfBankStatementInvoiceRedactorPage: React.FC<{
           </div>
         </section>
 
-        {/* Part 6: 2026 Industry Benchmarks Table */}
+        {/* Part 6: 2027 Industry Benchmarks Table */}
         <section className="bg-white dark:bg-slate-900 rounded-[28px] p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 rounded-full">

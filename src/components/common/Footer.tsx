@@ -97,7 +97,7 @@ export const Footer: React.FC = () => {
               <SwiftKitHubLockup size="sm" />
             </a>
             <p>
-              &copy; 2026 SwiftKitHub · Built by{' '}
+              &copy; 2027 SwiftKitHub · Built by{' '}
               <a
                 href="https://muhammadjunaid.dev"
                 target="_blank"

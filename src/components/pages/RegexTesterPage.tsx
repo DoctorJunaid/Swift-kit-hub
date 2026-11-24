@@ -15,7 +15,7 @@ const PRESETS = [
   { label: 'URL / Web Address', pattern: 'https?:\\/\\/(?:www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b(?:[-a-zA-Z0-9()@:%_\\+.~#?&\\/=]*)', flags: 'gm', text: 'Visit https://swiftkithub.com or check out http://localhost:5173/tools for updates.' },
   { label: 'IPv4 Address', pattern: '\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b', flags: 'g', text: 'Local loopback is 127.0.0.1 and DNS resolver is 8.8.8.8 or 1.1.1.1.' },
   { label: 'Hex Color Codes', pattern: '#(?:[0-9a-fA-F]{3}){1,2}\\b', flags: 'g', text: 'Primary accent is #FFC21A, slate background is #020617, and border is #1E293B.' },
-  { label: 'Date (YYYY-MM-DD)', pattern: '\\b\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])\\b', flags: 'g', text: 'Created on 2026-10-26 and scheduled to deploy on 2026-11-01.' },
+  { label: 'Date (YYYY-MM-DD)', pattern: '\\b\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])\\b', flags: 'g', text: 'Created on 2027-10-26 and scheduled to deploy on 2027-11-01.' },
 ];
 
 export const RegexTesterPage: React.FC<RegexTesterPageProps> = ({ route }) => {

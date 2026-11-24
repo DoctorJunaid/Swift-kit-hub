@@ -49,7 +49,7 @@ interface PlatformSpec {
 const PLATFORM_SPECS: Record<SafeZonePlatform, PlatformSpec> = {
   tiktok: {
     name: 'TikTok',
-    badge: 'TikTok 2026 UI Standard',
+    badge: 'TikTok 2027 UI Standard',
     resolution: '1080 × 1920 px',
     aspectRatio: '9:16 Vertical',
     topDangerPx: 120,
@@ -66,7 +66,7 @@ const PLATFORM_SPECS: Record<SafeZonePlatform, PlatformSpec> = {
   },
   reels: {
     name: 'Instagram Reels',
-    badge: 'Instagram Reels 2026 Spec',
+    badge: 'Instagram Reels 2027 Spec',
     resolution: '1080 × 1920 px',
     aspectRatio: '9:16 Vertical',
     topDangerPx: 140,
@@ -83,7 +83,7 @@ const PLATFORM_SPECS: Record<SafeZonePlatform, PlatformSpec> = {
   },
   shorts: {
     name: 'YouTube Shorts',
-    badge: 'YouTube Shorts 2026 Spec',
+    badge: 'YouTube Shorts 2027 Spec',
     resolution: '1080 × 1920 px',
     aspectRatio: '9:16 Vertical',
     topDangerPx: 130,
@@ -236,7 +236,7 @@ export const SafeZoneCheckerPage: React.FC<SafeZoneCheckerPageProps> = ({
 
           <div className="flex items-center gap-4 text-xs font-mono text-[var(--ink-2)]">
             <span>Canvas: 1080 × 1920 (9:16)</span>
-            <span className="text-emerald-600 font-semibold">2026 UI Active</span>
+            <span className="text-emerald-600 font-semibold">2027 UI Active</span>
           </div>
         </div>
 
@@ -387,7 +387,7 @@ export const SafeZoneCheckerPage: React.FC<SafeZoneCheckerPageProps> = ({
                             </div>
                             <div className="flex items-center gap-1.5 text-[10px] opacity-80">
                               <span>🎵</span>
-                              <span className="truncate">Original Sound - Trending Audio 2026</span>
+                              <span className="truncate">Original Sound - Trending Audio 2027</span>
                             </div>
                           </div>
 
@@ -461,7 +461,7 @@ export const SafeZoneCheckerPage: React.FC<SafeZoneCheckerPageProps> = ({
 
                         <div className="flex justify-between items-end pb-4">
                           <div className="space-y-1.5 max-w-[210px]">
-                            <div className="font-bold text-xs">Scale Video Ads in 2026</div>
+                            <div className="font-bold text-xs">Scale Video Ads in 2027</div>
                             <div className="flex items-center gap-2 text-xs">
                               <div className="w-6 h-6 rounded-full bg-red-600" />
                               <span className="font-semibold text-[11px]">@MediaBuyerHQ</span>
@@ -569,7 +569,7 @@ export const SafeZoneCheckerPage: React.FC<SafeZoneCheckerPageProps> = ({
               {/* Exact Pixel Specification Table */}
               <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface-1)] space-y-3">
                 <h4 className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
-                  {spec.name} 2026 Pixel Exclusion Specs
+                  {spec.name} 2027 Pixel Exclusion Specs
                 </h4>
 
                 <div className="divide-y divide-[var(--border)] text-xs">

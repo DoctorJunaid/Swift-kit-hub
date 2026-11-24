@@ -306,7 +306,7 @@ const TOOL_NAME_AND_DESC = {
   'tiktok-ads-performance-calculator': { name: 'TikTok Ads Performance Calculator', desc: 'Simulate TikTok In-Feed and Spark ad unit economics, hook rates, and attribution overlap.' },
   'meta-ads-profit-calculator': { name: 'Meta Ads Profit Calculator', desc: 'Simulate Facebook & Instagram net profit, ROAS vs POAS, and Kill Point CPA.' },
   'shopify-fee-calculator': { name: 'Shopify Profit & Fee Calculator', desc: 'Audit Basic, Shopify, and Advanced plans, third-party transaction cuts, and merchant gateway net margins.' },
-  'tiktok-shop-fee-calculator-us': { name: 'TikTok Shop US Fee Calculator', desc: 'Calculate 2026 US seller commissions, Fulfillment by TikTok (FBT) rates, and affiliate sample margins.' },
+  'tiktok-shop-fee-calculator-us': { name: 'TikTok Shop US Fee Calculator', desc: 'Calculate 2027 US seller commissions, Fulfillment by TikTok (FBT) rates, and affiliate sample margins.' },
   'tiktok-shop-fee-calculator-uk': { name: 'TikTok Shop UK Fee Calculator', desc: 'Audit UK standard seller commission, VAT implications, creator affiliate splits, and net margin in GBP.' },
   'etsy-fee-calculator': { name: 'Etsy Seller Fee Calculator', desc: 'Compute listing, 6.5% transaction, payment processing, regulatory operating fees, and Offsite Ads cuts.' },
   'stripe-fee-calculator': { name: 'Stripe Fee & Net-to-Gross Calculator', desc: 'Calculate standard domestic card fees (2.9% + $0.30) or find the exact gross to bill clients to net a target.' },

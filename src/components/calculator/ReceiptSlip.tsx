@@ -35,7 +35,7 @@ export const ReceiptSlip: React.FC<ReceiptSlipProps> = ({
             TRANSACTION RECEIPT
           </div>
           <div className="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">
-            {platformName} • 2026 Schedule
+            {platformName} • 2027 Schedule
           </div>
         </div>
         <div className="text-right">

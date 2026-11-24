@@ -199,7 +199,7 @@ export const TikTokGmvMaxVsMetaAdsSimulatorPage: React.FC<{
   return (
     <ToolPageTemplate
       route={route}
-      badge="2026 Paid Social Benchmarks • Advantage+ vs GMV Max • Instant Simulation"
+      badge="2027 Paid Social Benchmarks • Advantage+ vs GMV Max • Instant Simulation"
       actions={
         <button
           type="button"
@@ -549,7 +549,7 @@ export const TikTokGmvMaxVsMetaAdsSimulatorPage: React.FC<{
         {/* Bento SEO Summary Cards */}
         <BentoSeoSection
           badge="Channel Insights"
-          title="2026 Paid Social Economics Matrix"
+          title="2027 Paid Social Economics Matrix"
           subtitle="How algorithmic shifts and native social commerce dictate modern media spend allocation."
           cards={GMV_MAX_TAKEAWAYS.map((text, i) => ({
             id: String(i + 1),
@@ -635,11 +635,11 @@ export const TikTokGmvMaxVsMetaAdsSimulatorPage: React.FC<{
           </div>
         </section>
 
-        {/* Part 6: 2026 Industry Benchmarks Table */}
+        {/* Part 6: 2027 Industry Benchmarks Table */}
         <section className="bg-white dark:bg-slate-900 rounded-[28px] p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 rounded-full">
-              2026 Benchmarks
+              2027 Benchmarks
             </span>
           </div>
           <h2 className="text-xl font-black text-slate-900 dark:text-white mb-4">

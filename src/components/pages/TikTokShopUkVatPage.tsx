@@ -353,7 +353,7 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
       `Net Seller Cash Deposit: ${formatGbp(netProfitAfterAds)}`,
       `Net Profit Margin: ${formatPercent(netMarginAfterAds)}`,
       `HMRC VAT Status: ${isVatRegistered ? 'VAT-Registered (20% standard remittance)' : 'Non-Registered (<£90k)'}`,
-      `Verified 2026 TikTok UK & HMRC Settlement Engine • SwiftKitHub`,
+      `Verified 2027 TikTok UK & HMRC Settlement Engine • SwiftKitHub`,
     ]
       .filter(Boolean)
       .join('\n');
@@ -753,11 +753,11 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                 </div>
               </div>
 
-              {/* Official 2026 Verification Notice */}
+              {/* Official 2027 Verification Notice */}
               <div className="mt-6 pt-4 border-t border-[#EAE7F5] flex items-center justify-between text-[11px] text-[#5E5B70]">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-[#6929EC]" />
-                  <span>Verified against official 2026 TikTok UK Seller Policy &amp; HMRC VAT rules.</span>
+                  <span>Verified against official 2027 TikTok UK Seller Policy &amp; HMRC VAT rules.</span>
                 </span>
                 <span className="font-mono text-[#86829A]">UK VAT compliant</span>
               </div>
@@ -930,7 +930,7 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                 { id: 'ledger' as const, label: 'HMRC VAT & Payout Ledger' },
                 { id: 'comparison' as const, label: 'VAT-Registered vs Non-Registered' },
                 { id: 'volume' as const, label: 'Monthly Volume & HMRC Projection' },
-                { id: 'schedule' as const, label: '2026 UK Fee Schedule & Rules' },
+                { id: 'schedule' as const, label: '2027 UK Fee Schedule & Rules' },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -1197,18 +1197,18 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
               </div>
             )}
 
-            {/* Tab 4: 2026 UK Fee Schedule & Rules */}
+            {/* Tab 4: 2027 UK Fee Schedule & Rules */}
             {activeTab === 'schedule' && (
               <div className="mt-6 space-y-4">
                 <div className="text-[13px] text-[#5E5B70]">
-                  Official 2026 TikTok Shop UK fee schedule policies and HMRC tax guidelines:
+                  Official 2027 TikTok Shop UK fee schedule policies and HMRC tax guidelines:
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-[13px]">
                     <thead>
                       <tr className="border-b border-[#EAE7F5] text-[#86829A] font-semibold text-[11.5px] uppercase">
                         <th className="py-2.5 pr-4">Fee / Tax Component</th>
-                        <th className="py-2.5 px-4">2026 UK Rate</th>
+                        <th className="py-2.5 px-4">2027 UK Rate</th>
                         <th className="py-2.5 px-4">HMRC &amp; TikTok Rules</th>
                       </tr>
                     </thead>

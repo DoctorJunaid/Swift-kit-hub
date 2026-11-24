@@ -1021,7 +1021,7 @@ Generated via SwiftKitHub: https://swiftkithub.com/meta-ads-profit-calculator`;
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
         <GuideAccordion
-          title="Meta Ads Profitability in 2026: Attribution, ROAS & POAS Guide"
+          title="Meta Ads Profitability in 2027: Attribution, ROAS & POAS Guide"
           takeaways={META_ADS_TAKEAWAYS}
         >
           <MetaAdsSeoSection

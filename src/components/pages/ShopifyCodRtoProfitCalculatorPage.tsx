@@ -243,7 +243,7 @@ export const ShopifyCodRtoProfitCalculatorPage: React.FC<{
   return (
     <ToolPageTemplate
       route={route}
-      badge="2026 E-Commerce Logistics • Realized Cash vs Phantom ROAS • Zero Server Storage"
+      badge="2027 E-Commerce Logistics • Realized Cash vs Phantom ROAS • Zero Server Storage"
       actions={
         <button
           type="button"
@@ -545,7 +545,7 @@ export const ShopifyCodRtoProfitCalculatorPage: React.FC<{
                 <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div className="text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
                   <strong className="block font-bold mb-1">
-                    The 2026 COD Unit Economics Law:
+                    The 2027 COD Unit Economics Law:
                   </strong>
                   Ad spend is paid upfront on 100% of placed clicks and orders, but cash is only received on successfully delivered doorsteps. If your RTO reaches {metrics.breakEvenRtoPercent}%, your net margin completely vanishes. Shift 10% of orders to prepaid via 5% discounts or UPI/card incentives to recover ~${round2(totalOrders * 0.10 * (forwardShippingCost + reverseShippingCost))} in logistics drag.
                 </div>
@@ -557,7 +557,7 @@ export const ShopifyCodRtoProfitCalculatorPage: React.FC<{
         {/* Bento SEO Summary Cards */}
         <BentoSeoSection
           badge="Executive Takeaways"
-          title="2026 COD & RTO Operations Matrix"
+          title="2027 COD & RTO Operations Matrix"
           subtitle="Critical benchmarks and risk factors for direct-to-consumer brands scaling Cash on Delivery."
           cards={COD_RTO_TAKEAWAYS.map((text, i) => ({
             id: String(i + 1),
@@ -671,11 +671,11 @@ export const ShopifyCodRtoProfitCalculatorPage: React.FC<{
           </div>
         </section>
 
-        {/* Part 6: 2026 Industry Benchmarks Table */}
+        {/* Part 6: 2027 Industry Benchmarks Table */}
         <section className="bg-white dark:bg-slate-900 rounded-[28px] p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 rounded-full">
-              2026 Regional Benchmarks
+              2027 Regional Benchmarks
             </span>
           </div>
           <h2 className="text-xl font-black text-slate-900 dark:text-white mb-4">

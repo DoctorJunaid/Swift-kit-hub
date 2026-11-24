@@ -176,7 +176,7 @@ export const EcommerceUnitEconomicsWaterfallPage: React.FC<{
   return (
     <ToolPageTemplate
       route={route}
-      badge="2026 E-Commerce Unit Economics • Gross-to-Net EBITDA Waterfall • Zero Server Storage"
+      badge="2027 E-Commerce Unit Economics • Gross-to-Net EBITDA Waterfall • Zero Server Storage"
       actions={
         <button
           type="button"
@@ -549,11 +549,11 @@ export const EcommerceUnitEconomicsWaterfallPage: React.FC<{
           </div>
         </section>
 
-        {/* Part 6: 2026 Industry Benchmarks Table */}
+        {/* Part 6: 2027 Industry Benchmarks Table */}
         <section className="bg-white dark:bg-slate-900 rounded-[28px] p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 rounded-full">
-              2026 Industry Reference
+              2027 Industry Reference
             </span>
           </div>
           <h2 className="text-xl font-black text-slate-900 dark:text-white mb-4">

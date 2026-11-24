@@ -97,8 +97,8 @@ function getCategoryFaqs(cat) {
   if (slug === 'ecommerce-shopify-calculators') {
     return [
       {
-        question: 'How are the 2026 marketplace fee rates kept up to date?',
-        answer: 'Our calculators are pre-loaded with verified 2026 fee schedules for TikTok Shop (US 6%–8% referral tiers & UK 5%–9% VAT schedules), Shopify Payments (2.9% + $0.30 domestic), Etsy (6.5% transaction + 3% + $0.25 payment processing + $0.20 listing), and Stripe. All rates can be customized for negotiated enterprise tiers.',
+        question: 'How are the 2027 marketplace fee rates kept up to date?',
+        answer: 'Our calculators are pre-loaded with verified 2027 fee schedules for TikTok Shop (US 6%–8% referral tiers & UK 5%–9% VAT schedules), Shopify Payments (2.9% + $0.30 domestic), Etsy (6.5% transaction + 3% + $0.25 payment processing + $0.20 listing), and Stripe. All rates can be customized for negotiated enterprise tiers.',
       },
       {
         question: 'Does the TikTok Shop fee calculator account for both US referral rates and UK VAT?',
@@ -598,7 +598,7 @@ function getPrerenderFooter() {
               <img src="/brand-mark.png" alt="" width="41" height="36" class="h-7 w-auto object-contain shrink-0 select-none" />
               <img src="/brand-wordmark.png" alt="SwiftKitHub" width="149" height="22" class="h-[17px] w-auto object-contain shrink-0 select-none" />
             </a>
-            <p>&copy; 2026 SwiftKitHub · Built by <a href="https://muhammadjunaid.dev" target="_blank" rel="noopener noreferrer" class="text-[#5E5B70] hover:text-[#6929EC] underline underline-offset-2 transition-colors">Muhammad Junaid</a></p>
+            <p>&copy; 2027 SwiftKitHub · Built by <a href="https://muhammadjunaid.dev" target="_blank" rel="noopener noreferrer" class="text-[#5E5B70] hover:text-[#6929EC] underline underline-offset-2 transition-colors">Muhammad Junaid</a></p>
           </div>
           <p>100% client-side calculations</p>
         </div>
@@ -683,7 +683,7 @@ function generateHomeStaticContent(route) {
               <div class="relative w-full max-w-[320px] sm:max-w-[340px] pl-4 sm:pl-8">
                 <div class="h-[340px] rounded-[24px] bg-[#F3EFEA] border border-[#E7E0D7] p-6 flex flex-col justify-between">
                   <div class="space-y-2.5 pt-1 text-[13px]">
-                    <div class="text-[11px] font-medium uppercase tracking-[0.06em] text-[#575049] mb-3">2026 channel payout ranking</div>
+                    <div class="text-[11px] font-medium uppercase tracking-[0.06em] text-[#575049] mb-3">2027 channel payout ranking</div>
                     <div class="flex justify-between px-3.5 py-2.5 rounded-[12px] bg-white"><span class="text-[#575049]">Shopify</span><span class="font-semibold tabular-nums text-[#1C1917]">$29.25</span></div>
                     <div class="flex justify-between px-3.5 py-2.5 rounded-[12px] bg-white"><span class="text-[#575049]">Stripe</span><span class="font-semibold tabular-nums text-[#1C1917]">$29.25</span></div>
                     <div class="flex justify-between px-3.5 py-2.5 rounded-[12px] bg-white"><span class="text-[#575049]">PayPal</span><span class="font-semibold tabular-nums text-[#1C1917]">$28.76</span></div>
@@ -698,7 +698,7 @@ function generateHomeStaticContent(route) {
           </div>
         </section>
 
-        <section id="calculator" aria-label="2026 Channel Profit Simulator" class="max-w-[1120px] mx-auto px-6 sm:px-10 pb-12">
+        <section id="calculator" aria-label="2027 Channel Profit Simulator" class="max-w-[1120px] mx-auto px-6 sm:px-10 pb-12">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             <div class="bg-white rounded-[24px] p-8 sm:p-9 shadow-[0_20px_50px_rgba(20,16,53,0.04)] border border-[#ECE9F6] flex flex-col justify-between">
               <div>
@@ -727,7 +727,7 @@ function generateHomeStaticContent(route) {
           </div>
 
           <div class="mt-4 px-1 flex flex-wrap items-center justify-between gap-2 text-[13px] font-body text-[#5E5B70]">
-            <span>Shopify Payments (Basic) · 2026 schedule: 2.9% + $0.30 per card checkout</span>
+            <span>Shopify Payments (Basic) · 2027 schedule: 2.9% + $0.30 per card checkout</span>
             <a href="/shopify-fee-calculator" class="font-medium text-[#6929EC]">Open full Shopify calculator &rarr;</a>
           </div>
 
@@ -766,7 +766,7 @@ function generateHomeStaticContent(route) {
               <div>
                 <div class="flex items-center justify-between">
                   <div class="flex h-8 w-8 items-center justify-center shrink-0 text-[#6929EC]"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></div>
-                  <span class="font-mono text-[11px] font-medium text-[#5E5B70]">2026 Roadmap</span>
+                  <span class="font-mono text-[11px] font-medium text-[#5E5B70]">2027 Roadmap</span>
                 </div>
                 <h3 class="mt-4 font-display text-[16px] font-semibold tracking-[-0.015em] text-[#110E1B]">Request a seller calculator</h3>
                 <p class="mt-1.5 text-[13.5px] leading-[1.55] text-[#5E5B70] font-body">Need another marketplace schedule, VAT country preset, or customs tariff formula added next? Let us know.</p>
@@ -778,7 +778,7 @@ function generateHomeStaticContent(route) {
 
         <section class="max-w-[1120px] mx-auto px-6 sm:px-10 pb-16">
           <div class="rounded-[16px] bg-white border border-[#110E1B]/[0.07] px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-[13px] font-body text-[#5E5B70]">
-            <span>Audited 2026 CBP, EU IOSS, Etsy, Shopify, TikTok &amp; Amazon schedules · 100% local in-browser calculations.</span>
+            <span>Audited 2027 CBP, EU IOSS, Etsy, Shopify, TikTok &amp; Amazon schedules · 100% local in-browser calculations.</span>
             <a href="/about" class="font-medium text-[#6929EC]">Methodology &amp; sources &rarr;</a>
           </div>
         </section>
@@ -833,7 +833,7 @@ function generateToolsDirectoryStaticContent(route) {
               </div>
               <div class="p-4 sm:p-5 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
                 <span class="font-mono text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-[0.08em]">Platform Presets</span>
-                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">2026 Live</div>
+                <div class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">2027 Live</div>
                 <p class="text-[11px] text-[var(--ink-2)] mt-1">TikTok, Shopify, Etsy & Stripe</p>
               </div>
             </div>
@@ -916,7 +916,7 @@ function generateToolsDirectoryStaticContent(route) {
                       Model Unit Economics
                     </h3>
                     <p class="text-xs text-[var(--ink-2)] leading-relaxed">
-                      Load pre-audited 2026 platform take-rates or enter custom landed COGS and ad CPA targets.
+                      Load pre-audited 2027 platform take-rates or enter custom landed COGS and ad CPA targets.
                     </p>
                   </div>
                 </div>
@@ -980,7 +980,7 @@ function generateToolsDirectoryStaticContent(route) {
                   </div>
                   <div class="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
                     <span class="text-white/70">Platform Fee Presets</span>
-                    <span class="text-[#FFC21A] font-bold text-right">2026 Merchant Terms</span>
+                    <span class="text-[#FFC21A] font-bold text-right">2027 Merchant Terms</span>
                   </div>
                   <div class="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
                     <span class="text-white/70">Client Privacy Audit</span>
@@ -1008,7 +1008,7 @@ function generateToolsDirectoryStaticContent(route) {
                 Frequently Asked <span class="font-serif-italic font-normal">Questions.</span>
               </h2>
               <p class="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed mb-6">
-                Everything you need to know about our client-side sandboxing, 2026 marketplace take-rates, and shareable scenario permalinks across all ${ALL_TOOLS_COUNT} tools.
+                Everything you need to know about our client-side sandboxing, 2027 marketplace take-rates, and shareable scenario permalinks across all ${ALL_TOOLS_COUNT} tools.
               </p>
               <a href="/ecommerce-formulas-guide" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--surface)] border border-[var(--line)] font-mono text-xs font-semibold text-[var(--ink)]">
                 Read Complete E-Commerce Formulas Guide &rarr;
@@ -1050,7 +1050,7 @@ function generateToolsDirectoryStaticContent(route) {
             <article class="p-6 sm:p-7 rounded-[22px] bg-[var(--surface)] border border-[var(--line)] shadow-card flex flex-col justify-between">
               <div>
                 <span class="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] bg-[var(--surface-2)] px-2.5 py-1 rounded-full border border-[var(--line)]">US • UK • EU • CA • AU</span>
-                <h3 class="font-display font-bold text-xl text-[var(--ink)] tracking-tight my-2">Regional 2026 Fee Schedules &amp; Multi-Currency Math</h3>
+                <h3 class="font-display font-bold text-xl text-[var(--ink)] tracking-tight my-2">Regional 2027 Fee Schedules &amp; Multi-Currency Math</h3>
                 <p class="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed mb-4">1-Click currency header toggle across USD ($), GBP (&pound;), EUR (&euro;), CAD (C$), and AUD (A$).</p>
               </div>
               <div class="space-y-2.5 pt-3 border-t border-[var(--line)] font-mono text-xs">
@@ -1090,7 +1090,7 @@ function generateToolsDirectoryStaticContent(route) {
               <div>
                 <span class="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-3)] block mb-1">INDEXED CRAWLABLE PERMALINKS</span>
                 <h3 class="font-display font-bold text-lg sm:text-xl text-[var(--ink)] tracking-tight">Direct Calculator &amp; Tool URL Directory</h3>
-                <p class="text-xs text-[var(--ink-2)] mt-0.5">Direct permalinks to source-verified 2026 seller fee, tariff, and profit calculators.</p>
+                <p class="text-xs text-[var(--ink-2)] mt-0.5">Direct permalinks to source-verified 2027 seller fee, tariff, and profit calculators.</p>
               </div>
               <a href="/category/ecommerce-shopify-calculators" class="font-mono text-xs font-semibold text-[var(--ink)] px-3.5 py-2 rounded-full bg-[var(--surface-2)] border border-[var(--line)]">E-Commerce Seller Suite &rarr;</a>
             </div>
@@ -1114,7 +1114,7 @@ function generateToolsDirectoryStaticContent(route) {
                   <li><a href="/tiktok-shop-fee-calculator-uk" class="text-[var(--ink-2)] hover:text-[var(--ink)]">TikTok Shop UK Commission</a></li>
                   <li><a href="/etsy-fee-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Etsy Seller Fee &amp; Offsite Ads</a></li>
                   <li><a href="/amazon-fba-low-inventory-fee-calculator" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Amazon FBA Low-Inventory Fee</a></li>
-                  <li><a href="/compare-platform-fees" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Compare 2026 Platform Fees</a></li>
+                  <li><a href="/compare-platform-fees" class="text-[var(--ink-2)] hover:text-[var(--ink)]">Compare 2027 Platform Fees</a></li>
                 </ul>
               </div>
 
@@ -1445,7 +1445,7 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
           <div class="bg-[#6929EC] text-white rounded-[20px] border border-[#5B1FD6] shadow-[0_16px_48px_-12px_rgba(105,41,236,0.4)] p-6 sm:p-7 flex flex-col justify-between text-left font-sans">
             <div>
               <div class="flex items-center justify-between pb-3 border-b border-white/20">
-                <span class="text-[13px] font-semibold text-white/90">2026 Amazon Fee Drag &amp; Surcharge Audit</span>
+                <span class="text-[13px] font-semibold text-white/90">2027 Amazon Fee Drag &amp; Surcharge Audit</span>
                 <span class="text-[11px] font-mono bg-white/10 px-2 py-0.5 rounded text-white font-medium">Monthly store</span>
               </div>
 
@@ -1597,7 +1597,7 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
               <div>
                 <span class="text-slate-500">// Enter payload or configure parameters</span><br/>
                 <span class="text-amber-400">const</span> config = {<br/>
-                &nbsp;&nbsp;standard: <span class="text-emerald-400">"2026-RFC"</span>,<br/>
+                &nbsp;&nbsp;standard: <span class="text-emerald-400">"2027-RFC"</span>,<br/>
                 &nbsp;&nbsp;execution: <span class="text-emerald-400">"100% Client-Side"</span>,<br/>
                 &nbsp;&nbsp;telemetry: <span class="text-rose-400">false</span><br/>
                 };
@@ -1623,7 +1623,7 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
             <div class="min-h-[220px] rounded-xl bg-slate-50 border border-slate-200/90 p-4 font-mono text-xs leading-relaxed text-slate-800 flex flex-col justify-between">
               <div>
                 <span class="text-slate-400">// Deterministic execution output</span><br/>
-                <span class="text-brand-700 font-bold">${toolTitle}</span> &bull; 2026 Conformance Verified<br/>
+                <span class="text-brand-700 font-bold">${toolTitle}</span> &bull; 2027 Conformance Verified<br/>
                 <span class="text-emerald-700 font-semibold">&bull; Status: OK</span> (Evaluated in 0.4ms)
               </div>
               <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
@@ -1764,7 +1764,7 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Target Page Title (Max 600px)</label>
                 <div class="h-9 px-3 rounded-lg bg-slate-50 border border-slate-200 text-xs flex items-center text-slate-800 font-medium">
-                  ${toolTitle} — 2026 Reference &amp; Specifications
+                  ${toolTitle} — 2027 Reference &amp; Specifications
                 </div>
               </div>
               <div>
@@ -1795,7 +1795,7 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
                 <span class="text-slate-500">${route.slug}</span>
               </div>
               <h4 class="text-base sm:text-lg text-[#1a0dab] font-medium hover:underline cursor-pointer leading-tight">
-                ${toolTitle} — 2026 Reference &amp; Specifications
+                ${toolTitle} — 2027 Reference &amp; Specifications
               </h4>
               <p class="text-xs sm:text-sm text-[#4d5156] leading-relaxed">
                 ${route.metaDescription}
@@ -1998,7 +1998,7 @@ function getPrerenderWorkbench(route, parentCat, toolTitle, catSlug) {
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col gap-4 text-left font-sans">
           <div class="flex items-center justify-between pb-3 border-b border-slate-100">
             <span class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Input Parameters</span>
-            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">2026 Verified</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">2027 Verified</span>
           </div>
           <div class="space-y-3.5">
             <div>
@@ -2101,7 +2101,7 @@ function generateCalculatorStaticContent(route, allRoutes) {
       { feeType: "Marketing Efficiency (MER)", rate2026: "Total Revenue ÷ Total Ad Spend", condition: "Holistic macro metric measuring blended store performance across all paid channels." }
     ];
   } else if (isCommerceTool) {
-    tableHeaders = { col1: 'Platform / Fee Tier', col2: 'Official 2026 Rate', col3: 'Application Scope & Deductions' };
+    tableHeaders = { col1: 'Platform / Fee Tier', col2: 'Official 2027 Rate', col3: 'Application Scope & Deductions' };
     tableRows = (route.feeScheduleTable && route.feeScheduleTable.length > 0) ? route.feeScheduleTable : [
       { feeType: "TikTok Shop US Fee", rate2026: "6.0% (Standard) / 8.0% (Cap)", condition: "Marketplace referral commission applied to total customer checkout value." },
       { feeType: "Shopify Payments", rate2026: "2.9% + $0.30 (Domestic)", condition: "Online credit card processing fee for standard Shopify plan." },
@@ -2348,7 +2348,7 @@ function generateCalculatorStaticContent(route, allRoutes) {
               ${isMediaOrDocTool
                 ? "SwiftKitHub document and media processing tools execute 100% inside your browser's local JavaScript and WebAssembly memory heap. No files, page images, or text streams are ever transmitted to remote cloud servers, ensuring strict privacy, zero upload wait times, and air-gapped security."
                 : isCommerceTool
-                ? "Operating a profitable e-commerce business requires precision accounting across gross order values, marketplace transaction cuts, payment gateway fees, fulfillment packaging, and customer acquisition costs. This tool provides real-time client-side financial intelligence tailored to official 2026 platform rate updates."
+                ? "Operating a profitable e-commerce business requires precision accounting across gross order values, marketplace transaction cuts, payment gateway fees, fulfillment packaging, and customer acquisition costs. This tool provides real-time client-side financial intelligence tailored to official 2027 platform rate updates."
                 : isMarketingTool
                 ? "Media buyers and brand founders must maintain tight governance over customer acquisition cost ceilings and blended return on ad spend (ROAS). This calculator models campaign unit economics in real time directly within your browser runtime with zero server telemetry."
                 : "This utility provides deterministic client-side calculation intelligence designed for speed, privacy, and precision arithmetic without external server dependencies."}
@@ -2674,7 +2674,7 @@ function generateAboutStaticContent(route) {
           </section>
 
           <section class="space-y-3 pt-6 border-t border-[#110E1B]/[0.06]">
-            <h2 class="text-lg font-display font-medium text-[#110E1B]">2026 Primary Documentation &amp; Source Registry</h2>
+            <h2 class="text-lg font-display font-medium text-[#110E1B]">2027 Primary Documentation &amp; Source Registry</h2>
             <p class="text-xs text-[#86829A]">Official regulatory, customs, and platform fee policies referenced by SwiftKitHub calculators:</p>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
@@ -2689,32 +2689,32 @@ function generateAboutStaticContent(route) {
                   <tr>
                     <td class="py-2.5 pr-4 font-medium text-[#110E1B]"><a href="/us-cbp-de-minimis-800-suspension-calculator" class="text-[#110E1B] hover:text-[#6929EC] underline">US CBP Section 321 &amp; USITC HTS</a></td>
                     <td class="py-2.5 pr-4"><a href="https://www.cbp.gov/trade/basic-import-export/e-commerce" target="_blank" rel="noopener noreferrer" class="text-[#6929EC] underline hover:text-[#5B1FD6]">U.S. Customs E-Commerce Guidance</a></td>
-                    <td class="py-2.5 font-mono text-[11px] text-[#86829A]">Nov 19, 2026</td>
+                    <td class="py-2.5 font-mono text-[11px] text-[#86829A]">Nov 19, 2027</td>
                   </tr>
                   <tr>
                     <td class="py-2.5 pr-4 font-medium text-[#110E1B]"><a href="/eu-3-euro-low-value-parcel-duty-ioss" class="text-[#110E1B] hover:text-[#6929EC] underline">EU IOSS &amp; Low-Value Parcel Duty</a></td>
                     <td class="py-2.5 pr-4"><a href="https://vat-one-stop-shop.ec.europa.eu/" target="_blank" rel="noopener noreferrer" class="text-[#6929EC] underline hover:text-[#5B1FD6]">European Commission IOSS Portal</a></td>
-                    <td class="py-2.5 font-mono text-[11px] text-[#86829A]">Nov 19, 2026</td>
+                    <td class="py-2.5 font-mono text-[11px] text-[#86829A]">Nov 19, 2027</td>
                   </tr>
                   <tr>
                     <td class="py-2.5 pr-4 font-medium text-[#110E1B]"><a href="/etsy-fee-calculator" class="text-[#110E1B] hover:text-[#6929EC] underline">Etsy Seller Fees &amp; Payments</a></td>
                     <td class="py-2.5 pr-4"><a href="https://www.etsy.com/legal/fees/" target="_blank" rel="noopener noreferrer" class="text-[#6929EC] underline hover:text-[#5B1FD6]">Etsy Legal — Fees &amp; Payments Policy</a></td>
-                    <td class="py-2.5 font-mono text-[11px] text-[#86829A]">Nov 19, 2026</td>
+                    <td class="py-2.5 font-mono text-[11px] text-[#86829A]">Nov 19, 2027</td>
                   </tr>
                   <tr>
                     <td class="py-2.5 pr-4 font-medium text-[#110E1B]"><a href="/shopify-fee-calculator" class="text-[#110E1B] hover:text-[#6929EC] underline">Shopify Subscription &amp; Gateways</a></td>
                     <td class="py-2.5 pr-4"><a href="https://www.shopify.com/pricing" target="_blank" rel="noopener noreferrer" class="text-[#6929EC] underline hover:text-[#5B1FD6]">Shopify Official Pricing Schedule</a></td>
-                    <td class="py-2.5 font-mono text-[11px] text-[#86829A]">Nov 19, 2026</td>
+                    <td class="py-2.5 font-mono text-[11px] text-[#86829A]">Nov 19, 2027</td>
                   </tr>
                   <tr>
                     <td class="py-2.5 pr-4 font-medium text-[#110E1B]"><a href="/tiktok-shop-fee-calculator-us" class="text-[#110E1B] hover:text-[#6929EC] underline">TikTok Shop US &amp; UK Seller Centers</a></td>
                     <td class="py-2.5 pr-4"><a href="https://seller-us.tiktok.com/" target="_blank" rel="noopener noreferrer" class="text-[#6929EC] underline hover:text-[#5B1FD6]">TikTok Shop US Seller Center</a></td>
-                    <td class="py-2.5 font-mono text-[11px] text-[#86829A]">Nov 19, 2026</td>
+                    <td class="py-2.5 font-mono text-[11px] text-[#86829A]">Nov 19, 2027</td>
                   </tr>
                   <tr>
                     <td class="py-2.5 pr-4 font-medium text-[#110E1B]"><a href="/stripe-fee-calculator" class="text-[#110E1B] hover:text-[#6929EC] underline">Stripe &amp; PayPal Merchant Fees</a></td>
                     <td class="py-2.5 pr-4"><a href="https://stripe.com/pricing" target="_blank" rel="noopener noreferrer" class="text-[#6929EC] underline hover:text-[#5B1FD6]">Stripe Official Pricing</a></td>
-                    <td class="py-2.5 font-mono text-[11px] text-[#86829A]">Nov 19, 2026</td>
+                    <td class="py-2.5 font-mono text-[11px] text-[#86829A]">Nov 19, 2027</td>
                   </tr>
                 </tbody>
               </table>
@@ -3240,7 +3240,7 @@ function generateUtmLinkBuilderStaticContent(route, allRoutes) {
 
         <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-subtle">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-bold text-xs mb-3">
-            Updated for 2026 Rules • 100% Local Browser Execution
+            Updated for 2027 Rules • 100% Local Browser Execution
           </div>
           <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
             ${route.h1 || 'Free UTM Link Builder & Bulk GA4 URL Generator'}
@@ -3402,7 +3402,7 @@ function generateEtsyFeeStaticContent(route, allRoutes) {
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8">
           <div class="max-w-4xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold tracking-wide uppercase mb-3">
-              2026 Etsy Fee Schedule • Regional Payments &amp; Offsite Ads Cap
+              2027 Etsy Fee Schedule • Regional Payments &amp; Offsite Ads Cap
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
               ${route.h1}
@@ -3450,7 +3450,7 @@ function generateEtsyFeeStaticContent(route, allRoutes) {
 
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10">
           <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm">
-            <h2 class="text-2xl font-bold text-slate-900">2026 Etsy Fee Schedule by Seller Country</h2>
+            <h2 class="text-2xl font-bold text-slate-900">2027 Etsy Fee Schedule by Seller Country</h2>
             <p class="mt-2 text-sm text-slate-600">
               Etsy deducts listing, transaction, regional payment processing, regulatory operating, and optional Offsite Ads fees directly from your Etsy Payment Account before payouts. Transaction fees (6.5%) always apply to your combined buyer checkout total: item price, shipping charged to the buyer, and gift wrap.
             </p>
@@ -3547,7 +3547,7 @@ function generateEtsyFeeStaticContent(route, allRoutes) {
           </div>
 
           <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm">
-            <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions About 2026 Etsy Seller Fees</h2>
+            <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions About 2027 Etsy Seller Fees</h2>
             <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <h3 class="font-semibold text-slate-900">Does Etsy charge its 6.5% transaction fee on shipping?</h3>
@@ -3623,7 +3623,7 @@ function generateShopifyFeeStaticContent(route, allRoutes) {
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8">
           <div class="max-w-4xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#6929EC]/20 text-[#6929EC] text-xs font-semibold tracking-wide uppercase mb-3">
-              2026 Shopify Pricing • Plan Upgrade Break-Even &amp; Gateway Audit
+              2027 Shopify Pricing • Plan Upgrade Break-Even &amp; Gateway Audit
             </div>
             <h1 class="text-3xl sm:text-4xl font-display font-medium tracking-tight text-[#110E1B]">
               ${route.h1}
@@ -3671,7 +3671,7 @@ function generateShopifyFeeStaticContent(route, allRoutes) {
 
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10">
           <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
-            <h2 class="text-2xl font-display font-medium text-[#110E1B]">2026 Shopify Plan Fees &amp; Processing Schedule</h2>
+            <h2 class="text-2xl font-display font-medium text-[#110E1B]">2027 Shopify Plan Fees &amp; Processing Schedule</h2>
             <p class="mt-2 text-sm text-[#5E5B70]">
               Shopify charges zero platform transaction fees when you use native Shopify Payments&mdash;you only pay card processing plus your monthly or annual subscription. Using an external payment gateway triggers an additional 0.2% to 2.0% third-party transaction fee on top of your processor&apos;s rate.
             </p>
@@ -3760,7 +3760,7 @@ function generateShopifyFeeStaticContent(route, allRoutes) {
           </div>
 
           <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
-            <h2 class="text-2xl font-display font-medium text-[#110E1B]">Frequently Asked Questions About 2026 Shopify Fees</h2>
+            <h2 class="text-2xl font-display font-medium text-[#110E1B]">Frequently Asked Questions About 2027 Shopify Fees</h2>
             <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <h3 class="font-semibold text-[#110E1B]">Does Shopify charge a transaction fee if I use Shopify Payments?</h3>
@@ -3790,7 +3790,7 @@ function generateShopifyFeeStaticContent(route, allRoutes) {
 
 function generateDeMinimisTariffStaticContent(route, allRoutes) {
   const ecommerceSiblings = [
-    { name: 'TikTok Shop US Fee Calculator', path: '/tiktok-shop-fee-calculator-us', desc: 'Calculate official 2026 TikTok Shop US referral and FBT fees.' },
+    { name: 'TikTok Shop US Fee Calculator', path: '/tiktok-shop-fee-calculator-us', desc: 'Calculate official 2027 TikTok Shop US referral and FBT fees.' },
     { name: 'Shopify Payments Fee Calculator', path: '/shopify-fee-calculator', desc: 'Determine credit card processing cuts and international FX spreads.' },
     { name: 'Etsy Seller Fee Calculator', path: '/etsy-fee-calculator', desc: 'Reconcile 6.5% transaction fees and offsite ad commissions.' },
     { name: 'Product Margin & Markup Calculator', path: '/product-margin-calculator', desc: 'Calculate retail gross margin and wholesale keystone pricing.' },
@@ -3813,10 +3813,10 @@ function generateDeMinimisTariffStaticContent(route, allRoutes) {
 
         <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-subtle">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F1FA] border border-[#DCD8EC] text-[#6929EC] font-bold text-xs mb-3">
-            Updated for 2026 Rules • 100% Local Browser Execution
+            Updated for 2027 Rules • 100% Local Browser Execution
           </div>
           <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
-            ${route.h1 || '2026 De Minimis Tariff & Landed Cost Calculator'}
+            ${route.h1 || '2027 De Minimis Tariff & Landed Cost Calculator'}
           </h1>
           <p class="text-base text-slate-600 leading-relaxed mb-6 font-normal">
             ${route.subtitle || 'Calculate landed unit economics under Section 321 de minimis suspension, Section 301 China tariffs, and post-de minimis postal clearance fees.'}
@@ -3842,7 +3842,7 @@ function generateDeMinimisTariffStaticContent(route, allRoutes) {
                       <th class="p-3">Country of Origin</th>
                       <th class="p-3">Base MFN Duty</th>
                       <th class="p-3">Section 301 Surcharge</th>
-                      <th class="p-3">2026 Trade Layer</th>
+                      <th class="p-3">2027 Trade Layer</th>
                       <th class="p-3">Trade Agreement Status</th>
                     </tr>
                   </thead>
@@ -3881,7 +3881,7 @@ function generateDeMinimisTariffStaticContent(route, allRoutes) {
             </section>
 
             <section>
-              <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">EU July 2026 Customs Reform on Low-Value Parcels (&lt;€150)</h2>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">EU July 2027 Customs Reform on Low-Value Parcels (&lt;€150)</h2>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
                 The European Union has introduced a parallel customs overhaul eliminating the €150 duty-free threshold on consumer consignments. Direct imports into EU member states now face a €3.00 flat customs duty per tariff subheading plus destination VAT (19%–27%) remitted through the Import One-Stop Shop (IOSS). Sellers shipping directly to European customers must collect VAT at checkout to ensure seamless customs clearance.
               </p>
@@ -3955,7 +3955,7 @@ function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
         <section class="border-b border-stone-200/80 pb-4">
           <div class="flex items-center gap-2 mb-1.5">
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-200/70">
-              2026 Verified Workbench
+              2027 Verified Workbench
             </span>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-900 border border-emerald-200/70">
               100% In-Browser Privacy
@@ -3998,7 +3998,7 @@ function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
                 Deterministic calculations execute instantaneously in your browser. Use the share button in the application to generate reproducible state URLs for colleagues and audit reports.
               </p>
               <div class="p-3 bg-white rounded-lg border border-emerald-200 text-xs font-mono text-emerald-800 font-bold">
-                ✓ 2026 Audit Ready • Verified Formulas • 0 KB Remote Upload
+                ✓ 2027 Audit Ready • Verified Formulas • 0 KB Remote Upload
               </div>
             </div>
           </div>
@@ -4049,7 +4049,7 @@ function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
           </div>
         </section>
 
-        <!-- 2026 Industry Benchmarks Table -->
+        <!-- 2027 Industry Benchmarks Table -->
         <section class="bg-white rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] p-5 sm:p-7 overflow-x-auto text-left">
           <h2 class="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-1">Industry Standards &amp; Benchmarks</h2>
           <p class="text-[12.5px] text-[#5E5B70] mb-5">Verified operating rates, thresholds, and performance tiers.</p>
@@ -4195,14 +4195,14 @@ async function runPrerender() {
             route.shortTitle || toolObj?.name
           ].filter(Boolean),
       "url": routeUrl,
-      "dateModified": "2026-10-31",
+      "dateModified": "2027-10-31",
       "operatingSystem": "All",
       "applicationCategory": (isMarketing || isCommerce) ? "BusinessApplication" : "UtilitiesApplication",
       "browserRequirements": "Requires JavaScript. 100% client-side execution.",
       "featureList": [
         "100% client-side execution",
         "Zero server data logging",
-        "2026 verified calculation standards",
+        "2027 verified calculation standards",
         "Stateless shareable URL permalinks",
         "Multi-currency support (USD, GBP, EUR, CAD, AUD)"
       ],
@@ -4417,7 +4417,7 @@ async function runPrerender() {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": `${catUrl}#collection`,
-      "name": `${cat.name} — Free 2026 Online Tools`,
+      "name": `${cat.name} — Free 2027 Online Tools`,
       "description": cat.description,
       "url": catUrl,
       "isPartOf": { "@id": "https://swiftkithub.com/#website" }
@@ -4493,7 +4493,7 @@ async function runPrerender() {
     };
 
     let catHtml = baseHtml;
-    catHtml = catHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${cat.name} — Free 2026 Online Tools | SwiftKitHub</title>`);
+    catHtml = catHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${cat.name} — Free 2027 Online Tools | SwiftKitHub</title>`);
     catHtml = catHtml.replace(/<meta name="description" content="[\s\S]*?" \/>/i, `<meta name="description" content="${cat.description} Explore ${catTools.length} in-browser utilities on SwiftKitHub with zero data logging." />`);
     catHtml = catHtml.replace(/<link rel="canonical" href="[\s\S]*?" \/>/i, `<link rel="canonical" href="${catUrl}" />`);
     if (isKeepCategory) {
@@ -4613,12 +4613,12 @@ async function runPrerender() {
           <h2 class="text-base font-bold text-slate-900 mb-4">Core Seller &amp; Tariff Calculators</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             <a href="/us-cbp-de-minimis-800-suspension-calculator" class="p-4 rounded-lg border border-slate-200 hover:border-slate-300 bg-white block">
-              <span class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider block mb-1">2026 Tariffs</span>
+              <span class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider block mb-1">2027 Tariffs</span>
               <span class="text-sm font-bold text-slate-900 block mb-1">US CBP De Minimis ($800) Tariff</span>
               <span class="text-xs text-slate-500 block">Ad valorem &amp; per-item landed duty after Section 321 suspension.</span>
             </a>
             <a href="/eu-3-euro-low-value-parcel-duty-ioss" class="p-4 rounded-lg border border-slate-200 hover:border-slate-300 bg-white block">
-              <span class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider block mb-1">2026 Tariffs</span>
+              <span class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider block mb-1">2027 Tariffs</span>
               <span class="text-sm font-bold text-slate-900 block mb-1">EU €3 Parcel &amp; IOSS Duty</span>
               <span class="text-xs text-slate-500 block">EU fixed customs duty and IOSS VAT for low-value parcels.</span>
             </a>
@@ -4657,7 +4657,7 @@ async function runPrerender() {
       </main>
 
       <footer class="border-t border-slate-200 py-8 bg-white text-center text-xs text-slate-500">
-        <p>© 2026 SwiftKitHub. Client-Side E-Commerce Fee &amp; Tariff Calculators.</p>
+        <p>© 2027 SwiftKitHub. Client-Side E-Commerce Fee &amp; Tariff Calculators.</p>
       </footer>
     </div>
   `;

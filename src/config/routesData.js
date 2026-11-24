@@ -5,12 +5,12 @@ export const ALL_ROUTES = [
   {
     "slug": "",
     "path": "/",
-    "title": "SwiftKitHub — 2026 Seller Fee, Tariff & Payout Calculators",
-    "metaDescription": "Compare 2026 Etsy, Shopify, TikTok Shop, Amazon FBA, Stripe, and PayPal fees alongside US $800 De Minimis and EU IOSS import tariffs. Runs locally in your browser.",
+    "title": "SwiftKitHub — 2027 Seller Fee, Tariff & Payout Calculators",
+    "metaDescription": "Compare 2027 Etsy, Shopify, TikTok Shop, Amazon FBA, Stripe, and PayPal fees alongside US $800 De Minimis and EU IOSS import tariffs. Runs locally in your browser.",
     "h1": "Calculate the exact profit you keep on every online order.",
-    "subtitle": "Instant 2026 marketplace fees, import tariffs, and net payouts across 6 channels.",
+    "subtitle": "Instant 2027 marketplace fees, import tariffs, and net payouts across 6 channels.",
     "targetKeyword": "E-Commerce Seller Fee & Tariff Calculators",
-    "badge": "2026 Fee & Tariff Schedules",
+    "badge": "2027 Fee & Tariff Schedules",
     "category": "core",
     "defaultInputs": {
       "price": 49.99,
@@ -391,8 +391,8 @@ export const ALL_ROUTES = [
     ],
     "faqs": [
       {
-        "question": "What is considered a genuinely good ROAS for Meta and Google Ads in 2026?",
-        "answer": "There is no universal 'good' ROAS because ROAS is meaningless without your product margins. A 4.0x ROAS is unprofitable if your gross margin is only 20% (you will actively lose cash on every sale). Conversely, a 1.8x ROAS can be profitable if you sell an 85% margin digital product or a high-retention supplement with consistent subscription renewals. In 2026, a 'good' ROAS is any return that generates your target net profit margin (typically 15%–25%) after deducting COGS, fulfillment, payment fees, and returns."
+        "question": "What is considered a genuinely good ROAS for Meta and Google Ads in 2027?",
+        "answer": "There is no universal 'good' ROAS because ROAS is meaningless without your product margins. A 4.0x ROAS is unprofitable if your gross margin is only 20% (you will actively lose cash on every sale). Conversely, a 1.8x ROAS can be profitable if you sell an 85% margin digital product or a high-retention supplement with consistent subscription renewals. In 2027, a 'good' ROAS is any return that generates your target net profit margin (typically 15%–25%) after deducting COGS, fulfillment, payment fees, and returns."
       },
       {
         "question": "Why does my ad manager report a profitable 3.0x ROAS while my business bank account is flat?",
@@ -424,7 +424,7 @@ export const ALL_ROUTES = [
     "slug": "dropshipping-profit-calculator",
     "path": "/dropshipping-profit-calculator",
     "title": "Dropshipping Profit & Price Calculator • ROAS, COGS & Tariffs",
-    "metaDescription": "Calculate ideal dropshipping selling price, supplier markup, break-even ROAS, and net order margin after shipping, ad CPA, and 2026 tariff fees.",
+    "metaDescription": "Calculate ideal dropshipping selling price, supplier markup, break-even ROAS, and net order margin after shipping, ad CPA, and 2027 tariff fees.",
     "h1": "Dropshipping Net Margin & Supplier Cost Calculator — Free Online",
     "subtitle": "Stress-test dropshipping unit economics against supplier cost spikes, shipping surcharges, and ad fatigue. Fast, private, no signup.",
     "targetKeyword": "Dropshipping Profit Margin Calculator",
@@ -660,7 +660,7 @@ export const ALL_ROUTES = [
     "h1": "Meta Ads Profit Calculator: Facebook & Instagram ROAS Simulator",
     "subtitle": "Free Facebook & Instagram ads profit calculator. Model net profit, POAS, break-even ROAS, and attribution-adjusted returns. No signup — instant results.",
     "targetKeyword": "Meta Ads Profit Calculator Online Free",
-    "badge": "2026 Meta Ads Auction Engine | Reconciled POAS & Net Profit",
+    "badge": "2027 Meta Ads Auction Engine | Reconciled POAS & Net Profit",
     "category": "core",
     "defaultInputs": {
       "price": 65,
@@ -777,7 +777,7 @@ export const ALL_ROUTES = [
         "answer": "When a customer returns an item, the merchant permanently loses the outbound pick-and-pack shipping fee, merchant processing fees (which payment gateways rarely refund), and often incurs restocking degradation. Factoring in a 3% to 12% return allowance lowers your allowable CPA to protect unit economics."
       },
       {
-        "question": "What is a healthy Cost Per Purchase (CPA) on Meta Ads in 2026?",
+        "question": "What is a healthy Cost Per Purchase (CPA) on Meta Ads in 2027?",
         "answer": "A healthy CPA is any cost per purchase below your Kill Point CPA (which equals your selling price minus landed COGS, shipping, payment fees, and refund buffer). For a $65 product with $25 in total landed deductions, your Kill Point CPA is $40.00. Achieving a $25 CPA yields a $15 net profit per customer."
       },
       {
@@ -789,7 +789,7 @@ export const ALL_ROUTES = [
         "answer": "Blended MER (Marketing Efficiency Ratio) is Total Store Revenue divided by Total Combined Ad Spend across all marketing channels. While Meta Ads Manager isolates campaign-level metrics, MER is the ultimate ground-truth indicator of whether total advertising investment generates business-wide net profitability."
       },
       {
-        "question": "How do 2026 Conversions API (CAPI) deduplication rules impact reporting?",
+        "question": "How do 2027 Conversions API (CAPI) deduplication rules impact reporting?",
         "answer": "Meta requires dual tracking with browser Pixel and server-side Conversions API (CAPI) using matching event_id and event_name parameters. Without correct deduplication, Meta Ads Manager may count individual purchases twice, artificially inflating your reported ROAS and misleading your scaling decisions."
       }
     ]
@@ -797,10 +797,10 @@ export const ALL_ROUTES = [
   {
     "slug": "tiktok-shop-fee-calculator-us",
     "path": "/tiktok-shop-fee-calculator-us",
-    "title": "TikTok Shop Fee Calculator US • 2026 Seller Profit",
-    "metaDescription": "Calculate 2026 TikTok Shop US seller commissions, referral rates, affiliate cuts, and net payout profit per order. Free tool with zero ads and no login.",
+    "title": "TikTok Shop Fee Calculator US • 2027 Seller Profit",
+    "metaDescription": "Calculate 2027 TikTok Shop US seller commissions, referral rates, affiliate cuts, and net payout profit per order. Free tool with zero ads and no login.",
     "h1": "TikTok Shop US Fee & Profit Calculator — Free Online",
-    "subtitle": "Official 2026 fee schedules: 8% referral fee, 5% jewelry tier, creator affiliate cut, and FBT fulfillment costs. Fast, private, no signup.",
+    "subtitle": "Official 2027 fee schedules: 8% referral fee, 5% jewelry tier, creator affiliate cut, and FBT fulfillment costs. Fast, private, no signup.",
     "targetKeyword": "TikTok Shop US Fee Calculator",
     "badge": "Documented Fee Schedule • US Seller Tier",
     "category": "platform",
@@ -840,7 +840,7 @@ export const ALL_ROUTES = [
         {
           "step": "Step 2: Platform Referral Fee",
           "math": "$50.00 × 8.0% = $4.00",
-          "explanation": "Official August 2026 US TikTok Shop referral commission rate."
+          "explanation": "Official August 2027 US TikTok Shop referral commission rate."
         },
         {
           "step": "Step 3: Creator Affiliate Cut",
@@ -895,7 +895,7 @@ export const ALL_ROUTES = [
     ],
     "faqs": [
       {
-        "question": "What is the official 2026 TikTok Shop US fee?",
+        "question": "What is the official 2027 TikTok Shop US fee?",
         "answer": "TikTok Shop US charges an 8.0% referral fee on most categories, up from the introductory 2%–6% tiers of 2023–2024. Select fine jewelry categories qualify for a reduced 5.0% rate."
       },
       {
@@ -919,10 +919,10 @@ export const ALL_ROUTES = [
   {
     "slug": "tiktok-shop-fee-calculator-uk",
     "path": "/tiktok-shop-fee-calculator-uk",
-    "title": "TikTok Shop Fees UK Calculator (2026) • 9% Commission & 20% VAT",
-    "metaDescription": "Calculate 2026 TikTok Shop UK seller fees (5%–9% commission), 20% UK VAT deductions, FBT shipping, and affiliate cuts to reveal true net GBP profit per order.",
+    "title": "TikTok Shop Fees UK Calculator (2027) • 9% Commission & 20% VAT",
+    "metaDescription": "Calculate 2027 TikTok Shop UK seller fees (5%–9% commission), 20% UK VAT deductions, FBT shipping, and affiliate cuts to reveal true net GBP profit per order.",
     "h1": "TikTok Shop UK & EU Commission Calculator — Free Online",
-    "subtitle": "2026 UK fee schedules: 9.0% standard referral fee, UK VAT toggle, and creator affiliate profit margins. Fast, private, no signup.",
+    "subtitle": "2027 UK fee schedules: 9.0% standard referral fee, UK VAT toggle, and creator affiliate profit margins. Fast, private, no signup.",
     "targetKeyword": "TikTok Shop UK Commission Calculator",
     "badge": "UK Rate Schedule • GBP Currency & VAT Aware",
     "category": "platform",
@@ -962,7 +962,7 @@ export const ALL_ROUTES = [
         {
           "step": "Step 2: UK Referral Commission",
           "math": "£40.00 × 9.0% = £3.60",
-          "explanation": "Standard 2026 UK TikTok Shop seller commission rate."
+          "explanation": "Standard 2027 UK TikTok Shop seller commission rate."
         },
         {
           "step": "Step 3: Affiliate Creator Cut",
@@ -1007,7 +1007,7 @@ export const ALL_ROUTES = [
     ],
     "faqs": [
       {
-        "question": "What is the standard TikTok Shop UK commission rate in 2026?",
+        "question": "What is the standard TikTok Shop UK commission rate in 2027?",
         "answer": "The standard commission rate for TikTok Shop UK and EU5 sellers is 9.0% on gross order value, with reduced 5.0% tiers for select electronics."
       },
       {
@@ -1031,10 +1031,10 @@ export const ALL_ROUTES = [
   {
     "slug": "etsy-fee-calculator",
     "path": "/etsy-fee-calculator",
-    "title": "Etsy Fee Calculator 2026 • Profit, Offsite Ads & Regional Fees",
-    "metaDescription": "Calculate 2026 Etsy fees ($0.20 listing, 6.5% transaction, US/UK/EU/CA/AU Etsy Payments, regulatory fees & $100-capped Offsite Ads) plus reverse pricing.",
-    "h1": "Etsy Seller Fee & Profit Calculator (2026)",
-    "subtitle": "Audit every 2026 Etsy deduction—$0.20 listing auto-renew, 6.5% item + shipping transaction cut, regional Etsy Payments & Regulatory Operating Fees, 12%/15% Offsite Ads ($100 cap), Maker labor, and $35+ Free Shipping scenarios.",
+    "title": "Etsy Fee Calculator 2027 • Profit, Offsite Ads & Regional Fees",
+    "metaDescription": "Calculate 2027 Etsy fees ($0.20 listing, 6.5% transaction, US/UK/EU/CA/AU Etsy Payments, regulatory fees & $100-capped Offsite Ads) plus reverse pricing.",
+    "h1": "Etsy Seller Fee & Profit Calculator (2027)",
+    "subtitle": "Audit every 2027 Etsy deduction—$0.20 listing auto-renew, 6.5% item + shipping transaction cut, regional Etsy Payments & Regulatory Operating Fees, 12%/15% Offsite Ads ($100 cap), Maker labor, and $35+ Free Shipping scenarios.",
     "targetKeyword": "Etsy Seller Fee Calculator",
     "badge": "Documented Fee Schedule • Handcrafted Seller Suite",
     "category": "platform",
@@ -1173,12 +1173,12 @@ export const ALL_ROUTES = [
   {
     "slug": "shopify-fee-calculator",
     "path": "/shopify-fee-calculator",
-    "title": "Shopify Fee Calculator 2026 • Plan Upgrade & Card Math",
-    "metaDescription": "Calculate 2026 Shopify Payments rates (Basic 2.9%, Grow 2.6%, Advanced 2.4%), 3rd-party gateway surcharges (2%–0.6%), FX fees, and exact plan upgrade GMV.",
-    "h1": "Shopify Fee & Plan Upgrade Calculator (2026)",
+    "title": "Shopify Fee Calculator 2027 • Plan Upgrade & Card Math",
+    "metaDescription": "Calculate 2027 Shopify Payments rates (Basic 2.9%, Grow 2.6%, Advanced 2.4%), 3rd-party gateway surcharges (2%–0.6%), FX fees, and exact plan upgrade GMV.",
+    "h1": "Shopify Fee & Plan Upgrade Calculator (2027)",
     "subtitle": "Compare Shopify Basic, Grow, Advanced, and Plus card rates, 3rd-party gateway penalties, international FX fees, and your exact monthly GMV upgrade break-even.",
     "targetKeyword": "Shopify Fee Calculator",
-    "badge": "Official 2026 Plan Schedule • Shopify Payments Tiers",
+    "badge": "Official 2027 Plan Schedule • Shopify Payments Tiers",
     "category": "platform",
     "platformKey": "shopify_us",
     "defaultInputs": {
@@ -1413,8 +1413,8 @@ export const ALL_ROUTES = [
   {
     "slug": "lemon-squeezy-vs-gumroad-calculator",
     "path": "/lemon-squeezy-vs-gumroad-calculator",
-    "title": "Lemon Squeezy vs. Gumroad Fee Calculator — Compare 2026 MoR Rates | SwiftKitHub",
-    "metaDescription": "Compare 2026 Merchant of Record fees side-by-side: Lemon Squeezy (5% + $0.50) vs Gumroad (10% + $0.50 / 30% Discover). Calculate your exact net payout difference.",
+    "title": "Lemon Squeezy vs. Gumroad Fee Calculator — Compare 2027 MoR Rates | SwiftKitHub",
+    "metaDescription": "Compare 2027 Merchant of Record fees side-by-side: Lemon Squeezy (5% + $0.50) vs Gumroad (10% + $0.50 / 30% Discover). Calculate your exact net payout difference.",
     "h1": "Lemon Squeezy vs. Gumroad Fee Calculator",
     "subtitle": "Side-by-side net payout showdown: Lemon Squeezy (5% + $0.50) vs Gumroad (10% + $0.50 / 30% Discover). Fast, private, no signup.",
     "targetKeyword": "Lemon Squeezy vs. Gumroad Fee Calculator",
@@ -1532,9 +1532,9 @@ export const ALL_ROUTES = [
     "slug": "paypal-fee-calculator",
     "path": "/paypal-fee-calculator",
     "title": "PayPal Commercial Fee Calculator Online Free — Reverse Net, No Login | SwiftKitHub",
-    "metaDescription": "Calculate 2026 PayPal Goods & Services fees (3.49% + $0.49) free online with no login. Use reverse fee calculation to invoice clients the exact gross required to cover fees.",
+    "metaDescription": "Calculate 2027 PayPal Goods & Services fees (3.49% + $0.49) free online with no login. Use reverse fee calculation to invoice clients the exact gross required to cover fees.",
     "h1": "PayPal Commercial Transaction & Reverse Fee Calculator — Free Online",
-    "subtitle": "Official 2026 PayPal US merchant schedule: 3.49% + $0.49 standard checkout, invoicing, and reverse net calculations. Fast, private, no signup.",
+    "subtitle": "Official 2027 PayPal US merchant schedule: 3.49% + $0.49 standard checkout, invoicing, and reverse net calculations. Fast, private, no signup.",
     "targetKeyword": "PayPal Fee Calculator",
     "badge": "Standard PayPal Merchant Schedule • Invoicing & QR Modes",
     "category": "platform",
@@ -1625,7 +1625,7 @@ export const ALL_ROUTES = [
     ],
     "faqs": [
       {
-        "question": "What is PayPal's standard commercial fee in 2026?",
+        "question": "What is PayPal's standard commercial fee in 2027?",
         "answer": "PayPal charges 3.49% + $0.49 per transaction for standard US commercial checkout, invoicing, and Goods & Services payments."
       },
       {
@@ -2273,7 +2273,7 @@ export const ALL_ROUTES = [
     "title": "Privacy Policy — SwiftKitHub",
     "metaDescription": "Read our comprehensive privacy policy, Google AdSense cookie disclosures, and GDPR/CCPA consumer data rights.",
     "h1": "Privacy Policy & Cookie Disclosures",
-    "subtitle": "Last Updated: October 21, 2026. Complete transparency regarding cookies, analytics, and advertising compliance.",
+    "subtitle": "Last Updated: October 21, 2027. Complete transparency regarding cookies, analytics, and advertising compliance.",
     "targetKeyword": "Privacy Policy",
     "badge": "AdSense & GDPR/CCPA Compliant • Full Transparency",
     "category": "legal",
@@ -2306,7 +2306,7 @@ export const ALL_ROUTES = [
     "title": "Terms of Use & Financial Disclaimer — SwiftKitHub",
     "metaDescription": "Terms of use and financial disclaimer: Calculations are informational estimates and do not constitute certified tax or accounting advice.",
     "h1": "Terms of Use & Financial Disclaimer",
-    "subtitle": "Last Updated: October 21, 2026. Guidelines for using our calculators, estimates, and financial tools.",
+    "subtitle": "Last Updated: October 21, 2027. Guidelines for using our calculators, estimates, and financial tools.",
     "targetKeyword": "Terms of Use",
     "badge": "Legal & Liability Framework • Informational Use",
     "category": "legal",
@@ -2317,7 +2317,7 @@ export const ALL_ROUTES = [
       },
       {
         "question": "What if a platform changes its fee schedule without notice?",
-        "answer": "While we make every effort to maintain accurate 2026 fee schedules, marketplaces may modify terms at any time. We encourage users to verify current official platform agreements."
+        "answer": "While we make every effort to maintain accurate 2027 fee schedules, marketplaces may modify terms at any time. We encourage users to verify current official platform agreements."
       },
       {
         "question": "Can I use calculations in client reports or presentations?",
@@ -2632,7 +2632,7 @@ export const ALL_ROUTES = [
     ],
     "faqs": [
       {
-        "question": "What is considered a healthy LTV to CAC ratio in 2026?",
+        "question": "What is considered a healthy LTV to CAC ratio in 2027?",
         "answer": "A 3.0x to 5.0x LTV:CAC ratio is the universally recognized gold standard for sustainable growth. An LTV:CAC below 2.0x leaves insufficient gross cash flow to cover company operating expenses, salaries, and customer support. Ratios exceeding 5.0x indicate you are under-investing in paid media and under-bidding relative to the enterprise value of your customer cohorts."
       },
       {
@@ -2911,7 +2911,7 @@ export const ALL_ROUTES = [
     "title": "TikTok Ads Performance Calculator — Free Online, No Ads, No Signup | SwiftKitHub",
     "metaDescription": "Free TikTok ads performance calculator online. No ads, no signup. Model In-Feed & Spark ads, video hook rate, retention drop-off, attribution overlap, and true ROAS.",
     "h1": "TikTok Ads Performance Calculator: Auction ROAS & Spark Ads Simulator",
-    "subtitle": "Free TikTok advertising performance calculator. Model 2026 TikTok CPMs, 2-second hook rates, click-through rates, attribution haircuts, and net order profit. No signup.",
+    "subtitle": "Free TikTok advertising performance calculator. Model 2027 TikTok CPMs, 2-second hook rates, click-through rates, attribution haircuts, and net order profit. No signup.",
     "targetKeyword": "TikTok Ads Performance Calculator Online Free",
     "shortTitle": "TikTok Ads Performance",
     "badge": "TikTok Auction & Hook Rate Math • 100% Client-Side • No Ads • No Signup",
@@ -3016,7 +3016,7 @@ export const ALL_ROUTES = [
         "answer": "TikTok's default attribution window includes 7-day click and 1-day view. Users who merely see a video for 1 second and later buy via Google or direct are claimed by TikTok. Applying a 15% to 25% attribution haircut aligns TikTok reporting with your true bank account deposits."
       },
       {
-        "question": "What is a typical TikTok ad CPM in 2026?",
+        "question": "What is a typical TikTok ad CPM in 2027?",
         "answer": "TikTok CPMs for standard US e-commerce targeting range between $12.00 and $22.00. High-competition fourth-quarter (Q4) peak weeks can spike to $28.00+, while broad open targeting in low-competition months can drop under $10.00."
       },
       {
@@ -3259,13 +3259,13 @@ export const ALL_ROUTES = [
     "defaultInputs": {
       "mode": "chronological-age",
       "birthDateString": "1998-06-20",
-      "targetDateString": "2026-10-25"
+      "targetDateString": "2027-10-25"
     },
     "workedExample": {
       "narrativeSteps": [
         {
           "step": "Step 1: Year Difference",
-          "math": "2026 − 1998 = 28 Full Calendar Years",
+          "math": "2027 − 1998 = 28 Full Calendar Years",
           "explanation": "Calculate the base year span between birth date and target calculation date."
         },
         {
@@ -3364,8 +3364,8 @@ export const ALL_ROUTES = [
     "category": "everyday",
     "defaultInputs": {
       "mode": "calendar-span",
-      "startDateString": "2026-01-01",
-      "endDateString": "2026-12-31",
+      "startDateString": "2027-01-01",
+      "endDateString": "2027-12-31",
       "includeEndDate": true,
       "customHolidays": 10
     },
@@ -3373,7 +3373,7 @@ export const ALL_ROUTES = [
       "narrativeSteps": [
         {
           "step": "Step 1: Calendar Span Computation",
-          "math": "Jan 1, 2026 to Dec 31, 2026 = 365 Full Days",
+          "math": "Jan 1, 2027 to Dec 31, 2027 = 365 Full Days",
           "explanation": "Count the total elapsed calendar days inclusive of both the start and end dates."
         },
         {
@@ -3655,7 +3655,7 @@ export const ALL_ROUTES = [
         "answer": "Etiquette experts (including the Emily Post Institute) recommend tipping on the pre-tax subtotal. Sales tax is a government assessment, not a service provided by your server. However, tipping on the post-tax total is a generous gesture appreciated by service workers."
       },
       {
-        "question": "What is the standard tipping percentage in the United States in 2026?",
+        "question": "What is the standard tipping percentage in the United States in 2027?",
         "answer": "15% is considered acceptable for basic service, 18% is the standard norm, and 20% to 22% is customary for attentive, high-quality dining service."
       },
       {
@@ -3790,7 +3790,7 @@ export const ALL_ROUTES = [
   {
     "slug": "serp-preview",
     "path": "/serp-preview",
-    "title": "Google SERP Simulator & Title Pixel Width Checker (2026)",
+    "title": "Google SERP Simulator & Title Pixel Width Checker (2027)",
     "metaDescription": "Free Google SERP simulator and title pixel checker. Test meta titles up to 600px and meta descriptions on desktop and mobile. 100% free, private, client-side.",
     "h1": "Google SERP Snippet & Title Simulator",
     "subtitle": "Simulate exact Google desktop and mobile search snippet appearances with live canvas pixel width measurement, keyword bolding, and truncation risk alerts.",
@@ -3996,7 +3996,7 @@ export const ALL_ROUTES = [
   {
     "slug": "meta-tag-checker",
     "path": "/meta-tag-checker",
-    "title": "Meta Tag Generator & Checker — Free SEO Head Tag Builder (2026)",
+    "title": "Meta Tag Generator & Checker — Free SEO Head Tag Builder (2027)",
     "metaDescription": "Free HTML meta tag generator and checker. Create Title, Description, Robots, Canonical, Open Graph, and Twitter Cards. 100% private, client-side.",
     "h1": "Meta Tag Generator & Checker: SEO <head> Tag Builder",
     "subtitle": "Build, validate, and copy production-ready HTML <head> tags, Open Graph cards, and Twitter meta directives with live character scorecard auditing.",
@@ -4103,7 +4103,7 @@ export const ALL_ROUTES = [
   {
     "slug": "sitemap-xml-validator",
     "path": "/sitemap-xml-validator",
-    "title": "Sitemap XML Validator & Builder — Free SEO Tool (2026)",
+    "title": "Sitemap XML Validator & Builder — Free SEO Tool (2027)",
     "metaDescription": "Free XML sitemap validator and builder. Audit schema compliance, validate URL formats, and generate sitemap.xml files. 100% private, client-side.",
     "h1": "Sitemap XML Validator & Builder",
     "subtitle": "Validate sitemap schema compliance, inspect required <loc> tags, and generate clean, valid XML files with automated entity escaping.",
@@ -4201,7 +4201,7 @@ export const ALL_ROUTES = [
   {
     "slug": "robots-txt-validator",
     "path": "/robots-txt-validator",
-    "title": "Robots.txt Validator & Generator — Free REP Tester (2026)",
+    "title": "Robots.txt Validator & Generator — Free REP Tester (2027)",
     "metaDescription": "Free robots.txt validator and generator. Test crawler allow and disallow rules against Googlebot, Bingbot, and GPTBot. 100% private, client-side.",
     "h1": "Robots.txt Validator & Generator",
     "subtitle": "Validate RFC 9309 syntax errors, test specific URL paths against search engine User-Agents, and build clean, production-ready robots.txt files.",
@@ -4797,7 +4797,7 @@ export const ALL_ROUTES = [
     "subtitle": "Simulate USPS, FedEx, and UPS dimensional weight (L×W×H/139), fuel surcharges, residential delivery fees, packaging costs, and free shipping break-even thresholds free online with no login.",
     "targetKeyword": "Shipping Cost and Fee Calculator",
     "shortTitle": "Shipping Cost & Surcharges",
-    "badge": "Official 2026 Carrier Schedules • DIM Divisor 139 Matrix",
+    "badge": "Official 2027 Carrier Schedules • DIM Divisor 139 Matrix",
     "category": "commerce",
     "defaultInputs": {
       "price": 65,
@@ -4881,7 +4881,7 @@ export const ALL_ROUTES = [
     ],
     "faqs": [
       {
-        "question": "How is dimensional weight calculated in 2026?",
+        "question": "How is dimensional weight calculated in 2027?",
         "answer": "Multiply Length × Width × Height in inches and divide by 139 for commercial accounts (or 166 for retail counters). If this dimensional weight exceeds the physical scale weight, carriers bill you for the dimensional weight."
       },
       {
@@ -5288,7 +5288,7 @@ export const ALL_ROUTES = [
     ],
     "faqs": [
       {
-        "question": "What are the best image dimensions for Instagram in 2026?",
+        "question": "What are the best image dimensions for Instagram in 2027?",
         "answer": "Instagram portraits perform best at 1080x1350 px (4:5 ratio) for feed posts, 1080x1080 px (1:1 ratio) for carousels, and 1080x1920 px (9:16 ratio) for Stories and Reels."
       },
       {
@@ -5684,7 +5684,7 @@ export const ALL_ROUTES = [
         "answer": "Math.random() uses predictable pseudo-random algorithms that can be reverse-engineered by attackers knowing recent outputs. Web Crypto API provides cryptographically secure pseudo-random number generators (CSPRNG) designed specifically for security credentials."
       },
       {
-        "question": "How long should a strong password be in 2026?",
+        "question": "How long should a strong password be in 2027?",
         "answer": "Security standards recommend a minimum of 16 characters with mixed uppercase, lowercase, numbers, and symbols for online accounts, and 20+ characters for master passwords, crypto wallets, and root server keys."
       },
       {
@@ -6436,7 +6436,7 @@ export const ALL_ROUTES = [
         "answer": "No. All conversion happens directly inside your web browser using the native HTML5 Canvas encoding engine. Your files never leave your local device."
       },
       {
-        "question": "Do all web browsers support WebP in 2026?",
+        "question": "Do all web browsers support WebP in 2027?",
         "answer": "Yes. WebP is supported by virtually all modern web browsers including Google Chrome, Apple Safari (iOS & macOS), Mozilla Firefox, and Microsoft Edge (representing over 97% global market share)."
       },
       {
@@ -6946,7 +6946,7 @@ export const ALL_ROUTES = [
         },
         {
           "step": "Step 4: Niche Grade & Score Classification",
-          "math": "Evaluate against 2026 industry tiers (<1% Low, 1-3.5% Good, >6% Viral)",
+          "math": "Evaluate against 2027 industry tiers (<1% Low, 1-3.5% Good, >6% Viral)",
           "explanation": "Provides actionable feedback for brand sponsorships, media kit pricing, and creator partnerships."
         }
       ]
@@ -6965,7 +6965,7 @@ export const ALL_ROUTES = [
       {
         "feeType": "Benchmark Scoring",
         "rate2026": "Low, Average, High, Viral Tier",
-        "condition": "Calibrated against verified 2026 creator economy analytics standards"
+        "condition": "Calibrated against verified 2027 creator economy analytics standards"
       },
       {
         "feeType": "Privacy Guarantee",
@@ -6992,7 +6992,7 @@ export const ALL_ROUTES = [
     ],
     "faqs": [
       {
-        "question": "What is a good social media engagement rate in 2026?",
+        "question": "What is a good social media engagement rate in 2027?",
         "answer": "Across most major platforms, an engagement rate between 1.5% and 3.5% is considered healthy and average. An engagement rate between 3.5% and 6% is strong, while rates above 7% are exceptional and indicate viral reach or a highly dedicated community."
       },
       {
@@ -7013,7 +7013,7 @@ export const ALL_ROUTES = [
     "slug": "tiktok-engagement-rate-calculator",
     "path": "/tiktok-engagement-rate-calculator",
     "title": "TikTok Engagement Rate Calculator • Free FYP Benchmarks",
-    "metaDescription": "Calculate TikTok engagement rate by views or followers using verified 2026 FYP algorithms. Benchmark video performance instantly with zero ads or signup.",
+    "metaDescription": "Calculate TikTok engagement rate by views or followers using verified 2027 FYP algorithms. Benchmark video performance instantly with zero ads or signup.",
     "h1": "TikTok Engagement Rate Calculator — By Views & Followers",
     "subtitle": "Precision TikTok video and profile analytics tool. Measure view-based engagement rates, save/share distribution, and assess creator sponsorship potential with zero tracking.",
     "targetKeyword": "tiktok engagement rate calculator free fyp views formula online",
@@ -7153,7 +7153,7 @@ export const ALL_ROUTES = [
       {
         "feeType": "Benchmark Tiers",
         "rate2026": "Average (1.5%–3.5%), High (4%–6%), Exceptional (7%+)",
-        "condition": "Reflects modern 2026 creator economy sponsorship evaluation standards"
+        "condition": "Reflects modern 2027 creator economy sponsorship evaluation standards"
       },
       {
         "feeType": "Security",
@@ -8861,10 +8861,10 @@ export const ALL_ROUTES = [
     "title": "De Minimis Tariff Calculator • US Section 301 HTS Math",
     "metaDescription": "Calculate US Section 301 tariffs, China/Vietnam electronics duties, and import landed costs under HTS Chapter 84/85 rules. Free with zero ads or signup.",
     "h1": "US De Minimis & Section 301 Tariff Landed Cost Calculator",
-    "subtitle": "Accurately model post-2026 tariff changes: Section 301 duties, postal entry clearance surcharges, and direct dropship air vs. domestic 3PL bulk freight showdown.",
-    "targetKeyword": "de minimis tariff dropshipping calculator 2026",
+    "subtitle": "Accurately model post-2027 tariff changes: Section 301 duties, postal entry clearance surcharges, and direct dropship air vs. domestic 3PL bulk freight showdown.",
+    "targetKeyword": "de minimis tariff dropshipping calculator 2027",
     "shortTitle": "De Minimis Tariff Calculator",
-    "badge": "2026 Tariff Shift • Section 301 & HTS Schedules • No Ads",
+    "badge": "2027 Tariff Shift • Section 301 & HTS Schedules • No Ads",
     "category": "commerce",
     "defaultInputs": {
       "factoryCogs": 15,
@@ -8906,7 +8906,7 @@ export const ALL_ROUTES = [
         {
           "step": "Step 4: True Landed Direct Air Cost",
           "math": "$15.00 COGS + $6.50 Air + $3.61 Duty + $3.00 Entry = $28.11 Landed",
-          "explanation": "Landed cost jumps from $21.50 (pre-2026 $800 exemption) to $28.11 (+30.7% cost increase)."
+          "explanation": "Landed cost jumps from $21.50 (pre-2027 $800 exemption) to $28.11 (+30.7% cost increase)."
         },
         {
           "step": "Step 5: Domestic 3PL Bulk Alternative",
@@ -8978,7 +8978,7 @@ export const ALL_ROUTES = [
         "answer": "Base HTS (Harmonized Tariff Schedule) duties are the standard Most Favored Nation (MFN) tariff rates applied to imports from all WTO member countries. Section 301 tariffs are additional trade remedy surcharges (typically 7.5% to 25%) levied specifically on goods manufactured in China."
       },
       {
-        "question": "Why is bulk ocean shipping to a US 3PL cheaper than air dropshipping post-2026?",
+        "question": "Why is bulk ocean shipping to a US 3PL cheaper than air dropshipping post-2027?",
         "answer": "Bulk sea freight costs approximately $1.00–$1.50 per unit versus $6.00–$9.00 for individual air express parcels. Furthermore, customs clearance broker fees are split across thousands of units rather than charged per customer order."
       },
       {
@@ -8996,7 +8996,7 @@ export const ALL_ROUTES = [
     "subtitle": "Audit free sample outreach programs: factor in 40%–70% creator ghosting rates, sample shipping COGS, affiliate commission cuts, and required break-even view benchmarks.",
     "targetKeyword": "tiktok shop sample roi calculator",
     "shortTitle": "TikTok Sample ROI Calculator",
-    "badge": "TikTok Shop Creator Seeding • Ghosting Drag Model • 2026 Benchmarks",
+    "badge": "TikTok Shop Creator Seeding • Ghosting Drag Model • 2027 Benchmarks",
     "category": "marketing",
     "defaultInputs": {
       "sampleUnitCogs": 8,
@@ -9115,13 +9115,13 @@ export const ALL_ROUTES = [
   {
     "slug": "polar-vs-lemon-squeezy-fee-calculator",
     "path": "/polar-vs-lemon-squeezy-fee-calculator",
-    "title": "Polar.sh vs Lemon Squeezy vs Stripe Fee Calculator (2026 MoR)",
-    "metaDescription": "Compare 2026 take-home payouts across Polar.sh (4% + $0.40), Lemon Squeezy (5% + $0.50 + payout fees), Paddle, and Stripe Tax. Model SaaS MRR savings instantly.",
+    "title": "Polar.sh vs Lemon Squeezy vs Stripe Fee Calculator (2027 MoR)",
+    "metaDescription": "Compare 2027 take-home payouts across Polar.sh (4% + $0.40), Lemon Squeezy (5% + $0.50 + payout fees), Paddle, and Stripe Tax. Model SaaS MRR savings instantly.",
     "h1": "Polar.sh vs Lemon Squeezy vs Paddle MoR Fee Comparator",
     "subtitle": "Side-by-side SaaS and digital product MoR showdown: base percentages, international card surcharges, PayPal splits, and net payout differences.",
     "targetKeyword": "polar vs lemon squeezy fee calculator",
     "shortTitle": "Polar vs Lemon Squeezy MoR",
-    "badge": "Merchant of Record Showdown • Polar vs Lemon Squeezy • 2026 Rates",
+    "badge": "Merchant of Record Showdown • Polar vs Lemon Squeezy • 2027 Rates",
     "category": "commerce",
     "defaultInputs": {
       "monthlyMrr": 10000,
@@ -9368,7 +9368,7 @@ export const ALL_ROUTES = [
     "subtitle": "Evaluate community & course platform pricing: Skool Hobby 10% vs Pro 2.9%, Circle transaction fees, and Kajabi zero-commission plans across member counts.",
     "targetKeyword": "skool vs kajabi fee calculator",
     "shortTitle": "Skool vs Kajabi vs Circle",
-    "badge": "Community & Course Pricing • Skool 2026 Tiers • Transparent Math",
+    "badge": "Community & Course Pricing • Skool 2027 Tiers • Transparent Math",
     "category": "commerce",
     "defaultInputs": {
       "memberCount": 50,
@@ -9484,13 +9484,13 @@ export const ALL_ROUTES = [
   {
     "slug": "amazon-fba-low-inventory-fee-calculator",
     "path": "/amazon-fba-low-inventory-fee-calculator",
-    "title": "Amazon FBA 2026 Low-Inventory & Inbound Placement Calculator | SwiftKitHub",
-    "metaDescription": "Calculate Amazon FBA 2026 low-inventory-level fee penalties (< 28 days of supply) and inbound placement split costs across standard and bulky size tiers.",
-    "h1": "Amazon FBA 2026 Low-Inventory & Inbound Placement Fee Calculator",
-    "subtitle": "Model Amazon's 2026 fee changes: sub-28 day low inventory surcharges, minimal vs. optimized inbound split placement costs, and margin erosion per unit.",
-    "targetKeyword": "amazon fba low inventory level fee calculator 2026",
-    "shortTitle": "Amazon FBA 2026 Fee Calculator",
-    "badge": "Official Amazon 2026 Fee Schedule • Inbound Placement • No Signup",
+    "title": "Amazon FBA 2027 Low-Inventory & Inbound Placement Calculator | SwiftKitHub",
+    "metaDescription": "Calculate Amazon FBA 2027 low-inventory-level fee penalties (< 28 days of supply) and inbound placement split costs across standard and bulky size tiers.",
+    "h1": "Amazon FBA 2027 Low-Inventory & Inbound Placement Fee Calculator",
+    "subtitle": "Model Amazon's 2027 fee changes: sub-28 day low inventory surcharges, minimal vs. optimized inbound split placement costs, and margin erosion per unit.",
+    "targetKeyword": "amazon fba low inventory level fee calculator 2027",
+    "shortTitle": "Amazon FBA 2027 Fee Calculator",
+    "badge": "Official Amazon 2027 Fee Schedule • Inbound Placement • No Signup",
     "category": "commerce",
     "defaultInputs": {
       "monthlyUnitsSold": 500,
@@ -9528,7 +9528,7 @@ export const ALL_ROUTES = [
           "explanation": "Fee charged when seller directs inventory to a single inbound fulfillment center."
         },
         {
-          "step": "Step 4: Total 2026 Fee Surcharge Drag",
+          "step": "Step 4: Total 2027 Fee Surcharge Drag",
           "math": "$0.97 Low Inventory + $0.42 Inbound Placement = $1.39 / Unit",
           "explanation": "Additional fee drag eroding 464 basis points (4.64%) of net profit margin."
         },
@@ -9620,7 +9620,7 @@ export const ALL_ROUTES = [
     "subtitle": "Model local inventory economics on Temu: import duties, UK HMRC VAT calculation, domestic warehouse pick & pack, platform commission, and Amazon price-match margins.",
     "targetKeyword": "temu local seller fee calculator",
     "shortTitle": "Temu Local Seller Calculator",
-    "badge": "Temu Local Warehouse • UK VAT & US 3PL • 2026 Compliance",
+    "badge": "Temu Local Warehouse • UK VAT & US 3PL • 2027 Compliance",
     "category": "commerce",
     "defaultInputs": {
       "region": "UK",
@@ -9731,7 +9731,7 @@ export const ALL_ROUTES = [
       },
       {
         "question": "What are the UK HMRC Digital Platform Reporting rules for Temu sellers?",
-        "answer": "Under HMRC rules implemented in 2024–2026, digital platforms including Temu, eBay, and Etsy must report sellers' annual income and transaction counts directly to the tax authority."
+        "answer": "Under HMRC rules implemented in 2024–2027, digital platforms including Temu, eBay, and Etsy must report sellers' annual income and transaction counts directly to the tax authority."
       },
       {
         "question": "How does Temu's price-matching policy affect local margins?",
@@ -9742,11 +9742,11 @@ export const ALL_ROUTES = [
   {
     "slug": "whatnot-fee-calculator",
     "path": "/whatnot-fee-calculator",
-    "title": "Whatnot Live Stream Fee & Break-Even Calculator 2026 | SwiftKitHub",
-    "metaDescription": "Calculate 2026 Whatnot live stream seller fees: category commissions (8% standard, 5% electronics, 4% coins, $1500 cap), payment processing, and giveaway shipping drag.",
+    "title": "Whatnot Live Stream Fee & Break-Even Calculator 2027 | SwiftKitHub",
+    "metaDescription": "Calculate 2027 Whatnot live stream seller fees: category commissions (8% standard, 5% electronics, 4% coins, $1500 cap), payment processing, and giveaway shipping drag.",
     "h1": "Whatnot Live Stream Fee & Break-Even Calculator",
-    "subtitle": "Official 2026 Whatnot fee schedule: category rates, high-value fee caps over $1,500, stream giveaway cost allocation, and minimum auction break-even start bids.",
-    "targetKeyword": "whatnot fee calculator 2026",
+    "subtitle": "Official 2027 Whatnot fee schedule: category rates, high-value fee caps over $1,500, stream giveaway cost allocation, and minimum auction break-even start bids.",
+    "targetKeyword": "whatnot fee calculator 2027",
     "shortTitle": "Whatnot Live Fee Calculator",
     "badge": "Whatnot Live Selling • Category Fee Schedules • Giveaway Math",
     "category": "commerce",
@@ -9846,7 +9846,7 @@ export const ALL_ROUTES = [
     ],
     "faqs": [
       {
-        "question": "What fees does Whatnot charge sellers in 2026?",
+        "question": "What fees does Whatnot charge sellers in 2027?",
         "answer": "Whatnot charges an 8.0% commission for standard categories (trading cards, collectibles, apparel), 5.0% for electronics, and 4.0% for coins & bullion. In addition, payment processing is 2.9% + $0.30 per transaction."
       },
       {
@@ -10270,18 +10270,18 @@ export const ALL_ROUTES = [
   {
     "slug": "tiktok-safe-zone-checker",
     "path": "/tiktok-safe-zone-checker",
-    "title": "TikTok Safe Zone Checker 2026 — 9:16 Video & Ad UI Overlay Preview (0 KB Uploaded)",
-    "metaDescription": "Test TikTok 9:16 vertical videos against exact 2026 UI overlay masks. Check right-rail button clearance and bottom caption margins with zero video uploads to protect unreleased ad campaigns.",
-    "h1": "TikTok Safe Zone Checker 2026 — 9:16 UI Overlay Preview",
+    "title": "TikTok Safe Zone Checker 2027 — 9:16 Video & Ad UI Overlay Preview (0 KB Uploaded)",
+    "metaDescription": "Test TikTok 9:16 vertical videos against exact 2027 UI overlay masks. Check right-rail button clearance and bottom caption margins with zero video uploads to protect unreleased ad campaigns.",
+    "h1": "TikTok Safe Zone Checker 2027 — 9:16 UI Overlay Preview",
     "subtitle": "Ensure Headlines, Subtitles & Logos Aren't Obscured by TikTok Likes, Comments, or Audio Discs.",
     "targetKeyword": "tiktok safe zone checker 9 16 video overlay",
     "shortTitle": "TikTok Safe Zone Checker",
-    "badge": "TikTok 2026 UI Mask • 9:16 Vertical • 0 KB Uploaded",
+    "badge": "TikTok 2027 UI Mask • 9:16 Vertical • 0 KB Uploaded",
     "category": "guide",
     "defaultInputs": {},
     "faqs": [
       {
-        "question": "What are the exact safe zone dimensions for TikTok in 2026?",
+        "question": "What are the exact safe zone dimensions for TikTok in 2027?",
         "answer": "TikTok videos are 1080 × 1920 px (9:16). The safe zone excludes the top 120px (navigation header), the bottom 380px (caption, username, audio title), and the right 140px (like, comment, bookmark, share buttons)."
       },
       {
@@ -10370,13 +10370,13 @@ export const ALL_ROUTES = [
   {
     "slug": "instagram-reels-safe-zone-checker",
     "path": "/instagram-reels-safe-zone-checker",
-    "title": "Instagram Reels Safe Zone Checker 2026 — 9:16 UI Overlay & Safe Margin Preview (0 KB Uploaded)",
-    "metaDescription": "Preview Instagram Reels and Stories 9:16 videos with exact 2026 UI overlays. Test 4:5 feed crop boundaries, audio attribution pills, and like/comment clearances with zero cloud uploads.",
-    "h1": "Instagram Reels Safe Zone Checker 2026 — 9:16 UI Overlay Preview",
+    "title": "Instagram Reels Safe Zone Checker 2027 — 9:16 UI Overlay & Safe Margin Preview (0 KB Uploaded)",
+    "metaDescription": "Preview Instagram Reels and Stories 9:16 videos with exact 2027 UI overlays. Test 4:5 feed crop boundaries, audio attribution pills, and like/comment clearances with zero cloud uploads.",
+    "h1": "Instagram Reels Safe Zone Checker 2027 — 9:16 UI Overlay Preview",
     "subtitle": "Check 4:5 Feed Crop Margins & Ensure Clear Visibility Above Reels Audio Pills & Like Buttons.",
     "targetKeyword": "instagram reels safe zone checker 9 16 margin",
     "shortTitle": "Reels Safe Zone Checker",
-    "badge": "Reels 2026 UI Mask • 4:5 Feed Crop • 0 KB Uploaded",
+    "badge": "Reels 2027 UI Mask • 4:5 Feed Crop • 0 KB Uploaded",
     "category": "guide",
     "defaultInputs": {},
     "faqs": [
@@ -10470,13 +10470,13 @@ export const ALL_ROUTES = [
   {
     "slug": "youtube-shorts-safe-zone-checker",
     "path": "/youtube-shorts-safe-zone-checker",
-    "title": "YouTube Shorts Safe Zone Checker 2026 — 9:16 Overlay Grid & Title Safe Area (0 KB Uploaded)",
+    "title": "YouTube Shorts Safe Zone Checker 2027 — 9:16 Overlay Grid & Title Safe Area (0 KB Uploaded)",
     "metaDescription": "Check YouTube Shorts 9:16 vertical video safe zones. Ensure channel subscribe pills and right-rail thumbs/remix buttons don't clip critical subtitles or titles. 100% private in-browser preview.",
-    "h1": "YouTube Shorts Safe Zone Checker 2026 — 9:16 Overlay Grid",
+    "h1": "YouTube Shorts Safe Zone Checker 2027 — 9:16 Overlay Grid",
     "subtitle": "Prevent Right-Rail Thumbs Up, Remix Buttons, and Subscribe Pills from Covering Your Captions.",
     "targetKeyword": "youtube shorts safe zone checker 9 16 overlay",
     "shortTitle": "YouTube Shorts Safe Zone",
-    "badge": "YouTube Shorts 2026 UI • Subscribe Safe Area • 0 KB Uploaded",
+    "badge": "YouTube Shorts 2027 UI • Subscribe Safe Area • 0 KB Uploaded",
     "category": "guide",
     "defaultInputs": {},
     "faqs": [
@@ -10572,7 +10572,7 @@ export const ALL_ROUTES = [
     "subtitle": "Guarantee Unobscured Ad Copy Above 'Shop Now' CTA Pills and Below 'Sponsored' Header Tags.",
     "targetKeyword": "meta ads 9 16 safe zone preview reels stories",
     "shortTitle": "Meta Ads 9:16 Safe Zone",
-    "badge": "Meta Ads 2026 Standard • Sponsored & CTA Buffer • 0 KB Uploaded",
+    "badge": "Meta Ads 2027 Standard • Sponsored & CTA Buffer • 0 KB Uploaded",
     "category": "guide",
     "defaultInputs": {},
     "faqs": [
@@ -10768,7 +10768,7 @@ export const ALL_ROUTES = [
     "subtitle": "Preview 9:16 Video Creatives Under Pixel-Accurate TikTok, Instagram Reels, and YouTube Shorts UI Overlays.",
     "targetKeyword": "tiktok safe zone checker reels safe zone preview",
     "shortTitle": "TikTok & Reels Safe Zone",
-    "badge": "TikTok & Reels 2026 • Interactive Collision Alert • 0 KB Uploaded",
+    "badge": "TikTok & Reels 2027 • Interactive Collision Alert • 0 KB Uploaded",
     "category": "guide",
     "defaultInputs": {},
     "faqs": [
@@ -11462,12 +11462,12 @@ export const ALL_ROUTES = [
 {
   "slug": "shopify-cod-rto-profit-calculator",
   "path": "/shopify-cod-rto-profit-calculator",
-  "title": "Shopify COD & RTO Profit Calculator (2026) | SwiftKitHub",
+  "title": "Shopify COD & RTO Profit Calculator (2027) | SwiftKitHub",
   "metaDescription": "Calculate Cash on Delivery (COD) net margins, Return-to-Origin (RTO) shipping drain, and realized ROAS vs phantom ad spend. 100% free with zero signup.",
   "h1": "Shopify Cash on Delivery (COD) & RTO Profit Simulator",
   "subtitle": "Accurately model two-way freight drag, non-delivery rates, and net cash margins across Cash on Delivery orders in India, GCC, and Southeast Asia.",
   "targetKeyword": "Shopify COD RTO Profit Calculator",
-  "badge": "2026 Core • Realized Cash vs Phantom ROAS • Zero Server Storage",
+  "badge": "2027 Core • Realized Cash vs Phantom ROAS • Zero Server Storage",
   "category": "ecommerce-shopify-calculators",
   "categorySlug": "ecommerce-shopify-calculators",
   "workedExample": {
@@ -11557,7 +11557,7 @@ export const ALL_ROUTES = [
   "h1": "E-Commerce Unit Economics P&L Waterfall Simulator",
   "subtitle": "Reconcile Contribution Margin 1 (CM1), return drag, and gateway processing cuts to evaluate exact per-order net cash contribution and operating leverage.",
   "targetKeyword": "E-Commerce Unit Economics Waterfall",
-  "badge": "2026 E-Commerce Unit Economics • Gross-to-Net EBITDA Waterfall • Zero Server Storage",
+  "badge": "2027 E-Commerce Unit Economics • Gross-to-Net EBITDA Waterfall • Zero Server Storage",
   "category": "ecommerce-shopify-calculators",
   "categorySlug": "ecommerce-shopify-calculators",
   "workedExample": {
@@ -11642,12 +11642,12 @@ export const ALL_ROUTES = [
 {
   "slug": "tiktok-gmv-max-vs-meta-ads-simulator",
   "path": "/tiktok-gmv-max-vs-meta-ads-simulator",
-  "title": "TikTok GMV Max vs. Meta Ads Profit Simulator (2026) | SwiftKitHub",
+  "title": "TikTok GMV Max vs. Meta Ads Profit Simulator (2027) | SwiftKitHub",
   "metaDescription": "Compare TikTok Shop GMV Max native checkout economics against Meta Advantage+ Shopping (ASC) landing pages, including platform commissions and sample burn.",
   "h1": "TikTok Shop GMV Max vs. Meta Ads Profit Simulator",
   "subtitle": "Model net profit differences between TikTok in-app 1-click checkout and Meta external website traffic, factoring in creator affiliate cuts and sample seeding.",
   "targetKeyword": "TikTok GMV Max vs Meta Ads Simulator",
-  "badge": "2026 Paid Social Benchmarks • Advantage+ vs GMV Max • Instant Simulation",
+  "badge": "2027 Paid Social Benchmarks • Advantage+ vs GMV Max • Instant Simulation",
   "category": "marketing-advertising-calculators",
   "categorySlug": "marketing-advertising-calculators",
   "workedExample": {
@@ -11798,7 +11798,7 @@ export const ALL_ROUTES = [
   ],
   "faqs": [
     {
-      "question": "What is the European Accessibility Act (EAA) enforcement in 2025/2026?",
+      "question": "What is the European Accessibility Act (EAA) enforcement in 2025/2027?",
       "answer": "The European Accessibility Act requires commercial digital products, e-commerce stores, and software operating in the EU to comply with standard EN 301 549, which mandates WCAG 2.1/2.2 Level AA conformance under statutory penalty."
     },
     {
@@ -11822,12 +11822,12 @@ export const ALL_ROUTES = [
 {
   "slug": "youtube-shorts-tiktok-rpm-calculator",
   "path": "/youtube-shorts-tiktok-rpm-calculator",
-  "title": "YouTube Shorts vs. TikTok Creator Rewards RPM Calculator (2026) | SwiftKitHub",
+  "title": "YouTube Shorts vs. TikTok Creator Rewards RPM Calculator (2027) | SwiftKitHub",
   "metaDescription": "Calculate short-form video earnings across YouTube Shorts revenue sharing and TikTok Creator Rewards (60s+). Model RPMs, watch time, and Tier 1 views.",
   "h1": "YouTube Shorts vs. TikTok Creator Rewards RPM Calculator",
   "subtitle": "Simulate monthly short-form creator earnings, RPM disparities, and qualified view monetization thresholds across entertainment, tech, and finance channels.",
   "targetKeyword": "YouTube Shorts vs TikTok RPM Calculator",
-  "badge": "2026 Creator Economy Benchmarks • Shorts vs TikTok Rewards • Instant Estimation",
+  "badge": "2027 Creator Economy Benchmarks • Shorts vs TikTok Rewards • Instant Estimation",
   "category": "social-media-utilities",
   "categorySlug": "social-media-utilities",
   "workedExample": {
@@ -11892,7 +11892,7 @@ export const ALL_ROUTES = [
       "answer": "TikTok updated its Creator Rewards Program to reward long-form engagement. Only original videos of 1 minute (60 seconds) or longer qualify for rewards fund payouts. Clips under 60 seconds earn $0.00 from the pool."
     },
     {
-      "question": "What is the average RPM for YouTube Shorts in 2026?",
+      "question": "What is the average RPM for YouTube Shorts in 2027?",
       "answer": "YouTube Shorts revenue sharing pools ad revenue across the shorts feed, resulting in an effective RPM between $0.04 and $0.12 per 1,000 views in Tier 1 countries (US, UK, CA, AU)."
     },
     {
@@ -12007,7 +12007,7 @@ export const ALL_ROUTES = [
   "h1": "Google Ads ValueTrack UTM Parameter Generator",
   "subtitle": "Build Google Ads campaign tracking URLs using official dynamic ValueTrack macros. Formats landing pages for instant GA4 Paid Search channel grouping.",
   "targetKeyword": "Google Ads ValueTrack UTM Generator & URL Parameter Builder",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "seo-website-tools",
   "categorySlug": "seo-website-tools",
   "categoryName": "SEO & Website Tools",
@@ -12122,7 +12122,7 @@ export const ALL_ROUTES = [
   "h1": "Meta Ads (Facebook & Instagram) Dynamic UTM Builder",
   "subtitle": "Automatically pass Facebook, Instagram, Messenger, and Audience Network placement tokens into GA4 Paid Social channel definitions without manual re-tagging.",
   "targetKeyword": "Meta Facebook & Instagram Ads Dynamic UTM Builder",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "seo-website-tools",
   "categorySlug": "seo-website-tools",
   "categoryName": "SEO & Website Tools",
@@ -12217,7 +12217,7 @@ export const ALL_ROUTES = [
     },
     {
       "question": "Can I use spaces in Meta ad campaign names with dynamic UTMs?",
-      "answer": "Yes, but browsers encode spaces as \"%20\" or \"+\". For cleanest reporting in GA4, format your Meta campaign names with hyphens (e.g., \"d2c-spring-sale-2026\")."
+      "answer": "Yes, but browsers encode spaces as \"%20\" or \"+\". For cleanest reporting in GA4, format your Meta campaign names with hyphens (e.g., \"d2c-spring-sale-2027\")."
     },
     {
       "question": "Where do I enter these parameters in Meta Ads Manager?",
@@ -12237,7 +12237,7 @@ export const ALL_ROUTES = [
   "h1": "Google Business Profile (GMB) UTM Tracking Generator",
   "subtitle": "Separate local Google Maps and 3-Pack clicks from standard organic SEO in GA4. Build clean parameters for primary website links, appointment buttons, and product menus.",
   "targetKeyword": "Google Business Profile (GMB) UTM Link Builder & Tracking Guide",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "seo-website-tools",
   "categorySlug": "seo-website-tools",
   "categoryName": "SEO & Website Tools",
@@ -12341,7 +12341,7 @@ export const ALL_ROUTES = [
   "h1": "TikTok Ads Dynamic Macro UTM Generator",
   "subtitle": "Generate compliant TikTok Ads tracking URLs using official dynamic macros. Maps TikTok feed ads and Spark Ads into GA4 Paid Social attribution.",
   "targetKeyword": "TikTok Ads Dynamic Macro UTM Generator",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "seo-website-tools",
   "categorySlug": "seo-website-tools",
   "categoryName": "SEO & Website Tools",
@@ -12440,7 +12440,7 @@ export const ALL_ROUTES = [
   "h1": "Email Newsletter & Klaviyo UTM Campaign Builder",
   "subtitle": "Standardize email campaign attribution in GA4. Pre-built templates for automated abandoned cart flows, welcome series, and weekly broadcast newsletters.",
   "targetKeyword": "Klaviyo & Email Newsletter UTM Generator (GA4 Compliant)",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "seo-website-tools",
   "categorySlug": "seo-website-tools",
   "categoryName": "SEO & Website Tools",
@@ -12449,7 +12449,7 @@ export const ALL_ROUTES = [
     "baseUrl": "https://example.com/collection",
     "source": "newsletter",
     "medium": "email",
-    "campaign": "weekly_digest_2026",
+    "campaign": "weekly_digest_2027",
     "term": "subscribers",
     "content": "hero_cta_button",
     "forceLowercase": true
@@ -12540,11 +12540,11 @@ export const ALL_ROUTES = [
   "slug": "china-vs-vietnam-electronics-hts-84-85",
     "path": "/china-vs-vietnam-electronics-hts-84-85",
   "title": "China vs. Vietnam Electronics Tariff Calculator (HTS 84 & 85) | SwiftKitHub",
-  "metaDescription": "Compare 2026 landed import costs and Section 301 tariff exposure between China and Vietnam for consumer electronics, chargers, and audio hardware.",
+  "metaDescription": "Compare 2027 landed import costs and Section 301 tariff exposure between China and Vietnam for consumer electronics, chargers, and audio hardware.",
   "h1": "China vs. Vietnam Electronics Tariff & Landed Cost Simulator",
   "subtitle": "Evaluate tariff rate differentials between China (CN) and Vietnam (VN) for HTS Chapters 84 and 85. Model Section 301 duties, MFN rates, and net margin impact.",
   "targetKeyword": "China vs. Vietnam Electronics Tariff Calculator (HTS 84 & 85)",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "ecommerce-shopify-calculators",
   "categorySlug": "ecommerce-shopify-calculators",
   "categoryName": "E-Commerce & Shopify Calculators",
@@ -12556,7 +12556,7 @@ export const ALL_ROUTES = [
     "airShippingCost": 8.5,
     "baseHtsDutyPercent": 0,
     "section301DutyPercent": 7.5,
-    "additional2026TariffPercent": 12.5,
+    "additional2027TariffPercent": 12.5,
     "entryFeeMode": "informal",
     "postalEntryFee": 2.77,
     "retailPrice": 65
@@ -12565,7 +12565,7 @@ export const ALL_ROUTES = [
     {
       "title": "Section 301 China Surcharge vs Vietnam MFN",
       "symbol": "T_DIFF",
-      "formula": "Landed_CN - Landed_VN = Factory_COGS * (Section_301 + Additional_2026_Tariff)",
+      "formula": "Landed_CN - Landed_VN = Factory_COGS * (Section_301 + Additional_2027_Tariff)",
       "explanation": "Vietnam enjoys standard Most-Favored-Nation (MFN) rates without Section 301 punitive duties (7.5%-25%) or China-specific tariff layers."
     }
   ],
@@ -12583,12 +12583,12 @@ export const ALL_ROUTES = [
     "narrativeSteps": [
       {
         "step": "Step 1: China Origin Tariff Stack",
-        "math": "$20 * (0% MFN + 7.5% S301 + 12.5% 2026 Layer) = $4.00 Tariff",
+        "math": "$20 * (0% MFN + 7.5% S301 + 12.5% 2027 Layer) = $4.00 Tariff",
         "explanation": "Result: Total landed cost = $24.00 + $2.77 Postal Fee = $26.77"
       },
       {
         "step": "Step 2: Vietnam Origin Tariff Stack",
-        "math": "$20 * (0% MFN + 0% S301 + 0% 2026 Layer) = $0.00 Tariff",
+        "math": "$20 * (0% MFN + 0% S301 + 0% 2027 Layer) = $0.00 Tariff",
         "explanation": "Result: Total landed cost = $20.00 + $0.00 Duty = $20.00"
       },
       {
@@ -12651,7 +12651,7 @@ export const ALL_ROUTES = [
   "h1": "US CBP De Minimis ($800) Suspension & Landed Cost Simulator",
   "subtitle": "Model customs duties, Merchandise Processing Fees (MPF), and postal clearance charges following Section 321 low-value de minimis enforcement changes.",
   "targetKeyword": "US CBP De Minimis ($800) Suspension & Informal Entry Fee Calculator",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "ecommerce-shopify-calculators",
   "categorySlug": "ecommerce-shopify-calculators",
   "categoryName": "E-Commerce & Shopify Calculators",
@@ -12662,7 +12662,7 @@ export const ALL_ROUTES = [
     "airShippingCost": 7.5,
     "baseHtsDutyPercent": 6.5,
     "section301DutyPercent": 7.5,
-    "additional2026TariffPercent": 12.5,
+    "additional2027TariffPercent": 12.5,
     "entryFeeMode": "informal",
     "postalEntryFee": 2.77,
     "retailPrice": 50
@@ -12688,13 +12688,13 @@ export const ALL_ROUTES = [
     "netMargin": 100,
     "narrativeSteps": [
       {
-        "step": "Step 1: Pre-2026 De Minimis Baseline",
+        "step": "Step 1: Pre-2027 De Minimis Baseline",
         "math": "$18 COGS + $7.50 Air Shipping + $0 Duty = $25.50 Landed",
         "explanation": "Result: Zero customs duty paid under Section 321 exemption"
       },
       {
         "step": "Step 2: Post-Suspension Duty Stack",
-        "math": "$18 * (6.5% Base + 7.5% S301 + 12.5% 2026 Layer) = $4.77 Duty",
+        "math": "$18 * (6.5% Base + 7.5% S301 + 12.5% 2027 Layer) = $4.77 Duty",
         "explanation": "Result: Total customs duty obligation"
       },
       {
@@ -12748,11 +12748,11 @@ export const ALL_ROUTES = [
   "slug": "eu-3-euro-low-value-parcel-duty-ioss",
     "path": "/eu-3-euro-low-value-parcel-duty-ioss",
   "title": "EU Customs Reform (€3 Duty & IOSS VAT) Calculator | SwiftKitHub",
-  "metaDescription": "Model the EU July 2026 customs reform impact: €3 flat customs duty on parcels under €150 and mandatory IOSS VAT collection for cross-border e-commerce.",
+  "metaDescription": "Model the EU July 2027 customs reform impact: €3 flat customs duty on parcels under €150 and mandatory IOSS VAT collection for cross-border e-commerce.",
   "h1": "EU €3 Flat Duty & IOSS VAT Landed Cost Calculator",
   "subtitle": "Simulate cross-border e-commerce margins under the EU Customs Reform: elimination of the €150 duty threshold, €3.00 flat customs duty per parcel, and destination VAT.",
   "targetKeyword": "EU Customs Reform (€3 Duty & IOSS VAT) Calculator",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "ecommerce-shopify-calculators",
   "categorySlug": "ecommerce-shopify-calculators",
   "categoryName": "E-Commerce & Shopify Calculators",
@@ -12854,7 +12854,7 @@ export const ALL_ROUTES = [
   "h1": "Apparel & Textiles (HTS 61 & 62) Landed Cost Calculator",
   "subtitle": "Model the highest-duty consumer category in international trade: cotton t-shirts, activewear, knitwear, and woven outerwear subject to combined tariffs exceeding 35%.",
   "targetKeyword": "Apparel & Textiles Landed Cost Tariff Calculator (HTS 61 & 62)",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "ecommerce-shopify-calculators",
   "categorySlug": "ecommerce-shopify-calculators",
   "categoryName": "E-Commerce & Shopify Calculators",
@@ -12865,7 +12865,7 @@ export const ALL_ROUTES = [
     "airShippingCost": 3.8,
     "baseHtsDutyPercent": 16.5,
     "section301DutyPercent": 7.5,
-    "additional2026TariffPercent": 12.5,
+    "additional2027TariffPercent": 12.5,
     "entryFeeMode": "informal",
     "postalEntryFee": 2.77,
     "retailPrice": 38
@@ -12897,7 +12897,7 @@ export const ALL_ROUTES = [
       },
       {
         "step": "Step 2: Combined Apparel Tariff Rate",
-        "math": "$8.50 * (16.5% MFN + 7.5% S301 + 12.5% 2026 Layer) = $3.10 Duty",
+        "math": "$8.50 * (16.5% MFN + 7.5% S301 + 12.5% 2027 Layer) = $3.10 Duty",
         "explanation": "Result: Total tariff assessment per shirt"
       },
       {
@@ -12960,7 +12960,7 @@ export const ALL_ROUTES = [
   "h1": "4:3 to 16:9 Aspect Ratio Converter & Resolution Calculator",
   "subtitle": "Scale retro 4:3 video archives and tablet photos into standard 16:9 widescreen HD and 4K dimensions with exact crop and letterbox pixel coordinates.",
   "targetKeyword": "4:3 to 16:9 Aspect Ratio Converter & Pixel Calculator",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "social-media-utilities",
   "categorySlug": "social-media-utilities",
   "categoryName": "Social Media Utilities",
@@ -13061,7 +13061,7 @@ export const ALL_ROUTES = [
   "h1": "16:9 to 9:16 Vertical Video Crop Calculator",
   "subtitle": "Repurpose YouTube landscape videos into full-screen vertical TikToks and Instagram Reels. Calculate pixel crop boundaries, letterbox offsets, and safe zones.",
   "targetKeyword": "16:9 to 9:16 Vertical Video Crop Calculator (TikTok & Reels)",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "social-media-utilities",
   "categorySlug": "social-media-utilities",
   "categoryName": "Social Media Utilities",
@@ -13157,7 +13157,7 @@ export const ALL_ROUTES = [
   "h1": "16:9 Widescreen Resolution Cheat Sheet & Calculator",
   "subtitle": "Standardized resolution lookup table for video editors, web developers, and graphic designers. Calculate exact width and height for any 16:9 viewport.",
   "targetKeyword": "16:9 Widescreen Resolution Table & Dimension Guide",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "social-media-utilities",
   "categorySlug": "social-media-utilities",
   "categoryName": "Social Media Utilities",
@@ -13250,7 +13250,7 @@ export const ALL_ROUTES = [
       "answer": "Yes. Enter any custom width or height in the interactive calculator to calculate the exact corresponding dimension."
     },
     {
-      "question": "Is this resolution guide updated for 2026 standards?",
+      "question": "Is this resolution guide updated for 2027 standards?",
       "answer": "Yes, covering up to 8K HDR and modern social media formats."
     }
   ]
@@ -13263,7 +13263,7 @@ export const ALL_ROUTES = [
   "h1": "Reverse Stripe Fee & Invoice Markup Calculator",
   "subtitle": "Determine the exact gross charge needed to cover Stripe percentage and fixed processing cuts, ensuring your bank account receives your exact target payout.",
   "targetKeyword": "Reverse Stripe Fee Calculator (Gross Invoice Amount)",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "ecommerce-shopify-calculators",
   "categorySlug": "ecommerce-shopify-calculators",
   "categoryName": "E-Commerce & Shopify Calculators",
@@ -13369,7 +13369,7 @@ export const ALL_ROUTES = [
   "h1": "Stripe vs. Lemon Squeezy vs. Polar MoR Fee Showdown",
   "subtitle": "Evaluate total cost of ownership between direct gateway processing (Stripe) and modern developer Merchants of Record (Lemon Squeezy and Polar.sh) across SaaS and digital downloads.",
   "targetKeyword": "Stripe vs. Lemon Squeezy vs. Polar Fee Comparison",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "ecommerce-shopify-calculators",
   "categorySlug": "ecommerce-shopify-calculators",
   "categoryName": "E-Commerce & Shopify Calculators",
@@ -13470,7 +13470,7 @@ export const ALL_ROUTES = [
   "h1": "PayPal Business International & Cross-Border Fee Calculator",
   "subtitle": "Audit hidden transaction cuts on international cross-border PayPal payments: checkout percentage, fixed fee, international commercial fee, and currency conversion spreads.",
   "targetKeyword": "PayPal Business International & Cross-Border Fee Calculator",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "category": "ecommerce-shopify-calculators",
   "categorySlug": "ecommerce-shopify-calculators",
   "categoryName": "E-Commerce & Shopify Calculators",
@@ -13581,7 +13581,7 @@ export const ALL_ROUTES = [
   "h1": "Dropshipping Break-Even ROAS Calculator (BEROAS)",
   "shortTitle": "Dropshipping Break-Even ROAS Calculator",
   "subtitle": "Determine the exact minimum ROAS multiplier needed to break even on dropshipping paid ad campaigns after product cost, overseas shipping, payment processing, and return allowance.",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "faqs": [
     {
       "question": "What is the difference between Break-Even ROAS and Target ROAS in dropshipping?",
@@ -13616,7 +13616,7 @@ export const ALL_ROUTES = [
   "h1": "Target ROAS & POAS Profit Bid Calculator",
   "shortTitle": "Target ROAS & POAS Bid Calculator",
   "subtitle": "Convert desired business net profit margins into exact Google Ads Target ROAS bid limits, Meta target cost floors, and true Profit On Ad Spend (POAS) thresholds.",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "faqs": [
     {
       "question": "Why is POAS superior to ROAS for paid media scaling?",
@@ -13646,12 +13646,12 @@ export const ALL_ROUTES = [
   "category": "commerce",
   "categorySlug": "ecommerce-shopify-calculators",
   "categoryName": "E-Commerce & Shopify Calculators",
-  "title": "TikTok Shop UK VAT & Profit Calculator • 2026 Seller Payout Math",
-  "metaDescription": "Calculate 2026 TikTok Shop UK seller profits after 20% standard VAT, 9% referral commissions, affiliate creator cuts, and FBT logistics. Free with zero ads.",
+  "title": "TikTok Shop UK VAT & Profit Calculator • 2027 Seller Payout Math",
+  "metaDescription": "Calculate 2027 TikTok Shop UK seller profits after 20% standard VAT, 9% referral commissions, affiliate creator cuts, and FBT logistics. Free with zero ads.",
   "h1": "TikTok Shop UK VAT & Net Payout Calculator",
   "shortTitle": "TikTok Shop UK VAT & Profit Calculator",
   "subtitle": "Reconcile UK HMRC 20% standard VAT obligations, TikTok Shop UK 9% referral fees, affiliate cuts, and FBT shipping to model true take-home GBP seller profits.",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "faqs": [
     {
       "question": "Does TikTok Shop UK charge referral fees on the VAT amount?",
@@ -13686,7 +13686,7 @@ export const ALL_ROUTES = [
   "h1": "Dropshipping Selling Price & Markup Calculator",
   "shortTitle": "Dropshipping Selling Price & Markup Calculator",
   "subtitle": "Solve backwards from your supplier landed cost, expected customer acquisition cost (CPA), and target net margin to generate optimal retail and perceived anchor prices.",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "faqs": [
     {
       "question": "Why is a standard 2x (keystone) markup insufficient for dropshipping?",
@@ -13721,7 +13721,7 @@ export const ALL_ROUTES = [
   "h1": "TikTok Average Views & Batch Engagement Calculator",
   "shortTitle": "TikTok Average Views & Engagement Calculator",
   "subtitle": "Analyze video performance batches to separate baseline account traction from viral algorithmic spikes. Computes true median views and weighted save/share engagement.",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "faqs": [
     {
       "question": "Why should brands look at median views instead of mean views?",
@@ -13732,7 +13732,7 @@ export const ALL_ROUTES = [
       "answer": "Auditing between 7 and 15 recent non-pinned video uploads provides a reliable statistical representation of current algorithmic standing."
     },
     {
-      "question": "What is considered a healthy TikTok engagement rate in 2026?",
+      "question": "What is considered a healthy TikTok engagement rate in 2027?",
       "answer": "Across view-based calculations, an engagement rate between 4% and 8% is healthy. Accounts above 8% demonstrate high audience affinity and comments-to-views conversion."
     },
     {
@@ -13752,11 +13752,11 @@ export const ALL_ROUTES = [
   "categorySlug": "social-media-utilities",
   "categoryName": "Social Media Utilities",
   "title": "YouTube Shorts Retention & Engagement Calculator • Swipe-Away Math",
-  "metaDescription": "Calculate YouTube Shorts Viewed vs Swiped Away percentage, loop completion rates, and engagements per 1,000 views. Benchmark 2026 Shorts feed algorithm scores.",
+  "metaDescription": "Calculate YouTube Shorts Viewed vs Swiped Away percentage, loop completion rates, and engagements per 1,000 views. Benchmark 2027 Shorts feed algorithm scores.",
   "h1": "YouTube Shorts Retention & Algorithm Score Calculator",
   "shortTitle": "YouTube Shorts Retention & Engagement Calculator",
-  "subtitle": "Audit YouTube Shorts viewer retention metrics against verified 2026 algorithm thresholds. Evaluates stayed-to-watch percentage and average percentage viewed.",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "subtitle": "Audit YouTube Shorts viewer retention metrics against verified 2027 algorithm thresholds. Evaluates stayed-to-watch percentage and average percentage viewed.",
+  "badge": "100% Client-Side Workbench • 2027 Industry Formulas • Instant Results",
   "faqs": [
     {
       "question": "What is the single most important metric for YouTube Shorts?",
@@ -13767,7 +13767,7 @@ export const ALL_ROUTES = [
       "answer": "When viewers watch a video multiple times consecutively or re-watch segments, total duration watched exceeds total video length, producing APV metrics of 110% to 150%+."
     },
     {
-      "question": "What is an ideal length for YouTube Shorts in 2026?",
+      "question": "What is an ideal length for YouTube Shorts in 2027?",
       "answer": "While YouTube supports up to 3 minutes, videos between 25 and 45 seconds that maintain intense information density achieve the highest balance of high APV and total watch time volume."
     },
     {

@@ -40,19 +40,19 @@ interface DateSpanPreset {
 }
 
 const DATE_PRESETS: DateSpanPreset[] = [
-  { id: 'q4-quarter', name: 'Q4 Fiscal Quarter', startDate: '2026-10-01', endDate: '2026-12-31', holidays: 3, tag: 'Fiscal Q4' },
-  { id: 'spring-semester', name: 'Spring Semester', startDate: '2026-01-15', endDate: '2026-05-20', holidays: 5, tag: 'Academic' },
-  { id: '90-day-sprint', name: '90-Day Sprint', startDate: '2026-01-01', endDate: '2026-03-31', holidays: 2, tag: 'Engineering' },
-  { id: 'full-year', name: 'Full Year 2026', startDate: '2026-01-01', endDate: '2026-12-31', holidays: 11, tag: '365 Days' },
-  { id: 'summer-season', name: 'Summer Season', startDate: '2026-06-21', endDate: '2026-09-22', holidays: 2, tag: 'Summer' },
+  { id: 'q4-quarter', name: 'Q4 Fiscal Quarter', startDate: '2027-10-01', endDate: '2027-12-31', holidays: 3, tag: 'Fiscal Q4' },
+  { id: 'spring-semester', name: 'Spring Semester', startDate: '2027-01-15', endDate: '2027-05-20', holidays: 5, tag: 'Academic' },
+  { id: '90-day-sprint', name: '90-Day Sprint', startDate: '2027-01-01', endDate: '2027-03-31', holidays: 2, tag: 'Engineering' },
+  { id: 'full-year', name: 'Full Year 2027', startDate: '2027-01-01', endDate: '2027-12-31', holidays: 11, tag: '365 Days' },
+  { id: 'summer-season', name: 'Summer Season', startDate: '2027-06-21', endDate: '2027-09-22', holidays: 2, tag: 'Summer' },
 ];
 
 export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPageProps> = ({
   route,
   currencySymbol = '$',
 }) => {
-  const [startDate, setStartDate] = useState<string>('2026-01-01');
-  const [endDate, setEndDate] = useState<string>('2026-12-31');
+  const [startDate, setStartDate] = useState<string>('2027-01-01');
+  const [endDate, setEndDate] = useState<string>('2027-12-31');
   const [includeEndDate, setIncludeEndDate] = useState<boolean>(true);
   const [customHolidays, setCustomHolidays] = useState<number>(10);
   const [activePreset, setActivePreset] = useState<string>('full-year');
@@ -437,7 +437,7 @@ export const DateDifferenceCalculatorPage: React.FC<DateDifferenceCalculatorPage
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
         <GuideAccordion
-          title="The 2026 Calendar Duration & Business Days Guide"
+          title="The 2027 Calendar Duration & Business Days Guide"
           takeaways={DATE_DIFF_TAKEAWAYS}
         >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed text-left">

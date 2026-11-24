@@ -96,7 +96,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       name: 'TikTok Shop',
       rate: `6.0% + ${currencySymbol}0.30`,
       tag: 'Referral Fee',
-      notes: 'Standard 2026 US rate',
+      notes: 'Standard 2027 US rate',
     },
     shopify: {
       name: 'Shopify Payments',
@@ -185,7 +185,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       </motion.div>
 
-      {/* 2. TOP-RIGHT: Interactive 2026 Fee Schedules Widget */}
+      {/* 2. TOP-RIGHT: Interactive 2027 Fee Schedules Widget */}
       <div
         style={{
           transform: `translate3d(${parallax.x * 0.5}px, ${parallax.y * -0.4}px, 0)`,
@@ -198,7 +198,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               Fee Schedules
             </span>
             <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--ink-3)]">
-              2026 LIVE
+              2027 LIVE
             </span>
           </div>
 
@@ -372,7 +372,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           <div className="font-mono text-[11px] text-[var(--ink-2)] text-center mt-2">
-            Pre-configured 2026 fee schedules
+            Pre-configured 2027 fee schedules
           </div>
         </div>
       </div>
@@ -597,7 +597,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-2)]">
           <span>100% CLIENT-SIDE</span>
           <span>NO SIGNUP</span>
-          <span>2026 FEE SCHEDULES</span>
+          <span>2027 FEE SCHEDULES</span>
           <span>{TOTAL_TOOLS_COUNT} TOOLS</span>
         </div>
       </div>
@@ -620,7 +620,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span className="font-display text-xs font-bold text-[var(--ink)]">
               {currentPlatform.name}
             </span>
-            <span className="font-mono text-[10px] text-[#12B76A] font-semibold">2026 RATE</span>
+            <span className="font-mono text-[10px] text-[#12B76A] font-semibold">2027 RATE</span>
           </div>
           <div className="font-mono text-lg font-bold text-[var(--ink)] tabular-nums">
             {currentPlatform.rate}

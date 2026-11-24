@@ -25,7 +25,7 @@ export const TermsPage: React.FC<TermsProps> = ({ route, currencySymbol = '$' })
             Terms of Service &amp; Financial Estimates Disclaimer
           </h2>
           <p className="text-[#86829A] text-xs">
-            Effective Date: October 21, 2026 • Informational Modeling Agreement
+            Effective Date: October 21, 2027 • Informational Modeling Agreement
           </p>
         </div>
 

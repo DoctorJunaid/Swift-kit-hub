@@ -227,7 +227,7 @@ Reconciled via SwiftKitHub: https://swiftkithub.com/break-even-roas-calculator`;
       route={route}
       title={route.h1 || 'Break-Even ROAS & Max CPA Calculator'}
       currencySymbol={currencySymbol}
-      badgeText="2026 Ad Economics Engine"
+      badgeText="2027 Ad Economics Engine"
       onReset={handleReset}
       onShare={handleCopyShareUrl}
       copiedLink={copiedLink}

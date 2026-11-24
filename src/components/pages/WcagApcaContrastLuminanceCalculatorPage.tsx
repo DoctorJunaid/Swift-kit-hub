@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 
 const WCAG_APCA_TAKEAWAYS = [
-  'European Accessibility Act (EAA 2025/2026): Enforces mandatory WCAG 2.2 AA conformance for all commercial e-commerce websites and digital software under threat of severe civil fines.',
+  'European Accessibility Act (EAA 2025/2027): Enforces mandatory WCAG 2.2 AA conformance for all commercial e-commerce websites and digital software under threat of severe civil fines.',
   'Legacy WCAG 2 vs. Modern APCA: WCAG 2.1 assumes symmetry between dark-on-light and light-on-dark, while APCA models human visual psychophysics (light adaptation, cone saturation, and spatial frequency).',
   'Body Text vs. Large Text Thresholds: 4.5:1 ratio is mandatory for regular text (<18pt/24px or <14pt/18.5px bold), whereas large headings pass at 3.0:1.',
   'UI Components & Focus Indicators: WCAG 2.2 Criterion 1.4.11 requires 3.0:1 contrast for active button borders, checkbox outlines, and keyboard focus rings against adjacent backgrounds.',
@@ -479,7 +479,7 @@ export const WcagApcaContrastLuminanceCalculatorPage: React.FC<{
           </div>
         </section>
 
-        {/* Part 6: 2026 Industry Benchmarks Table */}
+        {/* Part 6: 2027 Industry Benchmarks Table */}
         <section className="bg-white dark:bg-slate-900 rounded-[28px] p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 rounded-full">

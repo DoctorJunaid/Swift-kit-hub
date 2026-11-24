@@ -63,7 +63,7 @@ const SAMPLE_PRESETS: Record<string, { label: string; description: string; data:
         status: 'active',
         vendor: 'Apex Foundry',
         product_type: 'Hardware',
-        created_at: '2026-03-15T09:20:00Z',
+        created_at: '2027-03-15T09:20:00Z',
         tags: ['edc', 'titanium', 'accessories', 'featured'],
         price: 64.99,
         compare_at_price: 79.99,
@@ -122,7 +122,7 @@ const SAMPLE_PRESETS: Record<string, { label: string; description: string; data:
           ]
         },
         metadata: {
-          order_id: 'ORD-2026-8912',
+          order_id: 'ORD-2027-8912',
           customer_tier: 'VIP',
           fulfillment_origin: 'US-WEST-1'
         }
@@ -136,7 +136,7 @@ const SAMPLE_PRESETS: Record<string, { label: string; description: string; data:
     description: 'DevOps environment configuration with feature flags, limits, and cluster settings',
     data: JSON.stringify(
       {
-        version: '2026.4.1',
+        version: '2027.4.1',
         environment: 'production',
         cluster: {
           region: 'us-east-1',
@@ -1534,7 +1534,7 @@ export const JsonFormatterValidatorPage: React.FC<JsonFormatterValidatorPageProp
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
         <GuideAccordion
-          title="The 2026 Developer Guide to JSON Formatting, Validation, and Tree Parsing"
+          title="The 2027 Developer Guide to JSON Formatting, Validation, and Tree Parsing"
           takeaways={JSON_FORMATTER_TAKEAWAYS}
         >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed text-left">

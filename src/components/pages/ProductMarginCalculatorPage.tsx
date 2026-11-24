@@ -501,7 +501,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
       route={route}
       title={route.h1 || 'Product Margin & Markup Calculator'}
       currencySymbol={currencySymbol}
-      badgeText="2026 Unit Economics Engine"
+      badgeText="2027 Unit Economics Engine"
       onReset={handleReset}
       onShare={handleShareLink}
       copiedLink={copiedLink}
@@ -519,7 +519,7 @@ export const ProductMarginCalculatorPage: React.FC<ProductMarginCalculatorPagePr
       }
       guideSection={
         <GuideAccordion
-          title="The 2026 E-Commerce Product Margin & Pricing Guide: Gross Margin, Markup & Keystone Math"
+          title="The 2027 E-Commerce Product Margin & Pricing Guide: Gross Margin, Markup & Keystone Math"
           takeaways={PRODUCT_MARGIN_TAKEAWAYS}
         >
           <ProductMarginSeoSection

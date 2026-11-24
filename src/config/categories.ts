@@ -77,7 +77,7 @@ export const CATEGORIES: CategoryDefinition[] = [
           }
 ],
         "relatedToolSlugs": [],
-        "badge": "2026 Verified",
+        "badge": "2027 Verified",
         "description": "Convert desired business net profit margins into exact Google Ads Target ROAS bid limits, Meta target cost floors, and true Profit On Ad Spend (POAS) thresholds."
       },
       {
@@ -114,7 +114,7 @@ export const CATEGORIES: CategoryDefinition[] = [
           }
 ],
         "relatedToolSlugs": [],
-        "badge": "2026 Verified",
+        "badge": "2027 Verified",
         "description": "Determine the exact minimum ROAS multiplier needed to break even on dropshipping paid ad campaigns after product cost, overseas shipping, payment processing, and return allowance."
       },
       {
@@ -156,7 +156,7 @@ export const CATEGORIES: CategoryDefinition[] = [
                 "roas-calculator",
                 "cpm-cpc-ctr-calculator"
         ],
-        "badge": "2026 Paid Social",
+        "badge": "2027 Paid Social",
         "description": "Compare TikTok Shop GMV Max native 1-click checkout economics against Meta Advantage+ Shopping (ASC) website traffic."
 },
       {
@@ -172,8 +172,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         "formulaOrSpecs": "Net ROAS = (Gross Revenue − Ad Spend − Landed COGS) ÷ Ad Spend",
         "faqs": [
           {
-            "question": "What is considered a genuinely good ROAS for Meta and Google Ads in 2026?",
-            "answer": "There is no universal 'good' ROAS because ROAS is meaningless without your product margins. A 4.0x ROAS is unprofitable if your gross margin is only 20% (you will actively lose cash on every sale). Conversely, a 1.8x ROAS can be profitable if you sell an 85% margin digital product or a high-retention supplement with consistent subscription renewals. In 2026, a 'good' ROAS is any return that generates your target net profit margin (typically 15%–25%) after deducting COGS, fulfillment, payment fees, and returns."
+            "question": "What is considered a genuinely good ROAS for Meta and Google Ads in 2027?",
+            "answer": "There is no universal 'good' ROAS because ROAS is meaningless without your product margins. A 4.0x ROAS is unprofitable if your gross margin is only 20% (you will actively lose cash on every sale). Conversely, a 1.8x ROAS can be profitable if you sell an 85% margin digital product or a high-retention supplement with consistent subscription renewals. In 2027, a 'good' ROAS is any return that generates your target net profit margin (typically 15%–25%) after deducting COGS, fulfillment, payment fees, and returns."
           },
           {
             "question": "Why does my ad manager report a profitable 3.0x ROAS while my business bank account is flat?",
@@ -482,7 +482,7 @@ export const CATEGORIES: CategoryDefinition[] = [
             "answer": "TikTok's default attribution window includes 7-day click and 1-day view. Users who merely see a video for 1 second and later buy via Google or direct are claimed by TikTok. Applying a 15% to 25% attribution haircut aligns TikTok reporting with your true bank account deposits."
           },
           {
-            "question": "What is a typical TikTok ad CPM in 2026?",
+            "question": "What is a typical TikTok ad CPM in 2027?",
             "answer": "TikTok CPMs for standard US e-commerce targeting range between $12.00 and $22.00. High-competition fourth-quarter (Q4) peak weeks can spike to $28.00+, while broad open targeting in low-competition months can drop under $10.00."
           },
           {
@@ -529,7 +529,7 @@ export const CATEGORIES: CategoryDefinition[] = [
             "answer": "When a customer returns an item, the merchant permanently loses the outbound pick-and-pack shipping fee, merchant processing fees (which payment gateways rarely refund), and often incurs restocking degradation. Factoring in a 3% to 12% return allowance lowers your allowable CPA to protect unit economics."
           },
           {
-            "question": "What is a healthy Cost Per Purchase (CPA) on Meta Ads in 2026?",
+            "question": "What is a healthy Cost Per Purchase (CPA) on Meta Ads in 2027?",
             "answer": "A healthy CPA is any cost per purchase below your Kill Point CPA (which equals your selling price minus landed COGS, shipping, payment fees, and refund buffer). For a $65 product with $25 in total landed deductions, your Kill Point CPA is $40.00. Achieving a $25 CPA yields a $15 net profit per customer."
           },
           {
@@ -541,7 +541,7 @@ export const CATEGORIES: CategoryDefinition[] = [
             "answer": "Blended MER (Marketing Efficiency Ratio) is Total Store Revenue divided by Total Combined Ad Spend across all marketing channels. While Meta Ads Manager isolates campaign-level metrics, MER is the ultimate ground-truth indicator of whether total advertising investment generates business-wide net profitability."
           },
           {
-            "question": "How do 2026 Conversions API (CAPI) deduplication rules impact reporting?",
+            "question": "How do 2027 Conversions API (CAPI) deduplication rules impact reporting?",
             "answer": "Meta requires dual tracking with browser Pixel and server-side Conversions API (CAPI) using matching event_id and event_name parameters. Without correct deduplication, Meta Ads Manager may count individual purchases twice, artificially inflating your reported ROAS and misleading your scaling decisions."
           }
         ],
@@ -568,7 +568,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "formulaOrSpecs": "LTV:CAC = (Revenue LTV × Gross Margin %) ÷ CAC | Payback Months = CAC ÷ Monthly Gross Margin",
         "faqs": [
           {
-            "question": "What is considered a healthy LTV to CAC ratio in 2026?",
+            "question": "What is considered a healthy LTV to CAC ratio in 2027?",
             "answer": "A 3.0x to 5.0x LTV:CAC ratio is the universally recognized gold standard for sustainable growth. An LTV:CAC below 2.0x leaves insufficient gross cash flow to cover company operating expenses, salaries, and customer support. Ratios exceeding 5.0x indicate you are under-investing in paid media and under-bidding relative to the enterprise value of your customer cohorts."
           },
           {
@@ -685,7 +685,7 @@ export const CATEGORIES: CategoryDefinition[] = [
           }
 ],
         "relatedToolSlugs": [],
-        "badge": "2026 Verified",
+        "badge": "2027 Verified",
         "description": "Solve backwards from your supplier landed cost, expected customer acquisition cost (CPA), and target net margin to generate optimal retail and perceived anchor prices."
       },
       {
@@ -697,7 +697,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Reconcile UK HMRC 20% standard VAT obligations, TikTok Shop UK 9% referral fees, affiliate cuts, and FBT shipping to model true take-home GBP seller profits.",
-        "metaDescription": "Calculate 2026 TikTok Shop UK seller profits after 20% standard VAT, 9% referral commissions, affiliate creator cuts, and FBT logistics. Free with zero ads.",
+        "metaDescription": "Calculate 2027 TikTok Shop UK seller profits after 20% standard VAT, 9% referral commissions, affiliate creator cuts, and FBT logistics. Free with zero ads.",
         "formulaOrSpecs": "Net Profit = (Gross Retail ÷ 1.20) − Landed COGS − FBT Shipping − Referral Fee (9% ex-VAT) − Affiliate Cut",
         "faqs": [
           {
@@ -722,7 +722,7 @@ export const CATEGORIES: CategoryDefinition[] = [
           }
 ],
         "relatedToolSlugs": [],
-        "badge": "2026 Verified",
+        "badge": "2027 Verified",
         "description": "Reconcile UK HMRC 20% standard VAT obligations, TikTok Shop UK 9% referral fees, affiliate cuts, and FBT shipping to model true take-home GBP seller profits."
       },
       {
@@ -806,7 +806,7 @@ export const CATEGORIES: CategoryDefinition[] = [
                 "shipping-cost-fee-calculator",
                 "product-margin-calculator"
         ],
-        "badge": "2026 Core",
+        "badge": "2027 Core",
         "description": "Model Cash on Delivery (COD) net margins, Return-to-Origin (RTO) shipping drag, and realized ROAS vs phantom ad spend."
 },
       {
@@ -860,12 +860,12 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categorySlug": "ecommerce-shopify-calculators",
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
-        "shortDescription": "Calculate 2026 US seller commissions, Fulfillment by TikTok (FBT) rates, and affiliate sample margins.",
-        "metaDescription": "Calculate 2026 TikTok Shop US seller commissions, referral rates, affiliate cuts, and net payout profit per order. Free tool with zero ads and no login.",
+        "shortDescription": "Calculate 2027 US seller commissions, Fulfillment by TikTok (FBT) rates, and affiliate sample margins.",
+        "metaDescription": "Calculate 2027 TikTok Shop US seller commissions, referral rates, affiliate cuts, and net payout profit per order. Free tool with zero ads and no login.",
         "formulaOrSpecs": "Net Payout = Gross Sale − 6.0% Referral Cut − $0.30 Transaction Cut − FBT Logistics",
         "faqs": [
           {
-            "question": "What is the official 2026 TikTok Shop US fee?",
+            "question": "What is the official 2027 TikTok Shop US fee?",
             "answer": "TikTok Shop US charges an 8.0% referral fee on most categories, up from the introductory 2%–6% tiers of 2023–2024. Select fine jewelry categories qualify for a reduced 5.0% rate."
           },
           {
@@ -893,7 +893,7 @@ export const CATEGORIES: CategoryDefinition[] = [
           "lemon-squeezy-vs-gumroad-calculator"
         ],
         "badge": "Live Tool",
-        "description": "Calculate 2026 US seller commissions, Fulfillment by TikTok (FBT) rates, and affiliate sample margins."
+        "description": "Calculate 2027 US seller commissions, Fulfillment by TikTok (FBT) rates, and affiliate sample margins."
       },
       {
         "id": "tiktok-shop-fee-calculator-uk",
@@ -904,11 +904,11 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Audit UK 9% commission, 20% VAT reconciliation, creator affiliate splits, and net margin in GBP.",
-        "metaDescription": "Calculate 2026 TikTok Shop UK seller referral fees, payment processing charges, and net profit per order. Model VAT impact instantly with zero ads or signup.",
+        "metaDescription": "Calculate 2027 TikTok Shop UK seller referral fees, payment processing charges, and net profit per order. Model VAT impact instantly with zero ads or signup.",
         "formulaOrSpecs": "Net Payout = Gross Sale − 5.0% Standard Commission (VAT Inclusive)",
         "faqs": [
           {
-            "question": "What is the standard TikTok Shop UK commission rate in 2026?",
+            "question": "What is the standard TikTok Shop UK commission rate in 2027?",
             "answer": "The standard commission rate for TikTok Shop UK and EU5 sellers is 9.0% on gross order value, with reduced 5.0% tiers for select electronics."
           },
           {
@@ -947,7 +947,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Compute listing, 6.5% transaction, payment processing, regulatory operating fees, and Offsite Ads cuts.",
-        "metaDescription": "Calculate 2026 Etsy listing fees ($0.20), transaction cuts (6.5%), payment processing (3% + $0.25), and Offsite Ads profit. Free tool with zero ads.",
+        "metaDescription": "Calculate 2027 Etsy listing fees ($0.20), transaction cuts (6.5%), payment processing (3% + $0.25), and Offsite Ads profit. Free tool with zero ads.",
         "formulaOrSpecs": "Net Payout = Gross Sale − 6.5% Transaction − (3.0% + $0.25 Payment) − $0.20 Listing Fee",
         "faqs": [
           {
@@ -1033,7 +1033,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Directly compare 5%+$0.50 Merchant of Record pricing against Gumroad 10%+$0.50 flat rates on digital products.",
-        "metaDescription": "Compare 2026 Merchant of Record fees side-by-side: Lemon Squeezy (5% + $0.50) vs Gumroad (10% + $0.50 / 30% Discover). Calculate your exact net payout difference.",
+        "metaDescription": "Compare 2027 Merchant of Record fees side-by-side: Lemon Squeezy (5% + $0.50) vs Gumroad (10% + $0.50 / 30% Discover). Calculate your exact net payout difference.",
         "formulaOrSpecs": "Lemon Squeezy (5% + $0.50 MoR) vs Gumroad (10% + $0.50 Flat Cut)",
         "faqs": [
           {
@@ -1076,11 +1076,11 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Calculate standard commercial transaction rates, fixed fees, and reverse gross fees to request from buyers.",
-        "metaDescription": "Calculate 2026 PayPal Goods & Services fees (3.49% + $0.49) free online with no login. Use reverse fee calculation to invoice clients the exact gross required to cover fees.",
+        "metaDescription": "Calculate 2027 PayPal Goods & Services fees (3.49% + $0.49) free online with no login. Use reverse fee calculation to invoice clients the exact gross required to cover fees.",
         "formulaOrSpecs": "PayPal Fee = Gross Sale × 3.49% + $0.49 Commercial Digital Checkout",
         "faqs": [
           {
-            "question": "What is PayPal's standard commercial fee in 2026?",
+            "question": "What is PayPal's standard commercial fee in 2027?",
             "answer": "PayPal charges 3.49% + $0.49 per transaction for standard US commercial checkout, invoicing, and Goods & Services payments."
           },
           {
@@ -1209,7 +1209,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "formulaOrSpecs": "Dimensional Weight = (L × W × H) ÷ 139; Billable Wt = Max(Actual Wt, DIM Wt)",
         "faqs": [
           {
-            "question": "How is dimensional weight calculated in 2026?",
+            "question": "How is dimensional weight calculated in 2027?",
             "answer": "Multiply Length × Width × Height in inches and divide by 139 for commercial accounts (or 166 for retail counters). If this dimensional weight exceeds the physical scale weight, carriers bill you for the dimensional weight."
           },
           {
@@ -1351,7 +1351,7 @@ export const CATEGORIES: CategoryDefinition[] = [
           "shipping-cost-fee-calculator",
           "product-margin-calculator"
         ],
-        "badge": "2026 Shift",
+        "badge": "2027 Shift",
         "description": "Calculate post-de minimis $800 exemption landed duties, Section 301 tariffs, postal entry fees, and China air vs US 3PL ocean economics."
       },
       {
@@ -1443,15 +1443,15 @@ export const CATEGORIES: CategoryDefinition[] = [
       },
       {
         "id": "amazon-fba-low-inventory-fee-calculator",
-        "name": "Amazon FBA 2026 Low-Inventory Fee Calculator",
+        "name": "Amazon FBA 2027 Low-Inventory Fee Calculator",
         "slug": "amazon-fba-low-inventory-fee-calculator",
         "path": "/amazon-fba-low-inventory-fee-calculator",
         "categorySlug": "ecommerce-shopify-calculators",
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
-        "shortDescription": "Calculate Amazon FBA 2026 low-inventory penalties (< 28 days of supply) and inbound placement split fees across size tiers.",
-        "metaDescription": "Calculate Amazon FBA 2026 low-inventory-level fee penalties (< 28 days of supply) and inbound placement split costs across standard and bulky size tiers.",
-        "formulaOrSpecs": "2026 Fee Drag = Low-Inventory Penalty ($0.32–$1.11) + Inbound Placement Fee ($0.00–$0.68)",
+        "shortDescription": "Calculate Amazon FBA 2027 low-inventory penalties (< 28 days of supply) and inbound placement split fees across size tiers.",
+        "metaDescription": "Calculate Amazon FBA 2027 low-inventory-level fee penalties (< 28 days of supply) and inbound placement split costs across standard and bulky size tiers.",
+        "formulaOrSpecs": "2027 Fee Drag = Low-Inventory Penalty ($0.32–$1.11) + Inbound Placement Fee ($0.00–$0.68)",
         "faqs": [
           {
             "question": "How can sellers avoid Amazon's low-inventory-level fee completely?",
@@ -1467,8 +1467,8 @@ export const CATEGORIES: CategoryDefinition[] = [
           "product-margin-calculator",
           "dropshipping-profit-calculator"
         ],
-        "badge": "Amazon 2026",
-        "description": "Calculate Amazon FBA 2026 low-inventory penalties (< 28 days of supply) and inbound placement split fees across size tiers."
+        "badge": "Amazon 2027",
+        "description": "Calculate Amazon FBA 2027 low-inventory penalties (< 28 days of supply) and inbound placement split fees across size tiers."
       },
       {
         "id": "temu-local-seller-profit-calculator",
@@ -1507,8 +1507,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categorySlug": "ecommerce-shopify-calculators",
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
-        "shortDescription": "Calculate 2026 Whatnot live stream seller fees: category commissions (8% standard, 5% tech, 4% coins), processing, and giveaway shipping drag.",
-        "metaDescription": "Calculate 2026 Whatnot live stream seller fees: category commissions (8% standard, 5% electronics, 4% coins, $1500 cap), payment processing, and giveaway shipping drag.",
+        "shortDescription": "Calculate 2027 Whatnot live stream seller fees: category commissions (8% standard, 5% tech, 4% coins), processing, and giveaway shipping drag.",
+        "metaDescription": "Calculate 2027 Whatnot live stream seller fees: category commissions (8% standard, 5% electronics, 4% coins, $1500 cap), payment processing, and giveaway shipping drag.",
         "formulaOrSpecs": "Whatnot Fee = Category Cut (8% / 5% / 4% + 1% > $1,500) + (2.9% + $0.30 Processing) + Giveaway Drag",
         "faqs": [
           {
@@ -1526,7 +1526,7 @@ export const CATEGORIES: CategoryDefinition[] = [
           "product-margin-calculator"
         ],
         "badge": "Live Stream",
-        "description": "Calculate 2026 Whatnot live stream seller fees: category commissions (8% standard, 5% tech, 4% coins), processing, and giveaway shipping drag."
+        "description": "Calculate 2027 Whatnot live stream seller fees: category commissions (8% standard, 5% tech, 4% coins), processing, and giveaway shipping drag."
       },
       {
         "id": "thermal-label-barcode-studio",
@@ -2469,7 +2469,7 @@ export const CATEGORIES: CategoryDefinition[] = [
             "answer": "No. All conversion happens directly inside your web browser using the native HTML5 Canvas encoding engine. Your files never leave your local device."
           },
           {
-            "question": "Do all web browsers support WebP in 2026?",
+            "question": "Do all web browsers support WebP in 2027?",
             "answer": "Yes. WebP is supported by virtually all modern web browsers including Google Chrome, Apple Safari (iOS & macOS), Mozilla Firefox, and Microsoft Edge (representing over 97% global market share)."
           },
           {
@@ -2578,7 +2578,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "formulaOrSpecs": "Multi-Preset Crop & Resize Engine (1:1, 4:5, 9:16, 16:9) with ZIP Archival",
         "faqs": [
           {
-            "question": "What are the best image dimensions for Instagram in 2026?",
+            "question": "What are the best image dimensions for Instagram in 2027?",
             "answer": "Instagram portraits perform best at 1080x1350 px (4:5 ratio) for feed posts, 1080x1080 px (1:1 ratio) for carousels, and 1080x1920 px (9:16 ratio) for Stories and Reels."
           },
           {
@@ -2805,7 +2805,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "formulaOrSpecs": "WCAG CR = (L1 + 0.05) ÷ (L2 + 0.05); L = 0.2126*R_lin + 0.7152*G_lin + 0.0722*B_lin",
         "faqs": [
                 {
-                        "question": "What is the European Accessibility Act (EAA) enforcement in 2025/2026?",
+                        "question": "What is the European Accessibility Act (EAA) enforcement in 2025/2027?",
                         "answer": "The European Accessibility Act requires commercial digital products, e-commerce stores, and software operating in the EU to comply with standard EN 301 549, which mandates WCAG 2.1/2.2 Level AA conformance under statutory penalty."
                 },
                 {
@@ -3201,8 +3201,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categorySlug": "social-media-utilities",
         "categoryName": "Social Media Utilities",
         "status": "live",
-        "shortDescription": "Audit YouTube Shorts viewer retention metrics against verified 2026 algorithm thresholds. Evaluates stayed-to-watch percentage and average percentage viewed.",
-        "metaDescription": "Calculate YouTube Shorts Viewed vs Swiped Away percentage, loop completion rates, and engagements per 1,000 views. Benchmark 2026 Shorts feed algorithm scores.",
+        "shortDescription": "Audit YouTube Shorts viewer retention metrics against verified 2027 algorithm thresholds. Evaluates stayed-to-watch percentage and average percentage viewed.",
+        "metaDescription": "Calculate YouTube Shorts Viewed vs Swiped Away percentage, loop completion rates, and engagements per 1,000 views. Benchmark 2027 Shorts feed algorithm scores.",
         "formulaOrSpecs": "Retention Score = (StayedToWatch% × 0.6) + (AveragePercentageViewed% × 0.4); Viral Threshold ≥ 70% Stayed, ≥ 110% APV",
         "faqs": [
           {
@@ -3214,7 +3214,7 @@ export const CATEGORIES: CategoryDefinition[] = [
                     "answer": "When viewers watch a video multiple times consecutively or re-watch segments, total duration watched exceeds total video length, producing APV metrics of 110% to 150%+."
           },
           {
-                    "question": "What is an ideal length for YouTube Shorts in 2026?",
+                    "question": "What is an ideal length for YouTube Shorts in 2027?",
                     "answer": "While YouTube supports up to 3 minutes, videos between 25 and 45 seconds that maintain intense information density achieve the highest balance of high APV and total watch time volume."
           },
           {
@@ -3227,8 +3227,8 @@ export const CATEGORIES: CategoryDefinition[] = [
           }
 ],
         "relatedToolSlugs": [],
-        "badge": "2026 Verified",
-        "description": "Audit YouTube Shorts viewer retention metrics against verified 2026 algorithm thresholds. Evaluates stayed-to-watch percentage and average percentage viewed."
+        "badge": "2027 Verified",
+        "description": "Audit YouTube Shorts viewer retention metrics against verified 2027 algorithm thresholds. Evaluates stayed-to-watch percentage and average percentage viewed."
       },
       {
         "id": "tiktok-average-views-engagement-calculator",
@@ -3251,7 +3251,7 @@ export const CATEGORIES: CategoryDefinition[] = [
                     "answer": "Auditing between 7 and 15 recent non-pinned video uploads provides a reliable statistical representation of current algorithmic standing."
           },
           {
-                    "question": "What is considered a healthy TikTok engagement rate in 2026?",
+                    "question": "What is considered a healthy TikTok engagement rate in 2027?",
                     "answer": "Across view-based calculations, an engagement rate between 4% and 8% is healthy. Accounts above 8% demonstrate high audience affinity and comments-to-views conversion."
           },
           {
@@ -3264,7 +3264,7 @@ export const CATEGORIES: CategoryDefinition[] = [
           }
 ],
         "relatedToolSlugs": [],
-        "badge": "2026 Verified",
+        "badge": "2027 Verified",
         "description": "Analyze video performance batches to separate baseline account traction from viral algorithmic spikes. Computes true median views and weighted save/share engagement."
       },
       {
@@ -3284,7 +3284,7 @@ export const CATEGORIES: CategoryDefinition[] = [
                         "answer": "TikTok updated its Creator Rewards Program to reward long-form engagement. Only original videos of 1 minute (60 seconds) or longer qualify for rewards fund payouts. Clips under 60 seconds earn $0.00 from the pool."
                 },
                 {
-                        "question": "What is the average RPM for YouTube Shorts in 2026?",
+                        "question": "What is the average RPM for YouTube Shorts in 2027?",
                         "answer": "YouTube Shorts revenue sharing pools ad revenue across the shorts feed, resulting in an effective RPM between $0.04 and $0.12 per 1,000 views in Tier 1 countries (US, UK, CA, AU)."
                 },
                 {
@@ -3322,7 +3322,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "formulaOrSpecs": "Engagement Rate % = ((Likes + Comments + Shares) ÷ Impressions or Followers) × 100",
         "faqs": [
           {
-            "question": "What is a good social media engagement rate in 2026?",
+            "question": "What is a good social media engagement rate in 2027?",
             "answer": "Across most major platforms, an engagement rate between 1.5% and 3.5% is considered healthy and average. An engagement rate between 3.5% and 6% is strong, while rates above 7% are exceptional and indicate viral reach or a highly dedicated community."
           },
           {
@@ -3356,7 +3356,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "Social Media Utilities",
         "status": "live",
         "shortDescription": "Calculate TikTok engagement rate by views, likes, comments, and shares to benchmark influencer performance.",
-        "metaDescription": "Calculate TikTok engagement rate by views or followers using verified 2026 FYP algorithms. Benchmark video performance instantly with zero ads or signup.",
+        "metaDescription": "Calculate TikTok engagement rate by views or followers using verified 2027 FYP algorithms. Benchmark video performance instantly with zero ads or signup.",
         "formulaOrSpecs": "TikTok ER % = ((Likes + Comments + Saves + Shares) ÷ Total Video Views) × 100",
         "faqs": [
           {
@@ -3507,12 +3507,12 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categorySlug": "social-media-utilities",
         "categoryName": "Social Media Utilities",
         "status": "live",
-        "shortDescription": "Test TikTok 9:16 vertical videos against exact 2026 UI overlay masks: like buttons, comments rail, and audio pills.",
-        "metaDescription": "Test TikTok 9:16 vertical videos against exact 2026 UI overlay masks. Check right-rail button clearance and bottom caption margins with zero video uploads to protect unreleased ad campaigns.",
+        "shortDescription": "Test TikTok 9:16 vertical videos against exact 2027 UI overlay masks: like buttons, comments rail, and audio pills.",
+        "metaDescription": "Test TikTok 9:16 vertical videos against exact 2027 UI overlay masks. Check right-rail button clearance and bottom caption margins with zero video uploads to protect unreleased ad campaigns.",
         "formulaOrSpecs": "1080×1920 9:16 Canvas • Top 120px, Bottom 380px, Right 140px Exclusions",
         "faqs": [
           {
-            "question": "What are the exact safe zone dimensions for TikTok in 2026?",
+            "question": "What are the exact safe zone dimensions for TikTok in 2027?",
             "answer": "TikTok videos are 1080 × 1920 px (9:16). The safe zone excludes the top 120px (navigation header), the bottom 380px (caption, username, audio title), and the right 140px (like, comment, bookmark, share buttons)."
           }
         ],
@@ -3521,8 +3521,8 @@ export const CATEGORIES: CategoryDefinition[] = [
           "social-media-image-resizer",
           "tiktok-engagement-rate-calculator"
         ],
-        "badge": "TikTok 2026 UI",
-        "description": "Check TikTok 9:16 safe zones with pixel-accurate 2026 UI overlay masks to prevent likes, comments, and captions from obscuring critical ad text."
+        "badge": "TikTok 2027 UI",
+        "description": "Check TikTok 9:16 safe zones with pixel-accurate 2027 UI overlay masks to prevent likes, comments, and captions from obscuring critical ad text."
       },
       {
         "id": "instagram-reels-safe-zone-checker",
@@ -3532,8 +3532,8 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categorySlug": "social-media-utilities",
         "categoryName": "Social Media Utilities",
         "status": "live",
-        "shortDescription": "Preview Instagram Reels and Stories 9:16 videos with 2026 UI overlays and 4:5 feed crop boundary indicators.",
-        "metaDescription": "Preview Instagram Reels and Stories 9:16 videos with exact 2026 UI overlays. Test 4:5 feed crop boundaries, audio attribution pills, and like/comment clearances with zero cloud uploads.",
+        "shortDescription": "Preview Instagram Reels and Stories 9:16 videos with 2027 UI overlays and 4:5 feed crop boundary indicators.",
+        "metaDescription": "Preview Instagram Reels and Stories 9:16 videos with exact 2027 UI overlays. Test 4:5 feed crop boundaries, audio attribution pills, and like/comment clearances with zero cloud uploads.",
         "formulaOrSpecs": "1080×1920 9:16 Canvas • 4:5 Feed Crop • Bottom 360px & Right 130px Exclusions",
         "faqs": [
           {
@@ -3546,8 +3546,8 @@ export const CATEGORIES: CategoryDefinition[] = [
           "social-media-image-resizer",
           "social-media-engagement-calculator"
         ],
-        "badge": "Reels 2026 UI",
-        "description": "Preview Instagram Reels 9:16 video safe zones with exact 2026 UI overlay masks and 4:5 feed crop guidelines."
+        "badge": "Reels 2027 UI",
+        "description": "Preview Instagram Reels 9:16 video safe zones with exact 2027 UI overlay masks and 4:5 feed crop guidelines."
       },
       {
         "id": "youtube-shorts-safe-zone-checker",
@@ -3571,7 +3571,7 @@ export const CATEGORIES: CategoryDefinition[] = [
           "youtube-engagement-calculator",
           "whisper-transcriber"
         ],
-        "badge": "Shorts 2026 UI",
+        "badge": "Shorts 2027 UI",
         "description": "Inspect YouTube Shorts 9:16 safe zones to prevent interface controls and the red Subscribe pill from covering your subtitles and logos."
       },
       {
@@ -3596,7 +3596,7 @@ export const CATEGORIES: CategoryDefinition[] = [
           "roas-calculator",
           "video-aspect-ratio-calculator"
         ],
-        "badge": "Meta Ads 2026",
+        "badge": "Meta Ads 2027",
         "description": "Test Meta 9:16 vertical video ad creatives with pixel-accurate Sponsored header overlays and bottom CTA pill clear zones."
       },
       {
@@ -3609,10 +3609,10 @@ export const CATEGORIES: CategoryDefinition[] = [
         "status": "live",
         "shortDescription": "Test vertical 9:16 videos and graphics against pixel-accurate UI safe zones for TikTok, Instagram Reels, YouTube Shorts, and Snapchat with collision detection.",
         "metaDescription": "Test vertical 9:16 videos against pixel-accurate UI safe zones for TikTok FYP, Instagram Reels & YouTube Shorts. Prevent UI collisions with zero ads or login.",
-        "formulaOrSpecs": "2026 Mobile Creator Safe Margin & UI Bounding Box Collision Specifications",
+        "formulaOrSpecs": "2027 Mobile Creator Safe Margin & UI Bounding Box Collision Specifications",
         "faqs": [
           {
-            "question": "What are the safe-zone dimensions for TikTok in-feed videos in 2026?",
+            "question": "What are the safe-zone dimensions for TikTok in-feed videos in 2027?",
             "answer": "On standard 1080x1920 (9:16) video, keep all critical text, logos, and faces at least 140px from the top (header bar), 340px from the bottom (captions, username, sound ticker), and 220px from the right edge (like, comment, bookmark, and sound rail)."
           },
           {
@@ -3936,7 +3936,7 @@ export const CATEGORIES: CategoryDefinition[] = [
             "answer": "Etiquette experts (including the Emily Post Institute) recommend tipping on the pre-tax subtotal. Sales tax is a government assessment, not a service provided by your server. However, tipping on the post-tax total is a generous gesture appreciated by service workers."
           },
           {
-            "question": "What is the standard tipping percentage in the United States in 2026?",
+            "question": "What is the standard tipping percentage in the United States in 2027?",
             "answer": "15% is considered acceptable for basic service, 18% is the standard norm, and 20% to 22% is customary for attentive, high-quality dining service."
           },
           {
@@ -4374,7 +4374,7 @@ export const CATEGORIES: CategoryDefinition[] = [
             "answer": "Math.random() uses predictable pseudo-random algorithms that can be reverse-engineered by attackers knowing recent outputs. Web Crypto API provides cryptographically secure pseudo-random number generators (CSPRNG) designed specifically for security credentials."
           },
           {
-            "question": "How long should a strong password be in 2026?",
+            "question": "How long should a strong password be in 2027?",
             "answer": "Security standards recommend a minimum of 16 characters with mixed uppercase, lowercase, numbers, and symbols for online accounts, and 20+ characters for master passwords, crypto wallets, and root server keys."
           },
           {
