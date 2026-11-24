@@ -131,6 +131,8 @@ const EtsyFeeCalculatorPage = React.lazy(() => import('./components/pages/EtsyFe
 const ShopifyFeeCalculatorPage = React.lazy(() => import('./components/pages/ShopifyFeeCalculatorPage').then(m => ({ default: m.ShopifyFeeCalculatorPage })));
 const TikTokShopUsFeePage = React.lazy(() => import('./components/pages/TikTokShopUsFeePage').then(m => ({ default: m.TikTokShopUsFeePage })));
 const TikTokShopUkVatPage = React.lazy(() => import('./components/pages/TikTokShopUkVatPage').then(m => ({ default: m.TikTokShopUkVatPage })));
+const StripeFeeCalculatorPage = React.lazy(() => import('./components/pages/StripeFeeCalculatorPage').then(m => ({ default: m.StripeFeeCalculatorPage })));
+const PaypalFeeCalculatorPage = React.lazy(() => import('./components/pages/PaypalFeeCalculatorPage').then(m => ({ default: m.PaypalFeeCalculatorPage })));
 const ProgrammaticWorkbenchPage = React.lazy(() => import('./components/pages/ProgrammaticWorkbenchPage').then(m => ({ default: m.ProgrammaticWorkbenchPage })));
 import { PROGRAMMATIC_ROUTES } from './data/programmatic-seo-matrix';
 import {
@@ -443,6 +445,8 @@ export const App: React.FC = () => {
       'eu-3-euro-low-value-parcel-duty-ioss',
       'tiktok-shop-fee-calculator-us',
       'tiktok-shop-fee-calculator-uk',
+      'stripe-fee-calculator',
+      'paypal-fee-calculator',
     ].includes(activeRoute.slug);
 
   const isEmbed = typeof window !== 'undefined' && (
@@ -967,6 +971,14 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'tiktok-shop-fee-calculator-uk' ? (
         <main className="flex-1 w-full">
           <TikTokShopUkVatPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'stripe-fee-calculator' ? (
+        <main className="flex-1 w-full">
+          <StripeFeeCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'paypal-fee-calculator' ? (
+        <main className="flex-1 w-full">
+          <PaypalFeeCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : matchedProgrammatic ? (
         <main className="flex-1 w-full">
