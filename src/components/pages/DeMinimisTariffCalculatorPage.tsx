@@ -45,7 +45,7 @@ interface HtsCommodity {
   chapter: string;
   baseHtsDuty: number;
   section301Duty: number;
-  additional2027Duty: number;
+  additional2026Duty: number;
   typicalAirFreight: number;
 }
 
@@ -56,7 +56,7 @@ const HTS_DATABASE: HtsCommodity[] = [
     chapter: 'Electronics',
     baseHtsDuty: 0.0,
     section301Duty: 7.5,
-    additional2027Duty: 12.5,
+    additional2026Duty: 12.5,
     typicalAirFreight: 7.50,
   },
   {
@@ -65,7 +65,7 @@ const HTS_DATABASE: HtsCommodity[] = [
     chapter: 'Electronics',
     baseHtsDuty: 0.0,
     section301Duty: 0.0,
-    additional2027Duty: 0.0,
+    additional2026Duty: 0.0,
     typicalAirFreight: 12.00,
   },
   {
@@ -74,7 +74,7 @@ const HTS_DATABASE: HtsCommodity[] = [
     chapter: 'Apparel',
     baseHtsDuty: 16.5,
     section301Duty: 7.5,
-    additional2027Duty: 12.5,
+    additional2026Duty: 12.5,
     typicalAirFreight: 5.50,
   },
   {
@@ -83,7 +83,7 @@ const HTS_DATABASE: HtsCommodity[] = [
     chapter: 'Apparel',
     baseHtsDuty: 16.0,
     section301Duty: 7.5,
-    additional2027Duty: 12.5,
+    additional2026Duty: 12.5,
     typicalAirFreight: 6.50,
   },
   {
@@ -92,7 +92,7 @@ const HTS_DATABASE: HtsCommodity[] = [
     chapter: 'Plastics',
     baseHtsDuty: 3.4,
     section301Duty: 25.0,
-    additional2027Duty: 12.5,
+    additional2026Duty: 12.5,
     typicalAirFreight: 8.00,
   },
   {
@@ -101,7 +101,7 @@ const HTS_DATABASE: HtsCommodity[] = [
     chapter: 'Toys & Sports',
     baseHtsDuty: 4.0,
     section301Duty: 7.5,
-    additional2027Duty: 12.5,
+    additional2026Duty: 12.5,
     typicalAirFreight: 6.00,
   },
   {
@@ -110,7 +110,7 @@ const HTS_DATABASE: HtsCommodity[] = [
     chapter: 'Footwear',
     baseHtsDuty: 20.0,
     section301Duty: 7.5,
-    additional2027Duty: 12.5,
+    additional2026Duty: 12.5,
     typicalAirFreight: 10.50,
   },
   {
@@ -119,7 +119,7 @@ const HTS_DATABASE: HtsCommodity[] = [
     chapter: 'Lighting',
     baseHtsDuty: 3.9,
     section301Duty: 25.0,
-    additional2027Duty: 12.5,
+    additional2026Duty: 12.5,
     typicalAirFreight: 9.00,
   },
 ];
@@ -259,8 +259,8 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
     return 7.5;
   });
 
-  const [additional2027TariffPercent, setAdditional2027TariffPercent] = useState<number>(() => {
-    if (initialPreset?.additional2027TariffPercent !== undefined) return initialPreset.additional2027TariffPercent;
+  const [additional2026TariffPercent, setAdditional2026TariffPercent] = useState<number>(() => {
+    if (initialPreset?.additional2026TariffPercent !== undefined) return initialPreset.additional2026TariffPercent;
     return 12.5;
   });
 
@@ -327,10 +327,10 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
     setBaseHtsDutyPercent(item.baseHtsDuty);
     if (originCountry === 'CN') {
       setSection301DutyPercent(item.section301Duty);
-      setAdditional2027TariffPercent(item.additional2027Duty);
+      setAdditional2026TariffPercent(item.additional2026Duty);
     } else {
       setSection301DutyPercent(0);
-      setAdditional2027TariffPercent(0);
+      setAdditional2026TariffPercent(0);
     }
     setAirShippingCost(item.typicalAirFreight);
     setIsHtsDropdownOpen(false);
@@ -341,14 +341,14 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
     if (country === 'CN') {
       const match = HTS_DATABASE.find((h) => h.code === selectedHtsCode);
       setSection301DutyPercent(match ? match.section301Duty : 7.5);
-      setAdditional2027TariffPercent(match ? match.additional2027Duty : 12.5);
+      setAdditional2026TariffPercent(match ? match.additional2026Duty : 12.5);
     } else if (country === 'MX') {
       setBaseHtsDutyPercent(0);
       setSection301DutyPercent(0);
-      setAdditional2027TariffPercent(0);
+      setAdditional2026TariffPercent(0);
     } else {
       setSection301DutyPercent(0);
-      setAdditional2027TariffPercent(0);
+      setAdditional2026TariffPercent(0);
       const match = HTS_DATABASE.find((h) => h.code === selectedHtsCode);
       if (match) setBaseHtsDutyPercent(match.baseHtsDuty);
     }
@@ -382,8 +382,8 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
   ]);
 
   const totalTariffRatePercent = useMemo(() => {
-    return round2(baseHtsDutyPercent + section301DutyPercent + additional2027TariffPercent);
-  }, [baseHtsDutyPercent, section301DutyPercent, additional2027TariffPercent]);
+    return round2(baseHtsDutyPercent + section301DutyPercent + additional2026TariffPercent);
+  }, [baseHtsDutyPercent, section301DutyPercent, additional2026TariffPercent]);
 
   const effectiveEntryFee = useMemo(() => {
     if (entryFeeMode === 'formal') {
@@ -404,36 +404,36 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
     return round2(factoryCogs * (totalTariffRatePercent / 100));
   }, [factoryCogs, totalTariffRatePercent]);
 
-  const post2027AirLandedCost = useMemo(() => {
+  const post2026AirLandedCost = useMemo(() => {
     return round2(factoryCogs + airShippingCost + totalTariffDollar + effectiveEntryFee + euDutyFee);
   }, [factoryCogs, airShippingCost, totalTariffDollar, effectiveEntryFee, euDutyFee]);
 
-  const pre2027DutyFreeLandedCost = useMemo(() => {
+  const pre2026DutyFreeLandedCost = useMemo(() => {
     return round2(factoryCogs + airShippingCost);
   }, [factoryCogs, airShippingCost]);
 
   const landedCostIncreaseDollar = useMemo(() => {
-    return round2(post2027AirLandedCost - pre2027DutyFreeLandedCost);
-  }, [post2027AirLandedCost, pre2027DutyFreeLandedCost]);
+    return round2(post2026AirLandedCost - pre2026DutyFreeLandedCost);
+  }, [post2026AirLandedCost, pre2026DutyFreeLandedCost]);
 
   const landedCostIncreasePercent = useMemo(() => {
-    return pre2027DutyFreeLandedCost > 0
-      ? round2((landedCostIncreaseDollar / pre2027DutyFreeLandedCost) * 100)
+    return pre2026DutyFreeLandedCost > 0
+      ? round2((landedCostIncreaseDollar / pre2026DutyFreeLandedCost) * 100)
       : 0;
-  }, [landedCostIncreaseDollar, pre2027DutyFreeLandedCost]);
+  }, [landedCostIncreaseDollar, pre2026DutyFreeLandedCost]);
 
-  const oldNetProfit = useMemo(() => round2(retailPrice - pre2027DutyFreeLandedCost), [retailPrice, pre2027DutyFreeLandedCost]);
+  const oldNetProfit = useMemo(() => round2(retailPrice - pre2026DutyFreeLandedCost), [retailPrice, pre2026DutyFreeLandedCost]);
   const oldNetMarginPercent = useMemo(() => (retailPrice > 0 ? round2((oldNetProfit / retailPrice) * 100) : 0), [oldNetProfit, retailPrice]);
 
-  const newNetProfit = useMemo(() => round2(retailPrice - post2027AirLandedCost), [retailPrice, post2027AirLandedCost]);
+  const newNetProfit = useMemo(() => round2(retailPrice - post2026AirLandedCost), [retailPrice, post2026AirLandedCost]);
   const newNetMarginPercent = useMemo(() => (retailPrice > 0 ? round2((newNetProfit / retailPrice) * 100) : 0), [newNetProfit, retailPrice]);
   const marginErosionPercent = useMemo(() => round2(oldNetMarginPercent - newNetMarginPercent), [oldNetMarginPercent, newNetMarginPercent]);
 
   const requiredRetailPrice = useMemo(() => {
     const targetMarginRatio = oldNetMarginPercent / 100;
-    if (targetMarginRatio >= 1) return post2027AirLandedCost * 2;
-    return round2(post2027AirLandedCost / (1 - targetMarginRatio));
-  }, [oldNetMarginPercent, post2027AirLandedCost]);
+    if (targetMarginRatio >= 1) return post2026AirLandedCost * 2;
+    return round2(post2026AirLandedCost / (1 - targetMarginRatio));
+  }, [oldNetMarginPercent, post2026AirLandedCost]);
 
   const requiredPriceHikeDollar = useMemo(() => {
     return round2(Math.max(0, requiredRetailPrice - retailPrice));
@@ -445,8 +445,8 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
   }, [factoryCogs, oceanFreightPerUnit, bulkCustomsDuty, domestic3plFulfillment]);
 
   const oceanSavingsPerUnit = useMemo(() => {
-    return round2(post2027AirLandedCost - bulkTotalLandedCost);
-  }, [post2027AirLandedCost, bulkTotalLandedCost]);
+    return round2(post2026AirLandedCost - bulkTotalLandedCost);
+  }, [post2026AirLandedCost, bulkTotalLandedCost]);
 
   const currentHts = HTS_DATABASE.find((h) => h.code === selectedHtsCode) || HTS_DATABASE[0];
 
@@ -471,16 +471,16 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
 
   const handleCopySummary = () => {
     const lines = [
-      `US CBP 2027 De Minimis ($800) Tariff & Landed Cost Audit`,
+      `US CBP 2026 De Minimis ($800) Tariff & Landed Cost Audit`,
       `Country of Origin: ${originCountry === 'CN' ? 'China' : originCountry === 'VN' ? 'Vietnam' : originCountry === 'MX' ? 'Mexico' : 'India'}`,
       `HTS Classification: ${selectedHtsCode} (${currentHts.name})`,
       `Factory COGS (FOB): ${formatMoney(factoryCogs, currencySymbol)}`,
       `Air Express Shipping: ${formatMoney(airShippingCost, currencySymbol)}`,
       `Total Tariff Rate: ${formatPercent(totalTariffRatePercent)} (${formatMoney(totalTariffDollar, currencySymbol)}/unit)`,
       `CBP Entry Fee: ${formatMoney(effectiveEntryFee, currencySymbol)} (${entryFeeMode})`,
-      `2027 Total Landed Cost (Air): ${formatMoney(post2027AirLandedCost, currencySymbol)}/unit`,
-      `Pre-2027 Baseline Cost: ${formatMoney(pre2027DutyFreeLandedCost, currencySymbol)}/unit (+${formatMoney(landedCostIncreaseDollar, currencySymbol)} hike)`,
-      `2027 Net Profit: ${formatMoney(newNetProfit, currencySymbol)} (${formatPercent(newNetMarginPercent)} margin)`,
+      `2026 Total Landed Cost (Air): ${formatMoney(post2026AirLandedCost, currencySymbol)}/unit`,
+      `Pre-2026 Baseline Cost: ${formatMoney(pre2026DutyFreeLandedCost, currencySymbol)}/unit (+${formatMoney(landedCostIncreaseDollar, currencySymbol)} hike)`,
+      `2026 Net Profit: ${formatMoney(newNetProfit, currencySymbol)} (${formatPercent(newNetMarginPercent)} margin)`,
       `Margin Erosion: -${formatPercent(marginErosionPercent)} margin points`,
       `Required Price Hike: +${formatMoney(requiredPriceHikeDollar, currencySymbol)} (Target MSRP: ${formatMoney(requiredRetailPrice, currencySymbol)})`,
       `Domestic 3PL Ocean Landed Cost: ${formatMoney(bulkTotalLandedCost, currencySymbol)}/unit`,
@@ -500,14 +500,14 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
       ['Air Express Shipping', airShippingCost.toFixed(2), `${currencySymbol} Direct parcel air freight`],
       ['Base HTS Duty', `${baseHtsDutyPercent.toFixed(1)}%`, 'Category MFN rate'],
       ['Section 301 Duty', `${section301DutyPercent.toFixed(1)}%`, 'China trade remedy tariff'],
-      ['2027 New Tariff Layer', `${additional2027TariffPercent.toFixed(1)}%`, 'Executive trade adjustment'],
+      ['2026 New Tariff Layer', `${additional2026TariffPercent.toFixed(1)}%`, 'Executive trade adjustment'],
       ['Total Tariff Stack', `${totalTariffRatePercent.toFixed(1)}%`, `${currencySymbol}${totalTariffDollar.toFixed(2)} total duties`],
       ['CBP Entry Clearance Fee', effectiveEntryFee.toFixed(2), entryFeeMode === 'informal' ? 'Postal per parcel' : 'Commercial MPF'],
-      ['2027 Landed Cost (Air)', post2027AirLandedCost.toFixed(2), `${currencySymbol}/unit total`],
-      ['Pre-2027 Baseline Cost', pre2027DutyFreeLandedCost.toFixed(2), 'Section 321 duty-free'],
+      ['2026 Landed Cost (Air)', post2026AirLandedCost.toFixed(2), `${currencySymbol}/unit total`],
+      ['Pre-2026 Baseline Cost', pre2026DutyFreeLandedCost.toFixed(2), 'Section 321 duty-free'],
       ['Cost Jump', `+${landedCostIncreaseDollar.toFixed(2)}`, `+${landedCostIncreasePercent.toFixed(1)}%`],
-      ['2027 Net Profit', newNetProfit.toFixed(2), `${currencySymbol} per order`],
-      ['2027 Net Margin', `${newNetMarginPercent.toFixed(1)}%`, 'Post-tariff net margin'],
+      ['2026 Net Profit', newNetProfit.toFixed(2), `${currencySymbol} per order`],
+      ['2026 Net Margin', `${newNetMarginPercent.toFixed(1)}%`, 'Post-tariff net margin'],
       ['Margin Erosion', `-${marginErosionPercent.toFixed(1)}%`, 'Erosion from duty-free baseline'],
       ['Required Price Hike', `+${requiredPriceHikeDollar.toFixed(2)}`, `Target MSRP: ${currencySymbol}${requiredRetailPrice.toFixed(2)}`],
       ['Bulk 3PL Ocean Landed Cost', bulkTotalLandedCost.toFixed(2), `${currencySymbol} consolidated ocean container`],
@@ -526,9 +526,9 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
   const stickyHud = showStickyHud ? (
     <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[540px] bg-[#110E1B]/95 text-white backdrop-blur-md px-5 py-3 rounded-[16px] shadow-[0_12px_36px_rgba(0,0,0,0.35)] border border-white/10 flex items-center justify-between">
       <div>
-        <span className="block text-[11px] text-[#A29DB8] font-medium">2027 Landed Cost ({originCountry})</span>
+        <span className="block text-[11px] text-[#A29DB8] font-medium">2026 Landed Cost ({originCountry})</span>
         <div className="text-[17px] sm:text-[19px] font-bold text-white tabular-nums">
-          {formatMoney(post2027AirLandedCost, currencySymbol)}
+          {formatMoney(post2026AirLandedCost, currencySymbol)}
           <span className="text-[12px] font-medium text-[#A29DB8] ml-1">/unit</span>
         </div>
       </div>
@@ -553,7 +553,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
       route={route}
       title={route.h1}
       currencySymbol={currencySymbol}
-      badgeText="2027 Customs Compliance"
+      badgeText="2026 Customs Compliance"
       showModeToggle={false}
       onReset={handleReset}
       onShare={handleCopyShareUrl}
@@ -572,7 +572,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
       }
       guideSection={
         <GuideAccordion
-          title="2027 De Minimis Suspension & US Tariff Compliance Guide"
+          title="2026 De Minimis Suspension & US Tariff Compliance Guide"
           takeaways={DE_MINIMIS_TAKEAWAYS}
         >
           <div className="space-y-6 text-[13px] sm:text-[14px] text-[#3B374D] leading-relaxed text-left">
@@ -607,10 +607,10 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
 
             <section>
               <h2 className="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-2">
-                EU July 2027 Customs Reform on Low-Value Parcels (&lt;€150)
+                EU July 2026 Customs Reform on Low-Value Parcels (&lt;€150)
               </h2>
               <p>
-                European Union customs authorities have enacted a parallel reform targeting low-value consumer imports. Starting in 2027, the historic €150 duty-free threshold is replaced by a flat €3.00 duty fee per tariff subheading plus destination member-state VAT (19%–27%) collected via the Import One-Stop Shop (IOSS). Sellers shipping directly to European customers must collect and remit VAT at checkout to prevent courier clearance delays.
+                European Union customs authorities have enacted a parallel reform targeting low-value consumer imports. Starting in 2026, the historic €150 duty-free threshold is replaced by a flat €3.00 duty fee per tariff subheading plus destination member-state VAT (19%–27%) collected via the Import One-Stop Shop (IOSS). Sellers shipping directly to European customers must collect and remit VAT at checkout to prevent courier clearance delays.
               </p>
             </section>
           </div>
@@ -629,7 +629,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                 <div className="lg:hidden rounded-[16px] bg-gradient-to-b from-[#6929EC] to-[#4F14C7] p-4 text-white shadow-[0_10px_24px_-6px_rgba(105,41,236,0.35)] mb-5">
                   <div className="pb-2 border-b border-white/20 flex items-center justify-between">
                     <span className="text-[12.5px] text-white/90 font-medium">
-                      2027 Landed Cost ({originCountry})
+                      2026 Landed Cost ({originCountry})
                     </span>
                     <span className="text-[11.5px] text-white/90 font-bold tabular-nums">
                       +{formatCurrency(landedCostIncreaseDollar, currencySymbol)} (+{formatPercent(landedCostIncreasePercent)})
@@ -638,7 +638,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
 
                   <div className="flex items-baseline justify-between gap-2 mt-2">
                     <div className="font-display text-[28px] sm:text-[32px] font-bold text-white tabular-nums tracking-tight">
-                      <OdometerNumber value={formatMoney(post2027AirLandedCost, currencySymbol)} />
+                      <OdometerNumber value={formatMoney(post2026AirLandedCost, currencySymbol)} />
                       <span className="text-[16px] font-medium text-white/80">/unit</span>
                     </div>
                     <div className="text-[12px] font-medium text-white/80 tabular-nums">
@@ -703,7 +703,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                       Status:{' '}
                       <strong className="text-[#110E1B] font-bold">
                         {originCountry === 'CN'
-                          ? 'Section 301 + 2027 Tariffs Applied'
+                          ? 'Section 301 + 2026 Tariffs Applied'
                           : originCountry === 'MX'
                           ? 'USMCA 100% Duty-Free Origin'
                           : 'Standard MFN Classification'}
@@ -913,13 +913,13 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                         />
                       </div>
                       <div>
-                        <label htmlFor="new-2027-rate" className="block text-[11px] font-medium text-[#5E5B70] mb-1 truncate">
-                          2027 Layer (%)
+                        <label htmlFor="new-2026-rate" className="block text-[11px] font-medium text-[#5E5B70] mb-1 truncate">
+                          2026 Layer (%)
                         </label>
                         <NumericInput
-                          id="new-2027-rate"
-                          value={additional2027TariffPercent}
-                          onChange={setAdditional2027TariffPercent}
+                          id="new-2026-rate"
+                          value={additional2026TariffPercent}
+                          onChange={setAdditional2026TariffPercent}
                           step={0.5}
                           className="w-full h-[36px] rounded-[8px] bg-[#F8F7FA] border border-[#DCD8EC] px-2.5 text-[13px] font-semibold text-[#110E1B] tabular-nums focus:border-[#6929EC] outline-none"
                         />
@@ -961,7 +961,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                           onChange={(e) => setEnableEuCustomsReform(e.target.checked)}
                           className="rounded border-[#DCD8EC] text-[#6929EC] focus:ring-[#6929EC]"
                         />
-                        <span className="font-semibold text-[#110E1B]">EU July 2027 Reform (€3 + IOSS VAT)</span>
+                        <span className="font-semibold text-[#110E1B]">EU July 2026 Reform (€3 + IOSS VAT)</span>
                       </label>
                       {enableEuCustomsReform && (
                         <div className="flex items-center gap-1.5">
@@ -984,7 +984,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
               {/* Bottom Quick Reference */}
               <div className="mt-5 pt-3 border-t border-[#DCD8EC] flex items-center justify-between text-[11.5px] text-[#5E5B70]">
                 <span>19 U.S.C. § 1321 Compliance</span>
-                <span className="font-semibold text-[#6929EC]">2027 Customs Valuation Model</span>
+                <span className="font-semibold text-[#6929EC]">2026 Customs Valuation Model</span>
               </div>
             </div>
 
@@ -996,7 +996,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                   <div className="flex items-center gap-2">
                     <Plane className="w-4 h-4 text-white shrink-0" />
                     <span className="text-[13px] font-semibold text-white/90">
-                      2027 Landed Cost Audit ({originCountry})
+                      2026 Landed Cost Audit ({originCountry})
                     </span>
                   </div>
                   <button
@@ -1016,7 +1016,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                   </span>
                   <div className="flex items-baseline gap-2 mt-1 flex-wrap">
                     <div className="font-display text-[40px] sm:text-[48px] font-bold text-white tabular-nums tracking-tight leading-none">
-                      <OdometerNumber value={formatMoney(post2027AirLandedCost, currencySymbol)} />
+                      <OdometerNumber value={formatMoney(post2026AirLandedCost, currencySymbol)} />
                     </div>
                     <span className="text-[17px] font-medium text-white/80">/unit</span>
                   </div>
@@ -1025,7 +1025,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                       +{formatCurrency(landedCostIncreaseDollar, currencySymbol)} (+{formatPercent(landedCostIncreasePercent)})
                     </span>
                     <span className="text-white/60">•</span>
-                    <span>Pre-2027 baseline was {formatCurrency(pre2027DutyFreeLandedCost, currencySymbol)}</span>
+                    <span>Pre-2026 baseline was {formatCurrency(pre2026DutyFreeLandedCost, currencySymbol)}</span>
                   </div>
                 </div>
 
@@ -1052,7 +1052,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                   </div>
 
                   <div>
-                    <span className="block text-[11px] text-white/70 font-medium">2027 Net Profit</span>
+                    <span className="block text-[11px] text-white/70 font-medium">2026 Net Profit</span>
                     <div className="text-[18px] sm:text-[19px] font-bold text-white tabular-nums mt-0.5">
                       {formatCurrency(newNetProfit, currencySymbol)}
                     </div>
@@ -1100,7 +1100,7 @@ export const DeMinimisTariffCalculatorPage: React.FC<DeMinimisTariffCalculatorPa
                     <span className="text-white/80 font-medium">Direct Air vs US 3PL Ocean</span>
                     <div className="flex items-center gap-2 sm:text-right">
                       <span className="font-bold text-white tabular-nums">
-                        {formatCurrency(post2027AirLandedCost, currencySymbol)} vs {formatCurrency(bulkTotalLandedCost, currencySymbol)}
+                        {formatCurrency(post2026AirLandedCost, currencySymbol)} vs {formatCurrency(bulkTotalLandedCost, currencySymbol)}
                       </span>
                       <span className="text-white/80 font-medium">
                         {oceanSavingsPerUnit > 0

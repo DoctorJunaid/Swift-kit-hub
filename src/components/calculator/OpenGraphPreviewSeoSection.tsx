@@ -14,7 +14,7 @@ export const OpenGraphPreviewSeoSection: React.FC = () => {
         <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200">
           <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-            Best Practices for 2027
+            Best Practices for 2026
           </h3>
           <ul className="space-y-3">
             <li className="flex items-start gap-2.5">

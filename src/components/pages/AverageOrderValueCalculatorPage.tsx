@@ -820,7 +820,7 @@ Generated via SwiftKitHub: https://swiftkithub.com${route.path}`;
 
             {/* Technical Guide Accordion */}
             <GuideAccordion
-              title="The 2027 Average Order Value (AOV) & Cart Architecture Masterclass"
+              title="The 2026 Average Order Value (AOV) & Cart Architecture Masterclass"
               takeaways={AOV_TAKEAWAYS}
             >
               <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed">

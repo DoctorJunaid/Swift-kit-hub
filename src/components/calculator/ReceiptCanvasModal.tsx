@@ -136,7 +136,7 @@ export const ReceiptCanvasModal: React.FC<ReceiptCanvasModalProps> = ({
 
     ctx.fillStyle = '#64748B';
     ctx.font = '13px "JetBrains Mono", monospace';
-    ctx.fillText(`SCHEDULE: 2027 OFFICIAL PUBLISHED TERMS • 1 UNIT SALE`, 56, 172);
+    ctx.fillText(`SCHEDULE: 2026 OFFICIAL PUBLISHED TERMS • 1 UNIT SALE`, 56, 172);
 
     // 5. Perforated Header Divider
     ctx.strokeStyle = '#334155';

@@ -775,7 +775,7 @@ export const AdBudgetConversionForecastPage: React.FC<AdBudgetConversionForecast
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
         <GuideAccordion
-          title="The 2027 Paid Media Budgeting & Funnel Conversion Guide"
+          title="The 2026 Paid Media Budgeting & Funnel Conversion Guide"
           takeaways={AD_BUDGET_TAKEAWAYS}
         >
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed text-left">

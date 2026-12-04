@@ -253,7 +253,7 @@ export const SocialMediaEngagementPage: React.FC<SocialMediaEngagementPageProps>
       <div className="p-6 rounded-[24px] bg-white border border-[var(--line)] shadow-card space-y-4">
         <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
           <span className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
-            2027 Influencer Benchmark Tier
+            2026 Influencer Benchmark Tier
           </span>
           <span className={`px-2.5 py-0.5 rounded-md font-mono text-xs font-bold border ${metrics.gradeBadge}`}>
             {metrics.grade}

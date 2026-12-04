@@ -154,7 +154,7 @@ export const BulkHeicAvifConverterPage: React.FC<BulkHeicAvifConverterPageProps>
 
     canvas.toBlob((blob) => {
       if (!blob) return;
-      const file1 = new File([blob], 'IMG_2027_iPhone_Photo_01.heic', { type: 'image/heic' });
+      const file1 = new File([blob], 'IMG_2026_iPhone_Photo_01.heic', { type: 'image/heic' });
       const file2 = new File([blob], 'Product_Banner_Modern.avif', { type: 'image/avif' });
       const file3 = new File([blob], 'iCloud_Vacation_Capture_03.heic', { type: 'image/heic' });
 

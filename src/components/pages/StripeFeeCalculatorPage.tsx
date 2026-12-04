@@ -354,13 +354,13 @@ export const StripeFeeCalculatorPage: React.FC<StripeFeeCalculatorPageProps> = (
     if (typeof window === 'undefined') return;
     const text =
       calcMode === 'standard'
-        ? `Stripe Payout Breakdown (2027):
+        ? `Stripe Payout Breakdown (2026):
 Gross Charge: ${formatCurrency(standardResults.gross, currencySymbol)}
 Stripe Processing Fee (${totalPercentageRate.toFixed(2)}% + $${totalFixedFee.toFixed(2)}): -${formatCurrency(standardResults.stripeTotalFee, currencySymbol)}
 ${standardResults.instantPayoutFee > 0 ? `Instant Payout Fee (1.5%): -${formatCurrency(standardResults.instantPayoutFee, currencySymbol)}\n` : ''}Net Bank Deposit: ${formatCurrency(standardResults.netCashDeposit, currencySymbol)}
 Effective Fee Cut: ${standardResults.effectiveFeePercent.toFixed(2)}%
 Calculated via SwiftKitHub: ${window.location.href}`
-        : `Stripe Reverse Invoice Breakdown (2027):
+        : `Stripe Reverse Invoice Breakdown (2026):
 Target Net Bank Deposit: ${formatCurrency(reverseResults.targetNet, currencySymbol)}
 Amount to Bill Client: ${formatCurrency(reverseResults.requiredGross, currencySymbol)}
 Total Stripe Fees Deducted: -${formatCurrency(reverseResults.feeDeducted, currencySymbol)}
@@ -432,7 +432,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
     <ToolPageTemplate
       route={route}
       currencySymbol={currencySymbol}
-      badgeText="Stripe 2027 Fee Engine"
+      badgeText="Stripe 2026 Fee Engine"
       onReset={handleReset}
       onShare={handleCopyLink}
       copiedLink={copiedLink}
@@ -488,7 +488,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
             </div>
 
             <div className="text-[12px] text-[#5E5B70]">
-              Official 2027 US Rate: <strong className="text-[#110E1B]">2.9% + $0.30</strong> domestic checkout
+              Official 2026 US Rate: <strong className="text-[#110E1B]">2.9% + $0.30</strong> domestic checkout
             </div>
           </div>
 

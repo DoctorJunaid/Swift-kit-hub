@@ -359,7 +359,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
 
   const handleCopySummary = () => {
     const lines = [
-      `Amazon FBA 2027 Fee & Inventory Audit (${PRESETS.find((p) => p.id === activePresetId)?.name || 'Custom'})`,
+      `Amazon FBA 2026 Fee & Inventory Audit (${PRESETS.find((p) => p.id === activePresetId)?.name || 'Custom'})`,
       `Monthly Order Volume: ${monthlyUnitsSold.toLocaleString()} units`,
       `Size Tier: ${SIZE_TIERS.find((t) => t.id === sizeTier)?.label || sizeTier}`,
       `Days of Supply Ratio: ${SUPPLY_BRACKETS.find((b) => b.id === daysOfSupplyBracket)?.label || daysOfSupplyBracket}`,
@@ -368,7 +368,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
       `Inbound Placement Surcharge: ${formatMoney(outputs.inboundPlacementFeePerUnit, currencySymbol)}/unit (${formatMoney(outputs.monthlyInboundPlacementCost, currencySymbol)}/mo)`,
       `Base FBA Pick & Pack Fee: ${formatMoney(standardFbaFee, currencySymbol)}/unit`,
       `Total Landed FBA Cost: ${formatMoney(outputs.totalFbaFeesPerUnit, currencySymbol)}/unit`,
-      `Combined 2027 Fee Surcharge: ${formatMoney(outputs.totalMonthly2026FeeDrag, currencySymbol)}/mo (${formatMoney(outputs.annualFeeDrag, currencySymbol)}/yr)`,
+      `Combined 2026 Fee Surcharge: ${formatMoney(outputs.totalMonthly2026FeeDrag, currencySymbol)}/mo (${formatMoney(outputs.annualFeeDrag, currencySymbol)}/yr)`,
       `Gross Margin Erosion: ${formatPercent(outputs.marginErosionPercent)}`,
       `Safety Reorder Target: ${outputs.reorderTargetUnitsToExempt} units (35-day safety buffer)`,
       `Exemption Status: ${outputs.isPenaltyExempt ? '100% Exempt ($0.00)' : 'Active Surcharge Drag'}`,
@@ -390,7 +390,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
       ['Inbound Placement Strategy', INBOUND_STRATEGIES.find((s) => s.id === inboundStrategy)?.label || inboundStrategy, 'Fulfillment network split'],
       ['Low-Inventory Surcharge', outputs.lowInventoryFeePerUnit.toFixed(2), `${currencySymbol}/unit penalty`],
       ['Inbound Placement Surcharge', outputs.inboundPlacementFeePerUnit.toFixed(2), `${currencySymbol}/unit fee`],
-      ['Total 2027 Surcharges (Per Unit)', outputs.totalNew2026FeesPerUnit.toFixed(2), `${currencySymbol}/unit combined`],
+      ['Total 2026 Surcharges (Per Unit)', outputs.totalNew2026FeesPerUnit.toFixed(2), `${currencySymbol}/unit combined`],
       ['Standard FBA Pick & Pack Fee', standardFbaFee.toFixed(2), `${currencySymbol}/unit base fee`],
       ['Total Landed FBA Fee Per Unit', outputs.totalFbaFeesPerUnit.toFixed(2), `${currencySymbol}/unit total`],
       ['Monthly Avoidable Fee Drag', outputs.totalMonthly2026FeeDrag.toFixed(2), `${currencySymbol}/month`],
@@ -452,7 +452,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
     >
       <div className="flex items-center justify-between gap-3 max-w-[1400px] mx-auto">
         <div>
-          <div className="text-[11px] text-white/70 font-medium">2027 Fee Surcharge Drag</div>
+          <div className="text-[11px] text-white/70 font-medium">2026 Fee Surcharge Drag</div>
           <div className="flex items-baseline gap-2">
             <span className="text-[16px] font-bold font-display text-white tabular-nums">
               {formatMoney(outputs.totalMonthly2026FeeDrag, currencySymbol)}/mo
@@ -488,7 +488,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
       route={route}
       title={route.h1}
       currencySymbol={currencySymbol}
-      badgeText="2027 Amazon Fee Audit"
+      badgeText="2026 Amazon Fee Audit"
       showModeToggle={false}
       onReset={handleReset}
       onShare={handleCopyShareUrl}
@@ -507,7 +507,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
       }
       guideSection={
         <GuideAccordion
-          title="Amazon FBA 2027 Low-Inventory Fee & Inbound Placement Guide"
+          title="Amazon FBA 2026 Low-Inventory Fee & Inbound Placement Guide"
           takeaways={AMAZON_FBA_TAKEAWAYS}
         >
           <div className="space-y-6 text-[13px] sm:text-[14px] text-[#3B374D] leading-relaxed text-left">
@@ -845,7 +845,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
 
               {/* Bottom Quick Reference */}
               <div className="mt-6 pt-4 border-t border-[#DCD8EC] flex items-center justify-between text-[11.5px] text-[#5E5B70]">
-                <span>Amazon FBA 2027 Fulfillment Schedule</span>
+                <span>Amazon FBA 2026 Fulfillment Schedule</span>
                 <span className="font-semibold text-[#6929EC]">28-day supply buffer model</span>
               </div>
             </div>
@@ -856,7 +856,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                 {/* Cockpit Top Bar */}
                 <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/20">
                   <span className="text-[13px] font-semibold text-white/90">
-                    2027 Amazon Fee Drag &amp; Surcharge Audit
+                    2026 Amazon Fee Drag &amp; Surcharge Audit
                   </span>
 
                   {/* Monthly vs Unit Toggle */}
@@ -1153,7 +1153,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#DCD8EC]">
             <div>
               <h2 className="text-[17px] sm:text-[18px] font-bold text-[#110E1B] tracking-tight">
-                2027 Amazon Fee Schedules &amp; Inbound Architecture
+                2026 Amazon Fee Schedules &amp; Inbound Architecture
               </h2>
               <p className="text-[12.5px] text-[#5E5B70] mt-0.5">
                 Technical rate tables, buffer inventory modeling, and AWD waiver compliance.

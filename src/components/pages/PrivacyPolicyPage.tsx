@@ -25,7 +25,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyProps> = ({ route, currencySymbo
             Privacy Policy &amp; Cookie Disclosures
           </h2>
           <p className="text-[#86829A] text-xs">
-            Effective Date: October 21, 2027 • Compliant with Google AdSense, GDPR, and CCPA
+            Effective Date: Dec 4, 2026 • Compliant with Google AdSense, GDPR, and CCPA
           </p>
         </div>
 

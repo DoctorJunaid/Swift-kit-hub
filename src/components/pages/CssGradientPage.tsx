@@ -31,7 +31,7 @@ const PRESETS = [
     type: 'linear' as const,
     angle: 90,
     stops: [
-      { id: '1', color: '#0F2027', position: 0 },
+      { id: '1', color: '#0F2026', position: 0 },
       { id: '2', color: '#203A43', position: 50 },
       { id: '3', color: '#2C5364', position: 100 },
     ],

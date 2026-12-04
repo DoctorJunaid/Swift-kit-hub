@@ -213,7 +213,7 @@ export const EmbedModal: React.FC<EmbedModalProps> = ({
           <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-900 text-xs">
             <Globe className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <div className="leading-relaxed">
-              <strong>Free Forever License:</strong> You may embed this interactive calculator on commercial and non-commercial websites without fee. The lightweight <code>Powered by SwiftKitHub</code> attribution link helps support free updates and current 2027 fee schedule tables.
+              <strong>Free Forever License:</strong> You may embed this interactive calculator on commercial and non-commercial websites without fee. The lightweight <code>Powered by SwiftKitHub</code> attribution link helps support free updates and current 2026 fee schedule tables.
             </div>
           </div>
         </div>

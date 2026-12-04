@@ -840,7 +840,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
         <div className="space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
             <div>
-              <h3 className="font-display font-bold text-base text-[var(--ink)]">2027 Paid Advertising Platform Benchmarks</h3>
+              <h3 className="font-display font-bold text-base text-[var(--ink)]">2026 Paid Advertising Platform Benchmarks</h3>
               <p className="text-xs text-[var(--ink-2)]">Compare your active campaign metrics against industry averages across major ad networks.</p>
             </div>
             <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-3)] shrink-0">
@@ -1096,7 +1096,7 @@ export const CpmCpcCtrCalculatorPage: React.FC<CpmCpcCtrCalculatorPageProps> = (
       recommendedRail={<RecommendedToolsRail currentSlug={route.slug} />}
       guideSection={
         <GuideAccordion
-          title="The 2027 Media Buying Funnel Guide: CPM, CPC, CTR & CPA Diagnostics"
+          title="The 2026 Media Buying Funnel Guide: CPM, CPC, CTR & CPA Diagnostics"
           takeaways={CPM_CPC_CTR_TAKEAWAYS}
         >
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed">

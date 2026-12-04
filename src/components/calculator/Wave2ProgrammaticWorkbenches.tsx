@@ -601,7 +601,7 @@ export const CreatorMetricsWorkbench: React.FC<{
 
         <div className="lg:col-span-6 bg-stone-50/70 p-6 rounded-[24px] border border-stone-200/80 space-y-3 text-xs">
           <h3 className="text-sm font-bold text-stone-900 border-b border-stone-200/60 pb-2">
-            2027 Algorithmic Evaluation
+            2026 Algorithmic Evaluation
           </h3>
           {isShorts ? (
             <div className="space-y-2">

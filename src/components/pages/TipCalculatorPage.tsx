@@ -609,7 +609,7 @@ export const TipCalculatorPage: React.FC<TipCalculatorPageProps> = ({
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
         <GuideAccordion
-          title="The 2027 Dining Gratuity & Bill Splitting Guide"
+          title="The 2026 Dining Gratuity & Bill Splitting Guide"
           takeaways={TIP_CALCULATOR_TAKEAWAYS}
         >
           <div className="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-left">

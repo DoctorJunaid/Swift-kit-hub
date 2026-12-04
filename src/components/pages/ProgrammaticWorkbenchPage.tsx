@@ -50,7 +50,7 @@ function toRouteDefinition(config: ProgrammaticRouteConfig): RouteDefinition {
     h1: config.h1,
     subtitle: config.subtitle,
     targetKeyword: config.title.split('|')[0].trim(),
-    badge: '100% Client-Side Workbench • 2027 Industry Formulas • Instant Results',
+    badge: '100% Client-Side Workbench • 2026 Industry Formulas • Instant Results',
     category: config.categorySlug,
     faqs: config.faqs,
   };
@@ -782,7 +782,7 @@ export const ProgrammaticWorkbenchPage: React.FC<ProgrammaticWorkbenchPageProps>
           </section>
         )}
 
-        {/* Part 6: 2027 Industry Benchmarks & Reference Table */}
+        {/* Part 6: 2026 Industry Benchmarks & Reference Table */}
         {routeConfig.benchmarkTable && (
           <section className="bg-white rounded-[20px] p-5 sm:p-7 border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] text-left">
             <h2 className="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-1">

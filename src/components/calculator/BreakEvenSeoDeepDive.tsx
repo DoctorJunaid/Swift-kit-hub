@@ -251,7 +251,7 @@ export const BreakEvenSeoDeepDive: React.FC<BreakEvenSeoDeepDiveProps> = ({
         <div>
           {/* Plain, clean badge without colorful pill styling */}
           <div className="inline-block px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-medium text-slate-300 mb-4">
-            2027 E-Commerce Unit Economics Standard
+            2026 E-Commerce Unit Economics Standard
           </div>
 
           {/* Solid White Headline */}

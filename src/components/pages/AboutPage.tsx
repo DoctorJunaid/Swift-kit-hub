@@ -14,42 +14,42 @@ const SOURCE_REGISTRY = [
     path: '/us-cbp-de-minimis-800-suspension-calculator',
     name: 'U.S. Customs E-Commerce Guidance',
     url: 'https://www.cbp.gov/trade/basic-import-export/e-commerce',
-    date: 'Nov 19, 2027',
+    date: 'Dec 4, 2026',
   },
   {
     schedule: 'EU IOSS & Low-Value Parcel Duty',
     path: '/eu-3-euro-low-value-parcel-duty-ioss',
     name: 'European Commission IOSS Portal',
     url: 'https://vat-one-stop-shop.ec.europa.eu/',
-    date: 'Nov 19, 2027',
+    date: 'Dec 4, 2026',
   },
   {
     schedule: 'Etsy Seller Fees & Payments',
     path: '/etsy-fee-calculator',
     name: 'Etsy Legal — Fees & Payments Policy',
     url: 'https://www.etsy.com/legal/fees/',
-    date: 'Nov 19, 2027',
+    date: 'Dec 4, 2026',
   },
   {
     schedule: 'Shopify Subscription & Gateways',
     path: '/shopify-fee-calculator',
     name: 'Shopify Official Pricing Schedule',
     url: 'https://www.shopify.com/pricing',
-    date: 'Nov 19, 2027',
+    date: 'Dec 4, 2026',
   },
   {
     schedule: 'TikTok Shop US & UK Seller Centers',
     path: '/tiktok-shop-fee-calculator-us',
     name: 'TikTok Shop US Seller Center',
     url: 'https://seller-us.tiktok.com/',
-    date: 'Nov 19, 2027',
+    date: 'Dec 4, 2026',
   },
   {
     schedule: 'Stripe & PayPal Merchant Fees',
     path: '/stripe-fee-calculator',
     name: 'Stripe Official Pricing',
     url: 'https://stripe.com/pricing',
-    date: 'Nov 19, 2027',
+    date: 'Dec 4, 2026',
   },
 ];
 
@@ -117,10 +117,10 @@ export const AboutPage: React.FC<AboutProps> = ({ route }) => {
           </p>
         </section>
 
-        {/* 2027 Primary Documentation & Source Registry */}
+        {/* 2026 Primary Documentation & Source Registry */}
         <section className="space-y-3 pt-6 border-t border-[#110E1B]/[0.06]">
           <h2 className="text-lg font-display font-medium text-[#110E1B]">
-            2027 Primary Documentation &amp; Source Registry
+            2026 Primary Documentation &amp; Source Registry
           </h2>
           <p className="text-xs text-[#86829A]">
             Official regulatory, customs, and platform fee policies referenced by SwiftKitHub calculators:

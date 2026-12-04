@@ -829,7 +829,7 @@ export const TikTokAdsPerformanceCalculatorPage: React.FC<TikTokAdsPerformanceCa
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
         <GuideAccordion
-          title="The 2027 TikTok Ads Performance & Creative Hook Rate Guide"
+          title="The 2026 TikTok Ads Performance & Creative Hook Rate Guide"
           takeaways={TIKTOK_ADS_TAKEAWAYS}
         >
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed text-left">

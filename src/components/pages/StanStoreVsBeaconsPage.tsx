@@ -464,7 +464,7 @@ export const StanStoreVsBeaconsPage: React.FC<StanStoreVsBeaconsPageProps> = ({
       stickyHud={stickyHud}
       guideSection={
         <GuideAccordion
-          title="Stan Store vs. Beacons: Complete 2027 Creator Pricing & Crossover Guide"
+          title="Stan Store vs. Beacons: Complete 2026 Creator Pricing & Crossover Guide"
           takeaways={STAN_BEACONS_TAKEAWAYS}
         />
       }

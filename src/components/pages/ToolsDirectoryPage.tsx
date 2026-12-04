@@ -159,7 +159,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
     },
     {
       q: 'How often are marketplace fee rates and platform commission schedules updated?',
-      a: 'Our team continuously monitors official merchant terms, payment provider schedules, and developer guidelines across TikTok Shop, Shopify Payments, Etsy, Stripe, PayPal, and Lemon Squeezy. Default presets reflect documented 2027 rates and remain fully editable for custom negotiated contract tiers.',
+      a: 'Our team continuously monitors official merchant terms, payment provider schedules, and developer guidelines across TikTok Shop, Shopify Payments, Etsy, Stripe, PayPal, and Lemon Squeezy. Default presets reflect documented 2026 rates and remain fully editable for custom negotiated contract tiers.',
     },
     {
       q: 'Are all tools in this directory completely free with no usage limits?',
@@ -244,7 +244,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-2)]">
             <span>100% CLIENT-SIDE</span>
             <span>0 KB SERVER LOGS</span>
-            <span>2027 AUDITED SCHEDULES</span>
+            <span>2026 AUDITED SCHEDULES</span>
             <span>{totalCount} TOOLS TOTAL</span>
           </div>
 
@@ -292,7 +292,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
               </span>
               <div className="mt-2 flex items-baseline justify-between">
                 <span className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight">
-                  2027 Live
+                  2026 Live
                 </span>
               </div>
               <p className="text-[11px] text-[var(--ink-2)] mt-1">TikTok, Shopify, Etsy & Stripe</p>
@@ -712,7 +712,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                     Model Unit Economics
                   </h3>
                   <p className="text-xs text-[var(--ink-2)] leading-relaxed">
-                    Load pre-audited 2027 platform take-rates or enter custom landed COGS and ad CPA targets.
+                    Load pre-audited 2026 platform take-rates or enter custom landed COGS and ad CPA targets.
                   </p>
                 </div>
               </div>
@@ -799,7 +799,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 
                 <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
                   <span className="text-white/70">Platform Fee Presets</span>
-                  <span className="text-[#FFC21A] font-bold text-right">2027 Merchant Terms</span>
+                  <span className="text-[#FFC21A] font-bold text-right">2026 Merchant Terms</span>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-2">
@@ -832,7 +832,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                 Frequently Asked <span className="font-serif italic font-normal">Questions.</span>
               </h2>
               <p className="text-sm sm:text-base text-[var(--ink-2)] leading-relaxed mb-6">
-                Everything you need to know about our client-side sandboxing, 2027 marketplace take-rates, and shareable scenario permalinks across all 74 tools.
+                Everything you need to know about our client-side sandboxing, 2026 marketplace take-rates, and shareable scenario permalinks across all 74 tools.
               </p>
               <a
                 href="/ecommerce-formulas-guide"
@@ -911,7 +911,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                   <span className="font-mono text-[10px] text-[#0081FB] font-bold">5 REGIONS</span>
                 </div>
                 <h3 className="font-display font-bold text-xl text-[var(--ink)] tracking-tight mb-2">
-                  Regional 2027 Fee Schedules &amp; Multi-Currency Math
+                  Regional 2026 Fee Schedules &amp; Multi-Currency Math
                 </h3>
                 <p className="text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed mb-4">
                   1-Click currency header toggle across <strong className="text-[var(--ink)]">USD ($)</strong>, <strong className="text-[var(--ink)]">GBP (£)</strong>, <strong className="text-[var(--ink)]">EUR (€)</strong>, <strong className="text-[var(--ink)]">CAD (C$)</strong>, and <strong className="text-[var(--ink)]">AUD (A$)</strong>.
@@ -1043,7 +1043,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                     { href: '/tiktok-shop-fee-calculator-uk', label: 'TikTok Shop UK Commission' },
                     { href: '/tiktok-affiliate-profit-calculator', label: 'TikTok Creator Margin' },
                     { href: '/etsy-fee-calculator', label: 'Etsy Seller Fee & Offsite Ads' },
-                    { href: '/compare-platform-fees', label: 'Compare 2027 Platform Fees' },
+                    { href: '/compare-platform-fees', label: 'Compare 2026 Platform Fees' },
                   ].map((item) => (
                     <a
                       key={item.href}

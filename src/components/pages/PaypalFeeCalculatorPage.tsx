@@ -396,7 +396,7 @@ export const PaypalFeeCalculatorPage: React.FC<PaypalFeeCalculatorPageProps> = (
     if (typeof window === 'undefined') return;
     const text =
       calcMode === 'standard'
-        ? `PayPal Commercial Fee Breakdown (2027):
+        ? `PayPal Commercial Fee Breakdown (2026):
 Gross Transaction: ${formatCurrency(standardResults.gross, currencySymbol)}
 Channel (${activeChannel.label}): ${activeChannel.rateDisplay}
 Total PayPal Deductions: -${formatCurrency(standardResults.totalFees, currencySymbol)}
@@ -404,7 +404,7 @@ Net Seller Payout: ${formatCurrency(standardResults.netCashDeposit, currencySymb
 Effective Fee Cut: ${standardResults.effectiveFeePercent.toFixed(2)}%
 Stripe Equivalent Comparison: ${standardResults.paypalVsStripeDiff >= 0 ? `+$${standardResults.paypalVsStripeDiff.toFixed(2)} higher than Stripe` : `-$${Math.abs(standardResults.paypalVsStripeDiff).toFixed(2)} lower than Stripe`}
 Calculated via SwiftKitHub: ${window.location.href}`
-        : `PayPal Reverse Billing Breakdown (2027):
+        : `PayPal Reverse Billing Breakdown (2026):
 Target Net Bank Deposit: ${formatCurrency(reverseResults.targetNet, currencySymbol)}
 Required Amount to Bill: ${formatCurrency(reverseResults.requiredGross, currencySymbol)}
 Total PayPal Fees Recovered: -${formatCurrency(reverseResults.feeDeducted, currencySymbol)}
@@ -474,7 +474,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
     <ToolPageTemplate
       route={route}
       currencySymbol={currencySymbol}
-      badgeText="PayPal 2027 Merchant Engine"
+      badgeText="PayPal 2026 Merchant Engine"
       onReset={handleReset}
       onShare={handleCopyLink}
       copiedLink={copiedLink}

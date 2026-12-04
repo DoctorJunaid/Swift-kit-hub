@@ -240,7 +240,7 @@ export const MetaAdsSeoSection: React.FC<MetaAdsSeoSectionProps> = ({
   // Search-Intent FAQs
   const faqs = [
     {
-      q: 'What is considered a profitable ROAS on Meta Ads in 2027?',
+      q: 'What is considered a profitable ROAS on Meta Ads in 2026?',
       a: 'A profitable ROAS depends entirely on your unit economics, not platform benchmarks. If your product sells for $65 with $25 in landed COGS, shipping, and merchant fees, your unit contribution before ads is $40.00. Your Break-Even ROAS is 1.63x ($65 ÷ $40). In this scenario, any ROAS above 1.63x generates net profit. However, for a low-margin retailer with 40% gross margins, an identical 1.63x ROAS would result in catastrophic cash loss.'
     },
     {
@@ -257,7 +257,7 @@ export const MetaAdsSeoSection: React.FC<MetaAdsSeoSectionProps> = ({
     },
     {
       q: 'How often should I scale daily budgets on Meta without resetting learning?',
-      a: 'In 2027, increasing daily budgets by more than 20% in a 24-hour period frequently triggers an auction re-learning phase, causing temporary performance degradation and volatility. Scale winning Advantage+ shopping ad sets by 15% every 48 to 72 hours only when trailing 3-day CPA remains safely within your Target CPA threshold.'
+      a: 'In 2026, increasing daily budgets by more than 20% in a 24-hour period frequently triggers an auction re-learning phase, causing temporary performance degradation and volatility. Scale winning Advantage+ shopping ad sets by 15% every 48 to 72 hours only when trailing 3-day CPA remains safely within your Target CPA threshold.'
     },
     {
       q: 'How do I calculate scaling headroom before an ad campaign becomes unprofitable?',
@@ -479,13 +479,13 @@ export const MetaAdsSeoSection: React.FC<MetaAdsSeoSectionProps> = ({
       >
         <div>
           <span className="text-xs font-medium tracking-wider text-[#EB760C] uppercase block mb-1.5">
-            2027 Meta Ads Benchmarks
+            2026 Meta Ads Benchmarks
           </span>
           <h2 className="text-2xl sm:text-3xl font-medium text-slate-900 tracking-tight">
             Performance Metrics <span className="font-normal text-slate-500">Across E-Commerce Verticals</span>
           </h2>
           <p className="text-sm sm:text-base text-slate-600 font-normal mt-2 leading-relaxed max-w-3xl">
-            Verified 2027 auction averages across domestic United States feed and Advantage+ shopping inventory.
+            Verified 2026 auction averages across domestic United States feed and Advantage+ shopping inventory.
           </p>
         </div>
 

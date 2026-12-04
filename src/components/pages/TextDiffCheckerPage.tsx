@@ -25,12 +25,12 @@ interface TextDiffCheckerPageProps {
 
 const SAMPLE_TEXT_A = `SwiftKitHub is an air-gapped suite of digital tools.
 All formulas run client-side in your browser.
-Version 1.0 released in 2027.
+Version 1.0 released in 2026.
 Fast, private, and free forever with no ads.`;
 
 const SAMPLE_TEXT_B = `SwiftKitHub is an institutional air-gapped suite of digital tools.
 All formulas run 100% client-side in your local browser memory.
-Version 2.0 released in late 2027.
+Version 2.0 released in late 2026.
 Fast, private, and free forever with zero ads.`;
 
 interface DiffLine {

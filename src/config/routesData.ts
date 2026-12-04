@@ -48,7 +48,7 @@ export interface RouteDefinition {
     refundRatePercent?: number;
   };
   workedExample?: RouteWorkedExample;
-  feeScheduleTable?: Array<{ feeType: string; __RATE2027_KEY__: string; condition: string }>;
+  feeScheduleTable?: Array<{ feeType: string; __RATE2026_KEY__: string; condition: string }>;
   tacticsList?: Array<{ title: string; metricImpact: string; description: string }>;
   faqs: RouteFAQ[];
 }

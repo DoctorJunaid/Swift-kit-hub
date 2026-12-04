@@ -340,7 +340,7 @@ export const TikTokEngagementPage: React.FC<TikTokEngagementPageProps> = ({
 
           <div className="flex items-center gap-2 text-xs text-[var(--ink-3)] font-medium">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>Modern 2027 FYP View-Based Standard • Saves &amp; Shares Weighted</span>
+            <span>Modern 2026 FYP View-Based Standard • Saves &amp; Shares Weighted</span>
           </div>
         </div>
       }

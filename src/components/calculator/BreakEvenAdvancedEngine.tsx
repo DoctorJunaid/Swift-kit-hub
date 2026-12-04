@@ -109,7 +109,7 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
       officialSource: 'Shopify Fee Calculator & Schedule',
       sourceUrl: '/shopify-fee-calculator',
       market: 'US Domestic (Online Checkout)',
-      lastChecked: 'October 2027',
+      lastChecked: 'October 2026',
       included: 'Official fee: Shopify Payments Basic card rate (2.9% + $0.30). Operational reserve: 3% estimated return allowance (not a platform fee).',
       excluded: 'Monthly subscription ($39–$399/mo), third-party gateway fee (2% without Shopify Payments), international cards (+1.5%)',
       nature: 'Configurable baseline assumption. Processing rates decrease to 2.4% + $0.30 on Advanced tier. Does not apply identically to every seller tier.'
@@ -129,7 +129,7 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
       officialSource: 'TikTok Shop US Fee Schedule',
       sourceUrl: '/tiktok-shop-fee-calculator-us',
       market: 'United States',
-      lastChecked: 'October 2027',
+      lastChecked: 'October 2026',
       included: 'Official fee: 8.0% standard referral commission (card processing bundled). Voluntary setting: 10.0% creator affiliate cut. Operational reserve: 4.0% estimated return buffer.',
       excluded: '5.0% fine jewelry reduced tier, Fulfilled by TikTok (FBT) warehouse storage & shipping, seller-funded shipping vouchers',
       nature: 'Configurable baseline assumption. Affiliate commission is voluntary (typically 5%–20%). Every input is editable.'
@@ -149,7 +149,7 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
       officialSource: 'Marketplace Platform Comparison Hub',
       sourceUrl: '/compare-platform-fees',
       market: 'US Marketplace',
-      lastChecked: 'October 2027',
+      lastChecked: 'October 2026',
       included: 'Official fee: 15.0% standard category referral commission. Operational reserve: 5% estimated return buffer (not an Amazon fee).',
       excluded: 'FBA per-unit fulfillment weight/size handling fees ($3.22+), monthly inventory storage fees, $39.99/mo Professional selling plan',
       nature: 'Configurable baseline assumption. FBA fulfillment fees vary significantly by package dimensions and weight and must be entered into Fulfillment Costs.'
@@ -171,7 +171,7 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
       officialSource: 'Stripe Fee Calculator & Standard Rates',
       sourceUrl: '/stripe-fee-calculator',
       market: 'US / Global Card Networks',
-      lastChecked: 'October 2027',
+      lastChecked: 'October 2026',
       included: 'Assumed 3.5% payment processing fee + $0.30 fixed fee (modeling domestic cards plus standard billing or international margin), 2% dispute/refund buffer, $0 COGS and $0 shipping',
       excluded: 'Chargeback dispute fees ($15/dispute if lost), custom wire transfer fees',
       nature: 'Baseline model for digital goods and software; no physical inventory or postage costs.'
@@ -191,7 +191,7 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
       officialSource: 'Dropshipping Profit Calculator',
       sourceUrl: '/dropshipping-profit-calculator',
       market: 'US Consumer Delivery from Overseas Supplier',
-      lastChecked: 'October 2027',
+      lastChecked: 'October 2026',
       included: '2.9% + $0.30 gateway processing, elevated 8.0% return/chargeback buffer to reflect typical international transit dispute risks',
       excluded: 'Sourcing agent commissions, customs import duties, expedited air packet surcharges',
       nature: 'Risk-adjusted baseline assumption for dropshipping fulfillment timelines.'

@@ -410,7 +410,7 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
       `----------------------------------`,
       `Net Seller Cash Deposit: ${formatCurrency(outputs.netProfit, sym)}`,
       `Net Profit Margin: ${formatPercent(outputs.netMarginPercent)}`,
-      `Verified 2027 TikTok US Official Fee Engine • SwiftKitHub`,
+      `Verified 2026 TikTok US Official Fee Engine • SwiftKitHub`,
     ]
       .filter(Boolean)
       .join('\n');
@@ -561,7 +561,7 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                 <div className="mt-5">
                   <div className="flex items-center justify-between mb-2">
                     <label className="block text-[13.5px] font-semibold text-[#110E1B]">
-                      TikTok Shop Referral Category Tier (2027)
+                      TikTok Shop Referral Category Tier (2026)
                     </label>
                     <span className="text-[12px] font-semibold text-[#6929EC]">{referralFeePercent}% active</span>
                   </div>
@@ -751,11 +751,11 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                 </div>
               </div>
 
-              {/* Official 2027 Verification Notice */}
+              {/* Official 2026 Verification Notice */}
               <div className="mt-6 pt-4 border-t border-[#EAE7F5] flex items-center justify-between text-[11px] text-[#5E5B70]">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-[#6929EC]" />
-                  <span>Verified with official TikTok Shop US 2027 fee structure.</span>
+                  <span>Verified with official TikTok Shop US 2026 fee structure.</span>
                 </span>
                 <span className="font-mono text-[#86829A]">Payment processing included</span>
               </div>
@@ -924,7 +924,7 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                 { id: 'waterfall' as const, label: 'Unit Economics Waterfall' },
                 { id: 'sensitivity' as const, label: 'ROAS & CPA Sensitivity Matrix' },
                 { id: 'volume' as const, label: 'Monthly Volume & Payout Projection' },
-                { id: 'schedule' as const, label: '2027 Official Fee Schedule' },
+                { id: 'schedule' as const, label: '2026 Official Fee Schedule' },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -1140,18 +1140,18 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
               </div>
             )}
 
-            {/* Tab 4: 2027 Official Fee Schedule */}
+            {/* Tab 4: 2026 Official Fee Schedule */}
             {activeTab === 'schedule' && (
               <div className="mt-6 space-y-4">
                 <div className="text-[13px] text-[#5E5B70]">
-                  Official 2027 TikTok Shop US fee schedule policies and settlement guidelines:
+                  Official 2026 TikTok Shop US fee schedule policies and settlement guidelines:
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-[13px]">
                     <thead>
                       <tr className="border-b border-[#EAE7F5] text-[#86829A] font-semibold text-[11.5px] uppercase">
                         <th className="py-2.5 pr-4">Fee Component</th>
-                        <th className="py-2.5 px-4">2027 Rate</th>
+                        <th className="py-2.5 px-4">2026 Rate</th>
                         <th className="py-2.5 px-4">Application &amp; Scope</th>
                       </tr>
                     </thead>

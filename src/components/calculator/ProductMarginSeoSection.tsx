@@ -256,7 +256,7 @@ export const ProductMarginSeoSection: React.FC<ProductMarginSeoSectionProps> = (
       {/* 1. EDITORIAL HEADER BANNER */}
       <div className="bg-white rounded-[20px] border border-[#DCD8EC] p-6 sm:p-8 shadow-[0_12px_40px_rgba(20,16,53,0.04)]">
         <div className="inline-block px-2.5 py-1 rounded-[6px] bg-[#F4F1FA] border border-[#DCD8EC] text-[11px] font-bold text-[#6929EC] uppercase tracking-wider mb-3">
-          2027 Retail &amp; DTC Pricing Standard
+          2026 Retail &amp; DTC Pricing Standard
         </div>
 
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#110E1B] leading-tight">

@@ -165,7 +165,7 @@ export const YouTubeShortsTikTokRpmCalculatorPage: React.FC<{
   return (
     <ToolPageTemplate
       route={route}
-      badge="2027 Creator Economy Benchmarks • Shorts vs TikTok Rewards • Instant Estimation"
+      badge="2026 Creator Economy Benchmarks • Shorts vs TikTok Rewards • Instant Estimation"
       actions={
         <button
           type="button"
@@ -433,7 +433,7 @@ export const YouTubeShortsTikTokRpmCalculatorPage: React.FC<{
         {/* Bento SEO Summary Cards */}
         <BentoSeoSection
           badge="Monetization Strategy"
-          title="2027 Short-Form Creator Economy Framework"
+          title="2026 Short-Form Creator Economy Framework"
           subtitle="How algorithmic watch time, Tier 1 audience concentration, and brand partnerships drive revenue."
           cards={CREATOR_RPM_TAKEAWAYS.map((text, i) => ({
             id: String(i + 1),
@@ -519,11 +519,11 @@ export const YouTubeShortsTikTokRpmCalculatorPage: React.FC<{
           </div>
         </section>
 
-        {/* Part 6: 2027 Industry Benchmarks Table */}
+        {/* Part 6: 2026 Industry Benchmarks Table */}
         <section className="bg-white dark:bg-slate-900 rounded-[28px] p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 rounded-full">
-              2027 Platform Benchmarks
+              2026 Platform Benchmarks
             </span>
           </div>
           <h2 className="text-xl font-black text-slate-900 dark:text-white mb-4">

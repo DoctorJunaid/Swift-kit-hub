@@ -952,7 +952,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
         {activeTab === 'benchmarks' && (
           <div className="space-y-3 font-mono">
             <h4 className="text-sm font-bold text-[var(--ink)] uppercase tracking-wide">
-              2027 Industry CPL &amp; CPA Benchmarks
+              2026 Industry CPL &amp; CPA Benchmarks
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
@@ -1161,7 +1161,7 @@ export const CpaCostPerLeadCalculatorPage: React.FC<CpaCostPerLeadCalculatorPage
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
         <GuideAccordion
-          title="The 2027 CPA & Cost-Per-Lead Guide: Lead Gen Unit Economics & Pipeline Math"
+          title="The 2026 CPA & Cost-Per-Lead Guide: Lead Gen Unit Economics & Pipeline Math"
           takeaways={CPA_CPL_TAKEAWAYS}
         >
           <div className="space-y-6 text-sm text-[var(--ink-2)] leading-relaxed text-left">

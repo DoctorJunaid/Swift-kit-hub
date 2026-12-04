@@ -309,7 +309,7 @@ export const MorVsStripePage: React.FC<MorVsStripePageProps> = ({
 
   const handleCopyBreakdown = () => {
     if (typeof window === 'undefined') return;
-    const text = `Stripe vs. Merchant of Record (MoR) Showdown 2027:
+    const text = `Stripe vs. Merchant of Record (MoR) Showdown 2026:
 Monthly Gross GMV: ${formatCurrency(comparisonResults.gross, currencySymbol)} (${comparisonResults.orders} orders)
 1. Stripe Direct Net Payout: ${formatCurrency(comparisonResults.stripeNetPayout, currencySymbol)} (${comparisonResults.stripeEffectiveRate.toFixed(2)}% effective fee incl. tax/CPA)
 2. Polar.sh Net Payout: ${formatCurrency(comparisonResults.polarNetPayout, currencySymbol)} (${comparisonResults.polarEffectiveRate.toFixed(2)}% effective fee)
@@ -354,7 +354,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
     <ToolPageTemplate
       route={route}
       currencySymbol={currencySymbol}
-      badgeText="Stripe vs. MoR 2027 Benchmark Engine"
+      badgeText="Stripe vs. MoR 2026 Benchmark Engine"
       onReset={handleReset}
       onShare={handleCopyLink}
       copiedLink={copiedLink}
@@ -386,7 +386,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
               <span>Direct Payment Gateway vs. Merchant of Record (MoR) Showdown</span>
             </span>
             <div className="text-[12px] text-[#5E5B70]">
-              2027 Benchmarks: <strong className="text-[#110E1B]">Stripe (2.9% + $0.30)</strong> vs <strong className="text-[#110E1B]">Polar (4%)</strong> vs <strong className="text-[#110E1B]">Lemon Squeezy (5%)</strong>
+              2026 Benchmarks: <strong className="text-[#110E1B]">Stripe (2.9% + $0.30)</strong> vs <strong className="text-[#110E1B]">Polar (4%)</strong> vs <strong className="text-[#110E1B]">Lemon Squeezy (5%)</strong>
             </div>
           </div>
 
@@ -531,7 +531,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
           <div className="bg-gradient-to-b from-[#6929EC] to-[#4F14C7] rounded-[20px] p-5 sm:p-7 text-white shadow-[0_20px_48px_-12px_rgba(105,41,236,0.36)] relative overflow-hidden">
             <div className="flex items-center justify-between pb-4 border-b border-white/20 mb-4">
               <span className="text-[11px] font-mono uppercase tracking-[0.08em] text-white/90 font-bold">
-                Monthly Net Revenue Verdict (2027)
+                Monthly Net Revenue Verdict (2026)
               </span>
               <span className="text-[11px] font-mono text-white/80">
                 GMV: {formatCurrency(comparisonResults.gross, currencySymbol)}
@@ -682,7 +682,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
         outputs={modalOutputs}
         platformName="Stripe vs. Merchant of Record"
         currencySymbol={currencySymbol}
-        toolTitle="Stripe vs Lemon Squeezy vs Polar Showdown 2027"
+        toolTitle="Stripe vs Lemon Squeezy vs Polar Showdown 2026"
       />
     </ToolPageTemplate>
   );

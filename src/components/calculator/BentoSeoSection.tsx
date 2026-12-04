@@ -178,7 +178,7 @@ export const BentoSeoSection: React.FC<BentoSeoSectionProps> = ({
                       {fee.feeType}
                     </td>
                     <td className="py-3.5 px-4 sm:px-5 font-bold text-[#6929EC] tabular-nums whitespace-nowrap">
-                      {fee.__RATE2027_KEY__}
+                      {fee.__RATE2026_KEY__}
                     </td>
                     <td className="py-3.5 px-4 sm:px-5 text-[#2B273C] font-normal leading-relaxed">
                       {fee.condition}

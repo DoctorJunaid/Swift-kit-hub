@@ -279,7 +279,7 @@ export const PdfRedactionSanitizerPage: React.FC<PdfRedactionSanitizerPageProps>
       color: rgb(0.1, 0.1, 0.1),
     });
 
-    page.drawText('DATE: October 24, 2027', { x: 50, y: 700, size: 10, font });
+    page.drawText('DATE: October 24, 2026', { x: 50, y: 700, size: 10, font });
     page.drawText('EMPLOYER: Global Enterprise Corp LLC', { x: 50, y: 680, size: 10, font });
     page.drawText('EMPLOYEE: Jonathan Vance (SSN: 482-01-9923)', { x: 50, y: 660, size: 10, font: boldFont });
     page.drawText('BANKING DETAILS: Chase Bank Wire Routing: 021000021 / Account: 984029184', {

@@ -618,7 +618,7 @@ export const DiscountCalculatorPage: React.FC<DiscountCalculatorPageProps> = ({
       recommendedRail={<RecommendedToolsRail />}
       guideSection={
         <GuideAccordion
-          title="The 2027 Retail Discount & Sales Tax Stacking Guide"
+          title="The 2026 Retail Discount & Sales Tax Stacking Guide"
           takeaways={DISCOUNT_CALCULATOR_TAKEAWAYS}
         >
           <div className="space-y-4 text-xs sm:text-sm text-[var(--ink-2)] leading-relaxed text-left">

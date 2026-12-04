@@ -18,16 +18,16 @@ export const POPULAR_TOOLS: PopularToolItem[] = [
   {
     name: 'US CBP De Minimis ($800) Tariff',
     path: '/us-cbp-de-minimis-800-suspension-calculator',
-    category: '2027 Tariffs',
+    category: '2026 Tariffs',
     description: 'Estimate ad valorem & per-item landed import duties after Section 321 suspension.',
-    badge: '2027 Tariff',
+    badge: '2026 Tariff',
   },
   {
     name: 'EU €3 Parcel & IOSS Duty',
     path: '/eu-3-euro-low-value-parcel-duty-ioss',
-    category: '2027 Tariffs',
-    description: 'Calculate July 2027 €3 fixed customs duties and IOSS VAT on EU imports.',
-    badge: '2027 EU Law',
+    category: '2026 Tariffs',
+    description: 'Calculate July 2026 €3 fixed customs duties and IOSS VAT on EU imports.',
+    badge: '2026 EU Law',
   },
   {
     name: 'Etsy Seller Fee Calculator',

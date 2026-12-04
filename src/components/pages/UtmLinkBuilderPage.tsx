@@ -41,7 +41,7 @@ const UTM_BUILDER_TAKEAWAYS = [
   'GA4 Default Channel Grouping: Standardizes source and medium parameters (e.g. cpc, paid_social, email) for reliable Google Analytics attribution.',
   'Strict Lowercase Normalization: Eliminates duplicate fragmented campaign rows caused by case discrepancies like "Facebook" vs "facebook".',
   'Bulk Spreadsheet Mode: Generates up to 100 tracking links simultaneously with instant CSV export and one-click clipboard copying.',
-  'Dynamic 2027 Platform Tokens: Instant presets for Google Ads ValueTrack, Meta Ad tags, TikTok dynamic macros, and Google Business Profile.',
+  'Dynamic 2026 Platform Tokens: Instant presets for Google Ads ValueTrack, Meta Ad tags, TikTok dynamic macros, and Google Business Profile.',
 ];
 
 interface PlatformPreset {
@@ -201,7 +201,7 @@ export const UtmLinkBuilderPage: React.FC<UtmLinkBuilderPageProps> = ({ route, i
 
   // Bulk Mode State
   const [bulkRows, setBulkRows] = useState<BulkRow[]>([
-    { id: '1', baseUrl: 'https://swiftkithub.com', source: 'google', medium: 'cpc', campaign: 'brand_search_2027', term: 'swiftkithub', content: 'headline_1' },
+    { id: '1', baseUrl: 'https://swiftkithub.com', source: 'google', medium: 'cpc', campaign: 'brand_search_2026', term: 'swiftkithub', content: 'headline_1' },
     { id: '2', baseUrl: 'https://swiftkithub.com', source: 'facebook', medium: 'paid_social', campaign: 'summer_drop', term: 'broad_audience', content: 'video_ugc_01' },
     { id: '3', baseUrl: 'https://swiftkithub.com', source: 'newsletter', medium: 'email', campaign: 'weekly_recap', term: '', content: 'footer_link' },
   ]);
@@ -571,7 +571,7 @@ export const UtmLinkBuilderPage: React.FC<UtmLinkBuilderPageProps> = ({ route, i
             type="text"
             value={utmCampaign}
             onChange={(e) => setUtmCampaign(e.target.value)}
-            placeholder="summer_sale_2027, retargeting_q2"
+            placeholder="summer_sale_2026, retargeting_q2"
             className="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-300 hover:border-slate-400 focus:outline-none focus:border-amber-400 focus:ring-4 focus:ring-amber-400/15 text-slate-900 font-mono text-xs sm:text-sm transition-all shadow-2xs"
           />
           <span className="text-[11px] text-slate-400 mt-1 block">Product launch, promo code, or seasonal theme</span>
