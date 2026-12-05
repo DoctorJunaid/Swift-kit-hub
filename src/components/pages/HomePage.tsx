@@ -71,8 +71,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     name: 'EU Parcel Duty & IOSS Calculator',
     path: '/eu-3-euro-low-value-parcel-duty-ioss',
     category: 'Tariffs',
-    rateHint: 'EUR 150 IOSS',
-    summary: 'EU VAT, EUR 150 IOSS rules, and parcel duties.',
+    rateHint: '€5/line + VAT',
+    summary: 'EU €3 flat duty, €2 handling fee/line & IOSS VAT.',
     icon: <EuFlagIcon className="w-7 h-7" />,
   },
   {
@@ -135,8 +135,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     name: 'Stripe vs Lemon Squeezy vs Polar',
     path: '/stripe-vs-lemon-squeezy-vs-polar-mor',
     category: 'Fees',
-    rateHint: 'MoR vs Card',
-    summary: 'Direct card gateway vs Merchant of Record fees.',
+    rateHint: '2026 MoR',
+    summary: 'Stripe Managed Payments, Polar tiers & LS sunset.',
     icon: <LemonSqueezyLogo className="w-7 h-7" />,
   },
   {

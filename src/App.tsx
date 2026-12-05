@@ -134,6 +134,7 @@ const TikTokShopUkVatPage = React.lazy(() => import('./components/pages/TikTokSh
 const StripeFeeCalculatorPage = React.lazy(() => import('./components/pages/StripeFeeCalculatorPage').then(m => ({ default: m.StripeFeeCalculatorPage })));
 const PaypalFeeCalculatorPage = React.lazy(() => import('./components/pages/PaypalFeeCalculatorPage').then(m => ({ default: m.PaypalFeeCalculatorPage })));
 const MorVsStripePage = React.lazy(() => import('./components/pages/MorVsStripePage').then(m => ({ default: m.MorVsStripePage })));
+const EuParcelDutyCalculatorPage = React.lazy(() => import('./components/pages/EuParcelDutyCalculatorPage').then(m => ({ default: m.EuParcelDutyCalculatorPage })));
 const ProgrammaticWorkbenchPage = React.lazy(() => import('./components/pages/ProgrammaticWorkbenchPage').then(m => ({ default: m.ProgrammaticWorkbenchPage })));
 import { PROGRAMMATIC_ROUTES } from './data/programmatic-seo-matrix';
 import {
@@ -985,6 +986,10 @@ export const App: React.FC = () => {
       ) : activeRoute.slug === 'stripe-vs-lemon-squeezy-vs-polar-mor' ? (
         <main className="flex-1 w-full">
           <MorVsStripePage route={activeRoute} currencySymbol={activeSymbol} />
+        </main>
+      ) : activeRoute.slug === 'eu-3-euro-low-value-parcel-duty-ioss' ? (
+        <main className="flex-1 w-full">
+          <EuParcelDutyCalculatorPage route={activeRoute} currencySymbol={activeSymbol} />
         </main>
       ) : matchedProgrammatic ? (
         <main className="flex-1 w-full">

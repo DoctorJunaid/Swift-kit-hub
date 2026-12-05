@@ -43,6 +43,8 @@ import {
   calculateDropshippingMarkupPrice,
   calculateTikTokAverageViews,
   calculateShortsRetentionMetrics,
+  calculateMorMigrationComparison,
+  calculateEuParcelDutyMetrics,
 } from '../src/utils/calculatorMath.js';
 
 
@@ -1450,6 +1452,106 @@ const shopifyReverse = solveShopifyPriceForTargetProfit(25, {
 });
 assert(shopifyReverse.isAchievable === true, "Shopify Reverse Pricing: Target $25 Net Profit achievable");
 assert(Math.abs(shopifyReverse.resultingMetrics.netProfitPerOrder - 25) <= 0.02, "Shopify Reverse Pricing: Solved price yields $25.00 (+/- $0.02) net profit");
+
+// Test: 2026 MoR Migration Comparison (Stripe Direct vs Stripe Managed Payments vs Polar.sh vs Lemon Squeezy)
+const mor10k = calculateMorMigrationComparison({
+  productPrice: 50,
+  monthlyOrders: 200,
+  intlPercent: 30,
+  monthlyTaxSoftwareCpa: 250,
+  enableStripeTax: true,
+  polarPlan: 'auto',
+});
+assert(mor10k.gross === 10000.00, "MoR $10k MRR: Gross GMV == $10,000.00", 10000, mor10k.gross);
+assert(mor10k.stripeCardFees === 395.00, "MoR $10k MRR: Stripe Card Fees == $395.00", 395, mor10k.stripeCardFees);
+assert(mor10k.stripeDirectTotalCost === 695.00, "MoR $10k MRR: Stripe Direct Total == $695.00", 695, mor10k.stripeDirectTotalCost);
+assert(mor10k.stripeDirectNet === 9305.00, "MoR $10k MRR: Stripe Direct Net == $9,305.00", 9305, mor10k.stripeDirectNet);
+assert(mor10k.polarSelected.id === 'pro', "MoR $10k MRR: Polar Auto selects Pro ($20/mo + 3.8% + $0.40)", 'pro', mor10k.polarSelected.id);
+assert(mor10k.polarSelected.totalCost === 525.00, "MoR $10k MRR: Polar Pro Total == $525.00", 525, mor10k.polarSelected.totalCost);
+assert(mor10k.polarSelected.netPayout === 9475.00, "MoR $10k MRR: Polar Pro Net == $9,475.00", 9475, mor10k.polarSelected.netPayout);
+assert(mor10k.stripeManagedPromoFee === 545.00, "MoR $10k MRR: Stripe Managed Promo (1.5%) Total == $545.00", 545, mor10k.stripeManagedPromoFee);
+assert(mor10k.stripeManagedPromoNet === 9455.00, "MoR $10k MRR: Stripe Managed Promo Net == $9,455.00", 9455, mor10k.stripeManagedPromoNet);
+assert(mor10k.stripeManagedStdFee === 745.00, "MoR $10k MRR: Stripe Managed Standard (3.5%) Total == $745.00", 745, mor10k.stripeManagedStdFee);
+assert(mor10k.lemonTotalCost === 645.00, "MoR $10k MRR: Lemon Squeezy Legacy Total == $645.00", 645, mor10k.lemonTotalCost);
+assert(mor10k.gumroadTotalCost === 1450.00, "MoR $10k MRR: Gumroad Direct Total == $1,450.00", 1450, mor10k.gumroadTotalCost);
+
+const morSmall = calculateMorMigrationComparison({
+  productPrice: 25,
+  monthlyOrders: 20,
+  intlPercent: 0,
+  monthlyTaxSoftwareCpa: 0,
+  enableStripeTax: false,
+  polarPlan: 'auto',
+});
+assert(morSmall.polarSelected.id === 'starter', "MoR $500 MRR: Polar Auto selects Starter ($0/mo + 5% + $0.50)", 'starter', morSmall.polarSelected.id);
+assert(morSmall.polarSelected.totalCost === 35.00, "MoR $500 MRR: Polar Starter Total == $35.00 (beats Pro $47.00)", 35, morSmall.polarSelected.totalCost);
+
+// Test: 2026 EU Customs Reform (€3 Duty + €2 Union Handling Fee + IOSS VAT)
+const euDe1Line = calculateEuParcelDutyMetrics({
+  intrinsicGoodsValue: 14,
+  shippingCost: 6,
+  distinctTariffLines: 1,
+  euVatRatePercent: 19,
+  isIossRegistered: true,
+  carrierDduFee: 6.0,
+  includeUnionHandlingFee: true,
+  retailPriceIncVat: 45,
+  productCogs: 14,
+});
+assert(euDe1Line.euFlatCustomsDuty === 3.00, "EU DE 1-Line: Flat Duty == €3.00", 3, euDe1Line.euFlatCustomsDuty);
+assert(euDe1Line.euUnionHandlingFee === 2.00, "EU DE 1-Line: Union Handling Fee == €2.00", 2, euDe1Line.euUnionHandlingFee);
+assert(euDe1Line.vatTaxableBase === 25.00, "EU DE 1-Line: VAT Taxable Base == €25.00", 25, euDe1Line.vatTaxableBase);
+assert(euDe1Line.importVatAmount === 4.75, "EU DE 1-Line: 19% Import VAT == €4.75", 4.75, euDe1Line.importVatAmount);
+assert(euDe1Line.totalLandedCost === 29.75, "EU DE 1-Line: Total Landed Cost == €29.75", 29.75, euDe1Line.totalLandedCost);
+assert(euDe1Line.preReformLandedCost === 23.80, "EU DE 1-Line: Pre-Reform Landed Cost == €23.80", 23.8, euDe1Line.preReformLandedCost);
+assert(euDe1Line.reformCostIncrease === 5.95, "EU DE 1-Line: Reform Cost Jump == +€5.95", 5.95, euDe1Line.reformCostIncrease);
+
+const euDe3Lines = calculateEuParcelDutyMetrics({
+  intrinsicGoodsValue: 30,
+  shippingCost: 6,
+  distinctTariffLines: 3,
+  euVatRatePercent: 19,
+  isIossRegistered: true,
+  carrierDduFee: 6.0,
+  includeUnionHandlingFee: true,
+  retailPriceIncVat: 89,
+  productCogs: 30,
+});
+assert(euDe3Lines.euFlatCustomsDuty === 9.00, "EU DE 3-Lines: Flat Duty == €9.00", 9, euDe3Lines.euFlatCustomsDuty);
+assert(euDe3Lines.euUnionHandlingFee === 6.00, "EU DE 3-Lines: Union Handling Fee == €6.00", 6, euDe3Lines.euUnionHandlingFee);
+assert(euDe3Lines.vatTaxableBase === 51.00, "EU DE 3-Lines: VAT Taxable Base == €51.00", 51, euDe3Lines.vatTaxableBase);
+assert(euDe3Lines.importVatAmount === 9.69, "EU DE 3-Lines: 19% Import VAT == €9.69", 9.69, euDe3Lines.importVatAmount);
+assert(euDe3Lines.totalLandedCost === 60.69, "EU DE 3-Lines: Total Landed Cost == €60.69", 60.69, euDe3Lines.totalLandedCost);
+assert(euDe3Lines.reformCostIncrease === 17.85, "EU DE 3-Lines: Reform Cost Jump == +€17.85", 17.85, euDe3Lines.reformCostIncrease);
+assert(euDe3Lines.nonRefundableReturnRisk === 6.00, "EU DE 3-Lines: Non-Refundable Return Risk == €6.00", 6, euDe3Lines.nonRefundableReturnRisk);
+
+const euFrDdu = calculateEuParcelDutyMetrics({
+  intrinsicGoodsValue: 20,
+  shippingCost: 5,
+  distinctTariffLines: 1,
+  euVatRatePercent: 20,
+  isIossRegistered: false,
+  carrierDduFee: 5.0,
+  includeUnionHandlingFee: true,
+});
+assert(euFrDdu.carrierDduBrokerageFee === 5.00, "EU FR DDU: Carrier Clearance Fee == €5.00", 5, euFrDdu.carrierDduBrokerageFee);
+assert(euFrDdu.totalLandedCost === 41.00, "EU FR DDU: Total Landed Cost == €41.00", 41, euFrDdu.totalLandedCost);
+
+const euOver150 = calculateEuParcelDutyMetrics({
+  intrinsicGoodsValue: 200,
+  shippingCost: 15,
+  distinctTariffLines: 1,
+  euVatRatePercent: 19,
+  isIossRegistered: true,
+  carrierDduFee: 6.0,
+  includeUnionHandlingFee: true,
+  over150TaricDutyPercent: 4.0,
+});
+assert(euOver150.isIossEligible === false, "EU >€150: IOSS Ineligible above €150", false, euOver150.isIossEligible);
+assert(euOver150.euFlatCustomsDuty === 8.00, "EU >€150: Standard 4% TARIC Duty == €8.00", 8, euOver150.euFlatCustomsDuty);
+assert(euOver150.euUnionHandlingFee === 2.00, "EU >€150: €2 Union Handling Fee still applies", 2, euOver150.euUnionHandlingFee);
+assert(euOver150.carrierDduBrokerageFee === 6.00, "EU >€150: Carrier brokerage fee applied when >€150", 6, euOver150.carrierDduBrokerageFee);
+assert(euOver150.totalLandedCost === 273.75, "EU >€150: Total Landed Cost == €273.75", 273.75, euOver150.totalLandedCost);
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {

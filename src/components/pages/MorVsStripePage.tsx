@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
@@ -6,24 +6,21 @@ import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { OdometerNumber } from '../common/OdometerNumber';
 import { ReceiptCanvasModal } from '../calculator/ReceiptCanvasModal';
 import {
+  calculateMorMigrationComparison,
   calculateOrderMetrics,
   formatCurrency,
-  formatPercent,
+  PolarMorPlanId,
 } from '../../utils/calculatorMath';
 import { CalculatorInputs, CalculatorOutputs } from '../../types/calculator';
 import {
-  TrendingUp,
-  Percent,
   Copy,
   Check,
   RotateCcw,
-  ShieldCheck,
-  Zap,
   Scale,
   Receipt,
   Sparkles,
-  ArrowRight,
   Info,
+  AlertTriangle,
 } from 'lucide-react';
 
 interface MorVsStripePageProps {
@@ -43,6 +40,16 @@ interface MorPreset {
 }
 
 const MOR_PRESETS: MorPreset[] = [
+  {
+    id: 'indie-10k-mrr',
+    name: 'Indie SaaS $10k MRR (200 × $50)',
+    sub: '200 subs/mo • 30% international • $250 CPA/tax',
+    price: 50.0,
+    monthlyOrders: 200,
+    intlPercent: 30,
+    monthlyTaxSoftwareCpa: 250,
+    enableStripeTax: true,
+  },
   {
     id: 'micro-saas',
     name: 'Micro-SaaS ($29/mo)',
@@ -64,25 +71,24 @@ const MOR_PRESETS: MorPreset[] = [
     enableStripeTax: true,
   },
   {
-    id: 'digital-course',
-    name: 'Digital Course ($149)',
-    sub: '100 sales/mo • 30% international • Digital delivery',
-    price: 149.0,
-    monthlyOrders: 100,
-    intlPercent: 30,
-    monthlyTaxSoftwareCpa: 150,
-    enableStripeTax: true,
-  },
-  {
     id: 'high-ticket-license',
     name: 'Enterprise License ($1,200)',
-    sub: '20 sales/mo • Dedicated invoicing • Low order count',
+    sub: '20 sales/mo • 35% international • High ticket',
     price: 1200.0,
     monthlyOrders: 20,
     intlPercent: 35,
     monthlyTaxSoftwareCpa: 400,
     enableStripeTax: true,
   },
+];
+
+const POLAR_PLAN_OPTIONS: Array<{ id: PolarMorPlanId; label: string; rateNote: string }> = [
+  { id: 'auto', label: 'Auto-Optimal', rateNote: 'Lowest total cost' },
+  { id: 'starter', label: 'Starter ($0/mo)', rateNote: '5.0% + $0.50' },
+  { id: 'pro', label: 'Pro ($20/mo)', rateNote: '3.8% + $0.40' },
+  { id: 'growth', label: 'Growth ($100/mo)', rateNote: '3.6% + $0.35' },
+  { id: 'scale', label: 'Scale ($400/mo)', rateNote: '3.4% + $0.30' },
+  { id: 'early_member', label: 'Early Member', rateNote: '4.0% + $0.40 legacy' },
 ];
 
 interface ResilientInputProps {
@@ -127,7 +133,8 @@ const ResilientInput: React.FC<ResilientInputProps> = ({
     setText(raw);
     const parsed = parseFloat(raw);
     if (!isNaN(parsed)) {
-      onChange(parsed);
+      const clamped = max !== undefined ? Math.min(max, Math.max(min, parsed)) : Math.max(min, parsed);
+      onChange(clamped);
     } else if (raw === '' || raw === '-') {
       onChange(0);
     }
@@ -182,110 +189,65 @@ export const MorVsStripePage: React.FC<MorVsStripePageProps> = ({
   route,
   currencySymbol = '$',
 }) => {
-  // Inputs
-  const [productPrice, setProductPrice] = useState<number>(29.0);
-  const [monthlyOrders, setMonthlyOrders] = useState<number>(150);
-  const [intlPercent, setIntlPercent] = useState<number>(25);
-  const [monthlyTaxSoftwareCpa, setMonthlyTaxSoftwareCpa] = useState<number>(100);
-  const [enableStripeTax, setEnableStripeTax] = useState<boolean>(true);
+  const initialParams = useMemo(() => {
+    if (typeof window === 'undefined') return null;
+    return new URLSearchParams(window.location.search);
+  }, []);
 
-  // Preset tracking
-  const [activePresetId, setActivePresetId] = useState<string>('micro-saas');
+  const [productPrice, setProductPrice] = useState<number>(() => {
+    const p = initialParams?.get('price');
+    return typeof p === 'string' && !isNaN(parseFloat(p)) ? Math.max(1, parseFloat(p)) : 50.0;
+  });
+  const [monthlyOrders, setMonthlyOrders] = useState<number>(() => {
+    const p = initialParams?.get('orders');
+    return typeof p === 'string' && !isNaN(parseInt(p, 10)) ? Math.max(1, parseInt(p, 10)) : 200;
+  });
+  const [intlPercent, setIntlPercent] = useState<number>(() => {
+    const p = initialParams?.get('intl');
+    return typeof p === 'string' && !isNaN(parseFloat(p)) ? Math.max(0, Math.min(100, parseFloat(p))) : 30;
+  });
+  const [monthlyTaxSoftwareCpa, setMonthlyTaxSoftwareCpa] = useState<number>(() => {
+    const p = initialParams?.get('cpa');
+    return typeof p === 'string' && !isNaN(parseFloat(p)) ? Math.max(0, parseFloat(p)) : 250;
+  });
+  const [enableStripeTax, setEnableStripeTax] = useState<boolean>(() => {
+    const p = initialParams?.get('tax');
+    return p === '0' ? false : true;
+  });
+  const [polarPlan, setPolarPlan] = useState<PolarMorPlanId>(() => {
+    const p = initialParams?.get('polar') as PolarMorPlanId | null;
+    return POLAR_PLAN_OPTIONS.some((o) => o.id === p) && p ? p : 'auto';
+  });
+
+  const [activePresetId, setActivePresetId] = useState<string>('indie-10k-mrr');
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const [copiedBreakdown, setCopiedBreakdown] = useState<boolean>(false);
   const [isReceiptOpen, setIsReceiptOpen] = useState<boolean>(false);
 
-  // Gross monthly volume
-  const monthlyGrossVolume = productPrice * monthlyOrders;
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams();
+    params.set('price', String(productPrice));
+    params.set('orders', String(monthlyOrders));
+    params.set('intl', String(intlPercent));
+    params.set('cpa', String(monthlyTaxSoftwareCpa));
+    params.set('tax', enableStripeTax ? '1' : '0');
+    params.set('polar', polarPlan);
+    window.history.replaceState({}, '', `${window.location.pathname}?${params.toString()}`);
+  }, [productPrice, monthlyOrders, intlPercent, monthlyTaxSoftwareCpa, enableStripeTax, polarPlan]);
 
-  // Comparison Calculations
-  const comparisonResults = useMemo(() => {
-    const gross = Math.max(0, monthlyGrossVolume);
-    const orders = Math.max(1, monthlyOrders);
-
-    // 1. Stripe Direct:
-    // Domestic: 2.9% + $0.30
-    // Intl (+1.5%): 4.4% + $0.30
-    const domesticRatio = (100 - intlPercent) / 100;
-    const intlRatio = intlPercent / 100;
-
-    const stripeDomesticFee = (gross * domesticRatio) * 0.029 + (orders * domesticRatio) * 0.30;
-    const stripeIntlFee = (gross * intlRatio) * 0.044 + (orders * intlRatio) * 0.30;
-    const stripeBaseFees = stripeDomesticFee + stripeIntlFee;
-
-    // Optional Stripe Tax (0.5% on sales)
-    const stripeTaxFee = enableStripeTax ? gross * 0.005 : 0;
-
-    // Total direct Stripe cost including manual tax compliance/CPA overhead:
-    const stripeTotalDeductions = stripeBaseFees + stripeTaxFee + monthlyTaxSoftwareCpa;
-    const stripeNetPayout = Math.max(0, gross - stripeTotalDeductions);
-    const stripeEffectiveRate = gross > 0 ? (stripeTotalDeductions / gross) * 100 : 0;
-
-    // 2. Lemon Squeezy (MoR): 5.0% + $0.50 (zero compliance overhead)
-    const lemonFees = gross * 0.05 + orders * 0.50;
-    const lemonNetPayout = Math.max(0, gross - lemonFees);
-    const lemonEffectiveRate = gross > 0 ? (lemonFees / gross) * 100 : 0;
-
-    // 3. Polar.sh (MoR): 4.0% + $0.40 (zero compliance overhead)
-    const polarFees = gross * 0.04 + orders * 0.40;
-    const polarNetPayout = Math.max(0, gross - polarFees);
-    const polarEffectiveRate = gross > 0 ? (polarFees / gross) * 100 : 0;
-
-    // 4. Gumroad (Legacy MoR): 10.0% flat fee
-    const gumroadFees = gross * 0.10;
-    const gumroadNetPayout = Math.max(0, gross - gumroadFees);
-    const gumroadEffectiveRate = gross > 0 ? (gumroadFees / gross) * 100 : 0;
-
-    // Best MoR
-    const bestMorNet = Math.max(polarNetPayout, lemonNetPayout);
-    const bestMorName = polarNetPayout >= lemonNetPayout ? 'Polar.sh' : 'Lemon Squeezy';
-
-    // Difference between Stripe Direct (with tax burden) and Best MoR
-    const stripeVsBestMorDiff = stripeNetPayout - bestMorNet;
-
-    // Approximate volume break-even where direct Stripe beats Lemon Squeezy:
-    // Lemon Fee = 0.05 * V + 0.50 * (V / P)
-    // Stripe Fee = (0.029 + 0.015*intl + tax)*V + 0.30*(V / P) + CPA
-    // (RateLemon - RateStripe)*V = CPA
-    const blendedStripeRate = (0.029 * domesticRatio + 0.044 * intlRatio + (enableStripeTax ? 0.005 : 0));
-    const blendedFixedDiff = 0.50 - 0.30; // $0.20 per order
-    const netRateAdvantageOfStripe = (0.05 - blendedStripeRate) + (blendedFixedDiff / Math.max(1, productPrice));
-
-    const breakEvenMonthlyGmv =
-      netRateAdvantageOfStripe > 0 && monthlyTaxSoftwareCpa > 0
-        ? Math.round(monthlyTaxSoftwareCpa / netRateAdvantageOfStripe)
-        : 0;
-
-    return {
-      gross,
-      orders,
-      stripeBaseFees,
-      stripeTaxFee,
-      stripeTotalDeductions,
-      stripeNetPayout,
-      stripeEffectiveRate,
-      lemonFees,
-      lemonNetPayout,
-      lemonEffectiveRate,
-      polarFees,
-      polarNetPayout,
-      polarEffectiveRate,
-      gumroadFees,
-      gumroadNetPayout,
-      gumroadEffectiveRate,
-      bestMorNet,
-      bestMorName,
-      stripeVsBestMorDiff,
-      breakEvenMonthlyGmv,
-    };
-  }, [
-    monthlyGrossVolume,
-    monthlyOrders,
-    intlPercent,
-    monthlyTaxSoftwareCpa,
-    enableStripeTax,
-    productPrice,
-  ]);
+  const comparisonResults = useMemo(
+    () =>
+      calculateMorMigrationComparison({
+        productPrice,
+        monthlyOrders,
+        intlPercent,
+        monthlyTaxSoftwareCpa,
+        enableStripeTax,
+        polarPlan,
+      }),
+    [productPrice, monthlyOrders, intlPercent, monthlyTaxSoftwareCpa, enableStripeTax, polarPlan]
+  );
 
   const applyPreset = (p: MorPreset) => {
     setActivePresetId(p.id);
@@ -298,6 +260,7 @@ export const MorVsStripePage: React.FC<MorVsStripePageProps> = ({
 
   const handleReset = () => {
     applyPreset(MOR_PRESETS[0]);
+    setPolarPlan('auto');
   };
 
   const handleCopyLink = () => {
@@ -309,13 +272,32 @@ export const MorVsStripePage: React.FC<MorVsStripePageProps> = ({
 
   const handleCopyBreakdown = () => {
     if (typeof window === 'undefined') return;
-    const text = `Stripe vs. Merchant of Record (MoR) Showdown 2026:
-Monthly Gross GMV: ${formatCurrency(comparisonResults.gross, currencySymbol)} (${comparisonResults.orders} orders)
-1. Stripe Direct Net Payout: ${formatCurrency(comparisonResults.stripeNetPayout, currencySymbol)} (${comparisonResults.stripeEffectiveRate.toFixed(2)}% effective fee incl. tax/CPA)
-2. Polar.sh Net Payout: ${formatCurrency(comparisonResults.polarNetPayout, currencySymbol)} (${comparisonResults.polarEffectiveRate.toFixed(2)}% effective fee)
-3. Lemon Squeezy Net Payout: ${formatCurrency(comparisonResults.lemonNetPayout, currencySymbol)} (${comparisonResults.lemonEffectiveRate.toFixed(2)}% effective fee)
-4. Gumroad Net Payout: ${formatCurrency(comparisonResults.gumroadNetPayout, currencySymbol)} (10.00% fee)
-Winner for this volume: ${comparisonResults.stripeVsBestMorDiff >= 0 ? `Direct Stripe (+${formatCurrency(comparisonResults.stripeVsBestMorDiff, currencySymbol)} extra profit)` : `${comparisonResults.bestMorName} (+${formatCurrency(Math.abs(comparisonResults.stripeVsBestMorDiff), currencySymbol)} extra profit)`}
+    const {
+      gross,
+      orders,
+      stripeDirectNet,
+      stripeDirectEffectiveRate,
+      stripeManagedPromoNet,
+      stripeManagedPromoEffectiveRate,
+      stripeManagedStdNet,
+      stripeManagedStdEffectiveRate,
+      polarSelected,
+      lemonNet,
+      lemonEffectiveRate,
+      gumroadNet,
+      bestActiveName,
+      bestActiveNet,
+    } = comparisonResults;
+
+    const text = `Stripe vs Polar vs Lemon Squeezy (2026 MoR Audit):
+Monthly Gross GMV: ${formatCurrency(gross, currencySymbol)} (${orders} orders @ ${formatCurrency(productPrice, currencySymbol)})
+1. ${polarSelected.name}: ${formatCurrency(polarSelected.netPayout, currencySymbol)} net (${polarSelected.effectiveRate.toFixed(2)}% drag)
+2. Stripe Managed (1.5% LS Promo thru Dec 1, 2027): ${formatCurrency(stripeManagedPromoNet, currencySymbol)} net (${stripeManagedPromoEffectiveRate.toFixed(2)}% drag)
+3. Stripe Direct (incl. Tax/CPA): ${formatCurrency(stripeDirectNet, currencySymbol)} net (${stripeDirectEffectiveRate.toFixed(2)}% drag)
+4. Stripe Managed (3.5% Standard): ${formatCurrency(stripeManagedStdNet, currencySymbol)} net (${stripeManagedStdEffectiveRate.toFixed(2)}% drag)
+5. Lemon Squeezy (Sunsetting Mar 31, 2027): ${formatCurrency(lemonNet, currencySymbol)} net (${lemonEffectiveRate.toFixed(2)}% drag)
+6. Gumroad Direct: ${formatCurrency(gumroadNet, currencySymbol)} net
+Best Active Option: ${bestActiveName} (${formatCurrency(bestActiveNet, currencySymbol)}/mo)
 Calculated via SwiftKitHub: ${window.location.href}`;
 
     navigator.clipboard.writeText(text);
@@ -323,7 +305,6 @@ Calculated via SwiftKitHub: ${window.location.href}`;
     setTimeout(() => setCopiedBreakdown(false), 2000);
   };
 
-  // Receipt Modal Bridge
   const modalInputs: CalculatorInputs = useMemo(
     () => ({
       price: productPrice,
@@ -333,7 +314,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
       shippingCost: 0,
       referralFeePercent: 0,
       listingFeeFixed: 0,
-      processingFeePercent: comparisonResults.stripeEffectiveRate,
+      processingFeePercent: comparisonResults.polarSelected.effectiveRate,
       processingFeeFixed: 0,
       affiliatePercent: 0,
       offsiteAdsPercent: 0,
@@ -342,19 +323,20 @@ Calculated via SwiftKitHub: ${window.location.href}`;
       adSpendCpa: 0,
       additionalCostFixed: 0,
     }),
-    [productPrice, comparisonResults]
+    [productPrice, comparisonResults.polarSelected.effectiveRate]
   );
 
-  const modalOutputs: CalculatorOutputs = useMemo(
-    () => calculateOrderMetrics(modalInputs),
-    [modalInputs]
-  );
+  const modalOutputs: CalculatorOutputs = useMemo(() => calculateOrderMetrics(modalInputs), [modalInputs]);
+
+  const polarVsStripeDiff = comparisonResults.polarSelected.netPayout - comparisonResults.stripeDirectNet;
 
   return (
     <ToolPageTemplate
       route={route}
+      title={route.h1}
       currencySymbol={currencySymbol}
-      badgeText="Stripe vs. MoR 2026 Benchmark Engine"
+      badgeText="2026 MoR & Lemon Squeezy Migration Engine"
+      showModeToggle={false}
       onReset={handleReset}
       onShare={handleCopyLink}
       copiedLink={copiedLink}
@@ -380,13 +362,24 @@ Calculated via SwiftKitHub: ${window.location.href}`;
       }
       presetRow={
         <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between flex-wrap gap-2 pt-1">
+          {/* Lemon Squeezy Sunset Advisory Banner */}
+          <div className="p-3.5 rounded-[14px] bg-amber-50 border border-amber-200/90 text-xs text-amber-950 flex items-start gap-2.5">
+            <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+            <div className="leading-relaxed">
+              <strong>Lemon Squeezy Sunset Notice (Nov 16, 2026):</strong> New store sign-ups are closed and all processing &amp; subscription renewals permanently end <strong>March 31, 2027</strong>. Eligible merchants can migrate to <strong>Stripe Managed Payments</strong> (1.5% promo rate through Dec 1, 2027; 3.5% standard + Stripe card fees after; ~37 supported countries, no built-in license keys/storefront/PayPal subs) or switch to <strong>Polar.sh</strong> tiered MoR pricing.
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between flex-wrap gap-2 pt-0.5">
             <span className="text-[13px] font-bold text-[#110E1B] flex items-center gap-2">
               <Scale className="w-4 h-4 text-[#6929EC]" />
-              <span>Direct Payment Gateway vs. Merchant of Record (MoR) Showdown</span>
+              <span>Stripe Direct vs. Stripe Managed Payments vs. Polar.sh vs. Lemon Squeezy</span>
             </span>
             <div className="text-[12px] text-[#5E5B70]">
-              2026 Benchmarks: <strong className="text-[#110E1B]">Stripe (2.9% + $0.30)</strong> vs <strong className="text-[#110E1B]">Polar (4%)</strong> vs <strong className="text-[#110E1B]">Lemon Squeezy (5%)</strong>
+              Active MoR Winner:{' '}
+              <strong className="text-[#110E1B]">
+                {comparisonResults.bestActiveName} ({formatCurrency(comparisonResults.bestActiveNet, currencySymbol)}/mo)
+              </strong>
             </div>
           </div>
 
@@ -416,15 +409,14 @@ Calculated via SwiftKitHub: ${window.location.href}`;
       }
       inputsPanel={
         <div className="space-y-6">
-          {/* Main Volume & Pricing Card */}
           <div className="p-5 md:p-6 rounded-[16px] bg-white border border-[#EAE7F5] shadow-xs">
             <div className="flex items-center justify-between pb-4 border-b border-[#F0EDFA] mb-5">
               <div>
                 <h2 className="text-[16px] font-bold text-[#110E1B]">
-                  Product &amp; Sales Volume Parameters
+                  Revenue, Geography &amp; Compliance Inputs
                 </h2>
                 <p className="text-[12.5px] text-[#5E5B70]">
-                  Configure your product pricing, transaction volume, and international buyer mix
+                  Configure ticket price, volume, international cards, and Polar.sh tier
                 </p>
               </div>
               <button
@@ -456,45 +448,80 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                 onChange={setMonthlyOrders}
                 min={1}
                 step={25}
-                helpText={`Generates ${formatCurrency(monthlyGrossVolume, currencySymbol)} monthly gross revenue`}
+                helpText={`Generates ${formatCurrency(comparisonResults.gross, currencySymbol)} monthly gross revenue`}
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 pt-4 border-t border-[#F0EDFA]">
               <ResilientInput
                 id="intlPercent"
-                label="International Orders Percentage"
+                label="Non-US International Cards (%)"
                 value={intlPercent}
                 onChange={setIntlPercent}
                 suffix="%"
                 min={0}
                 max={100}
                 step={5}
-                helpText="Triggers +1.5% Stripe cross-border card surcharge"
+                helpText="Adds +1.5% on Stripe, Polar.sh, and Lemon Squeezy"
               />
 
               <ResilientInput
                 id="monthlyTaxSoftwareCpa"
-                label="Sales Tax Software / CPA Cost ($/mo)"
+                label="Sales Tax Software / CPA ($/mo)"
                 value={monthlyTaxSoftwareCpa}
                 onChange={setMonthlyTaxSoftwareCpa}
                 prefix={currencySymbol}
                 min={0}
                 step={25}
-                helpText="Required only for Stripe Direct (TaxJar, Quaderno, or CPA filing)"
+                helpText="Applies only to Stripe Direct (VAT/GST filings & tax SaaS)"
               />
+            </div>
+
+            {/* Polar.sh Tier Selector (May 27, 2026 schedule) */}
+            <div className="mt-4 pt-4 border-t border-[#F0EDFA]">
+              <div className="flex items-center justify-between mb-2">
+                <label className="text-[13px] font-bold text-[#110E1B]">
+                  Polar.sh Plan Tier (May 2026 Schedule)
+                </label>
+                <span className="text-[11px] font-mono text-[#6929EC] font-semibold">
+                  Selected: {comparisonResults.polarSelected.name}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {POLAR_PLAN_OPTIONS.map((opt) => {
+                  const isActive = polarPlan === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setPolarPlan(opt.id)}
+                      className={`p-2.5 rounded-[10px] border text-left transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-[#F5F2FD] border-[#6929EC] text-[#110E1B] shadow-2xs'
+                          : 'bg-white border-[#EAE7F5] text-[#5E5B70] hover:border-[#6929EC]/40'
+                      }`}
+                    >
+                      <div className={`text-[12px] font-bold ${isActive ? 'text-[#6929EC]' : 'text-[#110E1B]'}`}>
+                        {opt.label}
+                      </div>
+                      <div className="text-[10.5px] text-[#86829A]">{opt.rateNote}</div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="pt-4 border-t border-[#F0EDFA] flex items-center justify-between mt-4">
               <div>
                 <div className="text-[13px] font-bold text-[#110E1B]">Enable Stripe Tax (0.50% fee)</div>
                 <div className="text-[11.5px] text-[#5E5B70]">
-                  Calculates and collects sales tax at checkout on direct Stripe
+                  Calculates and collects tax at checkout on Stripe Direct
                 </div>
               </div>
               <button
                 type="button"
                 role="switch"
+                aria-label="Enable Stripe Tax"
                 aria-checked={enableStripeTax}
                 onClick={() => setEnableStripeTax(!enableStripeTax)}
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
@@ -510,28 +537,27 @@ Calculated via SwiftKitHub: ${window.location.href}`;
             </div>
           </div>
 
-          {/* Educational Comparison Guide */}
-          <div className="p-5 rounded-[16px] bg-[#FBFBFE] border border-[#EAE7F5] text-xs text-[#5E5B70] space-y-2.5">
+          <div className="p-5 rounded-[16px] bg-[#FBFBFE] border border-[#EAE7F5] text-xs text-[#5E5B70] space-y-2.5 leading-relaxed">
             <div className="font-bold text-[#110E1B] flex items-center gap-1.5 text-sm">
               <Info className="w-4 h-4 text-[#6929EC]" />
-              <span>What is the Difference Between Stripe and a Merchant of Record?</span>
+              <span>Stripe Managed Payments vs. Polar.sh vs. Stripe Direct</span>
             </div>
             <p>
-              With <strong>Stripe Direct</strong>, you are the merchant of record: you collect payments at a lower processing rate (2.9% + $0.30), but your business is legally liable for registering, collecting, remitting, and filing sales tax &amp; EU VAT across 100+ tax jurisdictions.
+              <strong>Stripe Managed Payments</strong> (migration opened Dec 2, 2026) acts as Merchant of Record inside Stripe at <strong>1.5% promo through Dec 1, 2027</strong> (3.5% standard afterward) plus card processing, but lacks built-in license keys, digital delivery, affiliate programs, PayPal subscriptions, and covers ~37 countries.
             </p>
             <p>
-              With a <strong>Merchant of Record (Lemon Squeezy, Polar.sh)</strong>, they legally resell your product. They absorb 100% of global tax filing liabilities, generate compliant VAT invoices, and shield you from individual international tax audits in exchange for a higher fee (4%–5%).
+              <strong>Polar.sh</strong> operates a tiered MoR schedule: <strong>Starter ($0/mo: 5% + $0.50)</strong> below ~$1,379/mo GMV, and <strong>Pro ($20/mo: 3.8% + $0.40)</strong> above it (+1.5% on non-US cards across all tiers), including license keys, usage metering, and GitHub benefits.
             </p>
           </div>
         </div>
       }
       resultPanel={
         <div className="space-y-6">
-          {/* Main Statement Card: Signature Electric Violet */}
+          {/* Hero Card */}
           <div className="bg-gradient-to-b from-[#6929EC] to-[#4F14C7] rounded-[20px] p-5 sm:p-7 text-white shadow-[0_20px_48px_-12px_rgba(105,41,236,0.36)] relative overflow-hidden">
             <div className="flex items-center justify-between pb-4 border-b border-white/20 mb-4">
               <span className="text-[11px] font-mono uppercase tracking-[0.08em] text-white/90 font-bold">
-                Monthly Net Revenue Verdict (2026)
+                2026 Active Platform Verdict
               </span>
               <span className="text-[11px] font-mono text-white/80">
                 GMV: {formatCurrency(comparisonResults.gross, currencySymbol)}
@@ -540,131 +566,163 @@ Calculated via SwiftKitHub: ${window.location.href}`;
 
             <div className="mb-6">
               <div className="text-[12px] text-white/90 font-medium mb-1">
-                Highest Net Take-Home Payout
+                Highest Net Payout ({comparisonResults.bestActiveName})
               </div>
-              <div className="flex items-baseline gap-3">
+              <div className="flex items-baseline gap-3 flex-wrap">
                 <span className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight tabular-nums text-white">
                   {currencySymbol}
-                  <OdometerNumber
-                    value={Math.max(comparisonResults.stripeNetPayout, comparisonResults.bestMorNet).toFixed(2)}
-                  />
+                  <OdometerNumber value={comparisonResults.bestActiveNet.toFixed(2)} />
                 </span>
                 <span className="text-sm font-bold text-emerald-300">
-                  {comparisonResults.stripeVsBestMorDiff >= 0
-                    ? `Stripe wins (+${formatCurrency(comparisonResults.stripeVsBestMorDiff, currencySymbol)}/mo)`
-                    : `${comparisonResults.bestMorName} wins (+${formatCurrency(Math.abs(comparisonResults.stripeVsBestMorDiff), currencySymbol)}/mo)`}
+                  {comparisonResults.annualSavingsVsLemonSqueezy >= 0
+                    ? `+${formatCurrency(comparisonResults.annualSavingsVsLemonSqueezy, currencySymbol)}/yr vs. Lemon Squeezy`
+                    : `${formatCurrency(comparisonResults.annualSavingsVsLemonSqueezy, currencySymbol)}/yr vs. Lemon Squeezy`}
                 </span>
               </div>
             </div>
 
-            {/* Side-by-Side Platform Showdown Cards */}
-            <div className="grid grid-cols-2 gap-3 mb-5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
               <div className="p-3.5 rounded-[14px] bg-white/10 border border-white/15">
-                <div className="text-[11px] font-bold text-white mb-0.5">Stripe Direct</div>
+                <div className="text-[11px] font-bold text-white mb-0.5">{comparisonResults.polarSelected.name}</div>
                 <div className="text-[18px] font-extrabold text-white tabular-nums">
-                  {formatCurrency(comparisonResults.stripeNetPayout, currencySymbol)}
+                  {formatCurrency(comparisonResults.polarSelected.netPayout, currencySymbol)}
                 </div>
-                <div className="text-[10px] text-white/70 mt-1">
-                  {comparisonResults.stripeEffectiveRate.toFixed(2)}% total drag (fees + CPA)
+                <div className="text-[10px] text-white/75 mt-1">
+                  {comparisonResults.polarSelected.effectiveRate.toFixed(2)}% drag • MoR tax included
                 </div>
               </div>
 
               <div className="p-3.5 rounded-[14px] bg-white/10 border border-white/15">
-                <div className="text-[11px] font-bold text-white mb-0.5">{comparisonResults.bestMorName} (MoR)</div>
+                <div className="text-[11px] font-bold text-white mb-0.5">Stripe Managed (1.5% Promo)</div>
                 <div className="text-[18px] font-extrabold text-white tabular-nums">
-                  {formatCurrency(comparisonResults.bestMorNet, currencySymbol)}
+                  {formatCurrency(comparisonResults.stripeManagedPromoNet, currencySymbol)}
                 </div>
-                <div className="text-[10px] text-white/70 mt-1">
-                  Zero tax compliance burden
+                <div className="text-[10px] text-white/75 mt-1">
+                  {comparisonResults.stripeManagedPromoEffectiveRate.toFixed(2)}% drag thru Dec 1, 2027
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-[14px] bg-white/10 border border-white/15">
+                <div className="text-[11px] font-bold text-white mb-0.5">Stripe Direct (+Tax/CPA)</div>
+                <div className="text-[18px] font-extrabold text-white tabular-nums">
+                  {formatCurrency(comparisonResults.stripeDirectNet, currencySymbol)}
+                </div>
+                <div className="text-[10px] text-white/75 mt-1">
+                  {comparisonResults.stripeDirectEffectiveRate.toFixed(2)}% drag • DIY filing
                 </div>
               </div>
             </div>
 
-            {/* Break-Even Switch Point Notice */}
             <div className="p-3.5 rounded-[14px] bg-white/10 border border-white/20 text-xs text-white/90">
               <div className="font-bold text-white mb-0.5 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                <span>Optimal Architecture Threshold</span>
+                <span>Migration &amp; Break-Even Threshold</span>
               </div>
-              {comparisonResults.breakEvenMonthlyGmv > 0 ? (
+              {comparisonResults.stripeVsPolarBreakEvenGmv > 0 ? (
                 <p className="text-[11.5px] leading-relaxed">
-                  Based on your ${monthlyTaxSoftwareCpa}/mo compliance overhead, direct Stripe becomes more profitable than Lemon Squeezy once your monthly volume exceeds <strong>{formatCurrency(comparisonResults.breakEvenMonthlyGmv, currencySymbol)}/month</strong>. Below this threshold, an MoR saves you both money and tax accounting hours.
+                  With {formatCurrency(monthlyTaxSoftwareCpa, currencySymbol)}/mo in tax filing/CPA overhead, <strong>{comparisonResults.polarSelected.name}</strong> {polarVsStripeDiff >= 0 ? `beats Stripe Direct by ${formatCurrency(polarVsStripeDiff, currencySymbol)}/mo` : `trails Stripe Direct by ${formatCurrency(Math.abs(polarVsStripeDiff), currencySymbol)}/mo`}. Stripe Direct overtakes {comparisonResults.polarSelected.name} only above <strong>{formatCurrency(comparisonResults.stripeVsPolarBreakEvenGmv, currencySymbol)}/month GMV</strong>. Note also Stripe Managed Payments jumps from {formatCurrency(comparisonResults.stripeManagedPromoFee, currencySymbol)} to <strong>{formatCurrency(comparisonResults.stripeManagedStdFee, currencySymbol)}/mo</strong> once the 1.5% promo ends Dec 1, 2027.
                 </p>
               ) : (
                 <p className="text-[11.5px] leading-relaxed">
-                  With zero compliance overhead, Stripe Direct yields higher take-home at any volume. However, ensure you budget for international tax registration.
+                  With {formatCurrency(monthlyTaxSoftwareCpa, currencySymbol)}/mo compliance overhead, Stripe Direct retains higher payout on processing fees alone—verify you also budget for global VAT/GST registration fees before leaving an MoR.
                 </p>
               )}
             </div>
           </div>
 
-          {/* Full Platform Net Comparison Table */}
+          {/* 6-Row Platform Net Comparison Table */}
           <div className="p-5 rounded-[16px] bg-white border border-[#EAE7F5] shadow-xs">
             <h3 className="text-[14px] font-bold text-[#110E1B] mb-1">
-              All-Platform Payout Breakdown
+              6-Model Payout &amp; Fee Comparison (2026)
             </h3>
             <p className="text-[12px] text-[#5E5B70] mb-4">
-              Net deposited into your bank account across 4 popular billing models
+              Includes {intlPercent}% international card surcharges and {formatCurrency(monthlyTaxSoftwareCpa, currencySymbol)}/mo Stripe Direct tax overhead
             </p>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-[#EAE7F5] text-[#86829A] font-semibold">
-                    <th className="pb-2">Platform</th>
-                    <th className="pb-2">Model</th>
-                    <th className="pb-2">Total Cut</th>
-                    <th className="pb-2">Net Deposited</th>
-                    <th className="pb-2 text-right">Tax Filing</th>
+                    <th className="pb-2 pr-3">Platform / Tier</th>
+                    <th className="pb-2 pr-3">Rate Structure</th>
+                    <th className="pb-2 pr-3">Total Cost</th>
+                    <th className="pb-2 pr-3">Net Payout</th>
+                    <th className="pb-2 text-right">Tax &amp; Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F0EDFA]">
                   <tr className="hover:bg-[#FBFBFE]">
-                    <td className="py-2.5 font-bold text-[#110E1B]">Stripe Direct</td>
-                    <td className="py-2.5 text-[#5E5B70]">Payment Gateway</td>
-                    <td className="py-2.5 text-rose-600 font-semibold tabular-nums">
-                      -{formatCurrency(comparisonResults.stripeTotalDeductions, currencySymbol)}
+                    <td className="py-2.5 pr-3 font-bold text-[#110E1B]">{comparisonResults.polarSelected.name}</td>
+                    <td className="py-2.5 pr-3 text-[#5E5B70]">
+                      ${comparisonResults.polarSelected.monthlyFee}/mo + {comparisonResults.polarSelected.ratePct}% + ${comparisonResults.polarSelected.fixedTx.toFixed(2)} (+1.5% intl)
                     </td>
-                    <td className="py-2.5 text-emerald-600 font-bold tabular-nums">
-                      {formatCurrency(comparisonResults.stripeNetPayout, currencySymbol)}
+                    <td className="py-2.5 pr-3 text-rose-600 font-semibold tabular-nums">
+                      -{formatCurrency(comparisonResults.polarSelected.totalCost, currencySymbol)}
                     </td>
-                    <td className="py-2.5 text-right font-medium text-amber-700">You must file</td>
+                    <td className="py-2.5 pr-3 text-emerald-600 font-bold tabular-nums">
+                      {formatCurrency(comparisonResults.polarSelected.netPayout, currencySymbol)}
+                    </td>
+                    <td className="py-2.5 text-right font-semibold text-emerald-700">MoR Handled</td>
                   </tr>
 
                   <tr className="hover:bg-[#FBFBFE]">
-                    <td className="py-2.5 font-bold text-[#110E1B]">Polar.sh</td>
-                    <td className="py-2.5 text-[#5E5B70]">Developer MoR (4%)</td>
-                    <td className="py-2.5 text-rose-600 font-semibold tabular-nums">
-                      -{formatCurrency(comparisonResults.polarFees, currencySymbol)}
+                    <td className="py-2.5 pr-3 font-bold text-[#110E1B]">Stripe Managed (LS Promo)</td>
+                    <td className="py-2.5 pr-3 text-[#5E5B70]">1.5% MoR + Card (thru Dec 1, 2027)</td>
+                    <td className="py-2.5 pr-3 text-rose-600 font-semibold tabular-nums">
+                      -{formatCurrency(comparisonResults.stripeManagedPromoFee, currencySymbol)}
                     </td>
-                    <td className="py-2.5 text-emerald-600 font-bold tabular-nums">
-                      {formatCurrency(comparisonResults.polarNetPayout, currencySymbol)}
+                    <td className="py-2.5 pr-3 text-emerald-600 font-bold tabular-nums">
+                      {formatCurrency(comparisonResults.stripeManagedPromoNet, currencySymbol)}
                     </td>
-                    <td className="py-2.5 text-right font-semibold text-emerald-700">100% Handled</td>
+                    <td className="py-2.5 text-right font-semibold text-emerald-700">MoR Handled</td>
                   </tr>
 
                   <tr className="hover:bg-[#FBFBFE]">
-                    <td className="py-2.5 font-bold text-[#110E1B]">Lemon Squeezy</td>
-                    <td className="py-2.5 text-[#5E5B70]">SaaS MoR (5%)</td>
-                    <td className="py-2.5 text-rose-600 font-semibold tabular-nums">
-                      -{formatCurrency(comparisonResults.lemonFees, currencySymbol)}
+                    <td className="py-2.5 pr-3 font-bold text-[#110E1B]">Stripe Direct</td>
+                    <td className="py-2.5 pr-3 text-[#5E5B70]">2.9%+$0.30 (+1.5% intl, Tax/CPA)</td>
+                    <td className="py-2.5 pr-3 text-rose-600 font-semibold tabular-nums">
+                      -{formatCurrency(comparisonResults.stripeDirectTotalCost, currencySymbol)}
                     </td>
-                    <td className="py-2.5 text-emerald-600 font-bold tabular-nums">
-                      {formatCurrency(comparisonResults.lemonNetPayout, currencySymbol)}
+                    <td className="py-2.5 pr-3 text-emerald-600 font-bold tabular-nums">
+                      {formatCurrency(comparisonResults.stripeDirectNet, currencySymbol)}
                     </td>
-                    <td className="py-2.5 text-right font-semibold text-emerald-700">100% Handled</td>
+                    <td className="py-2.5 text-right font-medium text-amber-700">DIY Tax Filing</td>
                   </tr>
 
                   <tr className="hover:bg-[#FBFBFE]">
-                    <td className="py-2.5 font-bold text-[#110E1B]">Gumroad</td>
-                    <td className="py-2.5 text-[#5E5B70]">Creator MoR (10%)</td>
-                    <td className="py-2.5 text-rose-600 font-semibold tabular-nums">
-                      -{formatCurrency(comparisonResults.gumroadFees, currencySymbol)}
+                    <td className="py-2.5 pr-3 font-bold text-[#110E1B]">Stripe Managed (Standard)</td>
+                    <td className="py-2.5 pr-3 text-[#5E5B70]">3.5% MoR + Card (post-Dec 2027)</td>
+                    <td className="py-2.5 pr-3 text-rose-600 font-semibold tabular-nums">
+                      -{formatCurrency(comparisonResults.stripeManagedStdFee, currencySymbol)}
                     </td>
-                    <td className="py-2.5 text-emerald-600 font-bold tabular-nums">
-                      {formatCurrency(comparisonResults.gumroadNetPayout, currencySymbol)}
+                    <td className="py-2.5 pr-3 text-emerald-600 font-bold tabular-nums">
+                      {formatCurrency(comparisonResults.stripeManagedStdNet, currencySymbol)}
                     </td>
-                    <td className="py-2.5 text-right font-semibold text-emerald-700">100% Handled</td>
+                    <td className="py-2.5 text-right font-semibold text-emerald-700">MoR Handled</td>
+                  </tr>
+
+                  <tr className="bg-amber-50/40 hover:bg-amber-50/70">
+                    <td className="py-2.5 pr-3 font-bold text-[#110E1B]">Lemon Squeezy (Legacy)</td>
+                    <td className="py-2.5 pr-3 text-[#5E5B70]">5.0% + $0.50 (+1.5% intl)</td>
+                    <td className="py-2.5 pr-3 text-rose-600 font-semibold tabular-nums">
+                      -{formatCurrency(comparisonResults.lemonTotalCost, currencySymbol)}
+                    </td>
+                    <td className="py-2.5 pr-3 text-[#5E5B70] font-bold tabular-nums">
+                      {formatCurrency(comparisonResults.lemonNet, currencySymbol)}
+                    </td>
+                    <td className="py-2.5 text-right font-semibold text-amber-800">Ends Mar 31, 2027</td>
+                  </tr>
+
+                  <tr className="hover:bg-[#FBFBFE]">
+                    <td className="py-2.5 pr-3 font-bold text-[#110E1B]">Gumroad Direct</td>
+                    <td className="py-2.5 pr-3 text-[#5E5B70]">10%+$0.50 + 2.9%+$0.30 card</td>
+                    <td className="py-2.5 pr-3 text-rose-600 font-semibold tabular-nums">
+                      -{formatCurrency(comparisonResults.gumroadTotalCost, currencySymbol)}
+                    </td>
+                    <td className="py-2.5 pr-3 text-emerald-600 font-bold tabular-nums">
+                      {formatCurrency(comparisonResults.gumroadNet, currencySymbol)}
+                    </td>
+                    <td className="py-2.5 text-right font-semibold text-emerald-700">MoR Handled</td>
                   </tr>
                 </tbody>
               </table>
@@ -672,7 +730,12 @@ Calculated via SwiftKitHub: ${window.location.href}`;
           </div>
         </div>
       }
-      recommendedRail={<RecommendedToolsRail currentSlug={route.slug} />}
+      recommendedRail={
+        <RecommendedToolsRail
+          currentSlug={route.slug}
+          toolSlugs={['stripe-fee-calculator', 'paypal-fee-calculator', 'shopify-fee-calculator']}
+        />
+      }
       seoContent={<BentoSeoSection route={route} currencySymbol={currencySymbol} />}
     >
       <ReceiptCanvasModal
@@ -680,9 +743,9 @@ Calculated via SwiftKitHub: ${window.location.href}`;
         onClose={() => setIsReceiptOpen(false)}
         inputs={modalInputs}
         outputs={modalOutputs}
-        platformName="Stripe vs. Merchant of Record"
+        platformName={comparisonResults.bestActiveName}
         currencySymbol={currencySymbol}
-        toolTitle="Stripe vs Lemon Squeezy vs Polar Showdown 2026"
+        toolTitle="Stripe vs Polar vs Lemon Squeezy 2026 Audit"
       />
     </ToolPageTemplate>
   );

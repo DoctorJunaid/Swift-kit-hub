@@ -133,7 +133,9 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               isDark ? 'text-white' : 'text-[#110E1B]'
             }`}>
               {toolDisplayName}
-              <span className="sr-only">: {safeRoute.h1 || toolDisplayName}</span>
+              {safeRoute.h1 && safeRoute.h1 !== toolDisplayName && (
+                <span className="sr-only">: {safeRoute.h1}</span>
+              )}
             </h1>
           </div>
 

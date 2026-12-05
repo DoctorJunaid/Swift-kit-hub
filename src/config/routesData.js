@@ -12747,102 +12747,124 @@ export const ALL_ROUTES = [
 {
   "slug": "eu-3-euro-low-value-parcel-duty-ioss",
     "path": "/eu-3-euro-low-value-parcel-duty-ioss",
-  "title": "EU Customs Reform (€3 Duty & IOSS VAT) Calculator | SwiftKitHub",
-  "metaDescription": "Model the EU July 2026 customs reform impact: €3 flat customs duty on parcels under €150 and mandatory IOSS VAT collection for cross-border e-commerce.",
-  "h1": "EU €3 Flat Duty & IOSS VAT Landed Cost Calculator",
-  "subtitle": "Simulate cross-border e-commerce margins under the EU Customs Reform: elimination of the €150 duty threshold, €3.00 flat customs duty per parcel, and destination VAT.",
-  "targetKeyword": "EU Customs Reform (€3 Duty & IOSS VAT) Calculator",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "title": "EU €3 Duty + €2 Handling & IOSS VAT Calculator (2026)",
+  "metaDescription": "Calculate EU low-value parcel costs under 2026 rules: €3 flat customs duty + €2 Union handling fee per tariff line, IOSS VAT, and DDU fees.",
+  "h1": "EU €3 Duty, €2 Handling Fee & IOSS VAT Landed Cost Calculator",
+  "subtitle": "Calculate exact 2026 EU cross-border landed costs under Council Reg. (EU) 2026/382 (€3 flat duty/line ≤ €150) and Delegated Reg. (EU) 2026/2152 (€2 non-refundable Union handling fee/line) plus destination IOSS VAT.",
+  "targetKeyword": "EU €3 Duty + €2 Handling & IOSS VAT Calculator 2026",
+  "badge": "100% Client-Side Workbench • EU Reg. 2026/382 + 2026/2152",
   "category": "ecommerce-shopify-calculators",
   "categorySlug": "ecommerce-shopify-calculators",
   "categoryName": "E-Commerce & Shopify Calculators",
   "isProgrammatic": true,
   "presetData": {
-    "factoryCogs": 14,
-    "airShippingCost": 6,
-    "euVatRatePercent": 20,
-    "flatCustomsDutyEuro": 3,
-    "retailPriceEuro": 45
+    "intrinsicGoodsValue": 14,
+    "shippingCost": 6,
+    "distinctTariffLines": 1,
+    "euVatRatePercent": 19,
+    "isIossRegistered": true,
+    "includeUnionHandlingFee": true,
+    "retailPriceIncVat": 45
   },
   "formulaBreakdown": [
     {
-      "title": "EU Post-Reform Landed Cost Formula",
-      "symbol": "L_EU",
-      "formula": "Landed = (Factory_COGS + Shipping + Flat_Customs_Duty) * (1 + Destination_VAT_Rate)",
-      "explanation": "Applies the mandatory €3.00 flat duty per parcel subheading plus destination member-state VAT (19%-27%) across total landed value."
+      "title": "EU 2026 Combined Border Levies & VAT Base",
+      "symbol": "EU_LANDED_2026",
+      "formula": "Landed = (Goods + Shipping + €3_Duty_Per_Line + €2_Handling_Per_Line) × (1 + VAT%) + DDU_Brokerage",
+      "explanation": "Both the July 1, 2026 €3.00 flat customs duty (≤ €150) and the Nov 1, 2026 €2.00 Union Handling Fee apply per distinct tariff declaration line (HS code + origin) and enter the EU import VAT taxable base."
+    },
+    {
+      "title": "Seller Net Margin Isolation (VAT-Inclusive Checkout)",
+      "symbol": "EU_MARGIN",
+      "formula": "Seller_Net = (Retail_Inc_VAT ÷ (1 + VAT%)) - Product_COGS - Shipping - €3_Duty - €2_Handling",
+      "explanation": "Removes collected destination VAT before deducting landed COGS, outbound freight, and non-recoverable per-line customs and handling charges."
     }
   ],
   "workedExample": {
-    "sellingPrice": 100,
-    "cogs": 0,
-    "shipping": 0,
-    "platformFeeLabel": "Preset Calculations",
-    "platformFeeAmount": 0,
+    "sellingPrice": 45,
+    "cogs": 14,
+    "shipping": 6,
+    "platformFeeLabel": "€3.00 Flat Duty + €2.00 Union Handling + 19% DE VAT",
+    "platformFeeAmount": 9.75,
     "adSpend": 0,
-    "grossProfitBeforeAds": 100,
+    "grossProfitBeforeAds": 12.82,
     "breakEvenRoas": 1,
-    "netProfit": 100,
-    "netMargin": 100,
+    "netProfit": 12.82,
+    "netMargin": 28.49,
     "narrativeSteps": [
       {
-        "step": "Step 1: Pre-Reform Baseline (€150 Exemption)",
-        "math": "€14 COGS + €6 Shipping + €0 Duty = €20 Landed before VAT",
-        "explanation": "Result: Parcels under €150 entered duty-free (subject only to VAT)"
+        "step": "Step 1: Pre-July 2026 Duty-Free Baseline (€14 Goods + €6 Shipping)",
+        "math": "(€14.00 + €6.00) × 1.19 = €23.80 Landed (€0 Duty, €0 Handling)",
+        "explanation": "Legacy €150 duty-free exemption baseline before July 2026 EU customs reform."
       },
       {
-        "step": "Step 2: Post-Reform Landed Value with €3 Flat Duty",
-        "math": "€14 COGS + €6 Shipping + €3.00 Flat Duty = €23.00 Customs Value",
-        "explanation": "Result: Mandatory duty added regardless of low item value"
+        "step": "Step 2: 1-Line Parcel Post-Nov 2026 (€3 Flat Duty + €2 Union Handling)",
+        "math": "VAT Base: €14 + €6 + €3.00 + €2.00 = €25.00 ➔ × 1.19 = €29.75 Landed",
+        "explanation": "Landed cost increases by +€5.95 per 1-line parcel (+25.0% jump vs pre-reform baseline)."
       },
       {
-        "step": "Step 3: German 19% Import VAT",
-        "math": "€23.00 * 1.19 = €27.37 Final Landed Cost",
-        "explanation": "Result: Total landed cost increases by €3.57 per delivered order"
+        "step": "Step 3: Multi-SKU 3-Line Parcel (€30 Goods + €6 Shipping, 3 HS Codes)",
+        "math": "€9.00 Duty + €6.00 Handling = €15.00 Levies ➔ €51.00 Base × 1.19 = €60.69",
+        "explanation": "+€17.85 reform cost jump, with €6.00 strictly non-refundable under Reg. (EU) 2026/2152 if returned."
       }
     ]
   },
   "feeScheduleTable": [
     {
       "feeType": "Germany (DE)",
-      "rate2026": "19.0%",
-      "condition": "€3.00 / subheading"
+      "rate2026": "19.0% VAT | €5.00/line",
+      "condition": "€3 duty + €2 non-refundable handling; €6.00 DHL fee if DDU"
     },
     {
       "feeType": "France (FR)",
-      "rate2026": "20.0%",
-      "condition": "€3.00 / subheading"
+      "rate2026": "20.0% VAT | €5.00/line",
+      "condition": "€3 duty + €2 non-refundable handling; €5.00 La Poste fee if DDU"
     },
     {
-      "feeType": "Italy (IT)",
-      "rate2026": "22.0%",
-      "condition": "€3.00 / subheading"
+      "feeType": "Netherlands (NL)",
+      "rate2026": "21.0% VAT | €5.00/line",
+      "condition": "€3 duty + €2 non-refundable handling; €6.00 PostNL fee if DDU"
     },
     {
       "feeType": "Spain (ES)",
-      "rate2026": "21.0%",
-      "condition": "€3.00 / subheading"
+      "rate2026": "21.0% VAT | €5.00/line",
+      "condition": "€3 duty + €2 non-refundable handling; €5.88 Correos fee if DDU"
+    },
+    {
+      "feeType": "Italy (IT)",
+      "rate2026": "22.0% VAT | €5.00/line",
+      "condition": "€3 duty + €2 non-refundable handling; €7.50 Poste Italiane fee if DDU"
+    },
+    {
+      "feeType": "Sweden (SE) / Hungary (HU)",
+      "rate2026": "25.0% / 27.0% VAT | €5.00/line",
+      "condition": "€3 duty + €2 non-refundable handling; €6.00–€8.50 carrier DDU fee"
     }
   ],
   "faqs": [
     {
-      "question": "What is the EU €150 customs duty threshold reform?",
-      "answer": "The European Union customs union agreed to eliminate the historic €150 duty exemption for cross-border B2C e-commerce parcels, introducing a simplified duty bucket (typically €3 per tariff item) to combat duty undervaluation."
+      "question": "What changed in EU parcel customs in July and November 2026?",
+      "answer": "On July 1, 2026, Council Regulation (EU) 2026/382 eliminated the €150 customs duty-free threshold, introducing a €3.00 flat duty per tariff line on low-value B2C imports. On November 1, 2026, Commission Delegated Regulation (EU) 2026/2152 added a permanent €2.00 Union Handling Fee per declaration line across B2C distance sales of all values, bringing combined border levies on parcels ≤ €150 to €5.00 per tariff line before VAT."
     },
     {
-      "question": "What is the Import One-Stop Shop (IOSS)?",
-      "answer": "IOSS allows e-commerce sellers and marketplaces to collect destination VAT at checkout rather than requiring the consumer to pay customs fees upon delivery."
+      "question": "Are the €3 duty and €2 Union handling fee charged per box or per item?",
+      "answer": "Both charges are assessed per distinct customs declaration line item—grouped by 6-digit HS/TARIC tariff subheading and country of origin—not once per parcel. A single box containing three distinct product categories (three HS codes) incurs €9.00 duty + €6.00 handling (€15.00 total) before VAT."
     },
     {
-      "question": "What happens if a merchant does not register for IOSS?",
-      "answer": "Shipments sent without an IOSS number are processed as DDU (Delivered Duty Unpaid), causing the postal carrier to assess local clearance handling fees (€5-€8) directly on the customer."
+      "question": "Does registering for EU IOSS waive the €3 customs duty or €2 handling fee?",
+      "answer": "No. IOSS only handles collection and remittance of destination EU VAT (up to €150) at checkout so the buyer avoids postal DDU brokerage penalties (€4.50–€8.50). The €3.00 customs duty and €2.00 Union handling fee still apply at border clearance and form part of the taxable amount when calculating import VAT."
     },
     {
-      "question": "Does the €3 flat duty apply per item or per package?",
-      "answer": "The proposed reform applies the flat duty per tariff subheading contained in the parcel."
+      "question": "Is the €2 Union Handling Fee refunded if the EU customer returns the item?",
+      "answer": "No. Under Delegated Regulation (EU) 2026/2152, the €2.00 per-line Union Handling Fee is strictly non-refundable even when goods are returned or rejected."
     },
     {
-      "question": "Is user data sent to servers during this calculation?",
-      "answer": "No. All calculations run strictly in client browser memory."
+      "question": "What are the mandatory M-PID and S-PID product identifiers required from November 2026?",
+      "answer": "Since November 1, 2026, EU low-value distance-sale customs declarations require Merchant Product Identifiers (M-PID, your internal SKU) and Standardized Product Identifiers (S-PID, such as GTIN/EAN/UPC barcodes) to verify tariff classification."
+    },
+    {
+      "question": "Does this EU parcel duty calculator store or transmit my supplier costs?",
+      "answer": "No. All EU customs duty, Union handling fee, IOSS VAT, and net profit calculations execute 100% locally in your browser with zero server uploads."
     }
   ]
 },
@@ -13364,101 +13386,123 @@ export const ALL_ROUTES = [
 {
   "slug": "stripe-vs-lemon-squeezy-vs-polar-mor",
     "path": "/stripe-vs-lemon-squeezy-vs-polar-mor",
-  "title": "Stripe vs. Lemon Squeezy vs. Polar Fee Comparison | SwiftKitHub",
-  "metaDescription": "Compare Merchant of Record (MoR) fees between Stripe Direct, Lemon Squeezy (5%+$0.50), and Polar (4%+$0.40) including global sales tax compliance costs.",
-  "h1": "Stripe vs. Lemon Squeezy vs. Polar MoR Fee Showdown",
-  "subtitle": "Evaluate total cost of ownership between direct gateway processing (Stripe) and modern developer Merchants of Record (Lemon Squeezy and Polar.sh) across SaaS and digital downloads.",
-  "targetKeyword": "Stripe vs. Lemon Squeezy vs. Polar Fee Comparison",
-  "badge": "100% Client-Side Workbench • 2026 Industry Formulas • Instant Results",
+  "title": "Stripe vs Polar vs Lemon Squeezy (2026 MoR Calculator)",
+  "metaDescription": "Compare 2026 Stripe Direct, Stripe Managed Payments (1.5% promo), Polar.sh Starter/Pro, and sunsetting Lemon Squeezy fees with global tax overhead.",
+  "h1": "Stripe vs. Polar vs. Lemon Squeezy: 2026 MoR Fee & Migration Calculator",
+  "subtitle": "Model true 2026 take-home pay across Stripe Direct, Stripe Managed Payments (1.5% migration promo vs 3.5% list), Polar.sh Starter/Pro tiers, and sunsetting Lemon Squeezy (ending March 31, 2027).",
+  "targetKeyword": "Stripe vs Polar vs Lemon Squeezy 2026 MoR Calculator",
+  "badge": "100% Client-Side Workbench • Verified Dec 2026 MoR Schedules",
   "category": "ecommerce-shopify-calculators",
   "categorySlug": "ecommerce-shopify-calculators",
   "categoryName": "E-Commerce & Shopify Calculators",
   "isProgrammatic": true,
   "presetData": {
-    "monthlyVolume": 15000,
-    "averageOrderValue": 49,
-    "internationalPercent": 30,
-    "currencySymbol": "$"
+    "productPrice": 50,
+    "monthlyOrders": 200,
+    "intlPercent": 30,
+    "monthlyTaxSoftwareCpa": 250,
+    "enableStripeTax": true,
+    "polarPlan": "Pro ($20/mo + 3.8% + $0.40)"
   },
   "formulaBreakdown": [
     {
-      "title": "Merchant of Record True Cost Comparison",
-      "symbol": "MOR_COMP",
-      "formula": "Net_Savings = (Gross * MoR_Rate) - (Gross * Stripe_Rate + Sales_Tax_SaaS_Cost + Accountant_Cost)",
-      "explanation": "MoRs charge higher processing cuts (4%-5%) but eliminate 100% of global VAT/GST registrations and sales tax filing software overhead."
+      "title": "Merchant of Record vs. DIY Stripe Direct Cost",
+      "symbol": "MOR_2026",
+      "formula": "Net_Diff = (Stripe_Card_Fees + Stripe_Tax_0.5% + Monthly_CPA) - (MoR_Monthly_Fee + GMV * MoR_Rate + Orders * Fixed + Intl_Surcharge)",
+      "explanation": "Evaluates whether a Merchant of Record (Polar.sh or Stripe Managed Payments) leaves higher net bank payout than direct Stripe processing once global VAT/sales tax compliance and filing software are included."
+    },
+    {
+      "title": "Polar.sh Starter vs. Pro Break-Even Volume",
+      "symbol": "POLAR_BE",
+      "formula": "Monthly_GMV_BreakEven = $20 / (0.012 + ($0.10 / Average_Ticket))",
+      "explanation": "At a $50 ticket, moving from Polar Starter ($0/mo, 5.0%+$0.50) to Polar Pro ($20/mo, 3.8%+$0.40) saves 1.4% per order and breaks even at roughly $1,429/month (or ~$1,379/mo at $40 tickets)."
     }
   ],
   "workedExample": {
-    "sellingPrice": 100,
+    "sellingPrice": 50,
     "cogs": 0,
     "shipping": 0,
-    "platformFeeLabel": "Preset Calculations",
-    "platformFeeAmount": 0,
+    "platformFeeLabel": "Polar.sh Pro ($20/mo + 3.8% + $0.40 + 1.5% intl)",
+    "platformFeeAmount": 525,
     "adSpend": 0,
-    "grossProfitBeforeAds": 100,
+    "grossProfitBeforeAds": 9475,
     "breakEvenRoas": 1,
-    "netProfit": 100,
-    "netMargin": 100,
+    "netProfit": 9475,
+    "netMargin": 94.75,
     "narrativeSteps": [
       {
-        "step": "Step 1: Direct Stripe Gateway Cost",
-        "math": "($10,000 * 2.9%) + (200 * $0.30) = $350.00 Stripe Fees",
-        "explanation": "Result: + $50 Stripe Tax + $250/mo Tax Filing Service = $650 Total Cost"
+        "step": "Step 1: Stripe Direct (2.9% dom / 4.4% intl + $0.30 + 0.5% Stripe Tax + $250 CPA)",
+        "math": "$395.00 Card Fees + $50.00 Stripe Tax + $250.00 CPA = $695.00 Total Cost",
+        "explanation": "Net payout $9,305.00/mo (6.95% drag) and founder retains global tax filing liability."
       },
       {
-        "step": "Step 2: Lemon Squeezy MoR Cost",
-        "math": "($10,000 * 5.0%) + (200 * $0.50) = $600.00 Flat",
-        "explanation": "Result: Zero additional sales tax filings or software required"
+        "step": "Step 2: Stripe Managed Payments (1.5% LS Migration Promo thru Dec 1, 2027)",
+        "math": "$395.00 Card Fees + ($10,000 × 1.5% MoR) = $545.00 Promo ($745.00 at 3.5% std)",
+        "explanation": "Net payout $9,455.00/mo during migration promo, dropping to $9,255.00/mo on Dec 2, 2027."
       },
       {
-        "step": "Step 3: Polar.sh Developer MoR Cost",
-        "math": "($10,000 * 4.0%) + (200 * $0.40) = $480.00 Flat",
-        "explanation": "Result: Saves $120/mo over Lemon Squeezy and $170/mo over DIY Stripe"
+        "step": "Step 3: Polar.sh Pro ($20/mo + 3.8% + $0.40 + 1.5% on 30% Intl Cards)",
+        "math": "$20.00 Plan + $380.00 (3.8%) + $80.00 (200×$0.40) + $45.00 Intl = $525.00 Total",
+        "explanation": "Net payout $9,475.00/mo — saves $120/mo ($1,440/yr) over sunsetting Lemon Squeezy ($645.00 cost) and $170/mo over Stripe Direct."
       }
     ]
   },
   "feeScheduleTable": [
     {
-      "feeType": "Stripe Direct (Standard)",
-      "rate2026": "2.9% + $0.30",
-      "condition": "Seller responsible (+0.5% for Stripe Tax)"
+      "feeType": "Polar.sh Starter / Pro (May 2026)",
+      "rate2026": "$0/mo (5%+$0.50) or $20/mo (3.8%+$0.40)",
+      "condition": "+1.5% non-US cards; full MoR tax, license keys & digital delivery"
     },
     {
-      "feeType": "Polar.sh (Developer MoR)",
-      "rate2026": "4.0% + $0.40",
-      "condition": "100% Handled globally by Polar"
+      "feeType": "Stripe Managed Payments (LS Promo)",
+      "rate2026": "1.5% MoR + Stripe card fees",
+      "condition": "Promo thru Dec 1, 2027 (~37 countries); no license keys or PayPal subs"
     },
     {
-      "feeType": "Lemon Squeezy (MoR)",
-      "rate2026": "5.0% + $0.50",
-      "condition": "100% Handled globally by Lemon"
+      "feeType": "Stripe Managed Payments (Standard)",
+      "rate2026": "3.5% MoR + Stripe card fees",
+      "condition": "List rate after Dec 1, 2027 (~6.4%+$0.30 effective US card)"
     },
     {
-      "feeType": "Gumroad (Legacy MoR)",
-      "rate2026": "10.0% flat fee",
-      "condition": "100% Handled by Gumroad"
+      "feeType": "Stripe Direct (+ Stripe Tax)",
+      "rate2026": "2.9% + $0.30 (+1.5% intl, +0.5% Tax)",
+      "condition": "Seller manages global VAT/GST registrations & CPA filings"
+    },
+    {
+      "feeType": "Lemon Squeezy (Sunsetting)",
+      "rate2026": "5.0% + $0.50 (+1.5% intl/PayPal)",
+      "condition": "Sign-ups closed Nov 16, 2026; processing ends March 31, 2027"
+    },
+    {
+      "feeType": "Gumroad Direct",
+      "rate2026": "12.9% + $0.80 combined",
+      "condition": "10%+$0.50 platform + 2.9%+$0.30 card (30% via Gumroad Discover)"
     }
   ],
   "faqs": [
     {
-      "question": "What is a Merchant of Record (MoR)?",
-      "answer": "A Merchant of Record is the legal entity that sells goods or services to the end customer. The MoR assumes full legal responsibility for collecting and remitting global sales tax, VAT, and GST, as well as handling chargebacks."
+      "question": "When is Lemon Squeezy shutting down and what happens to active subscriptions?",
+      "answer": "Lemon Squeezy closed to new store sign-ups on November 16, 2026 and will permanently stop processing all transactions and subscription renewals on March 31, 2027. Existing stores must migrate active subscribers to Stripe Managed Payments or an alternative Merchant of Record before that cutoff."
     },
     {
-      "question": "When should a startup switch from Lemon Squeezy or Polar to Stripe?",
-      "answer": "Typically around $50,000 to $100,000 in monthly recurring revenue (MRR). At that scale, the ~1%-2% fee delta justifies hiring dedicated tax accountants and licensing enterprise tax software like Avalara."
+      "question": "How does Stripe Managed Payments pricing compare after the 1.5% migration promo expires?",
+      "answer": "Eligible Lemon Squeezy stores migrating after December 2, 2026 receive a promotional 1.5% Managed Payments fee plus standard Stripe card processing (2.9% + $0.30 domestic, +1.5% international) through December 1, 2027. After that date, the Managed Payments fee reverts to 3.5% stacked on top of card fees (~6.4% domestic effective), making Polar.sh Pro (3.8% + $0.40) cheaper at most mid-tier SaaS volumes."
     },
     {
-      "question": "Does Polar.sh support GitHub sponsorships and digital software licenses?",
-      "answer": "Yes. Polar.sh is explicitly tailored for open-source developers, SaaS founders, and digital product creators with built-in GitHub integration."
+      "question": "What features are missing in Stripe Managed Payments compared to Lemon Squeezy or Polar.sh?",
+      "answer": "Stripe Managed Payments handles global tax compliance and card processing in roughly 37 supported countries, but does not natively provide hosted storefronts, digital file delivery, software license key generation, built-in affiliate management, or PayPal subscription renewals."
     },
     {
-      "question": "Are there payout fees when withdrawing funds from an MoR?",
-      "answer": "Most MoRs process payouts via Stripe Connect or PayPal. Payout fees vary between $0 for local bank transfers and $1.50-$20 for international cross-border SWIFT transfers."
+      "question": "How does Polar.sh tiered pricing work after the May 27, 2026 update?",
+      "answer": "Organizations created before May 27, 2026 kept a grandfathered 4% + $0.40 early-member rate (plus 0.5% subscription surcharge). New Polar.sh accounts choose Starter ($0/mo, 5% + $0.50), Pro ($20/mo, 3.8% + $0.40), Growth ($100/mo, 3.6% + $0.35), or Scale ($400/mo, 3.4% + $0.30). All plans add +1.5% for non-US international cards."
     },
     {
-      "question": "Is my revenue data tracked on SwiftKitHub?",
-      "answer": "No. All calculations run client-side in your browser with zero remote logging."
+      "question": "At what monthly revenue should I switch from an MoR to Stripe Direct?",
+      "answer": "For a typical $50 SaaS product with 30% international buyers and $250/month in sales tax/CPA filing costs, Stripe Direct only beats Polar.sh Pro once monthly GMV exceeds roughly $38,300/month. Below that volume, an MoR saves cash and eliminates multi-state and EU VAT filing liability."
+    },
+    {
+      "question": "Are my SaaS revenue inputs transmitted to SwiftKitHub servers?",
+      "answer": "No. All fee simulations, tax comparisons, and break-even checks run 100% locally in your browser with zero server logging or account sign-up."
     }
   ]
 },

@@ -70,32 +70,17 @@ export function buildOrganizationAndWebsiteSchema() {
         height: 512,
       },
       description:
-        'SwiftKitHub is a free, no-ads, no-signup online workbench of 72 client-side calculators across 10 specialized suites. Includes ROAS calculator online free, break-even ROAS calculator, CPM/CPC/CTR calculator, Meta Ads profit calculator, Facebook ads ROAS calculator, TikTok Shop fee calculator 2026, Shopify fee calculator, Etsy fee calculator, PDF tools, and developer utilities — instant results, 100% private, client-side.',
+        'SwiftKitHub is a privacy-first, client-side e-commerce seller fee, import tariff, margin, and payout ledger platform covering Etsy, Shopify, TikTok Shop, Amazon FBA, Stripe, PayPal, US CBP Section 321 De Minimis tariffs, EU IOSS parcel duties, Break-Even ROAS, and CSV payout reconciliation.',
       areaServed: SERVED_REGIONS,
       knowsAbout: [
-        'Return on Ad Spend (ROAS)',
-        'Free ROAS Calculator Online No Ads',
-        'Break-Even ROAS Calculation',
-        'Break-Even ROAS Calculator Online Free',
-        'Target ROAS Calculator',
-        'Profit on Ad Spend (POAS)',
-        'Meta Ads Profit Calculator Online Free',
-        'Facebook Ads ROAS Calculator Free',
-        'Instagram Ads ROI Calculator',
-        'CPM Calculator Online Free',
-        'CPC Calculator Online Free No Signup',
-        'CTR Calculator Online',
-        'Ad Campaign Performance Calculator',
-        'Product Margin Calculator Online Free',
-        'Free Online Product Margin Calculator',
-        'Markup Calculator Online Free',
-        'E-Commerce Unit Economics',
-        'TikTok Shop Seller Fees 2026',
-        'Shopify Payments Processing Rates',
-        'Etsy Seller Transaction & Offsite Ad Fees',
-        'Stripe & PayPal Merchant Processing Fees',
-        'Free Online Calculators No Ads No Signup',
-        'Client-Side Browser Utilities',
+        'E-Commerce Seller Fees',
+        'US CBP Section 321 De Minimis Tariffs',
+        'EU IOSS & Low-Value Parcel Customs Duties',
+        'Merchant of Record Pricing',
+        'Shopify, Etsy, TikTok Shop & Amazon FBA Fees',
+        'Stripe & PayPal Payment Processing Fees',
+        'Break-Even ROAS & Unit Economics',
+        'Marketplace Payout CSV Reconciliation',
       ],
     },
     {
@@ -166,11 +151,9 @@ export function syncDocumentHeadForPath(currentPath: string) {
     description = 'The tool or resource you are looking for does not exist on SwiftKitHub. Explore 74 client-side calculators and utilities.';
     keywords = '404, page not found, swiftkithub, calculators, tools';
   } else if (matchedRoute) {
-    title = isHome
-      ? 'SwiftKitHub — Free Tools for Marketers, Sellers & Builders'
-      : matchedRoute.title;
+    title = matchedRoute.title;
     description = matchedRoute.metaDescription;
-    keywords = `${matchedRoute.targetKeyword}, ${matchedRoute.h1}, SwiftKitHub, Swift Kit Hub, free online, no ads, no signup, free, fast, online calculator, ${matchedRoute.targetKeyword} free, ${matchedRoute.targetKeyword} online, 2026 fee schedule, US UK Canada Australia`;
+    keywords = `${matchedRoute.targetKeyword}, ${matchedRoute.h1}, SwiftKitHub, 2026 seller fee calculator`;
   } else if (matchedCategory) {
     title = `${matchedCategory.name} — Free Online Suite | SwiftKitHub`;
     description = `${matchedCategory.description} Run ${matchedCategory.tools.length} fast, 100% client-side ${matchedCategory.name.toLowerCase()} in your browser on SwiftKitHub.`;
@@ -336,7 +319,7 @@ export function syncDocumentHeadForPath(currentPath: string) {
         applicationCategory: isMarketingOrCommerce ? 'BusinessApplication' : 'UtilitiesApplication',
         operatingSystem: 'All',
         browserRequirements: 'Requires JavaScript. 100% client-side execution.',
-        dateModified: '2026-10-31',
+        dateModified: '2026-12-05',
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
         provider: { '@id': `${SITE_ORIGIN}/#organization` },
         areaServed: SERVED_REGIONS,
@@ -354,29 +337,12 @@ export function syncDocumentHeadForPath(currentPath: string) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-          ...(matchedTool
-            ? [
-                {
-                  '@type': 'ListItem',
-                  position: 2,
-                  name: matchedTool.categoryName,
-                  item: `${SITE_ORIGIN}${matchedTool.categoryPath}`,
-                },
-                {
-                  '@type': 'ListItem',
-                  position: 3,
-                  name: matchedTool.name,
-                  item: canonicalUrl,
-                },
-              ]
-            : [
-                {
-                  '@type': 'ListItem',
-                  position: 2,
-                  name: appName,
-                  item: canonicalUrl,
-                },
-              ]),
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: matchedTool?.name || matchedRoute?.shortTitle || appName,
+            item: canonicalUrl,
+          },
         ],
       }
     );

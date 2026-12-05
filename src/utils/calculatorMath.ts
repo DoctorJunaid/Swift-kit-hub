@@ -4636,3 +4636,288 @@ export function calculateShopifyFeeMetrics(inputs: ShopifyFeeInputs): ShopifyFee
     gatewayComparison,
   };
 }
+
+export type PolarMorPlanId = 'auto' | 'starter' | 'pro' | 'growth' | 'scale' | 'early_member';
+
+export interface MorMigrationInputs {
+  productPrice: number;
+  monthlyOrders: number;
+  intlPercent: number;
+  monthlyTaxSoftwareCpa: number;
+  enableStripeTax: boolean;
+  polarPlan?: PolarMorPlanId;
+}
+
+export interface PolarTierComparisonRow {
+  id: Exclude<PolarMorPlanId, 'auto'>;
+  name: string;
+  monthlyFee: number;
+  ratePct: number;
+  fixedTx: number;
+  txFees: number;
+  intlSurcharge: number;
+  totalCost: number;
+  netPayout: number;
+  effectiveRate: number;
+}
+
+export interface MorMigrationOutputs {
+  gross: number;
+  orders: number;
+  intlPercent: number;
+  stripeCardFees: number;
+  stripeTaxFee: number;
+  stripeDirectTotalCost: number;
+  stripeDirectNet: number;
+  stripeDirectEffectiveRate: number;
+  stripeManagedPromoFee: number;
+  stripeManagedPromoNet: number;
+  stripeManagedPromoEffectiveRate: number;
+  stripeManagedStdFee: number;
+  stripeManagedStdNet: number;
+  stripeManagedStdEffectiveRate: number;
+  polarSelected: PolarTierComparisonRow;
+  polarTiers: PolarTierComparisonRow[];
+  polarEarlyMember: PolarTierComparisonRow;
+  lemonTotalCost: number;
+  lemonNet: number;
+  lemonEffectiveRate: number;
+  gumroadTotalCost: number;
+  gumroadNet: number;
+  gumroadEffectiveRate: number;
+  bestActiveId: string;
+  bestActiveName: string;
+  bestActiveNet: number;
+  annualSavingsVsLemonSqueezy: number;
+  polarAnnualSavingsVsLemonSqueezy: number;
+  stripeVsPolarBreakEvenGmv: number;
+}
+
+export const POLAR_MOR_TIERS_2026: Record<
+  Exclude<PolarMorPlanId, 'auto'>,
+  { id: Exclude<PolarMorPlanId, 'auto'>; name: string; monthlyFee: number; ratePct: number; fixedTx: number }
+> = {
+  starter: { id: 'starter', name: 'Polar Starter', monthlyFee: 0, ratePct: 5.0, fixedTx: 0.50 },
+  pro: { id: 'pro', name: 'Polar Pro', monthlyFee: 20, ratePct: 3.8, fixedTx: 0.40 },
+  growth: { id: 'growth', name: 'Polar Growth', monthlyFee: 100, ratePct: 3.6, fixedTx: 0.35 },
+  scale: { id: 'scale', name: 'Polar Scale', monthlyFee: 400, ratePct: 3.4, fixedTx: 0.30 },
+  early_member: { id: 'early_member', name: 'Polar Early Member (Grandfathered)', monthlyFee: 0, ratePct: 4.0, fixedTx: 0.40 },
+};
+
+export function calculateMorMigrationComparison(inputs: Partial<MorMigrationInputs> = {}): MorMigrationOutputs {
+  const productPrice = Math.max(0, Number(inputs.productPrice) || 0);
+  const orders = Math.max(0, Math.round(Number(inputs.monthlyOrders) || 0));
+  const gross = round2(productPrice * orders);
+  const intlPct = Math.max(0, Math.min(100, Number(inputs.intlPercent) || 0));
+  const intlRatio = intlPct / 100;
+  const domesticRatio = 1 - intlRatio;
+  const monthlyTaxSoftwareCpa = Math.max(0, Number(inputs.monthlyTaxSoftwareCpa) || 0);
+  const enableStripeTax = Boolean(inputs.enableStripeTax);
+  const requestedPolarPlan: PolarMorPlanId = inputs.polarPlan || 'auto';
+
+  const stripeCardFees = round2(
+    (gross * domesticRatio * 0.029) + (gross * intlRatio * 0.044) + (orders * 0.30)
+  );
+  const stripeTaxFee = enableStripeTax ? round2(gross * 0.005) : 0;
+  const stripeDirectTotalCost = round2(stripeCardFees + stripeTaxFee + monthlyTaxSoftwareCpa);
+  const stripeDirectNet = round2(Math.max(0, gross - stripeDirectTotalCost));
+  const stripeDirectEffectiveRate = gross > 0 ? round2((stripeDirectTotalCost / gross) * 100) : 0;
+
+  const stripeManagedPromoFee = round2(stripeCardFees + gross * 0.015);
+  const stripeManagedPromoNet = round2(Math.max(0, gross - stripeManagedPromoFee));
+  const stripeManagedPromoEffectiveRate = gross > 0 ? round2((stripeManagedPromoFee / gross) * 100) : 0;
+
+  const stripeManagedStdFee = round2(stripeCardFees + gross * 0.035);
+  const stripeManagedStdNet = round2(Math.max(0, gross - stripeManagedStdFee));
+  const stripeManagedStdEffectiveRate = gross > 0 ? round2((stripeManagedStdFee / gross) * 100) : 0;
+
+  const polarIntlSurcharge = round2(gross * intlRatio * 0.015);
+  const publicTierKeys: Array<'starter' | 'pro' | 'growth' | 'scale'> = ['starter', 'pro', 'growth', 'scale'];
+  const buildPolarTier = (tierKey: Exclude<PolarMorPlanId, 'auto'>): PolarTierComparisonRow => {
+    const t = POLAR_MOR_TIERS_2026[tierKey];
+    const txFees = round2(gross * (t.ratePct / 100) + orders * t.fixedTx);
+    const totalCost = round2(t.monthlyFee + txFees + polarIntlSurcharge);
+    const netPayout = round2(Math.max(0, gross - totalCost));
+    const effectiveRate = gross > 0 ? round2((totalCost / gross) * 100) : 0;
+    return {
+      ...t,
+      txFees,
+      intlSurcharge: polarIntlSurcharge,
+      totalCost,
+      netPayout,
+      effectiveRate,
+    };
+  };
+
+  const polarTiers = publicTierKeys.map(buildPolarTier);
+  const polarEarlyMember = buildPolarTier('early_member');
+  const autoOptimalTier = polarTiers.reduce((best, cur) =>
+    cur.totalCost < best.totalCost ? cur : best
+  , polarTiers[0]);
+
+  const polarSelected =
+    requestedPolarPlan === 'auto'
+      ? autoOptimalTier
+      : requestedPolarPlan === 'early_member'
+      ? polarEarlyMember
+      : polarTiers.find((t) => t.id === requestedPolarPlan) || autoOptimalTier;
+
+  const lemonTotalCost = round2(gross * 0.05 + orders * 0.50 + polarIntlSurcharge);
+  const lemonNet = round2(Math.max(0, gross - lemonTotalCost));
+  const lemonEffectiveRate = gross > 0 ? round2((lemonTotalCost / gross) * 100) : 0;
+
+  const gumroadTotalCost = round2(gross * 0.129 + orders * 0.80);
+  const gumroadNet = round2(Math.max(0, gross - gumroadTotalCost));
+  const gumroadEffectiveRate = gross > 0 ? round2((gumroadTotalCost / gross) * 100) : 0;
+
+  const activeCandidates = [
+    { id: 'polar', name: polarSelected.name, net: polarSelected.netPayout, cost: polarSelected.totalCost },
+    { id: 'stripe_managed_promo', name: 'Stripe Managed (1.5% Promo)', net: stripeManagedPromoNet, cost: stripeManagedPromoFee },
+    { id: 'stripe_direct', name: 'Stripe Direct', net: stripeDirectNet, cost: stripeDirectTotalCost },
+  ];
+  const bestActive = activeCandidates.reduce((best, cur) => (cur.net > best.net ? cur : best), activeCandidates[0]);
+
+  const annualSavingsVsLemonSqueezy = round2((bestActive.net - lemonNet) * 12);
+  const polarAnnualSavingsVsLemonSqueezy = round2((polarSelected.netPayout - lemonNet) * 12);
+
+  const netFixedOverhead = monthlyTaxSoftwareCpa - polarSelected.monthlyFee;
+  const stripeVarAdv =
+    ((polarSelected.ratePct / 100) - (0.029 + (enableStripeTax ? 0.005 : 0))) +
+    ((polarSelected.fixedTx - 0.30) / Math.max(1, productPrice));
+  const stripeVsPolarBreakEvenGmv =
+    netFixedOverhead > 0 && stripeVarAdv > 0 ? Math.round(netFixedOverhead / stripeVarAdv) : 0;
+
+  return {
+    gross,
+    orders,
+    intlPercent: intlPct,
+    stripeCardFees,
+    stripeTaxFee,
+    stripeDirectTotalCost,
+    stripeDirectNet,
+    stripeDirectEffectiveRate,
+    stripeManagedPromoFee,
+    stripeManagedPromoNet,
+    stripeManagedPromoEffectiveRate,
+    stripeManagedStdFee,
+    stripeManagedStdNet,
+    stripeManagedStdEffectiveRate,
+    polarSelected,
+    polarTiers,
+    polarEarlyMember,
+    lemonTotalCost,
+    lemonNet,
+    lemonEffectiveRate,
+    gumroadTotalCost,
+    gumroadNet,
+    gumroadEffectiveRate,
+    bestActiveId: bestActive.id,
+    bestActiveName: bestActive.name,
+    bestActiveNet: bestActive.net,
+    annualSavingsVsLemonSqueezy,
+    polarAnnualSavingsVsLemonSqueezy,
+    stripeVsPolarBreakEvenGmv,
+  };
+}
+
+export interface EuParcelDutyInputs {
+  intrinsicGoodsValue: number;
+  shippingCost: number;
+  distinctTariffLines?: number;
+  euVatRatePercent?: number;
+  isIossRegistered?: boolean;
+  carrierDduFee?: number;
+  includeUnionHandlingFee?: boolean;
+  retailPriceIncVat?: number;
+  productCogs?: number;
+  over150TaricDutyPercent?: number;
+}
+
+export interface EuParcelDutyOutputs {
+  intrinsicGoodsValue: number;
+  shippingCost: number;
+  distinctTariffLines: number;
+  euVatRatePercent: number;
+  isIossRegistered: boolean;
+  isIossEligible: boolean;
+  includeUnionHandlingFee: boolean;
+  euFlatCustomsDuty: number;
+  euUnionHandlingFee: number;
+  combinedEuBorderLevies: number;
+  carrierDduBrokerageFee: number;
+  vatTaxableBase: number;
+  importVatAmount: number;
+  totalCustomsAndVat: number;
+  totalLandedCost: number;
+  preReformLandedCost: number;
+  reformCostIncrease: number;
+  netRevenueExVat: number;
+  sellerOutputVat: number;
+  sellerUnitNetProfit: number;
+  sellerNetMarginPercent: number;
+  nonRefundableReturnRisk: number;
+}
+
+export function calculateEuParcelDutyMetrics(inputs: Partial<EuParcelDutyInputs> = {}): EuParcelDutyOutputs {
+  const intrinsicGoodsValue = Math.max(0, Number(inputs.intrinsicGoodsValue) || 0);
+  const shippingCost = Math.max(0, Number(inputs.shippingCost) || 0);
+  const distinctTariffLines = Math.max(1, Math.round(Number(inputs.distinctTariffLines) || 1));
+  const euVatRatePercent = Math.max(0, Math.min(35, Number(inputs.euVatRatePercent ?? 19)));
+  const isIossRegistered = inputs.isIossRegistered !== undefined ? Boolean(inputs.isIossRegistered) : true;
+  const carrierDduFee = Math.max(0, Number(inputs.carrierDduFee ?? 6.0));
+  const includeUnionHandlingFee = inputs.includeUnionHandlingFee !== undefined ? Boolean(inputs.includeUnionHandlingFee) : true;
+  const retailPriceIncVat = Math.max(0, Number(inputs.retailPriceIncVat ?? 45.0));
+  const productCogs = Math.max(0, Number(inputs.productCogs ?? intrinsicGoodsValue));
+  const over150TaricDutyPercent = Math.max(0, Math.min(50, Number(inputs.over150TaricDutyPercent ?? 4.0)));
+
+  const isIossEligible = intrinsicGoodsValue <= 150;
+  const euFlatCustomsDuty = isIossEligible
+    ? round2(distinctTariffLines * 3.0)
+    : round2(intrinsicGoodsValue * (over150TaricDutyPercent / 100));
+  const euUnionHandlingFee = includeUnionHandlingFee ? round2(distinctTariffLines * 2.0) : 0;
+  const combinedEuBorderLevies = round2(euFlatCustomsDuty + euUnionHandlingFee);
+  const carrierDduBrokerageFee = isIossRegistered && isIossEligible ? 0 : round2(carrierDduFee);
+
+  const vatTaxableBase = round2(intrinsicGoodsValue + shippingCost + euFlatCustomsDuty + euUnionHandlingFee);
+  const importVatAmount = round2(vatTaxableBase * (euVatRatePercent / 100));
+  const totalCustomsAndVat = round2(euFlatCustomsDuty + euUnionHandlingFee + importVatAmount + carrierDduBrokerageFee);
+  const totalLandedCost = round2(intrinsicGoodsValue + shippingCost + totalCustomsAndVat);
+
+  const preReformDuty = isIossEligible ? 0 : euFlatCustomsDuty;
+  const preReformVat = round2((intrinsicGoodsValue + shippingCost + preReformDuty) * (euVatRatePercent / 100));
+  const preReformLandedCost = round2(intrinsicGoodsValue + shippingCost + preReformDuty + preReformVat + carrierDduBrokerageFee);
+  const reformCostIncrease = round2(totalLandedCost - preReformLandedCost);
+
+  const netRevenueExVat = round2(retailPriceIncVat / (1 + euVatRatePercent / 100));
+  const sellerOutputVat = round2(retailPriceIncVat - netRevenueExVat);
+  const sellerUnitNetProfit = round2(
+    netRevenueExVat - productCogs - shippingCost - euFlatCustomsDuty - euUnionHandlingFee - carrierDduBrokerageFee
+  );
+  const sellerNetMarginPercent = retailPriceIncVat > 0 ? round2((sellerUnitNetProfit / retailPriceIncVat) * 100) : 0;
+  const nonRefundableReturnRisk = euUnionHandlingFee;
+
+  return {
+    intrinsicGoodsValue: round2(intrinsicGoodsValue),
+    shippingCost: round2(shippingCost),
+    distinctTariffLines,
+    euVatRatePercent: round2(euVatRatePercent),
+    isIossRegistered,
+    isIossEligible,
+    includeUnionHandlingFee,
+    euFlatCustomsDuty,
+    euUnionHandlingFee,
+    combinedEuBorderLevies,
+    carrierDduBrokerageFee,
+    vatTaxableBase,
+    importVatAmount,
+    totalCustomsAndVat,
+    totalLandedCost,
+    preReformLandedCost,
+    reformCostIncrease,
+    netRevenueExVat,
+    sellerOutputVat,
+    sellerUnitNetProfit,
+    sellerNetMarginPercent,
+    nonRefundableReturnRisk,
+  };
+}

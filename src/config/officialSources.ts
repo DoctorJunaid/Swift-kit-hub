@@ -30,10 +30,10 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSourceRecord> = {
   },
   'eu-3-euro-low-value-parcel-duty-ioss': {
     slug: 'eu-3-euro-low-value-parcel-duty-ioss',
-    sourceName: 'European Commission — VAT Import One-Stop Shop (IOSS)',
+    sourceName: 'European Commission — Reg. (EU) 2026/382 (€3 Duty), Reg. (EU) 2026/2152 (€2 UHF) & IOSS',
     sourceUrl: 'https://vat-one-stop-shop.ec.europa.eu/',
-    verifiedDate: 'Dec 4, 2026',
-    changeNote: 'Models destination EU VAT obligations, IOSS thresholds (EUR 150), and carrier postal clearance handling fees.',
+    verifiedDate: 'Dec 5, 2026',
+    changeNote: 'Models July 1, 2026 €3 flat customs duty per tariff line (≤ €150), Nov 1, 2026 €2 non-refundable Union Handling Fee per declaration line (any value), VAT base inclusion, IOSS vs DDU carrier clearance, and mandatory M-PID/S-PID rules.',
   },
   'etsy-fee-calculator': {
     slug: 'etsy-fee-calculator',
@@ -86,10 +86,10 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSourceRecord> = {
   },
   'stripe-vs-lemon-squeezy-vs-polar-mor': {
     slug: 'stripe-vs-lemon-squeezy-vs-polar-mor',
-    sourceName: 'Stripe, Polar.sh & Lemon Squeezy Official Pricing',
+    sourceName: 'Stripe Managed Payments, Polar.sh & Lemon Squeezy Sunset Notice',
     sourceUrl: 'https://polar.sh/docs/merchant-of-record/fees',
-    verifiedDate: 'Dec 4, 2026',
-    changeNote: 'Side-by-side comparison of Stripe (2.9%+$0.30), Polar.sh (4%+$0.40 MoR), Lemon Squeezy (5%+$0.50 MoR), PayPal Intl, and Gumroad Direct (10%+$0.50 + card).',
+    verifiedDate: 'Dec 5, 2026',
+    changeNote: 'Reflects Nov 16, 2026 Lemon Squeezy sunset (ends Mar 31, 2027), Dec 2, 2026 Stripe Managed Payments migration (1.5% promo thru Dec 1, 2027 / 3.5% std + card fees), Polar.sh Starter (5%+$0.50) / Pro ($20/mo, 3.8%+$0.40) +1.5% intl, and Gumroad Direct (12.9%+$0.80).',
   },
   'whatnot-fee-calculator': {
     slug: 'whatnot-fee-calculator',

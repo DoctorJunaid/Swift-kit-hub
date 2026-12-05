@@ -29,6 +29,13 @@ const runProg = new Function("module", "exports", progTranspiled);
 runProg(progModule, progModule.exports);
 const { PROGRAMMATIC_ROUTES } = progModule.exports;
 
+// Load official source citations dynamically using esbuild
+const sourcesFile = fs.readFileSync(path.resolve(rootDir, "src/config/officialSources.ts"), "utf-8");
+const sourcesTranspiled = esbuild.transformSync(sourcesFile, { loader: "ts", format: "cjs" }).code;
+const sourcesModule = { exports: {} };
+new Function("module", "exports", sourcesTranspiled)(sourcesModule, sourcesModule.exports);
+const { OFFICIAL_SOURCES } = sourcesModule.exports;
+
 export const NOINDEX_SCRAPER_TRAP_SLUGS = new Set([
   'unit-converter',
   'tip-calculator',
@@ -653,7 +660,7 @@ function generateHomeStaticContent(route) {
 
   const staticCards = [
     { href: '/us-cbp-de-minimis-800-suspension-calculator', rate: 'HTS 301', title: 'US CBP De Minimis ($800) Tariff', desc: 'Cumulative HTS, Section 301 duties, and clearance fees.', icon: logoImg('us.svg', true) },
-    { href: '/eu-3-euro-low-value-parcel-duty-ioss', rate: 'EUR 150 IOSS', title: 'EU Parcel Duty &amp; IOSS Calculator', desc: 'EU VAT, EUR 150 IOSS rules, and parcel duties.', icon: logoImg('eu.svg', true) },
+    { href: '/eu-3-euro-low-value-parcel-duty-ioss', rate: '€5/line + VAT', title: 'EU Parcel Duty &amp; IOSS Calculator', desc: 'EU €3 flat duty, €2 handling fee/line &amp; IOSS VAT.', icon: logoImg('eu.svg', true) },
     { href: '/etsy-fee-calculator', rate: '6.5% + 20¢', title: 'Etsy Seller Fee Calculator', desc: 'Listing, 6.5% transaction, processing, and Offsite Ads.', icon: logoImg('etsy.svg') },
     { href: '/shopify-fee-calculator', rate: '2.9% + 30¢', title: 'Shopify Plan &amp; Gateway Calculator', desc: 'Compare Basic, Grow, Advanced &amp; Plus take rates.', icon: logoImg('shopify.svg') },
     { href: '/tiktok-shop-fee-calculator-us', rate: '8.0% flat', title: 'TikTok Shop US Fee Calculator', desc: 'US 8% referral tier, FBT, and affiliate commissions.', icon: logoImg('tiktok.svg') },
@@ -661,7 +668,7 @@ function generateHomeStaticContent(route) {
     { href: '/amazon-fba-low-inventory-fee-calculator', rate: '15% + FBA', title: 'Amazon FBA &amp; Low-Inventory Fee', desc: 'Referral fee, FBA fulfillment, and low-inventory surcharges.', icon: logoImg('amazon.svg') },
     { href: '/stripe-fee-calculator', rate: '2.9% + 30¢', title: 'Stripe Fee &amp; Reverse Invoice', desc: 'Domestic 2.9% + $0.30 and gross-up invoice math.', icon: logoImg('stripe.svg') },
     { href: '/paypal-fee-calculator', rate: '3.49% + 49¢', title: 'PayPal Commercial Fee Calculator', desc: 'US 3.49% + $0.49 checkout and cross-border spreads.', icon: logoImg('paypal.svg') },
-    { href: '/stripe-vs-lemon-squeezy-vs-polar-mor', rate: 'MoR vs Card', title: 'Stripe vs Lemon Squeezy vs Polar', desc: 'Direct card gateway vs Merchant of Record fees.', icon: logoImg('lemonsqueezy.svg') },
+    { href: '/stripe-vs-lemon-squeezy-vs-polar-mor', rate: '2026 MoR', title: 'Stripe vs Lemon Squeezy vs Polar', desc: 'Stripe Managed Payments, Polar tiers &amp; LS sunset.', icon: logoImg('lemonsqueezy.svg') },
     { href: '/payout-statement-auditor', rate: 'Local CSV', title: 'Payout Statement CSV Auditor', desc: 'Audit Shopify, Etsy, and TikTok CSV payouts offline.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>' },
     { href: '/product-margin-calculator', rate: 'COGS → GM%', title: 'Product Margin &amp; Markup', desc: 'Convert unit cost and retail into gross margin.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6929EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>' },
     { href: '/break-even-roas-calculator', rate: 'ROAS / CPA', title: 'Break-Even ROAS Calculator', desc: 'Exact contribution floor and max allowable ad CPA.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6929EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>' },
@@ -3929,9 +3936,19 @@ function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
   const parentCat = CATEGORIES_FULL.find((c) => c.slug === progConfig.categorySlug);
   const siblingTools = (parentCat ? parentCat.tools : [])
     .filter((t) => t.slug !== route.slug && t.status === "live");
-  const relatedTools = siblingTools.length > 0
-    ? siblingTools.filter((t) => INDEXABLE_KEEP_SLUGS.has(t.slug)).slice(0, 6)
-    : allRoutes.filter((r) => r.slug !== route.slug && r.categorySlug === progConfig.categorySlug && INDEXABLE_KEEP_SLUGS.has(r.slug)).slice(0, 6);
+  const pool = [...siblingTools, ...allRoutes].filter(
+    (item) => item && item.slug && item.slug !== route.slug && INDEXABLE_KEEP_SLUGS.has(item.slug)
+  );
+  const bySlug = new Map();
+  for (const item of pool) {
+    if (!bySlug.has(item.slug)) bySlug.set(item.slug, item);
+  }
+  const preferred = (progConfig.relatedSlugs || [])
+    .filter((s) => s !== route.slug && INDEXABLE_KEEP_SLUGS.has(s) && bySlug.has(s))
+    .map((s) => bySlug.get(s));
+  const fallbackPool = Array.from(bySlug.values()).filter((item) => !preferred.some((p) => p.slug === item.slug));
+  const relatedTools = [...preferred, ...fallbackPool].slice(0, 6);
+  const sourceRecord = OFFICIAL_SOURCES[route.slug];
 
   return `
     <div class="w-full min-h-screen bg-[#F7F5FC] text-[#110E1B] font-sans antialiased flex flex-col">
@@ -3969,17 +3986,17 @@ function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
         <section class="bg-white rounded-[20px] border border-stone-200/80 shadow-xs p-5 sm:p-7">
           <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-4">
             <div>
-              <h2 class="text-base font-bold text-stone-900">Live Calculation Workbench</h2>
-              <p class="text-xs text-stone-500">Inputs execute client-side in browser memory with zero cloud transmission.</p>
+              <h2 class="text-base font-bold text-stone-900">${route.shortTitle || progConfig.h1} — Default Inputs</h2>
+              <p class="text-xs text-stone-500">${sourceRecord?.changeNote || progConfig.subtitle}</p>
             </div>
             <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-stone-100 text-stone-800">
-              Instant Mode
+              ${progConfig.vertical.toUpperCase()} Engine
             </span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="space-y-3 bg-stone-50/60 p-4 rounded-xl border border-stone-200/60">
-              <span class="text-xs font-bold text-stone-700 uppercase tracking-wider block">Standard Parameters</span>
+              <span class="text-xs font-bold text-stone-700 uppercase tracking-wider block">Preset Configuration</span>
               ${Object.entries(progConfig.presetData).map(([key, val]) => `
                 <div class="flex items-center justify-between text-xs py-1 border-b border-stone-200/40">
                   <span class="text-stone-600 font-medium">${key.replace(/([A-Z])/g, " $1").replace(/^./, str => str.toUpperCase())}</span>
@@ -3989,12 +4006,12 @@ function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
             </div>
 
             <div class="space-y-3 bg-emerald-50/40 p-4 rounded-xl border border-emerald-200/60">
-              <span class="text-xs font-bold text-emerald-900 uppercase tracking-wider block">Audited Output Summary</span>
+              <span class="text-xs font-bold text-emerald-900 uppercase tracking-wider block">Client-Side ${progConfig.vertical} Execution</span>
               <p class="text-xs text-stone-600 leading-relaxed">
-                Deterministic calculations execute instantaneously in your browser. Use the share button in the application to generate reproducible state URLs for colleagues and audit reports.
+                ${route.workedExample?.platformFeeLabel ? `Active schedule: ${route.workedExample.platformFeeLabel}.` : progConfig.workedExample.scenarioTitle}
               </p>
               <div class="p-3 bg-white rounded-lg border border-emerald-200 text-xs font-mono text-emerald-800 font-bold">
-                ✓ 2026 Audit Ready • Verified Formulas • 0 KB Remote Upload
+                Verified ${sourceRecord?.verifiedDate || 'Dec 2026'} • Local Browser Runtime
               </div>
             </div>
           </div>
@@ -4002,9 +4019,9 @@ function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
 
         <!-- Mathematical Formulas & Variables -->
         <section class="bg-white rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] p-5 sm:p-7 text-left">
-          <h2 class="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-1">Calculation Formulas &amp; Logic</h2>
+          <h2 class="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-1">${progConfig.h1} — Formulas</h2>
           <p class="text-[12.5px] text-[#5E5B70] mb-5">
-            Mathematical models and variable breakdowns used to execute this calculation.
+            Explicit equations applied inside the ${progConfig.vertical} calculator.
           </p>
           <div class="divide-y divide-[#DCD8EC]">
             ${progConfig.formulaBreakdown.map(f => `
@@ -4023,8 +4040,8 @@ function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
 
         <!-- Step-by-Step Worked Example -->
         <section class="bg-white rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] p-5 sm:p-7 text-left">
-          <h2 class="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-1">Worked Scenario: ${progConfig.workedExample.scenarioTitle}</h2>
-          <p class="text-[12.5px] text-[#5E5B70] mb-5">Step-by-step mathematical demonstration based on verified operational variables.</p>
+          <h2 class="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-1">Worked Example: ${progConfig.workedExample.scenarioTitle}</h2>
+          <p class="text-[12.5px] text-[#5E5B70] mb-5">Numerical walkthrough for ${progConfig.workedExample.scenarioTitle}.</p>
           <div class="divide-y divide-[#DCD8EC]">
             ${progConfig.workedExample.narrativeSteps.map(step => `
               <div class="py-3.5 first:pt-0 last:pb-0 flex items-start justify-between gap-4 text-[13px]">
@@ -4047,8 +4064,8 @@ function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
 
         <!-- 2026 Industry Benchmarks Table -->
         <section class="bg-white rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] p-5 sm:p-7 overflow-x-auto text-left">
-          <h2 class="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-1">Industry Standards &amp; Benchmarks</h2>
-          <p class="text-[12.5px] text-[#5E5B70] mb-5">Verified operating rates, thresholds, and performance tiers.</p>
+          <h2 class="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-1">${progConfig.h1} — 2026 Rate Schedule</h2>
+          <p class="text-[12.5px] text-[#5E5B70] mb-5">${sourceRecord?.sourceName || progConfig.categoryName} reference schedule.</p>
           <div class="overflow-x-auto rounded-[12px] border border-[#DCD8EC]">
             <table class="w-full text-left text-[13px] border-collapse min-w-[500px]">
               <thead class="bg-[#FAF9FD] text-[#110E1B] font-mono text-[11px] uppercase font-bold tracking-wider border-b border-[#DCD8EC]">
@@ -4071,27 +4088,25 @@ function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
           </div>
         </section>
 
-        <!-- Technical Implementation & Execution Standards -->
-        <section class="bg-white rounded-[20px] border border-stone-200/80 shadow-xs p-5 sm:p-7">
-          <h2 class="text-lg font-bold text-stone-900 mb-2">Technical Implementation &amp; Execution Standards</h2>
-          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
-            Executing deterministic calculations client-side ensures 100% operational privacy and instantaneous scenario evaluation. In production environments, parameter verification, fee reconciliation, and algorithmic calibration should adhere to modern digital standards.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-stone-600 leading-relaxed">
-            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
-              <h3 class="font-bold text-stone-900 text-sm mb-1.5">Zero Data Leakage &amp; Browser Sandbox</h3>
-              <p>
-                Unlike server-dependent cloud utilities, all arithmetic models execute locally within modern browser JavaScript memory registers. Proprietary business variables, customer acquisition metrics, and internal profit margins remain strictly private on the user device without network transit.
-              </p>
-            </div>
-            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
-              <h3 class="font-bold text-stone-900 text-sm mb-1.5">Stateless Scenario Permalinks</h3>
-              <p>
-                Shareable calculation states encode active variables directly into URL query parameters. This allows distributed media buying teams, growth marketers, and engineering leaders to collaborate, audit edge cases, and reproduce exact quantitative outcomes in real time.
-              </p>
-            </div>
+        ${(sourceRecord || progConfig.regulatoryNotes) ? `
+        <!-- Official 2026 Regulatory & Primary Source Verification -->
+        <section class="bg-white rounded-[20px] border border-[#DCD8EC] shadow-[0_12px_40px_rgba(20,16,53,0.04)] p-5 sm:p-7 text-left space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-[17px] sm:text-[18px] font-bold text-[#110E1B]">2026 Policy &amp; Primary Source Audit</h2>
+            ${sourceRecord ? `<span class="font-mono text-[11px] font-semibold text-[#6929EC] bg-[#F5F2FD] px-2.5 py-1 rounded-full">Verified ${sourceRecord.verifiedDate}</span>` : ''}
           </div>
-        </section>
+          ${progConfig.regulatoryNotes ? `<p class="text-[13px] sm:text-[13.5px] text-[#3B374D] leading-relaxed">${progConfig.regulatoryNotes}</p>` : ''}
+          ${sourceRecord ? `
+          <div class="pt-3 border-t border-[#EAE7F5] text-xs text-[#5E5B70] flex flex-wrap items-center justify-between gap-2">
+            <span>
+              Primary reference:
+              ${sourceRecord.sourceUrl.startsWith('http')
+                ? `<a href="${sourceRecord.sourceUrl}" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#110E1B] underline hover:text-[#6929EC]">${sourceRecord.sourceName}</a>`
+                : `<a href="${sourceRecord.sourceUrl}" class="font-semibold text-[#110E1B] underline hover:text-[#6929EC]">${sourceRecord.sourceName}</a>`}
+            </span>
+            <span>Maintained by <a href="/about" class="font-semibold text-[#110E1B] underline hover:text-[#6929EC]">Muhammad Junaid</a></span>
+          </div>` : ''}
+        </section>` : ''}
 
         <!-- Niche FAQs -->
         <section class="bg-white rounded-[20px] border border-stone-200/80 shadow-xs p-5 sm:p-7">
@@ -4112,8 +4127,8 @@ function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
             ${relatedTools.map(s => `
               <a href="${s.path}" class="p-3.5 rounded-xl bg-stone-50/80 hover:bg-stone-100 border border-stone-200 transition-colors block text-left">
-                <span class="font-bold text-stone-900 text-xs sm:text-sm block mb-1">${s.name}</span>
-                <span class="text-xs text-stone-500 block line-clamp-2">${s.desc}</span>
+                <span class="font-bold text-stone-900 text-xs sm:text-sm block mb-1">${s.name || s.shortTitle || s.h1}</span>
+                <span class="text-xs text-stone-500 block line-clamp-2">${s.shortDescription || s.description || s.subtitle || s.desc || ''}</span>
               </a>
             `).join("")}
           </div>
@@ -4191,7 +4206,7 @@ async function runPrerender() {
             route.shortTitle || toolObj?.name
           ].filter(Boolean),
       "url": routeUrl,
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-05",
       "operatingSystem": "All",
       "applicationCategory": (isMarketing || isCommerce) ? "BusinessApplication" : "UtilitiesApplication",
       "browserRequirements": "Requires JavaScript. 100% client-side execution.",
