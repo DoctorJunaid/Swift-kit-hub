@@ -58,10 +58,10 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSourceRecord> = {
   },
   'paypal-fee-calculator': {
     slug: 'paypal-fee-calculator',
-    sourceName: 'PayPal US Commercial Merchant Fees',
+    sourceName: 'PayPal US Commercial Merchant Fees & Pay with Crypto Policy',
     sourceUrl: 'https://www.paypal.com/us/webapps/mpp/merchant-fees',
-    verifiedDate: 'Dec 4, 2026',
-    changeNote: 'Verified 3.49% + $0.49 US commercial checkout rate plus +1.50% international cross-border and FX fee presets.',
+    verifiedDate: 'Dec 6, 2026',
+    changeNote: 'Models 2026 US rates: 3.49%+$0.49 Checkout/Venmo, 2.99%+$0.49 Standard Cards, 2.59%+$0.49 Advanced Cards, 4.99%+$0.49 Pay Later, 2.29%+$0.09 QR, 0.99% Pay with Crypto promo (extended thru Jul 31, 2027; 1.50% standard Aug 1), +1.50% international, +3.0% FX spread & reverse invoicing.',
   },
   'tiktok-shop-fee-calculator-us': {
     slug: 'tiktok-shop-fee-calculator-us',
@@ -79,10 +79,10 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSourceRecord> = {
   },
   'amazon-fba-low-inventory-fee-calculator': {
     slug: 'amazon-fba-low-inventory-fee-calculator',
-    sourceName: 'Amazon Seller Central — FBA Fulfillment & Low-Inventory Fees',
+    sourceName: 'Amazon Seller Central — 2026 FBA Fee, Fuel Surcharge & Low-Inventory Schedule',
     sourceUrl: 'https://sell.amazon.com/pricing',
-    verifiedDate: 'Dec 4, 2026',
-    changeNote: 'Models FBA size-tier fulfillment fees, referral percentage, and historical days-of-supply low-inventory surcharge.',
+    verifiedDate: 'Dec 6, 2026',
+    changeNote: 'Models Jan 1, 2026 US prep/labeling discontinuation, Jan 15, 2026 per-FNSKU & bulky low-inventory fee expansion (<28 days supply), Apr 17, 2026 3.5% fuel & logistics surcharge stacking on Oct 15, 2026–Jan 14, 2027 holiday peak fulfillment fees, and inbound placement splits.',
   },
   'stripe-vs-lemon-squeezy-vs-polar-mor': {
     slug: 'stripe-vs-lemon-squeezy-vs-polar-mor',

@@ -6,7 +6,7 @@ export const ALL_ROUTES = [
     "slug": "",
     "path": "/",
     "title": "SwiftKitHub — 2026 Seller Fee, Tariff & Payout Calculators",
-    "metaDescription": "Compare 2026 Etsy, Shopify, TikTok Shop, Amazon FBA, Stripe, and PayPal fees alongside US $800 De Minimis and EU IOSS import tariffs. Runs locally in your browser.",
+    "metaDescription": "Compare 2026 Etsy, Shopify, TikTok Shop, Amazon FBA, Stripe, and PayPal fees plus US $800 De Minimis and EU IOSS tariffs. 100% client-side in-browser.",
     "h1": "Calculate the exact profit you keep on every online order.",
     "subtitle": "Instant 2026 marketplace fees, import tariffs, and net payouts across 6 channels.",
     "targetKeyword": "E-Commerce Seller Fee & Tariff Calculators",
@@ -1531,12 +1531,13 @@ export const ALL_ROUTES = [
   {
     "slug": "paypal-fee-calculator",
     "path": "/paypal-fee-calculator",
-    "title": "PayPal Commercial Fee Calculator Online Free — Reverse Net, No Login | SwiftKitHub",
-    "metaDescription": "Calculate 2026 PayPal Goods & Services fees (3.49% + $0.49) free online with no login. Use reverse fee calculation to invoice clients the exact gross required to cover fees.",
-    "h1": "PayPal Commercial Transaction & Reverse Fee Calculator — Free Online",
-    "subtitle": "Official 2026 PayPal US merchant schedule: 3.49% + $0.49 standard checkout, invoicing, and reverse net calculations. Fast, private, no signup.",
+    "title": "PayPal Fee Calculator 2026 • Reverse, Crypto & FX Math",
+    "metaDescription": "Calculate 2026 PayPal merchant fees: 3.49%+$0.49 Checkout, 2.99% Cards, 4.99% Pay Later, 0.99% Pay with Crypto, +1.5% cross-border, and reverse invoicing.",
+    "h1": "PayPal Merchant & Reverse Fee Calculator (2026)",
+    "subtitle": "Calculate 2026 US PayPal Checkout (3.49% + $0.49), Standard Cards (2.99%), Pay Later (4.99%), Pay with Crypto (0.99% promo), QR (2.29% + $0.09), cross-border FX, and reverse client invoicing.",
     "targetKeyword": "PayPal Fee Calculator",
-    "badge": "Standard PayPal Merchant Schedule • Invoicing & QR Modes",
+    "shortTitle": "PayPal 2026 Fee Calculator",
+    "badge": "Official 2026 PayPal US Schedule • Reverse & Crypto Modes",
     "category": "platform",
     "platformKey": "paypal_us",
     "defaultInputs": {
@@ -1559,7 +1560,7 @@ export const ALL_ROUTES = [
       "sellingPrice": 80,
       "cogs": 0,
       "shipping": 0,
-      "platformFeeLabel": "PayPal US Commercial Checkout (3.49% + $0.49)",
+      "platformFeeLabel": "PayPal US Checkout (3.49% + $0.49) vs Pay with Crypto (0.99%)",
       "platformFeeAmount": 3.28,
       "adSpend": 0,
       "grossProfitBeforeAds": 76.72,
@@ -1568,81 +1569,96 @@ export const ALL_ROUTES = [
       "netMargin": 95.9,
       "narrativeSteps": [
         {
-          "step": "Step 1: Transaction Amount",
-          "math": "$80.00 Payment Received",
-          "explanation": "Commercial checkout or invoice payment."
+          "step": "Step 1: US PayPal Checkout ($80.00)",
+          "math": "($80.00 × 3.49%) + $0.49 = $3.28 Fee → $76.72 Net",
+          "explanation": "Standard US commercial checkout, Venmo, and PayPal invoice button rate."
         },
         {
-          "step": "Step 2: Percentage Fee Deduction",
-          "math": "$80.00 × 3.49% = $2.79",
-          "explanation": "Standard US PayPal commercial processing fee."
+          "step": "Step 2: Reverse Invoice ($500.00 Net Target)",
+          "math": "($500.00 + $0.49) ÷ (1 - 0.0349) = $518.59 Gross",
+          "explanation": "Exact invoice amount required so your balance receives $500.00 after $18.59 PayPal fees."
         },
         {
-          "step": "Step 3: Fixed Fee Addition",
-          "math": "$2.79 + $0.49 = $3.28 Total PayPal Fee",
-          "explanation": "Fixed per-transaction assessment."
+          "step": "Step 3: International + 3% FX ($150.00 Order)",
+          "math": "($150.00 × 7.99%) + $0.49 = $12.48 Fee → $137.52 Net",
+          "explanation": "Stacks 3.49% checkout + 1.50% international surcharge + 3.00% FX conversion spread."
         },
         {
-          "step": "Step 4: Reverse Mode (To Receive $500 Net)",
-          "math": "($500 + $0.49) ÷ (1 - 0.0349) = $518.59",
-          "explanation": "Invoice client $518.59 to receive exactly $500.00 net."
+          "step": "Step 4: Pay with Crypto Savings ($150.00 Intl)",
+          "math": "$150.00 × 0.99% = $1.49 Fee → Saves $10.99 / order",
+          "explanation": "0.99% promotional rate (extended through July 31, 2027) bypasses card cross-border and FX fees."
         }
       ]
     },
     "feeScheduleTable": [
       {
-        "feeType": "Standard PayPal Checkout (US)",
+        "feeType": "PayPal Checkout / Venmo (US)",
         "rate2026": "3.49% + $0.49",
-        "condition": "Online store checkout & commercial buttons"
+        "condition": "PayPal button, guest checkout, Venmo & online invoices"
       },
       {
-        "feeType": "PayPal Invoicing",
-        "rate2026": "3.49% + $0.49",
-        "condition": "Invoices sent directly via PayPal interface"
+        "feeType": "Standard Credit & Debit Cards",
+        "rate2026": "2.99% + $0.49",
+        "condition": "Standard US debit/credit card processing & Goods/Services"
       },
       {
-        "feeType": "QR Code (> $10)",
-        "rate2026": "1.90% + $0.10",
-        "condition": "In-person contactless QR payments"
+        "feeType": "PayPal Pay Later (BNPL)",
+        "rate2026": "4.99% + $0.49",
+        "condition": "Pay in 4 and Pay Monthly consumer installment checkouts"
       },
       {
-        "feeType": "International Surcharge",
-        "rate2026": "+1.50%",
-        "condition": "Payments received from buyers outside the US"
+        "feeType": "Pay with Crypto (Promo)",
+        "rate2026": "0.99% + $0.00",
+        "condition": "Extended thru July 31, 2027 (1.50% starting Aug 1, 2027); 0% intl/FX"
+      },
+      {
+        "feeType": "In-Person QR Code",
+        "rate2026": "2.29% + $0.09",
+        "condition": "PayPal & Venmo QR code or Zettle point-of-sale"
+      },
+      {
+        "feeType": "Cross-Border + FX Stack",
+        "rate2026": "+1.50% Intl / +3.0% FX",
+        "condition": "Added when buyer is non-US (+1.5%) or requires currency conversion"
       }
     ],
     "tacticsList": [
       {
-        "title": "Compare PayPal 3.49% vs Stripe 2.9% Rate Spread",
-        "metricImpact": "Save $5.90 per $1,000",
-        "description": "Where buyers don't require PayPal balance, prioritize Stripe or Apple Pay to pocket 0.59% in fee savings."
+        "title": "Use Pay with Crypto 0.99% for Global Orders",
+        "metricImpact": "Save $10.99 per $150 Intl",
+        "description": "Accepting 100+ wallets at the 0.99% promo rate (through Jul 31, 2027) skips PayPal's 1.50% international surcharge and 3.0% FX spread."
       },
       {
-        "title": "Use Reverse Invoicing for High-Value Freelance Contracts",
-        "metricImpact": "Protect Profit Margin",
-        "description": "Ensure service contracts specify that PayPal merchant transaction fees are covered by client when paying via card."
+        "title": "Compare PayPal 3.49% vs Stripe 2.9% on Domestic Cards",
+        "metricImpact": "Save $5.90 per $1,000",
+        "description": "Route pure debit/credit card buyers through Standard Cards (2.99%) or Stripe (2.9% + $0.30) while reserving PayPal Checkout for wallet buyers."
+      },
+      {
+        "title": "Apply Reverse Gross-Up on B2B Invoices",
+        "metricImpact": "100% Margin Recovery",
+        "description": "Divide (Target Net + $0.49) by (1 - Total Rate) so client invoices settle to the exact contracted dollar amount."
       }
     ],
     "faqs": [
       {
-        "question": "What is PayPal's standard commercial fee in 2026?",
-        "answer": "PayPal charges 3.49% + $0.49 per transaction for standard US commercial checkout, invoicing, and Goods & Services payments."
+        "question": "What are PayPal's official US merchant fees in 2026?",
+        "answer": "In 2026, PayPal US charges 3.49% + $0.49 for PayPal Checkout and Venmo, 2.99% + $0.49 for Standard Credit/Debit Cards, 2.59% + $0.49 for Advanced Cards, 4.99% + $0.49 for Pay Later, 2.29% + $0.09 for QR codes, and a 0.99% promotional rate for Pay with Crypto."
       },
       {
-        "question": "Does PayPal charge fees on Friends & Family payments?",
-        "answer": "Personal Friends & Family payments funded with bank accounts or PayPal balance within the US are free, but they do not include Purchase Protection and cannot be used for commercial goods."
+        "question": "How long does PayPal's 0.99% Pay with Crypto promo rate last?",
+        "answer": "PayPal officially extended the 0.99% promotional transaction fee for Pay with Crypto through July 31, 2027; the standard 1.50% rate takes effect on August 1, 2027."
       },
       {
-        "question": "Does PayPal return fees when refunding a customer?",
-        "answer": "No. Like Stripe, PayPal retains its fixed and percentage fees when you issue a full or partial refund to a buyer."
+        "question": "Does PayPal return merchant fees when issuing a refund?",
+        "answer": "No. PayPal retains both the percentage fee and the $0.49 fixed fee when a merchant issues a full or partial refund."
       },
       {
-        "question": "What is PayPal's international transaction fee?",
-        "answer": "PayPal adds a 1.50% fee for international payments, bringing the total rate to approximately 4.99% + fixed currency fee."
+        "question": "What is PayPal's international cross-border and currency conversion fee?",
+        "answer": "Receiving a card or PayPal balance payment from a buyer registered outside the US adds +1.50%, and converting foreign currency to USD typically adds a ~3.00% wholesale exchange spread (totaling 7.99% + $0.49 on Checkout)."
       },
       {
         "question": "How does the reverse PayPal invoice formula work?",
-        "answer": "Target Gross = (Target Net + $0.49) ÷ (1 - 0.0349). To receive $500 net, bill ($500 + 0.49) ÷ 0.9651 = $518.59."
+        "answer": "Required Gross = (Target Net + $0.49) ÷ (1 - 0.0349). To receive $500.00 net in your PayPal balance, invoice ($500 + $0.49) ÷ 0.9651 = $518.59."
       }
     ]
   },
@@ -9484,13 +9500,13 @@ export const ALL_ROUTES = [
   {
     "slug": "amazon-fba-low-inventory-fee-calculator",
     "path": "/amazon-fba-low-inventory-fee-calculator",
-    "title": "Amazon FBA 2026 Low-Inventory & Inbound Placement Calculator | SwiftKitHub",
-    "metaDescription": "Calculate Amazon FBA 2026 low-inventory-level fee penalties (< 28 days of supply) and inbound placement split costs across standard and bulky size tiers.",
-    "h1": "Amazon FBA 2026 Low-Inventory & Inbound Placement Fee Calculator",
-    "subtitle": "Model Amazon's 2026 fee changes: sub-28 day low inventory surcharges, minimal vs. optimized inbound split placement costs, and margin erosion per unit.",
+    "title": "Amazon FBA Low-Inventory & Fuel Fee Calculator (2026)",
+    "metaDescription": "Calculate 2026 Amazon FBA low-inventory fees (FNSKU <28d), 3.5% fuel surcharge, Q4 peak rates, inbound placement splits, and 3PL prep costs.",
+    "h1": "Amazon FBA Low-Inventory, 3.5% Fuel & Inbound Fee Calculator",
+    "subtitle": "Model 2026 Amazon FBA fee stacking: per-FNSKU low-inventory surcharges (<28 days), 3.5% fuel & logistics surcharge, Q4 peak fulfillment, inbound placement splits, and 3PL prep costs.",
     "targetKeyword": "amazon fba low inventory level fee calculator 2026",
     "shortTitle": "Amazon FBA 2026 Fee Calculator",
-    "badge": "Official Amazon 2026 Fee Schedule • Inbound Placement • No Signup",
+    "badge": "2026 Amazon FBA Schedule • FNSKU & 3.5% Fuel Surcharge",
     "category": "commerce",
     "defaultInputs": {
       "monthlyUnitsSold": 500,
@@ -9498,116 +9514,114 @@ export const ALL_ROUTES = [
       "daysOfSupplyBracket": "under_14",
       "inboundStrategy": "minimal_single",
       "productPrice": 29.99,
-      "standardFbaFee": 3.75
+      "standardFbaFee": 3.75,
+      "includeFuelSurcharge": true,
+      "isHolidayPeak": true,
+      "thirdPartyPrepFeePerUnit": 0.50
     },
     "workedExample": {
       "sellingPrice": 29.99,
       "cogs": 8,
       "shipping": 0,
-      "platformFeeLabel": "Low-Inventory Penalty ($0.97) + Minimal Inbound Split ($0.42)",
-      "platformFeeAmount": 5.14,
+      "platformFeeLabel": "Base $3.75 + Peak $0.32 + 3.5% Fuel $0.14 + Low-Stock $0.97 + Split $0.42 + Prep $0.50",
+      "platformFeeAmount": 6.10,
       "adSpend": 0,
-      "grossProfitBeforeAds": 16.85,
-      "breakEvenRoas": 1.78,
-      "netProfit": 16.85,
-      "netMargin": 56.19,
+      "grossProfitBeforeAds": 15.89,
+      "breakEvenRoas": 1.89,
+      "netProfit": 15.89,
+      "netMargin": 52.98,
       "narrativeSteps": [
         {
-          "step": "Step 1: Historical Days of Supply Audit",
-          "math": "< 14 Days Historical Supply (Severe Penalty Tier)",
-          "explanation": "Amazon penalizes products when historical inventory relative to sales velocity drops below 28 days."
+          "step": "Step 1: Base + Q4 Holiday Peak Fulfillment",
+          "math": "$3.75 Base + $0.32 Q4 Peak = $4.07 Fulfillment Base",
+          "explanation": "Holiday peak rates apply Oct 15, 2026 – Jan 14, 2027 across FBA, MCF, and Buy with Prime."
         },
         {
-          "step": "Step 2: Low-Inventory-Level Fee Penalty",
-          "math": "$0.97 per Unit (Large Standard 1.5–3 lb)",
-          "explanation": "Direct per-unit surcharge applied upon shipment to the buyer."
+          "step": "Step 2: April 2026 3.5% Fuel & Logistics Surcharge",
+          "math": "$4.07 × 3.5% = $0.14 / Unit (Stacks on Peak)",
+          "explanation": "Amazon's April 17, 2026 3.5% surcharge multiplies the active base or peak fulfillment fee."
         },
         {
-          "step": "Step 3: Inbound Placement Service Fee",
-          "math": "$0.42 per Unit (Minimal Shipment Splits / Single Destination)",
-          "explanation": "Fee charged when seller directs inventory to a single inbound fulfillment center."
+          "step": "Step 3: Per-FNSKU Low-Inventory & Inbound Split",
+          "math": "$0.97 Low-Inventory (<14d) + $0.42 Single Split = $1.39 Avoidable",
+          "explanation": "Evaluated per individual FNSKU (Jan 15, 2026 rule) whenever short- and long-term supply dip below 28 days."
         },
         {
-          "step": "Step 4: Total 2026 Fee Surcharge Drag",
-          "math": "$0.97 Low Inventory + $0.42 Inbound Placement = $1.39 / Unit",
-          "explanation": "Additional fee drag eroding 464 basis points (4.64%) of net profit margin."
-        },
-        {
-          "step": "Step 5: Monthly Financial Impact",
-          "math": "500 Monthly Units × $1.39 = $695.00/month ($8,340.00/year Lost)",
-          "explanation": "Maintaining 35+ days of supply and enabling optimized splits completely eliminates this $8,340 fee."
+          "step": "Step 4: 3PL Prep After US FBA Prep Discontinuation",
+          "math": "+$0.50 / Unit Polybag & FNSKU Labeling = $6.10 Total FBA",
+          "explanation": "Amazon ended US in-house prep/labeling Jan 1, 2026; 500 units/mo = $1,175/mo total 2026 drag ($695/mo avoidable)."
         }
       ]
     },
     "feeScheduleTable": [
       {
-        "feeType": "Low-Inventory Fee: Under 14 Days",
-        "rate2026": "$0.89 – $1.11 / unit",
-        "condition": "Severe penalty applied to small/large standard items"
+        "feeType": "Low-Inventory: Small Standard (≤16 oz)",
+        "rate2026": "$0.32 – $0.89 / unit",
+        "condition": "Per-FNSKU <28 days supply ($0.32 21–27d, $0.63 14–20d, $0.89 <14d)"
       },
       {
-        "feeType": "Low-Inventory Fee: 14 to 20 Days",
-        "rate2026": "$0.63 – $0.78 / unit",
-        "condition": "Moderate penalty bracket"
+        "feeType": "Low-Inventory: Large Standard (≤3 lb)",
+        "rate2026": "$0.36 – $0.97 / unit",
+        "condition": "Per-FNSKU <28 days supply ($0.36 21–27d, $0.70 14–20d, $0.97 <14d)"
       },
       {
-        "feeType": "Low-Inventory Fee: 21 to 27 Days",
-        "rate2026": "$0.32 – $0.41 / unit",
-        "condition": "Minor penalty bracket"
+        "feeType": "Low-Inventory: Large Standard (3–20 lb)",
+        "rate2026": "$0.47 – $1.11 / unit",
+        "condition": "Per-FNSKU <28 days supply ($0.47 21–27d, $0.87 14–20d, $1.11 <14d)"
       },
       {
-        "feeType": "Low-Inventory Fee: 28+ Days",
-        "rate2026": "$0.00 (Exempt)",
-        "condition": "Healthy inventory ratio — zero surcharge"
+        "feeType": "Low-Inventory: Bulky Tiers (Jan 15, 2026)",
+        "rate2026": "$0.65 – $1.85+ / unit",
+        "condition": "Small & large bulky included in 2026 low-inventory schedule"
       },
       {
-        "feeType": "Inbound Placement: Amazon-Optimized",
-        "rate2026": "$0.00 / unit",
-        "condition": "Seller splits shipment to 4+ locations across the US"
+        "feeType": "Fuel & Logistics Surcharge (Apr 17, 2026)",
+        "rate2026": "+3.5% on FBA fee",
+        "condition": "Stacks on both standard and Oct 15–Jan 14 holiday peak FBA fees"
       },
       {
-        "feeType": "Inbound Placement: Minimal Split",
-        "rate2026": "$0.21 – $0.68 / unit",
-        "condition": "Seller ships to a single inbound location (up to $2.16 for bulky)"
+        "feeType": "Inbound Placement & US Prep (Jan 1, 2026)",
+        "rate2026": "$0.00–$2.16 + 3PL prep",
+        "condition": "$0 placement on 4+ splits or AWD; Amazon US prep/labeling ended Jan 1, 2026"
       }
     ],
     "tacticsList": [
       {
-        "title": "Maintain Minimum 35 Days of Supply Buffer in FBA",
-        "metricImpact": "Eliminates $0.32–$1.11 per Unit in Fees",
-        "description": "Calculate your historical 30-day and 90-day supply ratio weekly to ensure stock levels never drop below the 28-day penalty threshold."
+        "title": "Buffer Top-Selling Size/Color FNSKUs Above 35 Days",
+        "metricImpact": "Saves $0.32–$1.85+ / Unit",
+        "description": "Because Amazon moved from parent-ASIN to per-FNSKU enforcement on Jan 15, 2026, track each variation separately above 28 days."
       },
       {
-        "title": "Select Amazon-Optimized Inbound Splits for Standard Shipments",
-        "metricImpact": "Saves $0.21–$0.68 per Unit",
-        "description": "Let Amazon split your inbound cartons across 4+ national fulfillment centers to qualify for $0 inbound placement fees."
+        "title": "Use AWD Auto-Replenishment or 4+ Inbound Splits",
+        "metricImpact": "Waives $0.21–$2.16 Split",
+        "description": "Keeping ≥70% trailing 90d replenishment through AWD waives both inbound placement and low-inventory surcharges."
       },
       {
-        "title": "Use US 3PL Buffer Warehousing for Quick Pallet Inbounding",
-        "metricImpact": "Prevents Stockout Penalty Spikes",
-        "description": "Stage excess inventory at an affordable domestic 3PL and drip-feed weekly shipments into Amazon FBA within 48 hours."
+        "title": "Move Polybagging & FNSKU Labeling to Factory",
+        "metricImpact": "Cuts 3PL Prep $0.35–$0.85",
+        "description": "With Amazon US in-house prep ended Jan 1, 2026, upstream factory barcoding avoids domestic 3PL per-unit repacking fees."
       }
     ],
     "faqs": [
       {
-        "question": "What is Amazon's Low-Inventory-Level Fee?",
-        "answer": "Amazon charges a low-inventory-level fee on standard-size products when a seller's historical inventory levels relative to customer demand fall below 28 days of supply across both short-term (last 30 days) and long-term (last 90 days) windows."
+        "question": "How did Amazon change the Low-Inventory-Level Fee in 2026?",
+        "answer": "Effective January 15, 2026, Amazon switched evaluation from parent-ASIN to individual FNSKUs and expanded the fee to small and large bulky items whenever both 30-day and 90-day supply fall below 28 days (with a rolling 4-week shipment update scheduled for February 1, 2027)."
       },
       {
-        "question": "How can sellers avoid the low-inventory-level fee completely?",
-        "answer": "You are 100% exempt from the fee if you maintain at least 28 days of supply. Additionally, new FBA sellers, new-to-FBA parent ASINs (for the first 180 days), and items enrolled in Amazon Warehousing & Distribution (AWD) are exempt."
+        "question": "Does Amazon's 3.5% fuel surcharge stack on Q4 holiday peak fees?",
+        "answer": "Yes. Introduced April 17, 2026, the 3.5% fuel and logistics surcharge multiplies your active FBA fulfillment fee—including the higher holiday peak rates active October 15, 2026 through January 14, 2027."
       },
       {
-        "question": "What is the Inbound Placement Service Fee?",
-        "answer": "The Inbound Placement Service fee reflects Amazon's cost of distributing inventory closer to customers. If you choose to send your shipment to a single destination (Minimal Split), Amazon charges $0.21 to $0.68+ per unit. If you split your shipment across 4+ locations (Amazon-Optimized), the fee is $0."
+        "question": "Did Amazon stop offering FBA prep and item labeling in 2026?",
+        "answer": "Yes. Amazon discontinued FBA prep and item labeling services in US fulfillment centers on January 1, 2026, requiring sellers to complete polybagging and FNSKU barcoding at the factory or a 3PL prep center."
       },
       {
-        "question": "When are low-inventory fees charged?",
-        "answer": "The fee is charged per unit shipped to customers when both your short-term (30-day) and long-term (90-day) historical days of supply are below 28 days."
+        "question": "How can sellers avoid the low-inventory and inbound placement fees?",
+        "answer": "Maintain 28+ days of supply per FNSKU and choose Amazon-Optimized 4+ inbound splits ($0 placement), or enroll in AWD auto-replenishment (≥70% over 90 days) for an automatic waiver."
       },
       {
-        "question": "Does Amazon AWD eliminate inbound placement fees?",
-        "answer": "Yes. Inbounding bulk inventory through Amazon Warehousing & Distribution (AWD) waives inbound placement service fees and helps maintain automatic FBA auto-replenishment without low-inventory penalties."
+        "question": "Which SKUs are exempt from the Amazon low-inventory fee?",
+        "answer": "New professional sellers (first 365 days), FBA New Selection parent products (first 180 days), low-velocity SKUs (<20 units shipped in trailing 7 days), Grocery, and AWD auto-replenished SKUs are exempt."
       }
     ]
   },

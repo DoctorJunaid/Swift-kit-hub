@@ -6,27 +6,19 @@ import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { OdometerNumber } from '../common/OdometerNumber';
 import { ReceiptCanvasModal } from '../calculator/ReceiptCanvasModal';
 import {
-  calculateReverseInvoice,
+  calculatePaypalMerchantFees,
   calculateOrderMetrics,
   formatCurrency,
-  formatPercent,
 } from '../../utils/calculatorMath';
-import { CalculatorInputs, CalculatorOutputs } from '../../types/calculator';
+import { CalculatorInputs, CalculatorOutputs, PaypalChannelId } from '../../types/calculator';
 import {
   CreditCard,
-  QrCode,
-  Globe,
-  Receipt,
   RotateCcw,
   Copy,
   Check,
   ArrowLeftRight,
-  TrendingUp,
-  Percent,
-  Zap,
-  ArrowRight,
-  ShieldCheck,
-  DollarSign,
+  Download,
+  Receipt,
 } from 'lucide-react';
 
 interface PaypalFeeCalculatorPageProps {
@@ -34,13 +26,7 @@ interface PaypalFeeCalculatorPageProps {
   currencySymbol?: string;
 }
 
-type PaypalChannel =
-  | 'checkout_standard'
-  | 'advanced_cards'
-  | 'qr_over_10'
-  | 'qr_under_10'
-  | 'micropayments'
-  | 'venmo';
+type PaypalChannel = PaypalChannelId;
 
 interface PaypalPreset {
   id: string;
@@ -57,7 +43,7 @@ interface PaypalPreset {
 const PAYPAL_PRESETS: PaypalPreset[] = [
   {
     id: 'standard-ecommerce',
-    name: 'Standard Checkout ($50)',
+    name: 'Checkout ($50)',
     sub: 'PayPal Checkout (3.49% + $0.49)',
     amount: 50.0,
     channel: 'checkout_standard',
@@ -67,11 +53,11 @@ const PAYPAL_PRESETS: PaypalPreset[] = [
     cogs: 14.0,
   },
   {
-    id: 'advanced-cards',
-    name: 'Advanced Cards ($95)',
-    sub: 'Direct debit/credit processing (2.59% + $0.49)',
+    id: 'standard-cards',
+    name: 'Cards ($95)',
+    sub: 'Standard Debit/Credit Cards (2.99% + $0.49)',
     amount: 95.0,
-    channel: 'advanced_cards',
+    channel: 'standard_cards',
     isCrossBorder: false,
     isCurrencyConversion: false,
     isInstantTransfer: false,
@@ -79,7 +65,7 @@ const PAYPAL_PRESETS: PaypalPreset[] = [
   },
   {
     id: 'cross-border-order',
-    name: 'International Buyer ($150)',
+    name: 'Intl + FX ($150)',
     sub: 'Cross-Border (+1.50%) • FX (+3.00%)',
     amount: 150.0,
     channel: 'checkout_standard',
@@ -89,11 +75,33 @@ const PAYPAL_PRESETS: PaypalPreset[] = [
     cogs: 40.0,
   },
   {
+    id: 'pay-with-crypto',
+    name: 'Pay with Crypto ($150)',
+    sub: '0.99% promo thru Jul 31, 2027 • 0% FX/Intl surcharge',
+    amount: 150.0,
+    channel: 'pay_with_crypto',
+    isCrossBorder: true,
+    isCurrencyConversion: true,
+    isInstantTransfer: false,
+    cogs: 40.0,
+  },
+  {
+    id: 'pay-later',
+    name: 'Pay Later ($120)',
+    sub: 'Pay in 4 / Monthly (4.99% + $0.49)',
+    amount: 120.0,
+    channel: 'pay_later',
+    isCrossBorder: false,
+    isCurrencyConversion: false,
+    isInstantTransfer: false,
+    cogs: 35.0,
+  },
+  {
     id: 'in-person-qr',
-    name: 'In-Person Market Sale ($35)',
-    sub: 'QR Code > $10 (1.90% + $0.10)',
+    name: 'QR Code ($35)',
+    sub: 'In-Person QR (2.29% + $0.09)',
     amount: 35.0,
-    channel: 'qr_over_10',
+    channel: 'qr_code',
     isCrossBorder: false,
     isCurrencyConversion: false,
     isInstantTransfer: false,
@@ -101,7 +109,7 @@ const PAYPAL_PRESETS: PaypalPreset[] = [
   },
   {
     id: 'micropayment-tip',
-    name: 'Digital Tip / Download ($6)',
+    name: 'Micropayment ($6)',
     sub: 'Micropayments (4.99% + $0.09) vs $0.49 fixed',
     amount: 6.0,
     channel: 'micropayments',
@@ -119,23 +127,47 @@ const PAYPAL_CHANNELS: { id: PaypalChannel; label: string; rateDisplay: string; 
     rateDisplay: '3.49% + $0.49',
     percent: 3.49,
     fixed: 0.49,
-    notes: 'Standard US online commercial transactions & Pay with PayPal buttons',
+    notes: 'Standard US online PayPal button, guest checkout & invoicing',
+  },
+  {
+    id: 'standard_cards',
+    label: 'Standard Cards',
+    rateDisplay: '2.99% + $0.49',
+    percent: 2.99,
+    fixed: 0.49,
+    notes: 'Standard PayPal credit/debit card checkout & Goods/Services',
   },
   {
     id: 'advanced_cards',
-    label: 'Advanced Debit/Credit',
+    label: 'Advanced Cards',
     rateDisplay: '2.59% + $0.49',
     percent: 2.59,
     fixed: 0.49,
-    notes: 'Direct custom white-label card field processing on your site',
+    notes: 'Direct custom white-label card fields (unprotected rate)',
   },
   {
-    id: 'qr_over_10',
-    label: 'In-Person QR (> $10)',
-    rateDisplay: '1.90% + $0.10',
-    percent: 1.90,
-    fixed: 0.10,
-    notes: 'In-store or pop-up QR code payments above $10.00',
+    id: 'pay_later',
+    label: 'PayPal Pay Later',
+    rateDisplay: '4.99% + $0.49',
+    percent: 4.99,
+    fixed: 0.49,
+    notes: 'Pay in 4 & Pay Monthly BNPL installment financing',
+  },
+  {
+    id: 'pay_with_crypto',
+    label: 'Pay with Crypto',
+    rateDisplay: '0.99% + $0.00',
+    percent: 0.99,
+    fixed: 0.00,
+    notes: '0.99% promo thru Jul 31, 2027 (1.50% Aug 1); 0% intl/FX spread',
+  },
+  {
+    id: 'qr_code',
+    label: 'In-Person QR Code',
+    rateDisplay: '2.29% + $0.09',
+    percent: 2.29,
+    fixed: 0.09,
+    notes: 'PayPal / Venmo in-person QR & Zettle POS payments',
   },
   {
     id: 'micropayments',
@@ -143,15 +175,15 @@ const PAYPAL_CHANNELS: { id: PaypalChannel; label: string; rateDisplay: string; 
     rateDisplay: '4.99% + $0.09',
     percent: 4.99,
     fixed: 0.09,
-    notes: 'Optimal for micro-goods under $10 (saves massive fixed fee drag)',
+    notes: 'Micro-goods under $10 (avoids $0.49 fixed fee drag)',
   },
   {
     id: 'venmo',
-    label: 'Venmo via PayPal',
+    label: 'Pay with Venmo',
     rateDisplay: '3.49% + $0.49',
     percent: 3.49,
     fixed: 0.49,
-    notes: 'US Venmo user checkout routed through your PayPal merchant hub',
+    notes: 'US Venmo consumer checkout inside your PayPal merchant integration',
   },
 ];
 
@@ -252,19 +284,55 @@ export const PaypalFeeCalculatorPage: React.FC<PaypalFeeCalculatorPageProps> = (
   route,
   currencySymbol = '$',
 }) => {
+  const initialParams = useMemo(() => {
+    if (typeof window === 'undefined') return null;
+    return new URLSearchParams(window.location.search);
+  }, []);
+
+  const validChannelIds = useMemo(
+    () => new Set<PaypalChannel>(PAYPAL_CHANNELS.map((c) => c.id)),
+    []
+  );
+
   // Mode: standard (gross -> net) vs reverse (target net -> invoice bill)
-  const [calcMode, setCalcMode] = useState<'standard' | 'reverse'>('standard');
+  const [calcMode, setCalcMode] = useState<'standard' | 'reverse'>(() => {
+    return initialParams?.get('mode') === 'reverse' ? 'reverse' : 'standard';
+  });
 
   // Parameters
-  const [transactionAmount, setTransactionAmount] = useState<number>(50.0);
-  const [targetNetPayout, setTargetNetPayout] = useState<number>(500.0);
-  const [productCogs, setProductCogs] = useState<number>(14.0);
+  const [transactionAmount, setTransactionAmount] = useState<number>(() => {
+    const p = initialParams?.get('amt');
+    if (p === null || p === undefined) return 50.0;
+    const parsed = parseFloat(p);
+    return Number.isFinite(parsed) ? Math.max(0, parsed) : 50.0;
+  });
+  const [targetNetPayout, setTargetNetPayout] = useState<number>(() => {
+    const p = initialParams?.get('net');
+    if (p === null || p === undefined) return 500.0;
+    const parsed = parseFloat(p);
+    return Number.isFinite(parsed) ? Math.max(0, parsed) : 500.0;
+  });
+  const [productCogs, setProductCogs] = useState<number>(() => {
+    const p = initialParams?.get('cogs');
+    if (p === null || p === undefined) return 14.0;
+    const parsed = parseFloat(p);
+    return Number.isFinite(parsed) ? Math.max(0, parsed) : 14.0;
+  });
 
   // Channel & Options
-  const [activeChannelId, setActiveChannelId] = useState<PaypalChannel>('checkout_standard');
-  const [isCrossBorder, setIsCrossBorder] = useState<boolean>(false);
-  const [isCurrencyConversion, setIsCurrencyConversion] = useState<boolean>(false);
-  const [isInstantTransfer, setIsInstantTransfer] = useState<boolean>(false);
+  const [activeChannelId, setActiveChannelId] = useState<PaypalChannel>(() => {
+    const p = initialParams?.get('ch') as PaypalChannel | null;
+    return p && validChannelIds.has(p) ? p : 'checkout_standard';
+  });
+  const [isCrossBorder, setIsCrossBorder] = useState<boolean>(() => {
+    return initialParams?.get('cb') === '1';
+  });
+  const [isCurrencyConversion, setIsCurrencyConversion] = useState<boolean>(() => {
+    return initialParams?.get('fx') === '1';
+  });
+  const [isInstantTransfer, setIsInstantTransfer] = useState<boolean>(() => {
+    return initialParams?.get('inst') === '1';
+  });
 
   // Preset tracking
   const [activePresetId, setActivePresetId] = useState<string>('standard-ecommerce');
@@ -272,102 +340,79 @@ export const PaypalFeeCalculatorPage: React.FC<PaypalFeeCalculatorPageProps> = (
   const [copiedBreakdown, setCopiedBreakdown] = useState<boolean>(false);
   const [isReceiptOpen, setIsReceiptOpen] = useState<boolean>(false);
 
+  // Sync URL query params so Share copies a full permalink
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams();
+    params.set('mode', calcMode);
+    params.set('amt', transactionAmount.toString());
+    params.set('net', targetNetPayout.toString());
+    params.set('ch', activeChannelId);
+    params.set('cb', isCrossBorder ? '1' : '0');
+    params.set('fx', isCurrencyConversion ? '1' : '0');
+    params.set('inst', isInstantTransfer ? '1' : '0');
+    params.set('cogs', productCogs.toString());
+    const newUrl = `${window.location.pathname}?${params.toString()}`;
+    window.history.replaceState({}, '', newUrl);
+  }, [
+    calcMode,
+    transactionAmount,
+    targetNetPayout,
+    activeChannelId,
+    isCrossBorder,
+    isCurrencyConversion,
+    isInstantTransfer,
+    productCogs,
+  ]);
+
   const activeChannel = useMemo(
     () => PAYPAL_CHANNELS.find((c) => c.id === activeChannelId) || PAYPAL_CHANNELS[0],
     [activeChannelId]
   );
 
-  // Rate additions
-  const crossBorderPercent = isCrossBorder ? 1.50 : 0.0;
-  const fxPercent = isCurrencyConversion ? 3.00 : 0.0;
-  const totalPercentageRate = activeChannel.percent + crossBorderPercent + fxPercent;
-  const totalFixedFee = activeChannel.fixed;
+  const isCryptoChannel = activeChannelId === 'pay_with_crypto';
 
-  // Standard Calculations
-  const standardResults = useMemo(() => {
-    const gross = Math.max(0, transactionAmount);
-    const channelPercentCut = gross * (activeChannel.percent / 100);
-    const crossBorderCut = gross * (crossBorderPercent / 100);
-    const fxCut = gross * (fxPercent / 100);
-    const fixedCut = gross > 0 ? totalFixedFee : 0;
+  const activeResults = useMemo(
+    () =>
+      calculatePaypalMerchantFees({
+        mode: calcMode,
+        amount: transactionAmount,
+        targetNet: targetNetPayout,
+        channel: activeChannelId,
+        isCrossBorder,
+        isCurrencyConversion,
+        isInstantTransfer,
+        cogs: productCogs,
+      }),
+    [
+      calcMode,
+      transactionAmount,
+      targetNetPayout,
+      activeChannelId,
+      isCrossBorder,
+      isCurrencyConversion,
+      isInstantTransfer,
+      productCogs,
+    ]
+  );
 
-    const basePaypalFee = channelPercentCut + fixedCut + crossBorderCut + fxCut;
+  // Direct comparison when Pay with Crypto is active vs cross-border Checkout + FX
+  const intlCheckoutComparison = useMemo(() => {
+    if (!isCryptoChannel) return null;
+    const compareGross = calcMode === 'standard' ? transactionAmount : activeResults.requiredGross;
+    return calculatePaypalMerchantFees({
+      mode: 'standard',
+      amount: compareGross,
+      channel: 'checkout_standard',
+      isCrossBorder: true,
+      isCurrencyConversion: true,
+      isInstantTransfer,
+      cogs: productCogs,
+    });
+  }, [isCryptoChannel, calcMode, transactionAmount, activeResults.requiredGross, isInstantTransfer, productCogs]);
 
-    // Instant bank transfer: 1.50% (min $0.50, max $15.00)
-    const netBeforeInstant = Math.max(0, gross - basePaypalFee);
-    const instantTransferCut =
-      isInstantTransfer && netBeforeInstant > 0
-        ? Math.min(15.00, Math.max(0.50, netBeforeInstant * 0.015))
-        : 0;
-
-    const totalFees = basePaypalFee + instantTransferCut;
-    const netCashDeposit = Math.max(0, gross - totalFees);
-    const netProfitAfterCogs = netCashDeposit - productCogs;
-    const effectiveFeePercent = gross > 0 ? (totalFees / gross) * 100 : 0;
-    const netMarginPercent = gross > 0 ? (netProfitAfterCogs / gross) * 100 : 0;
-
-    // Direct Stripe Comparison on identical gross
-    const stripeEquivalent = gross > 0 ? gross * 0.029 + 0.30 : 0;
-    const paypalVsStripeDiff = totalFees - stripeEquivalent;
-
-    return {
-      gross,
-      channelPercentCut,
-      crossBorderCut,
-      fxCut,
-      fixedCut,
-      basePaypalFee,
-      instantTransferCut,
-      totalFees,
-      netCashDeposit,
-      netProfitAfterCogs,
-      effectiveFeePercent,
-      netMarginPercent,
-      stripeEquivalent,
-      paypalVsStripeDiff,
-    };
-  }, [
-    transactionAmount,
-    activeChannel,
-    crossBorderPercent,
-    fxPercent,
-    totalFixedFee,
-    isInstantTransfer,
-    productCogs,
-  ]);
-
-  // Reverse Calculations (What to charge to receive target net)
-  const reverseResults = useMemo(() => {
-    const targetNet = Math.max(0, targetNetPayout);
-    const rev = calculateReverseInvoice(targetNet, totalPercentageRate, totalFixedFee, 0);
-
-    let requiredGross = rev.targetGrossToInvoice;
-    let feeDeducted = rev.totalFeeDeducted;
-
-    if (isInstantTransfer && targetNet > 0) {
-      const netBeforeInstant = targetNet / (1 - 0.015);
-      const revInstant = calculateReverseInvoice(netBeforeInstant, totalPercentageRate, totalFixedFee, 0);
-      requiredGross = revInstant.targetGrossToInvoice;
-      feeDeducted = requiredGross - targetNet;
-    }
-
-    const effectiveFeePercent = requiredGross > 0 ? (feeDeducted / requiredGross) * 100 : 0;
-    const netProfitAfterCogs = targetNet - productCogs;
-
-    return {
-      targetNet,
-      requiredGross,
-      feeDeducted,
-      effectiveFeePercent,
-      netProfitAfterCogs,
-    };
-  }, [
-    targetNetPayout,
-    totalPercentageRate,
-    totalFixedFee,
-    isInstantTransfer,
-    productCogs,
-  ]);
+  const totalPercentageRate = activeResults.totalPercentRate;
+  const totalFixedFee = activeResults.fixedRate;
 
   // Handle Preset Selection
   const applyPreset = (p: PaypalPreset) => {
@@ -382,6 +427,7 @@ export const PaypalFeeCalculatorPage: React.FC<PaypalFeeCalculatorPageProps> = (
   };
 
   const handleReset = () => {
+    setCalcMode('standard');
     applyPreset(PAYPAL_PRESETS[0]);
   };
 
@@ -397,23 +443,50 @@ export const PaypalFeeCalculatorPage: React.FC<PaypalFeeCalculatorPageProps> = (
     const text =
       calcMode === 'standard'
         ? `PayPal Commercial Fee Breakdown (2026):
-Gross Transaction: ${formatCurrency(standardResults.gross, currencySymbol)}
+Gross Transaction: ${formatCurrency(activeResults.gross, currencySymbol)}
 Channel (${activeChannel.label}): ${activeChannel.rateDisplay}
-Total PayPal Deductions: -${formatCurrency(standardResults.totalFees, currencySymbol)}
-Net Seller Payout: ${formatCurrency(standardResults.netCashDeposit, currencySymbol)}
-Effective Fee Cut: ${standardResults.effectiveFeePercent.toFixed(2)}%
-Stripe Equivalent Comparison: ${standardResults.paypalVsStripeDiff >= 0 ? `+$${standardResults.paypalVsStripeDiff.toFixed(2)} higher than Stripe` : `-$${Math.abs(standardResults.paypalVsStripeDiff).toFixed(2)} lower than Stripe`}
+Total PayPal Deductions: -${formatCurrency(activeResults.totalFees, currencySymbol)}
+Net Seller Payout: ${formatCurrency(activeResults.netDeposit, currencySymbol)}
+Effective Fee Cut: ${activeResults.effectiveFeePercent.toFixed(2)}%
+Stripe Equivalent Comparison: ${activeResults.paypalVsStripeDiff >= 0 ? `+${formatCurrency(activeResults.paypalVsStripeDiff, currencySymbol)} higher than Stripe` : `-${formatCurrency(Math.abs(activeResults.paypalVsStripeDiff), currencySymbol)} lower than Stripe`}
 Calculated via SwiftKitHub: ${window.location.href}`
         : `PayPal Reverse Billing Breakdown (2026):
-Target Net Bank Deposit: ${formatCurrency(reverseResults.targetNet, currencySymbol)}
-Required Amount to Bill: ${formatCurrency(reverseResults.requiredGross, currencySymbol)}
-Total PayPal Fees Recovered: -${formatCurrency(reverseResults.feeDeducted, currencySymbol)}
-Effective Rate: ${reverseResults.effectiveFeePercent.toFixed(2)}%
+Target Net Bank Deposit: ${formatCurrency(activeResults.netDeposit, currencySymbol)}
+Required Amount to Bill: ${formatCurrency(activeResults.requiredGross, currencySymbol)}
+Total PayPal Fees Recovered: -${formatCurrency(activeResults.totalFees, currencySymbol)}
+Effective Rate: ${activeResults.effectiveFeePercent.toFixed(2)}%
 Calculated via SwiftKitHub: ${window.location.href}`;
 
     navigator.clipboard.writeText(text);
     setCopiedBreakdown(true);
     setTimeout(() => setCopiedBreakdown(false), 2000);
+  };
+
+  const handleDownloadCsv = () => {
+    if (typeof window === 'undefined') return;
+    const rows = [
+      ['PayPal 2026 Audit Metric', 'Amount / Value', 'Notes'],
+      ['Calculation Mode', calcMode === 'standard' ? 'Standard (Gross to Net)' : 'Reverse Invoice', activeChannel.label],
+      ['Gross Transaction Amount', activeResults.gross.toFixed(2), currencySymbol],
+      ['Channel Base Fee Rate', `${activeResults.channelRatePercent.toFixed(2)}% + ${currencySymbol}${activeResults.fixedRate.toFixed(2)}`, activeChannel.label],
+      ['Cross-Border Surcharge', activeResults.crossBorderFee.toFixed(2), isCryptoChannel ? 'Waived on Pay with Crypto' : isCrossBorder ? '+1.50% international' : 'Domestic'],
+      ['Currency Conversion Spread', activeResults.fxFee.toFixed(2), isCryptoChannel ? 'Waived on Pay with Crypto' : isCurrencyConversion ? '+3.00% FX' : 'Disabled'],
+      ['Instant Transfer Fee', activeResults.instantTransferFee.toFixed(2), isInstantTransfer ? '1.50% ($0.50-$15.00)' : 'Free 1-3d ACH'],
+      ['Total PayPal Fees', activeResults.totalFees.toFixed(2), `${activeResults.effectiveFeePercent.toFixed(2)}% effective rate`],
+      ['Net Cash Deposited', activeResults.netDeposit.toFixed(2), currencySymbol],
+      ['Net Profit After COGS', activeResults.netProfitAfterCogs.toFixed(2), `${activeResults.netMarginPercent.toFixed(2)}% net margin`],
+      ['Stripe 2.9% + $0.30 Benchmark', activeResults.stripeEquivalent.toFixed(2), `${activeResults.paypalVsStripeDiff >= 0 ? '+' : ''}${activeResults.paypalVsStripeDiff.toFixed(2)} PayPal delta`],
+    ];
+    const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `paypal-2026-fee-audit-${activeChannelId}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   // Sensitivity Matrix across monthly volume
@@ -446,7 +519,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
   // Bridge props for ReceiptCanvasModal
   const modalInputs: CalculatorInputs = useMemo(
     () => ({
-      price: calcMode === 'standard' ? standardResults.gross : reverseResults.requiredGross,
+      price: activeResults.gross,
       shippingCharged: 0,
       discount: 0,
       cogs: productCogs,
@@ -462,7 +535,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
       adSpendCpa: 0,
       additionalCostFixed: 0,
     }),
-    [calcMode, standardResults, reverseResults, productCogs, totalPercentageRate, totalFixedFee]
+    [activeResults.gross, productCogs, totalPercentageRate, totalFixedFee]
   );
 
   const modalOutputs: CalculatorOutputs = useMemo(
@@ -480,6 +553,14 @@ Calculated via SwiftKitHub: ${window.location.href}`;
       copiedLink={copiedLink}
       actions={
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleDownloadCsv}
+            className="h-9 px-3 rounded-[10px] bg-white border border-[#EAE7F5] text-[#110E1B] hover:border-[#6929EC]/40 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>CSV</span>
+          </button>
           <button
             type="button"
             onClick={handleCopyBreakdown}
@@ -513,7 +594,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                 }`}
               >
                 <CreditCard className="w-4 h-4" />
-                <span>Standard (Gross $\rightarrow$ Net)</span>
+                <span>Standard (Gross → Net)</span>
               </button>
               <button
                 type="button"
@@ -530,7 +611,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
             </div>
 
             <div className="text-[12px] text-[#5E5B70]">
-              Official US Benchmark: <strong className="text-[#110E1B]">3.49% + $0.49</strong> checkout
+              US Schedule: <strong className="text-[#110E1B]">3.49% + $0.49</strong> Checkout • <strong className="text-[#059669]">0.99%</strong> Crypto Promo
             </div>
           </div>
 
@@ -672,21 +753,28 @@ Calculated via SwiftKitHub: ${window.location.href}`;
               <div>
                 <div className="text-[13px] font-bold text-[#110E1B]">Cross-Border / International Buyer</div>
                 <div className="text-[11.5px] text-[#5E5B70]">
-                  Applies when buyer's account is registered outside the US (+1.50%)
+                  {isCryptoChannel
+                    ? 'Bypassed ($0.00) — Pay with Crypto settles globally without +1.50% card cross-border fee'
+                    : "Applies when buyer's account is registered outside the US (+1.50%)"}
                 </div>
               </div>
               <button
                 type="button"
                 role="switch"
-                aria-checked={isCrossBorder}
+                aria-checked={!isCryptoChannel && isCrossBorder}
+                disabled={isCryptoChannel}
                 onClick={() => setIsCrossBorder(!isCrossBorder)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  isCrossBorder ? 'bg-[#6929EC]' : 'bg-[#EAE7F5]'
+                className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                  isCryptoChannel
+                    ? 'bg-[#EAE7F5]/60 cursor-not-allowed opacity-60'
+                    : isCrossBorder
+                    ? 'bg-[#6929EC] cursor-pointer'
+                    : 'bg-[#EAE7F5] cursor-pointer'
                 }`}
               >
                 <span
                   className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                    isCrossBorder ? 'translate-x-5' : 'translate-x-0'
+                    !isCryptoChannel && isCrossBorder ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
               </button>
@@ -697,21 +785,28 @@ Calculated via SwiftKitHub: ${window.location.href}`;
               <div>
                 <div className="text-[13px] font-bold text-[#110E1B]">Currency Conversion Spread (FX)</div>
                 <div className="text-[11.5px] text-[#5E5B70]">
-                  PayPal wholesale currency conversion spread (+3.00%)
+                  {isCryptoChannel
+                    ? 'Bypassed ($0.00) — Pay with Crypto auto-settles in USD / PYUSD at 0.99% flat'
+                    : 'PayPal wholesale currency conversion spread (+3.00%)'}
                 </div>
               </div>
               <button
                 type="button"
                 role="switch"
-                aria-checked={isCurrencyConversion}
+                aria-checked={!isCryptoChannel && isCurrencyConversion}
+                disabled={isCryptoChannel}
                 onClick={() => setIsCurrencyConversion(!isCurrencyConversion)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  isCurrencyConversion ? 'bg-[#6929EC]' : 'bg-[#EAE7F5]'
+                className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                  isCryptoChannel
+                    ? 'bg-[#EAE7F5]/60 cursor-not-allowed opacity-60'
+                    : isCurrencyConversion
+                    ? 'bg-[#6929EC] cursor-pointer'
+                    : 'bg-[#EAE7F5] cursor-pointer'
                 }`}
               >
                 <span
                   className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                    isCurrencyConversion ? 'translate-x-5' : 'translate-x-0'
+                    !isCryptoChannel && isCurrencyConversion ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
               </button>
@@ -765,13 +860,13 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                 <span className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight tabular-nums text-white">
                   {currencySymbol}
                   <OdometerNumber
-                    value={(calcMode === 'standard' ? standardResults.netCashDeposit : reverseResults.requiredGross).toFixed(2)}
+                    value={(calcMode === 'standard' ? activeResults.netDeposit : activeResults.requiredGross).toFixed(2)}
                   />
                 </span>
                 <span className="text-sm font-bold text-emerald-300">
                   {calcMode === 'standard'
-                    ? `${(100 - standardResults.effectiveFeePercent).toFixed(2)}% retained`
-                    : `+${formatCurrency(reverseResults.feeDeducted, currencySymbol)} recovered`}
+                    ? `${(100 - activeResults.effectiveFeePercent).toFixed(2)}% retained`
+                    : `+${formatCurrency(activeResults.totalFees, currencySymbol)} recovered`}
                 </span>
               </div>
             </div>
@@ -783,7 +878,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                   {calcMode === 'standard' ? 'Total PayPal Cut' : 'Fee Passed'}
                 </div>
                 <div className="text-[14px] font-extrabold text-rose-200 tabular-nums">
-                  -{formatCurrency(calcMode === 'standard' ? standardResults.totalFees : reverseResults.feeDeducted, currencySymbol)}
+                  -{formatCurrency(activeResults.totalFees, currencySymbol)}
                 </div>
               </div>
 
@@ -792,9 +887,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                   Effective Rate
                 </div>
                 <div className="text-[14px] font-extrabold text-white tabular-nums">
-                  {calcMode === 'standard'
-                    ? `${standardResults.effectiveFeePercent.toFixed(2)}%`
-                    : `${reverseResults.effectiveFeePercent.toFixed(2)}%`}
+                  {activeResults.effectiveFeePercent.toFixed(2)}%
                 </div>
               </div>
 
@@ -803,10 +896,28 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                   Net Profit
                 </div>
                 <div className="text-[14px] font-extrabold text-emerald-200 tabular-nums">
-                  {formatCurrency(calcMode === 'standard' ? standardResults.netProfitAfterCogs : reverseResults.netProfitAfterCogs, currencySymbol)}
+                  {formatCurrency(activeResults.netProfitAfterCogs, currencySymbol)}
                 </div>
               </div>
             </div>
+
+            {/* Pay with Crypto International Savings Callout */}
+            {isCryptoChannel && intlCheckoutComparison && (
+              <div className="p-3.5 rounded-[14px] bg-emerald-400/15 border border-emerald-300/35 mb-4 text-xs flex items-center justify-between">
+                <div>
+                  <div className="font-bold text-white">Pay with Crypto vs Intl Checkout + FX</div>
+                  <div className="text-[11px] text-white/85">
+                    0.99% promo thru Jul 31, 2027 (1.50% Aug 1) vs 7.99%+$0.49 card FX
+                  </div>
+                </div>
+                <div className="text-right shrink-0 ml-2">
+                  <div className="font-mono font-bold text-emerald-200">
+                    Saves {formatCurrency(Math.max(0, intlCheckoutComparison.totalFees - activeResults.totalFees), currencySymbol)}
+                  </div>
+                  <div className="text-[10px] text-white/75">Per order</div>
+                </div>
+              </div>
+            )}
 
             {/* Direct Comparison vs Stripe */}
             {calcMode === 'standard' && (
@@ -814,17 +925,17 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                 <div>
                   <div className="font-bold text-white">Stripe Benchmark (2.9% + $0.30)</div>
                   <div className="text-[11px] text-white/80">
-                    Stripe fee would be {formatCurrency(standardResults.stripeEquivalent, currencySymbol)}
+                    Stripe fee would be {formatCurrency(activeResults.stripeEquivalent, currencySymbol)}
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className={`font-mono font-bold ${standardResults.paypalVsStripeDiff > 0 ? 'text-amber-200' : 'text-emerald-300'}`}>
-                    {standardResults.paypalVsStripeDiff > 0
-                      ? `+${formatCurrency(standardResults.paypalVsStripeDiff, currencySymbol)} on PayPal`
-                      : `-${formatCurrency(Math.abs(standardResults.paypalVsStripeDiff), currencySymbol)} on PayPal`}
+                  <div className={`font-mono font-bold ${activeResults.paypalVsStripeDiff > 0 ? 'text-amber-200' : 'text-emerald-300'}`}>
+                    {activeResults.paypalVsStripeDiff > 0
+                      ? `+${formatCurrency(activeResults.paypalVsStripeDiff, currencySymbol)} on PayPal`
+                      : `-${formatCurrency(Math.abs(activeResults.paypalVsStripeDiff), currencySymbol)} on PayPal`}
                   </div>
                   <div className="text-[10px] text-white/70">
-                    {standardResults.paypalVsStripeDiff > 0 ? 'Stripe is cheaper' : 'PayPal is cheaper'}
+                    {activeResults.paypalVsStripeDiff > 0 ? 'Stripe is cheaper' : 'PayPal is cheaper'}
                   </div>
                 </div>
               </div>
@@ -835,28 +946,28 @@ Calculated via SwiftKitHub: ${window.location.href}`;
               <div className="flex justify-between py-1 border-b border-white/15">
                 <span className="text-white/80">Channel Percentage ({activeChannel.percent}%):</span>
                 <span className="font-mono font-bold text-rose-200">
-                  -{formatCurrency((calcMode === 'standard' ? standardResults.gross : reverseResults.requiredGross) * (activeChannel.percent / 100), currencySymbol)}
+                  -{formatCurrency(activeResults.channelPercentFee, currencySymbol)}
                 </span>
               </div>
               <div className="flex justify-between py-1 border-b border-white/15">
                 <span className="text-white/80">Per-Transaction Fixed Fee:</span>
                 <span className="font-mono font-bold text-rose-200">
-                  -{formatCurrency(activeChannel.fixed, currencySymbol)}
+                  -{formatCurrency(activeResults.fixedFee, currencySymbol)}
                 </span>
               </div>
-              {isCrossBorder && (
+              {activeResults.crossBorderFee > 0 && (
                 <div className="flex justify-between py-1 border-b border-white/15">
                   <span className="text-white/80">Cross-Border Surcharge (+1.50%):</span>
                   <span className="font-mono font-bold text-rose-200">
-                    -{formatCurrency((calcMode === 'standard' ? standardResults.gross : reverseResults.requiredGross) * 0.015, currencySymbol)}
+                    -{formatCurrency(activeResults.crossBorderFee, currencySymbol)}
                   </span>
                 </div>
               )}
-              {isCurrencyConversion && (
+              {activeResults.fxFee > 0 && (
                 <div className="flex justify-between py-1 border-b border-white/15">
                   <span className="text-white/80">Currency Spread (+3.00%):</span>
                   <span className="font-mono font-bold text-rose-200">
-                    -{formatCurrency((calcMode === 'standard' ? standardResults.gross : reverseResults.requiredGross) * 0.03, currencySymbol)}
+                    -{formatCurrency(activeResults.fxFee, currencySymbol)}
                   </span>
                 </div>
               )}
@@ -864,14 +975,14 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                 <div className="flex justify-between py-1 border-b border-white/15">
                   <span className="text-white/80">Instant Bank Transfer (1.5%):</span>
                   <span className="font-mono font-bold text-rose-200">
-                    -{formatCurrency(standardResults.instantTransferCut, currencySymbol)}
+                    -{formatCurrency(activeResults.instantTransferFee, currencySymbol)}
                   </span>
                 </div>
               )}
               <div className="flex justify-between pt-1.5 font-bold text-sm text-white">
                 <span>{calcMode === 'standard' ? 'Actual Deposited:' : 'Delivered to Balance:'}</span>
                 <span className="font-mono text-emerald-300">
-                  {formatCurrency(calcMode === 'standard' ? standardResults.netCashDeposit : reverseResults.targetNet, currencySymbol)}
+                  {formatCurrency(activeResults.netDeposit, currencySymbol)}
                 </span>
               </div>
             </div>
@@ -923,7 +1034,16 @@ Calculated via SwiftKitHub: ${window.location.href}`;
           </div>
         </div>
       }
-      recommendedRail={<RecommendedToolsRail currentSlug={route.slug} />}
+      recommendedRail={
+        <RecommendedToolsRail
+          currentSlug={route.slug}
+          toolSlugs={[
+            'stripe-fee-calculator',
+            'stripe-vs-lemon-squeezy-vs-polar-mor',
+            'shopify-fee-calculator',
+          ]}
+        />
+      }
       seoContent={<BentoSeoSection route={route} currencySymbol={currencySymbol} />}
     >
       <ReceiptCanvasModal

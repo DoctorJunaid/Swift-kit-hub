@@ -111,8 +111,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     name: 'Amazon FBA & Low-Inventory Fee',
     path: '/amazon-fba-low-inventory-fee-calculator',
     category: 'Fees',
-    rateHint: '15% + FBA',
-    summary: 'Referral fee, FBA fulfillment, and low-inventory surcharges.',
+    rateHint: '+3.5% Fuel',
+    summary: 'FNSKU low-inventory, 3.5% fuel surcharge, Q4 peak & prep.',
     icon: <AmazonLogo className="w-7 h-7" />,
   },
   {
@@ -127,8 +127,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     name: 'PayPal Commercial Fee Calculator',
     path: '/paypal-fee-calculator',
     category: 'Fees',
-    rateHint: '3.49% + 49¢',
-    summary: 'US 3.49% + $0.49 checkout and cross-border spreads.',
+    rateHint: '3.49% / 0.99%',
+    summary: 'Checkout, Pay with Crypto 0.99%, FX & reverse invoicing.',
     icon: <PayPalLogo className="w-7 h-7" />,
   },
   {

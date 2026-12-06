@@ -34,9 +34,9 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 
 const AMAZON_FBA_TAKEAWAYS = [
-  'The 28-Day Historical Supply Cliff: Amazon levies a per-unit surcharge of $0.32–$1.11 whenever both your short-term (last 30 days) and long-term (last 90 days) historical days of supply drop below 28 days.',
-  'Inbound Placement Strategy: Shipping to a single fulfillment center (Minimal Split) incurs up to $0.42/unit ($2.16 on bulky items). Selecting 4+ split destinations completely waives this placement fee to $0.00.',
-  'AWD Automated Waiver: ASINs enrolled in Amazon Warehousing & Distribution (AWD) with auto-replenishment enabled are 100% exempt from both low-inventory fees and inbound placement surcharges.',
+  'Jan 15, 2026 Per-FNSKU & Bulky Rule: Amazon evaluates the 28-day historical days-of-supply threshold individually per FNSKU variation ($0.32–$1.11 standard, up to $1.85+ bulky), not per parent ASIN. Amazon also scheduled a rolling 4-week shipment window change for Feb 1, 2027.',
+  'Apr 17, 2026 3.5% Fuel Surcharge & Q4 Peak Stacking: Amazon levies a 3.5% fuel and logistics surcharge directly on top of FBA fulfillment fees—including higher Q4 holiday peak rates active Oct 15, 2026 – Jan 14, 2027.',
+  'Jan 1, 2026 Prep End & AWD Exemption: Amazon discontinued US in-house prep and item labeling on Jan 1, 2026 (requiring factory or 3PL prep), while AWD auto-replenishment (≥70% of trailing 90d) still waives both low-inventory and inbound placement fees.',
 ];
 
 interface AmazonFbaLowInventoryPageProps {
@@ -54,59 +54,74 @@ interface AmazonPreset {
   inboundStrategy: 'amazon_optimized' | 'partial_split' | 'minimal_single';
   productPrice: number;
   standardFbaFee: number;
+  includeFuelSurcharge: boolean;
+  isHolidayPeak: boolean;
+  thirdPartyPrepFeePerUnit: number;
 }
 
 const PRESETS: AmazonPreset[] = [
   {
-    id: 'severe-stockout',
-    name: 'Severe (<14d)',
-    description: 'Under 14 days supply, single inbound destination',
+    id: 'q4-peak-stockout',
+    name: 'Q4 Peak (<14d)',
+    description: 'Under 14d supply + Q4 peak + 3.5% fuel + single split + 3PL prep',
     monthlyUnitsSold: 500,
     sizeTier: 'large_standard_under_3lb',
     daysOfSupplyBracket: 'under_14',
     inboundStrategy: 'minimal_single',
     productPrice: 29.99,
     standardFbaFee: 3.75,
+    includeFuelSurcharge: true,
+    isHolidayPeak: true,
+    thirdPartyPrepFeePerUnit: 0.50,
   },
   {
     id: 'moderate-penalty',
     name: 'Moderate (14–20d)',
-    description: '14–20 days supply, partial split (2–3 locations)',
+    description: '14–20d supply, partial split (2–3 locations), 3.5% fuel, non-peak',
     monthlyUnitsSold: 1000,
     sizeTier: 'large_standard_under_3lb',
     daysOfSupplyBracket: '14_to_20',
     inboundStrategy: 'partial_split',
     productPrice: 34.99,
     standardFbaFee: 4.15,
+    includeFuelSurcharge: true,
+    isHolidayPeak: false,
+    thirdPartyPrepFeePerUnit: 0.35,
   },
   {
     id: 'healthy-exempt',
-    name: 'Healthy ($0 Fee)',
-    description: '28+ days supply, Amazon-optimized split (4+ locations)',
+    name: 'Healthy ($0 Penalty)',
+    description: '28+ days supply, 4+ optimized splits, factory-prepped ($0 3PL)',
     monthlyUnitsSold: 800,
     sizeTier: 'large_standard_under_3lb',
     daysOfSupplyBracket: '28_plus',
     inboundStrategy: 'amazon_optimized',
     productPrice: 29.99,
     standardFbaFee: 3.75,
+    includeFuelSurcharge: true,
+    isHolidayPeak: false,
+    thirdPartyPrepFeePerUnit: 0.00,
   },
   {
-    id: 'bulky-stockout',
-    name: 'Bulky Oversize',
-    description: 'Large bulky product under 14 days supply',
+    id: 'heavy-bulky',
+    name: '3–20 lb / Bulky',
+    description: '3–20 lb tier under 14d supply ($1.11 penalty) + Q4 peak + 3.5% fuel',
     monthlyUnitsSold: 300,
-    sizeTier: 'large_bulky',
+    sizeTier: 'large_standard_over_3lb',
     daysOfSupplyBracket: 'under_14',
     inboundStrategy: 'minimal_single',
-    productPrice: 89.00,
-    standardFbaFee: 9.50,
+    productPrice: 64.99,
+    standardFbaFee: 5.40,
+    includeFuelSurcharge: true,
+    isHolidayPeak: true,
+    thirdPartyPrepFeePerUnit: 0.85,
   },
 ];
 
 const SIZE_TIERS = [
   { id: 'small_standard', label: 'Small Standard (< 16 oz)', baseFee: 3.22, weight: 'Max 16 oz' },
   { id: 'large_standard_under_3lb', label: 'Large Standard (< 3 lbs)', baseFee: 3.75, weight: 'Max 3 lbs' },
-  { id: 'large_standard_over_3lb', label: 'Large Standard (3 to 20 lbs)', baseFee: 4.85, weight: '3 to 20 lbs' },
+  { id: 'large_standard_over_3lb', label: 'Large Standard (3 to 20 lbs)', baseFee: 5.40, weight: '3 to 20 lbs' },
   { id: 'large_bulky', label: 'Large Bulky / Oversize', baseFee: 9.50, weight: 'Over 20 lbs' },
 ] as const;
 
@@ -233,7 +248,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
     return new URLSearchParams(window.location.search);
   }, []);
 
-  const [activePresetId, setActivePresetId] = useState<string>('severe-stockout');
+  const [activePresetId, setActivePresetId] = useState<string>('q4-peak-stockout');
   const [viewMode, setViewMode] = useState<'monthly' | 'unit'>('monthly');
   const [activeAnalysisTab, setActiveAnalysisTab] = useState<'schedules' | 'placement' | 'buffer' | 'awd'>('schedules');
   const [isReceiptModalOpen, setIsReceiptModalOpen] = useState<boolean>(false);
@@ -261,6 +276,18 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
   const [standardFbaFee, setStandardFbaFee] = useState<number>(() => {
     const p = initialParams?.get('fba');
     return typeof p === 'string' ? Math.max(0, parseFloat(p) || 3.75) : 3.75;
+  });
+  const [includeFuelSurcharge, setIncludeFuelSurcharge] = useState<boolean>(() => {
+    return initialParams?.get('fuel') !== '0';
+  });
+  const [isHolidayPeak, setIsHolidayPeak] = useState<boolean>(() => {
+    return initialParams?.get('peak') !== '0';
+  });
+  const [thirdPartyPrepFeePerUnit, setThirdPartyPrepFeePerUnit] = useState<number>(() => {
+    const p = initialParams?.get('prep');
+    if (p === null || p === undefined) return 0.50;
+    const parsed = parseFloat(p);
+    return Number.isFinite(parsed) ? Math.max(0, parsed) : 0.50;
   });
 
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
@@ -318,10 +345,13 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
     params.set('inbound', inboundStrategy);
     params.set('price', productPrice.toString());
     params.set('fba', standardFbaFee.toString());
+    params.set('fuel', includeFuelSurcharge ? '1' : '0');
+    params.set('peak', isHolidayPeak ? '1' : '0');
+    params.set('prep', thirdPartyPrepFeePerUnit.toFixed(2));
 
     const newUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState({}, '', newUrl);
-  }, [monthlyUnitsSold, sizeTier, daysOfSupplyBracket, inboundStrategy, productPrice, standardFbaFee]);
+  }, [monthlyUnitsSold, sizeTier, daysOfSupplyBracket, inboundStrategy, productPrice, standardFbaFee, includeFuelSurcharge, isHolidayPeak, thirdPartyPrepFeePerUnit]);
 
   const outputs = useMemo(() => {
     return calculateAmazonFbaLowInventoryMetrics({
@@ -331,8 +361,11 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
       inboundStrategy,
       productPrice,
       standardFbaFee,
+      includeFuelSurcharge,
+      isHolidayPeak,
+      thirdPartyPrepFeePerUnit,
     });
-  }, [monthlyUnitsSold, sizeTier, daysOfSupplyBracket, inboundStrategy, productPrice, standardFbaFee]);
+  }, [monthlyUnitsSold, sizeTier, daysOfSupplyBracket, inboundStrategy, productPrice, standardFbaFee, includeFuelSurcharge, isHolidayPeak, thirdPartyPrepFeePerUnit]);
 
   const handleApplyPreset = (preset: AmazonPreset) => {
     setActivePresetId(preset.id);
@@ -342,6 +375,9 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
     setInboundStrategy(preset.inboundStrategy);
     setProductPrice(preset.productPrice);
     setStandardFbaFee(preset.standardFbaFee);
+    setIncludeFuelSurcharge(preset.includeFuelSurcharge);
+    setIsHolidayPeak(preset.isHolidayPeak);
+    setThirdPartyPrepFeePerUnit(preset.thirdPartyPrepFeePerUnit);
     trackEvent('amazon_preset_applied', { preset: preset.id });
   };
 
@@ -359,19 +395,22 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
 
   const handleCopySummary = () => {
     const lines = [
-      `Amazon FBA 2026 Fee & Inventory Audit (${PRESETS.find((p) => p.id === activePresetId)?.name || 'Custom'})`,
+      `Amazon FBA 2026 Fee, Fuel & Inventory Audit (${PRESETS.find((p) => p.id === activePresetId)?.name || 'Custom'})`,
       `Monthly Order Volume: ${monthlyUnitsSold.toLocaleString()} units`,
       `Size Tier: ${SIZE_TIERS.find((t) => t.id === sizeTier)?.label || sizeTier}`,
-      `Days of Supply Ratio: ${SUPPLY_BRACKETS.find((b) => b.id === daysOfSupplyBracket)?.label || daysOfSupplyBracket}`,
+      `Days of Supply Ratio (FNSKU): ${SUPPLY_BRACKETS.find((b) => b.id === daysOfSupplyBracket)?.label || daysOfSupplyBracket}`,
       `Inbound Strategy: ${INBOUND_STRATEGIES.find((s) => s.id === inboundStrategy)?.label || inboundStrategy}`,
+      `Base FBA Pick & Pack Fee: ${formatMoney(standardFbaFee, currencySymbol)}/unit`,
+      `Q4 Holiday Peak Delta: ${formatMoney(outputs.holidayPeakSurchargePerUnit, currencySymbol)}/unit (${formatMoney(outputs.monthlyPeakSurcharge, currencySymbol)}/mo)`,
+      `3.5% Fuel & Logistics Surcharge: ${formatMoney(outputs.fuelSurchargePerUnit, currencySymbol)}/unit (${formatMoney(outputs.monthlyFuelSurcharge, currencySymbol)}/mo)`,
+      `3PL Prep & FNSKU Labeling: ${formatMoney(outputs.thirdPartyPrepFeePerUnit, currencySymbol)}/unit (${formatMoney(outputs.monthlyPrepCost, currencySymbol)}/mo)`,
       `Low-Inventory Fee Surcharge: ${formatMoney(outputs.lowInventoryFeePerUnit, currencySymbol)}/unit (${formatMoney(outputs.monthlyLowInventoryPenalty, currencySymbol)}/mo)`,
       `Inbound Placement Surcharge: ${formatMoney(outputs.inboundPlacementFeePerUnit, currencySymbol)}/unit (${formatMoney(outputs.monthlyInboundPlacementCost, currencySymbol)}/mo)`,
-      `Base FBA Pick & Pack Fee: ${formatMoney(standardFbaFee, currencySymbol)}/unit`,
       `Total Landed FBA Cost: ${formatMoney(outputs.totalFbaFeesPerUnit, currencySymbol)}/unit`,
-      `Combined 2026 Fee Surcharge: ${formatMoney(outputs.totalMonthly2026FeeDrag, currencySymbol)}/mo (${formatMoney(outputs.annualFeeDrag, currencySymbol)}/yr)`,
+      `Combined 2026 Fee Drag: ${formatMoney(outputs.totalMonthly2026FeeDrag, currencySymbol)}/mo (${formatMoney(outputs.annualFeeDrag, currencySymbol)}/yr; ${formatMoney(outputs.monthlyAvoidableSurcharges, currencySymbol)}/mo avoidable)`,
       `Gross Margin Erosion: ${formatPercent(outputs.marginErosionPercent)}`,
       `Safety Reorder Target: ${outputs.reorderTargetUnitsToExempt} units (35-day safety buffer)`,
-      `Exemption Status: ${outputs.isPenaltyExempt ? '100% Exempt ($0.00)' : 'Active Surcharge Drag'}`,
+      `Exemption Status: ${outputs.isPenaltyExempt ? '100% Low-Stock Exempt ($0.00)' : 'Active Low-Inventory Penalty'}`,
     ];
 
     navigator.clipboard.writeText(lines.join('\n'));
@@ -386,14 +425,18 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
       ['Monthly Sales Volume', monthlyUnitsSold.toString(), 'Units / month'],
       ['Product Retail Price', productPrice.toFixed(2), currencySymbol],
       ['FBA Size Tier', SIZE_TIERS.find((t) => t.id === sizeTier)?.label || sizeTier, 'Amazon classification'],
-      ['Historical Supply Ratio', SUPPLY_BRACKETS.find((b) => b.id === daysOfSupplyBracket)?.label || daysOfSupplyBracket, 'Min(30-day, 90-day)'],
+      ['FNSKU Historical Supply Ratio', SUPPLY_BRACKETS.find((b) => b.id === daysOfSupplyBracket)?.label || daysOfSupplyBracket, 'Evaluated per FNSKU (Jan 15, 2026)'],
       ['Inbound Placement Strategy', INBOUND_STRATEGIES.find((s) => s.id === inboundStrategy)?.label || inboundStrategy, 'Fulfillment network split'],
+      ['Standard FBA Pick & Pack Fee', standardFbaFee.toFixed(2), `${currencySymbol}/unit base fee`],
+      ['Q4 Holiday Peak Surcharge', outputs.holidayPeakSurchargePerUnit.toFixed(2), isHolidayPeak ? 'Oct 15, 2026 – Jan 14, 2027 peak' : 'Disabled'],
+      ['3.5% Fuel & Logistics Surcharge', outputs.fuelSurchargePerUnit.toFixed(2), includeFuelSurcharge ? '3.5% on base + peak (Apr 17, 2026)' : 'Disabled'],
+      ['3PL Prep & FNSKU Labeling', outputs.thirdPartyPrepFeePerUnit.toFixed(2), 'US FBA prep discontinued Jan 1, 2026'],
       ['Low-Inventory Surcharge', outputs.lowInventoryFeePerUnit.toFixed(2), `${currencySymbol}/unit penalty`],
       ['Inbound Placement Surcharge', outputs.inboundPlacementFeePerUnit.toFixed(2), `${currencySymbol}/unit fee`],
       ['Total 2026 Surcharges (Per Unit)', outputs.totalNew2026FeesPerUnit.toFixed(2), `${currencySymbol}/unit combined`],
-      ['Standard FBA Pick & Pack Fee', standardFbaFee.toFixed(2), `${currencySymbol}/unit base fee`],
       ['Total Landed FBA Fee Per Unit', outputs.totalFbaFeesPerUnit.toFixed(2), `${currencySymbol}/unit total`],
-      ['Monthly Avoidable Fee Drag', outputs.totalMonthly2026FeeDrag.toFixed(2), `${currencySymbol}/month`],
+      ['Monthly Avoidable Surcharges', outputs.monthlyAvoidableSurcharges.toFixed(2), 'Low-inventory + inbound placement'],
+      ['Total Monthly 2026 Fee Drag', outputs.totalMonthly2026FeeDrag.toFixed(2), `${currencySymbol}/month`],
       ['Annual Profit Drag', outputs.annualFeeDrag.toFixed(2), `${currencySymbol}/year`],
       ['Product Margin Erosion', `${outputs.marginErosionPercent.toFixed(2)}%`, 'Percent of retail price'],
       ['Safety Reorder Buffer Target', `${outputs.reorderTargetUnitsToExempt} units`, '35-day run rate target'],
@@ -418,9 +461,13 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
     shippingCharged: 0,
     discount: 0,
     cogs: 0,
-    shippingCost: outputs.inboundPlacementFeePerUnit,
+    shippingCost: outputs.inboundPlacementFeePerUnit + outputs.thirdPartyPrepFeePerUnit,
     referralFeePercent: 15,
-    listingFeeFixed: standardFbaFee + outputs.lowInventoryFeePerUnit,
+    listingFeeFixed:
+      standardFbaFee +
+      outputs.holidayPeakSurchargePerUnit +
+      outputs.fuelSurchargePerUnit +
+      outputs.lowInventoryFeePerUnit,
     processingFeePercent: 0,
     processingFeeFixed: 0,
     affiliatePercent: 0,
@@ -428,7 +475,15 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
     surchargePercent: 0,
     refundRatePercent: 0,
     adSpendCpa: 0,
-  }), [productPrice, outputs.inboundPlacementFeePerUnit, outputs.lowInventoryFeePerUnit, standardFbaFee]);
+  }), [
+    productPrice,
+    outputs.inboundPlacementFeePerUnit,
+    outputs.thirdPartyPrepFeePerUnit,
+    outputs.holidayPeakSurchargePerUnit,
+    outputs.fuelSurchargePerUnit,
+    outputs.lowInventoryFeePerUnit,
+    standardFbaFee,
+  ]);
 
   const receiptOutputs: CalculatorOutputs = useMemo(() => {
     return calculateOrderMetrics(receiptInputs);
@@ -438,11 +493,11 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
   const feeAllocation = useMemo(() => {
     const price = Math.max(0.01, productPrice);
     const basePct = Math.min(100, (standardFbaFee / price) * 100);
-    const inboundPct = Math.min(100 - basePct, (outputs.inboundPlacementFeePerUnit / price) * 100);
-    const lowStockPct = Math.min(100 - basePct - inboundPct, (outputs.lowInventoryFeePerUnit / price) * 100);
-    const remainingPct = Math.max(0, 100 - basePct - inboundPct - lowStockPct);
-    return { basePct, inboundPct, lowStockPct, remainingPct };
-  }, [productPrice, standardFbaFee, outputs.inboundPlacementFeePerUnit, outputs.lowInventoryFeePerUnit]);
+    const structuralPct = Math.min(100 - basePct, (outputs.structuralSurchargesPerUnit / price) * 100);
+    const avoidablePct = Math.min(100 - basePct - structuralPct, (outputs.avoidableSurchargesPerUnit / price) * 100);
+    const remainingPct = Math.max(0, 100 - basePct - structuralPct - avoidablePct);
+    return { basePct, structuralPct, avoidablePct, remainingPct };
+  }, [productPrice, standardFbaFee, outputs.structuralSurchargesPerUnit, outputs.avoidableSurchargesPerUnit]);
 
   const stickyHud = (
     <div
@@ -507,34 +562,34 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
       }
       guideSection={
         <GuideAccordion
-          title="Amazon FBA 2026 Low-Inventory Fee & Inbound Placement Guide"
+          title="Amazon FBA 2026 Low-Inventory, 3.5% Fuel & Inbound Guide"
           takeaways={AMAZON_FBA_TAKEAWAYS}
         >
           <div className="space-y-6 text-[13px] sm:text-[14px] text-[#3B374D] leading-relaxed text-left">
             <section>
               <h2 className="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-2">
-                Understanding the 28-Day Historical Days of Supply Cliff
+                2026 Per-FNSKU Low-Inventory Rule &amp; Bulky Tier Expansion
               </h2>
               <p>
-                Amazon calculates historical days of supply on a parent-ASIN level, considering inventory physically stored in fulfillment centers across the United States. To incur the low-inventory surcharge, both your short-term supply ratio (last 30 days) and your long-term supply ratio (last 90 days) must fall below 28.0 days. Maintaining an inventory buffer of at least 35 days ensures run-rate fluctuations during sales velocity spikes do not trigger sudden penalties.
+                Effective January 15, 2026, Amazon evaluates the 28-day historical days-of-supply threshold individually per <strong>FNSKU variation</strong> rather than at the parent-ASIN level, and includes small bulky and large bulky tiers. When both short-term (30-day) and long-term (90-day) supply fall under 28 days, every shipped unit of that FNSKU incurs $0.32–$1.85+ until replenished above 28 days (with Amazon&apos;s rolling 4-week shipment window change scheduled for February 1, 2027).
               </p>
             </section>
 
             <section>
               <h2 className="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-2">
-                Inbound Placement Strategy: Minimal vs. Optimized 4+ Splits
+                April 17, 2026 3.5% Fuel Surcharge Stacking on Q4 Holiday Peak Rates
               </h2>
               <p>
-                When creating an FBA shipping plan, Amazon provides multiple inbound placement options. Directing your inventory into a single fulfillment center incurs a placement surcharge of $0.21–$0.42 per unit on standard sizes, and up to $2.16 per unit on bulky goods. Choosing Amazon-Optimized splits distributes your freight across 4 or more regional facilities, waiving the placement fee entirely to $0.00.
+                On April 17, 2026, Amazon introduced a 3.5% fuel and logistics surcharge calculated directly on top of the FBA fulfillment fee (averaging ~$0.17/unit non-peak). During the October 15, 2026 – January 14, 2027 holiday peak window, that 3.5% surcharge stacks directly onto the higher peak fulfillment rates—adding ~$0.14 to $0.45+ per unit on top of the seasonal rate delta.
               </p>
             </section>
 
             <section>
               <h2 className="text-[17px] sm:text-[18px] font-bold text-[#110E1B] mb-2">
-                Amazon Warehousing &amp; Distribution (AWD) Automatic Exemption
+                January 1, 2026 End of US Prep/Labeling &amp; AWD Exemption
               </h2>
               <p>
-                Sellers utilizing Amazon Warehousing &amp; Distribution (AWD) upstream bulk storage with auto-replenishment into FBA fulfillment centers are automatically exempt from both low-inventory fees and inbound placement surcharges. Bulk ocean shipments sent into AWD qualify for zero placement penalty regardless of regional distribution.
+                Amazon ended in-house FBA prep and item labeling services in the US on January 1, 2026, requiring sellers to poly-bag, bubble-wrap, and apply FNSKU barcodes upstream at the factory or a 3PL prep center. Meanwhile, sending bulk freight into Amazon Warehousing &amp; Distribution (AWD) with auto-replenishment (≥70% trailing 90 days) waives both low-inventory penalties and inbound placement split fees ($0.21–$2.16/unit).
               </p>
             </section>
           </div>
@@ -841,12 +896,81 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                     />
                   </div>
                 </div>
+
+                {/* 2026 Structural Fee Toggles: 3.5% Fuel, Q4 Peak & 3PL Prep */}
+                <div className="mt-5 pt-4 border-t border-[#DCD8EC] grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={includeFuelSurcharge}
+                    onClick={() => {
+                      setIncludeFuelSurcharge((prev) => !prev);
+                      setActivePresetId('');
+                    }}
+                    className={`p-3 rounded-[12px] border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                      includeFuelSurcharge
+                        ? 'bg-[#F5F2FD] border-[#6929EC]/50 text-[#110E1B]'
+                        : 'bg-[#F8F7FA] border-[#DCD8EC] text-[#5E5B70]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[12px] font-bold">3.5% Fuel Surcharge</span>
+                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${includeFuelSurcharge ? 'bg-[#6929EC] text-white' : 'bg-[#DCD8EC] text-[#4E4A60]'}`}>
+                        {includeFuelSurcharge ? 'ON' : 'OFF'}
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-[#5E5B70] mt-1 tabular-nums">
+                      Apr 17, 2026 ({formatMoney(outputs.fuelSurchargePerUnit, currencySymbol)}/u)
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={isHolidayPeak}
+                    onClick={() => {
+                      setIsHolidayPeak((prev) => !prev);
+                      setActivePresetId('');
+                    }}
+                    className={`p-3 rounded-[12px] border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                      isHolidayPeak
+                        ? 'bg-[#F5F2FD] border-[#6929EC]/50 text-[#110E1B]'
+                        : 'bg-[#F8F7FA] border-[#DCD8EC] text-[#5E5B70]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[12px] font-bold">Q4 Peak Window</span>
+                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${isHolidayPeak ? 'bg-[#6929EC] text-white' : 'bg-[#DCD8EC] text-[#4E4A60]'}`}>
+                        {isHolidayPeak ? 'ON' : 'OFF'}
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-[#5E5B70] mt-1 tabular-nums">
+                      Oct 15–Jan 14 ({formatMoney(outputs.holidayPeakSurchargePerUnit, currencySymbol)}/u)
+                    </span>
+                  </button>
+
+                  <div className="p-2.5 rounded-[12px] bg-[#F8F7FA] border border-[#DCD8EC] flex flex-col justify-between">
+                    <label htmlFor="fba-prep-fee" className="text-[12px] font-bold text-[#110E1B] block">
+                      3PL Prep / Label ({currencySymbol}/u)
+                    </label>
+                    <NumericInput
+                      id="fba-prep-fee"
+                      value={thirdPartyPrepFeePerUnit}
+                      onChange={(val) => {
+                        setThirdPartyPrepFeePerUnit(Math.max(0, val));
+                        setActivePresetId('');
+                      }}
+                      step={0.10}
+                      className="w-full h-[32px] mt-1 rounded-[8px] bg-white border border-[#DCD8EC] px-2.5 text-[13px] font-semibold text-[#110E1B] tabular-nums focus:border-[#6929EC] outline-none"
+                    />
+                  </div>
+                </div>
               </div>
 
               {/* Bottom Quick Reference */}
               <div className="mt-6 pt-4 border-t border-[#DCD8EC] flex items-center justify-between text-[11.5px] text-[#5E5B70]">
-                <span>Amazon FBA 2026 Fulfillment Schedule</span>
-                <span className="font-semibold text-[#6929EC]">28-day supply buffer model</span>
+                <span>Amazon FBA 2026 Stacked Schedule</span>
+                <span className="font-semibold text-[#6929EC]">Per-FNSKU 28d • +3.5% Fuel • US Prep End</span>
               </div>
             </div>
 
@@ -886,12 +1010,12 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                   </div>
                 </div>
 
-                {/* Hero Total Avoidable Surcharges Display */}
+                {/* Hero Total 2026 Surcharges & Landed FBA Display */}
                 <div>
                   <span className="block text-[12px] font-medium text-white/80 uppercase tracking-wider">
                     {viewMode === 'monthly'
-                      ? `Total Avoidable Surcharges (${monthlyUnitsSold.toLocaleString()} units/mo)`
-                      : 'Avoidable Surcharges / Shipped Unit'}
+                      ? `Combined 2026 Surcharges (${monthlyUnitsSold.toLocaleString()} units/mo)`
+                      : 'Combined 2026 Surcharges / Shipped Unit'}
                   </span>
 
                   <div className="flex items-baseline justify-between gap-2 mt-1 flex-wrap">
@@ -915,9 +1039,9 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                           : 'Surcharge Free'}
                       </div>
                       <div className="text-[12px] text-white/75 font-medium mt-0.5">
-                        {outputs.totalNew2026FeesPerUnit > 0
-                          ? `${outputs.marginErosionPercent.toFixed(1)}% margin impact`
-                          : '$0.00 fee drag'}
+                        {outputs.monthlyAvoidableSurcharges > 0
+                          ? `${formatMoney(outputs.monthlyAvoidableSurcharges, currencySymbol)}/mo avoidable (${outputs.marginErosionPercent.toFixed(1)}% drag)`
+                          : `${outputs.marginErosionPercent.toFixed(1)}% structural drag`}
                       </div>
                     </div>
                   </div>
@@ -931,7 +1055,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                       {formatMoney(outputs.lowInventoryFeePerUnit, currencySymbol)}
                     </div>
                     <span className="block text-[11px] text-white/60 mt-0.5 truncate">
-                      {outputs.isPenaltyExempt ? '$0 Exempt' : 'Per unit penalty'}
+                      {outputs.isPenaltyExempt ? '$0 Exempt' : 'Per FNSKU'}
                     </span>
                   </div>
 
@@ -946,12 +1070,12 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                   </div>
 
                   <div>
-                    <span className="block text-[11px] text-white/70 font-medium truncate">Base Pick &amp; Pack</span>
+                    <span className="block text-[11px] text-white/70 font-medium truncate">Fuel + Peak + Prep</span>
                     <div className="text-[17px] sm:text-[18px] font-bold text-white tabular-nums mt-0.5">
-                      {formatMoney(standardFbaFee, currencySymbol)}
+                      {formatMoney(outputs.structuralSurchargesPerUnit, currencySymbol)}
                     </div>
                     <span className="block text-[11px] text-white/60 mt-0.5 truncate">
-                      Standard FBA
+                      +{formatMoney(outputs.fuelSurchargePerUnit, currencySymbol)} fuel
                     </span>
                   </div>
 
@@ -961,7 +1085,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                       {formatMoney(outputs.totalFbaFeesPerUnit, currencySymbol)}
                     </div>
                     <span className="block text-[11px] text-white/60 mt-0.5 truncate">
-                      Per shipped unit
+                      Base {formatMoney(standardFbaFee, currencySymbol)} + 2026
                     </span>
                   </div>
                 </div>
@@ -971,18 +1095,18 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                   <div className="flex items-center justify-between text-[12px] font-bold text-white/90">
                     <span className="flex items-center gap-1.5">
                       <ShieldCheck className="w-4 h-4 text-white" />
-                      {outputs.totalMonthly2026FeeDrag > 0
-                        ? 'Ways to Eliminate Surcharges'
-                        : 'Surcharge-Exempt Status Confirmed'}
+                      {outputs.monthlyAvoidableSurcharges > 0
+                        ? 'Ways to Eliminate Avoidable Surcharges'
+                        : 'Low-Stock & Split Penalties Exempt'}
                     </span>
-                    {outputs.totalMonthly2026FeeDrag > 0 && (
+                    {outputs.monthlyAvoidableSurcharges > 0 && (
                       <span className="text-[11.5px] text-white/80 font-medium">
-                        Saves up to {formatMoney(outputs.totalMonthly2026FeeDrag, currencySymbol)}/mo
+                        Saves {formatMoney(outputs.monthlyAvoidableSurcharges, currencySymbol)}/mo
                       </span>
                     )}
                   </div>
 
-                  {outputs.totalMonthly2026FeeDrag > 0 ? (
+                  {outputs.monthlyAvoidableSurcharges > 0 ? (
                     <div className="divide-y divide-white/15 text-[13px] pt-1">
                       {/* Action 1: Reorder Buffer */}
                       <div className="py-2.5 flex items-center justify-between">
@@ -991,7 +1115,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                           <div className="font-bold text-white tabular-nums">+{outputs.reorderTargetUnitsToExempt} units</div>
                         </div>
                         <div className="text-[11.5px] text-white/80 font-medium text-right">
-                          Lifts supply &gt;28d • Saves {formatMoney(outputs.monthlyLowInventoryPenalty, currencySymbol)}/mo
+                          Lifts FNSKU &gt;28d • Saves {formatMoney(outputs.monthlyLowInventoryPenalty, currencySymbol)}/mo
                         </div>
                       </div>
 
@@ -999,7 +1123,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                       <div className="py-2.5 flex items-center justify-between">
                         <div>
                           <div className="text-[11px] text-white/70 font-medium">Optimized Inbound</div>
-                          <div className="font-bold text-white">4+ Split Locations</div>
+                          <div className="font-bold text-white">4+ Split Locations / AWD</div>
                         </div>
                         <div className="text-[11.5px] text-white/80 font-medium text-right">
                           Waives placement • Saves {formatMoney(outputs.monthlyInboundPlacementCost, currencySymbol)}/mo
@@ -1008,7 +1132,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                     </div>
                   ) : (
                     <div className="py-3 text-[12.5px] text-white/85 leading-relaxed">
-                      Maintaining 28+ days of inventory and 4+ split destinations saves <strong>{formatMoney(monthlyUnitsSold * (sizeTier === 'large_bulky' ? 3.27 : 1.39), currencySymbol)}/mo</strong> in avoidable surcharges.
+                      Keeping 28+ days of FNSKU supply and 4+ split destinations saves <strong>{formatMoney(monthlyUnitsSold * (sizeTier === 'large_bulky' ? 4.01 : 1.39), currencySymbol)}/mo</strong> in avoidable penalties.
                     </div>
                   )}
                 </div>
@@ -1085,14 +1209,14 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
               title={`Base Pick & Pack: ${feeAllocation.basePct.toFixed(1)}%`}
             />
             <div
-              style={{ width: `${feeAllocation.inboundPct}%` }}
+              style={{ width: `${feeAllocation.structuralPct}%` }}
               className="h-full bg-[#A47DF6] transition-all duration-300"
-              title={`Inbound Placement: ${feeAllocation.inboundPct.toFixed(1)}%`}
+              title={`Peak + 3.5% Fuel + 3PL Prep: ${feeAllocation.structuralPct.toFixed(1)}%`}
             />
             <div
-              style={{ width: `${feeAllocation.lowStockPct}%` }}
+              style={{ width: `${feeAllocation.avoidablePct}%` }}
               className="h-full bg-[#E5484D] transition-all duration-300"
-              title={`Low-Inventory Surcharge: ${feeAllocation.lowStockPct.toFixed(1)}%`}
+              title={`Low-Inventory + Inbound Split: ${feeAllocation.avoidablePct.toFixed(1)}%`}
             />
             <div
               style={{ width: `${feeAllocation.remainingPct}%` }}
@@ -1116,9 +1240,9 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#A47DF6] shrink-0" />
               <div>
-                <span className="text-[#5E5B70] block">Inbound Split</span>
+                <span className="text-[#5E5B70] block">Fuel + Peak + Prep</span>
                 <span className="font-bold text-[#110E1B] tabular-nums">
-                  {formatCurrency(outputs.inboundPlacementFeePerUnit, currencySymbol)} ({feeAllocation.inboundPct.toFixed(1)}%)
+                  {formatCurrency(outputs.structuralSurchargesPerUnit, currencySymbol)} ({feeAllocation.structuralPct.toFixed(1)}%)
                 </span>
               </div>
             </div>
@@ -1126,9 +1250,9 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#E5484D] shrink-0" />
               <div>
-                <span className="text-[#5E5B70] block">Low-Inventory</span>
+                <span className="text-[#5E5B70] block">Avoidable Penalties</span>
                 <span className="font-bold text-[#110E1B] tabular-nums">
-                  {formatCurrency(outputs.lowInventoryFeePerUnit, currencySymbol)} ({feeAllocation.lowStockPct.toFixed(1)}%)
+                  {formatCurrency(outputs.avoidableSurchargesPerUnit, currencySymbol)} ({feeAllocation.avoidablePct.toFixed(1)}%)
                 </span>
               </div>
             </div>
@@ -1207,22 +1331,22 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                       <td className="py-3 px-4 font-bold text-[#110E1B]">&lt; 14 Days</td>
                       <td className="py-3 px-4 font-semibold text-[#110E1B]">$0.89 / unit</td>
                       <td className="py-3 px-4 font-semibold text-[#110E1B]">$0.97 / unit</td>
-                      <td className="py-3 px-4 font-semibold text-[#110E1B]">$0.97 / unit</td>
                       <td className="py-3 px-4 font-semibold text-[#110E1B]">$1.11 / unit</td>
+                      <td className="py-3 px-4 font-semibold text-[#110E1B]">$1.85 / unit</td>
                     </tr>
                     <tr className="hover:bg-[#FAF9FD]/50">
                       <td className="py-3 px-4 font-bold text-[#110E1B]">14–20 Days</td>
                       <td className="py-3 px-4 text-[#2B273C]">$0.63 / unit</td>
                       <td className="py-3 px-4 text-[#2B273C]">$0.70 / unit</td>
-                      <td className="py-3 px-4 text-[#2B273C]">$0.70 / unit</td>
-                      <td className="py-3 px-4 text-[#2B273C]">$0.78 / unit</td>
+                      <td className="py-3 px-4 text-[#2B273C]">$0.87 / unit</td>
+                      <td className="py-3 px-4 text-[#2B273C]">$1.25 / unit</td>
                     </tr>
                     <tr className="hover:bg-[#FAF9FD]/50">
                       <td className="py-3 px-4 font-bold text-[#110E1B]">21–27 Days</td>
                       <td className="py-3 px-4 text-[#2B273C]">$0.32 / unit</td>
                       <td className="py-3 px-4 text-[#2B273C]">$0.36 / unit</td>
-                      <td className="py-3 px-4 text-[#2B273C]">$0.36 / unit</td>
-                      <td className="py-3 px-4 text-[#2B273C]">$0.41 / unit</td>
+                      <td className="py-3 px-4 text-[#2B273C]">$0.47 / unit</td>
+                      <td className="py-3 px-4 text-[#2B273C]">$0.65 / unit</td>
                     </tr>
                     <tr className="bg-[#F5F2FD]/40 hover:bg-[#F5F2FD]/60">
                       <td className="py-3 px-4 font-bold text-[#6929EC]">28+ Days</td>
@@ -1235,7 +1359,7 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
                 </table>
               </div>
               <p className="text-[12px] text-[#5E5B70]">
-                Note: Surcharges are assessed on shipped units during the following billing week whenever both 30-day and 90-day metrics breach thresholds.
+                Note: Evaluated per individual FNSKU (Jan 15, 2026) whenever both 30-day and 90-day supply metrics drop below 28 days. Verify exact SKU tiering in Seller Central Fee Preview; a 3.5% fuel &amp; logistics surcharge (Apr 17, 2026) stacks separately on base &amp; Q4 peak fulfillment fees.
               </p>
             </div>
           )}
@@ -1312,13 +1436,13 @@ export const AmazonFbaLowInventoryPage: React.FC<AmazonFbaLowInventoryPageProps>
 
                 <div className="p-4 rounded-[14px] bg-[#FAF9FD] border border-[#DCD8EC]">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#6929EC] block mb-1">
-                    Monthly Surcharge Savings
+                    Monthly Avoidable Savings
                   </span>
                   <div className="text-[20px] font-bold text-[#6929EC] tabular-nums">
-                    {formatMoney(outputs.totalMonthly2026FeeDrag, currencySymbol)}/mo
+                    {formatMoney(outputs.monthlyAvoidableSurcharges, currencySymbol)}/mo
                   </div>
                   <p className="text-[12px] text-[#5E5B70] mt-1 leading-relaxed">
-                    Total avoidable fee drag recouped by maintaining healthy inventory depth.
+                    Low-inventory &amp; placement fees recouped by keeping 28+ days per FNSKU and 4+ splits.
                   </p>
                 </div>
               </div>

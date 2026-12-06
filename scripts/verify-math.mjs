@@ -45,6 +45,7 @@ import {
   calculateShortsRetentionMetrics,
   calculateMorMigrationComparison,
   calculateEuParcelDutyMetrics,
+  calculatePaypalMerchantFees,
 } from '../src/utils/calculatorMath.js';
 
 
@@ -1552,6 +1553,148 @@ assert(euOver150.euFlatCustomsDuty === 8.00, "EU >€150: Standard 4% TARIC Duty
 assert(euOver150.euUnionHandlingFee === 2.00, "EU >€150: €2 Union Handling Fee still applies", 2, euOver150.euUnionHandlingFee);
 assert(euOver150.carrierDduBrokerageFee === 6.00, "EU >€150: Carrier brokerage fee applied when >€150", 6, euOver150.carrierDduBrokerageFee);
 assert(euOver150.totalLandedCost === 273.75, "EU >€150: Total Landed Cost == €273.75", 273.75, euOver150.totalLandedCost);
+
+// 14. Amazon FBA 2026 3–20 lb, Bulky & Q4 Peak + 3.5% Fuel + 3PL Prep Tests
+const fbaOver3lbUnder14 = calculateAmazonFbaLowInventoryMetrics({
+  monthlyUnitsSold: 200,
+  sizeTier: 'large_standard_over_3lb',
+  daysOfSupplyBracket: 'under_14',
+  inboundStrategy: 'amazon_optimized',
+  productPrice: 55.00,
+  standardFbaFee: 5.40,
+});
+assert(fbaOver3lbUnder14.lowInventoryFeePerUnit === 1.11, "Amazon FBA 3–20 lb (<14d): Low-inventory == $1.11/unit", 1.11, fbaOver3lbUnder14.lowInventoryFeePerUnit);
+
+const fbaOver3lbMid = calculateAmazonFbaLowInventoryMetrics({
+  monthlyUnitsSold: 200,
+  sizeTier: 'large_standard_over_3lb',
+  daysOfSupplyBracket: '14_to_20',
+  inboundStrategy: 'amazon_optimized',
+  productPrice: 55.00,
+  standardFbaFee: 5.40,
+});
+assert(fbaOver3lbMid.lowInventoryFeePerUnit === 0.87, "Amazon FBA 3–20 lb (14–20d): Low-inventory == $0.87/unit", 0.87, fbaOver3lbMid.lowInventoryFeePerUnit);
+
+const fbaOver3lbMinor = calculateAmazonFbaLowInventoryMetrics({
+  monthlyUnitsSold: 200,
+  sizeTier: 'large_standard_over_3lb',
+  daysOfSupplyBracket: '21_to_27',
+  inboundStrategy: 'amazon_optimized',
+  productPrice: 55.00,
+  standardFbaFee: 5.40,
+});
+assert(fbaOver3lbMinor.lowInventoryFeePerUnit === 0.47, "Amazon FBA 3–20 lb (21–27d): Low-inventory == $0.47/unit", 0.47, fbaOver3lbMinor.lowInventoryFeePerUnit);
+
+const fbaBulkyUnder14 = calculateAmazonFbaLowInventoryMetrics({
+  monthlyUnitsSold: 100,
+  sizeTier: 'large_bulky',
+  daysOfSupplyBracket: 'under_14',
+  inboundStrategy: 'minimal_single',
+  productPrice: 89.00,
+  standardFbaFee: 9.50,
+});
+assert(fbaBulkyUnder14.lowInventoryFeePerUnit === 1.85, "Amazon FBA Bulky (<14d): Low-inventory == $1.85/unit", 1.85, fbaBulkyUnder14.lowInventoryFeePerUnit);
+assert(fbaBulkyUnder14.avoidableSurchargesPerUnit === 4.01, "Amazon FBA Bulky (<14d + Single Split): Avoidable == $4.01/unit", 4.01, fbaBulkyUnder14.avoidableSurchargesPerUnit);
+
+const fbaPeakFuelPrep = calculateAmazonFbaLowInventoryMetrics({
+  monthlyUnitsSold: 500,
+  sizeTier: 'large_standard_under_3lb',
+  daysOfSupplyBracket: 'under_14',
+  inboundStrategy: 'minimal_single',
+  productPrice: 29.99,
+  standardFbaFee: 3.75,
+  includeFuelSurcharge: true,
+  isHolidayPeak: true,
+  thirdPartyPrepFeePerUnit: 0.50,
+});
+assert(fbaPeakFuelPrep.holidayPeakSurchargePerUnit === 0.32, "Amazon FBA Q4 Peak: Holiday peak delta == $0.32/unit", 0.32, fbaPeakFuelPrep.holidayPeakSurchargePerUnit);
+assert(fbaPeakFuelPrep.effectiveFulfillmentBasePerUnit === 4.07, "Amazon FBA Q4 Peak: Effective fulfillment base == $4.07/unit", 4.07, fbaPeakFuelPrep.effectiveFulfillmentBasePerUnit);
+assert(fbaPeakFuelPrep.fuelSurchargePerUnit === 0.14, "Amazon FBA Fuel: 3.5% fuel surcharge on $4.07 == $0.14/unit", 0.14, fbaPeakFuelPrep.fuelSurchargePerUnit);
+assert(fbaPeakFuelPrep.avoidableSurchargesPerUnit === 1.39, "Amazon FBA: Avoidable surcharges == $1.39/unit", 1.39, fbaPeakFuelPrep.avoidableSurchargesPerUnit);
+assert(fbaPeakFuelPrep.structuralSurchargesPerUnit === 0.96, "Amazon FBA: Structural 2026 surcharges == $0.96/unit", 0.96, fbaPeakFuelPrep.structuralSurchargesPerUnit);
+assert(fbaPeakFuelPrep.totalNew2026FeesPerUnit === 2.35, "Amazon FBA: Combined 2026 fee drag == $2.35/unit", 2.35, fbaPeakFuelPrep.totalNew2026FeesPerUnit);
+assert(fbaPeakFuelPrep.totalFbaFeesPerUnit === 6.10, "Amazon FBA: Total landed FBA fee == $6.10/unit", 6.10, fbaPeakFuelPrep.totalFbaFeesPerUnit);
+assert(fbaPeakFuelPrep.monthlyAvoidableSurcharges === 695.00, "Amazon FBA: Monthly avoidable surcharges == $695.00", 695.00, fbaPeakFuelPrep.monthlyAvoidableSurcharges);
+assert(fbaPeakFuelPrep.totalMonthly2026FeeDrag === 1175.00, "Amazon FBA: Total monthly 2026 fee drag == $1,175.00", 1175.00, fbaPeakFuelPrep.totalMonthly2026FeeDrag);
+
+// 15. PayPal 2026 Commercial Merchant Fee & Reverse Invoice Tests
+const ppStandard80 = calculatePaypalMerchantFees({
+  mode: 'standard',
+  amount: 80,
+  channel: 'checkout_standard',
+});
+assert(ppStandard80.totalFees === 3.28, "PayPal $80 US Checkout: Total fee == $3.28", 3.28, ppStandard80.totalFees);
+assert(ppStandard80.netDeposit === 76.72, "PayPal $80 US Checkout: Net deposit == $76.72", 76.72, ppStandard80.netDeposit);
+
+const ppReverse500 = calculatePaypalMerchantFees({
+  mode: 'reverse',
+  targetNet: 500,
+  channel: 'checkout_standard',
+});
+assert(ppReverse500.requiredGross === 518.59, "PayPal Reverse $500 Net: Required gross == $518.59", 518.59, ppReverse500.requiredGross);
+assert(ppReverse500.totalFees === 18.59, "PayPal Reverse $500 Net: Fee recovered == $18.59", 18.59, ppReverse500.totalFees);
+assert(ppReverse500.netDeposit === 500.00, "PayPal Reverse $500 Net: Net deposit == $500.00", 500.00, ppReverse500.netDeposit);
+
+const ppIntlFx150 = calculatePaypalMerchantFees({
+  mode: 'standard',
+  amount: 150,
+  channel: 'checkout_standard',
+  isCrossBorder: true,
+  isCurrencyConversion: true,
+});
+assert(ppIntlFx150.totalFees === 12.48, "PayPal $150 Intl + 3% FX: Total fee == $12.48", 12.48, ppIntlFx150.totalFees);
+assert(ppIntlFx150.netDeposit === 137.52, "PayPal $150 Intl + 3% FX: Net deposit == $137.52", 137.52, ppIntlFx150.netDeposit);
+
+const ppCrypto150 = calculatePaypalMerchantFees({
+  mode: 'standard',
+  amount: 150,
+  channel: 'pay_with_crypto',
+  isCrossBorder: true,
+  isCurrencyConversion: true,
+});
+assert(ppCrypto150.crossBorderFee === 0, "PayPal Pay with Crypto: Cross-border surcharge waived == $0.00", 0, ppCrypto150.crossBorderFee);
+assert(ppCrypto150.fxFee === 0, "PayPal Pay with Crypto: FX spread waived == $0.00", 0, ppCrypto150.fxFee);
+assert(ppCrypto150.totalFees === 1.49, "PayPal Pay with Crypto $150: 0.99% fee == $1.49", 1.49, ppCrypto150.totalFees);
+assert(ppCrypto150.netDeposit === 148.51, "PayPal Pay with Crypto $150: Net deposit == $148.51", 148.51, ppCrypto150.netDeposit);
+assert(round2(ppIntlFx150.totalFees - ppCrypto150.totalFees) === 10.99, "PayPal Pay with Crypto saves $10.99 vs Cross-Border FX on $150", 10.99, round2(ppIntlFx150.totalFees - ppCrypto150.totalFees));
+
+const ppPayLater120 = calculatePaypalMerchantFees({ mode: 'standard', amount: 120, channel: 'pay_later' });
+assert(ppPayLater120.totalFees === 6.48, "PayPal Pay Later $120: 4.99% + $0.49 == $6.48", 6.48, ppPayLater120.totalFees);
+
+const ppQr35 = calculatePaypalMerchantFees({ mode: 'standard', amount: 35, channel: 'qr_code' });
+assert(ppQr35.totalFees === 0.89, "PayPal QR $35: 2.29% + $0.09 == $0.89", 0.89, ppQr35.totalFees);
+
+const ppMicro6 = calculatePaypalMerchantFees({ mode: 'standard', amount: 6, channel: 'micropayments' });
+assert(ppMicro6.totalFees === 0.39, "PayPal Micropayments $6: 4.99% + $0.09 == $0.39", 0.39, ppMicro6.totalFees);
+
+const ppStdCards100 = calculatePaypalMerchantFees({ mode: 'standard', amount: 100, channel: 'standard_cards' });
+assert(ppStdCards100.totalFees === 3.48, "PayPal Standard Cards $100: 2.99% + $0.49 == $3.48", 3.48, ppStdCards100.totalFees);
+
+const ppInstantLowRev = calculatePaypalMerchantFees({
+  mode: 'reverse',
+  targetNet: 20,
+  channel: 'checkout_standard',
+  isInstantTransfer: true,
+});
+assert(ppInstantLowRev.requiredGross === 21.75, "PayPal Reverse $20 + Instant Min Cap ($0.50): Gross == $21.75", 21.75, ppInstantLowRev.requiredGross);
+assert(ppInstantLowRev.instantTransferFee === 0.50, "PayPal Reverse $20 + Instant Min Cap: Instant fee == $0.50", 0.50, ppInstantLowRev.instantTransferFee);
+
+const ppInstantMidRev = calculatePaypalMerchantFees({
+  mode: 'reverse',
+  targetNet: 200,
+  channel: 'checkout_standard',
+  isInstantTransfer: true,
+});
+assert(ppInstantMidRev.requiredGross === 210.90, "PayPal Reverse $200 + Instant (1.5%): Gross == $210.90", 210.90, ppInstantMidRev.requiredGross);
+
+const ppInstantHighRev = calculatePaypalMerchantFees({
+  mode: 'reverse',
+  targetNet: 2000,
+  channel: 'checkout_standard',
+  isInstantTransfer: true,
+});
+assert(ppInstantHighRev.requiredGross === 2088.37, "PayPal Reverse $2000 + Instant Max Cap ($15): Gross == $2088.37", 2088.37, ppInstantHighRev.requiredGross);
+assert(ppInstantHighRev.instantTransferFee === 15.00, "PayPal Reverse $2000 + Instant Max Cap: Instant fee == $15.00", 15.00, ppInstantHighRev.instantTransferFee);
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {

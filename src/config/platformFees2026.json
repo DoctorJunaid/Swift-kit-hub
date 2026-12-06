@@ -186,20 +186,22 @@
       "processingFeePercent": 3.49,
       "processingFeeFixed": 0.49,
       "altPresets": [
-        { "id": "standard_checkout", "label": "Standard Checkout (3.49% + $0.49)", "processingFeePercent": 3.49, "processingFeeFixed": 0.49 },
-        { "id": "invoicing", "label": "Invoicing & Payment Requests (3.49% + $0.49)", "processingFeePercent": 3.49, "processingFeeFixed": 0.49 },
-        { "id": "qr_above_10", "label": "QR Code > $10 (1.90% + $0.10)", "processingFeePercent": 1.90, "processingFeeFixed": 0.10 },
+        { "id": "standard_checkout", "label": "PayPal Checkout / Venmo (3.49% + $0.49)", "processingFeePercent": 3.49, "processingFeeFixed": 0.49 },
+        { "id": "standard_cards", "label": "Standard Credit/Debit Cards (2.99% + $0.49)", "processingFeePercent": 2.99, "processingFeeFixed": 0.49 },
+        { "id": "pay_later", "label": "PayPal Pay Later (4.99% + $0.49)", "processingFeePercent": 4.99, "processingFeeFixed": 0.49 },
+        { "id": "pay_with_crypto", "label": "Pay with Crypto Promo (0.99% flat)", "processingFeePercent": 0.99, "processingFeeFixed": 0.00 },
+        { "id": "qr_code", "label": "In-Person QR Code (2.29% + $0.09)", "processingFeePercent": 2.29, "processingFeeFixed": 0.09 },
         { "id": "intl_crossborder", "label": "International Cross-Border (4.99% + $0.49)", "processingFeePercent": 4.99, "processingFeeFixed": 0.49 },
-        { "id": "intl_fx", "label": "International + 3.5% FX (8.49% + $0.49)", "processingFeePercent": 8.49, "processingFeeFixed": 0.49 }
+        { "id": "intl_fx", "label": "International + 3.0% FX (7.99% + $0.49)", "processingFeePercent": 7.99, "processingFeeFixed": 0.49 }
       ],
       "hasReverseMode": true,
-      "notes": "Standard US PayPal commercial transaction rate is 3.49% + $0.49 per transaction.",
-      "officialSource": "PayPal Official Merchant Fee Schedule",
+      "notes": "2026 US PayPal rates: 3.49%+$0.49 Checkout/Venmo, 2.99%+$0.49 Standard Cards, 4.99%+$0.49 Pay Later, 2.29%+$0.09 QR, and 0.99% Pay with Crypto promo extended through Jul 31, 2027 (1.50% starting Aug 1, 2027).",
+      "officialSource": "PayPal Official US Merchant Fee Schedule",
       "sourceUrl": "/paypal-fee-calculator",
       "market": "United States",
-      "lastChecked": "2026-11-19",
-      "includedFees": "3.49% + $0.49 standard commercial checkout and invoicing",
-      "excludedFees": "In-person QR codes under $10 (2.40% + $0.05), international transactions (+1.50%)",
+      "lastChecked": "2026-12-06",
+      "includedFees": "3.49% + $0.49 Checkout, 2.99% + $0.49 Standard Cards, 4.99% Pay Later, 0.99% Pay with Crypto promo",
+      "excludedFees": "International cross-border card surcharge (+1.50%), currency conversion spread (+3.00%), instant transfer (1.50%)",
       "isEstimateOrAssumption": true
     },
     "tiktok_affiliate": {

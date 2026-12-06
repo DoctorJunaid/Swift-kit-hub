@@ -1075,13 +1075,13 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categorySlug": "ecommerce-shopify-calculators",
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
-        "shortDescription": "Calculate standard commercial transaction rates, fixed fees, and reverse gross fees to request from buyers.",
-        "metaDescription": "Calculate 2026 PayPal Goods & Services fees (3.49% + $0.49) free online with no login. Use reverse fee calculation to invoice clients the exact gross required to cover fees.",
-        "formulaOrSpecs": "PayPal Fee = Gross Sale × 3.49% + $0.49 Commercial Digital Checkout",
+        "shortDescription": "Calculate 2026 PayPal Checkout, Cards, Pay Later, 0.99% Pay with Crypto, cross-border FX, and reverse client invoice totals.",
+        "metaDescription": "Calculate 2026 PayPal merchant fees: 3.49%+$0.49 Checkout, 2.99% Cards, 4.99% Pay Later, 0.99% Pay with Crypto, +1.5% cross-border, and reverse invoicing.",
+        "formulaOrSpecs": "PayPal Fee = Gross × (Channel % + Intl 1.5% + FX 3%) + Fixed ($0.49 / $0.09) • Crypto 0.99%",
         "faqs": [
           {
             "question": "What is PayPal's standard commercial fee in 2026?",
-            "answer": "PayPal charges 3.49% + $0.49 per transaction for standard US commercial checkout, invoicing, and Goods & Services payments."
+            "answer": "PayPal US charges 3.49% + $0.49 for PayPal Checkout and Venmo, 2.99% + $0.49 for Standard Credit/Debit Cards, 4.99% + $0.49 for Pay Later, 2.29% + $0.09 for QR codes, and a 0.99% promotional rate for Pay with Crypto through July 31, 2027."
           },
           {
             "question": "Does PayPal charge fees on Friends & Family payments?",
@@ -1093,7 +1093,7 @@ export const CATEGORIES: CategoryDefinition[] = [
           },
           {
             "question": "What is PayPal's international transaction fee?",
-            "answer": "PayPal adds a 1.50% fee for international payments, bringing the total rate to approximately 4.99% + fixed currency fee."
+            "answer": "PayPal adds a 1.50% cross-border surcharge for international payments plus ~3.00% for currency conversion, whereas Pay with Crypto settles at 0.99% flat without card cross-border fees."
           },
           {
             "question": "How does the reverse PayPal invoice formula work?",
@@ -1101,14 +1101,14 @@ export const CATEGORIES: CategoryDefinition[] = [
           }
         ],
         "relatedToolSlugs": [
+          "stripe-fee-calculator",
+          "stripe-vs-lemon-squeezy-vs-polar-mor",
           "shopify-fee-calculator",
-          "tiktok-shop-fee-calculator-us",
-          "tiktok-shop-fee-calculator-uk",
           "etsy-fee-calculator",
-          "stripe-fee-calculator"
+          "payout-statement-auditor"
         ],
         "badge": "Live Tool",
-        "description": "Calculate standard commercial transaction rates, fixed fees, and reverse gross fees to request from buyers."
+        "description": "Calculate 2026 PayPal US Checkout, Cards, Pay Later, 0.99% Pay with Crypto, cross-border FX, and reverse client invoice billing."
       },
       {
         "id": "dropshipping-profit-calculator",
@@ -1443,32 +1443,32 @@ export const CATEGORIES: CategoryDefinition[] = [
       },
       {
         "id": "amazon-fba-low-inventory-fee-calculator",
-        "name": "Amazon FBA 2026 Low-Inventory Fee Calculator",
+        "name": "Amazon FBA 2026 Low-Inventory & Fuel Calculator",
         "slug": "amazon-fba-low-inventory-fee-calculator",
         "path": "/amazon-fba-low-inventory-fee-calculator",
         "categorySlug": "ecommerce-shopify-calculators",
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
-        "shortDescription": "Calculate Amazon FBA 2026 low-inventory penalties (< 28 days of supply) and inbound placement split fees across size tiers.",
-        "metaDescription": "Calculate Amazon FBA 2026 low-inventory-level fee penalties (< 28 days of supply) and inbound placement split costs across standard and bulky size tiers.",
-        "formulaOrSpecs": "2026 Fee Drag = Low-Inventory Penalty ($0.32–$1.11) + Inbound Placement Fee ($0.00–$0.68)",
+        "shortDescription": "Calculate 2026 Amazon FBA per-FNSKU low-inventory penalties (<28d), 3.5% fuel surcharge, Q4 peak fees, inbound splits, and 3PL prep.",
+        "metaDescription": "Calculate 2026 Amazon FBA low-inventory fees (FNSKU <28d), 3.5% fuel surcharge, Q4 peak rates, inbound placement splits, and 3PL prep costs.",
+        "formulaOrSpecs": "2026 FBA Drag = Per-FNSKU Low-Inventory + Inbound Split + Q4 Peak + 3.5% Fuel + 3PL Prep",
         "faqs": [
           {
             "question": "How can sellers avoid Amazon's low-inventory-level fee completely?",
-            "answer": "You are 100% exempt from the fee if you maintain at least 28 days of supply. Additionally, new FBA sellers and new-to-FBA parent ASINs are exempt for the first 180 days."
+            "answer": "Maintain at least 28 days of supply per FNSKU across short-term (30d) and long-term (90d) windows, or auto-replenish ≥70% of inventory through AWD. New sellers (365d) and FBA New Selection parent ASINs (180d) are also exempt."
           },
           {
-            "question": "What is the Inbound Placement Service Fee?",
-            "answer": "If you choose to send your shipment to a single destination (Minimal Split), Amazon charges $0.21 to $0.68+ per unit. If you split your shipment across 4+ locations (Amazon-Optimized), the fee is $0."
+            "question": "How does the April 2026 3.5% fuel surcharge interact with Q4 peak fees?",
+            "answer": "Amazon's 3.5% fuel and logistics surcharge applies directly on top of the FBA fulfillment fee, including higher Q4 holiday peak fulfillment rates active Oct 15, 2026 – Jan 14, 2027."
           }
         ],
         "relatedToolSlugs": [
-          "shipping-cost-fee-calculator",
           "product-margin-calculator",
-          "dropshipping-profit-calculator"
+          "shopify-fee-calculator",
+          "us-cbp-de-minimis-800-suspension-calculator"
         ],
         "badge": "Amazon 2026",
-        "description": "Calculate Amazon FBA 2026 low-inventory penalties (< 28 days of supply) and inbound placement split fees across size tiers."
+        "description": "Calculate 2026 Amazon FBA per-FNSKU low-inventory penalties (<28d), 3.5% fuel surcharge, Q4 peak rates, inbound splits, and 3PL prep."
       },
       {
         "id": "temu-local-seller-profit-calculator",

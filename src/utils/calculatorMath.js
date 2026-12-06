@@ -2261,7 +2261,7 @@ export function calculateSkoolVsKajabiMetrics(inputs = {}) {
 }
 
 /**
- * 6. Amazon FBA 2026 Low-Inventory & Inbound Placement Calculator Engine
+ * 6. Amazon FBA 2026 Low-Inventory, 3.5% Fuel, Peak & Inbound Placement Calculator Engine
  */
 export function calculateAmazonFbaLowInventoryMetrics(inputs = {}) {
   const monthlyUnitsSold = Math.max(0, Math.floor(Number(inputs.monthlyUnitsSold) || 0));
@@ -2270,17 +2270,34 @@ export function calculateAmazonFbaLowInventoryMetrics(inputs = {}) {
   const sizeTier = inputs.sizeTier || 'large_standard_under_3lb';
   const daysOfSupplyBracket = inputs.daysOfSupplyBracket || 'under_14';
   const inboundStrategy = inputs.inboundStrategy || 'minimal_single';
+  const includeFuelSurcharge = Boolean(inputs.includeFuelSurcharge);
+  const isHolidayPeak = Boolean(inputs.isHolidayPeak);
+  const thirdPartyPrepFeePerUnit = round2(Math.max(0, Number(inputs.thirdPartyPrepFeePerUnit) || 0));
 
-  let lowInventoryFeePerUnit = 0;
-  if (daysOfSupplyBracket === 'under_14') {
-    lowInventoryFeePerUnit = sizeTier === 'small_standard' ? 0.89 : sizeTier === 'large_bulky' ? 1.11 : 0.97;
-  } else if (daysOfSupplyBracket === '14_to_20') {
-    lowInventoryFeePerUnit = sizeTier === 'small_standard' ? 0.63 : sizeTier === 'large_bulky' ? 0.78 : 0.70;
-  } else if (daysOfSupplyBracket === '21_to_27') {
-    lowInventoryFeePerUnit = sizeTier === 'small_standard' ? 0.32 : sizeTier === 'large_bulky' ? 0.41 : 0.36;
-  } else {
-    lowInventoryFeePerUnit = 0.00;
-  }
+  const lowInventorySchedule = {
+    under_14: {
+      small_standard: 0.89,
+      large_standard_under_3lb: 0.97,
+      large_standard_over_3lb: 1.11,
+      large_bulky: 1.85,
+    },
+    '14_to_20': {
+      small_standard: 0.63,
+      large_standard_under_3lb: 0.70,
+      large_standard_over_3lb: 0.87,
+      large_bulky: 1.25,
+    },
+    '21_to_27': {
+      small_standard: 0.32,
+      large_standard_under_3lb: 0.36,
+      large_standard_over_3lb: 0.47,
+      large_bulky: 0.65,
+    },
+  };
+  const bracketRates = lowInventorySchedule[daysOfSupplyBracket];
+  const lowInventoryFeePerUnit = bracketRates
+    ? (bracketRates[sizeTier] ?? bracketRates.large_standard_under_3lb)
+    : 0.00;
 
   let inboundPlacementFeePerUnit = 0;
   if (inboundStrategy === 'amazon_optimized') {
@@ -2291,11 +2308,33 @@ export function calculateAmazonFbaLowInventoryMetrics(inputs = {}) {
     inboundPlacementFeePerUnit = sizeTier === 'small_standard' ? 0.21 : sizeTier === 'large_bulky' ? 2.16 : 0.42;
   }
 
-  const totalNew2026FeesPerUnit = round2(lowInventoryFeePerUnit + inboundPlacementFeePerUnit);
+  const holidayPeakDeltas = {
+    small_standard: 0.19,
+    large_standard_under_3lb: 0.32,
+    large_standard_over_3lb: 0.39,
+    large_bulky: 1.04,
+  };
+  const holidayPeakSurchargePerUnit = isHolidayPeak
+    ? (holidayPeakDeltas[sizeTier] ?? 0.32)
+    : 0.00;
+  const effectiveFulfillmentBasePerUnit = round2(standardFbaFee + holidayPeakSurchargePerUnit);
+  const fuelSurchargePerUnit = includeFuelSurcharge
+    ? round2(effectiveFulfillmentBasePerUnit * 0.035)
+    : 0.00;
+
+  const avoidableSurchargesPerUnit = round2(lowInventoryFeePerUnit + inboundPlacementFeePerUnit);
+  const structuralSurchargesPerUnit = round2(
+    holidayPeakSurchargePerUnit + fuelSurchargePerUnit + thirdPartyPrepFeePerUnit
+  );
+  const totalNew2026FeesPerUnit = round2(avoidableSurchargesPerUnit + structuralSurchargesPerUnit);
   const totalFbaFeesPerUnit = round2(standardFbaFee + totalNew2026FeesPerUnit);
 
   const monthlyLowInventoryPenalty = round2(monthlyUnitsSold * lowInventoryFeePerUnit);
   const monthlyInboundPlacementCost = round2(monthlyUnitsSold * inboundPlacementFeePerUnit);
+  const monthlyAvoidableSurcharges = round2(monthlyUnitsSold * avoidableSurchargesPerUnit);
+  const monthlyPeakSurcharge = round2(monthlyUnitsSold * holidayPeakSurchargePerUnit);
+  const monthlyFuelSurcharge = round2(monthlyUnitsSold * fuelSurchargePerUnit);
+  const monthlyPrepCost = round2(monthlyUnitsSold * thirdPartyPrepFeePerUnit);
   const totalMonthly2026FeeDrag = round2(monthlyUnitsSold * totalNew2026FeesPerUnit);
   const annualFeeDrag = round2(totalMonthly2026FeeDrag * 12);
 
@@ -2308,10 +2347,20 @@ export function calculateAmazonFbaLowInventoryMetrics(inputs = {}) {
   return {
     lowInventoryFeePerUnit,
     inboundPlacementFeePerUnit,
+    holidayPeakSurchargePerUnit,
+    effectiveFulfillmentBasePerUnit,
+    fuelSurchargePerUnit,
+    thirdPartyPrepFeePerUnit,
+    avoidableSurchargesPerUnit,
+    structuralSurchargesPerUnit,
     totalNew2026FeesPerUnit,
     totalFbaFeesPerUnit,
     monthlyLowInventoryPenalty,
     monthlyInboundPlacementCost,
+    monthlyAvoidableSurcharges,
+    monthlyPeakSurcharge,
+    monthlyFuelSurcharge,
+    monthlyPrepCost,
     totalMonthly2026FeeDrag,
     annualFeeDrag,
     marginErosionPercent,
@@ -4024,3 +4073,139 @@ export function calculateEuParcelDutyMetrics(inputs = {}) {
     nonRefundableReturnRisk,
   };
 }
+
+/**
+ * 2026 PayPal US Commercial Merchant Fee Schedule & Reverse Invoice Engine
+ * - PayPal Checkout / Venmo: 3.49% + $0.49
+ * - Standard Credit & Debit Cards: 2.99% + $0.49
+ * - Advanced Debit/Credit Cards: 2.59% + $0.49
+ * - PayPal Pay Later: 4.99% + $0.49
+ * - Pay with Crypto (Promo thru Jul 31, 2027; 1.50% starting Aug 1, 2027): 0.99% + $0.00 (no international card surcharge or FX spread)
+ * - In-Person QR Code: 2.29% + $0.09
+ * - Micropayments (<$10): 4.99% + $0.09
+ * - Cross-border international buyer surcharge: +1.50%
+ * - Currency conversion spread (FX): +3.00% default
+ * - Instant transfer to bank/debit: 1.50% (min $0.50, max $15.00)
+ */
+const PAYPAL_2026_CHANNEL_RATES = {
+  checkout_standard: { percent: 3.49, fixed: 0.49 },
+  standard_cards: { percent: 2.99, fixed: 0.49 },
+  advanced_cards: { percent: 2.59, fixed: 0.49 },
+  pay_later: { percent: 4.99, fixed: 0.49 },
+  pay_with_crypto: { percent: 0.99, fixed: 0.00 },
+  qr_code: { percent: 2.29, fixed: 0.09 },
+  micropayments: { percent: 4.99, fixed: 0.09 },
+  venmo: { percent: 3.49, fixed: 0.49 },
+};
+
+export function calculatePaypalMerchantFees(inputs = {}) {
+  const mode = inputs.mode === 'reverse' ? 'reverse' : 'standard';
+  const channel = PAYPAL_2026_CHANNEL_RATES[inputs.channel] ? inputs.channel : 'checkout_standard';
+  const schedule = PAYPAL_2026_CHANNEL_RATES[channel];
+  const isCrypto = channel === 'pay_with_crypto';
+
+  const isCrossBorder = !isCrypto && Boolean(inputs.isCrossBorder);
+  const isCurrencyConversion = !isCrypto && Boolean(inputs.isCurrencyConversion);
+  const isInstantTransfer = Boolean(inputs.isInstantTransfer);
+  const fxSpread = Math.max(0, Math.min(10, Number(inputs.fxSpreadPercent ?? 3.0)));
+  const cogs = Math.max(0, Number(inputs.cogs) || 0);
+
+  const channelRatePercent = schedule.percent;
+  const fixedRate = schedule.fixed;
+  const crossBorderRatePercent = isCrossBorder ? 1.50 : 0.00;
+  const fxRatePercent = isCurrencyConversion ? fxSpread : 0.00;
+  const totalPercentRate = round2(channelRatePercent + crossBorderRatePercent + fxRatePercent);
+
+  let gross = 0;
+  let requiredGross = 0;
+  let channelPercentFee = 0;
+  let crossBorderFee = 0;
+  let fxFee = 0;
+  let fixedFee = 0;
+  let basePaypalFee = 0;
+  let instantTransferFee = 0;
+  let totalFees = 0;
+  let netDeposit = 0;
+
+  if (mode === 'reverse') {
+    const targetNet = Math.max(0, Number(inputs.targetNet ?? inputs.amount ?? 0));
+    if (targetNet > 0) {
+      let requiredNetBeforeInstant = targetNet;
+      if (isInstantTransfer) {
+        if (targetNet <= 32.83) {
+          requiredNetBeforeInstant = targetNet + 0.50;
+        } else if (targetNet >= 985.00) {
+          requiredNetBeforeInstant = targetNet + 15.00;
+        } else {
+          requiredNetBeforeInstant = targetNet / (1 - 0.015);
+        }
+      }
+      const denom = Math.max(0.01, 1 - totalPercentRate / 100);
+      gross = round2((requiredNetBeforeInstant + fixedRate) / denom);
+      requiredGross = gross;
+
+      channelPercentFee = round2(gross * (channelRatePercent / 100));
+      crossBorderFee = round2(gross * (crossBorderRatePercent / 100));
+      fxFee = round2(gross * (fxRatePercent / 100));
+      fixedFee = fixedRate;
+      basePaypalFee = round2(channelPercentFee + crossBorderFee + fxFee + fixedFee);
+
+      const netBeforeInstant = Math.max(0, round2(gross - basePaypalFee));
+      instantTransferFee = isInstantTransfer
+        ? round2(Math.max(0, netBeforeInstant - targetNet))
+        : 0;
+      totalFees = round2(gross - targetNet);
+      netDeposit = round2(targetNet);
+    }
+  } else {
+    gross = round2(Math.max(0, Number(inputs.amount) || 0));
+    requiredGross = gross;
+    if (gross > 0) {
+      channelPercentFee = round2(gross * (channelRatePercent / 100));
+      crossBorderFee = round2(gross * (crossBorderRatePercent / 100));
+      fxFee = round2(gross * (fxRatePercent / 100));
+      fixedFee = fixedRate;
+      basePaypalFee = round2(channelPercentFee + crossBorderFee + fxFee + fixedFee);
+
+      const netBeforeInstant = Math.max(0, round2(gross - basePaypalFee));
+      instantTransferFee =
+        isInstantTransfer && netBeforeInstant > 0
+          ? round2(Math.min(15.00, Math.max(0.50, round2(netBeforeInstant * 0.015))))
+          : 0;
+      totalFees = round2(basePaypalFee + instantTransferFee);
+      netDeposit = round2(Math.max(0, gross - totalFees));
+    }
+  }
+
+  const netProfitAfterCogs = round2(netDeposit - cogs);
+  const effectiveFeePercent = gross > 0 ? round2((totalFees / gross) * 100) : 0;
+  const netMarginPercent = gross > 0 ? round2((netProfitAfterCogs / gross) * 100) : 0;
+  const stripeEquivalent = gross > 0 ? round2(gross * 0.029 + 0.30) : 0;
+  const paypalVsStripeDiff = round2(totalFees - stripeEquivalent);
+
+  return {
+    mode,
+    channel,
+    channelRatePercent,
+    fixedRate,
+    crossBorderRatePercent,
+    fxRatePercent,
+    totalPercentRate,
+    gross,
+    requiredGross,
+    channelPercentFee,
+    crossBorderFee,
+    fxFee,
+    fixedFee,
+    basePaypalFee,
+    instantTransferFee,
+    totalFees,
+    netDeposit,
+    netProfitAfterCogs,
+    effectiveFeePercent,
+    netMarginPercent,
+    stripeEquivalent,
+    paypalVsStripeDiff,
+  };
+}
+

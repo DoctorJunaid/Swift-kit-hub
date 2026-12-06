@@ -7,6 +7,14 @@ import { ALL_ROUTES, RouteDefinition } from '../config/routesData';
 import { CATEGORIES } from '../config/categories';
 import { ALL_REGISTRY_TOOLS } from '../lib/tools-registry';
 import { INDEXABLE_KEEP_SLUGS, INDEXABLE_CATEGORY_SLUGS } from '../config/indexableSlugs';
+import { OFFICIAL_SOURCES } from '../config/officialSources';
+
+function toIsoDate(verifiedDate?: string, fallback = '2026-12-04'): string {
+  if (!verifiedDate) return fallback;
+  const parsed = new Date(`${verifiedDate} UTC`);
+  if (Number.isNaN(parsed.getTime())) return fallback;
+  return parsed.toISOString().split('T')[0];
+}
 
 export { INDEXABLE_KEEP_SLUGS, INDEXABLE_CATEGORY_SLUGS };
 
@@ -138,7 +146,7 @@ export function syncDocumentHeadForPath(currentPath: string) {
 
   let title = 'SwiftKitHub — 2026 Seller Fee, Tariff & Payout Calculators';
   let description =
-    'Compare 2026 Etsy, Shopify, TikTok Shop, Amazon FBA, Stripe, and PayPal fees alongside US $800 De Minimis and EU IOSS import tariffs. Runs locally in your browser.';
+    'Compare 2026 Etsy, Shopify, TikTok Shop, Amazon FBA, Stripe, and PayPal fees plus US $800 De Minimis and EU IOSS tariffs. 100% client-side in-browser.';
   let canonicalUrl = `${SITE_ORIGIN}${isHome ? '/' : cleanPath}`;
   let keywords =
     '2026 Etsy fee calculator, Shopify fee calculator, TikTok Shop fee calculator, US CBP De Minimis 800 tariff calculator, EU IOSS parcel duty calculator, Amazon FBA fee calculator, Stripe fee calculator, PayPal merchant fee calculator, payout statement CSV auditor, SwiftKitHub';
@@ -319,7 +327,7 @@ export function syncDocumentHeadForPath(currentPath: string) {
         applicationCategory: isMarketingOrCommerce ? 'BusinessApplication' : 'UtilitiesApplication',
         operatingSystem: 'All',
         browserRequirements: 'Requires JavaScript. 100% client-side execution.',
-        dateModified: '2026-12-05',
+        dateModified: toIsoDate(OFFICIAL_SOURCES[routeSlug]?.verifiedDate, '2026-12-04'),
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
         provider: { '@id': `${SITE_ORIGIN}/#organization` },
         areaServed: SERVED_REGIONS,

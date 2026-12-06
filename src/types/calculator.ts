@@ -263,15 +263,28 @@ export interface AmazonFbaLowInventoryInputs {
   productPrice: number;
   standardFbaFee: number;
   cogs?: number;
+  includeFuelSurcharge?: boolean;
+  isHolidayPeak?: boolean;
+  thirdPartyPrepFeePerUnit?: number;
 }
 
 export interface AmazonFbaLowInventoryOutputs {
   lowInventoryFeePerUnit: number;
   inboundPlacementFeePerUnit: number;
+  holidayPeakSurchargePerUnit: number;
+  effectiveFulfillmentBasePerUnit: number;
+  fuelSurchargePerUnit: number;
+  thirdPartyPrepFeePerUnit: number;
+  avoidableSurchargesPerUnit: number;
+  structuralSurchargesPerUnit: number;
   totalNew2026FeesPerUnit: number;
   totalFbaFeesPerUnit: number;
   monthlyLowInventoryPenalty: number;
   monthlyInboundPlacementCost: number;
+  monthlyAvoidableSurcharges: number;
+  monthlyPeakSurcharge: number;
+  monthlyFuelSurcharge: number;
+  monthlyPrepCost: number;
   totalMonthly2026FeeDrag: number;
   annualFeeDrag: number;
   marginErosionPercent: number;
@@ -337,4 +350,52 @@ export interface WhatnotFeeOutputs {
   finalNetMarginPercent: number;
   breakEvenAuctionStartBid: number;
 }
+
+export type PaypalChannelId =
+  | 'checkout_standard'
+  | 'standard_cards'
+  | 'advanced_cards'
+  | 'pay_later'
+  | 'pay_with_crypto'
+  | 'qr_code'
+  | 'micropayments'
+  | 'venmo';
+
+export interface PaypalMerchantFeeInputs {
+  mode?: 'standard' | 'reverse';
+  amount?: number;
+  targetNet?: number;
+  channel?: PaypalChannelId;
+  isCrossBorder?: boolean;
+  isCurrencyConversion?: boolean;
+  fxSpreadPercent?: number;
+  isInstantTransfer?: boolean;
+  cogs?: number;
+}
+
+export interface PaypalMerchantFeeOutputs {
+  mode: 'standard' | 'reverse';
+  channel: PaypalChannelId;
+  channelRatePercent: number;
+  fixedRate: number;
+  crossBorderRatePercent: number;
+  fxRatePercent: number;
+  totalPercentRate: number;
+  gross: number;
+  requiredGross: number;
+  channelPercentFee: number;
+  crossBorderFee: number;
+  fxFee: number;
+  fixedFee: number;
+  basePaypalFee: number;
+  instantTransferFee: number;
+  totalFees: number;
+  netDeposit: number;
+  netProfitAfterCogs: number;
+  effectiveFeePercent: number;
+  netMarginPercent: number;
+  stripeEquivalent: number;
+  paypalVsStripeDiff: number;
+}
+
 

@@ -665,9 +665,9 @@ function generateHomeStaticContent(route) {
     { href: '/shopify-fee-calculator', rate: '2.9% + 30¢', title: 'Shopify Plan &amp; Gateway Calculator', desc: 'Compare Basic, Grow, Advanced &amp; Plus take rates.', icon: logoImg('shopify.svg') },
     { href: '/tiktok-shop-fee-calculator-us', rate: '8.0% flat', title: 'TikTok Shop US Fee Calculator', desc: 'US 8% referral tier, FBT, and affiliate commissions.', icon: logoImg('tiktok.svg') },
     { href: '/tiktok-shop-fee-calculator-uk', rate: '5–9% + VAT', title: 'TikTok Shop UK Fees &amp; VAT', desc: 'UK 5–9% commission tiers with 20% VAT isolation.', icon: logoImg('tiktok.svg') },
-    { href: '/amazon-fba-low-inventory-fee-calculator', rate: '15% + FBA', title: 'Amazon FBA &amp; Low-Inventory Fee', desc: 'Referral fee, FBA fulfillment, and low-inventory surcharges.', icon: logoImg('amazon.svg') },
+    { href: '/amazon-fba-low-inventory-fee-calculator', rate: '+3.5% Fuel', title: 'Amazon FBA &amp; Low-Inventory Fee', desc: 'FNSKU low-inventory, 3.5% fuel surcharge, Q4 peak &amp; prep.', icon: logoImg('amazon.svg') },
     { href: '/stripe-fee-calculator', rate: '2.9% + 30¢', title: 'Stripe Fee &amp; Reverse Invoice', desc: 'Domestic 2.9% + $0.30 and gross-up invoice math.', icon: logoImg('stripe.svg') },
-    { href: '/paypal-fee-calculator', rate: '3.49% + 49¢', title: 'PayPal Commercial Fee Calculator', desc: 'US 3.49% + $0.49 checkout and cross-border spreads.', icon: logoImg('paypal.svg') },
+    { href: '/paypal-fee-calculator', rate: '3.49% / 0.99%', title: 'PayPal Commercial Fee Calculator', desc: 'Checkout, Pay with Crypto 0.99%, FX &amp; reverse invoicing.', icon: logoImg('paypal.svg') },
     { href: '/stripe-vs-lemon-squeezy-vs-polar-mor', rate: '2026 MoR', title: 'Stripe vs Lemon Squeezy vs Polar', desc: 'Stripe Managed Payments, Polar tiers &amp; LS sunset.', icon: logoImg('lemonsqueezy.svg') },
     { href: '/payout-statement-auditor', rate: 'Local CSV', title: 'Payout Statement CSV Auditor', desc: 'Audit Shopify, Etsy, and TikTok CSV payouts offline.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>' },
     { href: '/product-margin-calculator', rate: 'COGS → GM%', title: 'Product Margin &amp; Markup', desc: 'Convert unit cost and retail into gross margin.', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6929EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>' },
@@ -3791,6 +3791,420 @@ function generateShopifyFeeStaticContent(route, allRoutes) {
   `;
 }
 
+function generateAmazonFbaStaticContent(route, allRoutes) {
+  const sourceRecord = OFFICIAL_SOURCES[route.slug];
+  const amazonCompanions = [
+    { path: '/product-margin-calculator', label: 'SKU Retail Margin & Markup', note: 'Roll FBA fulfillment, fuel & 3PL prep into final retail margin.' },
+    { path: '/shopify-fee-calculator', label: 'Shopify DTC vs FBA Comparison', note: 'Compare Amazon referral + FBA stack against direct-to-consumer store fees.' },
+    { path: '/us-cbp-de-minimis-800-suspension-calculator', label: 'US CBP Import Duty & Section 301', note: 'Model container duties before inbounding pallets into FBA or AWD.' },
+    { path: '/eu-3-euro-low-value-parcel-duty-ioss', label: 'EU Parcel Duty & IOSS VAT', note: 'Check European €3 duty + €2 handling levies for UK/EU FBA expansion.' },
+    { path: '/break-even-roas-calculator', label: 'Amazon PPC & Break-Even ACOS/ROAS', note: 'Adjust ad spend ceilings after subtracting 2026 FBA surcharges.' },
+    { path: '/payout-statement-auditor', label: 'Seller Settlement CSV Auditor', note: 'Audit Amazon & storefront settlement CSVs locally in browser RAM.' },
+  ];
+
+  return `
+    <div class="min-h-screen flex flex-col bg-[#F7F5FC] text-[#110E1B]">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="flex-1 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#86829A]">
+            <a href="/" class="hover:text-[#110E1B] transition-colors">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/#calculators" class="hover:text-[#110E1B] transition-colors">Seller Calculators</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-[#110E1B] font-medium">Amazon FBA Fee Calculator</span>
+          </nav>
+        </div>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8">
+          <div class="max-w-4xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#6929EC]/20 text-[#6929EC] text-xs font-semibold tracking-wide uppercase mb-3">
+              Verified Dec 6, 2026 • Per-FNSKU Low-Stock, 3.5% Fuel &amp; Q4 Peak
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-display font-medium tracking-tight text-[#110E1B]">
+              ${route.h1}
+            </h1>
+            <p class="mt-3 text-base sm:text-lg text-[#5E5B70] leading-relaxed">
+              ${route.subtitle}
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] shadow-[0_2px_8px_rgba(17,14,27,0.03)] p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#110E1B]/[0.06]">
+              <div>
+                <h2 class="text-lg font-display font-medium text-[#110E1B]">2026 Amazon FBA Fee Stacking Snapshot</h2>
+                <p class="text-sm text-[#5E5B70]">Pre-loaded benchmark: 500 units/mo Large Standard (&lt;3 lb) at $29.99 during Q4 peak with &lt;14 days FNSKU supply, single split, and $0.50 3PL prep.</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-medium text-[#5E5B70]">
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Base: $3.75/u</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Q4 Peak: +$0.32/u</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">3.5% Fuel: +$0.14/u</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">3PL Prep: +$0.50/u</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#6929EC]/20">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#6929EC]">Combined 2026 Surcharge Drag</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">$1,175.00/mo</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">+$2.35/unit above non-peak base FBA ($14,100/yr impact; 7.8% of $29.99 price)</div>
+              </div>
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#5E5B70]">Avoidable Penalty Share</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">$695.00/mo</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">$0.97/u low-inventory + $0.42/u single-split eliminated via 35d FNSKU buffer &amp; AWD</div>
+              </div>
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#5E5B70]">Total Landed FBA Fee</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">$6.10/unit</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">Drops to $4.71/unit once avoidable FNSKU and placement penalties are cleared</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10">
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-2xl font-display font-medium text-[#110E1B]">2026 Per-FNSKU Low-Inventory-Level Fee Schedule</h2>
+            <p class="mt-2 text-sm text-[#5E5B70]">
+              Starting January 15, 2026, Amazon measures historical days of supply (short-term 30-day and long-term 90-day) per individual FNSKU variation rather than parent ASIN, and includes bulky tiers. Keeping 28+ days waives the fee to $0.00 (a rolling 4-week shipment assessment update is scheduled for February 1, 2027).
+            </p>
+            <div class="mt-5 overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-[#110E1B]/[0.08] text-xs uppercase tracking-wider text-[#86829A]">
+                    <th class="py-3 pr-4 font-semibold">Days of Supply (FNSKU)</th>
+                    <th class="py-3 pr-4 font-semibold">Small Standard (≤16 oz)</th>
+                    <th class="py-3 pr-4 font-semibold">Large Standard (≤3 lb)</th>
+                    <th class="py-3 pr-4 font-semibold">Large Standard (3–20 lb)</th>
+                    <th class="py-3 font-semibold">Small / Large Bulky</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#110E1B]/[0.04] text-[#5E5B70]">
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">0 to 13 Days (&lt;14d)</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.89 / unit</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.97 / unit</td>
+                    <td class="py-3 pr-4 tabular-nums">$1.11 / unit</td>
+                    <td class="py-3 tabular-nums">$1.85+ / unit</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">14 to 20 Days</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.63 / unit</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.70 / unit</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.87 / unit</td>
+                    <td class="py-3 tabular-nums">$1.25 / unit</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">21 to 27 Days</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.32 / unit</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.36 / unit</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.47 / unit</td>
+                    <td class="py-3 tabular-nums">$0.65 / unit</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#059669]">28+ Days (Exempt)</td>
+                    <td class="py-3 pr-4 tabular-nums font-semibold text-[#059669]">$0.00</td>
+                    <td class="py-3 pr-4 tabular-nums font-semibold text-[#059669]">$0.00</td>
+                    <td class="py-3 pr-4 tabular-nums font-semibold text-[#059669]">$0.00</td>
+                    <td class="py-3 tabular-nums font-semibold text-[#059669]">$0.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+              <h2 class="text-xl font-display font-medium text-[#110E1B]">Worked Q4 Peak Unit Audit ($29.99 Large Standard &lt;3 lb)</h2>
+              <p class="mt-2 text-sm text-[#5E5B70]">
+                Consider a brand selling 500 units/month of a 1.8 lb home accessory at $29.99 during the October 15, 2026 – January 14, 2027 holiday peak window with 11 days of FNSKU supply, single-location inbound, and $0.50 3PL polybag/FNSKU prep.
+              </p>
+              <ul class="mt-4 space-y-2 text-sm text-[#5E5B70]">
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>Base Non-Peak FBA Fulfillment Fee</span><strong class="tabular-nums text-[#110E1B]">$3.75 / u</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>Q4 Holiday Peak Fulfillment Delta (Oct 15–Jan 14)</span><strong class="tabular-nums text-[#110E1B]">+$0.32 / u</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>April 17, 2026 3.5% Fuel Surcharge (3.5% × $4.07)</span><strong class="tabular-nums text-rose-600">+$0.14 / u</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>3PL Prep &amp; FNSKU Barcode Labeling (US Prep Ended Jan 1)</span><strong class="tabular-nums text-[#110E1B]">+$0.50 / u</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>Low-Inventory Penalty (&lt;14d Supply on FNSKU)</span><strong class="tabular-nums text-rose-600">+$0.97 / u</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>Minimal Split Inbound Placement (1 Location)</span><strong class="tabular-nums text-rose-600">+$0.42 / u</strong></li>
+                <li class="flex justify-between pt-1 text-[#059669] font-bold"><span>Total FBA Fulfillment + 2026 Surcharges</span><strong class="tabular-nums">$6.10 / u ($1,175/mo drag)</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)] space-y-4">
+              <h2 class="text-xl font-display font-medium text-[#110E1B]">Four 2026 Amazon FBA Rule Changes Built Into This Engine</h2>
+              <div>
+                <h3 class="font-semibold text-[#110E1B] text-sm">1. Jan 1, 2026 End of US Prep &amp; Item Labeling</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Amazon ended US FBA prep, polybagging, and FNSKU item labeling on January 1, 2026. Sellers must absorb upstream factory labeling or domestic 3PL prep fees ($0.35–$0.85/unit) directly into landed unit economics.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-[#110E1B] text-sm">2. Apr 17, 2026 3.5% Fuel Surcharge Stacking on Peak</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">The 3.5% fuel and logistics surcharge introduced April 17, 2026 applies directly to active FBA fulfillment fees—compounding on top of Q4 holiday peak rate increases through January 14, 2027.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-[#110E1B] text-sm">3. AWD &amp; 4+ Split Inbound Placement Shield</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Routing pallets into Amazon Warehousing &amp; Distribution (≥70% trailing 90d auto-replenishment) or using 4+ split shipments eliminates both low-stock and $0.21–$2.16 inbound placement surcharges.</p>
+              </div>
+            </div>
+          </div>
+
+          ${sourceRecord ? `
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-7 shadow-[0_2px_8px_rgba(17,14,27,0.03)] flex flex-wrap items-center justify-between gap-3 text-xs text-[#5E5B70]">
+            <div>
+              <strong class="text-[#110E1B]">Primary Verification Source:</strong>
+              <a href="${sourceRecord.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline text-[#110E1B] hover:text-[#6929EC] font-medium ml-1">${sourceRecord.sourceName}</a>
+              <span class="block mt-1">${sourceRecord.changeNote}</span>
+            </div>
+            <span class="font-mono text-[11px] font-semibold text-[#6929EC] bg-[#F5F2FD] px-3 py-1 rounded-full">Verified ${sourceRecord.verifiedDate}</span>
+          </div>` : ''}
+
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-2xl font-display font-medium text-[#110E1B]">Frequently Asked Questions About 2026 Amazon FBA Fees</h2>
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${route.faqs.map(faq => `
+                <div>
+                  <h3 class="font-semibold text-[#110E1B]">${faq.question}</h3>
+                  <p class="mt-1 text-sm text-[#5E5B70]">${faq.answer}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-lg font-display font-medium text-[#110E1B]">Related Amazon Margin &amp; Tariff Calculators</h2>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${amazonCompanions.map(item => `
+                <a href="${item.path}" class="block p-4 rounded-xl border border-[#EAE7F5] hover:border-[#6929EC]/40 hover:bg-[#F7F5FC] transition-colors">
+                  <div class="font-semibold text-[#110E1B] text-sm">${item.label}</div>
+                  <div class="mt-1 text-xs text-[#5E5B70]">${item.note}</div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
+function generatePaypalFeeStaticContent(route, allRoutes) {
+  const sourceRecord = OFFICIAL_SOURCES[route.slug];
+  const paypalCompanions = [
+    { path: '/stripe-fee-calculator', label: 'Stripe 2.9% + $0.30 Comparison', note: 'Benchmark Stripe domestic card processing and reverse gross-up math.' },
+    { path: '/stripe-vs-lemon-squeezy-vs-polar-mor', label: 'MoR Tax & Payout Calculator', note: 'Compare Stripe Managed Payments & Polar when selling digital SaaS globally.' },
+    { path: '/shopify-fee-calculator', label: 'Shopify Gateway Penalty Audit', note: 'Measure Shopify 0.6%–2.0% third-party fees when accepting PayPal without Shopify Payments.' },
+    { path: '/etsy-fee-calculator', label: 'Etsy Payments vs PayPal Fees', note: 'Inspect regional Etsy payment processing alongside 6.5% transaction fees.' },
+    { path: '/payout-statement-auditor', label: 'Payout CSV Reconciliation', note: 'Reconcile PayPal, Stripe, and storefront deposits against bank settlements offline.' },
+    { path: '/product-margin-calculator', label: 'Unit Margin After Payment Fees', note: 'Bake Checkout 3.49% or Crypto 0.99% rails into retail SKU pricing.' },
+  ];
+
+  return `
+    <div class="min-h-screen flex flex-col bg-[#F7F5FC] text-[#110E1B]">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="flex-1 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#86829A]">
+            <a href="/" class="hover:text-[#110E1B] transition-colors">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/#calculators" class="hover:text-[#110E1B] transition-colors">Seller Calculators</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-[#110E1B] font-medium">PayPal Fee Calculator</span>
+          </nav>
+        </div>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8">
+          <div class="max-w-4xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#6929EC]/20 text-[#6929EC] text-xs font-semibold tracking-wide uppercase mb-3">
+              Verified Dec 6, 2026 • 3.49% Checkout, 0.99% Crypto Promo &amp; Reverse Gross-Up
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-display font-medium tracking-tight text-[#110E1B]">
+              ${route.h1}
+            </h1>
+            <p class="mt-3 text-base sm:text-lg text-[#5E5B70] leading-relaxed">
+              ${route.subtitle}
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] shadow-[0_2px_8px_rgba(17,14,27,0.03)] p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#110E1B]/[0.06]">
+              <div>
+                <h2 class="text-lg font-display font-medium text-[#110E1B]">2026 PayPal US Merchant Fee &amp; Reverse Invoice Benchmarks</h2>
+                <p class="text-sm text-[#5E5B70]">Instant client-side fee calculation across PayPal Checkout, Standard Cards, Pay Later, QR, Micropayments, and Pay with Crypto.</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-medium text-[#5E5B70]">
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Checkout: 3.49% + $0.49</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Cards: 2.99% + $0.49</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Crypto: 0.99% Promo</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Intl + FX: +4.50%</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#6929EC]/20">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#6929EC]">US Checkout ($50.00 Order)</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">$47.76 Net</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">$2.24 fee (4.48% effective) at 3.49% + $0.49; Stripe 2.9%+$0.30 is $1.75 ($0.49 lower)</div>
+              </div>
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#5E5B70]">Reverse Invoice ($500.00 Target)</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">$518.59 Gross</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">Recovers $18.59 PayPal fee via ($500 + $0.49) ÷ (1 - 0.0349) so $500.00 lands net</div>
+              </div>
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#5E5B70]">Global $150: Card FX vs Crypto</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">Save $10.99</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">Intl Checkout + 3% FX costs $12.48 (8.32%) vs $1.49 on 0.99% Pay with Crypto</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10">
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-2xl font-display font-medium text-[#110E1B]">2026 PayPal US Commercial Fee Schedule</h2>
+            <p class="mt-2 text-sm text-[#5E5B70]">
+              PayPal prices US merchant payments by checkout rail rather than a single flat card rate. Cross-border buyers outside the US add +1.50% and currency conversion adds ~3.00%—both bypassed by Pay with Crypto auto-settlement.
+            </p>
+            <div class="mt-5 overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-[#110E1B]/[0.08] text-xs uppercase tracking-wider text-[#86829A]">
+                    <th class="py-3 pr-4 font-semibold">PayPal Channel / Rail</th>
+                    <th class="py-3 pr-4 font-semibold">2026 Rate</th>
+                    <th class="py-3 pr-4 font-semibold">$100 Net Deposit</th>
+                    <th class="py-3 font-semibold">Merchant Notes &amp; Scope</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#110E1B]/[0.04] text-[#5E5B70]">
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">PayPal Checkout / Venmo</td>
+                    <td class="py-3 pr-4 tabular-nums">3.49% + $0.49</td>
+                    <td class="py-3 pr-4 tabular-nums">$96.02</td>
+                    <td class="py-3">PayPal buttons, Guest Checkout, Venmo &amp; PayPal Invoices</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Standard Credit &amp; Debit Cards</td>
+                    <td class="py-3 pr-4 tabular-nums">2.99% + $0.49</td>
+                    <td class="py-3 pr-4 tabular-nums">$96.52</td>
+                    <td class="py-3">Direct card payments &amp; commercial Goods/Services</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Advanced Cards (Unprotected)</td>
+                    <td class="py-3 pr-4 tabular-nums">2.59% + $0.49</td>
+                    <td class="py-3 pr-4 tabular-nums">$96.92</td>
+                    <td class="py-3">White-label custom card fields without chargeback protection</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">PayPal Pay Later (BNPL)</td>
+                    <td class="py-3 pr-4 tabular-nums">4.99% + $0.49</td>
+                    <td class="py-3 pr-4 tabular-nums">$94.52</td>
+                    <td class="py-3">Pay in 4 &amp; Pay Monthly buyer installment financing</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#059669]">Pay with Crypto (Promo)</td>
+                    <td class="py-3 pr-4 tabular-nums font-semibold text-[#059669]">0.99% + $0.00</td>
+                    <td class="py-3 pr-4 tabular-nums font-semibold text-[#059669]">$99.01</td>
+                    <td class="py-3">0.99% promo thru Jul 31, 2027 (1.50% Aug 1); 0% intl/FX spread</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">In-Person QR Code</td>
+                    <td class="py-3 pr-4 tabular-nums">2.29% + $0.09</td>
+                    <td class="py-3 pr-4 tabular-nums">$97.62</td>
+                    <td class="py-3">PayPal / Venmo QR app scan &amp; Zettle POS</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Micropayments (&lt;$10)</td>
+                    <td class="py-3 pr-4 tabular-nums">4.99% + $0.09</td>
+                    <td class="py-3 pr-4 tabular-nums">$94.92</td>
+                    <td class="py-3">Saves $0.40 fixed fee on $6 tips &amp; digital downloads ($5.61 net)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+              <h2 class="text-xl font-display font-medium text-[#110E1B]">Worked Examples: $80 Domestic, $500 Reverse &amp; $150 Global</h2>
+              <p class="mt-2 text-sm text-[#5E5B70]">
+                Exact cent-level reconciliations matching our audited JavaScript calculator engine and unit test suite:
+              </p>
+              <ul class="mt-4 space-y-2 text-sm text-[#5E5B70]">
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>$80.00 US Checkout (3.49% + $0.49)</span><strong class="tabular-nums text-[#110E1B]">-$3.28 fee → $76.72 net</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>$500.00 Reverse Invoice (1-3d ACH)</span><strong class="tabular-nums text-[#110E1B]">Bill $518.59 → -$18.59 fee</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>$2,000.00 Reverse + Instant ($15 Cap)</span><strong class="tabular-nums text-[#110E1B]">Bill $2,088.37 → $2,000.00 net</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>$150.00 Intl Checkout + 3% FX (7.99%+$0.49)</span><strong class="tabular-nums text-rose-600">-$12.48 fee → $137.52 net</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>$150.00 Pay with Crypto (0.99% Promo)</span><strong class="tabular-nums text-[#059669]">-$1.49 fee → $148.51 net</strong></li>
+                <li class="flex justify-between pt-1 text-[#059669] font-bold"><span>Crypto vs Card FX Savings on $150 Intl Order</span><strong class="tabular-nums">+$10.99 retained</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)] space-y-4">
+              <h2 class="text-xl font-display font-medium text-[#110E1B]">Hidden PayPal Fee Traps Modeled</h2>
+              <div>
+                <h3 class="font-semibold text-[#110E1B] text-sm">1. Non-Refundable Fees on Buyer Returns</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">When you refund a $150 international order, PayPal returns zero merchant processing fees—meaning the $12.48 deducted at checkout becomes a permanent unrecoverable loss.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-[#110E1B] text-sm">2. Instant Bank Transfer Caps ($0.50 Min / $15.00 Max)</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Cashing out immediately costs 1.50% of your net payout with a $0.50 floor (active under $33.33) and a $15.00 ceiling (active above $1,000). Waiting 1–3 business days for standard ACH costs $0.00.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-[#110E1B] text-sm">3. Reverse Formula With Instant Transfer</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Our reverse mode inverts the instant transfer clamp cleanly before dividing by (1 - Total Rate) so exact invoice amounts match your desired bank deposit down to the penny.</p>
+              </div>
+            </div>
+          </div>
+
+          ${sourceRecord ? `
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-7 shadow-[0_2px_8px_rgba(17,14,27,0.03)] flex flex-wrap items-center justify-between gap-3 text-xs text-[#5E5B70]">
+            <div>
+              <strong class="text-[#110E1B]">Primary Verification Source:</strong>
+              <a href="${sourceRecord.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline text-[#110E1B] hover:text-[#6929EC] font-medium ml-1">${sourceRecord.sourceName}</a>
+              <span class="block mt-1">${sourceRecord.changeNote}</span>
+            </div>
+            <span class="font-mono text-[11px] font-semibold text-[#6929EC] bg-[#F5F2FD] px-3 py-1 rounded-full">Verified ${sourceRecord.verifiedDate}</span>
+          </div>` : ''}
+
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-2xl font-display font-medium text-[#110E1B]">Frequently Asked Questions About 2026 PayPal Merchant Fees</h2>
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${route.faqs.map(faq => `
+                <div>
+                  <h3 class="font-semibold text-[#110E1B]">${faq.question}</h3>
+                  <p class="mt-1 text-sm text-[#5E5B70]">${faq.answer}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-lg font-display font-medium text-[#110E1B]">Related Payment Gateway &amp; Margin Tools</h2>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${paypalCompanions.map(item => `
+                <a href="${item.path}" class="block p-4 rounded-xl border border-[#EAE7F5] hover:border-[#6929EC]/40 hover:bg-[#F7F5FC] transition-colors">
+                  <div class="font-semibold text-[#110E1B] text-sm">${item.label}</div>
+                  <div class="mt-1 text-xs text-[#5E5B70]">${item.note}</div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
 function generateDeMinimisTariffStaticContent(route, allRoutes) {
   const ecommerceSiblings = [
     { name: 'TikTok Shop US Fee Calculator', path: '/tiktok-shop-fee-calculator-us', desc: 'Calculate official 2026 TikTok Shop US referral and FBT fees.' },
@@ -4140,6 +4554,13 @@ function generateProgrammaticStaticContent(progConfig, route, allRoutes) {
   `;
 }
 
+function toIsoDate(verifiedDate, fallback = '2026-12-04') {
+  if (!verifiedDate) return fallback;
+  const parsed = new Date(`${verifiedDate} UTC`);
+  if (Number.isNaN(parsed.getTime())) return fallback;
+  return parsed.toISOString().split('T')[0];
+}
+
 async function runPrerender() {
   const routesModule = await import('../src/config/routesData.js');
   const ALL_ROUTES = routesModule.ALL_ROUTES;
@@ -4206,7 +4627,7 @@ async function runPrerender() {
             route.shortTitle || toolObj?.name
           ].filter(Boolean),
       "url": routeUrl,
-      "dateModified": "2026-12-05",
+      "dateModified": toIsoDate(OFFICIAL_SOURCES[slug]?.verifiedDate, '2026-12-04'),
       "operatingSystem": "All",
       "applicationCategory": (isMarketing || isCommerce) ? "BusinessApplication" : "UtilitiesApplication",
       "browserRequirements": "Requires JavaScript. 100% client-side execution.",
@@ -4323,6 +4744,10 @@ async function runPrerender() {
       ? generateEtsyFeeStaticContent(route, ALL_ROUTES)
       : slug === 'shopify-fee-calculator'
       ? generateShopifyFeeStaticContent(route, ALL_ROUTES)
+      : slug === 'amazon-fba-low-inventory-fee-calculator'
+      ? generateAmazonFbaStaticContent(route, ALL_ROUTES)
+      : slug === 'paypal-fee-calculator'
+      ? generatePaypalFeeStaticContent(route, ALL_ROUTES)
       : PROGRAMMATIC_ROUTES.find((p) => p.slug === slug)
       ? generateProgrammaticStaticContent(PROGRAMMATIC_ROUTES.find((p) => p.slug === slug), route, ALL_ROUTES)
       : generateCalculatorStaticContent(route, ALL_ROUTES);
