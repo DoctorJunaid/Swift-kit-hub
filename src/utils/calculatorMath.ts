@@ -2141,6 +2141,10 @@ import {
   PaypalChannelId,
   PaypalMerchantFeeInputs,
   PaypalMerchantFeeOutputs,
+  StripePaymentRail,
+  StripeInvoicingTier,
+  StripeMerchantFeeInputs,
+  StripeMerchantFeeOutputs,
 } from '../types/calculator';
 
 /**
@@ -4245,7 +4249,7 @@ export const SHOPIFY_PLANS: Record<ShopifyPlanId, ShopifyPlanSpec> = {
     cardRatePct: 2.9,
     cardFixedFee: 0.3,
     thirdPartyFeePct: 2.0,
-    posRatePct: 2.5,
+    posRatePct: 2.6,
     summary: 'For solo entrepreneurs',
   },
   grow: {
@@ -4253,7 +4257,7 @@ export const SHOPIFY_PLANS: Record<ShopifyPlanId, ShopifyPlanSpec> = {
     name: 'Grow',
     monthlyPrice: 105,
     annualMonthlyPrice: 79,
-    cardRatePct: 2.6,
+    cardRatePct: 2.7,
     cardFixedFee: 0.3,
     thirdPartyFeePct: 1.0,
     posRatePct: 2.5,
@@ -4264,7 +4268,7 @@ export const SHOPIFY_PLANS: Record<ShopifyPlanId, ShopifyPlanSpec> = {
     name: 'Advanced',
     monthlyPrice: 399,
     annualMonthlyPrice: 299,
-    cardRatePct: 2.4,
+    cardRatePct: 2.5,
     cardFixedFee: 0.3,
     thirdPartyFeePct: 0.6,
     posRatePct: 2.4,
@@ -4275,10 +4279,10 @@ export const SHOPIFY_PLANS: Record<ShopifyPlanId, ShopifyPlanSpec> = {
     name: 'Plus',
     monthlyPrice: 2300,
     annualMonthlyPrice: 2300,
-    cardRatePct: 2.15,
+    cardRatePct: 2.25,
     cardFixedFee: 0.3,
     thirdPartyFeePct: 0.2,
-    posRatePct: 2.15,
+    posRatePct: 2.3,
     summary: 'For complex businesses',
   },
 };
@@ -4320,6 +4324,8 @@ export interface ShopifyCoreMetrics {
   cardProcessingFee: number;
   thirdPartyPenaltyPct: number;
   thirdPartyPenaltyFee: number;
+  internationalCardRatePct: number;
+  currencyConversionRatePct: number;
   internationalCardFee: number;
   currencyConversionFee: number;
   totalTransactionFeesPerOrder: number;
@@ -4438,8 +4444,16 @@ function computeShopifyCore(inputs: ShopifyFeeInputs, itemPriceOverride?: number
     : 0;
   const thirdPartyPenaltyFee = round2(grossOrderTotal * (thirdPartyPenaltyPct / 100));
 
-  const internationalCardFee = inputs.isInternationalCard ? round2(grossOrderTotal * 0.015) : 0;
-  const currencyConversionFee = inputs.isCurrencyConversion ? round2(grossOrderTotal * 0.02) : 0;
+  const internationalCardRatePct = inputs.isInternationalCard ? 1.0 : 0;
+  const currencyConversionRatePct = inputs.isCurrencyConversion
+    ? region === 'international'
+      ? 2.0
+      : 1.5
+    : 0;
+  const internationalCardFee = inputs.isInternationalCard ? round2(grossOrderTotal * 0.01) : 0;
+  const currencyConversionFee = inputs.isCurrencyConversion
+    ? round2(grossOrderTotal * (currencyConversionRatePct / 100))
+    : 0;
 
   const totalTransactionFeesPerOrder = round2(
     cardProcessingFee + thirdPartyPenaltyFee + internationalCardFee + currencyConversionFee
@@ -4492,6 +4506,8 @@ function computeShopifyCore(inputs: ShopifyFeeInputs, itemPriceOverride?: number
     cardProcessingFee,
     thirdPartyPenaltyPct,
     thirdPartyPenaltyFee,
+    internationalCardRatePct,
+    currencyConversionRatePct,
     internationalCardFee,
     currencyConversionFee,
     totalTransactionFeesPerOrder,
@@ -5099,6 +5115,210 @@ export function calculatePaypalMerchantFees(inputs: PaypalMerchantFeeInputs = {}
     netMarginPercent,
     stripeEquivalent,
     paypalVsStripeDiff,
+  };
+}
+
+/**
+ * 2026 Stripe US Merchant Fee Schedule & Reverse Invoice Engine
+ */
+const STRIPE_2026_RAIL_RATES: Record<
+  StripePaymentRail,
+  { percent: number; fixed: number; cap: number | null; supportsIntlCard: boolean; supportsFx: boolean }
+> = {
+  card_online: { percent: 2.9, fixed: 0.30, cap: null, supportsIntlCard: true, supportsFx: true },
+  card_manual: { percent: 3.4, fixed: 0.30, cap: null, supportsIntlCard: true, supportsFx: true },
+  terminal_in_person: { percent: 2.7, fixed: 0.05, cap: null, supportsIntlCard: true, supportsFx: true },
+  ach_direct_debit: { percent: 0.8, fixed: 0.00, cap: 5.00, supportsIntlCard: false, supportsFx: false },
+  link_instant_bank: { percent: 2.6, fixed: 0.30, cap: null, supportsIntlCard: false, supportsFx: false },
+};
+
+export function calculateStripeMerchantFees(inputs: StripeMerchantFeeInputs = {}): StripeMerchantFeeOutputs {
+  const mode: 'standard' | 'reverse' = inputs.mode === 'reverse' ? 'reverse' : 'standard';
+  const requestedRail = inputs.rail || 'card_online';
+  const rail: StripePaymentRail = STRIPE_2026_RAIL_RATES[requestedRail] ? requestedRail : 'card_online';
+  const schedule = STRIPE_2026_RAIL_RATES[rail];
+
+  const isInternationalCard = schedule.supportsIntlCard && Boolean(inputs.isInternationalCard);
+  const isCurrencyConversion = schedule.supportsFx && Boolean(inputs.isCurrencyConversion);
+  const enableBilling = Boolean(inputs.enableBilling);
+  const enableTax = Boolean(inputs.enableTax);
+  const invoicingTier: StripeInvoicingTier =
+    inputs.invoicingTier === 'plus' || inputs.invoicingTier === 'starter'
+      ? inputs.invoicingTier
+      : 'none';
+  const enableRadarTeams = Boolean(inputs.enableRadarTeams);
+  const isInstantPayout = Boolean(inputs.isInstantPayout);
+  const cogs = Math.max(0, Number(inputs.cogs) || 0);
+
+  const railRatePercent = schedule.percent;
+  const railFixedFee = schedule.fixed;
+  const railCap = schedule.cap;
+  const intlRatePercent = isInternationalCard ? 1.5 : 0.0;
+  const fxRatePercent = isCurrencyConversion ? 1.0 : 0.0;
+  const billingRatePercent = enableBilling ? 0.7 : 0.0;
+  const taxRatePercent = enableTax ? 0.5 : 0.0;
+  const invoicingRatePercent =
+    invoicingTier === 'plus' ? 0.5 : invoicingTier === 'starter' ? 0.4 : 0.0;
+  const radarFeeRate = enableRadarTeams ? 0.02 : 0.0;
+
+  const addonPercentRate = round2(
+    intlRatePercent + fxRatePercent + billingRatePercent + taxRatePercent + invoicingRatePercent
+  );
+  const totalPercentRate = round2(railRatePercent + addonPercentRate);
+  const fixedRate = round2(railFixedFee + radarFeeRate);
+
+  let gross = 0;
+  let requiredGross = 0;
+  let railPercentFee = 0;
+  let intlFee = 0;
+  let fxFee = 0;
+  let billingFee = 0;
+  let taxFee = 0;
+  let invoicingFee = 0;
+  let radarFee = 0;
+  let appliedRailFixedFee = 0;
+  let baseStripeFee = 0;
+  let instantPayoutFee = 0;
+  let totalFees = 0;
+  let netDeposit = 0;
+
+  const computeForwardComponents = (g: number) => {
+    const rPct =
+      railCap !== null
+        ? round2(Math.min(railCap, g * (railRatePercent / 100)))
+        : round2(g * (railRatePercent / 100));
+    const iFee = round2(g * (intlRatePercent / 100));
+    const fFee = round2(g * (fxRatePercent / 100));
+    const bFee = round2(g * (billingRatePercent / 100));
+    const tFee = round2(g * (taxRatePercent / 100));
+    const invFee = round2(g * (invoicingRatePercent / 100));
+    const radFee = radarFeeRate;
+    const baseFee = round2(rPct + railFixedFee + iFee + fFee + bFee + tFee + invFee + radFee);
+    return {
+      rPct,
+      iFee,
+      fFee,
+      bFee,
+      tFee,
+      invFee,
+      radFee,
+      baseFee,
+    };
+  };
+
+  if (mode === 'reverse') {
+    const targetNet = Math.max(0, Number(inputs.targetNet ?? inputs.amount ?? 0));
+    if (targetNet > 0) {
+      let requiredNetBeforeInstant = targetNet;
+      if (isInstantPayout) {
+        if (targetNet <= 32.83) {
+          requiredNetBeforeInstant = targetNet + 0.50;
+        } else {
+          requiredNetBeforeInstant = targetNet / (1 - 0.015);
+        }
+      }
+
+      if (railCap !== null) {
+        const uncappedDenom = Math.max(0.01, 1 - totalPercentRate / 100);
+        const uncappedCandidate = (requiredNetBeforeInstant + fixedRate) / uncappedDenom;
+        if (uncappedCandidate < 625) {
+          gross = round2(uncappedCandidate);
+        } else {
+          const cappedDenom = Math.max(0.01, 1 - addonPercentRate / 100);
+          gross = round2((requiredNetBeforeInstant + fixedRate + railCap) / cappedDenom);
+        }
+      } else {
+        const denom = Math.max(0.01, 1 - totalPercentRate / 100);
+        gross = round2((requiredNetBeforeInstant + fixedRate) / denom);
+      }
+
+      requiredGross = gross;
+      const comps = computeForwardComponents(gross);
+      railPercentFee = comps.rPct;
+      appliedRailFixedFee = railFixedFee;
+      intlFee = comps.iFee;
+      fxFee = comps.fFee;
+      billingFee = comps.bFee;
+      taxFee = comps.tFee;
+      invoicingFee = comps.invFee;
+      radarFee = comps.radFee;
+      baseStripeFee = comps.baseFee;
+
+      const netBeforeInstant = Math.max(0, round2(gross - baseStripeFee));
+      instantPayoutFee = isInstantPayout
+        ? round2(Math.max(0, netBeforeInstant - targetNet))
+        : 0;
+      totalFees = round2(gross - targetNet);
+      netDeposit = round2(targetNet);
+    }
+  } else {
+    gross = round2(Math.max(0, Number(inputs.amount) || 0));
+    requiredGross = gross;
+    if (gross > 0) {
+      const comps = computeForwardComponents(gross);
+      railPercentFee = comps.rPct;
+      appliedRailFixedFee = railFixedFee;
+      intlFee = comps.iFee;
+      fxFee = comps.fFee;
+      billingFee = comps.bFee;
+      taxFee = comps.tFee;
+      invoicingFee = comps.invFee;
+      radarFee = comps.radFee;
+      baseStripeFee = comps.baseFee;
+
+      const netBeforeInstant = Math.max(0, round2(gross - baseStripeFee));
+      instantPayoutFee =
+        isInstantPayout && netBeforeInstant > 0
+          ? round2(Math.max(0.50, round2(netBeforeInstant * 0.015)))
+          : 0;
+      totalFees = round2(baseStripeFee + instantPayoutFee);
+      netDeposit = round2(Math.max(0, gross - totalFees));
+    }
+  }
+
+  const achCapApplied = Boolean(railCap !== null && gross >= 625);
+  const netProfitAfterCogs = round2(netDeposit - cogs);
+  const effectiveFeePercent = gross > 0 ? round2((totalFees / gross) * 100) : 0;
+  const netMarginPercent = gross > 0 ? round2((netProfitAfterCogs / gross) * 100) : 0;
+  const achEquivalentFee = gross > 0 ? round2(Math.min(5.00, gross * 0.008)) : 0;
+  const savingsWithAch = round2(Math.max(0, totalFees - achEquivalentFee));
+  const paypalEquivalentFee = gross > 0 ? round2(gross * 0.0349 + 0.49) : 0;
+  const stripeVsPaypalSavings = round2(paypalEquivalentFee - totalFees);
+
+  return {
+    mode,
+    rail,
+    railRatePercent,
+    railFixedFee: appliedRailFixedFee,
+    railCap,
+    achCapApplied,
+    intlRatePercent,
+    fxRatePercent,
+    billingRatePercent,
+    taxRatePercent,
+    invoicingRatePercent,
+    radarFee,
+    totalPercentRate,
+    fixedRate,
+    gross,
+    requiredGross,
+    railPercentFee,
+    intlFee,
+    fxFee,
+    billingFee,
+    taxFee,
+    invoicingFee,
+    baseStripeFee,
+    instantPayoutFee,
+    totalFees,
+    netDeposit,
+    netProfitAfterCogs,
+    effectiveFeePercent,
+    netMarginPercent,
+    achEquivalentFee,
+    savingsWithAch,
+    paypalEquivalentFee,
+    stripeVsPaypalSavings,
   };
 }
 

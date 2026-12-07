@@ -1174,9 +1174,9 @@ export const ALL_ROUTES = [
     "slug": "shopify-fee-calculator",
     "path": "/shopify-fee-calculator",
     "title": "Shopify Fee Calculator 2026 • Plan Upgrade & Card Math",
-    "metaDescription": "Calculate 2026 Shopify Payments rates (Basic 2.9%, Grow 2.6%, Advanced 2.4%), 3rd-party gateway surcharges (2%–0.6%), FX fees, and exact plan upgrade GMV.",
+    "metaDescription": "Calculate 2026 Shopify Payments rates (Basic 2.9%, Grow 2.7%, Advanced 2.5%), 3rd-party penalties (0.6%–2%), gross FX fees, and $33k/mo upgrade break-even.",
     "h1": "Shopify Fee & Plan Upgrade Calculator (2026)",
-    "subtitle": "Compare Shopify Basic, Grow, Advanced, and Plus card rates, 3rd-party gateway penalties, international FX fees, and your exact monthly GMV upgrade break-even.",
+    "subtitle": "Compare Shopify Basic (2.9%), Grow (2.7%), Advanced (2.5%), and Plus (2.25%) card rates, 3rd-party gateway penalties, +1.0% intl card & gross FX fees, and exact monthly GMV upgrade break-even.",
     "targetKeyword": "Shopify Fee Calculator",
     "badge": "Official 2026 Plan Schedule • Shopify Payments Tiers",
     "category": "platform",
@@ -1201,12 +1201,12 @@ export const ALL_ROUTES = [
       "cogs": 18,
       "shipping": 6,
       "platformFeeLabel": "Shopify Payments Basic (2.9% + $0.30)",
-      "platformFeeAmount": 2.19,
+      "platformFeeAmount": 2.18,
       "adSpend": 16,
-      "grossProfitBeforeAds": 37.83,
+      "grossProfitBeforeAds": 37.84,
       "breakEvenRoas": 1.72,
-      "netProfit": 21.83,
-      "netMargin": 33.58,
+      "netProfit": 21.84,
+      "netMargin": 33.6,
       "narrativeSteps": [
         {
           "step": "Step 1: Gross Order Total",
@@ -1215,7 +1215,7 @@ export const ALL_ROUTES = [
         },
         {
           "step": "Step 2: Shopify Payments Rate",
-          "math": "($65.00 × 2.9%) + $0.30 = $2.19",
+          "math": "($65.00 × 2.9%) + $0.30 = $2.18",
           "explanation": "Basic plan processing. 0% extra transaction fee when using native Shopify Payments."
         },
         {
@@ -1225,38 +1225,48 @@ export const ALL_ROUTES = [
         },
         {
           "step": "Step 4: Net Margin",
-          "math": "$65.00 - $24.98 - $2.19 = $37.83 Max CPA ➔ $21.83 Net Profit (33.58%)",
-          "explanation": "Media buyers can afford up to $37.83 CPA before losing money."
+          "math": "$65.00 - $24.98 - $2.18 = $37.84 Max CPA ➔ $21.84 Pre-SaaS Profit (33.60%)",
+          "explanation": "Media buyers can afford up to $37.84 CPA before losing money; amortized SaaS ($0.20/order at 200 orders/mo) yields $21.64 net profit."
         }
       ]
     },
     "feeScheduleTable": [
       {
-        "feeType": "Basic ($22/mo yr • $25–$39/mo)",
-        "rate2026": "2.9% + $0.30",
-        "condition": "Online card processing (2.0% third-party gateway penalty)"
+        "feeType": "Basic ($29/mo yr • $39/mo US)",
+        "rate2026": "2.9% + $0.30 online",
+        "condition": "POS 2.6% + $0.10 • 2.0% third-party gateway penalty"
       },
       {
-        "feeType": "Grow ($58/mo yr • $65–$105/mo)",
-        "rate2026": "2.6% + $0.30",
-        "condition": "Online card processing (1.0% third-party gateway penalty)"
+        "feeType": "Grow ($79/mo yr • $105/mo US)",
+        "rate2026": "2.7% + $0.30 online",
+        "condition": "POS 2.5% + $0.10 • 1.0% third-party penalty • $33,000/mo break-even vs Basic"
       },
       {
-        "feeType": "Advanced ($359/mo yr • $299–$399/mo)",
-        "rate2026": "2.4% + $0.30",
-        "condition": "Online card processing (0.6% third-party gateway penalty)"
+        "feeType": "Advanced ($299/mo yr • $399/mo US)",
+        "rate2026": "2.5% + $0.30 online",
+        "condition": "POS 2.4% + $0.10 • 0.6% third-party penalty • $147,000/mo break-even vs Grow"
       },
       {
         "feeType": "Plus (from $2,300/mo)",
-        "rate2026": "Negotiable (~2.15% + $0.30)",
-        "condition": "Enterprise tier with dedicated checkout and 0.2% third-party fee"
+        "rate2026": "2.25% + $0.30 online",
+        "condition": "POS 2.3% + $0.10 • 0.2% third-party fee • $760,400/mo break-even vs Advanced"
+      },
+      {
+        "feeType": "International Cards (US Store)",
+        "rate2026": "+1.0% card surcharge",
+        "condition": "Added on cards issued outside the store's domestic country (3.9% + $0.30 on Basic)"
+      },
+      {
+        "feeType": "Currency Conversion (April 2026 Update)",
+        "rate2026": "1.5% US / 2.0% Non-US on gross",
+        "condition": "Charged on gross order total when converting foreign buyer currency via Shopify Markets"
       }
     ],
     "tacticsList": [
       {
         "title": "When to Upgrade from Basic to Grow Plan",
-        "metricImpact": "Save Money at $22,000/mo GMV",
-        "description": "The 0.3% fee discount on Grow saves more than the $66/mo plan difference once monthly store volume exceeds $22,000."
+        "metricImpact": "Save Cash Above $33,000/mo GMV",
+        "description": "The 0.2% online card discount on Grow (2.9% to 2.7%) offsets the $66/mo plan gap above $33,000/mo monthly GMV ($25,000/mo on annual billing)."
       },
       {
         "title": "Activate Shop Pay for 1-Tap Checkout",
@@ -1265,42 +1275,42 @@ export const ALL_ROUTES = [
       },
       {
         "title": "Always Use Native Shopify Payments",
-        "metricImpact": "Eliminate 2.0% Penalty",
+        "metricImpact": "Eliminate 0.6%–2.0% Penalty",
         "description": "Using external merchant gateways without Shopify Payments triggers an extra 0.6%–2.0% surcharge on every order."
       }
     ],
     "faqs": [
       {
-        "question": "Does Shopify take a percentage of my sales?",
-        "answer": "If you use Shopify Payments, Shopify charges 0% platform transaction fees—you only pay standard credit card processing (2.9% + $0.30 on Basic). If you use an external gateway, Shopify adds a 2.0% penalty."
+        "question": "What are Shopify Payments US online card rates in 2026?",
+        "answer": "Shopify Payments US online card rates are 2.9% + $0.30 on Basic, 2.7% + $0.30 on Grow, 2.5% + $0.30 on Advanced, and 2.25% + $0.30 on Shopify Plus, with 0% third-party transaction fees."
       },
       {
-        "question": "At what sales volume should I upgrade to Shopify Grow?",
-        "answer": "Upgrade when your monthly sales exceed approximately $22,000. At that point, the 0.3% rate reduction (from 2.9% to 2.6%) saves more than the $66 monthly plan difference."
+        "question": "At what sales volume should I upgrade from Basic to Shopify Grow?",
+        "answer": "Upgrade when monthly sales exceed $33,000 on monthly billing ($25,000/mo on annual billing). At that point, the 0.2% processing savings (2.9% to 2.7%) beats the $66 monthly subscription difference ($50/mo annual)."
       },
       {
-        "question": "Are in-person POS transaction rates the same as online?",
-        "answer": "No. In-person card-present POS transactions are cheaper (typically 2.5% + $0.00 on Basic) because the risk of fraud is lower."
+        "question": "Are Shopify POS in-person rates lower than online checkout?",
+        "answer": "Yes. Card-present Shopify POS rates are 2.6% + $0.10 on Basic, 2.5% + $0.10 on Grow, 2.4% + $0.10 on Advanced, and 2.3% + $0.10 on Shopify Plus."
       },
       {
-        "question": "How does Shopify charge for international orders?",
-        "answer": "Shopify charges an additional 1.5% for international payment cards and 2.0% for currency conversion if selling in foreign currencies via Shopify Markets."
+        "question": "How does Shopify charge international cards and currency conversion?",
+        "answer": "Shopify Payments US adds +1.0% for internationally issued cards and 1.5% for US currency conversion (2.0% in UK/CA/EU/AU), calculated directly on the gross order amount since April 2026."
       },
       {
-        "question": "Does this calculator include monthly SaaS plan costs?",
-        "answer": "Yes. The calculator dynamically incorporates your selected Shopify subscription tier (Basic, Grow, Advanced, or Plus) both as an amortized unit cost per order and as a total monthly store overhead deduction in your net profit P&L."
+        "question": "Does this calculator include monthly SaaS plan and app costs?",
+        "answer": "Yes. It amortizes your selected Shopify subscription (US or International region, monthly or annual) and monthly app stack across order volume and prints full monthly net store profit."
       }
     ]
   },
   {
     "slug": "stripe-fee-calculator",
     "path": "/stripe-fee-calculator",
-    "title": "Stripe Fee Calculator • Reverse & Standard Payout Math",
-    "metaDescription": "Calculate Stripe merchant processing fees (2.9% + $0.30) and reverse fees to invoice clients exact amounts. Instant results with zero ads and no signup.",
-    "h1": "Stripe Processing Fee & Reverse Invoice Calculator — Free Online",
-    "subtitle": "Calculate Stripe merchant deductions (2.9% + $0.30) and determine exactly how much to invoice to receive your desired net payout. Fast, private, no signup.",
-    "targetKeyword": "Stripe Processing Fee Calculator",
-    "badge": "Standard Developer Pricing • Reverse Invoice Engine Built-In",
+    "title": "Stripe Fee Calculator 2026 • Cards, ACH & Reverse Math",
+    "metaDescription": "Calculate 2026 Stripe fees for cards (2.9%+$0.30), ACH (0.8%, $5 cap), Terminal, Billing (+0.7%), Tax (+0.5%), intl FX, and exact reverse client invoices.",
+    "h1": "Stripe Fee & Reverse Invoice Calculator (2026)",
+    "subtitle": "Audit 2026 Stripe card, ACH Direct Debit ($5 cap), Terminal, Link Instant Bank, Billing (+0.7%), Tax (+0.5%), and FX fees—or solve the exact reverse invoice total to hit your target bank deposit.",
+    "targetKeyword": "Stripe Fee Calculator",
+    "badge": "2026 US Stripe Schedule • Cards, ACH $5 Cap & Reverse Engine",
     "category": "platform",
     "platformKey": "stripe_us",
     "defaultInputs": {
@@ -1323,7 +1333,7 @@ export const ALL_ROUTES = [
       "sellingPrice": 100,
       "cogs": 0,
       "shipping": 0,
-      "platformFeeLabel": "Stripe US Standard (2.9% + $0.30)",
+      "platformFeeLabel": "Stripe US Online Cards (2.9% + $0.30)",
       "platformFeeAmount": 3.2,
       "adSpend": 0,
       "grossProfitBeforeAds": 96.8,
@@ -1332,81 +1342,105 @@ export const ALL_ROUTES = [
       "netMargin": 96.8,
       "narrativeSteps": [
         {
-          "step": "Step 1: Billed Invoice Amount",
-          "math": "$100.00 Customer Charge",
-          "explanation": "Gross invoice amount sent to client or software subscriber."
+          "step": "Step 1: Customer Checkout or Invoice Total",
+          "math": "$100.00 Domestic Online Card Charge",
+          "explanation": "Standard US Visa, Mastercard, Discover, or Amex checkout via Stripe."
         },
         {
-          "step": "Step 2: Percentage Fee Calculation",
-          "math": "$100.00 × 2.9% = $2.90",
-          "explanation": "Standard US domestic credit card variable rate."
+          "step": "Step 2: Base Card Processing (2.9% + $0.30)",
+          "math": "($100.00 × 2.9%) + $0.30 = $3.20 Fee",
+          "explanation": "Leaves $96.80 net bank deposit; cross-border FX + Billing + Tax stack to $6.60 + $0.30 ($6.90)."
         },
         {
-          "step": "Step 3: Fixed Fee Addition",
-          "math": "$2.90 + $0.30 = $3.20 Total Stripe Fee",
-          "explanation": "Fixed charge per successful card capture."
+          "step": "Step 3: Reverse Invoice Gross-Up ($1,000 Target)",
+          "math": "($1,000.00 + $0.30) ÷ (1 - 0.029) = $1,030.18",
+          "explanation": "Bill $1,030.18 on card to recover the $30.18 fee and land $1,000.00 exact net cash."
         },
         {
-          "step": "Step 4: Reverse Mode (To Receive $1,000 Net)",
-          "math": "($1,000 + $0.30) ÷ (1 - 0.029) = $1,030.18",
-          "explanation": "Invoice client $1,030.18 so you receive exactly $1,000.00 into your bank."
+          "step": "Step 4: B2B ACH Cap Check ($2,500 Invoice)",
+          "math": "min($5.00, $2,500 × 0.8%) = $5.00 vs $74.97 Card Reverse",
+          "explanation": "Routing a $2,500 invoice via ACH Direct Debit caps fees at $5.00 once charges reach $625."
         }
       ]
     },
     "feeScheduleTable": [
       {
-        "feeType": "Standard Domestic Cards",
+        "feeType": "Online Domestic Cards (US)",
         "rate2026": "2.9% + $0.30",
-        "condition": "US Visa, Mastercard, Discover, Amex"
+        "condition": "Visa, Mastercard, Amex, Discover, Apple Pay & Google Pay"
       },
       {
-        "feeType": "International Cards",
-        "rate2026": "+1.5% surcharge (4.4% + $0.30)",
-        "condition": "Cards issued outside the United States"
+        "feeType": "Manually Keyed-In Cards",
+        "rate2026": "3.4% + $0.30",
+        "condition": "Includes +0.5% risk surcharge for MOTO / manual entry"
       },
       {
-        "feeType": "Currency Conversion",
-        "rate2026": "+1.0% surcharge",
-        "condition": "When customer pays in currency different from settlement"
+        "feeType": "Stripe Terminal (In-Person)",
+        "rate2026": "2.7% + $0.05",
+        "condition": "Card-present EMV chip / tap transactions on Terminal hardware"
       },
       {
         "feeType": "ACH Direct Debit",
         "rate2026": "0.8% ($5.00 cap)",
-        "condition": "High-ticket B2B bank account transfers"
+        "condition": "Fee caps at $5.00 above $625.00; standard ~4 business day settlement"
+      },
+      {
+        "feeType": "Link Instant Bank Payments",
+        "rate2026": "2.6% + $0.30",
+        "condition": "Instant bank-debit checkout confirmation with risk guarantee"
+      },
+      {
+        "feeType": "International Card & FX",
+        "rate2026": "+1.5% intl / +1.0% FX",
+        "condition": "Stacks to 5.4% + $0.30 on foreign cards requiring currency conversion"
+      },
+      {
+        "feeType": "Billing, Tax & Invoicing Add-Ons",
+        "rate2026": "+0.7% Billing / +0.5% Tax / 0.4%–0.5% Inv",
+        "condition": "Optional SaaS subscription billing, Tax Basic, and Stripe Invoicing modules; disputes $15.00"
       }
     ],
     "tacticsList": [
       {
-        "title": "Enable ACH Direct Debit for Invoices > $2,000",
-        "metricImpact": "Save $65+ Per Transaction",
-        "description": "ACH Direct Debit caps fees at $5.00 maximum regardless of invoice size, compared to $58+ on credit cards."
+        "title": "Switch Invoices Over $625 to ACH Direct Debit",
+        "metricImpact": "Save $69.97 on $2,500",
+        "description": "Stripe ACH Direct Debit charges 0.8% capped at $5.00—saving $69.97 compared to a $2,500 reverse card charge."
       },
       {
-        "title": "Pass Card Surcharges Responsibly via Reverse Mode",
-        "metricImpact": "Keep 100% Net Margin",
-        "description": "Use the reverse formula to gross up invoices for wholesale or freelance clients who prefer card payment."
+        "title": "Price Invoicing, Billing & Tax Into SaaS Margins",
+        "metricImpact": "Prevent 1.2% Silent Margin Leak",
+        "description": "Enabling Stripe Billing (+0.7%) plus Stripe Tax Basic (+0.5%) adds 1.2% on top of card fees and +2.5% on cross-border FX orders."
+      },
+      {
+        "title": "Audit Clearing-Date Tax Invoices & Refunds",
+        "metricImpact": "Zero Ledger Reconciliation Drift",
+        "description": "Stripe logs fees by clearing date per payment method and retains original processing fees on refunds."
       }
     ],
     "faqs": [
       {
-        "question": "What is Stripe's standard fee for US businesses?",
-        "answer": "Stripe charges 2.9% + $0.30 per successful credit card charge for standard US domestic transactions."
+        "question": "What are Stripe's standard US fees in 2026 across payment methods?",
+        "answer": "Stripe US charges 2.9% + $0.30 for online domestic cards, 3.4% + $0.30 for manually keyed cards, 2.7% + $0.05 for Terminal in-person sales, 0.8% capped at $5.00 for ACH Direct Debit, and 2.6% + $0.30 for Link Instant Bank Payments."
       },
       {
-        "question": "How does the Reverse Invoice formula work?",
-        "answer": "The formula is: Target Gross = (Target Net + Fixed Fee) ÷ (1 - Percentage Rate). To receive $1,000 net at 2.9% + $0.30, calculate ($1,000 + $0.30) ÷ 0.971 = $1,030.18."
+        "question": "When does Stripe ACH Direct Debit hit the $5.00 fee cap?",
+        "answer": "At 0.8%, the $5.00 cap triggers at $625.00 ($625 × 0.008 = $5.00). On a $2,500 B2B invoice, ACH costs $5.00 flat compared to $72.80 standard ($74.97 reverse-billed) on a US credit card."
       },
       {
-        "question": "Does Stripe refund fees when I issue a customer refund?",
-        "answer": "No. Since 2020, Stripe does not return the original transaction fee when a customer charge is refunded."
+        "question": "How much do Stripe Billing, Stripe Tax, and FX add to a SaaS charge?",
+        "answer": "An international card (+1.5%) requiring currency conversion (+1.0%) with Stripe Billing (+0.7%) and Stripe Tax Basic (+0.5%) adds 3.7% on top of 2.9% + $0.30—pushing the combined deduction to 6.6% + $0.30."
       },
       {
-        "question": "What is the fee for Stripe Billing and Subscriptions?",
-        "answer": "Stripe Billing adds 0.5% to 0.8% on recurring charges for automated invoicing, smart dunning retries, and customer portal management."
+        "question": "How does the Reverse Invoice formula work for cards vs ACH?",
+        "answer": "For cards, Gross = (Target Net + Fixed Fee) ÷ (1 − Total Rate). For ACH above $620 net ($625 gross), the fee is fixed at $5.00, so Gross simply equals Target Net + $5.00 (for example, $2,505.00 to net $2,500.00)."
       },
       {
-        "question": "Are international card fees added automatically?",
-        "answer": "Yes. Stripe automatically detects the issuing country of the card and adds a 1.5% international surcharge (+1% if currency conversion is needed)."
+        "question": "Does Stripe refund processing fees when a customer refunds or disputes?",
+        "answer": "No. Stripe keeps the original processing fee on refunded charges, and chargebacks trigger a $15.00 dispute fee (typically returned only if you submit evidence and win, depending on region)."
+      },
+      {
+        "question": "Why did Stripe's tax invoice and multi-currency fee logs change?",
+        "answer": "Stripe logs processing fees per clearing date as granular line items by payment method (rather than summary payout buckets) and records multi-currency settlement fees directly on individual payments."
       }
     ]
   },

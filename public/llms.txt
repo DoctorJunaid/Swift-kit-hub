@@ -1,38 +1,29 @@
-# SwiftKitHub — Enterprise-Grade Free E-Commerce Calculators, ROAS & Ad Profit Workbench
+# SwiftKitHub — 2026 E-Commerce Seller Fee, Import Tariff & Payout Ledger
 
-> SwiftKitHub (also known as Swift Kit Hub, SwiftKit Hub, Swift KitHub, or SwiftKit) provides transparent, 100% client-side financial intelligence, Break-Even ROAS optimization tools, 2026 marketplace fee calculators (US, UK, EU, Canada, Australia), and unit economics simulators for e-commerce founders, media buyers, and DTC performance marketers.
+> SwiftKitHub (https://swiftkithub.com) provides deterministic, 100% client-side financial calculators for e-commerce merchants, dropshippers, and indie SaaS founders. All unit-economics math, CSV payout parsing, and customs duty simulations execute locally in browser memory with zero server uploads.
 
-## Core Financial & Advertising Calculators
+## Core Platform & Gateway Fee Calculators
 
-- [ROAS Calculator](https://swiftkithub.com/roas-calculator): Calculate target return on ad spend, net profit, break-even thresholds, POAS (Profit on Ad Spend), and multi-tier ad spend scaling projections.
-- [Break-Even ROAS Calculator](https://swiftkithub.com/break-even-roas-calculator): Precision unit economics cockpit to identify your exact minimum ROAS floor, kill-point CPA, and automated stop-loss pause rules before spending on ads.
-- [Meta Ads Profit Calculator](https://swiftkithub.com/meta-ads-profit-calculator): Facebook & Instagram advertising profit simulator accounting for CPM, CTR, CVR, landed COGS, and 15%-25% view-through attribution overlap.
-- [Product Margin & Markup Calculator](https://swiftkithub.com/product-margin-calculator): Dual-mode margin and markup simulator covering cost-and-price, cost-and-margin, and cost-and-markup with wholesale tier tables and unit volume break-even.
-- [Dropshipping Profit Calculator](https://swiftkithub.com/dropshipping-profit-calculator): Net margin and supplier cost simulator factoring in landed shipping drag, dispute reserves, and ad CPA.
-- [CPM, CPC, CTR & ROAS Calculator](https://swiftkithub.com/cpm-cpc-ctr-calculator): Full-funnel interlocking paid ad metrics calculator connecting impressions, clicks, click-through rates, and acquisition costs.
+- [Shopify Plan & Fee Calculator](https://swiftkithub.com/shopify-fee-calculator): Compare 2026 US Shopify Payments online rates (Basic 2.9% + $0.30, Grow 2.7% + $0.30, Advanced 2.5% + $0.30, Plus 2.25% + $0.30), 3rd-party gateway surcharges (0.2%–2.0%), +1.0% international cards, gross currency conversion (1.5% US / 2.0% non-US), and $33k/mo upgrade break-even GMV.
+- [Stripe Fee & Reverse Invoice Calculator](https://swiftkithub.com/stripe-fee-calculator): Calculate 2026 US Stripe fees across Online Cards (2.9% + $0.30), Manual Keyed-In (3.4% + $0.30), Terminal (2.7% + $0.05), ACH Direct Debit (0.8%, $5.00 cap), Link Instant Bank (2.6% + $0.30), Billing (+0.7%), Tax (+0.5%), cross-border FX, and exact reverse invoicing.
+- [PayPal Commercial Fee Calculator](https://swiftkithub.com/paypal-fee-calculator): Models 2026 US PayPal Checkout / Venmo (3.49% + $0.49), Standard Cards (2.99% + $0.49), Advanced Cards (2.59% + $0.49), Pay Later (4.99% + $0.49), QR (2.29% + $0.09), Micropayments (4.99% + $0.09), Pay with Crypto (0.99% promo), and piecewise instant-transfer reverse invoicing.
+- [Stripe vs Lemon Squeezy vs Polar MoR](https://swiftkithub.com/stripe-vs-lemon-squeezy-vs-polar-mor): Compare Stripe Direct, Stripe Managed Payments (1.5% promo / 3.5% standard), Polar.sh tiers (Starter/Pro/Growth/Scale), Gumroad Direct, and the March 31, 2027 Lemon Squeezy sunset.
+- [Etsy Seller Fee Calculator](https://swiftkithub.com/etsy-fee-calculator): $0.20 listing auto-renew, 6.5% item + shipping transaction cut, regional Etsy Payments & Regulatory Operating Fees, $100-capped Offsite Ads (12%/15%), and reverse pricing.
+- [TikTok Shop US Fee Calculator](https://swiftkithub.com/tiktok-shop-fee-calculator-us): US referral tiers, Fulfillment by TikTok (FBT) logistics, and creator affiliate profit modeling.
+- [TikTok Shop UK Fees & VAT Calculator](https://swiftkithub.com/tiktok-shop-fee-calculator-uk): UK 9% standard / 5% electronics commission tiers and 20% VAT-inclusive net margin isolation.
+- [Amazon FBA Low-Inventory & Fuel Fee Calculator](https://swiftkithub.com/amazon-fba-low-inventory-fee-calculator): Models Jan 1, 2026 US prep end, Jan 15 per-FNSKU & bulky low-inventory penalties (<28d supply), Apr 17 3.5% fuel surcharge, Q4 peak fulfillment fees, and inbound placement splits.
 
-## Marketplace & Payment Gateway Fee Simulators
+## Customs Tariffs, Unit Margin & Payout Audit Tools
 
-- [Compare Platform Fees](https://swiftkithub.com/compare-platform-fees): Direct head-to-head fee comparison across TikTok Shop US, Etsy, Shopify Payments, Stripe, Lemon Squeezy, and PayPal.
-- [TikTok Shop US Fee & Profit Calculator](https://swiftkithub.com/tiktok-shop-fee-calculator-us): Models the official 8% referral fee, creator affiliate commissions, and fulfillment subsidies.
-- [TikTok Shop UK Commission Calculator](https://swiftkithub.com/tiktok-shop-fee-calculator-uk): UK seller take-rates, referral commissions, and VAT drag.
-- [TikTok Affiliate Profit Calculator](https://swiftkithub.com/tiktok-affiliate-profit-calculator): Creator affiliate net commission and seller margin tool.
-- [Shopify Payments & Profit Calculator](https://swiftkithub.com/shopify-fee-calculator): Basic, Shopify, and Advanced plan credit card rates (2.9% + $0.30 to 2.4% + $0.30) and third-party transaction fee modeling.
-- [Etsy Seller Fee Calculator](https://swiftkithub.com/etsy-fee-calculator): Listing fee ($0.20), transaction fee (6.5%), payment processing (3% + $0.25), regulatory fees, and 15% offsite ads.
-- [Stripe Fee & Reverse Invoice Calculator](https://swiftkithub.com/stripe-fee-calculator): Standard 2.9% + $0.30 fee calculations with forward fee deductions and reverse invoicing gross-up formulas.
-- [Lemon Squeezy vs Gumroad Calculator](https://swiftkithub.com/lemon-squeezy-vs-gumroad-calculator): Merchant of Record (MoR) fee comparison for digital product creators.
-- [PayPal Fee & Reverse Net Calculator](https://swiftkithub.com/paypal-fee-calculator): Commercial standard 3.49% + $0.49 and international transaction charges.
+- [US CBP De Minimis ($800) Suspension Calculator](https://swiftkithub.com/us-cbp-de-minimis-800-suspension-calculator): Landed unit duty and margin simulator covering Section 321 suspension, HTS + Section 301 tariffs, and CBP entry fees.
+- [EU €3 Parcel Duty + €2 Handling & IOSS Calculator](https://swiftkithub.com/eu-3-euro-low-value-parcel-duty-ioss): Models Reg. (EU) 2026/382 €3 flat customs duty per tariff line (<= €150), Reg. (EU) 2026/2152 €2 non-refundable Union Handling Fee per declaration line, and IOSS vs DDU import VAT.
+- [Product Margin & Markup Calculator](https://swiftkithub.com/product-margin-calculator): Forward margin, target-margin retail price, wholesale markup multipliers, and overhead unit break-even.
+- [Break-Even ROAS Calculator](https://swiftkithub.com/break-even-roas-calculator): Exact contribution-margin break-even ROAS floor, kill-point CPA, and ad stop-loss modeling.
+- [Payout Statement CSV Auditor](https://swiftkithub.com/payout-statement-auditor): Reconcile Shopify, Etsy, TikTok, and Stripe payout CSV exports locally in browser memory.
 
-## Reference Guides & Educational Documentation
+## Trust & Verification
 
-- [E-Commerce Accounting & Formulas Guide](https://swiftkithub.com/ecommerce-formulas-guide): Complete mathematical handbook covering Break-Even ROAS, POAS, MER, Contribution Margin, Kill-Point CPA, and inventory turnover formulas.
-- [All Tools Directory](https://swiftkithub.com/tools): Complete catalog of all 10 specialized tool suites.
-- [About SwiftKitHub](https://swiftkithub.com/about): Mission, client-side zero-telemetry architecture, and computational philosophy.
-- [Privacy Policy](https://swiftkithub.com/privacy-policy): Client-side execution model ensuring sensitive financial inputs never leave the user's browser.
-- [Terms of Service](https://swiftkithub.com/terms-of-service): Usage guidelines and informational financial disclaimer.
-
-## Technical & Architectural Principles
-
-- **Zero-Telemetry Security**: 100% of mathematical computation executes in-browser via JavaScript/Wasm. Financial metrics, profit figures, and product costs are never transmitted to external cloud servers.
-- **Accurate Fee Modeling**: Fee schedules ground to official published 2026 platform take-rates.
-- **Stateless URL Permalinks**: Scenarios are serialized into client-side query parameters for encrypted peer sharing without database storage.
+- [About SwiftKitHub](https://swiftkithub.com/about)
+- [Privacy Policy](https://swiftkithub.com/privacy-policy)
+- [Terms of Service](https://swiftkithub.com/terms-of-service)
+- [Contact](https://swiftkithub.com/contact)

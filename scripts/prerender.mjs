@@ -3598,15 +3598,15 @@ function generateEtsyFeeStaticContent(route, allRoutes) {
 }
 
 function generateShopifyFeeStaticContent(route, allRoutes) {
-  const relatedSlugs = [
-    'payout-statement-auditor',
-    'stripe-fee-calculator',
-    'paypal-fee-calculator',
-    'etsy-fee-calculator',
-    'us-cbp-de-minimis-800-suspension-calculator',
-    'break-even-roas-calculator',
+  const sourceRecord = OFFICIAL_SOURCES[route.slug];
+  const shopifyCompanions = [
+    { path: '/payout-statement-auditor', label: 'Shopify Payout CSV Auditor', note: 'Reconcile Shopify Payments deposits and refund holds offline in browser RAM.' },
+    { path: '/stripe-fee-calculator', label: 'Stripe Fee & ACH Comparison', note: 'Benchmark external Stripe processing against native Shopify Payments tiers.' },
+    { path: '/paypal-fee-calculator', label: 'PayPal Checkout & Crypto Math', note: 'Audit PayPal Express 3.49% + $0.49 checkout drag alongside Shopify 3P fees.' },
+    { path: '/etsy-fee-calculator', label: 'Etsy vs DTC Storefront Fees', note: 'Compare Etsy 6.5% + Offsite Ads cuts against direct Shopify brand retention.' },
+    { path: '/us-cbp-de-minimis-800-suspension-calculator', label: 'US CBP Landed Duty & Tariffs', note: 'Factor HTS + Section 301 customs duties into Shopify COGS before pricing SKUs.' },
+    { path: '/break-even-roas-calculator', label: 'Shopify Break-Even ROAS Floor', note: 'Convert Shopify net unit margin into maximum Meta and Google Ads CPA limits.' },
   ];
-  const siblingRoutes = (allRoutes || []).filter((r) => relatedSlugs.includes(r.slug));
 
   return `
     <div class="min-h-screen flex flex-col bg-[#F7F5FC] text-[#110E1B]">
@@ -3617,7 +3617,7 @@ function generateShopifyFeeStaticContent(route, allRoutes) {
           <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#86829A]">
             <a href="/" class="hover:text-[#110E1B] transition-colors">Home</a>
             <span aria-hidden="true">/</span>
-            <a href="/" class="hover:text-[#110E1B] transition-colors">Seller Calculators</a>
+            <a href="/#calculators" class="hover:text-[#110E1B] transition-colors">Seller Calculators</a>
             <span aria-hidden="true">/</span>
             <span class="text-[#110E1B] font-medium">Shopify Fee Calculator</span>
           </nav>
@@ -3626,7 +3626,7 @@ function generateShopifyFeeStaticContent(route, allRoutes) {
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8">
           <div class="max-w-4xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#6929EC]/20 text-[#6929EC] text-xs font-semibold tracking-wide uppercase mb-3">
-              2026 Shopify Pricing • Plan Upgrade Break-Even &amp; Gateway Audit
+              Verified Dec 7, 2026 • 2.9% / 2.7% / 2.5% Card Rates &amp; Gross FX
             </div>
             <h1 class="text-3xl sm:text-4xl font-display font-medium tracking-tight text-[#110E1B]">
               ${route.h1}
@@ -3642,31 +3642,31 @@ function generateShopifyFeeStaticContent(route, allRoutes) {
             <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#110E1B]/[0.06]">
               <div>
                 <h2 class="text-lg font-display font-medium text-[#110E1B]">Shopify Plan &amp; Unit Economics Workbench</h2>
-                <p class="text-sm text-[#5E5B70]">Compare Basic, Grow, Advanced, and Shopify Plus, toggle annual (-25%) billing, test 3rd-party gateway surcharges, and audit true net profits.</p>
+                <p class="text-sm text-[#5E5B70]">Compare Basic, Grow, Advanced, and Shopify Plus across US or international billing, toggle annual (-25%) cycles, model 3rd-party penalties, and solve upgrade break-even GMV.</p>
               </div>
               <div class="flex flex-wrap gap-2 text-xs font-medium text-[#5E5B70]">
                 <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Basic: 2.9% + $0.30</span>
-                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Grow: 2.6% + $0.30</span>
-                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Advanced: 2.4% + $0.30</span>
-                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Plus: ~2.15% + $0.30</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Grow: 2.7% + $0.30</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Advanced: 2.5% + $0.30</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Plus: 2.25% + $0.30</span>
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
               <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#6929EC]/20">
                 <div class="text-xs font-semibold uppercase tracking-wide text-[#6929EC]">Sample DTC Order ($65 Basic Plan)</div>
-                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">$21.84</div>
-                <div class="mt-1 text-xs text-[#5E5B70]">Pre-SaaS unit profit after $2.18 processing, $18 COGS, $6 label, $0.98 refund drag, and $16 CPA</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">$21.64 Net</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">$21.84 pre-SaaS ($2.18 card fee, $18 COGS, $6 label, $0.98 refund, $16 CPA) minus $0.20/order Basic SaaS</div>
               </div>
               <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">
                 <div class="text-xs font-semibold uppercase tracking-wide text-[#5E5B70]">Basic &rarr; Grow Break-Even</div>
-                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">$22,000/mo</div>
-                <div class="mt-1 text-xs text-[#5E5B70]">0.30% card savings offsets the $66/mo plan gap ($16,667/mo on annual billing)</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">$33,000/mo</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">0.20% card spread (2.9% &rarr; 2.7%) offsets $66/mo plan gap ($25,000/mo on annual billing)</div>
               </div>
               <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">
-                <div class="text-xs font-semibold uppercase tracking-wide text-[#5E5B70]">3rd-Party Gateway Penalty</div>
-                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">0.6% &ndash; 2.0%</div>
-                <div class="mt-1 text-xs text-[#5E5B70]">Extra Shopify surcharge added on every order using an external card gateway</div>
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#5E5B70]">Cross-Border &amp; 3P Stack</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">+1.0% / 1.5% FX</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">US stores pay +1.0% intl card &amp; 1.5% gross FX (2.0% non-US), plus 0.6%&ndash;2.0% if external gateway</div>
               </div>
             </div>
           </div>
@@ -3674,18 +3674,18 @@ function generateShopifyFeeStaticContent(route, allRoutes) {
 
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10">
           <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
-            <h2 class="text-2xl font-display font-medium text-[#110E1B]">2026 Shopify Plan Fees &amp; Processing Schedule</h2>
+            <h2 class="text-2xl font-display font-medium text-[#110E1B]">2026 Shopify Plan Fees &amp; US Processing Schedule</h2>
             <p class="mt-2 text-sm text-[#5E5B70]">
-              Shopify charges zero platform transaction fees when you use native Shopify Payments&mdash;you only pay card processing plus your monthly or annual subscription. Using an external payment gateway triggers an additional 0.2% to 2.0% third-party transaction fee on top of your processor&apos;s rate.
+              Using native Shopify Payments eliminates Shopify&apos;s third-party transaction surcharge (0.2%&ndash;2.0%). Online US card rates step down from 2.9% on Basic to 2.7% on Grow, 2.5% on Advanced, and 2.25% on Plus; in-person Shopify POS hardware transactions drop further to 2.6%&ndash;2.3% + $0.10.
             </p>
             <div class="mt-5 overflow-x-auto">
               <table class="w-full text-left border-collapse text-sm">
                 <thead>
                   <tr class="border-b border-[#110E1B]/[0.08] text-xs uppercase tracking-wider text-[#86829A]">
                     <th class="py-3 pr-4 font-semibold">Shopify Plan</th>
-                    <th class="py-3 pr-4 font-semibold">Monthly Billing</th>
-                    <th class="py-3 pr-4 font-semibold">Annual Billing (-25%)</th>
+                    <th class="py-3 pr-4 font-semibold">US Monthly / Annual</th>
                     <th class="py-3 pr-4 font-semibold">Online Card Rate</th>
+                    <th class="py-3 pr-4 font-semibold">POS In-Person</th>
                     <th class="py-3 pr-4 font-semibold">3rd-Party Penalty</th>
                     <th class="py-3 font-semibold">Upgrade Break-Even GMV</th>
                   </tr>
@@ -3693,35 +3693,35 @@ function generateShopifyFeeStaticContent(route, allRoutes) {
                 <tbody class="divide-y divide-[#110E1B]/[0.04] text-[#5E5B70]">
                   <tr>
                     <td class="py-3 pr-4 font-semibold text-[#110E1B]">Basic</td>
-                    <td class="py-3 pr-4 tabular-nums">$39/mo</td>
-                    <td class="py-3 pr-4 tabular-nums">$29/mo</td>
+                    <td class="py-3 pr-4 tabular-nums">$39/mo ($29 yr)</td>
                     <td class="py-3 pr-4 tabular-nums">2.9% + $0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">2.6% + $0.10</td>
                     <td class="py-3 pr-4 tabular-nums">2.0%</td>
                     <td class="py-3">Starting baseline</td>
                   </tr>
                   <tr>
                     <td class="py-3 pr-4 font-semibold text-[#110E1B]">Grow (Shopify)</td>
-                    <td class="py-3 pr-4 tabular-nums">$105/mo</td>
-                    <td class="py-3 pr-4 tabular-nums">$79/mo</td>
-                    <td class="py-3 pr-4 tabular-nums">2.6% + $0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">$105/mo ($79 yr)</td>
+                    <td class="py-3 pr-4 tabular-nums">2.7% + $0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">2.5% + $0.10</td>
                     <td class="py-3 pr-4 tabular-nums">1.0%</td>
-                    <td class="py-3 tabular-nums">$22,000/mo ($6,600/mo if 3rd-party)</td>
+                    <td class="py-3 tabular-nums">$33,000/mo ($25k yr; $6,600 3P)</td>
                   </tr>
                   <tr>
                     <td class="py-3 pr-4 font-semibold text-[#110E1B]">Advanced</td>
-                    <td class="py-3 pr-4 tabular-nums">$399/mo</td>
-                    <td class="py-3 pr-4 tabular-nums">$299/mo</td>
-                    <td class="py-3 pr-4 tabular-nums">2.4% + $0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">$399/mo ($299 yr)</td>
+                    <td class="py-3 pr-4 tabular-nums">2.5% + $0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">2.4% + $0.10</td>
                     <td class="py-3 pr-4 tabular-nums">0.6%</td>
-                    <td class="py-3 tabular-nums">$147,000/mo ($73,500/mo if 3rd-party)</td>
+                    <td class="py-3 tabular-nums">$147,000/mo ($110k yr; $73.5k 3P)</td>
                   </tr>
                   <tr>
                     <td class="py-3 pr-4 font-semibold text-[#110E1B]">Shopify Plus</td>
                     <td class="py-3 pr-4 tabular-nums">$2,300/mo</td>
-                    <td class="py-3 pr-4 tabular-nums">$2,300/mo</td>
-                    <td class="py-3 pr-4 tabular-nums">~2.15% + $0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">2.25% + $0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">2.3% + $0.10</td>
                     <td class="py-3 pr-4 tabular-nums">0.2%</td>
-                    <td class="py-3 tabular-nums">$760,400/mo</td>
+                    <td class="py-3 tabular-nums">$760,400/mo ($800.4k vs annual)</td>
                   </tr>
                 </tbody>
               </table>
@@ -3730,57 +3730,290 @@ function generateShopifyFeeStaticContent(route, allRoutes) {
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
-              <h2 class="text-xl font-display font-medium text-[#110E1B]">Worked DTC Store Example ($65 Order on Basic)</h2>
+              <h2 class="text-xl font-display font-medium text-[#110E1B]">Worked US DTC &amp; Cross-Border Order Audits</h2>
               <p class="mt-2 text-sm text-[#5E5B70]">
-                Suppose a US Shopify Basic store sells an apparel item for $65.00 with free shipping, $18.00 landed COGS, $6.00 shipping label cost, 1.5% refund drag ($0.98), and $16.00 blended Meta/Google CPA.
+                1) Domestic US Basic ($65 apparel, $18 COGS, $6 shipping, 1.5% refund drag, $16 CPA, 200 orders/mo):
               </p>
               <ul class="mt-4 space-y-2 text-sm text-[#5E5B70]">
-                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>Gross Order Total</span><strong class="tabular-nums text-[#110E1B]">$65.00</strong></li>
-                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>Shopify Payments Basic (2.9% + $0.30)</span><strong class="tabular-nums text-rose-600">-$2.19</strong></li>
-                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>Third-Party Gateway Surcharge (Shopify Payments)</span><strong class="tabular-nums text-[#110E1B]">$0.00</strong></li>
-                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>Product COGS + Shipping Label ($18.00 + $6.00)</span><strong class="tabular-nums text-[#110E1B]">-$24.00</strong></li>
-                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>Refund / Return Drag (1.5% of $65.00)</span><strong class="tabular-nums text-[#110E1B]">-$0.98</strong></li>
-                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>Blended Ad Spend (CPA)</span><strong class="tabular-nums text-[#110E1B]">-$16.00</strong></li>
-                <li class="flex justify-between pt-1 text-[#059669] font-bold"><span>Pre-SaaS Unit Profit (Break-Even ROAS: 1.72x)</span><strong class="tabular-nums">$21.83 (33.58%)</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>Gross Order Checkout</span><strong class="tabular-nums text-[#110E1B]">$65.00</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>Shopify Payments Basic (2.9% + $0.30)</span><strong class="tabular-nums text-rose-600">-$2.18</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>COGS + Shipping + 1.5% Refund Reserve</span><strong class="tabular-nums text-[#110E1B]">-$24.98</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>Pre-Ad Profit ($37.84) minus $16.00 CPA</span><strong class="tabular-nums text-[#110E1B]">$21.84</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>Amortized Basic SaaS ($39 ÷ 200 orders)</span><strong class="tabular-nums text-[#110E1B]">-$0.20</strong></li>
+                <li class="flex justify-between pt-1 text-[#059669] font-bold"><span>True Net Profit (Break-Even ROAS: 1.72x)</span><strong class="tabular-nums">$21.64 (33.29%)</strong></li>
               </ul>
+              <p class="mt-4 pt-3 border-t border-[#110E1B]/[0.06] text-xs text-[#5E5B70]">
+                <strong class="text-[#110E1B]">International $100 Order (US Store):</strong> $3.20 base card + $1.00 intl card (+1.0%) + $1.50 gross currency conversion (1.5%) = <strong class="text-[#110E1B]">$5.70</strong> native Shopify Payments fee vs <strong class="text-rose-600">$7.70</strong> if using an external gateway (+2.0% Basic penalty).
+              </p>
             </div>
 
             <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)] space-y-4">
-              <h2 class="text-xl font-display font-medium text-[#110E1B]">Key Shopify Margin Levers Modeled</h2>
+              <h2 class="text-xl font-display font-medium text-[#110E1B]">2026 Shopify Fee Mechanics Built Into This Engine</h2>
               <div>
-                <h3 class="font-semibold text-[#110E1B] text-sm">1. Exact Plan Upgrade Break-Even GMV</h3>
-                <p class="text-sm text-[#5E5B70] mt-1">Upgrading from Basic ($39/mo, 2.9%) to Grow ($105/mo, 2.6%) costs $66/mo more in subscription but saves 0.30% per order. Once monthly GMV passes $22,000 ($16,667 on annual billing), Grow saves net cash every month.</p>
+                <h3 class="font-semibold text-[#110E1B] text-sm">1. Exact $33,000/mo Basic &rarr; Grow Crossover</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Because Grow drops US online processing by 0.20% (2.9% to 2.7%) while raising monthly billing by $66 ($39 to $105), upgrading only saves money above $33,000/mo GMV ($25,000/mo on annual billing). Stores below that volume lose net cash by upgrading prematurely.</p>
               </div>
               <div>
-                <h3 class="font-semibold text-[#110E1B] text-sm">2. Eliminating the 2.0% Third-Party Penalty</h3>
-                <p class="text-sm text-[#5E5B70] mt-1">Stores running Stripe or external gateways on Shopify Basic pay 2.9% + $0.30 to the processor PLUS an extra 2.0% penalty to Shopify&mdash;nearly 5% total per order. Switching to Shopify Payments or upgrading to Grow (1.0% penalty) recovers immediate margin.</p>
+                <h3 class="font-semibold text-[#110E1B] text-sm">2. April 2026 Gross Currency Conversion Basis</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Shopify Markets calculates currency conversion directly on gross checkout revenue (1.5% for US merchants, 2.0% for UK/CA/EU/AU stores) instead of post-fee net amounts—paired with +1.0% for foreign-issued cards.</p>
               </div>
               <div>
-                <h3 class="font-semibold text-[#110E1B] text-sm">3. Cross-Border Card &amp; FX Surcharges</h3>
-                <p class="text-sm text-[#5E5B70] mt-1">International credit cards add +1.5% and Shopify Markets currency conversion adds +2.0%, pushing total Basic processing to 6.4% + $0.30 unless priced into international shipping or retail tiers.</p>
+                <h3 class="font-semibold text-[#110E1B] text-sm">3. Third-Party Gateway Penalty Avoidance</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Running an external card processor on Basic adds an extra 2.0% Shopify penalty ($6,600/mo break-even to Grow&apos;s 1.0% penalty). Enabling Shopify Payments waives that surcharge completely.</p>
               </div>
             </div>
           </div>
 
+          ${sourceRecord ? `
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-7 shadow-[0_2px_8px_rgba(17,14,27,0.03)] flex flex-wrap items-center justify-between gap-3 text-xs text-[#5E5B70]">
+            <div>
+              <strong class="text-[#110E1B]">Primary Verification Source:</strong>
+              <a href="${sourceRecord.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline text-[#110E1B] hover:text-[#6929EC] font-medium ml-1">${sourceRecord.sourceName}</a>
+              <span class="block mt-1">${sourceRecord.changeNote}</span>
+            </div>
+            <span class="font-mono text-[11px] font-semibold text-[#6929EC] bg-[#F5F2FD] px-3 py-1 rounded-full">Verified ${sourceRecord.verifiedDate}</span>
+          </div>` : ''}
+
           <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
             <h2 class="text-2xl font-display font-medium text-[#110E1B]">Frequently Asked Questions About 2026 Shopify Fees</h2>
             <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${route.faqs.map(faq => `
+                <div>
+                  <h3 class="font-semibold text-[#110E1B]">${faq.question}</h3>
+                  <p class="mt-1 text-sm text-[#5E5B70]">${faq.answer}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-lg font-display font-medium text-[#110E1B]">Related Storefront &amp; Margin Calculators</h2>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${shopifyCompanions.map(item => `
+                <a href="${item.path}" class="block p-4 rounded-xl border border-[#EAE7F5] hover:border-[#6929EC]/40 hover:bg-[#F7F5FC] transition-colors">
+                  <div class="font-semibold text-[#110E1B] text-sm">${item.label}</div>
+                  <div class="mt-1 text-xs text-[#5E5B70]">${item.note}</div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
+function generateStripeFeeStaticContent(route, allRoutes) {
+  const sourceRecord = OFFICIAL_SOURCES[route.slug];
+  const stripeCompanions = [
+    { path: '/stripe-vs-lemon-squeezy-vs-polar-mor', label: 'Stripe Direct vs Managed Payments vs Polar', note: 'Compare Stripe + Stripe Tax against Merchant of Record pricing across SaaS MRR.' },
+    { path: '/paypal-fee-calculator', label: 'PayPal 3.49% & Crypto 0.99% Calculator', note: 'Measure Stripe 2.9%+$0.30 savings against PayPal Checkout and BNPL rails.' },
+    { path: '/shopify-fee-calculator', label: 'Shopify Payments vs External Stripe', note: 'Check Shopify 0.6%–2.0% penalty costs before connecting external Stripe.' },
+    { path: '/payout-statement-auditor', label: 'Stripe Clearing-Date CSV Auditor', note: 'Reconcile Stripe Balance Summary and granular Fee CSV reports locally.' },
+    { path: '/product-margin-calculator', label: 'SKU & SaaS Pricing Margin Solver', note: 'Bake Stripe card, billing, and FX cuts into target net retail pricing.' },
+    { path: '/break-even-roas-calculator', label: 'Ad ROAS Floor After Processing', note: 'Calculate stop-loss ROAS and allowable CPA net of payment fees.' },
+  ];
+
+  return `
+    <div class="min-h-screen flex flex-col bg-[#F7F5FC] text-[#110E1B]">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="flex-1 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#86829A]">
+            <a href="/" class="hover:text-[#110E1B] transition-colors">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/#calculators" class="hover:text-[#110E1B] transition-colors">Seller Calculators</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-[#110E1B] font-medium">Stripe Fee Calculator</span>
+          </nav>
+        </div>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8">
+          <div class="max-w-4xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#6929EC]/20 text-[#6929EC] text-xs font-semibold tracking-wide uppercase mb-3">
+              Verified Dec 7, 2026 • Cards, ACH $5 Cap, Billing/Tax &amp; Reverse Math
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-display font-medium tracking-tight text-[#110E1B]">
+              ${route.h1}
+            </h1>
+            <p class="mt-3 text-base sm:text-lg text-[#5E5B70] leading-relaxed">
+              ${route.subtitle}
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] shadow-[0_2px_8px_rgba(17,14,27,0.03)] p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#110E1B]/[0.06]">
               <div>
-                <h3 class="font-semibold text-[#110E1B]">Does Shopify charge a transaction fee if I use Shopify Payments?</h3>
-                <p class="mt-1 text-sm text-[#5E5B70]">No. Shopify waives its 0.6%&ndash;2.0% platform transaction fee when you use Shopify Payments&mdash;you only pay the plan&apos;s credit card processing rate (2.9% + $0.30 on Basic, 2.6% on Grow, 2.4% on Advanced).</p>
+                <h2 class="text-lg font-display font-medium text-[#110E1B]">2026 Stripe US Payment Rail &amp; Reverse Invoice Benchmarks</h2>
+                <p class="text-sm text-[#5E5B70]">Switch across Online Cards, ACH Direct Debit ($5.00 cap), Terminal, Manual Keyed-In, and Link Instant Bank plus Billing (+0.7%) and Tax (+0.5%).</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-medium text-[#5E5B70]">
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Online: 2.9% + $0.30</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">ACH: 0.8% ($5 Cap)</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Terminal: 2.7% + $0.05</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Billing/Tax: +1.2%</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#6929EC]/20">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#6929EC]">US Online Card ($100.00 Charge)</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">$96.80 Net</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">$3.20 fee (3.20% cut) at 2.9% + $0.30; reverse billing $1,030.18 lands $1,000.00 exact</div>
+              </div>
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#5E5B70]">B2B $2,500: Card vs ACH Cap</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">Save $69.97</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">Reverse Card requires $2,574.97 ($74.97 fee) vs $2,505.00 on 0.8% ACH ($5.00 max cap)</div>
+              </div>
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#5E5B70]">Cross-Border SaaS Stack ($100)</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">$6.92 Fee</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">2.9% Card + 1.5% Intl + 1.0% FX + 0.7% Billing + 0.5% Tax + $0.30 + $0.02 Radar</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10">
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-2xl font-display font-medium text-[#110E1B]">2026 Stripe US Merchant Pricing Matrix</h2>
+            <p class="mt-2 text-sm text-[#5E5B70]">
+              Stripe layers base acquiring rail pricing with cross-border currency fees and modular SaaS add-ons. Every option below updates live in the interactive panel and reverse invoice solver above.
+            </p>
+            <div class="mt-5 overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-[#110E1B]/[0.08] text-xs uppercase tracking-wider text-[#86829A]">
+                    <th class="py-3 pr-4 font-semibold">Stripe Rail / Add-On</th>
+                    <th class="py-3 pr-4 font-semibold">2026 US Rate</th>
+                    <th class="py-3 pr-4 font-semibold">$100 Net Deposit</th>
+                    <th class="py-3 font-semibold">Settlement &amp; Scope Rules</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#110E1B]/[0.04] text-[#5E5B70]">
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Online Cards &amp; Wallets</td>
+                    <td class="py-3 pr-4 tabular-nums">2.9% + $0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">$96.80</td>
+                    <td class="py-3">Domestic US Visa, Mastercard, Amex, Discover, Apple Pay</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Manually Keyed-In Cards</td>
+                    <td class="py-3 pr-4 tabular-nums">3.4% + $0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">$96.30</td>
+                    <td class="py-3">Includes +0.50% card-not-present manual entry risk surcharge</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Stripe Terminal (In-Person)</td>
+                    <td class="py-3 pr-4 tabular-nums">2.7% + $0.05</td>
+                    <td class="py-3 pr-4 tabular-nums">$97.25</td>
+                    <td class="py-3">Card-present EMV chip and contactless tap hardware</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#059669]">ACH Direct Debit</td>
+                    <td class="py-3 pr-4 tabular-nums font-semibold text-[#059669]">0.8% ($5.00 cap)</td>
+                    <td class="py-3 pr-4 tabular-nums font-semibold text-[#059669]">$99.20 ($2,495/$2.5k)</td>
+                    <td class="py-3">Caps at $5.00 once invoice reaches $625 (~4 business day clearing)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Link Instant Bank Payments</td>
+                    <td class="py-3 pr-4 tabular-nums">2.6% + $0.30</td>
+                    <td class="py-3 pr-4 tabular-nums">$97.10</td>
+                    <td class="py-3">Instant bank confirmation with built-in payment guarantee</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">International Card + FX</td>
+                    <td class="py-3 pr-4 tabular-nums">+1.5% Intl / +1.0% FX</td>
+                    <td class="py-3 pr-4 tabular-nums">$94.30 (stacked)</td>
+                    <td class="py-3">Foreign card surcharge + non-settlement currency conversion</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Billing, Tax &amp; Invoicing</td>
+                    <td class="py-3 pr-4 tabular-nums">+0.7% / +0.5% / 0.4%&ndash;0.5%</td>
+                    <td class="py-3 pr-4 tabular-nums">$95.60 (Card+Bill+Tax)</td>
+                    <td class="py-3">Recurring subscriptions, Tax Basic, and Starter/Plus Invoicing</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Instant Payout &amp; Disputes</td>
+                    <td class="py-3 pr-4 tabular-nums">1.5% ($0.50 min) / $15.00</td>
+                    <td class="py-3 pr-4 tabular-nums">$95.35 (w/ Instant)</td>
+                    <td class="py-3">&lt;30-min debit payout; $15.00 dispute fee; Radar Teams +$0.02</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+              <h2 class="text-xl font-display font-medium text-[#110E1B]">Worked Examples: Cross-Border SaaS &amp; B2B Reverse Invoices</h2>
+              <p class="mt-2 text-sm text-[#5E5B70]">
+                Exact calculations matching our unit-tested Stripe math suite across cards, SaaS add-ons, and capped ACH transfers:
+              </p>
+              <ul class="mt-4 space-y-2 text-sm text-[#5E5B70]">
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>$100.00 Domestic Online Card</span><strong class="tabular-nums text-[#110E1B]">-$3.20 fee &rarr; $96.80 net</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>$60.00 Stripe Terminal (2.7% + $0.05)</span><strong class="tabular-nums text-[#110E1B]">-$1.67 fee &rarr; $58.33 net</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>$100.00 Global SaaS (+Intl+FX+Bill+Tax+Radar)</span><strong class="tabular-nums text-rose-600">-$6.92 fee &rarr; $93.08 net</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>$1,000.00 Reverse Invoice (Online Card)</span><strong class="tabular-nums text-[#110E1B]">Bill $1,030.18 &rarr; -$30.18 fee</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>$2,500.00 Reverse Invoice (Online Card)</span><strong class="tabular-nums text-[#110E1B]">Bill $2,574.97 &rarr; -$74.97 fee</strong></li>
+                <li class="flex justify-between pt-1 text-[#059669] font-bold"><span>$2,500.00 Reverse Invoice (ACH $5.00 Cap)</span><strong class="tabular-nums">Bill $2,505.00 (Save $69.97)</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)] space-y-4">
+              <h2 class="text-xl font-display font-medium text-[#110E1B]">2026 Stripe Reconciliation &amp; Fee Traps Modeled</h2>
+              <div>
+                <h3 class="font-semibold text-[#110E1B] text-sm">1. Clearing-Date Invoices &amp; Per-Payment FX Logging</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Stripe now finalizes merchant tax invoices by clearing date—itemized per payment rail (cards, Klarna, iDEAL)—and attaches multi-currency settlement fees directly to each individual payment instead of batching them at payout.</p>
               </div>
               <div>
-                <h3 class="font-semibold text-[#110E1B]">When does upgrading from Shopify Basic to Grow pay off?</h3>
-                <p class="mt-1 text-sm text-[#5E5B70]">At $22,000/month GMV on monthly billing ($16,667/mo on annual billing). If you use a third-party gateway, upgrading pays off much earlier&mdash;at $6,600/month GMV&mdash;because the penalty drops from 2.0% to 1.0%.</p>
+                <h3 class="font-semibold text-[#110E1B] text-sm">2. Non-Refundable Fees &amp; $15 Dispute Exposure</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Refunded transactions never return original Stripe processing fees, and chargebacks assess $15.00 per dispute. On a $500 cross-border card charge, a refund permanently burns $27.30 in unrecovered fees.</p>
               </div>
               <div>
-                <h3 class="font-semibold text-[#110E1B]">How much does Shopify charge for international orders?</h3>
-                <p class="mt-1 text-sm text-[#5E5B70]">Shopify Payments adds +1.5% for international cards and +2.0% when converting currencies via Shopify Markets.</p>
+                <h3 class="font-semibold text-[#110E1B] text-sm">3. Piecewise Reverse Math for ACH Cap &amp; Instant Floor</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">In Reverse Invoice mode, this calculator checks whether ACH hits the $5.00 cap (&ge;$625 gross) or Instant Payout hits the $0.50 floor (&le;$32.83 net before instant) before solving your exact client bill amount.</p>
               </div>
-              <div>
-                <h3 class="font-semibold text-[#110E1B]">Does this calculator include monthly subscription and app costs?</h3>
-                <p class="mt-1 text-sm text-[#5E5B70]">Yes. It amortizes your monthly or annual Shopify subscription and app stack across your monthly order volume and displays full monthly store net profit.</p>
-              </div>
+            </div>
+          </div>
+
+          ${sourceRecord ? `
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-7 shadow-[0_2px_8px_rgba(17,14,27,0.03)] flex flex-wrap items-center justify-between gap-3 text-xs text-[#5E5B70]">
+            <div>
+              <strong class="text-[#110E1B]">Primary Verification Source:</strong>
+              <a href="${sourceRecord.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline text-[#110E1B] hover:text-[#6929EC] font-medium ml-1">${sourceRecord.sourceName}</a>
+              <span class="block mt-1">${sourceRecord.changeNote}</span>
+            </div>
+            <span class="font-mono text-[11px] font-semibold text-[#6929EC] bg-[#F5F2FD] px-3 py-1 rounded-full">Verified ${sourceRecord.verifiedDate}</span>
+          </div>` : ''}
+
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-2xl font-display font-medium text-[#110E1B]">Frequently Asked Questions About 2026 Stripe Fees</h2>
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${route.faqs.map(faq => `
+                <div>
+                  <h3 class="font-semibold text-[#110E1B]">${faq.question}</h3>
+                  <p class="mt-1 text-sm text-[#5E5B70]">${faq.answer}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-lg font-display font-medium text-[#110E1B]">Related Gateway, MoR &amp; Payout Audit Tools</h2>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${stripeCompanions.map(item => `
+                <a href="${item.path}" class="block p-4 rounded-xl border border-[#EAE7F5] hover:border-[#6929EC]/40 hover:bg-[#F7F5FC] transition-colors">
+                  <div class="font-semibold text-[#110E1B] text-sm">${item.label}</div>
+                  <div class="mt-1 text-xs text-[#5E5B70]">${item.note}</div>
+                </a>
+              `).join('')}
             </div>
           </div>
         </section>
@@ -4748,6 +4981,8 @@ async function runPrerender() {
       ? generateAmazonFbaStaticContent(route, ALL_ROUTES)
       : slug === 'paypal-fee-calculator'
       ? generatePaypalFeeStaticContent(route, ALL_ROUTES)
+      : slug === 'stripe-fee-calculator'
+      ? generateStripeFeeStaticContent(route, ALL_ROUTES)
       : PROGRAMMATIC_ROUTES.find((p) => p.slug === slug)
       ? generateProgrammaticStaticContent(PROGRAMMATIC_ROUTES.find((p) => p.slug === slug), route, ALL_ROUTES)
       : generateCalculatorStaticContent(route, ALL_ROUTES);

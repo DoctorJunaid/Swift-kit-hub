@@ -98,17 +98,17 @@
       "processingFeeFixed": 0.30,
       "altPresets": [
         { "id": "basic", "label": "Shopify Basic (2.9% + $0.30)", "processingFeePercent": 2.9, "processingFeeFixed": 0.30, "thirdPartyFeePercent": 2.0 },
-        { "id": "grow", "label": "Shopify Grow (2.6% + $0.30)", "processingFeePercent": 2.6, "processingFeeFixed": 0.30, "thirdPartyFeePercent": 1.0 },
-        { "id": "advanced", "label": "Shopify Advanced (2.4% + $0.30)", "processingFeePercent": 2.4, "processingFeeFixed": 0.30, "thirdPartyFeePercent": 0.6 }
+        { "id": "grow", "label": "Shopify Grow (2.7% + $0.30)", "processingFeePercent": 2.7, "processingFeeFixed": 0.30, "thirdPartyFeePercent": 1.0 },
+        { "id": "advanced", "label": "Shopify Advanced (2.5% + $0.30)", "processingFeePercent": 2.5, "processingFeeFixed": 0.30, "thirdPartyFeePercent": 0.6 }
       ],
       "hasThirdPartyGatewayToggle": true,
-      "notes": "0% platform transaction fee when using native Shopify Payments; standard US online card rate is 2.9% + $0.30 on Basic plan.",
+      "notes": "0% platform transaction fee when using native Shopify Payments; US online card rates are 2.9% (Basic), 2.7% (Grow), and 2.5% (Advanced) + $0.30.",
       "officialSource": "Shopify Official Pricing & Plan Terms",
       "sourceUrl": "/shopify-fee-calculator",
       "market": "United States (Online)",
-      "lastChecked": "2026-11-19",
-      "includedFees": "Basic plan online card processing (2.9% + $0.30), 0% Shopify transaction fee",
-      "excludedFees": "Monthly SaaS subscription ($39–$399/mo), third-party gateway penalty (2% if not using Shopify Payments), international cards (+1.5%)",
+      "lastChecked": "2026-12-07",
+      "includedFees": "Basic/Grow/Advanced online card processing (2.9%/2.7%/2.5% + $0.30), 0% Shopify transaction fee",
+      "excludedFees": "Monthly SaaS subscription ($39–$399/mo), third-party gateway penalty (0.6%–2%), international cards (+1.0%), gross FX (1.5% US / 2.0% non-US)",
       "isEstimateOrAssumption": true
     },
     "stripe_us": {
@@ -121,20 +121,23 @@
       "processingFeePercent": 2.9,
       "processingFeeFixed": 0.30,
       "altPresets": [
-        { "id": "domestic_us", "label": "US Domestic Card (2.9% + $0.30)", "processingFeePercent": 2.9, "processingFeeFixed": 0.30 },
-        { "id": "intl_card", "label": "International Card (4.4% + $0.30)", "processingFeePercent": 4.4, "processingFeeFixed": 0.30 },
-        { "id": "intl_fx", "label": "International + FX (5.4% + $0.30)", "processingFeePercent": 5.4, "processingFeeFixed": 0.30 }
+        { "id": "domestic_us", "label": "US Online Cards (2.9% + $0.30)", "processingFeePercent": 2.9, "processingFeeFixed": 0.30 },
+        { "id": "manual_keyed", "label": "Manual Keyed-In Cards (3.4% + $0.30)", "processingFeePercent": 3.4, "processingFeeFixed": 0.30 },
+        { "id": "terminal_in_person", "label": "Stripe Terminal In-Person (2.7% + $0.05)", "processingFeePercent": 2.7, "processingFeeFixed": 0.05 },
+        { "id": "ach_direct_debit", "label": "ACH Direct Debit (0.8%, $5.00 cap)", "processingFeePercent": 0.8, "processingFeeFixed": 0.00 },
+        { "id": "link_instant_bank", "label": "Link Instant Bank Payments (2.6% + $0.30)", "processingFeePercent": 2.6, "processingFeeFixed": 0.30 },
+        { "id": "intl_fx", "label": "International Card + FX (5.4% + $0.30)", "processingFeePercent": 5.4, "processingFeeFixed": 0.30 }
       ],
       "internationalSurchargePercent": 1.5,
       "currencyConversionSurchargePercent": 1.0,
       "hasReverseMode": true,
-      "notes": "Standard Stripe US card processing is 2.9% + $0.30 per successful charge (+1.5% for international cards).",
+      "notes": "2026 US Stripe rates: 2.9%+$0.30 online cards, 3.4%+$0.30 manual keyed, 2.7%+$0.05 Terminal, 0.8% ACH ($5 cap), 2.6%+$0.30 Link Instant Bank, +1.5% intl, +1.0% FX, +0.7% Billing, +0.5% Tax.",
       "officialSource": "Stripe Official Pricing",
       "sourceUrl": "/stripe-fee-calculator",
       "market": "United States",
-      "lastChecked": "2026-11-19",
-      "includedFees": "Standard US domestic credit card rate (2.9% + $0.30 per successful charge)",
-      "excludedFees": "International card surcharge (+1.5%), currency conversion (+1.0%), dispute fees ($15/dispute if lost)",
+      "lastChecked": "2026-12-07",
+      "includedFees": "Standard US online card rate (2.9% + $0.30 per successful charge) plus selectable ACH, Terminal, Billing, and Tax rails",
+      "excludedFees": "International card surcharge (+1.5%), currency conversion (+1.0%), Billing (+0.7%), Tax (+0.5%), dispute fee ($15.00)",
       "isEstimateOrAssumption": true
     },
     "lemon_squeezy": {

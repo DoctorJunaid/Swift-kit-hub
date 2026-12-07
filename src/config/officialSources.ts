@@ -44,17 +44,17 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSourceRecord> = {
   },
   'shopify-fee-calculator': {
     slug: 'shopify-fee-calculator',
-    sourceName: 'Shopify Official Plans & Processing Rates',
+    sourceName: 'Shopify Official Plans & Shopify Payments US Pricing',
     sourceUrl: 'https://www.shopify.com/pricing',
-    verifiedDate: 'Dec 4, 2026',
-    changeNote: 'Includes Basic ($22–$39/mo), Grow ($58–$105/mo), Advanced ($299–$399/mo), Plus, 25% annual billing discount, and 3rd-party gateway surcharges.',
+    verifiedDate: 'Dec 7, 2026',
+    changeNote: 'Verified 2026 US online Shopify Payments rates (Basic 2.9%+$0.30, Grow 2.7%+$0.30, Advanced 2.5%+$0.30, Plus 2.25%+$0.30), POS rates (2.6%–2.3%+$0.10), +1.0% international cards, April 2026 gross currency conversion (1.5% US / 2.0% non-US), and $33k/mo Basic-to-Grow break-even.',
   },
   'stripe-fee-calculator': {
     slug: 'stripe-fee-calculator',
-    sourceName: 'Stripe Official US Pricing Schedule',
+    sourceName: 'Stripe Official US Pricing & Tax Invoice Schedule',
     sourceUrl: 'https://stripe.com/pricing',
-    verifiedDate: 'Dec 4, 2026',
-    changeNote: 'Verified 2.9% + $0.30 US domestic rate, +1.5% international cards, +1.0% currency conversion, and reverse gross-up formula.',
+    verifiedDate: 'Dec 7, 2026',
+    changeNote: 'Verified 2026 US Stripe schedule: 2.9%+$0.30 online cards, 3.4%+$0.30 manual keyed, 2.7%+$0.05 Terminal, 0.8% ACH ($5.00 cap), 2.6%+$0.30 Link Instant Bank, +1.5% intl, +1.0% FX, +0.7% Billing, +0.5% Tax, 1.5% instant payout ($0.50 min), $15 disputes, and clearing-date fee invoice logging.',
   },
   'paypal-fee-calculator': {
     slug: 'paypal-fee-calculator',

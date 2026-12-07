@@ -398,4 +398,64 @@ export interface PaypalMerchantFeeOutputs {
   paypalVsStripeDiff: number;
 }
 
+export type StripePaymentRail =
+  | 'card_online'
+  | 'card_manual'
+  | 'terminal_in_person'
+  | 'ach_direct_debit'
+  | 'link_instant_bank';
+
+export type StripeInvoicingTier = 'none' | 'starter' | 'plus';
+
+export interface StripeMerchantFeeInputs {
+  mode?: 'standard' | 'reverse';
+  amount?: number;
+  targetNet?: number;
+  rail?: StripePaymentRail;
+  isInternationalCard?: boolean;
+  isCurrencyConversion?: boolean;
+  enableBilling?: boolean;
+  enableTax?: boolean;
+  invoicingTier?: StripeInvoicingTier;
+  enableRadarTeams?: boolean;
+  isInstantPayout?: boolean;
+  cogs?: number;
+}
+
+export interface StripeMerchantFeeOutputs {
+  mode: 'standard' | 'reverse';
+  rail: StripePaymentRail;
+  railRatePercent: number;
+  railFixedFee: number;
+  railCap: number | null;
+  achCapApplied: boolean;
+  intlRatePercent: number;
+  fxRatePercent: number;
+  billingRatePercent: number;
+  taxRatePercent: number;
+  invoicingRatePercent: number;
+  radarFee: number;
+  totalPercentRate: number;
+  fixedRate: number;
+  gross: number;
+  requiredGross: number;
+  railPercentFee: number;
+  intlFee: number;
+  fxFee: number;
+  billingFee: number;
+  taxFee: number;
+  invoicingFee: number;
+  baseStripeFee: number;
+  instantPayoutFee: number;
+  totalFees: number;
+  netDeposit: number;
+  netProfitAfterCogs: number;
+  effectiveFeePercent: number;
+  netMarginPercent: number;
+  achEquivalentFee: number;
+  savingsWithAch: number;
+  paypalEquivalentFee: number;
+  stripeVsPaypalSavings: number;
+}
+
 

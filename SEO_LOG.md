@@ -114,3 +114,48 @@ Correcting stale PayPal QR / Amazon FBA 3–20 lb & bulky rates, modeling 2026 F
 ### Next-Day Priorities (2026-12-07)
 - Update `/shopify-fee-calculator` online Shopify Payments rates (verify & align Grow `2.7% + $0.30` and Advanced `2.5% + $0.30`) and check/remove generic prerender overlap on `/stripe-fee-calculator` (`41.97%` overlap) and `/tiktok-shop-fee-calculator-uk` (`63-char` title, `41.97%` overlap).
 - Refresh `/us-cbp-de-minimis-800-suspension-calculator` title (`81 → ≤60 chars`) and `/break-even-roas-calculator` title (`63 → ≤60 chars`) on subsequent cycle.
+
+## 2026-12-07 — Shopify Payments 2026 Rate Correction & Stripe Rails/Overlap Overhaul
+
+### Live Snapshot (GSC `sc-domain:swiftkithub.com`, GA4 `536336778`, PSI)
+- **GSC 28-day window (`2026-11-08` → `2026-12-05`):** 1 click, 343 impressions, 0.29% CTR, avg position 58.09 (prior 28 days `2026-10-11` → `2026-11-07`: 6 clicks, 2,566 impressions, avg position 27.74). 0 striking-distance (pos 4–20, ≥10 imp) opportunities. Sitemap (`18` submitted, `0` warnings/errors, last downloaded `2026-12-05T12:53:08Z`).
+- **Sitemap Indexing (`public/sitemap.xml` — 18 URLs):** **1 / 18 indexed**
+  - Indexed (1): `/` (crawled `2026-12-05T17:09:48Z`)
+  - `Crawled - currently not indexed` (17): remaining 17 canonical URLs awaiting re-crawl/indexation (including `/stripe-fee-calculator` last crawled `2026-11-12T16:44:28Z` with 2 GSC impressions at pos 26, and `/shopify-fee-calculator` last crawled `2026-11-25T16:38:58Z`). `URL is unknown to Google`: **0**.
+- **GA4 (`536336778`, 28d):** 0 sessions / 0 active users.
+- **Mobile PageSpeed Insights:** `HTTP Error 429: Too Many Requests` (rate-limited).
+- **Cooldown Protected (Untouched):**
+  - Until `2026-12-19`: `/stripe-vs-lemon-squeezy-vs-polar-mor`, `/eu-3-euro-low-value-parcel-duty-ioss`
+  - Until `2026-12-20`: `/amazon-fba-low-inventory-fee-calculator`, `/paypal-fee-calculator`
+
+### Live 2026 Fee & Regulatory Trends Verified via Web Search
+1. **Shopify Payments 2026 US Schedule & April 2026 Gross FX Update:** Verified official US online Shopify Payments card rates at **Basic `2.9% + $0.30`**, **Grow `2.7% + $0.30`** (calculator previously held stale `2.6%`), **Advanced `2.5% + $0.30`** (previously `2.4%`), and **Plus `2.25% + $0.30`**, plus POS in-person rates (`2.6%/2.5%/2.4%/2.3% + $0.10`), **+1.0%** international card surcharge (previously `1.5%`), and currency conversion calculated on **gross order total** since April 2026 (**1.5% US** / **2.0% non-US**). This shifts the Basic → Grow monthly upgrade break-even GMV from `$22,000/mo` to **`$33,000/mo`** (`$25,000/mo` annual).
+2. **Stripe 2026 US Pricing & Accounting Log Changes:** Verified **Online Cards (`2.9% + $0.30`)**, **Manual Keyed-In (`3.4% + $0.30`)**, **Terminal In-Person (`2.7% + $0.05`)**, **ACH Direct Debit (`0.8%`, `$5.00` cap at `$625+`)**, **Link Instant Bank (`2.6% + $0.30`)**, **+1.5%** intl cards, **+1.0%** FX, **+0.7%** Stripe Billing, **+0.5%** Stripe Tax Basic, **0.4%/0.5%** Invoicing, **1.5% (`$0.50` min)** Instant Payout, and **$15.00** disputes—plus Stripe's clearing-date per-payment-method tax invoices and per-payment multi-currency settlement fee logging.
+3. **Queued for Next-Day Review (`2026-12-08`):** TikTok Shop US standard category referral fee verified at **6.0%** (vs stale `8.0%` currently modeled on `/tiktok-shop-fee-calculator-us`) plus US 20% Refund Admin Fee vs TikTok Shop UK **9% VAT-inclusive / 5% electronics** & full commission refund policy (`/tiktok-shop-fee-calculator-uk` `63`-char title & `33.25%` overlap).
+
+### Priority 5a & 5b Changes Pushed Today
+1. **Upgraded `/shopify-fee-calculator` (5a + 5b — Cooldown until `2026-12-21`):**
+   - Corrected `SHOPIFY_PLANS` & `computeShopifyCore` in `src/utils/calculatorMath.{ts,js}` to **Grow `2.7%`**, **Advanced `2.5%`**, **Plus `2.25%`**, POS `2.6%–2.3%`, **+1.0%** international cards, and region-aware **1.5% US / 2.0% non-US gross FX**.
+   - Updated `src/components/pages/ShopifyFeeCalculatorPage.tsx` with explicit US vs International store region selector (`?region=us|intl` permalink sync, defaulting cleanly to `us_standard`) and accurate cross-border gross FX labels.
+   - Synced `scripts/prerender.mjs`, `src/config/routesData.js`, `src/config/officialSources.ts`, `src/config/platformFees2026.json`, `src/config/categories.ts`, and `BreakEvenAdvancedEngine.tsx`; added Primary Verification Source + 6 canonical related links in prerendered HTML (`54`-char title, `155`-char meta, `1,052` `<main>` words, **`3.73%` max overlap**, `dateModified: 2026-12-07`).
+2. **Upgraded `/stripe-fee-calculator` (5a + 5b — Cooldown until `2026-12-21`):**
+   - Added unit-tested `calculateStripeMerchantFees` engine in `src/utils/calculatorMath.{ts,js}` supporting all 5 2026 US rails (`card_online`, `card_manual`, `terminal_in_person`, `ach_direct_debit` with `$5.00` cap, `link_instant_bank`), Stripe Billing (`+0.7%`), Stripe Tax Basic (`+0.5%`), Invoicing (`0.4%/0.5%`), Radar (`+$0.02`), and piecewise reverse gross-up across both `$625` ACH cap and `$0.50` Instant Payout floor.
+   - Overhauled `src/components/pages/StripeFeeCalculatorPage.tsx` (fixed literal `$\rightarrow$` LaTeX bug, added 5-rail selector, Billing/Tax switches, URL permalink sync, CSV export, live ACH vs Card savings callout, and Polar.sh MoR comparison table).
+   - Replaced generic `isCommerceTool` prerender fallback with dedicated `generateStripeFeeStaticContent` in `scripts/prerender.mjs`, cutting duplicate 5-word shingle overlap from **`42.64%` → `0.87%`** (`54`-char title, `154`-char meta, `1,174` `<main>` words, `dateModified: 2026-12-07`).
+3. **Site-Wide Hygiene Sync (5a):**
+   - Cleaned `public/llms.txt` to list strictly the `18` canonical live URLs with verified 2026 rates (zero retired 410 slugs).
+
+### Verification Results (Pre-Push)
+- `npx tsc --noEmit`: 0 errors
+- `npm run build` (`vite build && node scripts/prerender.mjs`): passed cleanly (`18` canonical routes + `dist/llms.txt` + `dist/sitemap.xml`)
+- `npm run audit:seo`: 565 passed, 0 failed (`18` canonical URLs, 0 dead/410 links)
+- `npm run test:math`: 574 passed, 0 failed
+- `npm run test:roas`: 27 passed, 0 failed
+- `dist/` 5-word shingle max overlap: `/shopify-fee-calculator` = **3.73%**, `/stripe-fee-calculator` = **0.87%** (both `<12%`).
+
+### Hypothesis
+Correcting stale Shopify Payments card/FX rates and `$33k/mo` break-even math while eliminating the `42.64%` boilerplate duplication and LaTeX bug on `/stripe-fee-calculator` (which already shows GSC impressions at position 26) will lift both pages out of `Crawled - currently not indexed` into `Indexed` upon next Googlebot recrawl.
+
+### Next-Day Priorities (2026-12-08)
+- Overhaul `/tiktok-shop-fee-calculator-uk` (fix `63`-char title `→ ≤60 chars`, eliminate `42.11%`/`33.25%` generic overlap, add UK FBT 60-day free storage & full commission refund rules) and `/tiktok-shop-fee-calculator-us` (correct stale `8.0%` US referral rate to official `6.0%` baseline / `5.0%` jewelry / `20%` Refund Admin Fee, eliminate `33.25%` overlap).
+- Refresh `/us-cbp-de-minimis-800-suspension-calculator` (`81`-char title `→ ≤60 chars`, Entry Type 13 & HTS update) and `/break-even-roas-calculator` (`63`-char title `→ ≤60 chars`, reduce `19.50%` overlap `<12%`) on the following cycle.

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { RouteDefinition } from '../../config/routesData';
 import { ToolPageTemplate } from '../tool-template/ToolPageTemplate';
 import { RecommendedToolsRail } from '../tool-template/RecommendedToolsRail';
@@ -6,34 +6,26 @@ import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { OdometerNumber } from '../common/OdometerNumber';
 import { ReceiptCanvasModal } from '../calculator/ReceiptCanvasModal';
 import {
-  calculateReverseInvoice,
+  calculateStripeMerchantFees,
   calculateOrderMetrics,
   formatCurrency,
-  formatPercent,
-  formatMultiplier,
 } from '../../utils/calculatorMath';
-import { CalculatorInputs, CalculatorOutputs } from '../../types/calculator';
+import {
+  CalculatorInputs,
+  CalculatorOutputs,
+  StripeInvoicingTier,
+  StripePaymentRail,
+} from '../../types/calculator';
 import { debouncedTrackCalculation, trackEvent } from '../../utils/analytics';
 import {
-  TrendingUp,
-  Percent,
   Copy,
   Check,
   Download,
-  Share2,
   RotateCcw,
-  SlidersHorizontal,
-  ChevronDown,
-  ChevronUp,
-  Sparkles,
   CreditCard,
-  Globe,
   Receipt,
-  ArrowRight,
-  ShieldCheck,
-  Zap,
-  DollarSign,
   ArrowLeftRight,
+  Landmark,
 } from 'lucide-react';
 
 interface StripeFeeCalculatorPageProps {
@@ -45,85 +37,145 @@ interface StripePreset {
   id: string;
   name: string;
   sub: string;
+  mode: 'standard' | 'reverse';
+  rail: StripePaymentRail;
   amount: number;
   cogs: number;
-  isInternational: boolean;
+  isInternationalCard: boolean;
   isCurrencyConversion: boolean;
-  invoicingTier: 'none' | 'starter' | 'plus';
+  enableBilling: boolean;
+  enableTax: boolean;
+  invoicingTier: StripeInvoicingTier;
   enableRadarTeams: boolean;
   isInstantPayout: boolean;
 }
 
+const STRIPE_RAILS: {
+  id: StripePaymentRail;
+  label: string;
+  rateDisplay: string;
+  notes: string;
+  supportsIntlAndFx: boolean;
+}[] = [
+  {
+    id: 'card_online',
+    label: 'Online Cards',
+    rateDisplay: '2.9% + $0.30',
+    notes: 'US Visa, Mastercard, Amex, Discover, Apple Pay & Google Pay',
+    supportsIntlAndFx: true,
+  },
+  {
+    id: 'ach_direct_debit',
+    label: 'ACH Direct Debit',
+    rateDisplay: '0.8% ($5.00 cap)',
+    notes: 'Capped at $5.00 max on transfers >= $625 (~4 business days)',
+    supportsIntlAndFx: false,
+  },
+  {
+    id: 'terminal_in_person',
+    label: 'Stripe Terminal',
+    rateDisplay: '2.7% + $0.05',
+    notes: 'Card-present tap / EMV chip hardware checkout',
+    supportsIntlAndFx: true,
+  },
+  {
+    id: 'card_manual',
+    label: 'Manual Keyed-In',
+    rateDisplay: '3.4% + $0.30',
+    notes: 'Includes +0.5% risk surcharge for MOTO / manual card entry',
+    supportsIntlAndFx: true,
+  },
+  {
+    id: 'link_instant_bank',
+    label: 'Link Instant Bank',
+    rateDisplay: '2.6% + $0.30',
+    notes: 'Instant bank-debit confirmation with built-in risk guarantee',
+    supportsIntlAndFx: false,
+  },
+];
+
 const STRIPE_PRESETS: StripePreset[] = [
   {
     id: 'saas-recurring',
-    name: 'SaaS Subscription ($49/mo)',
-    sub: 'Domestic card • Standard rolling payout',
+    name: 'SaaS MRR ($49/mo)',
+    sub: 'Online Card + Stripe Billing (0.7%)',
+    mode: 'standard',
+    rail: 'card_online',
     amount: 49.0,
     cogs: 0.0,
-    isInternational: false,
+    isInternationalCard: false,
     isCurrencyConversion: false,
+    enableBilling: true,
+    enableTax: false,
     invoicingTier: 'none',
     enableRadarTeams: false,
     isInstantPayout: false,
   },
   {
     id: 'agency-invoice',
-    name: 'Agency Client Invoice ($2,500)',
-    sub: 'Invoicing Plus (0.5%) • Reverse bill',
+    name: 'Agency Card ($2,500)',
+    sub: 'Reverse Invoice + Invoicing Plus (0.5%)',
+    mode: 'reverse',
+    rail: 'card_online',
     amount: 2500.0,
     cogs: 0.0,
-    isInternational: false,
+    isInternationalCard: false,
     isCurrencyConversion: false,
+    enableBilling: false,
+    enableTax: false,
     invoicingTier: 'plus',
     enableRadarTeams: false,
     isInstantPayout: false,
   },
   {
-    id: 'cross-border-order',
-    name: 'Cross-Border Digital ($85)',
-    sub: 'Intl card (+1.5%) • FX Conversion (+1.0%)',
-    amount: 85.0,
-    cogs: 15.0,
-    isInternational: true,
-    isCurrencyConversion: true,
-    invoicingTier: 'none',
-    enableRadarTeams: true,
-    isInstantPayout: false,
-  },
-  {
-    id: 'microtransaction',
-    name: 'Digital Asset / Tip ($5.00)',
-    sub: 'Fixed fee impact ($0.30 fixed = 6% drag)',
-    amount: 5.0,
+    id: 'b2b-ach',
+    name: 'B2B ACH ($2,500 Cap)',
+    sub: 'ACH Direct Debit capped at $5.00 flat',
+    mode: 'standard',
+    rail: 'ach_direct_debit',
+    amount: 2500.0,
     cogs: 0.0,
-    isInternational: false,
+    isInternationalCard: false,
     isCurrencyConversion: false,
+    enableBilling: false,
+    enableTax: false,
     invoicingTier: 'none',
     enableRadarTeams: false,
     isInstantPayout: false,
   },
   {
-    id: 'instant-payout-deal',
-    name: 'High-Volume Deal ($10,000)',
-    sub: 'Instant Payout (1.5%) • Radar screened',
-    amount: 10000.0,
-    cogs: 1200.0,
-    isInternational: false,
-    isCurrencyConversion: false,
-    invoicingTier: 'starter',
+    id: 'cross-border-saas',
+    name: 'Global SaaS ($85)',
+    sub: 'Intl (+1.5%) + FX (+1%) + Billing + Tax',
+    mode: 'standard',
+    rail: 'card_online',
+    amount: 85.0,
+    cogs: 15.0,
+    isInternationalCard: true,
+    isCurrencyConversion: true,
+    enableBilling: true,
+    enableTax: true,
+    invoicingTier: 'none',
     enableRadarTeams: true,
-    isInstantPayout: true,
+    isInstantPayout: false,
+  },
+  {
+    id: 'pos-terminal',
+    name: 'Terminal POS ($60)',
+    sub: 'Card-present Terminal (2.7% + $0.05)',
+    mode: 'standard',
+    rail: 'terminal_in_person',
+    amount: 60.0,
+    cogs: 18.0,
+    isInternationalCard: false,
+    isCurrencyConversion: false,
+    enableBilling: false,
+    enableTax: false,
+    invoicingTier: 'none',
+    enableRadarTeams: false,
+    isInstantPayout: false,
   },
 ];
-
-function formatMoney(value: number, symbol: string): string {
-  const abs = Math.abs(value).toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-  return value < 0 ? `-${symbol}${abs}` : `${symbol}${abs}`;
-}
 
 interface ResilientInputProps {
   id: string;
@@ -150,7 +202,9 @@ const ResilientInput: React.FC<ResilientInputProps> = ({
   max,
   helpText,
 }) => {
-  const [text, setText] = useState<string>(() => (value !== undefined && !isNaN(value) ? String(value) : '0'));
+  const [text, setText] = useState<string>(() =>
+    value !== undefined && !isNaN(value) ? String(value) : '0'
+  );
   const [isFocused, setIsFocused] = useState<boolean>(false);
 
   useEffect(() => {
@@ -222,173 +276,264 @@ export const StripeFeeCalculatorPage: React.FC<StripeFeeCalculatorPageProps> = (
   route,
   currencySymbol = '$',
 }) => {
-  // Mode: standard (gross -> net) vs reverse (target net -> invoice total)
-  const [calcMode, setCalcMode] = useState<'standard' | 'reverse'>('standard');
+  const initialParams = useMemo(() => {
+    if (typeof window === 'undefined') return null;
+    return new URLSearchParams(window.location.search);
+  }, []);
 
-  // Input states
-  const [transactionAmount, setTransactionAmount] = useState<number>(49.0);
-  const [targetNetPayout, setTargetNetPayout] = useState<number>(1000.0);
-  const [productCogs, setProductCogs] = useState<number>(0.0);
+  const readParamNumber = (key: string, fallback: number): number => {
+    const raw = initialParams?.get(key);
+    if (raw === null || raw === undefined) return fallback;
+    const parsed = parseFloat(raw);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+  };
 
-  // Stripe options
-  const [isInternational, setIsInternational] = useState<boolean>(false);
-  const [isCurrencyConversion, setIsCurrencyConversion] = useState<boolean>(false);
-  const [invoicingTier, setInvoicingTier] = useState<'none' | 'starter' | 'plus'>('none');
-  const [enableRadarTeams, setEnableRadarTeams] = useState<boolean>(false);
-  const [isInstantPayout, setIsInstantPayout] = useState<boolean>(false);
+  const readParamRail = (): StripePaymentRail => {
+    const raw = initialParams?.get('rail') as StripePaymentRail | null;
+    return raw && STRIPE_RAILS.some((r) => r.id === raw) ? raw : 'card_online';
+  };
 
-  // Active preset ID
-  const [activePresetId, setActivePresetId] = useState<string>('saas-recurring');
+  const readParamInvoicing = (): StripeInvoicingTier => {
+    const raw = initialParams?.get('inv');
+    return raw === 'starter' || raw === 'plus' ? raw : 'none';
+  };
+
+  const [calcMode, setCalcMode] = useState<'standard' | 'reverse'>(() =>
+    initialParams?.get('mode') === 'reverse' ? 'reverse' : 'standard'
+  );
+  const [rail, setRail] = useState<StripePaymentRail>(readParamRail);
+  const [transactionAmount, setTransactionAmount] = useState<number>(() => readParamNumber('amt', 100.0));
+  const [targetNetPayout, setTargetNetPayout] = useState<number>(() => readParamNumber('net', 1000.0));
+  const [productCogs, setProductCogs] = useState<number>(() => readParamNumber('cogs', 0.0));
+
+  const [isInternationalCard, setIsInternationalCard] = useState<boolean>(
+    () => initialParams?.get('intl') === '1'
+  );
+  const [isCurrencyConversion, setIsCurrencyConversion] = useState<boolean>(
+    () => initialParams?.get('fx') === '1'
+  );
+  const [enableBilling, setEnableBilling] = useState<boolean>(
+    () => initialParams?.get('bill') === '1'
+  );
+  const [enableTax, setEnableTax] = useState<boolean>(
+    () => initialParams?.get('tax') === '1'
+  );
+  const [invoicingTier, setInvoicingTier] = useState<StripeInvoicingTier>(readParamInvoicing);
+  const [enableRadarTeams, setEnableRadarTeams] = useState<boolean>(
+    () => initialParams?.get('radar') === '1'
+  );
+  const [isInstantPayout, setIsInstantPayout] = useState<boolean>(
+    () => initialParams?.get('instant') === '1'
+  );
+
+  const [activePresetId, setActivePresetId] = useState<string>(
+    () => (initialParams && initialParams.toString().length > 0 ? 'custom' : 'default')
+  );
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const [copiedBreakdown, setCopiedBreakdown] = useState<boolean>(false);
   const [isReceiptOpen, setIsReceiptOpen] = useState<boolean>(false);
 
-  // Rates computation
-  const baseRatePercent = 2.9;
-  const baseFixedFee = 0.30;
-  const intlRatePercent = isInternational ? 1.5 : 0.0;
-  const fxRatePercent = isCurrencyConversion ? 1.0 : 0.0;
-  const invoicingRatePercent = invoicingTier === 'plus' ? 0.5 : invoicingTier === 'starter' ? 0.4 : 0.0;
-  const radarFixedFee = enableRadarTeams ? 0.02 : 0.0;
+  const activeRailConfig = useMemo(
+    () => STRIPE_RAILS.find((r) => r.id === rail) || STRIPE_RAILS[0],
+    [rail]
+  );
 
-  const totalPercentageRate = baseRatePercent + intlRatePercent + fxRatePercent + invoicingRatePercent;
-  const totalFixedFee = baseFixedFee + radarFixedFee;
+  const results = useMemo(
+    () =>
+      calculateStripeMerchantFees({
+        mode: calcMode,
+        amount: transactionAmount,
+        targetNet: targetNetPayout,
+        rail,
+        isInternationalCard,
+        isCurrencyConversion,
+        enableBilling,
+        enableTax,
+        invoicingTier,
+        enableRadarTeams,
+        isInstantPayout,
+        cogs: productCogs,
+      }),
+    [
+      calcMode,
+      transactionAmount,
+      targetNetPayout,
+      rail,
+      isInternationalCard,
+      isCurrencyConversion,
+      enableBilling,
+      enableTax,
+      invoicingTier,
+      enableRadarTeams,
+      isInstantPayout,
+      productCogs,
+    ]
+  );
 
-  // Standard Calculations
-  const standardResults = useMemo(() => {
-    const gross = Math.max(0, transactionAmount);
-    const stripePercentFee = gross * (totalPercentageRate / 100);
-    const stripeFixedFee = gross > 0 ? totalFixedFee : 0;
-    const stripeTotalFee = stripePercentFee + stripeFixedFee;
+  useEffect(() => {
+    debouncedTrackCalculation('stripe-fee-calculator', {
+      mode: calcMode,
+      rail,
+      gross: results.gross,
+      total_fees: results.totalFees,
+    });
+  }, [calcMode, rail, results.gross, results.totalFees]);
 
-    // Instant payout fee (1.5%, minimum $0.50)
-    const netBeforeInstant = Math.max(0, gross - stripeTotalFee);
-    const instantPayoutFee = isInstantPayout && netBeforeInstant > 0 ? Math.max(0.50, netBeforeInstant * 0.015) : 0;
-
-    const totalDeductions = stripeTotalFee + instantPayoutFee;
-    const netCashDeposit = Math.max(0, gross - totalDeductions);
-    const netProfitAfterCogs = netCashDeposit - productCogs;
-    const effectiveFeePercent = gross > 0 ? (totalDeductions / gross) * 100 : 0;
-    const netMarginPercent = gross > 0 ? (netProfitAfterCogs / gross) * 100 : 0;
-
-    return {
-      gross,
-      stripePercentFee,
-      stripeFixedFee,
-      stripeTotalFee,
-      instantPayoutFee,
-      totalDeductions,
-      netCashDeposit,
-      netProfitAfterCogs,
-      effectiveFeePercent,
-      netMarginPercent,
-    };
-  }, [
-    transactionAmount,
-    totalPercentageRate,
-    totalFixedFee,
-    isInstantPayout,
-    productCogs,
-  ]);
-
-  // Reverse Calculations (What to charge to receive target net)
-  const reverseResults = useMemo(() => {
-    const targetNet = Math.max(0, targetNetPayout);
-    const rev = calculateReverseInvoice(targetNet, totalPercentageRate, totalFixedFee, 0);
-
-    // If instant payout is enabled in reverse mode:
-    let requiredGross = rev.targetGrossToInvoice;
-    let feeDeducted = rev.totalFeeDeducted;
-
-    if (isInstantPayout && targetNet > 0) {
-      // Net received before instant payout must be NetTarget / (1 - 0.015)
-      const netBeforeInstant = targetNet / (1 - 0.015);
-      const revInstant = calculateReverseInvoice(netBeforeInstant, totalPercentageRate, totalFixedFee, 0);
-      requiredGross = revInstant.targetGrossToInvoice;
-      feeDeducted = requiredGross - targetNet;
-    }
-
-    const effectiveFeePercent = requiredGross > 0 ? (feeDeducted / requiredGross) * 100 : 0;
-    const netProfitAfterCogs = targetNet - productCogs;
-
-    return {
-      targetNet,
-      requiredGross,
-      feeDeducted,
-      effectiveFeePercent,
-      netProfitAfterCogs,
-    };
-  }, [
-    targetNetPayout,
-    totalPercentageRate,
-    totalFixedFee,
-    isInstantPayout,
-    productCogs,
-  ]);
-
-  // Handle Preset Selection
   const applyPreset = (p: StripePreset) => {
     setActivePresetId(p.id);
-    setTransactionAmount(p.amount);
-    setTargetNetPayout(p.amount);
+    setCalcMode(p.mode);
+    setRail(p.rail);
+    if (p.mode === 'reverse') {
+      setTargetNetPayout(p.amount);
+    } else {
+      setTransactionAmount(p.amount);
+    }
     setProductCogs(p.cogs);
-    setIsInternational(p.isInternational);
+    setIsInternationalCard(p.isInternationalCard);
     setIsCurrencyConversion(p.isCurrencyConversion);
+    setEnableBilling(p.enableBilling);
+    setEnableTax(p.enableTax);
     setInvoicingTier(p.invoicingTier);
     setEnableRadarTeams(p.enableRadarTeams);
     setIsInstantPayout(p.isInstantPayout);
+    trackEvent('stripe_preset_click', { preset_id: p.id });
   };
 
   const handleReset = () => {
-    applyPreset(STRIPE_PRESETS[0]);
+    setActivePresetId('default');
+    setCalcMode('standard');
+    setRail('card_online');
+    setTransactionAmount(100.0);
+    setTargetNetPayout(1000.0);
+    setProductCogs(0.0);
+    setIsInternationalCard(false);
+    setIsCurrencyConversion(false);
+    setEnableBilling(false);
+    setEnableTax(false);
+    setInvoicingTier('none');
+    setEnableRadarTeams(false);
+    setIsInstantPayout(false);
+  };
+
+  const buildPermalinkUrl = () => {
+    if (typeof window === 'undefined') return '';
+    const params = new URLSearchParams();
+    params.set('mode', calcMode);
+    params.set('rail', rail);
+    if (calcMode === 'reverse') {
+      params.set('net', String(targetNetPayout));
+    } else {
+      params.set('amt', String(transactionAmount));
+    }
+    if (productCogs > 0) params.set('cogs', String(productCogs));
+    if (isInternationalCard && activeRailConfig.supportsIntlAndFx) params.set('intl', '1');
+    if (isCurrencyConversion && activeRailConfig.supportsIntlAndFx) params.set('fx', '1');
+    if (enableBilling) params.set('bill', '1');
+    if (enableTax) params.set('tax', '1');
+    if (invoicingTier !== 'none') params.set('inv', invoicingTier);
+    if (enableRadarTeams) params.set('radar', '1');
+    if (isInstantPayout) params.set('instant', '1');
+    return `${window.location.origin}${window.location.pathname}?${params.toString()}`;
   };
 
   const handleCopyLink = () => {
     if (typeof window === 'undefined') return;
-    navigator.clipboard.writeText(window.location.href);
+    navigator.clipboard.writeText(buildPermalinkUrl());
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2000);
+    trackEvent('share_permalink', { tool: 'stripe-fee-calculator' });
   };
 
   const handleCopyBreakdown = () => {
     if (typeof window === 'undefined') return;
-    const text =
-      calcMode === 'standard'
-        ? `Stripe Payout Breakdown (2026):
-Gross Charge: ${formatCurrency(standardResults.gross, currencySymbol)}
-Stripe Processing Fee (${totalPercentageRate.toFixed(2)}% + $${totalFixedFee.toFixed(2)}): -${formatCurrency(standardResults.stripeTotalFee, currencySymbol)}
-${standardResults.instantPayoutFee > 0 ? `Instant Payout Fee (1.5%): -${formatCurrency(standardResults.instantPayoutFee, currencySymbol)}\n` : ''}Net Bank Deposit: ${formatCurrency(standardResults.netCashDeposit, currencySymbol)}
-Effective Fee Cut: ${standardResults.effectiveFeePercent.toFixed(2)}%
-Calculated via SwiftKitHub: ${window.location.href}`
-        : `Stripe Reverse Invoice Breakdown (2026):
-Target Net Bank Deposit: ${formatCurrency(reverseResults.targetNet, currencySymbol)}
-Amount to Bill Client: ${formatCurrency(reverseResults.requiredGross, currencySymbol)}
-Total Stripe Fees Deducted: -${formatCurrency(reverseResults.feeDeducted, currencySymbol)}
-Effective Fee Rate: ${reverseResults.effectiveFeePercent.toFixed(2)}%
-Calculated via SwiftKitHub: ${window.location.href}`;
+    const shareUrl = buildPermalinkUrl();
+    const text = [
+      `Stripe ${calcMode === 'reverse' ? 'Reverse Invoice' : 'Payout'} Audit (2026 • ${activeRailConfig.label})`,
+      calcMode === 'reverse'
+        ? `Target Net Bank Deposit: ${formatCurrency(results.netDeposit, currencySymbol)}`
+        : `Customer Charge: ${formatCurrency(results.gross, currencySymbol)}`,
+      calcMode === 'reverse'
+        ? `Amount to Bill Client: ${formatCurrency(results.requiredGross, currencySymbol)}`
+        : null,
+      `Base Rail (${activeRailConfig.rateDisplay}): -${formatCurrency(results.railPercentFee + results.railFixedFee, currencySymbol)}`,
+      results.intlFee > 0 ? `International Card (+1.5%): -${formatCurrency(results.intlFee, currencySymbol)}` : null,
+      results.fxFee > 0 ? `Currency Conversion (+1.0%): -${formatCurrency(results.fxFee, currencySymbol)}` : null,
+      results.billingFee > 0 ? `Stripe Billing (+0.7%): -${formatCurrency(results.billingFee, currencySymbol)}` : null,
+      results.taxFee > 0 ? `Stripe Tax Basic (+0.5%): -${formatCurrency(results.taxFee, currencySymbol)}` : null,
+      results.invoicingFee > 0 ? `Stripe Invoicing (${invoicingTier === 'plus' ? '0.5%' : '0.4%'}): -${formatCurrency(results.invoicingFee, currencySymbol)}` : null,
+      results.radarFee > 0 ? `Radar Teams (+$0.02): -${formatCurrency(results.radarFee, currencySymbol)}` : null,
+      results.instantPayoutFee > 0 ? `Instant Payout (1.5%, min $0.50): -${formatCurrency(results.instantPayoutFee, currencySymbol)}` : null,
+      `Total Stripe Deductions: -${formatCurrency(results.totalFees, currencySymbol)} (${results.effectiveFeePercent.toFixed(2)}%)`,
+      `Net Bank Deposit: ${formatCurrency(results.netDeposit, currencySymbol)}`,
+      productCogs > 0 ? `Net Profit After COGS: ${formatCurrency(results.netProfitAfterCogs, currencySymbol)}` : null,
+      `Calculated via SwiftKitHub: ${shareUrl}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
 
     navigator.clipboard.writeText(text);
     setCopiedBreakdown(true);
     setTimeout(() => setCopiedBreakdown(false), 2000);
+    trackEvent('copy_summary', { tool: 'stripe-fee-calculator' });
   };
 
-  // Sensitivity Matrix across monthly volume
+  const handleExportCsv = () => {
+    const rows = [
+      ['Metric', 'Value', 'Notes'],
+      ['Mode', calcMode === 'reverse' ? 'Reverse Invoice' : 'Standard Payout', activeRailConfig.label],
+      ['Gross Charge / Invoice', results.gross.toFixed(2), activeRailConfig.rateDisplay],
+      ['Rail Variable Fee', (-results.railPercentFee).toFixed(2), results.achCapApplied ? '$5.00 ACH cap active' : `${results.railRatePercent}%`],
+      ['Rail Fixed Fee', (-results.railFixedFee).toFixed(2), `${currencySymbol}${results.railFixedFee.toFixed(2)}`],
+      ['International Card Fee', (-results.intlFee).toFixed(2), `${results.intlRatePercent}%`],
+      ['Currency Conversion Fee', (-results.fxFee).toFixed(2), `${results.fxRatePercent}%`],
+      ['Stripe Billing Fee', (-results.billingFee).toFixed(2), `${results.billingRatePercent}%`],
+      ['Stripe Tax Fee', (-results.taxFee).toFixed(2), `${results.taxRatePercent}%`],
+      ['Stripe Invoicing Fee', (-results.invoicingFee).toFixed(2), `${results.invoicingRatePercent}%`],
+      ['Radar for Fraud Teams', (-results.radarFee).toFixed(2), enableRadarTeams ? '$0.02 per screened charge' : 'Disabled'],
+      ['Instant Debit Payout', (-results.instantPayoutFee).toFixed(2), isInstantPayout ? '1.50% (min $0.50)' : 'Standard payout ($0)'],
+      ['Total Stripe Deductions', (-results.totalFees).toFixed(2), `${results.effectiveFeePercent.toFixed(2)}% effective cut`],
+      ['Net Bank Deposit', results.netDeposit.toFixed(2), 'Delivered to settlement account'],
+      ['Direct COGS', (-productCogs).toFixed(2), 'Entered unit/fulfillment cost'],
+      ['Net Profit After COGS', results.netProfitAfterCogs.toFixed(2), `${results.netMarginPercent.toFixed(2)}% margin`],
+    ];
+    const csv = rows.map((r) => r.map((c) => `"${c}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `stripe-fee-audit-${rail}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    trackEvent('export_csv', { tool: 'stripe-fee-calculator' });
+  };
+
+  // Monthly Volume Scaling Table comparing Stripe (current settings) vs Polar.sh Starter MoR (5% + $0.50)
   const volumeMatrix = useMemo(() => {
     const volumes = [1000, 5000, 10000, 25000, 50000, 100000];
-    const avgOrder = calcMode === 'standard' ? Math.max(10, transactionAmount) : Math.max(10, targetNetPayout);
+    const avgOrder = Math.max(10, results.gross > 0 ? results.gross : 100);
 
     return volumes.map((vol) => {
       const txCount = Math.max(1, Math.round(vol / avgOrder));
-      const gross = vol;
-      const pctFee = gross * (totalPercentageRate / 100);
-      const fixFee = txCount * totalFixedFee;
-      const stripeTotal = pctFee + fixFee;
-      const net = gross - stripeTotal;
-      const effPercent = (stripeTotal / gross) * 100;
+      const perTxGross = vol / txCount;
+      const singleRes = calculateStripeMerchantFees({
+        mode: 'standard',
+        amount: perTxGross,
+        rail,
+        isInternationalCard,
+        isCurrencyConversion,
+        enableBilling,
+        enableTax,
+        invoicingTier,
+        enableRadarTeams,
+        isInstantPayout,
+      });
+      const stripeTotal = singleRes.totalFees * txCount;
+      const net = vol - stripeTotal;
+      const effPercent = (stripeTotal / vol) * 100;
 
-      // Comparison vs Merchant of Record (5.0% + $0.50 Lemon Squeezy / Polar)
-      const morTotal = gross * 0.05 + txCount * 0.50;
-      const savingsVsMor = morTotal - stripeTotal;
+      // Polar.sh Starter MoR baseline: 5.0% + $0.50 (handles global VAT/sales tax)
+      const polarMorTotal = vol * 0.05 + txCount * 0.50;
+      const savingsVsMor = polarMorTotal - stripeTotal;
 
       return {
         volume: vol,
@@ -399,20 +544,29 @@ Calculated via SwiftKitHub: ${window.location.href}`;
         savingsVsMor,
       };
     });
-  }, [calcMode, transactionAmount, targetNetPayout, totalPercentageRate, totalFixedFee]);
+  }, [
+    results.gross,
+    rail,
+    isInternationalCard,
+    isCurrencyConversion,
+    enableBilling,
+    enableTax,
+    invoicingTier,
+    enableRadarTeams,
+    isInstantPayout,
+  ]);
 
-  // Bridge props for ReceiptCanvasModal
   const modalInputs: CalculatorInputs = useMemo(
     () => ({
-      price: calcMode === 'standard' ? standardResults.gross : reverseResults.requiredGross,
+      price: results.gross,
       shippingCharged: 0,
       discount: 0,
       cogs: productCogs,
       shippingCost: 0,
       referralFeePercent: 0,
       listingFeeFixed: 0,
-      processingFeePercent: totalPercentageRate,
-      processingFeeFixed: totalFixedFee,
+      processingFeePercent: results.effectiveFeePercent,
+      processingFeeFixed: 0,
       affiliatePercent: 0,
       offsiteAdsPercent: 0,
       surchargePercent: 0,
@@ -420,7 +574,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
       adSpendCpa: 0,
       additionalCostFixed: 0,
     }),
-    [calcMode, standardResults, reverseResults, productCogs, totalPercentageRate, totalFixedFee]
+    [results.gross, results.effectiveFeePercent, productCogs]
   );
 
   const modalOutputs: CalculatorOutputs = useMemo(
@@ -432,12 +586,12 @@ Calculated via SwiftKitHub: ${window.location.href}`;
     <ToolPageTemplate
       route={route}
       currencySymbol={currencySymbol}
-      badgeText="Stripe 2026 Fee Engine"
+      badgeText="Stripe 2026 Schedule • Cards, ACH & Tax"
       onReset={handleReset}
       onShare={handleCopyLink}
       copiedLink={copiedLink}
       actions={
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <button
             type="button"
             onClick={handleCopyBreakdown}
@@ -445,6 +599,14 @@ Calculated via SwiftKitHub: ${window.location.href}`;
           >
             {copiedBreakdown ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedBreakdown ? 'Copied P&L' : 'Copy Breakdown'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            className="h-9 px-3.5 rounded-[10px] bg-white border border-[#EAE7F5] text-[#110E1B] hover:border-[#6929EC]/40 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Export CSV</span>
           </button>
           <button
             type="button"
@@ -458,7 +620,6 @@ Calculated via SwiftKitHub: ${window.location.href}`;
       }
       presetRow={
         <div className="flex flex-col gap-3">
-          {/* Mode Switcher */}
           <div className="flex items-center justify-between flex-wrap gap-2 pt-1">
             <div className="inline-flex p-1 rounded-[12px] bg-[#F4F1FF] border border-[#EAE7F5]">
               <button
@@ -471,7 +632,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                 }`}
               >
                 <CreditCard className="w-4 h-4" />
-                <span>Standard (Gross $\rightarrow$ Net)</span>
+                <span>Standard (Gross → Net)</span>
               </button>
               <button
                 type="button"
@@ -488,11 +649,10 @@ Calculated via SwiftKitHub: ${window.location.href}`;
             </div>
 
             <div className="text-[12px] text-[#5E5B70]">
-              Official 2026 US Rate: <strong className="text-[#110E1B]">2.9% + $0.30</strong> domestic checkout
+              Active Rail: <strong className="text-[#110E1B]">{activeRailConfig.label} ({activeRailConfig.rateDisplay})</strong>
             </div>
           </div>
 
-          {/* Preset Buttons */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#86829A] whitespace-nowrap mr-1">
               Presets:
@@ -519,7 +679,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
       }
       inputsPanel={
         <div className="space-y-6">
-          {/* Main Financial Inputs Card */}
+          {/* Amount & COGS */}
           <div className="p-5 md:p-6 rounded-[16px] bg-white border border-[#EAE7F5] shadow-xs">
             <div className="flex items-center justify-between pb-4 border-b border-[#F0EDFA] mb-5">
               <div>
@@ -528,8 +688,8 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                 </h2>
                 <p className="text-[12.5px] text-[#5E5B70]">
                   {calcMode === 'standard'
-                    ? 'Enter customer charge amount, landed COGS, and currency options'
-                    : 'Enter the exact net dollars you want delivered to your bank account'}
+                    ? 'Enter customer charge amount and direct cost basis'
+                    : 'Enter the exact net deposit you want landed in your bank'}
                 </p>
               </div>
               <button
@@ -550,9 +710,9 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                   value={transactionAmount}
                   onChange={setTransactionAmount}
                   prefix={currencySymbol}
-                  min={0.50}
+                  min={0}
                   step={5}
-                  helpText="Total amount charged to client card or customer"
+                  helpText="Gross checkout charge sent to Stripe"
                 />
               ) : (
                 <ResilientInput
@@ -561,9 +721,9 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                   value={targetNetPayout}
                   onChange={setTargetNetPayout}
                   prefix={currencySymbol}
-                  min={1}
+                  min={0}
                   step={50}
-                  helpText="Exact money you need deposited after Stripe fees"
+                  helpText="Exact net deposit required after Stripe fees"
                 />
               )}
 
@@ -575,83 +735,162 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                 prefix={currencySymbol}
                 min={0}
                 step={5}
-                helpText="Optional: Wholesale, fulfillment, or contractor costs"
+                helpText="Optional: Wholesale, fulfillment, or contractor cost"
               />
             </div>
           </div>
 
-          {/* Surcharges & Stripe Add-ons */}
+          {/* Payment Rail & Surcharges */}
           <div className="p-5 md:p-6 rounded-[16px] bg-white border border-[#EAE7F5] shadow-xs space-y-5">
             <div>
               <h3 className="text-[15px] font-bold text-[#110E1B] mb-1">
-                Payment Channel &amp; Regional Surcharges
+                2026 Stripe Payment Rail &amp; SaaS Modules
               </h3>
               <p className="text-[12px] text-[#5E5B70]">
-                Configure cross-border interchange, foreign exchange, and billing tools
+                Select card, ACH ($5 cap), Terminal, or Link rail plus Billing, Tax, and FX options
               </p>
             </div>
 
-            {/* Card Origin Toggle */}
+            {/* 5 Payment Rails */}
             <div>
               <label className="block text-[13px] font-semibold text-[#110E1B] mb-2">
-                Card Origin / Location
+                Payment Method / Rail
               </label>
-              <div className="grid grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setIsInternational(false)}
-                  className={`p-3 rounded-[10px] border text-left transition-all cursor-pointer ${
-                    !isInternational
-                      ? 'bg-[#F4F0FF] border-[#6929EC] shadow-xs'
-                      : 'bg-white border-[#EAE7F5] hover:border-[#6929EC]/40'
-                  }`}
-                >
-                  <div className={`text-[13px] font-bold ${!isInternational ? 'text-[#6929EC]' : 'text-[#110E1B]'}`}>
-                    Domestic US Card
-                  </div>
-                  <div className="text-[11px] text-[#5E5B70] mt-0.5">2.9% + $0.30 standard rate</div>
-                </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {STRIPE_RAILS.map((r) => {
+                  const selected = rail === r.id;
+                  return (
+                    <button
+                      key={r.id}
+                      type="button"
+                      onClick={() => setRail(r.id)}
+                      className={`p-3 rounded-[10px] border text-left transition-all cursor-pointer ${
+                        selected
+                          ? 'bg-[#F4F0FF] border-[#6929EC] shadow-xs'
+                          : 'bg-white border-[#EAE7F5] hover:border-[#6929EC]/40'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={`text-[13px] font-bold ${selected ? 'text-[#6929EC]' : 'text-[#110E1B]'}`}>
+                          {r.label}
+                        </span>
+                        <span className="text-[11px] font-mono font-bold text-[#5E5B70]">{r.rateDisplay}</span>
+                      </div>
+                      <div className="text-[11px] text-[#5E5B70] mt-0.5">{r.notes}</div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
+            {/* International Card & Currency Conversion */}
+            <div className="pt-3 border-t border-[#F0EDFA] space-y-3">
+              {!activeRailConfig.supportsIntlAndFx && (
+                <div className="p-2.5 rounded-[10px] bg-[#F7F5FC] border border-[#EAE7F5] text-[11.5px] text-[#5E5B70]">
+                  US bank rails ({activeRailConfig.label}) settle domestically in USD and do not apply card international (+1.5%) or FX (+1.0%) surcharges.
+                </div>
+              )}
+
+              <div className={`flex items-center justify-between ${!activeRailConfig.supportsIntlAndFx ? 'opacity-50 pointer-events-none' : ''}`}>
+                <div>
+                  <div className="text-[13px] font-bold text-[#110E1B]">International Card Surcharge</div>
+                  <div className="text-[11.5px] text-[#5E5B70]">
+                    Cards issued outside the merchant&apos;s country (+1.50%)
+                  </div>
+                </div>
                 <button
                   type="button"
-                  onClick={() => setIsInternational(true)}
-                  className={`p-3 rounded-[10px] border text-left transition-all cursor-pointer ${
-                    isInternational
-                      ? 'bg-[#F4F0FF] border-[#6929EC] shadow-xs'
-                      : 'bg-white border-[#EAE7F5] hover:border-[#6929EC]/40'
+                  role="switch"
+                  aria-checked={isInternationalCard && activeRailConfig.supportsIntlAndFx}
+                  disabled={!activeRailConfig.supportsIntlAndFx}
+                  onClick={() => setIsInternationalCard(!isInternationalCard)}
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none ${
+                    isInternationalCard && activeRailConfig.supportsIntlAndFx ? 'bg-[#6929EC]' : 'bg-[#EAE7F5]'
                   }`}
                 >
-                  <div className={`text-[13px] font-bold ${isInternational ? 'text-[#6929EC]' : 'text-[#110E1B]'}`}>
-                    International Card
+                  <span
+                    className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg transition duration-200 ${
+                      isInternationalCard && activeRailConfig.supportsIntlAndFx ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              <div className={`flex items-center justify-between ${!activeRailConfig.supportsIntlAndFx ? 'opacity-50 pointer-events-none' : ''}`}>
+                <div>
+                  <div className="text-[13px] font-bold text-[#110E1B]">Currency Conversion (FX)</div>
+                  <div className="text-[11.5px] text-[#5E5B70]">
+                    Settling a foreign-currency charge into USD (+1.00%)
                   </div>
-                  <div className="text-[11px] text-[#5E5B70] mt-0.5">+1.50% cross-border surcharge</div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={isCurrencyConversion && activeRailConfig.supportsIntlAndFx}
+                  disabled={!activeRailConfig.supportsIntlAndFx}
+                  onClick={() => setIsCurrencyConversion(!isCurrencyConversion)}
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none ${
+                    isCurrencyConversion && activeRailConfig.supportsIntlAndFx ? 'bg-[#6929EC]' : 'bg-[#EAE7F5]'
+                  }`}
+                >
+                  <span
+                    className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg transition duration-200 ${
+                      isCurrencyConversion && activeRailConfig.supportsIntlAndFx ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
                 </button>
               </div>
             </div>
 
-            {/* Currency Conversion Toggle */}
-            <div className="pt-3 border-t border-[#F0EDFA] flex items-center justify-between">
-              <div>
-                <div className="text-[13px] font-bold text-[#110E1B]">Currency Conversion (FX)</div>
-                <div className="text-[11.5px] text-[#5E5B70]">
-                  Required when customer pays in non-settlement currency (+1.00%)
+            {/* SaaS Billing & Tax Add-ons */}
+            <div className="pt-3 border-t border-[#F0EDFA] space-y-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-[13px] font-bold text-[#110E1B]">Stripe Billing (Subscriptions)</div>
+                  <div className="text-[11.5px] text-[#5E5B70]">
+                    Pay-as-you-go recurring billing &amp; metering volume (+0.70%)
+                  </div>
                 </div>
-              </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isCurrencyConversion}
-                onClick={() => setIsCurrencyConversion(!isCurrencyConversion)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  isCurrencyConversion ? 'bg-[#6929EC]' : 'bg-[#EAE7F5]'
-                }`}
-              >
-                <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                    isCurrencyConversion ? 'translate-x-5' : 'translate-x-0'
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={enableBilling}
+                  onClick={() => setEnableBilling(!enableBilling)}
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none ${
+                    enableBilling ? 'bg-[#6929EC]' : 'bg-[#EAE7F5]'
                   }`}
-                />
-              </button>
+                >
+                  <span
+                    className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg transition duration-200 ${
+                      enableBilling ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-[13px] font-bold text-[#110E1B]">Stripe Tax (Basic / Pay-as-you-go)</div>
+                  <div className="text-[11.5px] text-[#5E5B70]">
+                    Automated sales tax &amp; VAT calculation (+0.50% per transaction)
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={enableTax}
+                  onClick={() => setEnableTax(!enableTax)}
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none ${
+                    enableTax ? 'bg-[#6929EC]' : 'bg-[#EAE7F5]'
+                  }`}
+                >
+                  <span
+                    className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg transition duration-200 ${
+                      enableTax ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+              </div>
             </div>
 
             {/* Stripe Invoicing Tiers */}
@@ -660,15 +899,17 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                 Stripe Invoicing Tier
               </label>
               <div className="grid grid-cols-3 gap-2">
-                {[
-                  { id: 'none', label: 'Checkout / API', sub: '0% extra (free)' },
-                  { id: 'starter', label: 'Invoicing Starter', sub: '0.4% per paid bill' },
-                  { id: 'plus', label: 'Invoicing Plus', sub: '0.5% auto-reconcile' },
-                ].map((tier) => (
+                {(
+                  [
+                    { id: 'none', label: 'Checkout / API', sub: '0% extra (included)' },
+                    { id: 'starter', label: 'Invoicing Starter', sub: '+0.40% per paid bill' },
+                    { id: 'plus', label: 'Invoicing Plus', sub: '+0.50% auto-reconcile' },
+                  ] as const
+                ).map((tier) => (
                   <button
                     key={tier.id}
                     type="button"
-                    onClick={() => setInvoicingTier(tier.id as any)}
+                    onClick={() => setInvoicingTier(tier.id)}
                     className={`p-2.5 rounded-[10px] border text-left transition-all cursor-pointer ${
                       invoicingTier === tier.id
                         ? 'bg-[#F4F0FF] border-[#6929EC] shadow-xs'
@@ -684,43 +925,71 @@ Calculated via SwiftKitHub: ${window.location.href}`;
               </div>
             </div>
 
-            {/* Instant Payout Toggle */}
-            <div className="pt-3 border-t border-[#F0EDFA] flex items-center justify-between">
-              <div>
-                <div className="text-[13px] font-bold text-[#110E1B]">Instant Payout to Debit Card</div>
-                <div className="text-[11.5px] text-[#5E5B70]">
-                  Funds delivered in &lt; 30 minutes (1.50% fee, min $0.50)
+            {/* Radar & Instant Payout */}
+            <div className="pt-3 border-t border-[#F0EDFA] space-y-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-[13px] font-bold text-[#110E1B]">Radar for Fraud Teams</div>
+                  <div className="text-[11.5px] text-[#5E5B70]">
+                    Custom fraud rules &amp; manual review controls (+$0.02 per screened tx)
+                  </div>
                 </div>
-              </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isInstantPayout}
-                onClick={() => setIsInstantPayout(!isInstantPayout)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  isInstantPayout ? 'bg-[#6929EC]' : 'bg-[#EAE7F5]'
-                }`}
-              >
-                <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                    isInstantPayout ? 'translate-x-5' : 'translate-x-0'
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={enableRadarTeams}
+                  onClick={() => setEnableRadarTeams(!enableRadarTeams)}
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none ${
+                    enableRadarTeams ? 'bg-[#6929EC]' : 'bg-[#EAE7F5]'
                   }`}
-                />
-              </button>
+                >
+                  <span
+                    className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg transition duration-200 ${
+                      enableRadarTeams ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-[13px] font-bold text-[#110E1B]">Instant Payout to Debit Card</div>
+                  <div className="text-[11.5px] text-[#5E5B70]">
+                    Funds settled in &lt; 30 minutes (1.50% fee, min $0.50)
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={isInstantPayout}
+                  onClick={() => setIsInstantPayout(!isInstantPayout)}
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none ${
+                    isInstantPayout ? 'bg-[#6929EC]' : 'bg-[#EAE7F5]'
+                  }`}
+                >
+                  <span
+                    className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg transition duration-200 ${
+                      isInstantPayout ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+              </div>
             </div>
           </div>
         </div>
       }
       resultPanel={
         <div className="space-y-6">
-          {/* Main Payout Card: Signature Electric Violet */}
+          {/* Main Payout Card */}
           <div className="bg-gradient-to-b from-[#6929EC] to-[#4F14C7] rounded-[20px] p-5 sm:p-7 text-white shadow-[0_20px_48px_-12px_rgba(105,41,236,0.36)] relative overflow-hidden">
-            <div className="flex items-center justify-between pb-4 border-b border-white/20 mb-4">
+            <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/20 mb-4 flex-wrap">
               <span className="text-[11px] font-mono uppercase tracking-[0.08em] text-white/90 font-bold">
                 {calcMode === 'standard' ? 'Stripe Payout Statement' : 'Reverse Invoice Target'}
               </span>
-              <span className="text-[11px] font-mono text-white/80">
-                Rate: {totalPercentageRate.toFixed(2)}% + ${totalFixedFee.toFixed(2)}
+              <span className="text-[11px] font-mono text-white/90">
+                {results.achCapApplied
+                  ? 'ACH $5.00 Cap Active'
+                  : `${results.totalPercentRate.toFixed(2)}% + ${currencySymbol}${results.fixedRate.toFixed(2)}`}
               </span>
             </div>
 
@@ -728,115 +997,173 @@ Calculated via SwiftKitHub: ${window.location.href}`;
               <div className="text-[12px] text-white/90 font-medium mb-1">
                 {calcMode === 'standard' ? 'Net Seller Cash Deposited' : 'Required Amount to Bill Client'}
               </div>
-              <div className="flex items-baseline gap-3">
+              <div className="flex items-baseline gap-3 flex-wrap">
                 <span className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight tabular-nums text-white">
                   {currencySymbol}
                   <OdometerNumber
-                    value={(calcMode === 'standard' ? standardResults.netCashDeposit : reverseResults.requiredGross).toFixed(2)}
+                    value={(calcMode === 'standard' ? results.netDeposit : results.requiredGross).toFixed(2)}
                   />
                 </span>
                 <span className="text-sm font-bold text-emerald-300">
                   {calcMode === 'standard'
-                    ? `${(100 - standardResults.effectiveFeePercent).toFixed(2)}% retained`
-                    : `+${formatCurrency(reverseResults.feeDeducted, currencySymbol)} fee passed`}
+                    ? `${(100 - results.effectiveFeePercent).toFixed(2)}% retained`
+                    : `+${formatCurrency(results.totalFees, currencySymbol)} fee recovered`}
                 </span>
               </div>
             </div>
 
-            {/* Quick KPI Grid */}
+            {/* KPI Grid */}
             <div className="grid grid-cols-3 gap-2 p-3.5 rounded-[14px] bg-white/10 border border-white/15 mb-5 text-center">
               <div>
-                <div className="text-[10px] text-white/70 font-semibold uppercase tracking-wider mb-0.5">
+                <div className="text-[10px] text-white/75 font-semibold uppercase tracking-wider mb-0.5">
                   {calcMode === 'standard' ? 'Total Stripe Fee' : 'Fee Recovered'}
                 </div>
                 <div className="text-[14px] font-extrabold text-rose-200 tabular-nums">
-                  -{formatCurrency(calcMode === 'standard' ? standardResults.totalDeductions : reverseResults.feeDeducted, currencySymbol)}
+                  -{formatCurrency(results.totalFees, currencySymbol)}
                 </div>
               </div>
 
               <div>
-                <div className="text-[10px] text-white/70 font-semibold uppercase tracking-wider mb-0.5">
+                <div className="text-[10px] text-white/75 font-semibold uppercase tracking-wider mb-0.5">
                   Effective Cut
                 </div>
                 <div className="text-[14px] font-extrabold text-white tabular-nums">
-                  {calcMode === 'standard'
-                    ? `${standardResults.effectiveFeePercent.toFixed(2)}%`
-                    : `${reverseResults.effectiveFeePercent.toFixed(2)}%`}
+                  {results.effectiveFeePercent.toFixed(2)}%
                 </div>
               </div>
 
               <div>
-                <div className="text-[10px] text-white/70 font-semibold uppercase tracking-wider mb-0.5">
+                <div className="text-[10px] text-white/75 font-semibold uppercase tracking-wider mb-0.5">
                   Net Profit
                 </div>
                 <div className="text-[14px] font-extrabold text-emerald-200 tabular-nums">
-                  {formatCurrency(calcMode === 'standard' ? standardResults.netProfitAfterCogs : reverseResults.netProfitAfterCogs, currencySymbol)}
+                  {formatCurrency(results.netProfitAfterCogs, currencySymbol)}
                 </div>
               </div>
             </div>
 
-            {/* Itemized Deductions List */}
+            {/* Itemized Deductions */}
             <div className="space-y-2 text-xs pt-2">
               <div className="flex justify-between py-1 border-b border-white/15">
-                <span className="text-white/80">Base Card Processing (2.9%):</span>
+                <span className="text-white/85">
+                  {activeRailConfig.label} ({results.railRatePercent.toFixed(2)}%
+                  {results.achCapApplied ? ' • capped at $5.00' : ''}):
+                </span>
                 <span className="font-mono font-bold text-rose-200">
-                  -{formatCurrency((calcMode === 'standard' ? standardResults.gross : reverseResults.requiredGross) * 0.029, currencySymbol)}
+                  -{formatCurrency(results.railPercentFee, currencySymbol)}
                 </span>
               </div>
-              <div className="flex justify-between py-1 border-b border-white/15">
-                <span className="text-white/80">Per-Transaction Fixed Fee:</span>
-                <span className="font-mono font-bold text-rose-200">
-                  -{formatCurrency(baseFixedFee, currencySymbol)}
-                </span>
-              </div>
-              {isInternational && (
+              {results.railFixedFee > 0 && (
                 <div className="flex justify-between py-1 border-b border-white/15">
-                  <span className="text-white/80">International Card Surcharge (+1.5%):</span>
+                  <span className="text-white/85">Per-Transaction Fixed Fee:</span>
                   <span className="font-mono font-bold text-rose-200">
-                    -{formatCurrency((calcMode === 'standard' ? standardResults.gross : reverseResults.requiredGross) * 0.015, currencySymbol)}
+                    -{formatCurrency(results.railFixedFee, currencySymbol)}
                   </span>
                 </div>
               )}
-              {isCurrencyConversion && (
+              {results.intlFee > 0 && (
                 <div className="flex justify-between py-1 border-b border-white/15">
-                  <span className="text-white/80">Currency Conversion Spread (+1.0%):</span>
+                  <span className="text-white/85">International Card Surcharge (+1.50%):</span>
                   <span className="font-mono font-bold text-rose-200">
-                    -{formatCurrency((calcMode === 'standard' ? standardResults.gross : reverseResults.requiredGross) * 0.01, currencySymbol)}
+                    -{formatCurrency(results.intlFee, currencySymbol)}
                   </span>
                 </div>
               )}
-              {invoicingTier !== 'none' && (
+              {results.fxFee > 0 && (
                 <div className="flex justify-between py-1 border-b border-white/15">
-                  <span className="text-white/80">Invoicing ({invoicingTier === 'plus' ? '0.5%' : '0.4%'}):</span>
+                  <span className="text-white/85">Currency Conversion Spread (+1.00%):</span>
                   <span className="font-mono font-bold text-rose-200">
-                    -{formatCurrency((calcMode === 'standard' ? standardResults.gross : reverseResults.requiredGross) * (invoicingTier === 'plus' ? 0.005 : 0.004), currencySymbol)}
+                    -{formatCurrency(results.fxFee, currencySymbol)}
                   </span>
                 </div>
               )}
-              {isInstantPayout && (
+              {results.billingFee > 0 && (
                 <div className="flex justify-between py-1 border-b border-white/15">
-                  <span className="text-white/80">Instant Debit Payout (1.5%):</span>
+                  <span className="text-white/85">Stripe Billing Recurring (+0.70%):</span>
                   <span className="font-mono font-bold text-rose-200">
-                    -{formatCurrency(calcMode === 'standard' ? standardResults.instantPayoutFee : (reverseResults.targetNet / 0.985) * 0.015, currencySymbol)}
+                    -{formatCurrency(results.billingFee, currencySymbol)}
+                  </span>
+                </div>
+              )}
+              {results.taxFee > 0 && (
+                <div className="flex justify-between py-1 border-b border-white/15">
+                  <span className="text-white/85">Stripe Tax Basic (+0.50%):</span>
+                  <span className="font-mono font-bold text-rose-200">
+                    -{formatCurrency(results.taxFee, currencySymbol)}
+                  </span>
+                </div>
+              )}
+              {results.invoicingFee > 0 && (
+                <div className="flex justify-between py-1 border-b border-white/15">
+                  <span className="text-white/85">
+                    Stripe Invoicing ({invoicingTier === 'plus' ? '+0.50%' : '+0.40%'}):
+                  </span>
+                  <span className="font-mono font-bold text-rose-200">
+                    -{formatCurrency(results.invoicingFee, currencySymbol)}
+                  </span>
+                </div>
+              )}
+              {results.radarFee > 0 && (
+                <div className="flex justify-between py-1 border-b border-white/15">
+                  <span className="text-white/85">Radar for Fraud Teams (+$0.02):</span>
+                  <span className="font-mono font-bold text-rose-200">
+                    -{formatCurrency(results.radarFee, currencySymbol)}
+                  </span>
+                </div>
+              )}
+              {results.instantPayoutFee > 0 && (
+                <div className="flex justify-between py-1 border-b border-white/15">
+                  <span className="text-white/85">Instant Debit Payout (1.50%, min $0.50):</span>
+                  <span className="font-mono font-bold text-rose-200">
+                    -{formatCurrency(results.instantPayoutFee, currencySymbol)}
                   </span>
                 </div>
               )}
               <div className="flex justify-between pt-1.5 font-bold text-sm text-white">
                 <span>{calcMode === 'standard' ? 'Actual Bank Deposit:' : 'Delivered to You:'}</span>
                 <span className="font-mono text-emerald-300">
-                  {formatCurrency(calcMode === 'standard' ? standardResults.netCashDeposit : reverseResults.targetNet, currencySymbol)}
+                  {formatCurrency(results.netDeposit, currencySymbol)}
                 </span>
               </div>
             </div>
+
+            {/* ACH vs Card Savings Tip */}
+            {rail !== 'ach_direct_debit' && results.savingsWithAch > 1 && (
+              <div className="mt-4 p-3 rounded-[12px] bg-white/10 border border-white/20 flex items-start justify-between gap-3 text-[11.5px]">
+                <div className="flex items-start gap-2">
+                  <Landmark className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
+                  <span className="text-white/95 leading-snug">
+                    Switch this charge to <strong className="text-white">ACH Direct Debit (0.8%, $5 cap)</strong> to pay{' '}
+                    <strong className="text-emerald-300">{formatCurrency(results.achEquivalentFee, currencySymbol)}</strong> and save{' '}
+                    <strong className="text-emerald-300">{formatCurrency(results.savingsWithAch, currencySymbol)}</strong>.
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setRail('ach_direct_debit')}
+                  className="px-2.5 py-1 rounded-[7px] bg-white text-[#5B1FD6] font-bold text-[11px] shrink-0 cursor-pointer hover:bg-slate-100"
+                >
+                  Test ACH
+                </button>
+              </div>
+            )}
           </div>
 
-          {/* Volume Sensitivity Matrix Table */}
+          {/* Monthly Volume Scaling Table */}
           <div className="p-5 rounded-[16px] bg-white border border-[#EAE7F5] shadow-xs">
-            <h3 className="text-[14px] font-bold text-[#110E1B] mb-1">
-              Monthly Volume Scaling Table
-            </h3>
+            <div className="flex items-center justify-between gap-2 mb-1 flex-wrap">
+              <h3 className="text-[14px] font-bold text-[#110E1B]">
+                Monthly Volume Scaling vs Polar.sh MoR
+              </h3>
+              <a
+                href="/stripe-vs-lemon-squeezy-vs-polar-mor"
+                className="text-[11px] font-semibold text-[#6929EC] hover:underline"
+              >
+                Full MoR Comparison →
+              </a>
+            </div>
             <p className="text-[12px] text-[#5E5B70] mb-4">
-              Estimated total Stripe deductions vs Merchant of Record (MoR) across transaction volume
+              Stripe fees under your active settings compared against Polar.sh Starter MoR (5.0% + $0.50 tax-inclusive)
             </p>
 
             <div className="overflow-x-auto">
@@ -847,7 +1174,7 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                     <th className="pb-2">Tx Count</th>
                     <th className="pb-2">Stripe Fees</th>
                     <th className="pb-2">Net Deposit</th>
-                    <th className="pb-2 text-right">Vs MoR (5%)</th>
+                    <th className="pb-2 text-right">Vs Polar MoR</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F0EDFA]">
@@ -863,8 +1190,14 @@ Calculated via SwiftKitHub: ${window.location.href}`;
                       <td className="py-2.5 text-emerald-600 font-bold tabular-nums">
                         {formatCurrency(row.net, currencySymbol)}
                       </td>
-                      <td className="py-2.5 text-right font-semibold text-emerald-700 tabular-nums">
-                        +{formatCurrency(row.savingsVsMor, currencySymbol)} saved
+                      <td
+                        className={`py-2.5 text-right font-semibold tabular-nums ${
+                          row.savingsVsMor >= 0 ? 'text-emerald-700' : 'text-amber-700'
+                        }`}
+                      >
+                        {row.savingsVsMor >= 0
+                          ? `+${formatCurrency(row.savingsVsMor, currencySymbol)} saved`
+                          : `${formatCurrency(row.savingsVsMor, currencySymbol)} diff`}
                       </td>
                     </tr>
                   ))}
@@ -875,16 +1208,16 @@ Calculated via SwiftKitHub: ${window.location.href}`;
         </div>
       }
       recommendedRail={<RecommendedToolsRail currentSlug={route.slug} />}
-      seoContent={<BentoSeoSection route={route} currencySymbol={currencySymbol} />}
+      seoContent={<BentoSeoSection route={route} currencySymbol={currencySymbol} showRelatedLinks={false} />}
     >
       <ReceiptCanvasModal
         isOpen={isReceiptOpen}
         onClose={() => setIsReceiptOpen(false)}
         inputs={modalInputs}
         outputs={modalOutputs}
-        platformName="Stripe Payment Processing"
+        platformName={`Stripe ${activeRailConfig.label}`}
         currencySymbol={currencySymbol}
-        toolTitle="Stripe Fee & Net-to-Gross Invoice Statement"
+        toolTitle="Stripe Fee & Reverse Invoice Statement"
       />
     </ToolPageTemplate>
   );

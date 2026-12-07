@@ -254,15 +254,8 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
     initialParams?.get('bill') === 'annual' ? 'annual' : 'monthly'
   );
   const [pricingRegion, setPricingRegion] = useState<ShopifyPricingRegion>(() => {
-    if (initialParams?.get('region') === 'us') return 'us_standard';
     if (initialParams?.get('region') === 'intl') return 'international';
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      if (tz.startsWith('America/') && !tz.includes('Sao_Paulo') && !tz.includes('Buenos_Aires')) {
-        return 'us_standard';
-      }
-    } catch {}
-    return 'international';
+    return 'us_standard';
   });
   const [gatewayMode, setGatewayMode] = useState<ShopifyGatewayMode>(readParamGateway);
 
@@ -419,6 +412,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
     const params = new URLSearchParams();
     params.set('plan', planId);
     params.set('bill', billingCycle);
+    params.set('region', pricingRegion === 'international' ? 'intl' : 'us');
     params.set('gw', gatewayMode);
     params.set('price', String(itemPrice));
     if (shippingCharged > 0) params.set('ship_charge', String(shippingCharged));
@@ -448,10 +442,10 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
         ? `3rd-Party Gateway Surcharge (${metrics.thirdPartyPenaltyPct}%): -${formatCurrency(metrics.thirdPartyPenaltyFee, currencySymbol)}`
         : null,
       metrics.internationalCardFee > 0
-        ? `International Card (+1.5%): -${formatCurrency(metrics.internationalCardFee, currencySymbol)}`
+        ? `International Card (+${metrics.internationalCardRatePct.toFixed(1)}%): -${formatCurrency(metrics.internationalCardFee, currencySymbol)}`
         : null,
       metrics.currencyConversionFee > 0
-        ? `Currency Conversion (+2.0%): -${formatCurrency(metrics.currencyConversionFee, currencySymbol)}`
+        ? `Currency Conversion (+${metrics.currencyConversionRatePct.toFixed(1)}% gross): -${formatCurrency(metrics.currencyConversionFee, currencySymbol)}`
         : null,
       `Total Transaction Fees: -${formatCurrency(metrics.totalTransactionFeesPerOrder, currencySymbol)} (${formatPercent(metrics.effectiveTransactionFeePct)})`,
       `COGS + Shipping + Refund Drag: -${formatCurrency(cogs + sellerShippingCost + metrics.refundDragCost, currencySymbol)}`,
@@ -900,6 +894,39 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                       </div>
                     </div>
 
+                    {/* Store Region Selector */}
+                    <div>
+                      <label className="block text-[12px] font-medium text-[#4C485F] mb-1.5">
+                        Store Billing &amp; Currency Region
+                      </label>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setPricingRegion('us_standard')}
+                          className={`p-2 rounded-[10px] border text-left transition-colors cursor-pointer ${
+                            pricingRegion === 'us_standard'
+                              ? 'border-[#6929EC] bg-[#F7F5FC] text-[#110E1B]'
+                              : 'border-[#110E1B]/[0.08] bg-[#F3F3F6]/40 text-[#5E5B70] hover:border-[#110E1B]/[0.15]'
+                          }`}
+                        >
+                          <div className="font-semibold text-[#110E1B]">US Store (USD)</div>
+                          <div className="text-[11px] text-[#86829A]">$39/$105/$399 • 1.5% gross FX</div>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPricingRegion('international')}
+                          className={`p-2 rounded-[10px] border text-left transition-colors cursor-pointer ${
+                            pricingRegion === 'international'
+                              ? 'border-[#6929EC] bg-[#F7F5FC] text-[#110E1B]'
+                              : 'border-[#110E1B]/[0.08] bg-[#F3F3F6]/40 text-[#5E5B70] hover:border-[#110E1B]/[0.15]'
+                          }`}
+                        >
+                          <div className="font-semibold text-[#110E1B]">International Store</div>
+                          <div className="text-[11px] text-[#86829A]">$25/$65/$399 • 2.0% gross FX</div>
+                        </button>
+                      </div>
+                    </div>
+
                     {/* Cross-Border Toggles */}
                     <div className="flex flex-wrap gap-4 pt-1">
                       <label className="inline-flex items-center gap-2 text-[#5E5B70] cursor-pointer select-none">
@@ -909,7 +936,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                           onChange={(e) => setIsInternationalCard(e.target.checked)}
                           className="w-4 h-4 rounded border-[#110E1B]/[0.20] accent-[#6929EC]"
                         />
-                        <span>International card surcharge (+1.5%)</span>
+                        <span>International card surcharge (+1.0%)</span>
                       </label>
                       <label className="inline-flex items-center gap-2 text-[#5E5B70] cursor-pointer select-none">
                         <input
@@ -918,7 +945,7 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
                           onChange={(e) => setIsCurrencyConversion(e.target.checked)}
                           className="w-4 h-4 rounded border-[#110E1B]/[0.20] accent-[#6929EC]"
                         />
-                        <span>Currency conversion spread (+2.0%)</span>
+                        <span>Currency conversion fee (+{pricingRegion === 'international' ? '2.0% Non-US' : '1.5% US'} on gross)</span>
                       </label>
                     </div>
 
@@ -1341,8 +1368,8 @@ export const ShopifyFeeCalculatorPage: React.FC<ShopifyFeeCalculatorPageProps> =
               <div className="flex items-start gap-2.5 p-3 rounded-[12px] bg-[#FAF9FD] border border-[#DCD8EC]">
                 <Store className="w-4 h-4 text-[#6929EC] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#110E1B] font-bold">Cross-Border Card Drag:</strong>{' '}
-                  International cards incur +1.5% and currency conversion spreads via Shopify Markets incur +2.0% above standard domestic processing.
+                  <strong className="text-[#110E1B] font-bold">Cross-Border Card &amp; Gross FX Drag:</strong>{' '}
+                  International cards incur +1.0% on Shopify Payments and currency conversion via Shopify Markets incurs +1.5% for US stores (+2.0% non-US), calculated directly on the gross order total (April 2026 update).
                 </div>
               </div>
             </div>

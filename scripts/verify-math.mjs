@@ -46,6 +46,7 @@ import {
   calculateMorMigrationComparison,
   calculateEuParcelDutyMetrics,
   calculatePaypalMerchantFees,
+  calculateStripeMerchantFees,
 } from '../src/utils/calculatorMath.js';
 
 
@@ -1395,12 +1396,15 @@ assert(shopifyBasic.cardProcessingFee === 2.18, "Shopify Basic: Card Processing 
 assert(shopifyBasic.thirdPartyPenaltyFee === 0, "Shopify Basic: 0% 3rd-party surcharge with Shopify Payments");
 assert(shopifyBasic.profitBeforeAdsAndSaas === 37.84, "Shopify Basic: Pre-ad Unit Profit == $37.84");
 assert(shopifyBasic.netProfitPerOrder === 21.64, "Shopify Basic: Net Profit/Order incl. amortized SaaS == $21.64");
-assert(shopifyBasic.planComparison[1].upgradeBreakEvenGmv === 22000, "Shopify Basic -> Grow: Upgrade Break-Even GMV == $22,000/mo");
+assert(shopifyBasic.planComparison[1].upgradeBreakEvenGmv === 33000, "Shopify Basic -> Grow (Monthly): Upgrade Break-Even GMV == $33,000/mo");
+assert(shopifyBasic.planComparison[2].upgradeBreakEvenGmv === 147000, "Shopify Grow -> Advanced (Monthly): Upgrade Break-Even GMV == $147,000/mo");
+assert(shopifyBasic.planComparison[3].upgradeBreakEvenGmv === 760400, "Shopify Advanced -> Plus (Monthly): Upgrade Break-Even GMV == $760,400/mo");
 
-const shopifyScale = calculateShopifyFeeMetrics({
+const shopifyAnnual = calculateShopifyFeeMetrics({
   planId: 'basic',
-  billingCycle: 'monthly',
+  billingCycle: 'annual',
   gatewayMode: 'shopify_payments',
+  pricingRegion: 'us_standard',
   itemPrice: 100,
   shippingCharged: 0,
   discountPercent: 0,
@@ -1413,12 +1417,33 @@ const shopifyScale = calculateShopifyFeeMetrics({
   isInternationalCard: false,
   isCurrencyConversion: false,
 });
-assert(shopifyScale.recommendedPlanId === 'grow', "Shopify $30k/mo GMV: Optimal Plan == Grow");
+assert(shopifyAnnual.planComparison[1].upgradeBreakEvenGmv === 25000, "Shopify Basic -> Grow (Annual): Upgrade Break-Even GMV == $25,000/mo");
+assert(shopifyAnnual.recommendedPlanId === 'grow', "Shopify $30k/mo GMV (Annual): Optimal Plan == Grow");
+
+const shopifyScale = calculateShopifyFeeMetrics({
+  planId: 'basic',
+  billingCycle: 'monthly',
+  gatewayMode: 'shopify_payments',
+  pricingRegion: 'us_standard',
+  itemPrice: 100,
+  shippingCharged: 0,
+  discountPercent: 0,
+  cogs: 25,
+  sellerShippingCost: 7,
+  adSpendCpa: 20,
+  refundRatePercent: 1.5,
+  monthlyOrders: 400,
+  monthlyAppsCost: 50,
+  isInternationalCard: false,
+  isCurrencyConversion: false,
+});
+assert(shopifyScale.recommendedPlanId === 'grow', "Shopify $40k/mo GMV (Monthly): Optimal Plan == Grow");
 
 const shopify3p = calculateShopifyFeeMetrics({
   planId: 'basic',
   billingCycle: 'monthly',
   gatewayMode: 'external_stripe',
+  pricingRegion: 'us_standard',
   itemPrice: 100,
   shippingCharged: 0,
   discountPercent: 0,
@@ -1432,8 +1457,28 @@ const shopify3p = calculateShopifyFeeMetrics({
   isCurrencyConversion: true,
 });
 assert(shopify3p.thirdPartyPenaltyFee === 2.00, "Shopify 3rd-Party Gateway (Basic): 2.0% penalty == $2.00");
-assert(shopify3p.internationalCardFee === 1.50 && shopify3p.currencyConversionFee === 2.00, "Shopify Cross-Border: +1.5% Intl ($1.50) + 2.0% FX ($2.00)");
-assert(shopify3p.totalTransactionFeesPerOrder === 8.70, "Shopify 3P + Intl + FX Total Processing == $8.70");
+assert(shopify3p.internationalCardFee === 1.00 && shopify3p.currencyConversionFee === 1.50, "Shopify US Cross-Border: +1.0% Intl ($1.00) + 1.5% gross FX ($1.50)");
+assert(shopify3p.totalTransactionFeesPerOrder === 7.70, "Shopify US 3P + Intl + FX Total Processing == $7.70");
+
+const shopify3pIntl = calculateShopifyFeeMetrics({
+  planId: 'basic',
+  billingCycle: 'monthly',
+  gatewayMode: 'external_stripe',
+  pricingRegion: 'international',
+  itemPrice: 100,
+  shippingCharged: 0,
+  discountPercent: 0,
+  cogs: 30,
+  sellerShippingCost: 5,
+  adSpendCpa: 15,
+  refundRatePercent: 0,
+  monthlyOrders: 100,
+  monthlyAppsCost: 0,
+  isInternationalCard: true,
+  isCurrencyConversion: true,
+});
+assert(shopify3pIntl.currencyConversionFee === 2.00, "Shopify Non-US Store FX: 2.0% gross FX == $2.00");
+assert(shopify3pIntl.totalTransactionFeesPerOrder === 8.20, "Shopify Non-US 3P + Intl + FX Total Processing == $8.20");
 
 const shopifyReverse = solveShopifyPriceForTargetProfit(25, {
   planId: 'basic',
@@ -1695,6 +1740,86 @@ const ppInstantHighRev = calculatePaypalMerchantFees({
 });
 assert(ppInstantHighRev.requiredGross === 2088.37, "PayPal Reverse $2000 + Instant Max Cap ($15): Gross == $2088.37", 2088.37, ppInstantHighRev.requiredGross);
 assert(ppInstantHighRev.instantTransferFee === 15.00, "PayPal Reverse $2000 + Instant Max Cap: Instant fee == $15.00", 15.00, ppInstantHighRev.instantTransferFee);
+
+// 22. 2026 Stripe US Merchant Fee & Reverse Invoice Suite
+const stripeCard100 = calculateStripeMerchantFees({ mode: 'standard', amount: 100, rail: 'card_online' });
+assert(stripeCard100.totalFees === 3.20, "Stripe Online Card $100: Total fee == $3.20", 3.20, stripeCard100.totalFees);
+assert(stripeCard100.netDeposit === 96.80, "Stripe Online Card $100: Net deposit == $96.80", 96.80, stripeCard100.netDeposit);
+
+const stripeManual100 = calculateStripeMerchantFees({ mode: 'standard', amount: 100, rail: 'card_manual' });
+assert(stripeManual100.totalFees === 3.70, "Stripe Manual Keyed $100: 3.4% + $0.30 == $3.70", 3.70, stripeManual100.totalFees);
+assert(stripeManual100.netDeposit === 96.30, "Stripe Manual Keyed $100: Net == $96.30", 96.30, stripeManual100.netDeposit);
+
+const stripeTerminal60 = calculateStripeMerchantFees({ mode: 'standard', amount: 60, rail: 'terminal_in_person' });
+assert(stripeTerminal60.totalFees === 1.67, "Stripe Terminal $60: 2.7% + $0.05 == $1.67", 1.67, stripeTerminal60.totalFees);
+assert(stripeTerminal60.netDeposit === 58.33, "Stripe Terminal $60: Net == $58.33", 58.33, stripeTerminal60.netDeposit);
+
+const stripeAch500 = calculateStripeMerchantFees({ mode: 'standard', amount: 500, rail: 'ach_direct_debit' });
+assert(stripeAch500.totalFees === 4.00 && stripeAch500.achCapApplied === false, "Stripe ACH $500 (Uncapped): 0.8% == $4.00", 4.00, stripeAch500.totalFees);
+
+const stripeAch2500 = calculateStripeMerchantFees({ mode: 'standard', amount: 2500, rail: 'ach_direct_debit' });
+assert(stripeAch2500.totalFees === 5.00 && stripeAch2500.achCapApplied === true, "Stripe ACH $2,500 (Capped): $5.00 cap active", 5.00, stripeAch2500.totalFees);
+assert(stripeAch2500.netDeposit === 2495.00, "Stripe ACH $2,500: Net == $2,495.00", 2495.00, stripeAch2500.netDeposit);
+
+const stripeLink100 = calculateStripeMerchantFees({
+  mode: 'standard',
+  amount: 100,
+  rail: 'link_instant_bank',
+  isInternationalCard: true,
+  isCurrencyConversion: true,
+});
+assert(stripeLink100.totalFees === 2.90 && stripeLink100.intlFee === 0 && stripeLink100.fxFee === 0, "Stripe Link Instant Bank $100: 2.6% + $0.30 == $2.90 (no card FX/intl)", 2.90, stripeLink100.totalFees);
+
+const stripeSaasStack = calculateStripeMerchantFees({
+  mode: 'standard',
+  amount: 100,
+  rail: 'card_online',
+  isInternationalCard: true,
+  isCurrencyConversion: true,
+  enableBilling: true,
+  enableTax: true,
+  enableRadarTeams: true,
+});
+assert(stripeSaasStack.totalFees === 6.92, "Stripe Global SaaS $100 (Card+Intl+FX+Billing+Tax+Radar): Fee == $6.92", 6.92, stripeSaasStack.totalFees);
+assert(stripeSaasStack.netDeposit === 93.08, "Stripe Global SaaS $100: Net == $93.08", 93.08, stripeSaasStack.netDeposit);
+
+const stripeRevCard1000 = calculateStripeMerchantFees({ mode: 'reverse', targetNet: 1000, rail: 'card_online' });
+assert(stripeRevCard1000.requiredGross === 1030.18 && stripeRevCard1000.totalFees === 30.18, "Stripe Reverse Card $1,000: Bill $1,030.18 (-$30.18)", 1030.18, stripeRevCard1000.requiredGross);
+
+const stripeRevCard2500 = calculateStripeMerchantFees({ mode: 'reverse', targetNet: 2500, rail: 'card_online' });
+assert(stripeRevCard2500.requiredGross === 2574.97 && stripeRevCard2500.savingsWithAch === 69.97, "Stripe Reverse Card $2,500: Bill $2,574.97 (ACH saves $69.97)", 2574.97, stripeRevCard2500.requiredGross);
+
+const stripeRevAch500 = calculateStripeMerchantFees({ mode: 'reverse', targetNet: 500, rail: 'ach_direct_debit' });
+assert(stripeRevAch500.requiredGross === 504.03 && stripeRevAch500.achCapApplied === false, "Stripe Reverse ACH $500 (Uncapped): Bill $504.03", 504.03, stripeRevAch500.requiredGross);
+
+const stripeRevAch2500 = calculateStripeMerchantFees({ mode: 'reverse', targetNet: 2500, rail: 'ach_direct_debit' });
+assert(stripeRevAch2500.requiredGross === 2505.00 && stripeRevAch2500.totalFees === 5.00 && stripeRevAch2500.achCapApplied === true, "Stripe Reverse ACH $2,500 (Capped): Bill $2,505.00 (-$5.00)", 2505.00, stripeRevAch2500.requiredGross);
+
+const stripeRevInstantLow = calculateStripeMerchantFees({
+  mode: 'reverse',
+  targetNet: 20,
+  rail: 'card_online',
+  isInstantPayout: true,
+});
+assert(stripeRevInstantLow.requiredGross === 21.42 && stripeRevInstantLow.instantPayoutFee === 0.50, "Stripe Reverse $20 + Instant Min Floor ($0.50): Bill $21.42", 21.42, stripeRevInstantLow.requiredGross);
+
+const stripeRevInstant1000 = calculateStripeMerchantFees({
+  mode: 'reverse',
+  targetNet: 1000,
+  rail: 'card_online',
+  isInstantPayout: true,
+});
+const stripeFwdRoundTrip = calculateStripeMerchantFees({
+  mode: 'standard',
+  amount: stripeRevInstant1000.requiredGross,
+  rail: 'card_online',
+  isInstantPayout: true,
+});
+assert(stripeRevInstant1000.netDeposit === 1000.00 && stripeRevInstant1000.instantPayoutFee > 0.50, "Stripe Reverse $1,000 + Instant (1.5%): Net == $1,000.00", 1000.00, stripeRevInstant1000.netDeposit);
+assert(Math.abs(stripeFwdRoundTrip.netDeposit - 1000.00) <= 0.02, "Stripe Reverse $1,000 + Instant forward round-trip within $0.02", 1000.00, stripeFwdRoundTrip.netDeposit);
+
+const stripeZero = calculateStripeMerchantFees({ mode: 'standard', amount: 0, rail: 'card_online' });
+assert(stripeZero.gross === 0 && stripeZero.totalFees === 0, "Stripe $0 Boundary: 0 fees", 0, stripeZero.totalFees);
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {

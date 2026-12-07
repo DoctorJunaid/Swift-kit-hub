@@ -109,10 +109,10 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
       officialSource: 'Shopify Fee Calculator & Schedule',
       sourceUrl: '/shopify-fee-calculator',
       market: 'US Domestic (Online Checkout)',
-      lastChecked: 'October 2026',
+      lastChecked: 'December 2026',
       included: 'Official fee: Shopify Payments Basic card rate (2.9% + $0.30). Operational reserve: 3% estimated return allowance (not a platform fee).',
-      excluded: 'Monthly subscription ($39–$399/mo), third-party gateway fee (2% without Shopify Payments), international cards (+1.5%)',
-      nature: 'Configurable baseline assumption. Processing rates decrease to 2.4% + $0.30 on Advanced tier. Does not apply identically to every seller tier.'
+      excluded: 'Monthly subscription ($39–$399/mo), third-party gateway fee (2% without Shopify Payments), international cards (+1.0%)',
+      nature: 'Configurable baseline assumption. Processing rates decrease to 2.5% + $0.30 on Advanced tier. Does not apply identically to every seller tier.'
     },
     {
       id: 'tiktok-shop',

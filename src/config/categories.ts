@@ -817,40 +817,40 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categorySlug": "ecommerce-shopify-calculators",
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
-        "shortDescription": "Audit Basic, Shopify, and Advanced plans, third-party transaction cuts, and merchant gateway net margins.",
-        "metaDescription": "Calculate Shopify plan subscription costs, payment processing rates (2.9% + $0.30), and third-party gateway fee drag. Free tool with zero ads or signup.",
-        "formulaOrSpecs": "Net Payout = Gross Sale − (2.9% + $0.30) − Plan Cost − Currency FX Spread",
+        "shortDescription": "Compare 2026 Basic (2.9%), Grow (2.7%), Advanced (2.5%) & Plus plans, 3rd-party fees, +1.0% intl cards, gross FX, and $33k/mo upgrade break-even.",
+        "metaDescription": "Calculate 2026 Shopify Payments rates (Basic 2.9%, Grow 2.7%, Advanced 2.5%), 3rd-party penalties (0.6%–2%), gross FX fees, and $33k/mo upgrade break-even.",
+        "formulaOrSpecs": "Net Payout = Gross Sale − (2.9%/2.7%/2.5% + $0.30) − Plan Cost − Gross FX (1.5%/2.0%)",
         "faqs": [
           {
-            "question": "Does Shopify take a percentage of my sales?",
-            "answer": "If you use Shopify Payments, Shopify charges 0% platform transaction fees—you only pay standard credit card processing (2.9% + $0.30 on Basic). If you use an external gateway, Shopify adds a 2.0% penalty."
+            "question": "What are Shopify Payments US online card rates in 2026?",
+            "answer": "Shopify Payments US online card rates are 2.9% + $0.30 on Basic, 2.7% + $0.30 on Grow, 2.5% + $0.30 on Advanced, and 2.25% + $0.30 on Shopify Plus, with 0% third-party transaction fees."
           },
           {
             "question": "At what sales volume should I upgrade to Shopify Grow?",
-            "answer": "Upgrade when your monthly sales exceed approximately $22,000. At that point, the 0.3% rate reduction (from 2.9% to 2.6%) saves more than the $66 monthly plan difference."
+            "answer": "Upgrade when monthly sales exceed $33,000 on monthly billing ($25,000/mo on annual billing). At that point, the 0.2% processing savings (2.9% to 2.7%) beats the $66 monthly subscription gap."
           },
           {
-            "question": "Are in-person POS transaction rates the same as online?",
-            "answer": "No. In-person card-present POS transactions are cheaper (typically 2.5% + $0.00 on Basic) because the risk of fraud is lower."
+            "question": "Are Shopify POS in-person rates lower than online checkout?",
+            "answer": "Yes. Card-present Shopify POS rates are 2.6% + $0.10 on Basic, 2.5% + $0.10 on Grow, 2.4% + $0.10 on Advanced, and 2.3% + $0.10 on Shopify Plus."
           },
           {
             "question": "How does Shopify charge for international orders?",
-            "answer": "Shopify charges an additional 1.5% for international payment cards and 2.0% for currency conversion if selling in foreign currencies via Shopify Markets."
+            "answer": "Shopify adds +1.0% for internationally issued cards and 1.5% for US currency conversion (2.0% in UK/CA/EU/AU), calculated directly on the gross order amount since April 2026."
           },
           {
             "question": "Does this calculator include monthly SaaS plan costs?",
-            "answer": "This tool focuses on per-unit order economics. You can add your amortized monthly software overhead into the 'Additional Fixed Cost' field."
+            "answer": "Yes. It amortizes your selected Shopify subscription and monthly app stack across order volume and computes full monthly store net profit."
           }
         ],
         "relatedToolSlugs": [
-          "tiktok-shop-fee-calculator-us",
-          "tiktok-shop-fee-calculator-uk",
-          "etsy-fee-calculator",
+          "payout-statement-auditor",
           "stripe-fee-calculator",
-          "lemon-squeezy-vs-gumroad-calculator"
+          "paypal-fee-calculator",
+          "etsy-fee-calculator",
+          "break-even-roas-calculator"
         ],
         "badge": "Live Tool",
-        "description": "Audit Basic, Shopify, and Advanced plans, third-party transaction cuts, and merchant gateway net margins."
+        "description": "Compare 2026 Basic (2.9%), Grow (2.7%), Advanced (2.5%) & Plus plans, 3rd-party fees, +1.0% intl cards, gross FX, and $33k/mo upgrade break-even."
       },
       {
         "id": "tiktok-shop-fee-calculator-us",
@@ -983,46 +983,42 @@ export const CATEGORIES: CategoryDefinition[] = [
       },
       {
         "id": "stripe-fee-calculator",
-        "name": "Stripe Fee & Net-to-Gross Calculator",
+        "name": "Stripe Fee & Reverse Invoice Calculator",
         "slug": "stripe-fee-calculator",
         "path": "/stripe-fee-calculator",
         "categorySlug": "ecommerce-shopify-calculators",
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
-        "shortDescription": "Calculate standard domestic card fees (2.9% + $0.30) or find the exact gross to bill clients to net a target.",
-        "metaDescription": "Calculate Stripe merchant processing fees (2.9% + $0.30) and reverse fees to invoice clients exact amounts. Instant results with zero ads and no signup.",
-        "formulaOrSpecs": "Invoice Gross = (Target Net Payout + $0.30) ÷ (1 − 0.029)",
+        "shortDescription": "Calculate 2026 Stripe cards (2.9%+$0.30), ACH (0.8%, $5 cap), Terminal, Link, Billing (+0.7%), Tax (+0.5%), and exact reverse invoices.",
+        "metaDescription": "Calculate 2026 Stripe fees for cards (2.9%+$0.30), ACH (0.8%, $5 cap), Terminal, Billing (+0.7%), Tax (+0.5%), intl FX, and exact reverse client invoices.",
+        "formulaOrSpecs": "Invoice Gross = (Target Net Payout + Fixed Fee) ÷ (1 − Rail & Add-On Rate)",
         "faqs": [
           {
-            "question": "What is Stripe's standard fee for US businesses?",
-            "answer": "Stripe charges 2.9% + $0.30 per successful credit card charge for standard US domestic transactions."
+            "question": "What are Stripe's standard US fees in 2026 across payment methods?",
+            "answer": "Stripe US charges 2.9% + $0.30 for online cards, 3.4% + $0.30 for manually keyed cards, 2.7% + $0.05 for Terminal, 0.8% capped at $5.00 for ACH Direct Debit, and 2.6% + $0.30 for Link Instant Bank Payments."
           },
           {
-            "question": "How does the Reverse Invoice formula work?",
-            "answer": "The formula is: Target Gross = (Target Net + Fixed Fee) ÷ (1 - Percentage Rate). To receive $1,000 net at 2.9% + $0.30, calculate ($1,000 + $0.30) ÷ 0.971 = $1,030.18."
+            "question": "When does Stripe ACH Direct Debit hit the $5.00 fee cap?",
+            "answer": "At 0.8%, the $5.00 cap triggers at $625.00. On a $2,500 B2B invoice, ACH costs $5.00 flat instead of $72.80 standard ($74.97 reverse) on a card."
+          },
+          {
+            "question": "How much do Stripe Billing and Stripe Tax add to recurring SaaS charges?",
+            "answer": "Stripe Billing adds 0.7% on recurring volume and Stripe Tax Basic adds 0.5% per transaction."
           },
           {
             "question": "Does Stripe refund fees when I issue a customer refund?",
-            "answer": "No. Since 2020, Stripe does not return the original transaction fee when a customer charge is refunded."
-          },
-          {
-            "question": "What is the fee for Stripe Billing and Subscriptions?",
-            "answer": "Stripe Billing adds 0.5% to 0.8% on recurring charges for automated invoicing, smart dunning retries, and customer portal management."
-          },
-          {
-            "question": "Are international card fees added automatically?",
-            "answer": "Yes. Stripe automatically detects the issuing country of the card and adds a 1.5% international surcharge (+1% if currency conversion is needed)."
+            "answer": "No. Stripe retains the original processing fee on refunded transactions, and chargebacks carry a $15.00 dispute fee."
           }
         ],
         "relatedToolSlugs": [
+          "stripe-vs-lemon-squeezy-vs-polar-mor",
+          "paypal-fee-calculator",
           "shopify-fee-calculator",
-          "tiktok-shop-fee-calculator-us",
-          "tiktok-shop-fee-calculator-uk",
-          "etsy-fee-calculator",
-          "lemon-squeezy-vs-gumroad-calculator"
+          "payout-statement-auditor",
+          "product-margin-calculator"
         ],
         "badge": "Live Tool",
-        "description": "Calculate standard domestic card fees (2.9% + $0.30) or find the exact gross to bill clients to net a target."
+        "description": "Calculate 2026 Stripe cards (2.9%+$0.30), ACH (0.8%, $5 cap), Terminal, Link, Billing (+0.7%), Tax (+0.5%), and exact reverse invoices."
       },
       {
         "id": "lemon-squeezy-vs-gumroad-calculator",
