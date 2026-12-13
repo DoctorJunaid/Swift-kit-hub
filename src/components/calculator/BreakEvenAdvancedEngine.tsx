@@ -118,9 +118,9 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
       id: 'tiktok-shop',
       label: 'TikTok Shop US',
       icon: <ShoppingCart className="w-4 h-4" />,
-      tag: '8% Referral • 10% Creator Affiliate',
+      tag: '6% Referral • 10% Creator Affiliate',
       inputs: {
-        referralFeePercent: 8.0,
+        referralFeePercent: 6.0,
         processingFeePercent: 0,
         processingFeeFixed: 0,
         affiliatePercent: 10,
@@ -129,9 +129,9 @@ export const BreakEvenAdvancedEngine: React.FC<BreakEvenAdvancedEngineProps> = (
       officialSource: 'TikTok Shop US Fee Schedule',
       sourceUrl: '/tiktok-shop-fee-calculator-us',
       market: 'United States',
-      lastChecked: 'October 2026',
-      included: 'Official fee: 8.0% standard referral commission (card processing bundled). Voluntary setting: 10.0% creator affiliate cut. Operational reserve: 4.0% estimated return buffer.',
-      excluded: '5.0% fine jewelry reduced tier, Fulfilled by TikTok (FBT) warehouse storage & shipping, seller-funded shipping vouchers',
+      lastChecked: 'December 2026',
+      included: 'Official fee: 6.0% standard referral commission (card processing bundled). Voluntary setting: 10.0% creator affiliate cut. Operational reserve: 4.0% estimated return buffer.',
+      excluded: '5.0% jewelry/pre-owned tier, 20% Refund Admin Fee ($5.00/SKU cap), Fulfilled by TikTok (FBT) warehouse storage & shipping',
       nature: 'Configurable baseline assumption. Affiliate commission is voluntary (typically 5%–20%). Every input is editable.'
     },
     {

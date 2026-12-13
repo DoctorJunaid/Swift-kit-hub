@@ -6,9 +6,9 @@ import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { OdometerNumber } from '../common/OdometerNumber';
 import { ReceiptCanvasModal } from '../calculator/ReceiptCanvasModal';
 import {
-  calculateTikTokUkVatProfit,
-  TikTokUkVatProfitResult,
-  formatCurrency,
+  calculateTikTokUkDetailedMetrics,
+  TikTokUkDetailedOutputs,
+  TikTokUkSellerType,
   formatPercent,
 } from '../../utils/calculatorMath';
 import { CalculatorInputs, CalculatorOutputs } from '../../types/calculator';
@@ -25,7 +25,7 @@ import {
   ShieldCheck,
   Building2,
   User,
-  Percent,
+  Globe,
 } from 'lucide-react';
 
 interface TikTokShopUkVatPageProps {
@@ -40,7 +40,7 @@ interface UkPreset {
   price: number;
   cogs: number;
   fbtShipping: number;
-  isVatRegistered: boolean;
+  sellerType: TikTokUkSellerType;
   referralFeePercent: number;
   affiliatePercent: number;
 }
@@ -49,11 +49,11 @@ const TIKTOK_UK_PRESETS: UkPreset[] = [
   {
     id: 'uk-fashion',
     name: 'Official Benchmark (£36)',
-    sub: '9% referral • 10% affiliate • 20% VAT',
+    sub: '9% commission • 10% affiliate • 20% VAT',
     price: 36.0,
     cogs: 9.5,
     fbtShipping: 2.5,
-    isVatRegistered: true,
+    sellerType: 'uk_vat_registered',
     referralFeePercent: 9.0,
     affiliatePercent: 10.0,
   },
@@ -64,7 +64,7 @@ const TIKTOK_UK_PRESETS: UkPreset[] = [
     price: 22.0,
     cogs: 4.8,
     fbtShipping: 2.2,
-    isVatRegistered: true,
+    sellerType: 'uk_vat_registered',
     referralFeePercent: 9.0,
     affiliatePercent: 15.0,
   },
@@ -75,26 +75,37 @@ const TIKTOK_UK_PRESETS: UkPreset[] = [
     price: 75.0,
     cogs: 32.0,
     fbtShipping: 3.5,
-    isVatRegistered: true,
+    sellerType: 'uk_vat_registered',
     referralFeePercent: 5.0,
     affiliatePercent: 8.0,
   },
   {
     id: 'uk-sole-trader',
     name: 'Sole Trader Non-VAT (£14.99)',
-    sub: 'Under £90k threshold • No VAT drag',
+    sub: 'Under £90k threshold • £0 VAT',
     price: 14.99,
     cogs: 3.2,
     fbtShipping: 2.0,
-    isVatRegistered: false,
+    sellerType: 'uk_non_vat',
     referralFeePercent: 9.0,
     affiliatePercent: 12.0,
+  },
+  {
+    id: 'uk-overseas-omp',
+    name: 'Overseas ≤ £135 OMP (£60)',
+    sub: 'TikTok remits 20% VAT at checkout',
+    price: 60.0,
+    cogs: 15.0,
+    fbtShipping: 4.0,
+    sellerType: 'overseas_to_uk',
+    referralFeePercent: 9.0,
+    affiliatePercent: 10.0,
   },
 ];
 
 const UK_REFERRAL_TIERS = [
-  { label: 'Standard UK (9.0%)', rate: 9.0, desc: 'Apparel, Beauty, Home, Toys' },
-  { label: 'Electronics (5.0%)', rate: 5.0, desc: 'Audio, Gadgets, Peripherals' },
+  { label: 'Standard UK (9.0%)', rate: 9.0, desc: 'Apparel, Home, Toys (VAT-inclusive)' },
+  { label: 'Electronics & Beauty (5.0%)', rate: 5.0, desc: 'Reduced 5% eligible Electronics & Beauty' },
   { label: 'Custom Rate', rate: 9.0, desc: 'Enterprise rate override' },
 ];
 
@@ -214,15 +225,65 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
 
   // Core Inputs
   const [retailPriceIncVat, setRetailPriceIncVat] = useState<number>(36.0);
+  const [customerShippingIncVat, setCustomerShippingIncVat] = useState<number>(0.0);
   const [landedCostExVat, setLandedCostExVat] = useState<number>(9.5);
   const [fbtShippingExVat, setFbtShippingExVat] = useState<number>(2.5);
-  const [isVatRegistered, setIsVatRegistered] = useState<boolean>(true);
+  const [sellerType, setSellerType] = useState<TikTokUkSellerType>('uk_vat_registered');
+  const [reclaimCommissionInputVat, setReclaimCommissionInputVat] = useState<boolean>(false);
   const [referralFeePct, setReferralFeePct] = useState<number>(9.0);
   const [affiliateCommissionPct, setAffiliateCommissionPct] = useState<number>(10.0);
   const [adSpendCpa, setAdSpendCpa] = useState<number>(0.0);
+  const [refundRatePercent, setRefundRatePercent] = useState<number>(0.0);
 
   // Category selection
   const [selectedCategory, setSelectedCategory] = useState<string>('Standard UK (9.0%)');
+
+  // Hydrate URL query parameters on mount
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const num = (key: string): number | null => {
+      if (!params.has(key)) return null;
+      const v = parseFloat(params.get(key) || '');
+      return Number.isFinite(v) && v >= 0 ? v : null;
+    };
+    let touched = false;
+    const pPrice = num('price');
+    if (pPrice !== null) { setRetailPriceIncVat(pPrice); touched = true; }
+    const pShipCharged = num('ship_charged');
+    if (pShipCharged !== null) { setCustomerShippingIncVat(pShipCharged); touched = true; }
+    const pCogs = num('cogs');
+    if (pCogs !== null) { setLandedCostExVat(pCogs); touched = true; }
+    const pShip = num('shipping');
+    if (pShip !== null) { setFbtShippingExVat(pShip); touched = true; }
+    const pSeller = params.get('seller');
+    if (pSeller === 'uk_vat_registered' || pSeller === 'uk_non_vat' || pSeller === 'overseas_to_uk') {
+      setSellerType(pSeller);
+      touched = true;
+    } else if (params.has('vat')) {
+      setSellerType(params.get('vat') === '0' ? 'uk_non_vat' : 'uk_vat_registered');
+      touched = true;
+    }
+    if (params.has('reclaim')) {
+      setReclaimCommissionInputVat(params.get('reclaim') === '1');
+      touched = true;
+    }
+    const pRef = num('referral');
+    if (pRef !== null) {
+      setReferralFeePct(pRef);
+      if (pRef === 9.0) setSelectedCategory('Standard UK (9.0%)');
+      else if (pRef === 5.0) setSelectedCategory('Electronics & Beauty (5.0%)');
+      else setSelectedCategory('Custom Rate');
+      touched = true;
+    }
+    const pAff = num('affiliate');
+    if (pAff !== null) { setAffiliateCommissionPct(pAff); touched = true; }
+    const pCpa = num('cpa');
+    if (pCpa !== null) { setAdSpendCpa(pCpa); touched = true; }
+    const pRefund = num('refund');
+    if (pRefund !== null) { setRefundRatePercent(Math.min(100, pRefund)); touched = true; }
+    if (touched) setActivePreset('custom');
+  }, []);
 
   // Secondary tools state
   const [monthlyOrders, setMonthlyOrders] = useState<number>(400);
@@ -238,69 +299,117 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
   const handleApplyPreset = (preset: UkPreset) => {
     setActivePreset(preset.id);
     setRetailPriceIncVat(preset.price);
+    setCustomerShippingIncVat(0.0);
     setLandedCostExVat(preset.cogs);
     setFbtShippingExVat(preset.fbtShipping);
-    setIsVatRegistered(preset.isVatRegistered);
+    setSellerType(preset.sellerType);
     setReferralFeePct(preset.referralFeePercent);
     setAffiliateCommissionPct(preset.affiliatePercent);
     setAdSpendCpa(0.0);
+    setRefundRatePercent(0.0);
 
     if (preset.referralFeePercent === 9.0) setSelectedCategory('Standard UK (9.0%)');
-    else if (preset.referralFeePercent === 5.0) setSelectedCategory('Electronics (5.0%)');
+    else if (preset.referralFeePercent === 5.0) setSelectedCategory('Electronics & Beauty (5.0%)');
     else setSelectedCategory('Custom Rate');
   };
 
   const handleReset = () => {
+    setReclaimCommissionInputVat(false);
     handleApplyPreset(TIKTOK_UK_PRESETS[0]);
   };
 
-  // Calculate UK VAT profit metrics
-  const ukMetrics: TikTokUkVatProfitResult = useMemo(() => {
-    return calculateTikTokUkVatProfit(
+  const isVatRegistered = sellerType === 'uk_vat_registered';
+
+  // Calculate UK VAT & OMP profit metrics
+  const ukMetrics: TikTokUkDetailedOutputs = useMemo(() => {
+    return calculateTikTokUkDetailedMetrics({
       retailPriceIncVat,
+      customerShippingIncVat,
       landedCostExVat,
       fbtShippingExVat,
-      isVatRegistered,
+      sellerType,
       referralFeePct,
-      affiliateCommissionPct
-    );
+      affiliateCommissionPct,
+      reclaimCommissionInputVat,
+      adSpendCpa,
+      refundRatePercent,
+    });
   }, [
     retailPriceIncVat,
+    customerShippingIncVat,
     landedCostExVat,
     fbtShippingExVat,
-    isVatRegistered,
+    sellerType,
     referralFeePct,
     affiliateCommissionPct,
+    reclaimCommissionInputVat,
+    adSpendCpa,
+    refundRatePercent,
   ]);
 
-  // Net Profit adjusted for optional Ad CPA
-  const netProfitAfterAds = Number((ukMetrics.netProfit - adSpendCpa).toFixed(2));
-  const netMarginAfterAds =
-    retailPriceIncVat > 0 ? Number(((netProfitAfterAds / retailPriceIncVat) * 100).toFixed(2)) : 0;
+  const netProfitAfterAds = ukMetrics.netProfit;
+  const netMarginAfterAds = ukMetrics.netMarginPercent;
+  const grossOrderIncVat = ukMetrics.grossOrderIncVat;
 
-  // Opposite VAT scenario for side-by-side comparison
-  const oppositeVatMetrics = useMemo(() => {
-    return calculateTikTokUkVatProfit(
+  // VAT-registered vs Non-VAT comparison metrics
+  const vatRegisteredComparison = useMemo(
+    () =>
+      calculateTikTokUkDetailedMetrics({
+        retailPriceIncVat,
+        customerShippingIncVat,
+        landedCostExVat,
+        fbtShippingExVat,
+        sellerType: 'uk_vat_registered',
+        referralFeePct,
+        affiliateCommissionPct,
+        reclaimCommissionInputVat,
+        adSpendCpa,
+        refundRatePercent,
+      }),
+    [
       retailPriceIncVat,
+      customerShippingIncVat,
       landedCostExVat,
       fbtShippingExVat,
-      !isVatRegistered,
       referralFeePct,
-      affiliateCommissionPct
-    );
-  }, [
-    retailPriceIncVat,
-    landedCostExVat,
-    fbtShippingExVat,
-    isVatRegistered,
-    referralFeePct,
-    affiliateCommissionPct,
-  ]);
+      affiliateCommissionPct,
+      reclaimCommissionInputVat,
+      adSpendCpa,
+      refundRatePercent,
+    ]
+  );
+
+  const nonVatComparison = useMemo(
+    () =>
+      calculateTikTokUkDetailedMetrics({
+        retailPriceIncVat,
+        customerShippingIncVat,
+        landedCostExVat,
+        fbtShippingExVat,
+        sellerType: 'uk_non_vat',
+        referralFeePct,
+        affiliateCommissionPct,
+        reclaimCommissionInputVat: false,
+        adSpendCpa,
+        refundRatePercent,
+      }),
+    [
+      retailPriceIncVat,
+      customerShippingIncVat,
+      landedCostExVat,
+      fbtShippingExVat,
+      referralFeePct,
+      affiliateCommissionPct,
+      adSpendCpa,
+      refundRatePercent,
+    ]
+  );
 
   // Analytics logging
   useEffect(() => {
     debouncedTrackCalculation('tiktok-shop-fee-calculator-uk', {
       price: retailPriceIncVat,
+      seller_type: sellerType,
       is_vat_registered: isVatRegistered,
       referral_fee_pct: referralFeePct,
       net_profit: netProfitAfterAds,
@@ -308,6 +417,7 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
     });
   }, [
     retailPriceIncVat,
+    sellerType,
     isVatRegistered,
     referralFeePct,
     netProfitAfterAds,
@@ -319,12 +429,15 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams();
     params.set('price', String(retailPriceIncVat));
+    if (customerShippingIncVat > 0) params.set('ship_charged', String(customerShippingIncVat));
     params.set('cogs', String(landedCostExVat));
     params.set('shipping', String(fbtShippingExVat));
-    params.set('vat', isVatRegistered ? '1' : '0');
+    params.set('seller', sellerType);
+    if (reclaimCommissionInputVat) params.set('reclaim', '1');
     params.set('referral', String(referralFeePct));
     params.set('affiliate', String(affiliateCommissionPct));
     if (adSpendCpa > 0) params.set('cpa', String(adSpendCpa));
+    if (refundRatePercent > 0) params.set('refund', String(refundRatePercent));
 
     const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
     navigator.clipboard.writeText(url);
@@ -335,24 +448,34 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
 
   // Copy Summary audit text
   const handleCopySummary = () => {
+    const vatLine = ukMetrics.vatAppliesAtCheckout
+      ? sellerType === 'overseas_to_uk'
+        ? `TikTok UK 20% OMP VAT (≤ £135 Collected): -${formatGbp(ukMetrics.outputVat)}`
+        : `HMRC 20% Output VAT: -${formatGbp(ukMetrics.outputVat)}`
+      : sellerType === 'overseas_to_uk'
+      ? `Checkout VAT: £0.00 (Order > £135 — buyer pays UK import VAT)`
+      : `HMRC Output VAT: £0.00 (Non-VAT Registered Sole Trader)`;
     const lines = [
       `TikTok Shop UK Fee & VAT Audit`,
       `==================================`,
-      `Gross Retail Price (Inc VAT): ${formatGbp(ukMetrics.retailPriceIncVat)}`,
-      isVatRegistered
-        ? `HMRC 20% Output VAT: -${formatGbp(ukMetrics.outputVat)}`
-        : `HMRC Output VAT: £0.00 (Non-VAT Registered Sole Trader)`,
+      `Gross Order Total (Inc Shipping): ${formatGbp(ukMetrics.grossOrderIncVat)}`,
+      vatLine,
       `Net Revenue (Ex-VAT): ${formatGbp(ukMetrics.netRevenueExVat)}`,
-      `TikTok UK Referral Fee (${referralFeePct}%): -${formatGbp(ukMetrics.tiktokReferralFee)}`,
+      `TikTok UK Commission (${referralFeePct}%): -${formatGbp(ukMetrics.tiktokReferralFee)}`,
+      ukMetrics.commissionInputVatReclaim > 0
+        ? `Input VAT Reclaim on Commission: +${formatGbp(ukMetrics.commissionInputVatReclaim)} (Net ${formatGbp(ukMetrics.netCommissionAfterVatReclaim)})`
+        : null,
       `Creator Affiliate Commission (${affiliateCommissionPct}%): -${formatGbp(ukMetrics.tiktokAffiliateFee)}`,
       `Total Marketplace Fees: -${formatGbp(ukMetrics.totalMarketplaceFees)}`,
       `Landed COGS (Ex-VAT): -${formatGbp(landedCostExVat)}`,
       `FBT Shipping (Ex-VAT): -${formatGbp(fbtShippingExVat)}`,
+      ukMetrics.refundShippingLoss > 0
+        ? `Return Postage Drag (${refundRatePercent}% returns, £0 refund admin fee): -${formatGbp(ukMetrics.refundShippingLoss)}`
+        : null,
       adSpendCpa > 0 ? `Paid Ad CPA: -${formatGbp(adSpendCpa)}` : null,
       `----------------------------------`,
       `Net Seller Cash Deposit: ${formatGbp(netProfitAfterAds)}`,
       `Net Profit Margin: ${formatPercent(netMarginAfterAds)}`,
-      `HMRC VAT Status: ${isVatRegistered ? 'VAT-Registered (20% standard remittance)' : 'Non-Registered (<£90k)'}`,
       `Verified 2026 TikTok UK & HMRC Settlement Engine • SwiftKitHub`,
     ]
       .filter(Boolean)
@@ -368,14 +491,16 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
   const handleExportCsv = () => {
     const rows = [
       ['Metric', 'Per Unit (£ GBP)', `Monthly Projected (${monthlyOrders} orders)`],
-      ['Gross Retail Price (Inc VAT)', ukMetrics.retailPriceIncVat.toFixed(2), (ukMetrics.retailPriceIncVat * monthlyOrders).toFixed(2)],
-      ['HMRC Output VAT (20%)', (-ukMetrics.outputVat).toFixed(2), (-ukMetrics.outputVat * monthlyOrders).toFixed(2)],
+      ['Gross Order Total', ukMetrics.grossOrderIncVat.toFixed(2), (ukMetrics.grossOrderIncVat * monthlyOrders).toFixed(2)],
+      ['HMRC / OMP Output VAT (20%)', (-ukMetrics.outputVat).toFixed(2), (-ukMetrics.outputVat * monthlyOrders).toFixed(2)],
       ['Net Revenue Ex-VAT', ukMetrics.netRevenueExVat.toFixed(2), (ukMetrics.netRevenueExVat * monthlyOrders).toFixed(2)],
-      ['TikTok UK Referral Commission', (-ukMetrics.tiktokReferralFee).toFixed(2), (-ukMetrics.tiktokReferralFee * monthlyOrders).toFixed(2)],
+      ['TikTok UK Commission (Gross)', (-ukMetrics.tiktokReferralFee).toFixed(2), (-ukMetrics.tiktokReferralFee * monthlyOrders).toFixed(2)],
+      ['Input VAT Reclaim on Commission', ukMetrics.commissionInputVatReclaim.toFixed(2), (ukMetrics.commissionInputVatReclaim * monthlyOrders).toFixed(2)],
       ['Creator Affiliate Commission', (-ukMetrics.tiktokAffiliateFee).toFixed(2), (-ukMetrics.tiktokAffiliateFee * monthlyOrders).toFixed(2)],
-      ['Total Marketplace Fees', (-ukMetrics.totalMarketplaceFees).toFixed(2), (-ukMetrics.totalMarketplaceFees * monthlyOrders).toFixed(2)],
+      ['Net Marketplace Fees', (-ukMetrics.totalMarketplaceFees).toFixed(2), (-ukMetrics.totalMarketplaceFees * monthlyOrders).toFixed(2)],
       ['Product Landed COGS', (-landedCostExVat).toFixed(2), (-landedCostExVat * monthlyOrders).toFixed(2)],
       ['FBT Shipping Postage', (-fbtShippingExVat).toFixed(2), (-fbtShippingExVat * monthlyOrders).toFixed(2)],
+      ['Return Postage Drag', (-ukMetrics.refundShippingLoss).toFixed(2), (-ukMetrics.refundShippingLoss * monthlyOrders).toFixed(2)],
       ['Paid Ad Spend (CPA)', (-adSpendCpa).toFixed(2), (-adSpendCpa * monthlyOrders).toFixed(2)],
       ['Net Seller Profit', netProfitAfterAds.toFixed(2), (netProfitAfterAds * monthlyOrders).toFixed(2)],
       ['Net Profit Margin %', `${netMarginAfterAds.toFixed(2)}%`, `${netMarginAfterAds.toFixed(2)}%`],
@@ -395,7 +520,7 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
   const receiptInputs: CalculatorInputs = useMemo(
     () => ({
       price: retailPriceIncVat,
-      shippingCharged: 0,
+      shippingCharged: customerShippingIncVat,
       discount: 0,
       cogs: landedCostExVat,
       shippingCost: fbtShippingExVat,
@@ -406,16 +531,18 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
       affiliatePercent: affiliateCommissionPct,
       offsiteAdsPercent: 0,
       surchargePercent: 0,
-      refundRatePercent: 0,
+      refundRatePercent,
       adSpendCpa,
       additionalCostFixed: ukMetrics.outputVat,
     }),
     [
       retailPriceIncVat,
+      customerShippingIncVat,
       landedCostExVat,
       fbtShippingExVat,
       referralFeePct,
       affiliateCommissionPct,
+      refundRatePercent,
       adSpendCpa,
       ukMetrics.outputVat,
     ]
@@ -423,39 +550,42 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
 
   const receiptOutputs: CalculatorOutputs = useMemo(
     () => ({
-      grossRevenue: retailPriceIncVat,
+      grossRevenue: grossOrderIncVat,
       netProductPrice: retailPriceIncVat,
-      referralFee: ukMetrics.tiktokReferralFee,
+      referralFee: ukMetrics.netCommissionAfterVatReclaim,
       processingFee: 0,
       affiliateFee: ukMetrics.tiktokAffiliateFee,
       surchargeFee: 0,
       totalPlatformFees: ukMetrics.totalMarketplaceFees,
-      effectiveTakeRatePercent: Number(((ukMetrics.totalMarketplaceFees / retailPriceIncVat) * 100).toFixed(2)),
-      refundDragCost: 0,
+      effectiveTakeRatePercent:
+        grossOrderIncVat > 0 ? Number(((ukMetrics.totalMarketplaceFees / grossOrderIncVat) * 100).toFixed(2)) : 0,
+      refundDragCost: ukMetrics.refundShippingLoss,
       totalFulfillmentCost: Number((ukMetrics.totalLandedCost + ukMetrics.outputVat).toFixed(2)),
-      grossProfitBeforeAds: ukMetrics.netProfit,
-      rawGrossProfitBeforeAds: ukMetrics.netProfit,
-      breakEvenRoas:
-        ukMetrics.netProfit > 0
-          ? Number((retailPriceIncVat / ukMetrics.netProfit).toFixed(2))
-          : null,
-      isProfitableBeforeAds: ukMetrics.netProfit > 0,
+      grossProfitBeforeAds: ukMetrics.grossProfitBeforeAds,
+      rawGrossProfitBeforeAds: ukMetrics.grossProfitBeforeAds,
+      breakEvenRoas: ukMetrics.breakEvenRoas,
+      isProfitableBeforeAds: ukMetrics.grossProfitBeforeAds > 0,
       adSpendCpa,
       netProfit: netProfitAfterAds,
       rawNetProfit: netProfitAfterAds,
       netMarginPercent: netMarginAfterAds,
-      actualRoas: adSpendCpa > 0 ? Number((retailPriceIncVat / adSpendCpa).toFixed(2)) : null,
-      currentPoas: adSpendCpa > 0 ? Number((ukMetrics.netProfit / adSpendCpa).toFixed(2)) : null,
+      actualRoas: adSpendCpa > 0 && grossOrderIncVat > 0 ? Number((grossOrderIncVat / adSpendCpa).toFixed(2)) : null,
+      currentPoas: adSpendCpa > 0 ? Number((ukMetrics.grossProfitBeforeAds / adSpendCpa).toFixed(2)) : null,
       profitStatus: netProfitAfterAds > 0 ? 'profitable' : 'loss',
       profitStatusLabel: netProfitAfterAds > 0 ? 'Profitable' : 'Loss',
       breakdown: {
-        cogsPercent: Number(((ukMetrics.totalLandedCost / retailPriceIncVat) * 100).toFixed(1)),
-        platformFeesPercent: Number((((ukMetrics.totalMarketplaceFees + ukMetrics.outputVat) / retailPriceIncVat) * 100).toFixed(1)),
-        adSpendPercent: Number(((adSpendCpa / retailPriceIncVat) * 100).toFixed(1)),
-        netProfitPercent: Number(((netProfitAfterAds / retailPriceIncVat) * 100).toFixed(1)),
+        cogsPercent:
+          grossOrderIncVat > 0 ? Number(((ukMetrics.totalLandedCost / grossOrderIncVat) * 100).toFixed(1)) : 0,
+        platformFeesPercent:
+          grossOrderIncVat > 0
+            ? Number((((ukMetrics.totalMarketplaceFees + ukMetrics.outputVat) / grossOrderIncVat) * 100).toFixed(1))
+            : 0,
+        adSpendPercent: grossOrderIncVat > 0 ? Number(((adSpendCpa / grossOrderIncVat) * 100).toFixed(1)) : 0,
+        netProfitPercent: grossOrderIncVat > 0 ? Number(((netProfitAfterAds / grossOrderIncVat) * 100).toFixed(1)) : 0,
       },
     }),
     [
+      grossOrderIncVat,
       retailPriceIncVat,
       ukMetrics,
       adSpendCpa,
@@ -469,7 +599,7 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
     <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#110E1B]/95 backdrop-blur-md text-white px-4 py-2.5 border-t border-white/10 shadow-[0_-4px_24px_rgba(0,0,0,0.35)] flex items-center justify-between">
       <div className="min-w-0 pr-2">
         <div className="text-[10.5px] text-[#A5A0B8] truncate">
-          Net Profit ({isVatRegistered ? 'after 20% VAT' : 'exempt'}):
+          Net Profit ({ukMetrics.vatAppliesAtCheckout ? 'after 20% VAT' : 'ex-VAT'}):
         </div>
         <div className="flex items-baseline gap-2">
           <span className="text-[17px] font-bold font-display text-white tabular-nums">
@@ -573,51 +703,99 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                   </button>
                 </div>
 
-                {/* HMRC VAT Status Selector */}
+                {/* HMRC VAT & Seller Status Selector */}
                 <div className="mt-5">
                   <div className="flex items-center justify-between mb-2">
                     <label className="text-[13.5px] font-semibold text-[#110E1B]">
-                      HMRC VAT Registration Status
+                      UK Seller &amp; HMRC VAT Regime
                     </label>
-                    <span className="text-[12px] text-[#5E5B70]">UK Threshold: £90,000/yr</span>
+                    <span className="text-[12px] text-[#5E5B70]">£90k VAT / £135 OMP</span>
                   </div>
-                  <div className="grid grid-cols-2 p-1 bg-[#F3F3F6] rounded-[12px] gap-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 p-1 bg-[#F3F3F6] rounded-[12px] gap-1">
                     <button
                       type="button"
                       onClick={() => {
-                        setIsVatRegistered(true);
+                        setSellerType('uk_vat_registered');
                         setActivePreset('custom');
                       }}
-                      className={`h-[42px] rounded-[10px] text-[13px] font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                        isVatRegistered
+                      className={`h-[42px] rounded-[10px] text-[12.5px] font-bold transition-all flex items-center justify-center gap-1.5 px-2 cursor-pointer ${
+                        sellerType === 'uk_vat_registered'
                           ? 'bg-white text-[#110E1B] shadow-xs'
                           : 'text-[#5E5B70] hover:text-[#110E1B]'
                       }`}
                     >
-                      <Building2 className={`w-4 h-4 ${isVatRegistered ? 'text-[#6929EC]' : 'text-[#86829A]'}`} />
-                      <span>VAT-Registered (20% Remitted)</span>
+                      <Building2 className={`w-4 h-4 shrink-0 ${sellerType === 'uk_vat_registered' ? 'text-[#6929EC]' : 'text-[#86829A]'}`} />
+                      <span>UK VAT-Registered (20%)</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => {
-                        setIsVatRegistered(false);
+                        setSellerType('uk_non_vat');
+                        setReclaimCommissionInputVat(false);
                         setActivePreset('custom');
                       }}
-                      className={`h-[42px] rounded-[10px] text-[13px] font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                        !isVatRegistered
+                      className={`h-[42px] rounded-[10px] text-[12.5px] font-bold transition-all flex items-center justify-center gap-1.5 px-2 cursor-pointer ${
+                        sellerType === 'uk_non_vat'
                           ? 'bg-white text-[#110E1B] shadow-xs'
                           : 'text-[#5E5B70] hover:text-[#110E1B]'
                       }`}
                     >
-                      <User className={`w-4 h-4 ${!isVatRegistered ? 'text-[#6929EC]' : 'text-[#86829A]'}`} />
-                      <span>Sole Trader (Non-VAT)</span>
+                      <User className={`w-4 h-4 shrink-0 ${sellerType === 'uk_non_vat' ? 'text-[#6929EC]' : 'text-[#86829A]'}`} />
+                      <span>UK Non-VAT (&lt;£90k)</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSellerType('overseas_to_uk');
+                        setReclaimCommissionInputVat(false);
+                        setActivePreset('custom');
+                      }}
+                      className={`h-[42px] rounded-[10px] text-[12.5px] font-bold transition-all flex items-center justify-center gap-1.5 px-2 cursor-pointer ${
+                        sellerType === 'overseas_to_uk'
+                          ? 'bg-white text-[#110E1B] shadow-xs'
+                          : 'text-[#5E5B70] hover:text-[#110E1B]'
+                      }`}
+                    >
+                      <Globe className={`w-4 h-4 shrink-0 ${sellerType === 'overseas_to_uk' ? 'text-[#6929EC]' : 'text-[#86829A]'}`} />
+                      <span>Overseas → UK (£135)</span>
                     </button>
                   </div>
-                  <p className="text-[12px] text-[#5E5B70] mt-1.5 px-0.5">
-                    {isVatRegistered
-                      ? 'VAT-Registered Business: 20% standard UK output VAT is extracted from the retail price and remitted to HMRC.'
-                      : 'Sole Trader under £90k: exempt from VAT remittance. You retain the full retail price.'}
-                  </p>
+                  {sellerType === 'overseas_to_uk' ? (
+                    <div className={`mt-2 p-2.5 rounded-[10px] text-[12px] border ${ukMetrics.overseasAbove135ImportVat ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-[#F4F1FF] border-[#6929EC]/20 text-[#2B273C]'}`}>
+                      {ukMetrics.overseasAbove135ImportVat ? (
+                        <span>
+                          <strong>Order &gt; £135 ({formatGbp(retailPriceIncVat)}):</strong> Checkout VAT is £0.00; the UK buyer/importer pays 20% import VAT + customs duties upon UK entry.
+                        </span>
+                      ) : (
+                        <span>
+                          <strong>Order ≤ £135 ({formatGbp(retailPriceIncVat)}):</strong> TikTok Shop UK acts as Online Marketplace (OMP) and automatically collects &amp; remits 20% UK VAT ({formatGbp(ukMetrics.outputVat)}) at checkout.
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <p className="text-[12px] text-[#5E5B70] mt-1.5 px-0.5">
+                      {isVatRegistered
+                        ? 'VAT-Registered UK Business: 20% standard output VAT (1/6 of retail + buyer shipping) is isolated for HMRC.'
+                        : 'Sole Trader under £90k: exempt from charging output VAT. Full retail price stays in top-line revenue.'}
+                    </p>
+                  )}
+                  {isVatRegistered && (
+                    <label className="mt-2.5 flex items-center gap-2 text-[12px] text-[#2B273C] bg-[#FAF9FD] border border-[#EAE7F5] rounded-[10px] px-3 py-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={reclaimCommissionInputVat}
+                        onChange={(e) => {
+                          setReclaimCommissionInputVat(e.target.checked);
+                          setActivePreset('custom');
+                        }}
+                        className="rounded border-[#86829A] text-[#6929EC] focus:ring-[#6929EC]"
+                      />
+                      <span>
+                        <strong>Reclaim 20% Input VAT on UK Commission Invoice:</strong>{' '}
+                        Recovers <strong>{formatGbp(ukMetrics.tiktokReferralFee - ukMetrics.tiktokReferralFee / 1.2)}</strong>/order (effective 7.5% net fee on 9% tier).
+                      </span>
+                    </label>
+                  )}
                 </div>
 
                 {/* Primary Financial Inputs */}
@@ -684,8 +862,9 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                             if (tier.label !== 'Custom Rate') {
                               setReferralFeePct(tier.rate);
                             }
+                            setActivePreset('custom');
                           }}
-                          className={`h-[40px] rounded-[10px] text-[13px] font-bold transition-all flex items-center justify-center cursor-pointer ${
+                          className={`h-[40px] rounded-[10px] text-[12px] sm:text-[13px] font-bold transition-all flex items-center justify-center px-1.5 cursor-pointer ${
                             isSelected
                               ? 'bg-[#6929EC] text-white shadow-xs'
                               : 'text-[#5E5B70] hover:text-[#110E1B]'
@@ -697,11 +876,11 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                     })}
                   </div>
                   <p className="text-[12px] text-[#5E5B70] mt-1.5 px-0.5">
-                    {selectedCategory === 'Electronics (5.0%)'
-                      ? 'Reduced 5.0% tier for audio, computing, phone accessories, and gadgets.'
+                    {selectedCategory === 'Electronics & Beauty (5.0%)'
+                      ? 'Reduced 5.0% UK tier for eligible Electronics and Beauty & Personal Care categories.'
                       : selectedCategory === 'Custom Rate'
                       ? 'Custom contract or negotiated enterprise rate.'
-                      : 'Standard 9.0% commission across apparel, beauty, health, home, and lifestyle.'}
+                      : 'Standard 9.0% UK commission (VAT-inclusive) on net sales + customer shipping + platform discounts.'}
                   </p>
                 </div>
 
@@ -714,7 +893,7 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                   >
                     <span className="inline-flex items-center gap-1.5">
                       <SlidersHorizontal className="w-3.5 h-3.5 text-[#86829A]" />
-                      <span>Advanced Settings (Paid Ads &amp; Rate Overrides)</span>
+                      <span>Advanced Settings (Buyer Shipping, Returns, Paid Ads &amp; Rate Override)</span>
                     </span>
                     {showAdvanced ? (
                       <ChevronUp className="w-4 h-4 text-[#86829A]" />
@@ -724,7 +903,29 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                   </button>
 
                   {showAdvanced && (
-                    <div className="mt-4 pt-3 border-t border-[#EAE7F5] grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="mt-4 pt-3 border-t border-[#EAE7F5] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      <ResilientInput
+                        id="tt-uk-ship-charged"
+                        label="Buyer Shipping (Inc VAT)"
+                        prefix={sym}
+                        value={customerShippingIncVat}
+                        onChange={(v) => {
+                          setCustomerShippingIncVat(v);
+                          setActivePreset('custom');
+                        }}
+                        helpText="Enters 9% commission & VAT"
+                      />
+                      <ResilientInput
+                        id="tt-uk-refund-rate"
+                        label="Return Rate"
+                        suffix="%"
+                        value={refundRatePercent}
+                        onChange={(v) => {
+                          setRefundRatePercent(v);
+                          setActivePreset('custom');
+                        }}
+                        helpText="£0 admin fee; FBT sunk cost"
+                      />
                       <ResilientInput
                         id="tt-uk-cpa"
                         label="Paid Ad Spend (CPA)"
@@ -734,11 +935,11 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                           setAdSpendCpa(v);
                           setActivePreset('custom');
                         }}
-                        helpText="TikTok UK Ads or Spark Ads CPA"
+                        helpText="TikTok UK Ads / GMV Max"
                       />
                       <ResilientInput
                         id="tt-uk-referral-override"
-                        label="Referral Commission Override"
+                        label="Commission Override"
                         suffix="%"
                         value={referralFeePct}
                         onChange={(v) => {
@@ -782,7 +983,7 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                 {/* Hero Net Take-Home */}
                 <div className="mt-5 pb-5 border-b border-white/20">
                   <div className="text-[13px] text-white/90 font-medium">
-                    Net Seller Cash Deposit ({isVatRegistered ? 'Ex-VAT Net' : 'Non-VAT'})
+                    Net Seller Cash Deposit ({ukMetrics.vatAppliesAtCheckout ? 'Ex-VAT Net' : 'Non-VAT / >£135'})
                   </div>
                   <div className="flex items-baseline justify-between gap-3 mt-1">
                     <div className="font-display text-[38px] sm:text-[44px] font-extrabold text-white tabular-nums tracking-tight leading-none">
@@ -803,12 +1004,14 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                 {/* 3 Core Decision Metrics */}
                 <div className="grid grid-cols-3 gap-3 mt-4 pt-2">
                   <div>
-                    <span className="text-white/80 text-[11.5px] font-medium block">HMRC Output VAT</span>
+                    <span className="text-white/80 text-[11.5px] font-medium block">
+                      {sellerType === 'overseas_to_uk' && ukMetrics.ompVatCollectedByTikTok ? 'OMP 20% VAT' : 'HMRC Output VAT'}
+                    </span>
                     <span className="text-[16px] font-bold text-white tabular-nums mt-0.5 block truncate">
-                      {isVatRegistered ? `-${formatGbp(ukMetrics.outputVat)}` : '£0.00'}
+                      {ukMetrics.vatAppliesAtCheckout ? `-${formatGbp(ukMetrics.outputVat)}` : '£0.00'}
                     </span>
                     <span className="text-white/70 text-[10.5px] block mt-0.5">
-                      {isVatRegistered ? '20% to HMRC' : 'Exempt'}
+                      {ukMetrics.vatAppliesAtCheckout ? '20% Remitted' : sellerType === 'overseas_to_uk' ? 'Buyer >£135' : 'Exempt'}
                     </span>
                   </div>
                   <div>
@@ -824,29 +1027,35 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                       -{formatGbp(ukMetrics.totalMarketplaceFees)}
                     </span>
                     <span className="text-white/70 text-[10.5px] block mt-0.5">
-                      {referralFeePct + affiliateCommissionPct}% total
+                      {ukMetrics.commissionInputVatReclaim > 0 ? 'After VAT reclaim' : `${referralFeePct + affiliateCommissionPct}% total`}
                     </span>
                   </div>
                 </div>
 
                 {/* Line Item Breakdown */}
                 <div className="mt-5 pt-4 border-t border-white/20 space-y-2 text-[12.5px]">
-                  {isVatRegistered && (
+                  {ukMetrics.vatAppliesAtCheckout && (
                     <div className="flex items-center justify-between text-white/90">
-                      <span>HMRC 20% Standard Output VAT</span>
+                      <span>{sellerType === 'overseas_to_uk' ? 'TikTok OMP 20% UK VAT (≤£135)' : 'HMRC 20% Standard Output VAT'}</span>
                       <span className="font-medium tabular-nums">-{formatGbp(ukMetrics.outputVat)}</span>
                     </div>
                   )}
                   <div className="flex items-center justify-between text-white/90">
-                    <span>TikTok UK Commission ({referralFeePct}%)</span>
+                    <span>TikTok UK Commission ({referralFeePct}% VAT-incl.)</span>
                     <span className="font-medium tabular-nums">-{formatGbp(ukMetrics.tiktokReferralFee)}</span>
                   </div>
+                  {ukMetrics.commissionInputVatReclaim > 0 && (
+                    <div className="flex items-center justify-between text-[#56D39A]">
+                      <span>Input VAT Reclaim (20% on Fee)</span>
+                      <span className="font-semibold tabular-nums">+{formatGbp(ukMetrics.commissionInputVatReclaim)}</span>
+                    </div>
+                  )}
                   <div className="flex items-center justify-between text-white/90">
                     <span>Creator Affiliate Cut ({affiliateCommissionPct}%)</span>
                     <span className="font-medium tabular-nums">-{formatGbp(ukMetrics.tiktokAffiliateFee)}</span>
                   </div>
                   <div className="flex items-center justify-between text-white/90">
-                    <span>Landed Costs (COGS + FBT Shipping)</span>
+                    <span>Landed Costs (COGS + FBT{ukMetrics.refundShippingLoss > 0 ? ' + Ret' : ''})</span>
                     <span className="font-medium tabular-nums">-{formatGbp(ukMetrics.totalLandedCost)}</span>
                   </div>
                   {adSpendCpa > 0 && (
@@ -860,31 +1069,31 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                 {/* Distribution Progress Bar */}
                 <div className="mt-5">
                   <div className="text-[11px] text-white/80 mb-1.5 flex items-center justify-between">
-                    <span>Revenue Distribution (Gross {formatGbp(retailPriceIncVat)})</span>
+                    <span>Revenue Distribution (Gross {formatGbp(grossOrderIncVat)})</span>
                     <span>100% Total</span>
                   </div>
                   <div className="h-2 rounded-full bg-white/20 overflow-hidden flex">
-                    {isVatRegistered && (
+                    {ukMetrics.vatAppliesAtCheckout && grossOrderIncVat > 0 && (
                       <div
                         className="bg-amber-300 h-full"
-                        style={{ width: `${(ukMetrics.outputVat / retailPriceIncVat) * 100}%` }}
-                        title={`HMRC Output VAT: ${((ukMetrics.outputVat / retailPriceIncVat) * 100).toFixed(1)}%`}
+                        style={{ width: `${(ukMetrics.outputVat / grossOrderIncVat) * 100}%` }}
+                        title={`HMRC Output VAT: ${((ukMetrics.outputVat / grossOrderIncVat) * 100).toFixed(1)}%`}
                       />
                     )}
                     <div
                       className="bg-white/90 h-full"
-                      style={{ width: `${(ukMetrics.totalMarketplaceFees / retailPriceIncVat) * 100}%` }}
-                      title={`TikTok + Creator Fees: ${((ukMetrics.totalMarketplaceFees / retailPriceIncVat) * 100).toFixed(1)}%`}
+                      style={{ width: `${grossOrderIncVat > 0 ? (ukMetrics.totalMarketplaceFees / grossOrderIncVat) * 100 : 0}%` }}
+                      title={`TikTok + Creator Fees: ${grossOrderIncVat > 0 ? ((ukMetrics.totalMarketplaceFees / grossOrderIncVat) * 100).toFixed(1) : '0.0'}%`}
                     />
                     <div
                       className="bg-white/50 h-full"
-                      style={{ width: `${(ukMetrics.totalLandedCost / retailPriceIncVat) * 100}%` }}
-                      title={`COGS + FBT: ${((ukMetrics.totalLandedCost / retailPriceIncVat) * 100).toFixed(1)}%`}
+                      style={{ width: `${grossOrderIncVat > 0 ? (ukMetrics.totalLandedCost / grossOrderIncVat) * 100 : 0}%` }}
+                      title={`COGS + FBT: ${grossOrderIncVat > 0 ? ((ukMetrics.totalLandedCost / grossOrderIncVat) * 100).toFixed(1) : '0.0'}%`}
                     />
                     <div
                       className="bg-[#56D39A] h-full"
-                      style={{ width: `${Math.max(0, (netProfitAfterAds / retailPriceIncVat) * 100)}%` }}
-                      title={`Net Profit: ${((netProfitAfterAds / retailPriceIncVat) * 100).toFixed(1)}%`}
+                      style={{ width: `${grossOrderIncVat > 0 ? Math.max(0, (netProfitAfterAds / grossOrderIncVat) * 100) : 0}%` }}
+                      title={`Net Profit: ${grossOrderIncVat > 0 ? ((netProfitAfterAds / grossOrderIncVat) * 100).toFixed(1) : '0.0'}%`}
                     />
                   </div>
                 </div>
@@ -967,24 +1176,30 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                     <tbody className="divide-y divide-[#EAE7F5] font-medium text-[#110E1B]">
                       <tr>
                         <td className="py-3 pr-4 text-[#5E5B70]">1</td>
-                        <td className="py-3 px-4 font-bold">Gross Retail Price (Inc VAT)</td>
-                        <td className="py-3 px-4 text-[#5E5B70]">Customer checkout price on TikTok UK</td>
-                        <td className="py-3 px-4 text-right font-bold">{formatGbp(ukMetrics.retailPriceIncVat)}</td>
+                        <td className="py-3 px-4 font-bold">Gross Order Total</td>
+                        <td className="py-3 px-4 text-[#5E5B70]">Retail price{customerShippingIncVat > 0 ? ` + ${formatGbp(customerShippingIncVat)} buyer shipping` : ''}</td>
+                        <td className="py-3 px-4 text-right font-bold">{formatGbp(grossOrderIncVat)}</td>
                         <td className="py-3 pl-4 text-right text-[#5E5B70]">100.0%</td>
                       </tr>
-                      {isVatRegistered ? (
+                      {ukMetrics.vatAppliesAtCheckout ? (
                         <tr>
                           <td className="py-3 pr-4 text-[#5E5B70]">2</td>
-                          <td className="py-3 px-4 text-amber-700 font-semibold">HMRC 20% Output VAT</td>
-                          <td className="py-3 px-4 text-[#5E5B70]">Price − (Price ÷ 1.20) payable to HMRC</td>
+                          <td className="py-3 px-4 text-amber-700 font-semibold">
+                            {sellerType === 'overseas_to_uk' ? 'TikTok UK OMP 20% VAT (≤ £135)' : 'HMRC 20% Output VAT'}
+                          </td>
+                          <td className="py-3 px-4 text-[#5E5B70]">Gross − (Gross ÷ 1.20)</td>
                           <td className="py-3 px-4 text-right text-amber-700 font-bold">-{formatGbp(ukMetrics.outputVat)}</td>
-                          <td className="py-3 pl-4 text-right text-amber-700">16.7%</td>
+                          <td className="py-3 pl-4 text-right text-amber-700">{grossOrderIncVat > 0 ? (ukMetrics.outputVat / grossOrderIncVat * 100).toFixed(1) : '0.0'}%</td>
                         </tr>
                       ) : (
                         <tr>
                           <td className="py-3 pr-4 text-[#5E5B70]">2</td>
-                          <td className="py-3 px-4 text-[#56D39A] font-semibold">HMRC VAT Exemption</td>
-                          <td className="py-3 px-4 text-[#5E5B70]">Sole trader under £90,000 threshold</td>
+                          <td className="py-3 px-4 text-[#56D39A] font-semibold">
+                            {sellerType === 'overseas_to_uk' ? 'UK Import VAT (&gt; £135 Rule)' : 'HMRC VAT Exemption'}
+                          </td>
+                          <td className="py-3 px-4 text-[#5E5B70]">
+                            {sellerType === 'overseas_to_uk' ? 'Order > £135 — buyer settles import VAT' : 'Sole trader under £90,000 threshold'}
+                          </td>
                           <td className="py-3 px-4 text-right text-[#56D39A] font-bold">£0.00</td>
                           <td className="py-3 pl-4 text-right text-[#56D39A]">0.0%</td>
                         </tr>
@@ -992,45 +1207,63 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                       <tr className="bg-[#F9F9FB]">
                         <td className="py-3 pr-4 text-[#6929EC]">★</td>
                         <td className="py-3 px-4 font-bold text-[#6929EC]">Net Top-Line Revenue (Ex-VAT)</td>
-                        <td className="py-3 px-4 text-[#5E5B70]">Gross Retail minus HMRC VAT liability</td>
+                        <td className="py-3 px-4 text-[#5E5B70]">Gross order minus UK checkout VAT</td>
                         <td className="py-3 px-4 text-right font-bold text-[#6929EC]">{formatGbp(ukMetrics.netRevenueExVat)}</td>
-                        <td className="py-3 pl-4 text-right text-[#6929EC]">{(ukMetrics.netRevenueExVat / ukMetrics.retailPriceIncVat * 100).toFixed(1)}%</td>
+                        <td className="py-3 pl-4 text-right text-[#6929EC]">{grossOrderIncVat > 0 ? (ukMetrics.netRevenueExVat / grossOrderIncVat * 100).toFixed(1) : '0.0'}%</td>
                       </tr>
                       <tr>
                         <td className="py-3 pr-4 text-[#5E5B70]">3</td>
-                        <td className="py-3 px-4 text-rose-600">TikTok UK Commission</td>
-                        <td className="py-3 px-4 text-[#5E5B70]">{referralFeePct}% of retail price</td>
+                        <td className="py-3 px-4 text-rose-600">TikTok UK Commission (VAT-Incl.)</td>
+                        <td className="py-3 px-4 text-[#5E5B70]">{referralFeePct}% of gross order (100% refunded on full return)</td>
                         <td className="py-3 px-4 text-right text-rose-600">-{formatGbp(ukMetrics.tiktokReferralFee)}</td>
-                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{(ukMetrics.tiktokReferralFee / ukMetrics.retailPriceIncVat * 100).toFixed(1)}%</td>
+                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{grossOrderIncVat > 0 ? (ukMetrics.tiktokReferralFee / grossOrderIncVat * 100).toFixed(1) : '0.0'}%</td>
                       </tr>
+                      {ukMetrics.commissionInputVatReclaim > 0 && (
+                        <tr>
+                          <td className="py-3 pr-4 text-[#5E5B70]">3b</td>
+                          <td className="py-3 px-4 text-[#059669] font-semibold">Input VAT Reclaim on Fee Invoice</td>
+                          <td className="py-3 px-4 text-[#5E5B70]">Commission − (Commission ÷ 1.20) reclaimed</td>
+                          <td className="py-3 px-4 text-right text-[#059669] font-bold">+{formatGbp(ukMetrics.commissionInputVatReclaim)}</td>
+                          <td className="py-3 pl-4 text-right text-[#059669]">{grossOrderIncVat > 0 ? (ukMetrics.commissionInputVatReclaim / grossOrderIncVat * 100).toFixed(1) : '0.0'}%</td>
+                        </tr>
+                      )}
                       <tr>
                         <td className="py-3 pr-4 text-[#5E5B70]">4</td>
                         <td className="py-3 px-4 text-rose-600">Creator Affiliate Commission</td>
                         <td className="py-3 px-4 text-[#5E5B70]">{affiliateCommissionPct}% paid to creator</td>
                         <td className="py-3 px-4 text-right text-rose-600">-{formatGbp(ukMetrics.tiktokAffiliateFee)}</td>
-                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{(ukMetrics.tiktokAffiliateFee / ukMetrics.retailPriceIncVat * 100).toFixed(1)}%</td>
+                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{grossOrderIncVat > 0 ? (ukMetrics.tiktokAffiliateFee / grossOrderIncVat * 100).toFixed(1) : '0.0'}%</td>
                       </tr>
                       <tr>
                         <td className="py-3 pr-4 text-[#5E5B70]">5</td>
                         <td className="py-3 px-4 text-rose-600">Landed Product COGS</td>
                         <td className="py-3 px-4 text-[#5E5B70]">Ex-VAT manufacturing or supplier cost</td>
                         <td className="py-3 px-4 text-right text-rose-600">-{formatGbp(landedCostExVat)}</td>
-                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{(landedCostExVat / ukMetrics.retailPriceIncVat * 100).toFixed(1)}%</td>
+                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{grossOrderIncVat > 0 ? (landedCostExVat / grossOrderIncVat * 100).toFixed(1) : '0.0'}%</td>
                       </tr>
                       <tr>
                         <td className="py-3 pr-4 text-[#5E5B70]">6</td>
-                        <td className="py-3 px-4 text-rose-600">FBT Shipping Delivery</td>
-                        <td className="py-3 px-4 text-[#5E5B70]">Fulfilled by TikTok postage label</td>
+                        <td className="py-3 px-4 text-rose-600">FBT Shipping &amp; Operation</td>
+                        <td className="py-3 px-4 text-[#5E5B70]">Fulfilled by TikTok UK (60 days free storage)</td>
                         <td className="py-3 px-4 text-right text-rose-600">-{formatGbp(fbtShippingExVat)}</td>
-                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{(fbtShippingExVat / ukMetrics.retailPriceIncVat * 100).toFixed(1)}%</td>
+                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{grossOrderIncVat > 0 ? (fbtShippingExVat / grossOrderIncVat * 100).toFixed(1) : '0.0'}%</td>
                       </tr>
+                      {ukMetrics.refundShippingLoss > 0 && (
+                        <tr>
+                          <td className="py-3 pr-4 text-[#5E5B70]">6b</td>
+                          <td className="py-3 px-4 text-rose-600">Return Postage Drag ({refundRatePercent}%)</td>
+                          <td className="py-3 px-4 text-[#5E5B70]">£0.00 UK refund admin fee; FBT outbound label unrecovered</td>
+                          <td className="py-3 px-4 text-right text-rose-600">-{formatGbp(ukMetrics.refundShippingLoss)}</td>
+                          <td className="py-3 pl-4 text-right text-[#5E5B70]">{grossOrderIncVat > 0 ? (ukMetrics.refundShippingLoss / grossOrderIncVat * 100).toFixed(1) : '0.0'}%</td>
+                        </tr>
+                      )}
                       {adSpendCpa > 0 && (
                         <tr>
                           <td className="py-3 pr-4 text-[#5E5B70]">7</td>
                           <td className="py-3 px-4 text-rose-600">Paid Ad Spend (CPA)</td>
                           <td className="py-3 px-4 text-[#5E5B70]">TikTok Ads Manager spend per order</td>
                           <td className="py-3 px-4 text-right text-rose-600">-{formatGbp(adSpendCpa)}</td>
-                          <td className="py-3 pl-4 text-right text-[#5E5B70]">{(adSpendCpa / ukMetrics.retailPriceIncVat * 100).toFixed(1)}%</td>
+                          <td className="py-3 pl-4 text-right text-[#5E5B70]">{grossOrderIncVat > 0 ? (adSpendCpa / grossOrderIncVat * 100).toFixed(1) : '0.0'}%</td>
                         </tr>
                       )}
                       <tr className="border-t-2 border-[#110E1B] bg-[#F4F1FF] font-extrabold text-[#110E1B]">
@@ -1068,36 +1301,36 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                     </div>
                     <div className="mt-4 space-y-2 text-[13px]">
                       <div className="flex justify-between text-[#5E5B70]">
-                        <span>Gross Price</span>
-                        <span className="font-semibold text-[#110E1B]">{formatGbp(retailPriceIncVat)}</span>
+                        <span>Gross Order Total</span>
+                        <span className="font-semibold text-[#110E1B]">{formatGbp(vatRegisteredComparison.grossOrderIncVat)}</span>
                       </div>
                       <div className="flex justify-between text-[#5E5B70]">
                         <span>HMRC Output VAT (20%)</span>
-                        <span className="font-semibold text-rose-600">-{formatGbp(retailPriceIncVat - (retailPriceIncVat / 1.2))}</span>
+                        <span className="font-semibold text-rose-600">-{formatGbp(vatRegisteredComparison.outputVat)}</span>
                       </div>
                       <div className="flex justify-between text-[#5E5B70]">
                         <span>Net Revenue Ex-VAT</span>
-                        <span className="font-semibold text-[#110E1B]">{formatGbp(retailPriceIncVat / 1.2)}</span>
+                        <span className="font-semibold text-[#110E1B]">{formatGbp(vatRegisteredComparison.netRevenueExVat)}</span>
                       </div>
                       <div className="flex justify-between text-[#5E5B70]">
                         <span>TikTok &amp; Affiliate Fees</span>
-                        <span className="font-semibold text-rose-600">-{formatGbp(retailPriceIncVat * ((referralFeePct + affiliateCommissionPct) / 100))}</span>
+                        <span className="font-semibold text-rose-600">-{formatGbp(vatRegisteredComparison.totalMarketplaceFees)}</span>
                       </div>
                       <div className="flex justify-between text-[#5E5B70]">
                         <span>Landed COGS + Delivery</span>
-                        <span className="font-semibold text-rose-600">-{formatGbp(landedCostExVat + fbtShippingExVat)}</span>
+                        <span className="font-semibold text-rose-600">-{formatGbp(vatRegisteredComparison.totalLandedCost)}</span>
                       </div>
                       <div className="pt-2 border-t border-[#EAE7F5] flex justify-between font-bold text-[14px] text-[#110E1B]">
                         <span>Net Cash Profit</span>
                         <span className="text-[#6929EC]">
-                          {formatGbp((retailPriceIncVat / 1.2) - (landedCostExVat + fbtShippingExVat) - (retailPriceIncVat * ((referralFeePct + affiliateCommissionPct) / 100)) - adSpendCpa)}
+                          {formatGbp(vatRegisteredComparison.netProfit)}
                         </span>
                       </div>
                     </div>
                   </div>
 
                   {/* Card 2: Non-VAT Registered */}
-                  <div className={`p-5 rounded-[16px] border ${!isVatRegistered ? 'border-[#6929EC] bg-[#F4F1FF]/30' : 'border-[#EAE7F5] bg-white'}`}>
+                  <div className={`p-5 rounded-[16px] border ${sellerType === 'uk_non_vat' ? 'border-[#6929EC] bg-[#F4F1FF]/30' : 'border-[#EAE7F5] bg-white'}`}>
                     <div className="flex items-center justify-between pb-3 border-b border-[#EAE7F5]">
                       <div>
                         <div className="text-[14px] font-bold text-[#110E1B]">Small Sole Trader (Non-VAT)</div>
@@ -1107,8 +1340,8 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                     </div>
                     <div className="mt-4 space-y-2 text-[13px]">
                       <div className="flex justify-between text-[#5E5B70]">
-                        <span>Gross Price</span>
-                        <span className="font-semibold text-[#110E1B]">{formatGbp(retailPriceIncVat)}</span>
+                        <span>Gross Order Total</span>
+                        <span className="font-semibold text-[#110E1B]">{formatGbp(nonVatComparison.grossOrderIncVat)}</span>
                       </div>
                       <div className="flex justify-between text-[#5E5B70]">
                         <span>HMRC Output VAT</span>
@@ -1116,20 +1349,20 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                       </div>
                       <div className="flex justify-between text-[#5E5B70]">
                         <span>Net Revenue</span>
-                        <span className="font-semibold text-[#110E1B]">{formatGbp(retailPriceIncVat)}</span>
+                        <span className="font-semibold text-[#110E1B]">{formatGbp(nonVatComparison.netRevenueExVat)}</span>
                       </div>
                       <div className="flex justify-between text-[#5E5B70]">
                         <span>TikTok &amp; Affiliate Fees</span>
-                        <span className="font-semibold text-rose-600">-{formatGbp(retailPriceIncVat * ((referralFeePct + affiliateCommissionPct) / 100))}</span>
+                        <span className="font-semibold text-rose-600">-{formatGbp(nonVatComparison.totalMarketplaceFees)}</span>
                       </div>
                       <div className="flex justify-between text-[#5E5B70]">
                         <span>Landed COGS + Delivery</span>
-                        <span className="font-semibold text-rose-600">-{formatGbp(landedCostExVat + fbtShippingExVat)}</span>
+                        <span className="font-semibold text-rose-600">-{formatGbp(nonVatComparison.totalLandedCost)}</span>
                       </div>
                       <div className="pt-2 border-t border-[#EAE7F5] flex justify-between font-bold text-[14px] text-[#110E1B]">
                         <span>Net Cash Profit</span>
                         <span className="text-[#56D39A]">
-                          {formatGbp(retailPriceIncVat - (landedCostExVat + fbtShippingExVat) - (retailPriceIncVat * ((referralFeePct + affiliateCommissionPct) / 100)) - adSpendCpa)}
+                          {formatGbp(nonVatComparison.netProfit)}
                         </span>
                       </div>
                     </div>
@@ -1147,7 +1380,7 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                       Monthly Order Volume: <span className="text-[#6929EC] tabular-nums">{monthlyOrders.toLocaleString()} units</span>
                     </label>
                     <span className="text-[12px] text-[#5E5B70]">
-                      Gross GMV: {formatGbp(retailPriceIncVat * monthlyOrders)}
+                      Gross GMV: {formatGbp(grossOrderIncVat * monthlyOrders)}
                     </span>
                   </div>
                   <input
@@ -1172,13 +1405,13 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                   <div className="p-4 rounded-[14px] bg-[#F9F9FB] border border-[#EAE7F5]">
                     <div className="text-[11.5px] font-medium text-[#5E5B70]">Gross TikTok GMV</div>
                     <div className="text-[20px] font-bold text-[#110E1B] tabular-nums mt-1">
-                      {formatGbp(retailPriceIncVat * monthlyOrders)}
+                      {formatGbp(grossOrderIncVat * monthlyOrders)}
                     </div>
                   </div>
                   <div className="p-4 rounded-[14px] bg-[#F9F9FB] border border-[#EAE7F5]">
                     <div className="text-[11.5px] font-medium text-[#5E5B70]">HMRC Output VAT Owed</div>
                     <div className="text-[20px] font-bold text-amber-700 tabular-nums mt-1">
-                      {isVatRegistered ? `-${formatGbp(ukMetrics.outputVat * monthlyOrders)}` : '£0.00'}
+                      {ukMetrics.vatAppliesAtCheckout ? `-${formatGbp(ukMetrics.outputVat * monthlyOrders)}` : '£0.00'}
                     </div>
                   </div>
                   <div className="p-4 rounded-[14px] bg-[#F9F9FB] border border-[#EAE7F5]">
@@ -1214,38 +1447,52 @@ export const TikTokShopUkVatPage: React.FC<TikTokShopUkVatPageProps> = ({
                     </thead>
                     <tbody className="divide-y divide-[#EAE7F5] font-medium text-[#110E1B]">
                       <tr>
-                        <td className="py-3 pr-4 font-bold">Standard UK Referral Fee</td>
-                        <td className="py-3 px-4 font-semibold text-[#6929EC]">9.0% flat</td>
+                        <td className="py-3 pr-4 font-bold">Standard UK Commission</td>
+                        <td className="py-3 px-4 font-semibold text-[#6929EC]">9.0% (VAT-inclusive)</td>
                         <td className="py-3 px-4 text-[#5E5B70]">
-                          Official standard UK commission across fashion, beauty, home, toys, lifestyle.
+                          Applies to (Net Sales + Buyer Shipping + Platform Discounts − Refunds) across fashion, home, toys &amp; lifestyle.
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-3 pr-4 font-bold">Consumer Electronics Tier</td>
+                        <td className="py-3 pr-4 font-bold">Electronics &amp; Select Beauty</td>
                         <td className="py-3 px-4 font-semibold text-[#6929EC]">5.0%</td>
                         <td className="py-3 px-4 text-[#5E5B70]">
-                          Reduced rate for consumer tech, phones, computing, gaming gear.
+                          Category-level reduction for eligible UK consumer electronics and Beauty &amp; Personal Care SKUs.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-3 pr-4 font-bold">Commission Refund on Returns</td>
+                        <td className="py-3 px-4 font-semibold text-[#56D39A]">100% Refunded (£0 Admin Fee)</td>
+                        <td className="py-3 px-4 text-[#5E5B70]">
+                          Full order returns credit 100% of UK commission back (partial refunds credit proportionally) — unlike TikTok US&apos;s 20% refund admin fee.
                         </td>
                       </tr>
                       <tr>
                         <td className="py-3 pr-4 font-bold">HMRC Standard Output VAT</td>
-                        <td className="py-3 px-4 font-semibold text-amber-700">20.0% (Inclusive)</td>
+                        <td className="py-3 px-4 font-semibold text-amber-700">20.0% (£90k threshold)</td>
                         <td className="py-3 px-4 text-[#5E5B70]">
-                          Mandatory for UK businesses with &gt;£90k annual taxable turnover. Included in the gross listing price.
+                          Mandatory for UK businesses over £90k annual taxable turnover; VAT-registered sellers may reclaim input VAT on valid Seller Center commission invoices.
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-3 pr-4 font-bold">Credit Card Processing Fee</td>
+                        <td className="py-3 pr-4 font-bold">Overseas £135 OMP Threshold</td>
+                        <td className="py-3 px-4 font-semibold text-[#6929EC]">≤ £135 vs &gt; £135</td>
+                        <td className="py-3 px-4 text-[#5E5B70]">
+                          For non-UK sellers: TikTok collects/remits 20% VAT at checkout on consignments ≤ £135; buyer settles import VAT above £135.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-3 pr-4 font-bold">Payment Processing Fee</td>
                         <td className="py-3 px-4 font-semibold text-[#56D39A]">0.0% (Included)</td>
                         <td className="py-3 px-4 text-[#5E5B70]">
-                          Payment processing is absorbed by TikTok Shop UK inside the standard commission.
+                          Card and wallet processing is bundled inside the TikTok Shop UK commission schedule.
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-3 pr-4 font-bold">FBT UK Postage Delivery</td>
-                        <td className="py-3 px-4 font-semibold text-[#110E1B]">£2.20 – £3.80+</td>
+                        <td className="py-3 pr-4 font-bold">Fulfilled by TikTok (FBT UK)</td>
+                        <td className="py-3 px-4 font-semibold text-[#110E1B]">Operation + Shipping (60d Free Storage)</td>
                         <td className="py-3 px-4 text-[#5E5B70]">
-                          Fulfilled by TikTok UK parcel handling and tracked delivery across England, Scotland, Wales.
+                          Separate per-unit pick/pack Operation Fee and weight-based Shipping Fee; newly inbounded stock receives 60 days free storage.
                         </td>
                       </tr>
                     </tbody>

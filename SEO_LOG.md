@@ -159,3 +159,51 @@ Correcting stale Shopify Payments card/FX rates and `$33k/mo` break-even math wh
 ### Next-Day Priorities (2026-12-08)
 - Overhaul `/tiktok-shop-fee-calculator-uk` (fix `63`-char title `→ ≤60 chars`, eliminate `42.11%`/`33.25%` generic overlap, add UK FBT 60-day free storage & full commission refund rules) and `/tiktok-shop-fee-calculator-us` (correct stale `8.0%` US referral rate to official `6.0%` baseline / `5.0%` jewelry / `20%` Refund Admin Fee, eliminate `33.25%` overlap).
 - Refresh `/us-cbp-de-minimis-800-suspension-calculator` (`81`-char title `→ ≤60 chars`, Entry Type 13 & HTS update) and `/break-even-roas-calculator` (`63`-char title `→ ≤60 chars`, reduce `19.50%` overlap `<12%`) on the following cycle.
+
+## 2026-12-13 — TikTok Shop US/UK 2026 Fee Overhaul & Etsy June 2026 Regulatory Fee Sync
+
+### Live Snapshot (GSC `sc-domain:swiftkithub.com`, GA4 `536336778`, PSI)
+- **GSC 28-day window (`2026-11-14` → `2026-12-11`):** 0 clicks, 20 impressions, 0.00% CTR, avg position 47.00 (prior 28 days `2026-10-17` → `2026-11-13`: 7 clicks, 2,890 impressions, 0.24% CTR, avg position 31.23). 0 striking-distance (pos 4–20, ≥10 imp) opportunities.
+- **Top Queries & Pages:** Active query impressions concentrated on TikTok Shop US/UK (`tiktok shop uk fee calculator` 6 imp pos 61.83, `tiktok shop landed cost calculator` 4 imp pos 53.75, `tiktok shop vat calculator` 3 imp pos 77.67, `tiktok shop profit calculator` 1 imp pos 34.0); top pages include `/` (18 imp pos 52) and `/us-cbp-de-minimis-800-suspension-calculator` (2 imp **pos 2**, freshly crawled `2026-12-10T11:23:42Z`).
+- **Sitemap Indexing (`public/sitemap.xml` — 18 URLs, last downloaded `2026-12-09T01:19:50Z`):** **1 / 18 indexed**
+  - Indexed (1): `/` (crawled `2026-12-05T17:09:48Z`)
+  - `Crawled - currently not indexed` (17): remaining 17 canonical URLs awaiting re-crawl/indexation (`URL is unknown to Google`: **0**).
+- **GA4 (`536336778`, 28d):** 0 sessions / 0 active users.
+- **Mobile PageSpeed Insights:** `HTTP Error 429: Too Many Requests` (rate-limited).
+- **Cooldown Protected (Untouched):**
+  - Until `2026-12-19`: `/stripe-vs-lemon-squeezy-vs-polar-mor`, `/eu-3-euro-low-value-parcel-duty-ioss`
+  - Until `2026-12-20`: `/amazon-fba-low-inventory-fee-calculator`, `/paypal-fee-calculator`
+  - Until `2026-12-21`: `/shopify-fee-calculator`, `/stripe-fee-calculator`
+
+### Live 2026 Fee & Regulatory Trends Verified via Web Search
+1. **TikTok Shop US & UK 2026 Fee Rules:** US standard referral commission remains **6.0%** (with **5.0%** fine jewelry/pre-owned, **3.0%** 30-day new-seller promo, **2.9%** high-value marginal excess tier, and bundled card processing), assessed on `(Net Sales − Seller Discount + Customer Shipping + Platform Discount)`, plus a **20% Refund Administration Fee** capped at **$5.00/SKU** on shipped returns. UK standard commission is **9.0% VAT-inclusive** (**5.0%** eligible Electronics & Beauty), refunds **100%** of commission on full returns, enforces **20% HMRC VAT** (and **£135** overseas Online Marketplace VAT collection), and provides **60 days free FBT storage**.
+2. **Etsy June 22, 2026 Regulatory Operating Fee Updates:** Verified country-specific Regulatory Operating Fees on item + buyer shipping: **UK 0.48%** (up from 0.32%), **Canada 0.50%** (newly added vs 0%), **France 1.14%**, **Spain 0.88%**, **Italy 0.80%**, **Hungary 1.97%**, **Vietnam 1.24%**, **Türkiye 1.67%**, and **India 0.05%** (`0%` US/AU/DE).
+3. **Upcoming Tariff & Marketplace Changes Flagged for Next Cycles:** US CBP Decisions **26-12 / 26-13** indefinite global suspension of the $800 Section 321 *de minimis* threshold + **Entry Type 13** postal informal clearance; UK HMRC legislation to remove the **£135** low-value import customs duty relief by **October 2028** at latest; Amazon US 2027 FBA fulfillment fee increase (**+$0.19/unit** avg effective **Jan 15, 2027**) and unified age-based monthly storage (**Feb 1, 2027**).
+
+### Priority 5a & 5b Changes Pushed Today
+1. **Overhauled `/tiktok-shop-fee-calculator-us` (5a + 5b — Cooldown until `2026-12-27`):**
+   - Added `calculateTikTokUsProfit` in `src/utils/calculatorMath.{ts,js}` (`+15` assertions in `scripts/verify-math.mjs`) modeling the official **6.0%** US referral baseline (correcting stale `8.0%` presets), **5.0%** jewelry/pre-owned, **3.0%** new-seller promo, **2.9%** high-value excess threshold, shipping-base asymmetry (referral includes buyer shipping; creator affiliate excludes shipping), and **20% Refund Administration Fee** clamped at **$5.00/SKU**.
+   - Upgraded `src/components/pages/TikTokShopUsFeePage.tsx` and synced `6.0%` baseline across `HomePage.tsx`, `BreakEvenAdvancedEngine.tsx`, `PlatformShowdownBar.tsx`, `platformFees2026.json`, and `routesData.js`.
+   - Added dedicated `generateTikTokUsStaticContent` in `scripts/prerender.mjs`, cutting duplicate boilerplate overlap to **3.08%** (`54`-char title, `156`-char meta, `950` `<main>` words, `dateModified: 2026-12-13`).
+2. **Overhauled `/tiktok-shop-fee-calculator-uk` (5a + 5b — Cooldown until `2026-12-27`):**
+   - Added `calculateTikTokUkDetailedMetrics` in `src/utils/calculatorMath.{ts,js}` (`+14` assertions in `scripts/verify-math.mjs`) supporting UK VAT-registered (`>£90k`), non-VAT sole trader, and overseas `≤ £135` OMP vs `> £135` import VAT flows, **9.0% / 5.0%** VAT-inclusive tiers, optional **20% commission input VAT reclaim**, **100% return commission refund**, and **FBT UK 60-day free storage**.
+   - Upgraded `src/components/pages/TikTokShopUkVatPage.tsx` and added dedicated `generateTikTokUkStaticContent` in `scripts/prerender.mjs`, reducing overlap to **1.06%** (`52`-char title, `150`-char meta, `1,006` `<main>` words, `dateModified: 2026-12-13`).
+3. **Synced `/etsy-fee-calculator` to June 22, 2026 Schedule (5a + 5b — Cooldown until `2026-12-27`):**
+   - Updated `ETSY_REGION_SCHEDULES` in `src/utils/calculatorMath.{ts,js}` (`+4` assertions in `scripts/verify-math.mjs`) to **UK 0.48%**, **CA 0.50%**, and **EU (France default) 1.14%** (with Spain 0.88%, Italy 0.80%, Hungary 1.97% documented), matching `platformFees2026.json`, `officialSources.ts`, `routesData.js`, `categories.ts`, `public/llms.txt`, and `scripts/prerender.mjs`.
+   - Trimmed title `62 → 56` chars (`Etsy Seller Fee Calculator (2026) — Profit & Offsite Ads`), tightened meta to `148` chars, removed retired 410 slug `lemon-squeezy-vs-gumroad-calculator` from `categories.ts`, and added an Etsy Fee Policy Reference card (`1,062` `<main>` words, **5.08%** max overlap, `dateModified: 2026-12-13`).
+
+### Verification Results (Pre-Push)
+- `npx tsc --noEmit`: 0 errors
+- `npm run build` (`vite build && node scripts/prerender.mjs`): passed cleanly (`18` canonical routes + `dist/llms.txt` + `dist/sitemap.xml`)
+- `npm run audit:seo`: 565 passed, 0 failed (`18` canonical URLs, 0 dead/410 links)
+- `npm run test:math`: 603 passed, 0 failed
+- `npm run test:roas`: 27 passed, 0 failed
+- `dist/` 5-word shingle max overlap: `/tiktok-shop-fee-calculator-us` = **3.08%**, `/tiktok-shop-fee-calculator-uk` = **1.06%**, `/etsy-fee-calculator` = **5.08%** (all `<12%`), zero dead internal links, zero future dates, zero duplicate titles/H1s/metas.
+
+### Hypothesis
+Deploying verified 6.0% TikTok Shop US rates (capturing the top GSC query cluster), UK VAT/OMP £135 isolation, and June 2026 Etsy Regulatory Operating Fee schedules while eliminating ~42% duplicate prerender boilerplate down to `1%–5%` and tightening titles under 60 chars will move all three high-intent calculator pages out of `Crawled - currently not indexed` into `Indexed` and improve rank on active TikTok query impressions.
+
+### Next-Day Priorities (2026-12-14)
+- Upgrade `/us-cbp-de-minimis-800-suspension-calculator` (currently **pos 2** in GSC, freshly crawled `2026-12-10` — trim `81`-char title `→ ≤60 chars`, expand thin `564`-word HTML with CBP Decisions 26-12/26-13 global suspension, Entry Type 13, FY 2027 MPF `$34.58–$670.86`, and permanent July 1, 2027 statutory repeal; remove EU dilution block).
+- Upgrade `/break-even-roas-calculator` (trim `63`-char title `→ ≤60 chars` and cut `19.87%` overlap with `/product-margin-calculator` below `<12%`).
+- Queue Amazon 2027 FBA fee changes (Jan 15, 2027 +$0.19/u & Feb 1, 2027 unified age-based storage) after `2026-12-20` cooldown and trim the `12.08%` badge overlap on `/eu-3-euro-low-value-parcel-duty-ioss` / `/stripe-vs-lemon-squeezy-vs-polar-mor` after `2026-12-19` cooldown.

@@ -47,6 +47,8 @@ import {
   calculateEuParcelDutyMetrics,
   calculatePaypalMerchantFees,
   calculateStripeMerchantFees,
+  calculateTikTokUsProfit,
+  calculateTikTokUkDetailedMetrics,
 } from '../src/utils/calculatorMath.js';
 
 
@@ -1359,8 +1361,28 @@ const etsyUk = calculateEtsyFeeMetrics({
   quantity: 1,
   unitMaterialCost: 10,
 });
-assert(etsyUk.appliedRates.regulatoryFeePct === 0.32, "Etsy UK Region: Regulatory Operating Fee Rate == 0.32%");
-assert(etsyUk.regulatoryFeeTotal > 0, "Etsy UK Region: Regulatory Operating Fee > 0");
+assert(etsyUk.appliedRates.regulatoryFeePct === 0.48, "Etsy UK Region: Regulatory Operating Fee Rate == 0.48%");
+assert(etsyUk.regulatoryFeeTotal === 0.22, "Etsy UK Region: Regulatory Operating Fee on £45 == £0.22");
+
+const etsyCa = calculateEtsyFeeMetrics({
+  region: 'CA',
+  itemPrice: 45,
+  shippingCharged: 5,
+  quantity: 1,
+  unitMaterialCost: 10,
+});
+assert(etsyCa.appliedRates.regulatoryFeePct === 0.50, "Etsy CA Region: Regulatory Operating Fee Rate == 0.50%");
+assert(etsyCa.regulatoryFeeTotal === 0.25, "Etsy CA Region: Regulatory Operating Fee on CA$50 == CA$0.25");
+
+const etsyEu = calculateEtsyFeeMetrics({
+  region: 'EU',
+  itemPrice: 45,
+  shippingCharged: 5,
+  quantity: 1,
+  unitMaterialCost: 10,
+});
+assert(etsyEu.appliedRates.regulatoryFeePct === 1.14, "Etsy EU Region (France Default): Regulatory Operating Fee Rate == 1.14%");
+assert(etsyEu.regulatoryFeeTotal === 0.57, "Etsy EU Region: Regulatory Operating Fee on €50 == €0.57");
 
 const etsyReverse = solveEtsyPriceForTargetProfit(20, {
   region: 'US',
@@ -1820,6 +1842,153 @@ assert(Math.abs(stripeFwdRoundTrip.netDeposit - 1000.00) <= 0.02, "Stripe Revers
 
 const stripeZero = calculateStripeMerchantFees({ mode: 'standard', amount: 0, rail: 'card_online' });
 assert(stripeZero.gross === 0 && stripeZero.totalFees === 0, "Stripe $0 Boundary: 0 fees", 0, stripeZero.totalFees);
+
+// 23. 2026 TikTok Shop US Fee & Refund Admin Suite
+const ttUsStd = calculateTikTokUsProfit({
+  price: 50,
+  shippingCharged: 0,
+  sellerDiscount: 0,
+  platformDiscount: 0,
+  cogs: 15,
+  shippingCost: 5,
+  referralFeePercent: 6.0,
+  affiliatePercent: 10.0,
+  adSpendCpa: 10,
+  refundRatePercent: 0,
+  includeRefundAdminFee: true,
+});
+assert(ttUsStd.referralFee === 3.00, "TikTok US $50 (6% std): Referral fee == $3.00", 3.00, ttUsStd.referralFee);
+assert(ttUsStd.affiliateFee === 5.00, "TikTok US $50 (10% aff): Affiliate fee == $5.00", 5.00, ttUsStd.affiliateFee);
+assert(ttUsStd.refundAdminFeePerReturnedUnit === 0.60, "TikTok US $50: 20% Refund Admin Fee == $0.60", 0.60, ttUsStd.refundAdminFeePerReturnedUnit);
+assert(ttUsStd.totalPlatformFees === 8.00, "TikTok US $50 (0% ret): Total platform fees == $8.00", 8.00, ttUsStd.totalPlatformFees);
+assert(ttUsStd.grossProfitBeforeAds === 22.00 && ttUsStd.breakEvenRoas === 2.27, "TikTok US $50: Pre-ad profit == $22.00 & BE ROAS == 2.27x", 22.00, ttUsStd.grossProfitBeforeAds);
+assert(ttUsStd.netProfit === 12.00 && ttUsStd.netMarginPercent === 24.00 && ttUsStd.savingsVsLegacy8Pct === 1.00, "TikTok US $50: Net profit == $12.00 (24.00% margin, saves $1 vs 8%)", 12.00, ttUsStd.netProfit);
+
+const ttUsShip = calculateTikTokUsProfit({
+  price: 35,
+  shippingCharged: 5,
+  cogs: 8,
+  shippingCost: 4.5,
+  referralFeePercent: 6.0,
+  affiliatePercent: 15.0,
+  adSpendCpa: 0,
+  refundRatePercent: 5,
+  includeRefundAdminFee: true,
+});
+assert(ttUsShip.grossRevenue === 40.00 && ttUsShip.referralFee === 2.40, "TikTok US $35 + $5 Buyer Ship: Referral 6% applies to $40.00 == $2.40", 2.40, ttUsShip.referralFee);
+assert(ttUsShip.affiliateFee === 5.25, "TikTok US $35 + $5 Buyer Ship: Affiliate 15% applies to $35 item only == $5.25", 5.25, ttUsShip.affiliateFee);
+assert(ttUsShip.refundAdminFeePerReturnedUnit === 0.48 && ttUsShip.expectedRefundAdminDrag === 0.02, "TikTok US $35 + $5 Ship (5% ret): Refund admin $0.48/ret, drag $0.02", 0.02, ttUsShip.expectedRefundAdminDrag);
+assert(ttUsShip.totalPlatformFees === 7.67 && ttUsShip.netProfit === 17.83, "TikTok US $35 + $5 Ship (5% ret): Fees == $7.67 & Net == $17.83", 17.83, ttUsShip.netProfit);
+
+const ttUsCap = calculateTikTokUsProfit({
+  price: 1200,
+  referralFeePercent: 5.0,
+  refundRatePercent: 10,
+  includeRefundAdminFee: true,
+});
+assert(ttUsCap.referralFee === 60.00 && ttUsCap.refundAdminFeePerReturnedUnit === 5.00 && ttUsCap.refundAdminCapApplied === true && ttUsCap.expectedRefundAdminDrag === 0.50, "TikTok US $1,200 (5%): 20% Refund Admin Fee capped at $5.00/SKU ($0.50 @ 10% ret)", 5.00, ttUsCap.refundAdminFeePerReturnedUnit);
+
+const ttUsLux = calculateTikTokUsProfit({
+  price: 6000,
+  referralFeePercent: 5.0,
+  highValueThreshold: 4500,
+  highValueExcessRatePercent: 2.9,
+});
+assert(ttUsLux.referralFee === 268.50 && ttUsLux.highValueTierApplied === true, "TikTok US $6,000 Luxury Tier (5% <= $4.5k, 2.9% excess): Referral == $268.50", 268.50, ttUsLux.referralFee);
+
+const ttUsPromo = calculateTikTokUsProfit({
+  price: 40,
+  cogs: 10,
+  shippingCost: 4,
+  referralFeePercent: 3.0,
+  affiliatePercent: 10.0,
+  adSpendCpa: 6,
+});
+assert(ttUsPromo.referralFee === 1.20 && ttUsPromo.netProfit === 14.80 && ttUsPromo.breakEvenRoas === 1.92, "TikTok US $40 New Seller 3% Promo: Referral $1.20, Net $14.80, BE ROAS 1.92x", 14.80, ttUsPromo.netProfit);
+
+const ttUsZero = calculateTikTokUsProfit({ price: 0 });
+assert(ttUsZero.grossRevenue === 0 && ttUsZero.totalPlatformFees === 0 && ttUsZero.netMarginPercent === 0 && ttUsZero.breakEvenRoas === null, "TikTok US $0 Boundary: Zero fees & null ROAS", 0, ttUsZero.totalPlatformFees);
+
+// 24. 2026 TikTok Shop UK VAT, OMP £135 & FBT Suite
+const ttUkStd = calculateTikTokUkDetailedMetrics({
+  retailPriceIncVat: 36,
+  landedCostExVat: 9.50,
+  fbtShippingExVat: 2.50,
+  sellerType: 'uk_vat_registered',
+  referralFeePct: 9.0,
+  affiliateCommissionPct: 10.0,
+  reclaimCommissionInputVat: false,
+});
+assert(ttUkStd.outputVat === 6.00 && ttUkStd.netRevenueExVat === 30.00, "TikTok UK £36 VAT-Registered: Output VAT == £6.00 & Ex-VAT Rev == £30.00", 6.00, ttUkStd.outputVat);
+assert(ttUkStd.tiktokReferralFee === 3.24 && ttUkStd.tiktokAffiliateFee === 3.60 && ttUkStd.ukRefundAdminFee === 0, "TikTok UK £36: 9% Commission == £3.24, 10% Aff == £3.60, Refund Admin == £0", 3.24, ttUkStd.tiktokReferralFee);
+assert(ttUkStd.netProfit === 11.16 && ttUkStd.netMarginPercent === 31.00 && ttUkStd.breakEvenRoas === 3.23, "TikTok UK £36: Net Profit == £11.16 (31.00% margin, 3.23x BE ROAS)", 11.16, ttUkStd.netProfit);
+
+const ttUkReclaim = calculateTikTokUkDetailedMetrics({
+  retailPriceIncVat: 36,
+  landedCostExVat: 9.50,
+  fbtShippingExVat: 2.50,
+  sellerType: 'uk_vat_registered',
+  referralFeePct: 9.0,
+  affiliateCommissionPct: 10.0,
+  reclaimCommissionInputVat: true,
+});
+assert(ttUkReclaim.commissionInputVatReclaim === 0.54 && ttUkReclaim.netCommissionAfterVatReclaim === 2.70, "TikTok UK £36 w/ Input VAT Reclaim: £0.54 reclaimed (£2.70 net commission)", 0.54, ttUkReclaim.commissionInputVatReclaim);
+assert(ttUkReclaim.netProfit === 11.70 && ttUkReclaim.netMarginPercent === 32.50, "TikTok UK £36 w/ Input VAT Reclaim: Net Profit == £11.70 (32.50% margin)", 11.70, ttUkReclaim.netProfit);
+
+const ttUkElec = calculateTikTokUkDetailedMetrics({
+  retailPriceIncVat: 75,
+  landedCostExVat: 32,
+  fbtShippingExVat: 3.50,
+  sellerType: 'uk_vat_registered',
+  referralFeePct: 5.0,
+  affiliateCommissionPct: 8.0,
+});
+assert(ttUkElec.outputVat === 12.50 && ttUkElec.tiktokReferralFee === 3.75 && ttUkElec.netProfit === 17.25 && ttUkElec.netMarginPercent === 23.00, "TikTok UK £75 Electronics (5%): VAT £12.50, Fee £3.75, Net £17.25 (23.00%)", 17.25, ttUkElec.netProfit);
+
+const ttUkSole = calculateTikTokUkDetailedMetrics({
+  retailPriceIncVat: 14.99,
+  landedCostExVat: 3.20,
+  fbtShippingExVat: 2.00,
+  sellerType: 'uk_non_vat',
+  referralFeePct: 9.0,
+  affiliateCommissionPct: 12.0,
+});
+assert(ttUkSole.outputVat === 0 && ttUkSole.netRevenueExVat === 14.99 && ttUkSole.tiktokReferralFee === 1.35 && ttUkSole.tiktokAffiliateFee === 1.80 && ttUkSole.netProfit === 6.64, "TikTok UK £14.99 Non-VAT Sole Trader: £0 VAT & £6.64 net profit", 6.64, ttUkSole.netProfit);
+
+const ttUkOmpUnder = calculateTikTokUkDetailedMetrics({
+  retailPriceIncVat: 60,
+  landedCostExVat: 15,
+  fbtShippingExVat: 4.00,
+  sellerType: 'overseas_to_uk',
+  referralFeePct: 9.0,
+  affiliateCommissionPct: 10.0,
+});
+assert(ttUkOmpUnder.ompVatCollectedByTikTok === true && ttUkOmpUnder.outputVat === 10.00 && ttUkOmpUnder.netProfit === 19.60, "TikTok UK Overseas £60 (<= £135 OMP): TikTok collects £10.00 VAT, Net £19.60", 19.60, ttUkOmpUnder.netProfit);
+
+const ttUkOmpOver = calculateTikTokUkDetailedMetrics({
+  retailPriceIncVat: 180,
+  landedCostExVat: 70,
+  fbtShippingExVat: 8.00,
+  sellerType: 'overseas_to_uk',
+  referralFeePct: 9.0,
+  affiliateCommissionPct: 0,
+});
+assert(ttUkOmpOver.ompVatCollectedByTikTok === false && ttUkOmpOver.overseasAbove135ImportVat === true && ttUkOmpOver.outputVat === 0 && ttUkOmpOver.netProfit === 85.80, "TikTok UK Overseas £180 (> £135 Import VAT): £0 checkout VAT, Net £85.80", 85.80, ttUkOmpOver.netProfit);
+
+const ttUkShipRet = calculateTikTokUkDetailedMetrics({
+  retailPriceIncVat: 30,
+  customerShippingIncVat: 3,
+  landedCostExVat: 8,
+  fbtShippingExVat: 3.00,
+  sellerType: 'uk_vat_registered',
+  referralFeePct: 9.0,
+  affiliateCommissionPct: 0,
+  refundRatePercent: 10,
+});
+assert(ttUkShipRet.grossOrderIncVat === 33.00 && ttUkShipRet.tiktokReferralFee === 2.97 && ttUkShipRet.refundShippingLoss === 0.30, "TikTok UK £30 + £3 Buyer Ship (10% ret): Gross £33, Fee £2.97, Postage loss £0.30", 2.97, ttUkShipRet.tiktokReferralFee);
+
+const ttUkZero = calculateTikTokUkDetailedMetrics({ retailPriceIncVat: 0, fbtShippingExVat: 0 });
+assert(ttUkZero.outputVat === 0 && ttUkZero.netProfit === 0 && ttUkZero.netMarginPercent === 0, "TikTok UK £0 Boundary: Zero VAT & zero net", 0, ttUkZero.netProfit);
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {

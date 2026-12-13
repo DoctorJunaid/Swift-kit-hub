@@ -6,7 +6,8 @@ import { BentoSeoSection } from '../calculator/BentoSeoSection';
 import { OdometerNumber } from '../common/OdometerNumber';
 import { ReceiptCanvasModal } from '../calculator/ReceiptCanvasModal';
 import {
-  calculateOrderMetrics,
+  calculateTikTokUsProfit,
+  TikTokUsProfitOutputs,
   generateSensitivityMatrix,
   formatCurrency,
   formatPercent,
@@ -49,6 +50,7 @@ interface TikTokPreset {
   cogs: number;
   shippingCost: number;
   referralFeePercent: number;
+  highValueThreshold: number;
   affiliatePercent: number;
   adSpendCpa: number;
   refundRatePercent: number;
@@ -59,81 +61,54 @@ const TIKTOK_US_PRESETS: TikTokPreset[] = [
   {
     id: 'official-standard',
     name: 'Official Benchmark ($50)',
-    sub: '8% referral • 10% affiliate',
+    sub: '6% referral • 10% affiliate',
     price: 50.0,
     shippingCharged: 0.0,
     discount: 0.0,
     cogs: 15.0,
     shippingCost: 5.0,
-    referralFeePercent: 8.0,
+    referralFeePercent: 6.0,
+    highValueThreshold: 0,
     affiliatePercent: 10.0,
     adSpendCpa: 10.0,
     refundRatePercent: 0.0,
-    categoryLabel: 'Standard (8.0%)',
+    categoryLabel: 'Standard (6.0%)',
   },
   {
     id: 'viral-beauty',
     name: 'Viral Beauty & Skincare ($28)',
-    sub: 'High affiliate leverage • FBT small',
+    sub: '6% referral • 15% creator cut • FBT small',
     price: 28.0,
     shippingCharged: 0.0,
     discount: 0.0,
     cogs: 5.5,
     shippingCost: 3.8,
-    referralFeePercent: 8.0,
+    referralFeePercent: 6.0,
+    highValueThreshold: 0,
     affiliatePercent: 15.0,
     adSpendCpa: 6.0,
-    refundRatePercent: 1.5,
-    categoryLabel: 'Beauty (8.0%)',
+    refundRatePercent: 3.0,
+    categoryLabel: 'Standard (6.0%)',
   },
   {
     id: 'consumer-tech',
     name: 'Consumer Tech & Audio ($65)',
-    sub: 'Special 6% referral • FBT standard',
+    sub: '6% referral • FBT standard',
     price: 65.0,
     shippingCharged: 0.0,
     discount: 0.0,
     cogs: 22.0,
     shippingCost: 4.5,
     referralFeePercent: 6.0,
+    highValueThreshold: 0,
     affiliatePercent: 8.0,
     adSpendCpa: 12.0,
     refundRatePercent: 2.0,
-    categoryLabel: 'Electronics (6.0%)',
-  },
-  {
-    id: 'dtc-apparel',
-    name: 'DTC Apparel ($45)',
-    sub: '8% referral • 12% creator cut',
-    price: 45.0,
-    shippingCharged: 0.0,
-    discount: 0.0,
-    cogs: 12.0,
-    shippingCost: 4.2,
-    referralFeePercent: 8.0,
-    affiliatePercent: 12.0,
-    adSpendCpa: 8.0,
-    refundRatePercent: 3.0,
-    categoryLabel: 'Apparel (8.0%)',
-  },
-  {
-    id: 'livestream-flash',
-    name: 'LIVE Stream Flash Deal ($19.99)',
-    sub: 'High volume • 20% creator cut',
-    price: 19.99,
-    shippingCharged: 0.0,
-    discount: 0.0,
-    cogs: 4.2,
-    shippingCost: 3.5,
-    referralFeePercent: 8.0,
-    affiliatePercent: 20.0,
-    adSpendCpa: 2.5,
-    refundRatePercent: 1.0,
-    categoryLabel: 'LIVE Deal (8.0%)',
+    categoryLabel: 'Standard (6.0%)',
   },
   {
     id: 'fine-jewelry',
-    name: 'Fine Jewelry & Luxury ($120)',
+    name: 'Fine Jewelry & Pre-Owned ($120)',
     sub: 'Reduced 5% referral tier',
     price: 120.0,
     shippingCharged: 0.0,
@@ -141,18 +116,51 @@ const TIKTOK_US_PRESETS: TikTokPreset[] = [
     cogs: 35.0,
     shippingCost: 8.0,
     referralFeePercent: 5.0,
+    highValueThreshold: 0,
     affiliatePercent: 10.0,
     adSpendCpa: 20.0,
-    refundRatePercent: 1.0,
-    categoryLabel: 'Fine Jewelry (5.0%)',
+    refundRatePercent: 1.5,
+    categoryLabel: 'Jewelry / Pre-Owned (5.0%)',
+  },
+  {
+    id: 'new-seller-promo',
+    name: 'New Seller 30-Day ($38)',
+    sub: '3% promo tier • 10% affiliate',
+    price: 38.0,
+    shippingCharged: 0.0,
+    discount: 0.0,
+    cogs: 10.0,
+    shippingCost: 4.0,
+    referralFeePercent: 3.0,
+    highValueThreshold: 0,
+    affiliatePercent: 10.0,
+    adSpendCpa: 6.0,
+    refundRatePercent: 0.0,
+    categoryLabel: 'New Seller Promo (3.0%)',
+  },
+  {
+    id: 'high-value-luxury',
+    name: 'High-Value Luxury ($6,000)',
+    sub: '5% <= $4.5k, 2.9% excess + $5 refund cap',
+    price: 6000.0,
+    shippingCharged: 0.0,
+    discount: 0.0,
+    cogs: 3600.0,
+    shippingCost: 45.0,
+    referralFeePercent: 5.0,
+    highValueThreshold: 4500,
+    affiliatePercent: 5.0,
+    adSpendCpa: 180.0,
+    refundRatePercent: 2.0,
+    categoryLabel: 'Jewelry / Pre-Owned (5.0%)',
   },
 ];
 
 const CATEGORY_TIERS = [
-  { label: 'Standard (8.0%)', rate: 8.0, description: 'Apparel, Beauty, Home, Toys, Fitness' },
-  { label: 'Electronics (6.0%)', rate: 6.0, description: 'Audio, Gadgets, Peripherals, Tech' },
-  { label: 'Fine Jewelry (5.0%)', rate: 5.0, description: 'Certified precious metals & luxury' },
-  { label: 'Custom', rate: 8.0, description: 'Negotiated or contract enterprise rate' },
+  { label: 'Standard (6.0%)', rate: 6.0, description: 'Apparel, Beauty, Home, Electronics, Toys' },
+  { label: 'Jewelry / Pre-Owned (5.0%)', rate: 5.0, description: 'Select fine jewelry & pre-owned goods' },
+  { label: 'New Seller Promo (3.0%)', rate: 3.0, description: 'First 30 days onboarding rate' },
+  { label: 'Custom / 8% Override', rate: 8.0, description: 'Custom contract or enterprise tier' },
 ];
 
 function formatMoney(value: number, symbol: string): string {
@@ -273,15 +281,64 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
   const [price, setPrice] = useState<number>(50.0);
   const [shippingCharged, setShippingCharged] = useState<number>(0.0);
   const [discount, setDiscount] = useState<number>(0.0);
+  const [platformDiscount, setPlatformDiscount] = useState<number>(0.0);
   const [cogs, setCogs] = useState<number>(15.0);
   const [shippingCost, setShippingCost] = useState<number>(5.0);
-  const [referralFeePercent, setReferralFeePercent] = useState<number>(8.0);
+  const [referralFeePercent, setReferralFeePercent] = useState<number>(6.0);
+  const [highValueThreshold, setHighValueThreshold] = useState<number>(0);
+  const [includeRefundAdminFee, setIncludeRefundAdminFee] = useState<boolean>(true);
   const [affiliatePercent, setAffiliatePercent] = useState<number>(10.0);
   const [adSpendCpa, setAdSpendCpa] = useState<number>(10.0);
   const [refundRatePercent, setRefundRatePercent] = useState<number>(0.0);
 
   // Active category tier
-  const [selectedCategory, setSelectedCategory] = useState<string>('Standard (8.0%)');
+  const [selectedCategory, setSelectedCategory] = useState<string>('Standard (6.0%)');
+
+  // Hydrate URL query parameters on mount
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const num = (key: string): number | null => {
+      if (!params.has(key)) return null;
+      const v = parseFloat(params.get(key) || '');
+      return Number.isFinite(v) && v >= 0 ? v : null;
+    };
+    let touched = false;
+    const pPrice = num('price');
+    if (pPrice !== null) { setPrice(pPrice); touched = true; }
+    const pShipCharged = num('ship_charged');
+    if (pShipCharged !== null) { setShippingCharged(pShipCharged); touched = true; }
+    const pDiscount = num('discount');
+    if (pDiscount !== null) { setDiscount(pDiscount); touched = true; }
+    const pPlatDisc = num('platform_discount');
+    if (pPlatDisc !== null) { setPlatformDiscount(pPlatDisc); touched = true; }
+    const pCogs = num('cogs');
+    if (pCogs !== null) { setCogs(pCogs); touched = true; }
+    const pShip = num('shipping');
+    if (pShip !== null) { setShippingCost(pShip); touched = true; }
+    const pRef = num('referral');
+    if (pRef !== null) {
+      setReferralFeePercent(pRef);
+      if (pRef === 6.0) setSelectedCategory('Standard (6.0%)');
+      else if (pRef === 5.0) setSelectedCategory('Jewelry / Pre-Owned (5.0%)');
+      else if (pRef === 3.0) setSelectedCategory('New Seller Promo (3.0%)');
+      else setSelectedCategory('Custom / 8% Override');
+      touched = true;
+    }
+    const pThresh = num('threshold');
+    if (pThresh !== null) { setHighValueThreshold(pThresh); touched = true; }
+    const pAff = num('affiliate');
+    if (pAff !== null) { setAffiliatePercent(pAff); touched = true; }
+    const pCpa = num('cpa');
+    if (pCpa !== null) { setAdSpendCpa(pCpa); touched = true; }
+    const pRefund = num('refund');
+    if (pRefund !== null) { setRefundRatePercent(Math.min(100, pRefund)); touched = true; }
+    if (params.has('refund_admin')) {
+      setIncludeRefundAdminFee(params.get('refund_admin') !== '0');
+      touched = true;
+    }
+    if (touched) setActivePreset('custom');
+  }, []);
 
   // Secondary tools state
   const [monthlyOrders, setMonthlyOrders] = useState<number>(500);
@@ -299,24 +356,57 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
     setPrice(preset.price);
     setShippingCharged(preset.shippingCharged);
     setDiscount(preset.discount);
+    setPlatformDiscount(0.0);
     setCogs(preset.cogs);
     setShippingCost(preset.shippingCost);
     setReferralFeePercent(preset.referralFeePercent);
+    setHighValueThreshold(preset.highValueThreshold);
     setAffiliatePercent(preset.affiliatePercent);
     setAdSpendCpa(preset.adSpendCpa);
     setRefundRatePercent(preset.refundRatePercent);
-
-    if (preset.referralFeePercent === 8.0) setSelectedCategory('Standard (8.0%)');
-    else if (preset.referralFeePercent === 6.0) setSelectedCategory('Electronics (6.0%)');
-    else if (preset.referralFeePercent === 5.0) setSelectedCategory('Fine Jewelry (5.0%)');
-    else setSelectedCategory('Custom');
+    setSelectedCategory(preset.categoryLabel);
   };
 
   const handleReset = () => {
+    setIncludeRefundAdminFee(true);
     handleApplyPreset(TIKTOK_US_PRESETS[0]);
   };
 
-  // Calculator inputs object
+  // Native TikTok US Engine
+  const ttUsOutputs: TikTokUsProfitOutputs = useMemo(
+    () =>
+      calculateTikTokUsProfit({
+        price,
+        shippingCharged,
+        sellerDiscount: discount,
+        platformDiscount,
+        cogs,
+        shippingCost,
+        referralFeePercent,
+        highValueThreshold,
+        highValueExcessRatePercent: 2.9,
+        affiliatePercent,
+        adSpendCpa,
+        refundRatePercent,
+        includeRefundAdminFee,
+      }),
+    [
+      price,
+      shippingCharged,
+      discount,
+      platformDiscount,
+      cogs,
+      shippingCost,
+      referralFeePercent,
+      highValueThreshold,
+      affiliatePercent,
+      adSpendCpa,
+      refundRatePercent,
+      includeRefundAdminFee,
+    ]
+  );
+
+  // Adapter objects for ReceiptCanvasModal
   const calcInputs: CalculatorInputs = useMemo(
     () => ({
       price,
@@ -333,7 +423,7 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
       surchargePercent: 0,
       refundRatePercent,
       adSpendCpa,
-      additionalCostFixed: 0,
+      additionalCostFixed: ttUsOutputs.expectedRefundAdminDrag,
     }),
     [
       price,
@@ -345,11 +435,48 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
       affiliatePercent,
       refundRatePercent,
       adSpendCpa,
+      ttUsOutputs.expectedRefundAdminDrag,
     ]
   );
 
-  // Calculate order outputs
-  const outputs: CalculatorOutputs = useMemo(() => calculateOrderMetrics(calcInputs), [calcInputs]);
+  const outputs: CalculatorOutputs = useMemo(
+    () => ({
+      grossRevenue: ttUsOutputs.grossRevenue,
+      netProductPrice: ttUsOutputs.netItemPrice,
+      referralFee: ttUsOutputs.referralFee,
+      processingFee: 0,
+      affiliateFee: ttUsOutputs.affiliateFee,
+      surchargeFee: ttUsOutputs.expectedRefundAdminDrag,
+      totalPlatformFees: ttUsOutputs.totalPlatformFees,
+      effectiveTakeRatePercent: ttUsOutputs.effectiveTakeRatePercent,
+      refundDragCost: ttUsOutputs.refundRevenueDrag,
+      totalFulfillmentCost: ttUsOutputs.totalLandedCost,
+      grossProfitBeforeAds: ttUsOutputs.grossProfitBeforeAds,
+      rawGrossProfitBeforeAds: ttUsOutputs.grossProfitBeforeAds,
+      breakEvenRoas: ttUsOutputs.breakEvenRoas,
+      isProfitableBeforeAds: ttUsOutputs.isProfitableBeforeAds,
+      adSpendCpa: ttUsOutputs.adSpendCpa,
+      netProfit: ttUsOutputs.netProfit,
+      rawNetProfit: ttUsOutputs.netProfit,
+      netMarginPercent: ttUsOutputs.netMarginPercent,
+      actualRoas: ttUsOutputs.actualRoas,
+      currentPoas: ttUsOutputs.currentPoas,
+      profitStatus:
+        ttUsOutputs.netMarginPercent >= 15
+          ? 'profitable'
+          : ttUsOutputs.netMarginPercent > 0
+          ? 'warning'
+          : 'loss',
+      profitStatusLabel:
+        ttUsOutputs.netMarginPercent >= 15
+          ? 'Healthy Margin — Ready to Scale'
+          : ttUsOutputs.netMarginPercent > 0
+          ? 'Thin Margin — Vulnerable to Ad Cost Spikes'
+          : 'Unprofitable — Loss Per Unit',
+      breakdown: ttUsOutputs.breakdown,
+    }),
+    [ttUsOutputs]
+  );
 
   // Sensitivity Matrix
   const sensitivityRows = useMemo(() => {
@@ -378,12 +505,15 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
     params.set('price', String(price));
     if (shippingCharged > 0) params.set('ship_charged', String(shippingCharged));
     if (discount > 0) params.set('discount', String(discount));
+    if (platformDiscount > 0) params.set('platform_discount', String(platformDiscount));
     params.set('cogs', String(cogs));
     params.set('shipping', String(shippingCost));
     params.set('referral', String(referralFeePercent));
+    if (highValueThreshold > 0) params.set('threshold', String(highValueThreshold));
     params.set('affiliate', String(affiliatePercent));
     if (adSpendCpa > 0) params.set('cpa', String(adSpendCpa));
     if (refundRatePercent > 0) params.set('refund', String(refundRatePercent));
+    if (!includeRefundAdminFee) params.set('refund_admin', '0');
 
     const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
     navigator.clipboard.writeText(url);
@@ -398,8 +528,11 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
       `TikTok Shop US Fee & Profit Audit`,
       `==================================`,
       `Gross Customer Price: ${formatCurrency(outputs.grossRevenue, sym)}`,
-      `TikTok Referral Fee (${referralFeePercent}%): -${formatCurrency(outputs.referralFee, sym)}`,
-      `Creator Affiliate Cut (${affiliatePercent}%): -${formatCurrency(outputs.affiliateFee, sym)}`,
+      `TikTok Referral Fee (${referralFeePercent}%${ttUsOutputs.highValueTierApplied ? '→2.9%' : ''}): -${formatCurrency(outputs.referralFee, sym)}`,
+      `Creator Affiliate Cut (${affiliatePercent}% of net item): -${formatCurrency(outputs.affiliateFee, sym)}`,
+      ttUsOutputs.expectedRefundAdminDrag > 0
+        ? `Refund Admin Reserve (20% of referral, $5 cap): -${formatCurrency(ttUsOutputs.expectedRefundAdminDrag, sym)}`
+        : null,
       `Total Platform Fees: -${formatCurrency(outputs.totalPlatformFees, sym)} (${outputs.effectiveTakeRatePercent.toFixed(1)}%)`,
       `Product COGS: -${formatCurrency(cogs, sym)}`,
       `Shipping & FBT Cost: -${formatCurrency(shippingCost, sym)}`,
@@ -574,11 +707,10 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                           type="button"
                           onClick={() => {
                             setSelectedCategory(tier.label);
-                            if (tier.label !== 'Custom') {
-                              setReferralFeePercent(tier.rate);
-                            }
+                            setReferralFeePercent(tier.rate);
+                            setActivePreset('custom');
                           }}
-                          className={`h-[40px] rounded-[10px] text-[13px] font-bold transition-all flex items-center justify-center cursor-pointer ${
+                          className={`h-[40px] rounded-[10px] text-[12px] sm:text-[13px] font-bold transition-all flex items-center justify-center px-1.5 cursor-pointer ${
                             isSelected
                               ? 'bg-[#6929EC] text-white shadow-xs'
                               : 'text-[#5E5B70] hover:text-[#110E1B]'
@@ -590,13 +722,13 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                     })}
                   </div>
                   <p className="text-[12px] text-[#5E5B70] mt-1.5 px-0.5">
-                    {selectedCategory === 'Electronics (6.0%)'
-                      ? 'Reduced 6.0% tier for audio, gadgets, peripherals, and consumer electronics.'
-                      : selectedCategory === 'Fine Jewelry (5.0%)'
-                      ? 'Certified 5.0% tier for fine jewelry, precious metals, and luxury items.'
-                      : selectedCategory === 'Custom'
-                      ? 'Custom negotiated or enterprise contract rate.'
-                      : 'Standard 8.0% commission across apparel, beauty, home, toys, and lifestyle.'}
+                    {selectedCategory === 'Jewelry / Pre-Owned (5.0%)'
+                      ? 'Reduced 5.0% tier for eligible fine jewelry & pre-owned items (2.9% above high-value category threshold).'
+                      : selectedCategory === 'New Seller Promo (3.0%)'
+                      ? '3.0% promotional referral rate during the first 30 days after US onboarding.'
+                      : selectedCategory === 'Custom / 8% Override'
+                      ? 'Use 8.0% or any custom rate to simulate negotiated enterprise tiers or legacy schedules.'
+                      : 'Standard 6.0% US Seller Center referral baseline across Apparel, Beauty, Home, Electronics & Toys.'}
                   </p>
                 </div>
 
@@ -686,10 +818,10 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                     value={referralFeePercent}
                     onChange={(v) => {
                       setReferralFeePercent(v);
-                      setSelectedCategory('Custom');
+                      setSelectedCategory('Custom / 8% Override');
                       setActivePreset('custom');
                     }}
-                    helpText="Standard 8.0% (effective Aug 2024+)"
+                    helpText="Standard 6.0% US baseline (Apr 2024–2026)"
                   />
                 </div>
 
@@ -702,7 +834,7 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                   >
                     <span className="inline-flex items-center gap-1.5">
                       <SlidersHorizontal className="w-3.5 h-3.5 text-[#86829A]" />
-                      <span>Advanced Settings (Buyer Shipping, Discounts &amp; Returns)</span>
+                      <span>Advanced Settings (Buyer Shipping, Refund Admin $5 Cap &amp; Luxury Threshold)</span>
                     </span>
                     {showAdvanced ? (
                       <ChevronUp className="w-4 h-4 text-[#86829A]" />
@@ -712,40 +844,68 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                   </button>
 
                   {showAdvanced && (
-                    <div className="mt-4 pt-3 border-t border-[#EAE7F5] grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      <ResilientInput
-                        id="tt-shipping-charged"
-                        label="Shipping Charged to Buyer"
-                        prefix={sym}
-                        value={shippingCharged}
-                        onChange={(v) => {
-                          setShippingCharged(v);
-                          setActivePreset('custom');
-                        }}
-                        helpText="$0 if free shipping"
-                      />
-                      <ResilientInput
-                        id="tt-discount"
-                        label="Seller Coupon / Promo"
-                        prefix={sym}
-                        value={discount}
-                        onChange={(v) => {
-                          setDiscount(v);
-                          setActivePreset('custom');
-                        }}
-                        helpText="Discounts funded by seller"
-                      />
-                      <ResilientInput
-                        id="tt-refund-rate"
-                        label="Estimated Return Rate"
-                        suffix="%"
-                        value={refundRatePercent}
-                        onChange={(v) => {
-                          setRefundRatePercent(v);
-                          setActivePreset('custom');
-                        }}
-                        helpText="Unsalvageable return drag"
-                      />
+                    <div className="mt-4 pt-3 border-t border-[#EAE7F5] space-y-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <ResilientInput
+                          id="tt-shipping-charged"
+                          label="Buyer Shipping Paid"
+                          prefix={sym}
+                          value={shippingCharged}
+                          onChange={(v) => {
+                            setShippingCharged(v);
+                            setActivePreset('custom');
+                          }}
+                          helpText="Included in referral base"
+                        />
+                        <ResilientInput
+                          id="tt-discount"
+                          label="Seller Coupon / Promo"
+                          prefix={sym}
+                          value={discount}
+                          onChange={(v) => {
+                            setDiscount(v);
+                            setActivePreset('custom');
+                          }}
+                          helpText="Reduces referral & aff base"
+                        />
+                        <ResilientInput
+                          id="tt-refund-rate"
+                          label="Return Rate"
+                          suffix="%"
+                          value={refundRatePercent}
+                          onChange={(v) => {
+                            setRefundRatePercent(v);
+                            setActivePreset('custom');
+                          }}
+                          helpText="Post-ship return rate"
+                        />
+                        <ResilientInput
+                          id="tt-high-value-threshold"
+                          label="Luxury Tier Cutoff"
+                          prefix={sym}
+                          value={highValueThreshold}
+                          onChange={(v) => {
+                            setHighValueThreshold(v);
+                            setActivePreset('custom');
+                          }}
+                          helpText="e.g. $4,500 (2.9% excess)"
+                        />
+                      </div>
+                      <label className="flex items-start gap-2.5 p-3 rounded-[12px] bg-[#FAF9FD] border border-[#EAE7F5] text-[12px] text-[#2B273C] cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={includeRefundAdminFee}
+                          onChange={(e) => {
+                            setIncludeRefundAdminFee(e.target.checked);
+                            setActivePreset('custom');
+                          }}
+                          className="mt-0.5 rounded border-[#86829A] text-[#6929EC] focus:ring-[#6929EC]"
+                        />
+                        <span>
+                          <strong>Model 20% US Refund Administration Fee ($5.00/SKU cap):</strong>{' '}
+                          TikTok retains 20% of the referral fee on post-shipment refunds (<strong>{formatMoney(ttUsOutputs.refundAdminFeePerReturnedUnit, sym)}/return</strong>{ttUsOutputs.refundAdminCapApplied ? ' — $5.00 cap active' : ''}). Pre-shipment cancellations &amp; creator samples are exempt.
+                        </span>
+                      </label>
                     </div>
                   )}
                 </div>
@@ -845,13 +1005,27 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                       <span className="font-medium tabular-nums">-{formatMoney(adSpendCpa, sym)}</span>
                     </div>
                   )}
+                  {ttUsOutputs.expectedRefundAdminDrag > 0 && (
+                    <div className="flex items-center justify-between text-white/90">
+                      <span>Refund Admin Fee Drag (20% / $5 cap)</span>
+                      <span className="font-medium tabular-nums">-{formatMoney(ttUsOutputs.expectedRefundAdminDrag, sym)}</span>
+                    </div>
+                  )}
                   {outputs.refundDragCost > 0 && (
                     <div className="flex items-center justify-between text-white/80">
-                      <span>Refund Rate Reserve</span>
+                      <span>Refund Revenue Reserve ({refundRatePercent}%)</span>
                       <span className="font-medium tabular-nums">-{formatMoney(outputs.refundDragCost, sym)}</span>
                     </div>
                   )}
                 </div>
+                {includeRefundAdminFee && outputs.referralFee > 0 && (
+                  <div className="mt-3 px-3 py-2 rounded-[10px] bg-white/10 text-[11.5px] text-white/90 flex items-center justify-between gap-2">
+                    <span>If returned post-ship, TikTok keeps 20% ref admin:</span>
+                    <strong className="font-mono tabular-nums text-[#56D39A]">
+                      {formatMoney(ttUsOutputs.refundAdminFeePerReturnedUnit, sym)}/unit{ttUsOutputs.refundAdminCapApplied ? ' (capped)' : ''}
+                    </strong>
+                  </div>
+                )}
 
                 {/* Distribution Progress Bar */}
                 <div className="mt-5">
@@ -969,37 +1143,55 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                       <tr>
                         <td className="py-3 pr-4 text-[#5E5B70]">2</td>
                         <td className="py-3 px-4 text-rose-600">TikTok Referral Fee</td>
-                        <td className="py-3 px-4 text-[#5E5B70]">{referralFeePercent}% of gross order revenue</td>
+                        <td className="py-3 px-4 text-[#5E5B70]">{referralFeePercent}% of (Item + Buyer Ship){ttUsOutputs.highValueTierApplied ? ` + 2.9% > ${sym}${highValueThreshold}` : ''}</td>
                         <td className="py-3 px-4 text-right text-rose-600">-{formatCurrency(outputs.referralFee, sym)}</td>
-                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{(outputs.referralFee / outputs.grossRevenue * 100).toFixed(1)}%</td>
+                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{outputs.grossRevenue > 0 ? (outputs.referralFee / outputs.grossRevenue * 100).toFixed(1) : '0.0'}%</td>
                       </tr>
                       <tr>
                         <td className="py-3 pr-4 text-[#5E5B70]">3</td>
                         <td className="py-3 px-4 text-rose-600">Creator Affiliate Commission</td>
-                        <td className="py-3 px-4 text-[#5E5B70]">{affiliatePercent}% paid to video/live creators</td>
+                        <td className="py-3 px-4 text-[#5E5B70]">{affiliatePercent}% of net item price ({formatCurrency(ttUsOutputs.netItemPrice, sym)})</td>
                         <td className="py-3 px-4 text-right text-rose-600">-{formatCurrency(outputs.affiliateFee, sym)}</td>
-                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{(outputs.affiliateFee / outputs.grossRevenue * 100).toFixed(1)}%</td>
+                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{outputs.grossRevenue > 0 ? (outputs.affiliateFee / outputs.grossRevenue * 100).toFixed(1) : '0.0'}%</td>
                       </tr>
+                      {ttUsOutputs.expectedRefundAdminDrag > 0 && (
+                        <tr>
+                          <td className="py-3 pr-4 text-[#5E5B70]">3b</td>
+                          <td className="py-3 px-4 text-rose-600">US Refund Admin Reserve</td>
+                          <td className="py-3 px-4 text-[#5E5B70]">20% of referral fee (max $5.00/SKU) × {refundRatePercent}% returns</td>
+                          <td className="py-3 px-4 text-right text-rose-600">-{formatCurrency(ttUsOutputs.expectedRefundAdminDrag, sym)}</td>
+                          <td className="py-3 pl-4 text-right text-[#5E5B70]">{outputs.grossRevenue > 0 ? (ttUsOutputs.expectedRefundAdminDrag / outputs.grossRevenue * 100).toFixed(1) : '0.0'}%</td>
+                        </tr>
+                      )}
                       <tr>
                         <td className="py-3 pr-4 text-[#5E5B70]">4</td>
                         <td className="py-3 px-4 text-rose-600">Item Acquisition COGS</td>
                         <td className="py-3 px-4 text-[#5E5B70]">Manufacturing or wholesale product cost</td>
                         <td className="py-3 px-4 text-right text-rose-600">-{formatCurrency(cogs, sym)}</td>
-                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{(cogs / outputs.grossRevenue * 100).toFixed(1)}%</td>
+                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{outputs.grossRevenue > 0 ? (cogs / outputs.grossRevenue * 100).toFixed(1) : '0.0'}%</td>
                       </tr>
                       <tr>
                         <td className="py-3 pr-4 text-[#5E5B70]">5</td>
                         <td className="py-3 px-4 text-rose-600">Fulfillment / FBT Shipping</td>
                         <td className="py-3 px-4 text-[#5E5B70]">FBT logistics or postage label</td>
                         <td className="py-3 px-4 text-right text-rose-600">-{formatCurrency(shippingCost, sym)}</td>
-                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{(shippingCost / outputs.grossRevenue * 100).toFixed(1)}%</td>
+                        <td className="py-3 pl-4 text-right text-[#5E5B70]">{outputs.grossRevenue > 0 ? (shippingCost / outputs.grossRevenue * 100).toFixed(1) : '0.0'}%</td>
                       </tr>
+                      {outputs.refundDragCost > 0 && (
+                        <tr>
+                          <td className="py-3 pr-4 text-[#5E5B70]">5b</td>
+                          <td className="py-3 px-4 text-rose-600">Return Revenue Drag ({refundRatePercent}%)</td>
+                          <td className="py-3 px-4 text-[#5E5B70]">Unsalvageable return allowance on gross sales</td>
+                          <td className="py-3 px-4 text-right text-rose-600">-{formatCurrency(outputs.refundDragCost, sym)}</td>
+                          <td className="py-3 pl-4 text-right text-[#5E5B70]">{outputs.grossRevenue > 0 ? (outputs.refundDragCost / outputs.grossRevenue * 100).toFixed(1) : '0.0'}%</td>
+                        </tr>
+                      )}
                       <tr className="bg-[#F9F9FB] font-bold">
                         <td className="py-3 pr-4 text-[#6929EC]">★</td>
                         <td className="py-3 px-4 text-[#6929EC]">Gross Profit Before Ads (Max CPA)</td>
                         <td className="py-3 px-4 text-[#5E5B70]">Revenue minus All Fees &amp; Landed Costs</td>
                         <td className="py-3 px-4 text-right text-[#6929EC]">{formatCurrency(outputs.grossProfitBeforeAds, sym)}</td>
-                        <td className="py-3 pl-4 text-right text-[#6929EC]">{(outputs.grossProfitBeforeAds / outputs.grossRevenue * 100).toFixed(1)}%</td>
+                        <td className="py-3 pl-4 text-right text-[#6929EC]">{outputs.grossRevenue > 0 ? (outputs.grossProfitBeforeAds / outputs.grossRevenue * 100).toFixed(1) : '0.0'}%</td>
                       </tr>
                       {adSpendCpa > 0 && (
                         <tr>
@@ -1007,7 +1199,7 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                           <td className="py-3 px-4 text-rose-600">Paid Ad Spend (CPA)</td>
                           <td className="py-3 px-4 text-[#5E5B70]">Spark Ads or GMV Max target CPA</td>
                           <td className="py-3 px-4 text-right text-rose-600">-{formatCurrency(adSpendCpa, sym)}</td>
-                          <td className="py-3 pl-4 text-right text-[#5E5B70]">{(adSpendCpa / outputs.grossRevenue * 100).toFixed(1)}%</td>
+                          <td className="py-3 pl-4 text-right text-[#5E5B70]">{outputs.grossRevenue > 0 ? (adSpendCpa / outputs.grossRevenue * 100).toFixed(1) : '0.0'}%</td>
                         </tr>
                       )}
                       <tr className="border-t-2 border-[#110E1B] bg-[#F4F1FF] font-extrabold text-[#110E1B]">
@@ -1119,7 +1311,7 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                     </div>
                   </div>
                   <div className="p-4 rounded-[14px] bg-[#F9F9FB] border border-[#EAE7F5]">
-                    <div className="text-[11.5px] font-medium text-[#5E5B70]">TikTok 8% Referral</div>
+                    <div className="text-[11.5px] font-medium text-[#5E5B70]">TikTok {referralFeePercent}% Referral</div>
                     <div className="text-[20px] font-bold text-rose-600 tabular-nums mt-1">
                       -{formatCurrency(outputs.referralFee * monthlyOrders, sym)}
                     </div>
@@ -1157,45 +1349,52 @@ export const TikTokShopUsFeePage: React.FC<TikTokShopUsFeePageProps> = ({
                     </thead>
                     <tbody className="divide-y divide-[#EAE7F5] font-medium text-[#110E1B]">
                       <tr>
-                        <td className="py-3 pr-4 font-bold">Standard Referral Commission</td>
-                        <td className="py-3 px-4 font-semibold text-[#6929EC]">8.0% flat</td>
+                        <td className="py-3 pr-4 font-bold">Standard US Referral Commission</td>
+                        <td className="py-3 px-4 font-semibold text-[#6929EC]">6.0% flat</td>
                         <td className="py-3 px-4 text-[#5E5B70]">
-                          Effective August 2024 onward for apparel, beauty, home, pet, toys.
+                          Standard US Seller Center baseline (effective Apr 2024–2026) applied to item price minus seller discount plus buyer shipping &amp; platform discounts.
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-3 pr-4 font-bold">Consumer Electronics Tier</td>
-                        <td className="py-3 px-4 font-semibold text-[#6929EC]">6.0%</td>
+                        <td className="py-3 pr-4 font-bold">Jewelry &amp; Pre-Owned Tier</td>
+                        <td className="py-3 px-4 font-semibold text-[#6929EC]">5.0% (2.9% high-value excess)</td>
                         <td className="py-3 px-4 text-[#5E5B70]">
-                          Reduced fee tier for audio, mobile accessories, computer gear.
+                          Select jewelry &amp; pre-owned goods; high-value luxury categories drop to 2.9% on the price portion above the category threshold.
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-3 pr-4 font-bold">Fine Jewelry &amp; Collectibles</td>
-                        <td className="py-3 px-4 font-semibold text-[#6929EC]">5.0%</td>
+                        <td className="py-3 pr-4 font-bold">New Seller 30-Day Promo</td>
+                        <td className="py-3 px-4 font-semibold text-[#56D39A]">3.0%</td>
                         <td className="py-3 px-4 text-[#5E5B70]">
-                          Pre-approved certified fine metals, precious gemstones, luxury watches.
+                          Introductory US merchant onboarding window before transitioning to the standard 6.0% schedule.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-3 pr-4 font-bold">Refund Administration Fee</td>
+                        <td className="py-3 px-4 font-semibold text-rose-600">20% of referral ($5.00/SKU cap)</td>
+                        <td className="py-3 px-4 text-[#5E5B70]">
+                          Retained on post-shipment refunds/returns. Pre-shipment cancellations and creator samples are exempt.
                         </td>
                       </tr>
                       <tr>
                         <td className="py-3 pr-4 font-bold">Payment Processing Fee</td>
                         <td className="py-3 px-4 font-semibold text-[#56D39A]">0.0% (Included)</td>
                         <td className="py-3 px-4 text-[#5E5B70]">
-                          Unlike Amazon or Shopify Payments, credit card processing is 100% absorbed by TikTok within the 8% referral cut.
+                          Unlike Etsy or Shopify Payments, credit card processing is 100% bundled inside TikTok&apos;s 6.0% referral cut.
                         </td>
                       </tr>
                       <tr>
                         <td className="py-3 pr-4 font-bold">Creator Affiliate Commission</td>
-                        <td className="py-3 px-4 font-semibold text-[#110E1B]">5% to 30% (Seller Set)</td>
+                        <td className="py-3 px-4 font-semibold text-[#110E1B]">1% to 80% (Typically 10%–20%)</td>
                         <td className="py-3 px-4 text-[#5E5B70]">
-                          Calculated directly on net product price. Clawed back automatically if customer returns item.
+                          Calculated on net item price (excluding customer shipping &amp; tax) and clawed back when orders return.
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-3 pr-4 font-bold">Fulfilled by TikTok (FBT)</td>
-                        <td className="py-3 px-4 font-semibold text-[#110E1B]">$3.50 – $6.50+</td>
+                        <td className="py-3 pr-4 font-bold">Fulfilled by TikTok (FBT US)</td>
+                        <td className="py-3 px-4 font-semibold text-[#110E1B]">$1.75 – $21.50+ / unit</td>
                         <td className="py-3 px-4 text-[#5E5B70]">
-                          Pick, pack, and standard 2-day delivery across TikTok regional fulfillment hubs.
+                          Weight/dimension fulfillment tiers with 30–60 day promotional free storage before daily cubic storage fees apply.
                         </td>
                       </tr>
                     </tbody>

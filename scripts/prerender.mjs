@@ -105,7 +105,7 @@ function getCategoryFaqs(cat) {
     return [
       {
         question: 'How are the 2026 marketplace fee rates kept up to date?',
-        answer: 'Our calculators are pre-loaded with verified 2026 fee schedules for TikTok Shop (US 6%–8% referral tiers & UK 5%–9% VAT schedules), Shopify Payments (2.9% + $0.30 domestic), Etsy (6.5% transaction + 3% + $0.25 payment processing + $0.20 listing), and Stripe. All rates can be customized for negotiated enterprise tiers.',
+        answer: 'Our calculators are pre-loaded with verified 2026 fee schedules for TikTok Shop (US 5%–6% referral tiers & UK 5%–9% VAT schedules), Shopify Payments (2.9% + $0.30 domestic), Etsy (6.5% transaction + 3% + $0.25 payment processing + $0.20 listing), and Stripe. All rates can be customized for negotiated enterprise tiers.',
       },
       {
         question: 'Does the TikTok Shop fee calculator account for both US referral rates and UK VAT?',
@@ -663,8 +663,8 @@ function generateHomeStaticContent(route) {
     { href: '/eu-3-euro-low-value-parcel-duty-ioss', rate: '€5/line + VAT', title: 'EU Parcel Duty &amp; IOSS Calculator', desc: 'EU €3 flat duty, €2 handling fee/line &amp; IOSS VAT.', icon: logoImg('eu.svg', true) },
     { href: '/etsy-fee-calculator', rate: '6.5% + 20¢', title: 'Etsy Seller Fee Calculator', desc: 'Listing, 6.5% transaction, processing, and Offsite Ads.', icon: logoImg('etsy.svg') },
     { href: '/shopify-fee-calculator', rate: '2.9% + 30¢', title: 'Shopify Plan &amp; Gateway Calculator', desc: 'Compare Basic, Grow, Advanced &amp; Plus take rates.', icon: logoImg('shopify.svg') },
-    { href: '/tiktok-shop-fee-calculator-us', rate: '8.0% flat', title: 'TikTok Shop US Fee Calculator', desc: 'US 8% referral tier, FBT, and affiliate commissions.', icon: logoImg('tiktok.svg') },
-    { href: '/tiktok-shop-fee-calculator-uk', rate: '5–9% + VAT', title: 'TikTok Shop UK Fees &amp; VAT', desc: 'UK 5–9% commission tiers with 20% VAT isolation.', icon: logoImg('tiktok.svg') },
+    { href: '/tiktok-shop-fee-calculator-us', rate: '6.0% std', title: 'TikTok Shop US Fee Calculator', desc: 'US 6% referral, 20% refund admin ($5 cap) &amp; FBT.', icon: logoImg('tiktok.svg') },
+    { href: '/tiktok-shop-fee-calculator-uk', rate: '5–9% + VAT', title: 'TikTok Shop UK Fees &amp; VAT', desc: 'UK 9% / 5% VAT-inclusive tiers &amp; £135 HMRC rules.', icon: logoImg('tiktok.svg') },
     { href: '/amazon-fba-low-inventory-fee-calculator', rate: '+3.5% Fuel', title: 'Amazon FBA &amp; Low-Inventory Fee', desc: 'FNSKU low-inventory, 3.5% fuel surcharge, Q4 peak &amp; prep.', icon: logoImg('amazon.svg') },
     { href: '/stripe-fee-calculator', rate: '2.9% + 30¢', title: 'Stripe Fee &amp; Reverse Invoice', desc: 'Domestic 2.9% + $0.30 and gross-up invoice math.', icon: logoImg('stripe.svg') },
     { href: '/paypal-fee-calculator', rate: '3.49% / 0.99%', title: 'PayPal Commercial Fee Calculator', desc: 'Checkout, Pay with Crypto 0.99%, FX &amp; reverse invoicing.', icon: logoImg('paypal.svg') },
@@ -744,7 +744,7 @@ function generateHomeStaticContent(route) {
               <div class="rounded-[16px] bg-white p-4 border-[1.5px] border-[#6929EC] shadow-[0_10px_24px_rgba(105,41,236,0.09)]"><div class="flex items-center gap-2 text-[#5E5B70]"><img src="/icons/shopify.svg" alt="" width="20" height="20" class="w-5 h-5 object-contain shrink-0" /><span>Shopify</span></div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$29.25</div><div class="text-[#6929EC] text-[12px]">3.5% fee</div></div>
               <div class="rounded-[16px] bg-white p-4 border border-[#110E1B]/[0.07]"><div class="flex items-center gap-2 text-[#5E5B70]"><img src="/icons/stripe.svg" alt="" width="20" height="20" class="w-5 h-5 object-contain shrink-0" /><span>Stripe</span></div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$29.25</div><div class="text-[#86829A] text-[12px]">3.5% fee</div></div>
               <div class="rounded-[16px] bg-white p-4 border border-[#110E1B]/[0.07]"><div class="flex items-center gap-2 text-[#5E5B70]"><img src="/icons/paypal.svg" alt="" width="20" height="20" class="w-5 h-5 object-contain shrink-0" /><span>PayPal</span></div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$28.76</div><div class="text-[#86829A] text-[12px]">4.5% fee</div></div>
-              <div class="rounded-[16px] bg-white p-4 border border-[#110E1B]/[0.07]"><div class="flex items-center gap-2 text-[#5E5B70]"><img src="/icons/tiktok.svg" alt="" width="20" height="20" class="w-5 h-5 object-contain shrink-0" /><span>TikTok</span></div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$27.00</div><div class="text-[#86829A] text-[12px]">8.0% fee</div></div>
+              <div class="rounded-[16px] bg-white p-4 border border-[#110E1B]/[0.07]"><div class="flex items-center gap-2 text-[#5E5B70]"><img src="/icons/tiktok.svg" alt="" width="20" height="20" class="w-5 h-5 object-contain shrink-0" /><span>TikTok</span></div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$28.00</div><div class="text-[#86829A] text-[12px]">6.0% fee</div></div>
               <div class="rounded-[16px] bg-white p-4 border border-[#110E1B]/[0.07]"><div class="flex items-center gap-2 text-[#5E5B70]"><img src="/icons/etsy.svg" alt="" width="20" height="20" class="w-5 h-5 object-contain shrink-0" /><span>Etsy</span></div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$25.80</div><div class="text-[#86829A] text-[12px]">10.4% fee</div></div>
               <div class="rounded-[16px] bg-white p-4 border border-[#110E1B]/[0.07]"><div class="flex items-center gap-2 text-[#5E5B70]"><img src="/icons/amazon.svg" alt="" width="20" height="20" class="w-5 h-5 object-contain shrink-0" /><span>Amazon</span></div><div class="text-[18px] font-semibold text-[#110E1B] tabular-nums mt-1">$20.28</div><div class="text-[#86829A] text-[12px]">21.4% fee</div></div>
             </div>
@@ -2116,7 +2116,7 @@ function generateCalculatorStaticContent(route, allRoutes) {
   } else if (isCommerceTool) {
     tableHeaders = { col1: 'Platform / Fee Tier', col2: 'Official 2026 Rate', col3: 'Application Scope & Deductions' };
     tableRows = (route.feeScheduleTable && route.feeScheduleTable.length > 0) ? route.feeScheduleTable : [
-      { feeType: "TikTok Shop US Fee", rate2026: "6.0% (Standard) / 8.0% (Cap)", condition: "Marketplace referral commission applied to total customer checkout value." },
+      { feeType: "TikTok Shop US Fee", rate2026: "6.0% (Standard) / 5.0% (Jewelry)", condition: "Marketplace referral commission applied to total customer checkout value." },
       { feeType: "Shopify Payments", rate2026: "2.9% + $0.30 (Domestic)", condition: "Online credit card processing fee for standard Shopify plan." },
       { feeType: "Etsy Seller Cut", rate2026: "6.5% transaction + 3% + $0.25", condition: "Combined marketplace referral cut plus integrated payment processing." },
       { feeType: "Stripe Processing", rate2026: "2.9% + $0.30 per charge", condition: "Standard domestic card acquiring fee across global developer stores." }
@@ -3376,6 +3376,7 @@ function generateUtmLinkBuilderStaticContent(route, allRoutes) {
 }
 
 function generateEtsyFeeStaticContent(route, allRoutes) {
+  const sourceRecord = OFFICIAL_SOURCES[route.slug];
   const relatedSlugs = [
     'payout-statement-auditor',
     'shopify-fee-calculator',
@@ -3405,7 +3406,7 @@ function generateEtsyFeeStaticContent(route, allRoutes) {
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8">
           <div class="max-w-4xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold tracking-wide uppercase mb-3">
-              2026 Etsy Fee Schedule • Regional Payments &amp; Offsite Ads Cap
+              Verified Dec 13, 2026 &bull; June 2026 Regulatory Fees &amp; $100 Offsite Ads Cap
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
               ${route.h1}
@@ -3425,9 +3426,9 @@ function generateEtsyFeeStaticContent(route, allRoutes) {
               </div>
               <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-700">
                 <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">US: 3.0% + $0.25</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">UK: 4.0% + £0.20 + 0.32% Reg</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">EU: 4.0% + €0.30 + 0.35% Reg</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">CA / AU Support</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">UK: 4.0% + £0.20 + 0.48% Reg</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">CA: 3.0% + C$0.25 + 0.50% Reg</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200">EU: 4.0% + €0.30 + 0.80%–1.97% Reg</span>
               </div>
             </div>
 
@@ -3483,7 +3484,7 @@ function generateEtsyFeeStaticContent(route, allRoutes) {
                     <td class="py-3 pr-4 tabular-nums">$0.20 USD equiv.</td>
                     <td class="py-3 pr-4 tabular-nums">6.5% on item + ship</td>
                     <td class="py-3 pr-4 tabular-nums">4.0% + £0.20</td>
-                    <td class="py-3 pr-4 tabular-nums">0.32% on item + ship</td>
+                    <td class="py-3 pr-4 tabular-nums">0.48% on item + ship (June 2026)</td>
                     <td class="py-3 tabular-nums">2.5% if cross-currency</td>
                   </tr>
                   <tr>
@@ -3491,7 +3492,7 @@ function generateEtsyFeeStaticContent(route, allRoutes) {
                     <td class="py-3 pr-4 tabular-nums">$0.20 USD equiv.</td>
                     <td class="py-3 pr-4 tabular-nums">6.5% on item + ship</td>
                     <td class="py-3 pr-4 tabular-nums">3.0% + C$0.25</td>
-                    <td class="py-3 pr-4 tabular-nums">0.00%</td>
+                    <td class="py-3 pr-4 tabular-nums">0.50% on item + ship</td>
                     <td class="py-3 tabular-nums">2.5% if cross-currency</td>
                   </tr>
                   <tr>
@@ -3499,7 +3500,7 @@ function generateEtsyFeeStaticContent(route, allRoutes) {
                     <td class="py-3 pr-4 tabular-nums">$0.20 USD equiv.</td>
                     <td class="py-3 pr-4 tabular-nums">6.5% on item + ship</td>
                     <td class="py-3 pr-4 tabular-nums">4.0% + €0.30</td>
-                    <td class="py-3 pr-4 tabular-nums">0.35%–0.40% on order</td>
+                    <td class="py-3 pr-4 tabular-nums">FR 1.14%, ES 0.88%, IT 0.80%, HU 1.97%</td>
                     <td class="py-3 tabular-nums">2.5% if cross-currency</td>
                   </tr>
                   <tr>
@@ -3561,8 +3562,8 @@ function generateEtsyFeeStaticContent(route, allRoutes) {
                 <p class="mt-1 text-sm text-slate-600">If an Offsite Ads order totals $1,000, a 12% fee would theoretically be $120, but Etsy caps the Offsite Ads charge at $100.00 per single order.</p>
               </div>
               <div>
-                <h3 class="font-semibold text-slate-900">What are Etsy Regulatory Operating Fees in UK and EU shops?</h3>
-                <p class="mt-1 text-sm text-slate-600">Etsy passes digital service taxes in eligible jurisdictions (such as 0.32% in the UK and 0.35%–0.40% across EU countries like France, Italy, and Spain) onto the order total.</p>
+                <h3 class="font-semibold text-slate-900">What are Etsy&apos;s June 2026 Regulatory Operating Fees across UK, Canada, and the EU?</h3>
+                <p class="mt-1 text-sm text-slate-600">Effective June 22, 2026, Etsy passes local compliance and digital service levies onto item price plus buyer shipping at 0.48% in the UK, 0.50% in Canada, 1.14% in France, 0.88% in Spain, 0.80% in Italy, and 1.97% in Hungary (with 0% in the US and Australia). Selecting a shop region loads its baseline rate automatically, and custom percentages can be entered for any country.</p>
               </div>
               <div>
                 <h3 class="font-semibold text-slate-900">How does Etsy charge fees on multi-quantity orders?</h3>
@@ -3570,6 +3571,19 @@ function generateEtsyFeeStaticContent(route, allRoutes) {
               </div>
             </div>
           </div>
+
+          ${
+            sourceRecord
+              ? `<div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+                  <div>
+                    <span class="font-bold text-slate-900">Etsy Fee Policy Reference:</span>
+                    <a href="${sourceRecord.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline text-slate-900 hover:text-emerald-700 font-medium ml-1">${sourceRecord.sourceName}</a>
+                    <p class="mt-1">${sourceRecord.changeNote}</p>
+                  </div>
+                  <span class="font-mono text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Updated ${sourceRecord.verifiedDate}</span>
+                </div>`
+              : ''
+          }
 
           ${
             siblingRoutes.length > 0
@@ -4438,6 +4452,418 @@ function generatePaypalFeeStaticContent(route, allRoutes) {
   `;
 }
 
+function generateTikTokUsStaticContent(route, allRoutes) {
+  const sourceRecord = OFFICIAL_SOURCES[route.slug];
+  const usCompanions = [
+    { path: '/tiktok-shop-fee-calculator-uk', label: 'TikTok Shop UK VAT &amp; £135 Calculator', note: 'Model 9% VAT-inclusive UK rates, 20% HMRC VAT, and 60-day FBT storage.' },
+    { path: '/break-even-roas-calculator', label: 'Spark Ads &amp; GMV Max Break-Even ROAS', note: 'Calculate ad stop-loss floors after TikTok 6% referral and creator cuts.' },
+    { path: '/payout-statement-auditor', label: 'TikTok Settlement CSV Auditor', note: 'Inspect per-SKU referral deductions, affiliate payouts, and return fees offline.' },
+    { path: '/shopify-fee-calculator', label: 'Shopify Payments Margin Benchmark', note: 'Compare 6% bundled TikTok Shop checkout against Shopify 2.9% + $0.30.' },
+    { path: '/amazon-fba-low-inventory-fee-calculator', label: 'FBT vs Amazon FBA Logistics Cost', note: 'Weigh TikTok FBT delivery against Amazon 3.5% fuel and low-inventory penalties.' },
+    { path: '/product-margin-calculator', label: 'SKU Retail Margin &amp; Wholesale Markup', note: 'Solve retail pricing floors that absorb creator affiliate seeding costs.' },
+  ];
+
+  return `
+    <div class="min-h-screen flex flex-col bg-[#F7F5FC] text-[#110E1B]">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="flex-1 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#86829A]">
+            <a href="/" class="hover:text-[#110E1B] transition-colors">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/#calculators" class="hover:text-[#110E1B] transition-colors">Seller Calculators</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-[#110E1B] font-medium">TikTok Shop US Fee Calculator</span>
+          </nav>
+        </div>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8">
+          <div class="max-w-4xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#6929EC]/20 text-[#6929EC] text-xs font-semibold tracking-wide uppercase mb-3">
+              Verified Dec 13, 2026 &bull; 6.0% US Standard, 5.0% Jewelry &amp; $5 Refund Cap
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-display font-medium tracking-tight text-[#110E1B]">
+              ${route.h1}
+            </h1>
+            <p class="mt-3 text-base sm:text-lg text-[#5E5B70] leading-relaxed">
+              ${route.subtitle}
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] shadow-[0_2px_8px_rgba(17,14,27,0.03)] p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#110E1B]/[0.06]">
+              <div>
+                <h2 class="text-lg font-display font-medium text-[#110E1B]">2026 TikTok Shop US Payout &amp; Return Penalty Benchmarks</h2>
+                <p class="text-sm text-[#5E5B70]">Deterministic US marketplace modeling covering referral commissions, buyer shipping fee base, creator affiliate rev-share, FBT logistics, and the 20% Refund Administration Fee ($5.00/SKU cap).</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-medium text-[#5E5B70]">
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Standard: 6.0%</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Jewelry: 5.0%</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">New Seller: 3.0%</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Refund Admin: 20% ($5 cap)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#6929EC]/20">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#6929EC]">Standard US Benchmark ($50.00)</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">$12.00 Net</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">$3.00 referral (6%) + $5.00 creator (10%) + $20 COGS/FBT + $10 CPA = 24.00% margin (2.27x BE-ROAS)</div>
+              </div>
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#5E5B70]">Shipping Base Asymmetry ($35 + $5)</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">$2.40 vs $5.25</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">6% referral hits all $40.00 ($2.40), whereas 15% creator affiliate hits only $35.00 item price ($5.25)</div>
+              </div>
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#5E5B70]">Post-Ship Return Fee ($1,200 SKU)</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">$5.00 Cap</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">20% of a $60.00 (5%) referral fee equals $12.00, clamped strictly to TikTok US&apos;s $5.00 per-SKU ceiling</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10">
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-2xl font-display font-medium text-[#110E1B]">2026 TikTok Shop US Commission &amp; FBT Rate Card</h2>
+            <p class="mt-2 text-sm text-[#5E5B70]">
+              Following its April 2024 adjustment, TikTok Shop US anchored standard marketplace referral fees at 6.0% rather than implementing a blanket 8% jump, while reserving reduced rates for select jewelry, pre-owned collectibles, and newly onboarded shops.
+            </p>
+            <div class="mt-5 overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-[#110E1B]/[0.08] text-xs uppercase tracking-wider text-[#86829A]">
+                    <th class="py-3 pr-4 font-semibold">TikTok US Fee Tier</th>
+                    <th class="py-3 pr-4 font-semibold">2026 Official Rate</th>
+                    <th class="py-3 pr-4 font-semibold">$50 Order Cost</th>
+                    <th class="py-3 font-semibold">Policy Scope &amp; Exceptions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#110E1B]/[0.04] text-[#5E5B70]">
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Standard US Referral Fee</td>
+                    <td class="py-3 pr-4 tabular-nums">6.0% flat</td>
+                    <td class="py-3 pr-4 tabular-nums">$3.00</td>
+                    <td class="py-3">Assessed on (Item Price &minus; Seller Discount + Customer Shipping + Platform Discount)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Select Jewelry &amp; Pre-Owned</td>
+                    <td class="py-3 pr-4 tabular-nums">5.0% (2.9% excess)</td>
+                    <td class="py-3 pr-4 tabular-nums">$2.50</td>
+                    <td class="py-3">Qualifying luxury categories drop to 2.9% on proceeds exceeding high-value thresholds</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#059669]">New Seller 30-Day Promo</td>
+                    <td class="py-3 pr-4 tabular-nums font-semibold text-[#059669]">3.0% introductory</td>
+                    <td class="py-3 pr-4 tabular-nums font-semibold text-[#059669]">$1.50</td>
+                    <td class="py-3">Initial onboarding incentive window prior to standard 6.0% billing</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-rose-600">Refund Administration Fee</td>
+                    <td class="py-3 pr-4 tabular-nums font-semibold text-rose-600">20% of referral</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.60 / return</td>
+                    <td class="py-3">Capped at $5.00 per SKU on shipped refunds; $0 on pre-ship cancels &amp; creator samples</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Card &amp; Wallet Processing</td>
+                    <td class="py-3 pr-4 tabular-nums font-semibold text-[#059669]">0.0% (Bundled)</td>
+                    <td class="py-3 pr-4 tabular-nums">$0.00 extra</td>
+                    <td class="py-3">Stripe/card interchange is absorbed by TikTok inside the referral cut</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Fulfilled by TikTok (FBT)</td>
+                    <td class="py-3 pr-4 tabular-nums">$1.75 &ndash; $21.50+</td>
+                    <td class="py-3 pr-4 tabular-nums">~$4.50 &ndash; $5.00</td>
+                    <td class="py-3">Size/weight fulfillment rate plus daily storage once 30&ndash;60 day free window ends</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+              <h2 class="text-xl font-display font-medium text-[#110E1B]">US Order Scenarios: Standard, Buyer Shipping &amp; Luxury Tiers</h2>
+              <p class="mt-2 text-sm text-[#5E5B70]">
+                Audited figures generated by our deterministic US Seller Center math suite covering standard orders, buyer-paid postage, and luxury thresholds:
+              </p>
+              <ul class="mt-4 space-y-2 text-sm text-[#5E5B70]">
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>$50 Standard (6% Ref + 10% Aff + $20 COGS/FBT + $10 CPA)</span><strong class="tabular-nums text-[#110E1B]">$12.00 net (2.27x ROAS)</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>$35 Item + $5 Buyer Ship (6% on $40, 15% on $35, 5% Ret)</span><strong class="tabular-nums text-[#110E1B]">$17.83 net ($7.67 fees)</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>$40 New Seller 3% Promo (10% Aff, $14 COGS/Ship, $6 CPA)</span><strong class="tabular-nums text-[#059669]">$14.80 net (1.92x ROAS)</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>$1,200 Jewelry Return (5% = $60 Ref &rarr; 20% Admin Cap)</span><strong class="tabular-nums text-rose-600">$5.00 max fee/SKU</strong></li>
+                <li class="flex justify-between pt-1 text-[#6929EC] font-bold"><span>$6,000 Luxury Watch (5% &le; $4,500 + 2.9% Excess)</span><strong class="tabular-nums">$268.50 referral fee</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)] space-y-4">
+              <h2 class="text-xl font-display font-medium text-[#110E1B]">Three US TikTok Shop Margin Traps Explained</h2>
+              <div>
+                <h3 class="font-semibold text-[#110E1B] text-sm">1. The 6% vs. 8% Referral Estimate Gap</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Outdated spreadsheets still model a flat 8% US fee from early 2024 leaks. On a $50 SKU at 500 units/month, modeling the verified 6% baseline changes monthly net profit forecasts by $500.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-[#110E1B] text-sm">2. Post-Shipment Refund Administration Drag</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Unlike TikTok Shop UK (which refunds 100% of commission), TikTok Shop US retains 20% of the referral fee up to $5.00 per SKU whenever a shipped parcel comes back.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-[#110E1B] text-sm">3. Platform Vouchers Enter the Referral Base</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Seller-funded coupons shrink the fee base, but platform-funded TikTok coupons count toward the gross settlement sum before the 6% referral rate applies.</p>
+              </div>
+            </div>
+          </div>
+
+          ${sourceRecord ? `
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-7 shadow-[0_2px_8px_rgba(17,14,27,0.03)] flex flex-wrap items-center justify-between gap-3 text-xs text-[#5E5B70]">
+            <div>
+              <strong class="text-[#110E1B]">Primary Verification Source:</strong>
+              <a href="${sourceRecord.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline text-[#110E1B] hover:text-[#6929EC] font-medium ml-1">${sourceRecord.sourceName}</a>
+              <span class="block mt-1">${sourceRecord.changeNote}</span>
+            </div>
+            <span class="font-mono text-[11px] font-semibold text-[#6929EC] bg-[#F5F2FD] px-3 py-1 rounded-full">Verified ${sourceRecord.verifiedDate}</span>
+          </div>` : ''}
+
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-2xl font-display font-medium text-[#110E1B]">Frequently Asked Questions: TikTok Shop US Fees (2026)</h2>
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${route.faqs.map(faq => `
+                <div>
+                  <h3 class="font-semibold text-[#110E1B]">${faq.question}</h3>
+                  <p class="mt-1 text-sm text-[#5E5B70]">${faq.answer}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-lg font-display font-medium text-[#110E1B]">Companion Marketplace, Ad ROAS &amp; Payout Tools</h2>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${usCompanions.map(item => `
+                <a href="${item.path}" class="block p-4 rounded-xl border border-[#EAE7F5] hover:border-[#6929EC]/40 hover:bg-[#F7F5FC] transition-colors">
+                  <div class="font-semibold text-[#110E1B] text-sm">${item.label}</div>
+                  <div class="mt-1 text-xs text-[#5E5B70]">${item.note}</div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
+function generateTikTokUkStaticContent(route, allRoutes) {
+  const sourceRecord = OFFICIAL_SOURCES[route.slug];
+  const ukCompanions = [
+    { path: '/tiktok-shop-fee-calculator-us', label: 'TikTok Shop US 6% Fee Calculator', note: 'Contrast US 6% referral & 20% refund admin fees against UK VAT-inclusive rules.' },
+    { path: '/eu-3-euro-low-value-parcel-duty-ioss', label: 'EU &euro;3 Duty + &euro;2 Handling &amp; IOSS', note: 'Model EU5 cross-border customs duties for parcels leaving UK distribution hubs.' },
+    { path: '/payout-statement-auditor', label: 'UK Settlement CSV Auditor', note: 'Audit GBP commission VAT invoices and FBT deductions directly from Seller Center CSVs.' },
+    { path: '/shopify-fee-calculator', label: 'Shopify UK Gateway Comparison', note: 'Compare TikTok UK 9% bundled checkout against Shopify Basic &amp; Grow card fees.' },
+    { path: '/product-margin-calculator', label: 'Ex-VAT Margin &amp; Retail Pricing Solver', note: 'Isolate 20% HMRC output VAT before setting target UK retail prices.' },
+    { path: '/break-even-roas-calculator', label: 'TikTok UK Ads Break-Even ROAS', note: 'Derive exact GBP stop-loss ROAS and allowable CPA net of VAT and FBT postage.' },
+  ];
+
+  return `
+    <div class="min-h-screen flex flex-col bg-[#F7F5FC] text-[#110E1B]">
+      ${getPrerenderHeader(route.path)}
+
+      <main class="flex-1 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#86829A]">
+            <a href="/" class="hover:text-[#110E1B] transition-colors">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/#calculators" class="hover:text-[#110E1B] transition-colors">Seller Calculators</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-[#110E1B] font-medium">TikTok Shop UK Commission &amp; VAT</span>
+          </nav>
+        </div>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8">
+          <div class="max-w-4xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#6929EC]/20 text-[#6929EC] text-xs font-semibold tracking-wide uppercase mb-3">
+              Verified Dec 13, 2026 &bull; UK 9% / 5% Commission, HMRC 20% VAT &amp; &pound;135 OMP
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-display font-medium tracking-tight text-[#110E1B]">
+              ${route.h1}
+            </h1>
+            <p class="mt-3 text-base sm:text-lg text-[#5E5B70] leading-relaxed">
+              ${route.subtitle}
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] shadow-[0_2px_8px_rgba(17,14,27,0.03)] p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#110E1B]/[0.06]">
+              <div>
+                <h2 class="text-lg font-display font-medium text-[#110E1B]">2026 TikTok Shop UK &amp; HMRC VAT Settlement Benchmarks</h2>
+                <p class="text-sm text-[#5E5B70]">Isolates 20% HMRC output VAT across VAT-registered companies (&gt;&pound;90k), non-VAT sole traders, and overseas sellers shipping under Great Britain&apos;s &pound;135 Online Marketplace (OMP) rule.</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-medium text-[#5E5B70]">
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">UK Standard: 9.0%</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">Tech &amp; Beauty: 5.0%</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">OMP VAT: &le;&pound;135</span>
+                <span class="px-2.5 py-1 rounded-[8px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">FBT Storage: 60d Free</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#6929EC]/20">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#6929EC]">UK VAT-Registered (&pound;36.00 Sale)</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">&pound;11.16 Net</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">&pound;6.00 HMRC VAT &rarr; &pound;30.00 ex-VAT rev, -&pound;3.24 (9%), -&pound;3.60 aff (10%), -&pound;12.00 COGS/FBT (31.00% margin)</div>
+              </div>
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#5E5B70]">With Fee Invoice VAT Reclaim</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">&pound;11.70 Net</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">Recovering &pound;0.54 VAT inside the &pound;3.24 VAT-inclusive commission cuts net TikTok fee to &pound;2.70 (7.5%)</div>
+              </div>
+              <div class="p-5 rounded-[16px] bg-[#F7F5FC] border border-[#110E1B]/[0.08]">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#5E5B70]">Overseas Parcel (&pound;60 vs &pound;180)</div>
+                <div class="mt-1 text-2xl font-bold text-[#110E1B] tabular-nums">&pound;135 Cutoff</div>
+                <div class="mt-1 text-xs text-[#5E5B70]">&le;&pound;135 (&pound;60): TikTok remits &pound;10.00 VAT at checkout; &gt;&pound;135 (&pound;180): &pound;0 checkout VAT, buyer pays import VAT</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10">
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-2xl font-display font-medium text-[#110E1B]">2026 TikTok Shop UK Commission, VAT &amp; FBT Structure</h2>
+            <p class="mt-2 text-sm text-[#5E5B70]">
+              British prices already incorporate 20% VAT at checkout, creating a structural wedge between gross GMV and ex-VAT revenue. TikTok Shop UK deducts its 9% or 5% VAT-inclusive commission on total customer payments before returning 100% of that commission if an order is refunded in full.
+            </p>
+            <div class="mt-5 overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-[#110E1B]/[0.08] text-xs uppercase tracking-wider text-[#86829A]">
+                    <th class="py-3 pr-4 font-semibold">UK Fee / Tax Rule</th>
+                    <th class="py-3 pr-4 font-semibold">2026 UK Rate</th>
+                    <th class="py-3 pr-4 font-semibold">&pound;36 Benchmark Impact</th>
+                    <th class="py-3 font-semibold">HMRC &amp; Seller Center Conditions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#110E1B]/[0.04] text-[#5E5B70]">
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Standard UK Commission</td>
+                    <td class="py-3 pr-4 tabular-nums">9.0% (VAT-inclusive)</td>
+                    <td class="py-3 pr-4 tabular-nums">-&pound;3.24 gross (-&pound;2.70 net)</td>
+                    <td class="py-3">Calculated on (Net Sales + Buyer Shipping + Platform Discounts &minus; Refunds)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Electronics &amp; Select Beauty</td>
+                    <td class="py-3 pr-4 tabular-nums">5.0% reduced tier</td>
+                    <td class="py-3 pr-4 tabular-nums">-&pound;3.75 on &pound;75 tech SKU</td>
+                    <td class="py-3">Automatic category reduction for qualifying UK electronics and personal care</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#059669]">Commission Refund Policy</td>
+                    <td class="py-3 pr-4 tabular-nums font-semibold text-[#059669]">100% Credited (&pound;0 fee)</td>
+                    <td class="py-3 pr-4 tabular-nums font-semibold text-[#059669]">+&pound;3.24 returned</td>
+                    <td class="py-3">Full refunds return 100% of UK commission; partial returns credit proportionally</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-amber-700">HMRC Standard Output VAT</td>
+                    <td class="py-3 pr-4 tabular-nums font-semibold text-amber-700">20% (&pound;90k threshold)</td>
+                    <td class="py-3 pr-4 tabular-nums">-&pound;6.00 (1/6 of retail)</td>
+                    <td class="py-3">Extracted via Price &minus; (Price &divide; 1.20) for UK VAT-registered sellers</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Overseas &pound;135 OMP Rule</td>
+                    <td class="py-3 pr-4 tabular-nums">20% &le;&pound;135 / Import &gt;&pound;135</td>
+                    <td class="py-3 pr-4 tabular-nums">-&pound;10.00 on &pound;60 parcel</td>
+                    <td class="py-3">TikTok collects VAT up to &pound;135 consignment value; buyer pays import VAT above &pound;135</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-[#110E1B]">Fulfilled by TikTok (FBT UK)</td>
+                    <td class="py-3 pr-4 tabular-nums">Operation + Shipping</td>
+                    <td class="py-3 pr-4 tabular-nums">~&pound;2.20 &ndash; &pound;3.80</td>
+                    <td class="py-3">Unit pick/pack + delivery plus 60 days free storage on newly inbounded inventory</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+              <h2 class="text-xl font-display font-medium text-[#110E1B]">Worked GBP Examples: VAT-Registered, Sole Trader &amp; Overseas</h2>
+              <p class="mt-2 text-sm text-[#5E5B70]">
+                Verified GBP settlement figures matching our UK calculator and HMRC audit tests:
+              </p>
+              <ul class="mt-4 space-y-2 text-sm text-[#5E5B70]">
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>&pound;36.00 UK VAT-Reg (9% + 10% Aff + &pound;12 COGS/FBT)</span><strong class="tabular-nums text-[#110E1B]">&pound;11.16 net (31.00%)</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>&pound;36.00 UK VAT-Reg + Commission VAT Reclaim (&pound;0.54)</span><strong class="tabular-nums text-[#059669]">&pound;11.70 net (32.50%)</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>&pound;75.00 Electronics (5% + 8% Aff + &pound;35.50 COGS/FBT)</span><strong class="tabular-nums text-[#110E1B]">&pound;17.25 net (23.00%)</strong></li>
+                <li class="flex justify-between border-b border-[#110E1B]/[0.04] pb-1.5"><span>&pound;14.99 Sole Trader Non-VAT (9% + 12% Aff + &pound;5.20)</span><strong class="tabular-nums text-[#110E1B]">&pound;6.64 net (0% VAT)</strong></li>
+                <li class="flex justify-between pt-1 text-[#6929EC] font-bold"><span>&pound;180.00 Overseas Parcel (&gt;&pound;135 Import VAT)</span><strong class="tabular-nums">&pound;85.80 net (&pound;0 OMP VAT)</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)] space-y-4">
+              <h2 class="text-xl font-display font-medium text-[#110E1B]">Key UK Accounting &amp; FBT Considerations</h2>
+              <div>
+                <h3 class="font-semibold text-[#110E1B] text-sm">1. Input VAT Recovery on Seller Center Invoices</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Because TikTok UK&apos;s 9% commission is VAT-inclusive, UK VAT-registered merchants holding valid Seller Center VAT invoices with their VAT number on file can reclaim 1/6 of that commission (&pound;0.54 on &pound;3.24).</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-[#110E1B] text-sm">2. Full Commission Credits on UK Returns</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Unlike US TikTok Shop orders (20% refund admin fee), returned UK orders credit back 100% of TikTok&apos;s commission—leaving only unrecovered outbound FBT postage (&pound;2.20&ndash;&pound;3.80) as sunk cost.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-[#110E1B] text-sm">3. Using FBT UK&apos;s 60-Day Free Storage Window</h3>
+                <p class="text-sm text-[#5E5B70] mt-1">Fulfilled by TikTok UK separates inbound/pick/pack Operation fees from parcel Shipping fees and grants 60 days of free storage per replenishment cohort before daily aged storage kicks in.</p>
+              </div>
+            </div>
+          </div>
+
+          ${sourceRecord ? `
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-7 shadow-[0_2px_8px_rgba(17,14,27,0.03)] flex flex-wrap items-center justify-between gap-3 text-xs text-[#5E5B70]">
+            <div>
+              <strong class="text-[#110E1B]">Primary Verification Source:</strong>
+              <a href="${sourceRecord.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline text-[#110E1B] hover:text-[#6929EC] font-medium ml-1">${sourceRecord.sourceName}</a>
+              <span class="block mt-1">${sourceRecord.changeNote}</span>
+            </div>
+            <span class="font-mono text-[11px] font-semibold text-[#6929EC] bg-[#F5F2FD] px-3 py-1 rounded-full">Verified ${sourceRecord.verifiedDate}</span>
+          </div>` : ''}
+
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-2xl font-display font-medium text-[#110E1B]">Frequently Asked Questions: TikTok Shop UK Fees &amp; VAT</h2>
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${route.faqs.map(faq => `
+                <div>
+                  <h3 class="font-semibold text-[#110E1B]">${faq.question}</h3>
+                  <p class="mt-1 text-sm text-[#5E5B70]">${faq.answer}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#110E1B]/[0.08] rounded-[24px] p-6 shadow-[0_2px_8px_rgba(17,14,27,0.03)]">
+            <h2 class="text-lg font-display font-medium text-[#110E1B]">Related UK, EU Customs &amp; Seller Margin Calculators</h2>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${ukCompanions.map(item => `
+                <a href="${item.path}" class="block p-4 rounded-xl border border-[#EAE7F5] hover:border-[#6929EC]/40 hover:bg-[#F7F5FC] transition-colors">
+                  <div class="font-semibold text-[#110E1B] text-sm">${item.label}</div>
+                  <div class="mt-1 text-xs text-[#5E5B70]">${item.note}</div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      ${getPrerenderFooter()}
+    </div>
+  `;
+}
+
 function generateDeMinimisTariffStaticContent(route, allRoutes) {
   const ecommerceSiblings = [
     { name: 'TikTok Shop US Fee Calculator', path: '/tiktok-shop-fee-calculator-us', desc: 'Calculate official 2026 TikTok Shop US referral and FBT fees.' },
@@ -4983,6 +5409,10 @@ async function runPrerender() {
       ? generatePaypalFeeStaticContent(route, ALL_ROUTES)
       : slug === 'stripe-fee-calculator'
       ? generateStripeFeeStaticContent(route, ALL_ROUTES)
+      : slug === 'tiktok-shop-fee-calculator-us'
+      ? generateTikTokUsStaticContent(route, ALL_ROUTES)
+      : slug === 'tiktok-shop-fee-calculator-uk'
+      ? generateTikTokUkStaticContent(route, ALL_ROUTES)
       : PROGRAMMATIC_ROUTES.find((p) => p.slug === slug)
       ? generateProgrammaticStaticContent(PROGRAMMATIC_ROUTES.find((p) => p.slug === slug), route, ALL_ROUTES)
       : generateCalculatorStaticContent(route, ALL_ROUTES);

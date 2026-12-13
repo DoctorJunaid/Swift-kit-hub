@@ -37,10 +37,10 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSourceRecord> = {
   },
   'etsy-fee-calculator': {
     slug: 'etsy-fee-calculator',
-    sourceName: 'Etsy Legal — Fees & Payments Policy',
+    sourceName: 'Etsy Legal — Fees & Payments Policy (June 22, 2026 Schedule)',
     sourceUrl: 'https://www.etsy.com/legal/fees/',
-    verifiedDate: 'Dec 4, 2026',
-    changeNote: 'Includes $0.20 listing auto-renew, 6.5% item + shipping transaction cut, US/UK/CA/EU/AU processing, regulatory fees, and $100 Offsite Ads cap.',
+    verifiedDate: 'Dec 13, 2026',
+    changeNote: 'Includes $0.20 listing auto-renew, 6.5% item + shipping transaction cut, US/UK/CA/EU/AU payments, June 2026 Regulatory Operating Fees (UK 0.48%, CA 0.50%, FR 1.14%, ES 0.88%, IT 0.80%, HU 1.97%), and $100 Offsite Ads cap.',
   },
   'shopify-fee-calculator': {
     slug: 'shopify-fee-calculator',
@@ -65,17 +65,17 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSourceRecord> = {
   },
   'tiktok-shop-fee-calculator-us': {
     slug: 'tiktok-shop-fee-calculator-us',
-    sourceName: 'TikTok Shop US Seller Academy — Commission Fees',
+    sourceName: 'TikTok Shop US Seller Academy — Referral Fee & Refund Administration Policy',
     sourceUrl: 'https://seller-us.tiktok.com/',
-    verifiedDate: 'Dec 4, 2026',
-    changeNote: 'Covers standard US referral commission tiers, bundled payment processing, and creator affiliate payouts.',
+    verifiedDate: 'Dec 13, 2026',
+    changeNote: 'Models 2026 US 6.0% standard referral fee (on net price + buyer shipping + platform discounts), 5.0% jewelry/pre-owned tier, 3.0% 30-day new seller promo, 2.9% high-value excess tier, 20% Refund Administration Fee ($5.00/SKU cap), bundled card processing, and FBT logistics.',
   },
   'tiktok-shop-fee-calculator-uk': {
     slug: 'tiktok-shop-fee-calculator-uk',
-    sourceName: 'TikTok Shop UK Seller Center — Fees & VAT',
+    sourceName: 'TikTok Shop UK Seller Center & HMRC VAT Guidance',
     sourceUrl: 'https://seller-uk.tiktok.com/',
-    verifiedDate: 'Dec 4, 2026',
-    changeNote: 'Covers standard 9% commission, 5% consumer electronics tier, and 20% UK VAT-inclusive margin isolation.',
+    verifiedDate: 'Dec 13, 2026',
+    changeNote: 'Models 2026 UK 9.0% VAT-inclusive commission, 5.0% Electronics & select Beauty tier, 100% commission refund on full returns, HMRC 20% VAT (£90k threshold) + optional commission input VAT reclaim, £135 overseas OMP threshold, and FBT UK 60-day free storage.',
   },
   'amazon-fba-low-inventory-fee-calculator': {
     slug: 'amazon-fba-low-inventory-fee-calculator',

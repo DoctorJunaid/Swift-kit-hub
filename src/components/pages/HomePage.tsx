@@ -95,8 +95,8 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     name: 'TikTok Shop US Fee Calculator',
     path: '/tiktok-shop-fee-calculator-us',
     category: 'Fees',
-    rateHint: '8.0% flat',
-    summary: 'US 8% referral tier, FBT, and affiliate commissions.',
+    rateHint: '6.0% std',
+    summary: 'US 6% referral, 20% refund admin ($5 cap) & FBT.',
     icon: <TikTokLogo className="w-7 h-7" />,
   },
   {
@@ -104,7 +104,7 @@ const ALL_CALCULATORS: DirectoryTool[] = [
     path: '/tiktok-shop-fee-calculator-uk',
     category: 'Fees',
     rateHint: '5–9% + VAT',
-    summary: 'UK 5–9% commission tiers with 20% VAT isolation.',
+    summary: 'UK 9% / 5% VAT-inclusive tiers & £135 HMRC rules.',
     icon: <TikTokLogo className="w-7 h-7" />,
   },
   {
@@ -282,7 +282,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
     const shopifyFee = gross > 0 ? gross * 0.029 + 0.3 : 0;
     const stripeFee = gross > 0 ? gross * 0.029 + 0.3 : 0;
     const paypalFee = gross > 0 ? gross * 0.0349 + 0.49 : 0;
-    const tiktokFee = gross > 0 ? gross * 0.08 : 0;
+    const tiktokFee = gross > 0 ? gross * 0.06 : 0;
     const etsyOffsiteFee = includeEtsyOffsiteAds && gross > 0 ? Math.min(100, gross * 0.12) : 0;
     const etsyFee = gross > 0 ? 0.2 + gross * 0.065 + gross * 0.03 + 0.25 + etsyOffsiteFee : 0;
     const amazonFee = gross > 0 ? gross * 0.15 + 3.22 : 0;
@@ -290,7 +290,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currencySymbol = '$' }) => {
     return [
       build('shopify', 'Shopify', 'Shopify Payments (Basic)', '2.9% + $0.30 per card checkout', shopifyFee, '/shopify-fee-calculator'),
       build('etsy', 'Etsy', 'Etsy Marketplace', includeEtsyOffsiteAds ? '$0.20 + 6.5% tx + 3%+$0.25 + 12% Offsite Ads' : '$0.20 listing + 6.5% tx + 3%+$0.25 processing', etsyFee, '/etsy-fee-calculator'),
-      build('tiktok', 'TikTok', 'TikTok Shop US', '8.0% flat referral (processing included)', tiktokFee, '/tiktok-shop-fee-calculator-us'),
+      build('tiktok', 'TikTok', 'TikTok Shop US', '6.0% standard referral (processing included)', tiktokFee, '/tiktok-shop-fee-calculator-us'),
       build('amazon', 'Amazon', 'Amazon FBA Standard', '15% referral + $3.22 avg pick & pack', amazonFee, '/amazon-fba-low-inventory-fee-calculator'),
       build('stripe', 'Stripe', 'Stripe Standard US', '2.9% + $0.30 domestic checkout', stripeFee, '/stripe-fee-calculator'),
       build('paypal', 'PayPal', 'PayPal Commercial', '3.49% + $0.49 US checkout', paypalFee, '/paypal-fee-calculator'),

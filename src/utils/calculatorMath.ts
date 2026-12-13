@@ -3766,9 +3766,9 @@ export const ETSY_REGION_SCHEDULES: Record<EtsyRegionCode, EtsyRegionSchedule> =
     transactionFeePct: 6.5,
     processingFeePct: 4.0,
     processingFeeFixed: 0.20,
-    regulatoryFeePct: 0.32,
+    regulatoryFeePct: 0.48,
     offsiteCapLocal: 80.0,
-    notes: 'UK Etsy Payments: 4.0% + £0.20 + 0.32% UK Regulatory Operating Fee; £80 Offsite Ads cap equivalent.',
+    notes: 'UK Etsy Payments: 4.0% + £0.20 + 0.48% UK Regulatory Operating Fee (June 2026); £80 Offsite Ads cap equivalent.',
   },
   CA: {
     code: 'CA',
@@ -3780,9 +3780,9 @@ export const ETSY_REGION_SCHEDULES: Record<EtsyRegionCode, EtsyRegionSchedule> =
     transactionFeePct: 6.5,
     processingFeePct: 3.0,
     processingFeeFixed: 0.25,
-    regulatoryFeePct: 0.0,
+    regulatoryFeePct: 0.50,
     offsiteCapLocal: 135.0,
-    notes: 'Canada Etsy Payments: 3.0% + CA$0.25; CA$0.27 (~$0.20 USD) listing fee.',
+    notes: 'Canada Etsy Payments: 3.0% + CA$0.25 + 0.50% Regulatory Operating Fee; CA$0.27 (~$0.20 USD) listing fee.',
   },
   EU: {
     code: 'EU',
@@ -3794,9 +3794,9 @@ export const ETSY_REGION_SCHEDULES: Record<EtsyRegionCode, EtsyRegionSchedule> =
     transactionFeePct: 6.5,
     processingFeePct: 4.0,
     processingFeeFixed: 0.30,
-    regulatoryFeePct: 0.40,
+    regulatoryFeePct: 1.14,
     offsiteCapLocal: 95.0,
-    notes: 'Eurozone Etsy Payments: 4.0% + €0.30 + ~0.40% Regulatory Operating Fee (France/Italy/Spain).',
+    notes: 'Eurozone Etsy Payments: 4.0% + €0.30 + Regulatory Operating Fee (June 2026: France 1.14% default, Spain 0.88%, Italy 0.80%, Hungary 1.97%).',
   },
   AU: {
     code: 'AU',
@@ -5319,6 +5319,250 @@ export function calculateStripeMerchantFees(inputs: StripeMerchantFeeInputs = {}
     savingsWithAch,
     paypalEquivalentFee,
     stripeVsPaypalSavings,
+  };
+}
+
+export interface TikTokUsProfitInputs {
+  price: number;
+  shippingCharged?: number;
+  sellerDiscount?: number;
+  platformDiscount?: number;
+  cogs?: number;
+  shippingCost?: number;
+  referralFeePercent?: number;
+  highValueThreshold?: number;
+  highValueExcessRatePercent?: number;
+  affiliatePercent?: number;
+  adSpendCpa?: number;
+  refundRatePercent?: number;
+  includeRefundAdminFee?: boolean;
+  additionalCostFixed?: number;
+}
+
+export interface TikTokUsProfitOutputs {
+  netItemPrice: number;
+  grossRevenue: number;
+  referralFeePercent: number;
+  referralFee: number;
+  highValueTierApplied: boolean;
+  affiliateFee: number;
+  refundAdminFeePerReturnedUnit: number;
+  refundAdminCapApplied: boolean;
+  expectedRefundAdminDrag: number;
+  refundRevenueDrag: number;
+  totalPlatformFees: number;
+  effectiveTakeRatePercent: number;
+  totalLandedCost: number;
+  grossProfitBeforeAds: number;
+  isProfitableBeforeAds: boolean;
+  breakEvenRoas: number | null;
+  adSpendCpa: number;
+  netProfit: number;
+  netMarginPercent: number;
+  actualRoas: number | null;
+  currentPoas: number | null;
+  savingsVsLegacy8Pct: number;
+  breakdown: {
+    cogsPercent: number;
+    platformFeesPercent: number;
+    adSpendPercent: number;
+    netProfitPercent: number;
+  };
+}
+
+export function calculateTikTokUsProfit(inputs: TikTokUsProfitInputs): TikTokUsProfitOutputs {
+  const price = Math.max(0, Number(inputs.price) || 0);
+  const shippingCharged = Math.max(0, Number(inputs.shippingCharged) || 0);
+  const sellerDiscount = Math.min(price, Math.max(0, Number(inputs.sellerDiscount) || 0));
+  const platformDiscount = Math.max(0, Number(inputs.platformDiscount) || 0);
+  const cogs = Math.max(0, Number(inputs.cogs) || 0);
+  const shippingCost = Math.max(0, Number(inputs.shippingCost) || 0);
+  const referralFeePercent = Math.max(0, Number(inputs.referralFeePercent ?? 6.0) || 0);
+  const highValueThreshold = Math.max(0, Number(inputs.highValueThreshold) || 0);
+  const highValueExcessRatePercent = Math.max(0, Number(inputs.highValueExcessRatePercent ?? 2.9) || 0);
+  const affiliatePercent = Math.max(0, Number(inputs.affiliatePercent ?? 10.0) || 0);
+  const adSpendCpa = Math.max(0, Number(inputs.adSpendCpa) || 0);
+  const refundRatePercent = Math.max(0, Math.min(100, Number(inputs.refundRatePercent) || 0));
+  const includeRefundAdminFee = inputs.includeRefundAdminFee !== false;
+  const additionalCostFixed = Math.max(0, Number(inputs.additionalCostFixed) || 0);
+
+  const netItemPrice = round2(Math.max(0, price - sellerDiscount));
+  const grossRevenue = round2(netItemPrice + shippingCharged + platformDiscount);
+
+  const highValueTierApplied = Boolean(highValueThreshold > 0 && grossRevenue > highValueThreshold);
+  const referralFee = highValueTierApplied
+    ? round2(
+        highValueThreshold * (referralFeePercent / 100) +
+          (grossRevenue - highValueThreshold) * (highValueExcessRatePercent / 100)
+      )
+    : round2(grossRevenue * (referralFeePercent / 100));
+
+  const affiliateFee = round2(netItemPrice * (affiliatePercent / 100));
+  const rawRefundAdmin = referralFee * 0.20;
+  const refundAdminFeePerReturnedUnit = includeRefundAdminFee && referralFee > 0 ? round2(Math.min(5.00, rawRefundAdmin)) : 0;
+  const refundAdminCapApplied = Boolean(includeRefundAdminFee && rawRefundAdmin >= 5.00);
+  const expectedRefundAdminDrag = round2(refundAdminFeePerReturnedUnit * (refundRatePercent / 100));
+  const refundRevenueDrag = round2(grossRevenue * (refundRatePercent / 100));
+
+  const totalPlatformFees = round2(referralFee + affiliateFee + expectedRefundAdminDrag);
+  const effectiveTakeRatePercent = grossRevenue > 0 ? round2((totalPlatformFees / grossRevenue) * 100) : 0;
+  const totalLandedCost = round2(cogs + shippingCost + additionalCostFixed + refundRevenueDrag);
+  const grossProfitBeforeAds = round2(grossRevenue - totalPlatformFees - totalLandedCost);
+  const isProfitableBeforeAds = grossProfitBeforeAds > 0;
+  const breakEvenRoas = isProfitableBeforeAds && grossRevenue > 0 ? round2(grossRevenue / grossProfitBeforeAds) : null;
+
+  const netProfit = round2(grossProfitBeforeAds - adSpendCpa);
+  const netMarginPercent = grossRevenue > 0 ? round2((netProfit / grossRevenue) * 100) : 0;
+  const actualRoas = adSpendCpa > 0 && grossRevenue > 0 ? round2(grossRevenue / adSpendCpa) : null;
+  const currentPoas = adSpendCpa > 0 ? round2(grossProfitBeforeAds / adSpendCpa) : null;
+  const savingsVsLegacy8Pct = round2(Math.max(0, round2(grossRevenue * 0.08) - referralFee));
+
+  let cogsPercent = 0;
+  let platformFeesPercent = 0;
+  let adSpendPercent = 0;
+  let netProfitPercent = 0;
+  if (grossRevenue > 0) {
+    cogsPercent = Math.min(100, Math.max(0, round2((totalLandedCost / grossRevenue) * 100)));
+    platformFeesPercent = Math.min(100, Math.max(0, round2((totalPlatformFees / grossRevenue) * 100)));
+    adSpendPercent = Math.min(100, Math.max(0, round2((adSpendCpa / grossRevenue) * 100)));
+    netProfitPercent = round2((netProfit / grossRevenue) * 100);
+  }
+
+  return {
+    netItemPrice,
+    grossRevenue,
+    referralFeePercent,
+    referralFee,
+    highValueTierApplied,
+    affiliateFee,
+    refundAdminFeePerReturnedUnit,
+    refundAdminCapApplied,
+    expectedRefundAdminDrag,
+    refundRevenueDrag,
+    totalPlatformFees,
+    effectiveTakeRatePercent,
+    totalLandedCost,
+    grossProfitBeforeAds,
+    isProfitableBeforeAds,
+    breakEvenRoas,
+    adSpendCpa: round2(adSpendCpa),
+    netProfit,
+    netMarginPercent,
+    actualRoas,
+    currentPoas,
+    savingsVsLegacy8Pct,
+    breakdown: {
+      cogsPercent,
+      platformFeesPercent,
+      adSpendPercent,
+      netProfitPercent,
+    },
+  };
+}
+
+export type TikTokUkSellerType = 'uk_vat_registered' | 'uk_non_vat' | 'overseas_to_uk';
+
+export interface TikTokUkDetailedInputs {
+  retailPriceIncVat: number;
+  customerShippingIncVat?: number;
+  platformDiscount?: number;
+  landedCostExVat?: number;
+  fbtShippingExVat?: number;
+  sellerType?: TikTokUkSellerType;
+  referralFeePct?: number;
+  affiliateCommissionPct?: number;
+  reclaimCommissionInputVat?: boolean;
+  adSpendCpa?: number;
+  refundRatePercent?: number;
+}
+
+export interface TikTokUkDetailedOutputs {
+  retailPriceIncVat: number;
+  grossOrderIncVat: number;
+  sellerType: TikTokUkSellerType;
+  ompVatCollectedByTikTok: boolean;
+  overseasAbove135ImportVat: boolean;
+  vatAppliesAtCheckout: boolean;
+  outputVat: number;
+  netRevenueExVat: number;
+  tiktokReferralFee: number;
+  commissionInputVatReclaim: number;
+  netCommissionAfterVatReclaim: number;
+  tiktokAffiliateFee: number;
+  totalMarketplaceFees: number;
+  ukRefundAdminFee: number;
+  refundShippingLoss: number;
+  totalLandedCost: number;
+  grossProfitBeforeAds: number;
+  breakEvenRoas: number | null;
+  adSpendCpa: number;
+  netProfit: number;
+  netMarginPercent: number;
+}
+
+export function calculateTikTokUkDetailedMetrics(inputs: TikTokUkDetailedInputs): TikTokUkDetailedOutputs {
+  const retailPriceIncVat = round2(Math.max(0, Number(inputs.retailPriceIncVat) || 0));
+  const customerShippingIncVat = round2(Math.max(0, Number(inputs.customerShippingIncVat) || 0));
+  const platformDiscount = round2(Math.max(0, Number(inputs.platformDiscount) || 0));
+  const landedCostExVat = round2(Math.max(0, Number(inputs.landedCostExVat) || 0));
+  const fbtShippingExVat = round2(Math.max(0, Number(inputs.fbtShippingExVat ?? 2.50) || 0));
+  const sellerType: TikTokUkSellerType =
+    inputs.sellerType === 'uk_non_vat' || inputs.sellerType === 'overseas_to_uk'
+      ? inputs.sellerType
+      : 'uk_vat_registered';
+  const referralFeePct = Math.max(0, Number(inputs.referralFeePct ?? 9.0) || 0);
+  const affiliateCommissionPct = Math.max(0, Number(inputs.affiliateCommissionPct ?? 10.0) || 0);
+  const reclaimCommissionInputVat = Boolean(inputs.reclaimCommissionInputVat);
+  const adSpendCpa = round2(Math.max(0, Number(inputs.adSpendCpa) || 0));
+  const refundRatePercent = Math.max(0, Math.min(100, Number(inputs.refundRatePercent) || 0));
+
+  const grossOrderIncVat = round2(retailPriceIncVat + customerShippingIncVat + platformDiscount);
+  const ompVatCollectedByTikTok = sellerType === 'overseas_to_uk' && retailPriceIncVat > 0 && retailPriceIncVat <= 135;
+  const overseasAbove135ImportVat = sellerType === 'overseas_to_uk' && retailPriceIncVat > 135;
+  const vatAppliesAtCheckout = sellerType === 'uk_vat_registered' || ompVatCollectedByTikTok;
+
+  const outputVat = vatAppliesAtCheckout ? round2(grossOrderIncVat - grossOrderIncVat / 1.2) : 0;
+  const netRevenueExVat = vatAppliesAtCheckout ? round2(grossOrderIncVat / 1.2) : grossOrderIncVat;
+  const tiktokReferralFee = round2(grossOrderIncVat * (referralFeePct / 100));
+  const commissionInputVatReclaim =
+    sellerType === 'uk_vat_registered' && reclaimCommissionInputVat
+      ? round2(tiktokReferralFee - tiktokReferralFee / 1.2)
+      : 0;
+  const netCommissionAfterVatReclaim = round2(tiktokReferralFee - commissionInputVatReclaim);
+  const tiktokAffiliateFee = round2(retailPriceIncVat * (affiliateCommissionPct / 100));
+  const totalMarketplaceFees = round2(netCommissionAfterVatReclaim + tiktokAffiliateFee);
+
+  const ukRefundAdminFee = 0;
+  const refundShippingLoss = round2(fbtShippingExVat * (refundRatePercent / 100));
+  const totalLandedCost = round2(landedCostExVat + fbtShippingExVat + refundShippingLoss);
+  const grossProfitBeforeAds = round2(netRevenueExVat - totalLandedCost - totalMarketplaceFees);
+  const breakEvenRoas =
+    grossProfitBeforeAds > 0 && grossOrderIncVat > 0 ? round2(grossOrderIncVat / grossProfitBeforeAds) : null;
+  const netProfit = round2(grossProfitBeforeAds - adSpendCpa);
+  const netMarginPercent = grossOrderIncVat > 0 ? round2((netProfit / grossOrderIncVat) * 100) : 0;
+
+  return {
+    retailPriceIncVat,
+    grossOrderIncVat,
+    sellerType,
+    ompVatCollectedByTikTok,
+    overseasAbove135ImportVat,
+    vatAppliesAtCheckout,
+    outputVat,
+    netRevenueExVat,
+    tiktokReferralFee,
+    commissionInputVatReclaim,
+    netCommissionAfterVatReclaim,
+    tiktokAffiliateFee,
+    totalMarketplaceFees,
+    ukRefundAdminFee,
+    refundShippingLoss,
+    totalLandedCost,
+    grossProfitBeforeAds,
+    breakEvenRoas,
+    adSpendCpa,
+    netProfit,
+    netMarginPercent,
   };
 }
 

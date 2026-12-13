@@ -860,40 +860,40 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categorySlug": "ecommerce-shopify-calculators",
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
-        "shortDescription": "Calculate 2026 US seller commissions, Fulfillment by TikTok (FBT) rates, and affiliate sample margins.",
-        "metaDescription": "Calculate 2026 TikTok Shop US seller commissions, referral rates, affiliate cuts, and net payout profit per order. Free tool with zero ads and no login.",
-        "formulaOrSpecs": "Net Payout = Gross Sale − 6.0% Referral Cut − $0.30 Transaction Cut − FBT Logistics",
+        "shortDescription": "Calculate 2026 US 6% referral & 5% jewelry fees, 20% refund admin fee ($5 cap), FBT logistics, and creator margins.",
+        "metaDescription": "Calculate 2026 TikTok Shop US fees: 6% standard & 5% jewelry referral tiers, 20% refund admin fee ($5 cap), FBT logistics, affiliate cuts & break-even ROAS.",
+        "formulaOrSpecs": "Net Payout = Gross Sale − 6.0% Referral (Item + Buyer Ship) − Affiliate % − 20% Refund Admin ($5 Cap) − FBT",
         "faqs": [
           {
-            "question": "What is the official 2026 TikTok Shop US fee?",
-            "answer": "TikTok Shop US charges an 8.0% referral fee on most categories, up from the introductory 2%–6% tiers of 2023–2024. Select fine jewelry categories qualify for a reduced 5.0% rate."
+            "question": "Is the TikTok Shop US referral fee 6% or 8% in 2026?",
+            "answer": "TikTok Shop US standardized its baseline referral commission at 6.0% for most categories starting April 1, 2024 rather than rolling out the widely rumored 8% blanket hike, with 5.0% on select jewelry/pre-owned goods and 3.0% for 30-day new sellers."
           },
           {
-            "question": "Does TikTok Shop charge a separate payment processing fee?",
-            "answer": "No. Unlike Etsy or Shopify, TikTok Shop US bundles merchant credit card processing directly inside the 8.0% referral fee."
+            "question": "How does TikTok Shop US calculate the Refund Administration Fee?",
+            "answer": "When a shipped order is returned or refunded, TikTok returns the original referral fee minus a Refund Administration Fee equal to 20% of the referral fee, capped at $5.00 per SKU. Pre-shipment cancellations and creator sample orders are exempt."
           },
           {
-            "question": "How is affiliate commission calculated on TikTok Shop?",
-            "answer": "Affiliate commission is calculated on the net item price (excluding shipping and sales tax paid by the buyer). If an item sells for $50 with a 10% commission, the creator earns $5.00."
+            "question": "Does the 6% referral fee apply to customer-paid shipping?",
+            "answer": "Yes. TikTok Shop US calculates referral fees on (Item Price − Seller Discount + Customer Shipping Fee + Platform-Funded Discount). Creator affiliate commissions apply only to the net item price."
           },
           {
-            "question": "What happens if a customer returns an item on TikTok Shop?",
-            "answer": "When a return or refund is processed according to policy, TikTok Shop refunds the 8% referral fee and clawbacks the creator affiliate commission."
+            "question": "Does TikTok Shop US charge a separate Stripe or card fee?",
+            "answer": "No. Credit card and wallet processing is bundled inside the referral commission, unlike Shopify Payments (2.9% + $0.30) or Etsy Payments (3.0% + $0.25)."
           },
           {
-            "question": "Can I edit the 8.0% fee in this calculator?",
-            "answer": "Yes! All preset percentages are completely editable. Click into the Referral Fee % box to test 5% jewelry, custom enterprise rates, or future fee adjustments."
+            "question": "How do high-value luxury category tiers work on TikTok Shop US?",
+            "answer": "Eligible high-value items pay the standard category rate (e.g., 5% or 6%) up to the category dollar threshold, and a reduced marginal rate (such as 2.9%) on the portion of the sale above that threshold."
           }
         ],
         "relatedToolSlugs": [
-          "shopify-fee-calculator",
           "tiktok-shop-fee-calculator-uk",
-          "etsy-fee-calculator",
-          "stripe-fee-calculator",
-          "lemon-squeezy-vs-gumroad-calculator"
+          "break-even-roas-calculator",
+          "payout-statement-auditor",
+          "shopify-fee-calculator",
+          "product-margin-calculator"
         ],
         "badge": "Live Tool",
-        "description": "Calculate 2026 US seller commissions, Fulfillment by TikTok (FBT) rates, and affiliate sample margins."
+        "description": "Calculate 2026 US 6% referral & 5% jewelry fees, 20% refund admin fee ($5 cap), FBT logistics, and creator margins."
       },
       {
         "id": "tiktok-shop-fee-calculator-uk",
@@ -903,40 +903,40 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categorySlug": "ecommerce-shopify-calculators",
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
-        "shortDescription": "Audit UK 9% commission, 20% VAT reconciliation, creator affiliate splits, and net margin in GBP.",
-        "metaDescription": "Calculate 2026 TikTok Shop UK seller referral fees, payment processing charges, and net profit per order. Model VAT impact instantly with zero ads or signup.",
-        "formulaOrSpecs": "Net Payout = Gross Sale − 5.0% Standard Commission (VAT Inclusive)",
+        "shortDescription": "Audit UK 9% & 5% VAT-inclusive commissions, 20% HMRC VAT isolation, £135 OMP rule, FBT 60-day storage & GBP profit.",
+        "metaDescription": "Calculate 2026 TikTok Shop UK fees (9% standard, 5% electronics), 20% HMRC VAT isolation, £135 overseas VAT, FBT 60-day free storage & GBP net profit.",
+        "formulaOrSpecs": "Net Payout = Ex-VAT Revenue − 9.0% / 5.0% Commission (VAT-Incl.) − Affiliate % − FBT UK",
         "faqs": [
           {
-            "question": "What is the standard TikTok Shop UK commission rate in 2026?",
-            "answer": "The standard commission rate for TikTok Shop UK and EU5 sellers is 9.0% on gross order value, with reduced 5.0% tiers for select electronics."
+            "question": "What is the TikTok Shop UK commission rate in 2026?",
+            "answer": "The standard TikTok Shop UK commission is 9.0% (inclusive of UK VAT) on net sales plus customer shipping and platform discounts. Qualifying Electronics and select Beauty & Personal Care categories receive a reduced 5.0% commission."
           },
           {
-            "question": "How does UK VAT impact TikTok Shop calculations?",
-            "answer": "If you are VAT registered in the UK, your selling price includes 20% standard VAT. Ensure your COGS and profit models account for VAT liabilities on your quarterly HMRC returns."
+            "question": "Can VAT-registered UK sellers reclaim VAT on the 9% TikTok commission?",
+            "answer": "Yes, provided your business name and UK VAT number are accurate in TikTok Shop Seller Center so TikTok issues compliant commission VAT invoices, you can model input VAT reclaim to recover 20% of the commission fee."
           },
           {
-            "question": "Is there a per-order fixed listing fee in the UK?",
-            "answer": "No. TikTok Shop UK does not charge listing fees or fixed per-order fees like Etsy's 20p charge. You only pay when you make a sale."
+            "question": "Does TikTok Shop UK charge a refund administration fee like the US?",
+            "answer": "No. On TikTok Shop UK, full order returns refund 100% of the UK commission fee to the seller (and partial refunds refund proportionally), unlike TikTok Shop US which retains a 20% Refund Administration Fee."
           },
           {
-            "question": "Can international sellers list on TikTok Shop UK?",
-            "answer": "Yes, cross-border sellers can operate via approved cross-border programs with local UK fulfillment centers or verified DDP shipping methods."
+            "question": "How does the £135 UK VAT rule work for overseas TikTok Shop sellers?",
+            "answer": "For non-UK sellers shipping into Great Britain, TikTok Shop acts as the Online Marketplace (OMP) and collects/remits 20% UK VAT at checkout on consignments valued at £135 or less. Above £135, the buyer settles import VAT and duties upon entry."
           },
           {
-            "question": "How fast are creator commissions paid out in the UK?",
-            "answer": "Affiliate commissions are typically placed in escrow until the customer return window closes (usually 14 days), after which funds release to creators."
+            "question": "What fees does Fulfilled by TikTok (FBT) UK charge in 2026?",
+            "answer": "FBT UK charges a per-unit Operation Fee and Shipping Fee, and provides 60 days of free storage on newly inbounded stock before tiered storage fees begin."
           }
         ],
         "relatedToolSlugs": [
-          "shopify-fee-calculator",
           "tiktok-shop-fee-calculator-us",
-          "etsy-fee-calculator",
-          "stripe-fee-calculator",
-          "lemon-squeezy-vs-gumroad-calculator"
+          "eu-3-euro-low-value-parcel-duty-ioss",
+          "payout-statement-auditor",
+          "shopify-fee-calculator",
+          "product-margin-calculator"
         ],
         "badge": "Live Tool",
-        "description": "Audit UK standard seller commission, VAT implications, creator affiliate splits, and net margin in GBP."
+        "description": "Audit UK 9% & 5% VAT-inclusive commissions, 20% HMRC VAT isolation, £135 OMP rule, FBT 60-day storage & GBP profit."
       },
       {
         "id": "etsy-fee-calculator",
@@ -947,7 +947,7 @@ export const CATEGORIES: CategoryDefinition[] = [
         "categoryName": "E-Commerce & Shopify Calculators",
         "status": "live",
         "shortDescription": "Compute listing, 6.5% transaction, payment processing, regulatory operating fees, and Offsite Ads cuts.",
-        "metaDescription": "Calculate 2026 Etsy listing fees ($0.20), transaction cuts (6.5%), payment processing (3% + $0.25), and Offsite Ads profit. Free tool with zero ads.",
+        "metaDescription": "Calculate 2026 Etsy fees: $0.20 listing, 6.5% transaction, US/UK/EU/CA/AU processing, June 2026 Regulatory Operating Fees & $100-capped Offsite Ads.",
         "formulaOrSpecs": "Net Payout = Gross Sale − 6.5% Transaction − (3.0% + $0.25 Payment) − $0.20 Listing Fee",
         "faqs": [
           {
@@ -976,7 +976,7 @@ export const CATEGORIES: CategoryDefinition[] = [
           "tiktok-shop-fee-calculator-us",
           "tiktok-shop-fee-calculator-uk",
           "stripe-fee-calculator",
-          "lemon-squeezy-vs-gumroad-calculator"
+          "payout-statement-auditor"
         ],
         "badge": "Live Tool",
         "description": "Compute listing, 6.5% transaction, payment processing, regulatory operating fees, and Offsite Ads cuts."

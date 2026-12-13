@@ -31,10 +31,10 @@ export const PlatformShowdownBar: React.FC<PlatformShowdownBarProps> = ({
       name: 'TikTok Shop US',
       slug: 'tiktok-shop-fee-calculator-us',
       logo: <TikTokIcon className="w-5 h-5 text-slate-800" />,
-      feeRate: '8.0%',
-      // 8% referral
-      feeAmount: price * 0.08,
-      netProfit: price - (price * 0.08) - landedCost - adSpendCpa,
+      feeRate: '6.0%',
+      // 6% standard US referral
+      feeAmount: price * 0.06,
+      netProfit: price - (price * 0.06) - landedCost - adSpendCpa,
     },
     {
       name: 'Shopify (Basic)',
